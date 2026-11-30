@@ -32,6 +32,7 @@
   function arrivee() {
     if (!entree || !html.classList.contains('entree-la')) { if (window.IM && IM.apresEntree) IM.apresEntree(); return; }
     try { sessionStorage.setItem('im-entree', '1'); } catch (e) {}
+    if (window.IM) window.IM.entreeTient = true;
     window.scrollTo(0, 0);
     if (window.IM && IM.lenis) IM.lenis.stop();
     var nom = $('.entree__nom', entree), phase = $('#entree-phase'), toile = $('#entree-lune'), compte = $('#entree-compte'), etat = $('#entree-etat');
@@ -41,7 +42,7 @@
     if (luneDuJour && phase) phase.textContent = "La Lune aujourd'hui : " + luneDuJour.nom;
     var astre = window.Astre && toile ? new window.Astre(toile, { rayon: 0.6 }) : null;
     if (astre && !astre.ok) astre = null;
-    var debut = maintenant(), tAvant = debut, aff = 0, fini = false, sortie = 0, montee = false;
+    var debut = maintenant(), tAvant = debut, aff = 0, fini = false, sortie = 0, montee = false, attend = 0, bouton = $('#entree-entrer');
     var polices = !document.fonts;
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { polices = true; });
     requestAnimationFrame(function () { entree.classList.add('vu'); nom.classList.add('vu'); });
@@ -68,10 +69,25 @@
       aff = Math.min(aff + (cible - aff) * (1 - Math.exp(-dt * 3.2)) + (cible >= 1 ? dt * 0.25 : 0), cible, age / 1.8);
       if (cible >= 1 && aff > 0.985) aff = Math.min(1, age / 1.8);
       if (compte) compte.textContent = Math.round(aff * 100);
-      if (astre) astre.dessine({ part: 0.03 + 0.47 * (calme ? 1 : aff), eclat: sortie, halo: 0.45 + aff * 0.3 + sortie });
-      if (aff >= 1 && !montee) {
+      // en attendant qu'on entre, le halo de la Lune respire doucement
+      var souffle = attend && !calme ? Math.sin((t - attend) * 1.1) * 0.08 : 0;
+      if (astre) astre.dessine({ part: 0.03 + 0.47 * (calme ? 1 : aff), eclat: sortie, halo: 0.45 + aff * 0.3 + sortie + souffle });
+      if (aff >= 1 && !attend && !montee) {
+        // tout est prêt : la Lune reste, ses mots apparaissent, et l'on entre quand on veut (demande d'Ingrid, 26/11)
+        attend = t;
+        entree.classList.add('fin', 'attend');
+        entree.removeAttribute('aria-hidden');
+        if (etat) etat.textContent = 'Touchez la Lune pour entrer';
+        if (bouton) { bouton.tabIndex = 0; setTimeout(function () { try { bouton.focus({ preventScroll: true }); } catch (e) {} }, 900); }
+        var entrer = function (ev) { if (ev) ev.preventDefault(); if (montee) return; partir(); };
+        entree.addEventListener('click', entrer);
+        document.addEventListener('keydown', function (ev) { if (!montee && /^(Enter| |Spacebar|ArrowDown|PageDown)$/.test(ev.key)) entrer(ev); });
+      }
+    }
+    function partir() {
         montee = true;
-        entree.classList.add('fin');
+        entree.classList.remove('attend');
+        entree.setAttribute('aria-hidden', 'true');
         if (etat) etat.textContent = 'La marée monte';
         setTimeout(function () {
           // la marée monte : sous son bord, le rivage (déjà sous l'eau) ; au-dessus, la nuit encore
@@ -92,7 +108,6 @@
             })();
           }
         }, 380);
-      }
     }
     requestAnimationFrame(image);
   }
