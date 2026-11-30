@@ -1,5 +1,7 @@
-/* Espace ONE · version 4 « revenir à soi » : toute la mise en scène.
- * Une seule boucle d'images (requestAnimationFrame) qui fait avancer Lenis et tout ce qui suit le défilement.
+/* Espace ONE · version 5 « le champ » : toute la mise en scène.
+ * Le champ de pampas (champ.js) à l'accueil, au premier pas et au pied de chaque page ; les phrases qu'on touche ;
+ * les panneaux qui s'ouvrent ; le toucher lent de l'approche ; les cartes qu'on lance.
+ * Aucun écran d'attente : la page est là tout de suite, et on change de page en un quart de seconde.
  * Ne lit jamais prefers-reduced-motion (le Windows de Mathéo le demande, le site paraîtrait figé) : ?calme=1 pour tout poser.
  */
 (function () {
@@ -11,27 +13,27 @@
   var borne = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var vh = window.innerHeight;
   var tactile = window.matchMedia('(hover: none)').matches;
+  var etroit = function () { return window.innerWidth <= 980; };
 
   /* ---------- Défilement doux ---------- */
   var lenis = null;
   if (!CALME && window.Lenis) {
-    lenis = new window.Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.95 });
+    lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1 });
     window.oneLenis = lenis;
   }
   var allerA = function (y, immediat) {
-    if (lenis) lenis.scrollTo(y, { immediate: !!immediat, duration: 1.6, force: true });
+    if (lenis) lenis.scrollTo(y, { immediate: !!immediat, duration: 1.4, force: true });
     else window.scrollTo(0, y);
   };
 
-  /* ---------- Découpage des titres en lettres ---------- */
+  /* ---------- Les titres montent lettre à lettre (une seule fois, sans jamais changer de largeur ensuite) ---------- */
   function decouper(el) {
     var i = 0;
     (function marcher(noeud) {
       Array.prototype.slice.call(noeud.childNodes).forEach(function (n) {
         if (n.nodeType === 3) {
-          var morceaux = n.textContent.split(/(\s+)/);
           var frag = document.createDocumentFragment();
-          morceaux.forEach(function (m) {
+          n.textContent.split(/(\s+)/).forEach(function (m) {
             if (!m) return;
             if (/^\s+$/.test(m)) { frag.appendChild(document.createTextNode(' ')); return; }
             var mot = document.createElement('span');
@@ -52,21 +54,18 @@
       });
     })(el);
     el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
-    el.style.setProperty('--pas', Math.min(24, 800 / Math.max(1, i)).toFixed(1) + 'ms');
+    el.style.setProperty('--pas', Math.min(26, 760 / Math.max(1, i)).toFixed(1) + 'ms');
   }
   $$('.titre-page, .titre-section, .delphine-nom, .rdv-titre').forEach(function (t) { if (!t.querySelector('[data-lettres]')) t.setAttribute('data-lettres', ''); });
   $$('[data-lettres]').forEach(decouper);
-  var one = $('.ouverture-one');
-  if (one) decouper(one);
 
-  /* Les mots qui s'allument */
+  /* Les mots qui s'allument au fil du défilement */
   var lus = $$('[data-mots], .tete-page + .bloc .grand, .texte-long .grand').map(function (el) {
     el.setAttribute('data-mots', '');
-    var mots = el.innerHTML.split(/(<[^>]+>|\s+)/).map(function (m) {
+    el.innerHTML = el.innerHTML.split(/(<[^>]+>|\s+)/).map(function (m) {
       if (!m || /^</.test(m) || /^\s+$/.test(m)) return m;
       return '<span class="m">' + m + '</span>';
     }).join('');
-    el.innerHTML = mots;
     return { el: el, m: $$('.m', el), n: -1 };
   });
 
@@ -75,105 +74,80 @@
     if (b.children.length || !b.textContent.trim()) return;
     var t = b.textContent.trim();
     var ligne = function (cl) {
-      return '<span class="' + cl + '">' + Array.from(t).map(function (c, k) { return '<span class="r" style="--i:' + k + '">' + (c === ' ' ? ' ' : c) + '</span>'; }).join('') + '</span>';
+      return '<span class="' + cl + '">' + Array.from(t).map(function (c, k) { return '<span class="r" style="--i:' + k + '">' + c + '</span>'; }).join('') + '</span>';
     };
     b.innerHTML = '<span class="roule" aria-hidden="true">' + ligne('r1') + ligne('r2') + '</span>';
     b.setAttribute('aria-label', b.getAttribute('aria-label') || t);
   });
 
-  /* ---------- Entrées au défilement ---------- */
-  var aVoir = $$('.revele, .revele-photo, [data-lettres], .sans-besoin, .delphine-relie');
-  var accueil = $('.accueil');
-  var dansAccueil = function (el) { return accueil && accueil.contains(el); };
-  var ouvertureEnCours = !!$('.ouverture') && !html.classList.contains('deja-vu') && !CALME;
+  /* ---------- Ce qui entre : tout de suite en haut de page, au fil du défilement ensuite ---------- */
+  $$('.phrases li').forEach(function (li, k) { li.style.setProperty('--i', k); });
+  var aVoir = $$('.revele, .revele-photo, [data-lettres], .sans-besoin, .phrases');
   if (CALME || !('IntersectionObserver' in window)) {
     aVoir.forEach(function (el) { el.classList.add('vu'); });
   } else {
     var io = new IntersectionObserver(function (entrees) {
       entrees.forEach(function (e) {
         if (!e.isIntersecting) return;
-        if (ouvertureEnCours && dansAccueil(e.target)) return;
         e.target.classList.add('vu');
         io.unobserve(e.target);
       });
-    }, { rootMargin: '0px 0px -9% 0px', threshold: 0.12 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
     aVoir.forEach(function (el) { io.observe(el); });
-    window.__oneIO = io;
-  }
-  function revelerAccueil() {
-    ouvertureEnCours = false;
-    if (!accueil) return;
-    $$('.revele, .revele-photo, [data-lettres]', accueil).forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      if (r.top < vh) { el.classList.add('vu'); if (window.__oneIO) window.__oneIO.unobserve(el); }
+    requestAnimationFrame(function () {
+      aVoir.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < vh && r.bottom > 0) { el.classList.add('vu'); io.unobserve(el); }
+      });
     });
-    demarrerAlerte();
   }
 
-  /* ---------- L'ouverture : « ONE » se pose, puis le voile se lève ---------- */
-  var ouverture = $('.ouverture');
-  if (ouverture && ouvertureEnCours) {
-    try { sessionStorage.setItem('one-vu', '1'); } catch (e) {}
-    var partir = function () {
-      if (ouverture.classList.contains('part')) return;
-      ouverture.classList.add('part');
-      setTimeout(revelerAccueil, 380);
-      setTimeout(function () { ouverture.classList.add('fini'); }, 1400);
+  /* ---------- Le champ de pampas ---------- */
+  var accueil = $('.accueil');
+  if (accueil && window.OneChamp) {
+    var aide = $('.champ-aide'), motAide = $('.champ-aide-mot');
+    var dire = function (texte, classe) {
+      if (!motAide) return;
+      motAide.classList.add('change');
+      setTimeout(function () {
+        motAide.textContent = texte;
+        aide.classList.remove('agite', 'pose');
+        if (classe) aide.classList.add(classe);
+        motAide.classList.remove('change');
+      }, 260);
     };
-    requestAnimationFrame(function () { requestAnimationFrame(function () { ouverture.classList.add('joue'); }); });
-    setTimeout(partir, 1500);
-    ouverture.addEventListener('click', partir);
-    window.addEventListener('wheel', partir, { once: true, passive: true });
-    window.addEventListener('touchstart', partir, { once: true, passive: true });
-  } else {
-    setTimeout(revelerAccueil, html.classList.contains('vient') ? 420 : 60);
-  }
-
-  /* ---------- « mode alerte » : les lettres tremblent, puis se déposent ---------- */
-  var alerte = $('.alerte');
-  var aide = $('.alerte-aide');
-  var lettresAlerte = alerte ? $$('.lettre', alerte) : [];
-  var tension = 0, cible = 0, vitesse = 0.05, alerteVivante = false;
-  function demarrerAlerte() {
-    if (!alerte || alerteVivante || CALME) { if (alerte && CALME) alerte.classList.add('vu', 'calme'); return; }
-    alerteVivante = true;
-    setTimeout(function () { cible = 1; vitesse = 0.08; }, 700);
-    setTimeout(function () {
-      cible = 0; vitesse = 0.018;
-      alerte.classList.add('calme');
-      if (aide) {
-        aide.textContent = tactile ? 'Touchez « mode alerte » : il se crispe, puis se dépose.' : 'Passez sur « mode alerte » : il se crispe. Partez : il se dépose.';
-        aide.classList.add('vu', 'calme');
+    if (tactile) dire('Glissez le doigt dans les herbes.');
+    var retour;
+    new window.OneChamp(accueil, {
+      calques: [$('.champ-fond', accueil), $('.champ-devant', accueil)],
+      profil: 'accueil', ton: 'clair', coupure: 0.7,
+      surEtat: function (e) {
+        clearTimeout(retour);
+        if (e === 'agite') dire('Tout s\'agite. Maintenant, arrêtez-vous.', 'agite');
+        if (e === 'pose') {
+          dire('Voilà. Tout se pose. C\'est ça, sortir du mode alerte.', 'pose');
+          retour = setTimeout(function () { dire(tactile ? 'Glissez le doigt dans les herbes.' : 'Passez la main dans les herbes.'); }, 7000);
+        }
       }
-    }, 2600);
-    var crisper = function () { alerte.classList.remove('calme'); if (aide) aide.classList.remove('calme'); cible = 1; vitesse = 0.12; };
-    var deposer = function () { alerte.classList.add('calme'); if (aide) aide.classList.add('calme'); cible = 0; vitesse = 0.025; };
-    alerte.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') crisper(); });
-    alerte.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') deposer(); });
-    alerte.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') { crisper(); setTimeout(deposer, 1300); } });
-  }
-  function animerAlerte(t) {
-    if (!alerteVivante) return;
-    tension += (cible - tension) * vitesse;
-    if (tension < 0.002 && cible === 0) {
-      if (tension !== 0) { tension = 0; lettresAlerte.forEach(function (l) { l.style.translate = ''; l.style.rotate = ''; }); }
-      return;
-    }
-    var s = t / 1000, amp = (parseFloat(getComputedStyle(alerte).fontSize) || 100) * 0.024;
-    lettresAlerte.forEach(function (l, i) {
-      var x = Math.sin(s * 37 + i * 1.7) * amp * tension;
-      var y = Math.sin(s * 43 + i * 2.9) * amp * 0.8 * tension;
-      var r = Math.sin(s * 29 + i * 0.9) * 4 * tension;
-      l.style.translate = x.toFixed(2) + 'px ' + y.toFixed(2) + 'px';
-      l.style.rotate = r.toFixed(2) + 'deg';
     });
   }
+  var rdvChamp = $('.champ-fin');
+  if (rdvChamp && window.OneChamp) new window.OneChamp(rdvChamp.parentElement, { calques: [rdvChamp], profil: 'soir', ton: 'sombre', densite: 0.7, echelle: 0.72 });
+  $$('.tete-page').forEach(function (tete) {
+    if (!window.OneChamp) return;
+    var c = document.createElement('canvas');
+    c.className = 'champ-bande';
+    c.setAttribute('aria-hidden', 'true');
+    tete.insertBefore(c, tete.firstChild);
+    var t = tete.getAttribute('data-teinte');
+    new window.OneChamp(tete, { calques: [c], profil: 'soir', ton: (t === 'cacao' || t === 'nuit') ? 'sombre' : 'clair', densite: 0.7, echelle: 0.9 });
+  });
 
   /* ---------- En-tête ---------- */
   var entete = $('.entete');
   var flottant = $('.rdv-flottant');
-  var sombres = $$('[data-ton="sombre"], .bloc-nuit, .pied, .tete-page[data-teinte="cacao"], .tete-page[data-teinte="nuit"], .chemin-immersion, .chemin-seance');
-  var dernierY = 0;
+  var sombres = $$('[data-ton="sombre"], .bloc-nuit, .pied, .tete-page[data-teinte="cacao"], .tete-page[data-teinte="nuit"]');
+  var dernierY = -1;
 
   /* ---------- Le menu ---------- */
   var menu = $('#menu');
@@ -207,6 +181,7 @@
     boutonMenu.setAttribute('aria-expanded', 'true');
     motMenu.textContent = 'Fermer';
     if (lenis) lenis.stop();
+    dernierY = -1;
   }
   function fermerMenu() {
     if (!menu || !menuOuvert) return;
@@ -217,20 +192,43 @@
     boutonMenu.setAttribute('aria-expanded', 'false');
     motMenu.textContent = 'Menu';
     if (lenis) lenis.start();
+    dernierY = -1;
     setTimeout(function () { if (!menuOuvert) { menu.hidden = true; menu.classList.remove('ferme'); } }, 950);
   }
   window.oneMenu = { ouvrir: ouvrirMenu, fermer: fermerMenu };
   if (boutonMenu) boutonMenu.addEventListener('click', function () { menuOuvert ? fermerMenu() : ouvrirMenu(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermerMenu(); });
 
-  /* ---------- Les liens : ancres douces, rideau entre deux pages ---------- */
+  /* ---------- Les accompagnements : des panneaux qui s'ouvrent ---------- */
+  var panneaux = $$('.panneau');
+  function ouvrirPanneau(p) {
+    panneaux.forEach(function (q) { q.classList.toggle('ouvert', q === p); });
+  }
+  panneaux.forEach(function (p) {
+    var attente;
+    p.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse' || etroit()) return;
+      clearTimeout(attente);
+      attente = setTimeout(function () { ouvrirPanneau(p); }, 90);
+    });
+    p.addEventListener('pointerleave', function () { clearTimeout(attente); });
+    p.addEventListener('click', function (e) {
+      if (p.classList.contains('ouvert')) return;
+      e.preventDefault();
+      ouvrirPanneau(p);
+      if (etroit()) setTimeout(function () { allerA(p.getBoundingClientRect().top + window.scrollY - 90); }, 120);
+    });
+  });
+
+  /* ---------- Les liens : ancres douces, et on change de page en un quart de seconde ---------- */
   var pageIci = location.pathname.split('/').pop() || 'index.html';
   function cibleDe(id) {
     var el = document.getElementById(id);
     if (!el) return null;
-    if (el.classList.contains('chemin')) {
-      var pile = el.parentElement, y = pile.getBoundingClientRect().top + window.scrollY;
-      return { el: el, y: y + el.offsetTop - 100 };
+    if (el.classList.contains('panneau')) {
+      ouvrirPanneau(el);
+      var bloc = etroit() ? el : el.parentElement;
+      return { el: el, y: bloc.getBoundingClientRect().top + window.scrollY - (etroit() ? 90 : Math.max(90, (vh - bloc.offsetHeight) / 2)) };
     }
     return { el: el, y: el.getBoundingClientRect().top + window.scrollY - 20 };
   }
@@ -242,35 +240,185 @@
     if (/^(mailto|tel|https?):/i.test(href)) return;
     var morceaux = href.split('#'), page = morceaux[0], ancre = morceaux[1];
     if ((page === '' || page === pageIci) && ancre) {
-      var c = cibleDe(ancre);
-      if (!c) return;
       e.preventDefault();
-      var attendre = menuOuvert ? 500 : 0;
+      var attendre = menuOuvert ? 450 : 0;
       fermerMenu();
       setTimeout(function () {
+        var c = cibleDe(ancre);
+        if (!c) return;
         allerA(c.y);
-        if (c.el.classList.contains('chemin')) setTimeout(function () { c.el.classList.remove('surligne'); void c.el.offsetWidth; c.el.classList.add('surligne'); }, 900);
+        if (c.el.classList.contains('panneau')) setTimeout(function () { c.el.classList.remove('surligne'); void c.el.offsetWidth; c.el.classList.add('surligne'); }, 900);
       }, attendre);
       return;
     }
     if (!/\.html$/.test(page) || CALME) return;
     e.preventDefault();
-    try { sessionStorage.setItem('one-rideau', '1'); } catch (err) {}
     html.classList.add('depart');
-    setTimeout(function () { location.href = href; }, 780);
+    setTimeout(function () { location.href = href; }, 230);
   });
-  window.addEventListener('pageshow', function (e) { if (e.persisted) html.classList.remove('depart', 'vient', 'arrive'); });
-  if (html.classList.contains('vient')) {
-    var arriver = function () {
-      html.classList.add('arrive');
-      setTimeout(function () { html.classList.remove('vient', 'arrive'); }, 1150);
-    };
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(arriver, 120); });
-    else setTimeout(arriver, 200);
-  }
+  var prechargees = {};
+  document.addEventListener('pointerover', function (e) {
+    var a = e.target.closest && e.target.closest('a[href$=".html"]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (prechargees[h] || h === pageIci) return;
+    prechargees[h] = true;
+    var l = document.createElement('link');
+    l.rel = 'prefetch'; l.href = h;
+    document.head.appendChild(l);
+  });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) html.classList.remove('depart'); });
   if (location.hash) {
     var h = location.hash.slice(1);
     window.addEventListener('load', function () { var c = cibleDe(h); if (c) allerA(c.y, true); });
+  }
+
+  /* ---------- Les phrases qu'on touche ---------- */
+  var phrases = $$('.phrases button');
+  var bilan = $('.bilan');
+  if (phrases.length && bilan) {
+    var compte = $('.bilan-compte b', bilan), texte = $('.bilan-texte', bilan), lien = $('.bilan-lien', bilan);
+    var conseils = [
+      { n: 0, t: 'Prenez votre temps. Il n\'y a pas de bonne réponse.' },
+      { n: 1, t: '<strong>Votre corps vous parle déjà.</strong> Pour commencer en douceur, Espace Initial : quatre semaines pour souffler.', a: 'chemin-initial', b: 'Voir Espace Initial' },
+      { n: 3, t: '<strong>Votre système nerveux fait de son mieux pour vous protéger.</strong> Le Parcours ONE est fait pour l\'aider à se poser.', a: 'chemin-parcours', b: 'Voir le Parcours ONE' },
+      { n: 5, t: '<strong>C\'est peut-être devenu votre normalité.</strong> Immersion ONE vous donne le temps d\'un changement profond.', a: 'chemin-immersion', b: 'Voir Immersion ONE' }
+    ];
+    var majBilan = function () {
+      var n = phrases.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).length;
+      compte.textContent = String(n);
+      compte.classList.remove('saute'); void compte.offsetWidth; compte.classList.add('saute');
+      setTimeout(function () { compte.classList.remove('saute'); }, 380);
+      var c = conseils[0];
+      conseils.forEach(function (k) { if (n >= k.n) c = k; });
+      texte.innerHTML = c.t;
+      if (c.a) {
+        lien.hidden = false;
+        lien.setAttribute('href', '#' + c.a);
+        lien.setAttribute('aria-label', c.b);
+        var r1 = $$('.r1 .r', lien), r2 = $$('.r2 .r', lien);
+        if (r1.length) {
+          var ligne = function (cl) { return '<span class="' + cl + '">' + Array.from(c.b).map(function (ch, k) { return '<span class="r" style="--i:' + k + '">' + ch + '</span>'; }).join('') + '</span>'; };
+          $('.roule', lien).innerHTML = ligne('r1') + ligne('r2');
+        } else lien.textContent = c.b;
+      } else lien.hidden = true;
+    };
+    phrases.forEach(function (b) {
+      b.addEventListener('click', function () {
+        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        majBilan();
+      });
+    });
+    /* une photo suit la souris au-dessus des phrases */
+    var suiveur = $('.suiveur');
+    if (suiveur && !tactile) {
+      var imgs = $$('img', suiveur);
+      var pos = { x: 0, y: 0, cx: 0, cy: 0, r: 0, dedans: false };
+      var liste = $('.phrases');
+      liste.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        pos.cx = e.clientX; pos.cy = e.clientY;
+        if (!pos.dedans) { pos.x = e.clientX; pos.y = e.clientY; }
+        pos.dedans = true;
+        var b = e.target.closest('button');
+        if (b) {
+          var p = b.getAttribute('data-photo');
+          imgs.forEach(function (im) { im.classList.toggle('actif', im.getAttribute('data-photo') === p); });
+          suiveur.classList.add('visible');
+        }
+      });
+      liste.addEventListener('pointerleave', function () { pos.dedans = false; suiveur.classList.remove('visible'); });
+      window.oneSuiveur = function () {
+        if (!pos.dedans && !suiveur.classList.contains('visible')) return;
+        var rl = liste.getBoundingClientRect();
+        if (pos.cx < rl.left || pos.cx > rl.right || pos.cy < rl.top || pos.cy > rl.bottom) { pos.dedans = false; suiveur.classList.remove('visible'); }
+        var dx = pos.cx - pos.x;
+        pos.x += dx * 0.14; pos.y += (pos.cy - pos.y) * 0.14;
+        pos.r += (borne(dx * 0.05, -9, 9) - pos.r) * 0.12;
+        suiveur.style.transform = 'translate(' + (pos.x + 34).toFixed(1) + 'px, ' + (pos.y - suiveur.offsetHeight / 2).toFixed(1) + 'px) rotate(' + pos.r.toFixed(2) + 'deg)';
+      };
+    }
+  }
+
+  /* ---------- Le toucher lent : la lumière n'apparaît que si l'on ralentit ---------- */
+  var sillage = $('[data-sillage]');
+  if (sillage) {
+    var can = $('canvas', sillage), g = can.getContext('2d');
+    var dprS = Math.min(window.devicePixelRatio || 1, 1.75), SW = 0, SH = 0;
+    var pinceau = document.createElement('canvas');
+    (function () {
+      var R = 64; pinceau.width = pinceau.height = R * 2;
+      var pg = pinceau.getContext('2d'), gr = pg.createRadialGradient(R, R, 0, R, R, R);
+      gr.addColorStop(0, 'rgba(255, 226, 170, .55)');
+      gr.addColorStop(0.35, 'rgba(232, 180, 110, .22)');
+      gr.addColorStop(1, 'rgba(200, 140, 80, 0)');
+      pg.fillStyle = gr; pg.fillRect(0, 0, R * 2, R * 2);
+    })();
+    var taille = function () {
+      var r = sillage.getBoundingClientRect();
+      SW = Math.round(r.width); SH = Math.round(r.height);
+      can.width = Math.round(SW * dprS); can.height = Math.round(SH * dprS);
+      g.setTransform(dprS, 0, 0, dprS, 0, 0);
+    };
+    taille();
+    window.addEventListener('resize', taille);
+    var S = { x: 0, y: 0, t: 0, actif: false, chaleur: 0, dernier: 0, visible: false, auto: 0, etat: 'a' };
+    var poser = function (x0, y0, x1, y1, force) {
+      var d = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.ceil(d / 5));
+      g.globalCompositeOperation = 'lighter';
+      for (var k = 0; k <= n; k++) {
+        var x = x0 + (x1 - x0) * k / n, y = y0 + (y1 - y0) * k / n, rr = 30 + 16 * force;
+        g.globalAlpha = 0.24 * force;
+        g.drawImage(pinceau, x - rr, y - rr, rr * 2, rr * 2);
+      }
+      g.globalAlpha = 1;
+    };
+    var etatSillage = function (e) {
+      if (S.etat === e) return;
+      S.etat = e; sillage.setAttribute('data-etat', e);
+    };
+    sillage.setAttribute('data-etat', 'a');
+    var bouge = function (cx, cy) {
+      var r = sillage.getBoundingClientRect(), x = cx - r.left, y = cy - r.top, now = performance.now();
+      if (S.actif && now - S.t < 150) {
+        var v = Math.hypot(x - S.x, y - S.y) / Math.max(8, now - S.t);
+        if (v < 0.55) {
+          var force = 1 - v / 0.55;
+          poser(S.x, S.y, x, y, 0.45 + force * 0.55);
+          S.chaleur = Math.min(1, S.chaleur + Math.hypot(x - S.x, y - S.y) * 0.0012 * (0.5 + force));
+          if (S.chaleur > 0.55) etatSillage('c');
+          else if (S.etat === 'b') etatSillage('a');
+        } else if (v > 1.1) {
+          etatSillage('b');
+        }
+      }
+      S.x = x; S.y = y; S.t = now; S.actif = true; S.dernier = now;
+    };
+    sillage.addEventListener('pointermove', function (e) { bouge(e.clientX, e.clientY); }, { passive: true });
+    sillage.addEventListener('touchmove', function (e) { var t = e.touches[0]; if (t) bouge(t.clientX, t.clientY); }, { passive: true });
+    sillage.addEventListener('pointerleave', function () { S.actif = false; });
+    sillage.addEventListener('touchend', function () { S.actif = false; }, { passive: true });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { S.visible = es[0].isIntersecting; }, { threshold: 0.2 }).observe(sillage);
+    var ax = null, ay = null;
+    window.oneSillage = function (now) {
+      if (!S.visible) return;
+      /* la lumière s'efface doucement */
+      g.globalCompositeOperation = 'destination-out';
+      g.fillStyle = 'rgba(0,0,0,0.028)';
+      g.fillRect(0, 0, SW, SH);
+      g.globalCompositeOperation = 'source-over';
+      S.chaleur = Math.max(0, S.chaleur - 0.0016);
+      sillage.classList.toggle('chaud', S.chaleur > 0.35);
+      if (S.etat === 'c' && S.chaleur < 0.2) etatSillage('a');
+      /* sans main posée, la lumière dessine seule le signe infini, lentement (LemniWave) */
+      if (now - S.dernier > 2600) {
+        S.auto += 0.011;
+        var a = Math.min(SW, SH) * 0.36, t = S.auto, d = 1 + Math.sin(t) * Math.sin(t);
+        var x = SW / 2 + a * 1.15 * Math.cos(t) / d, y = SH * 0.42 + a * Math.sin(t) * Math.cos(t) / d;
+        if (ax !== null) poser(ax, ay, x, y, 0.55);
+        ax = x; ay = y;
+      } else { ax = null; }
+    };
   }
 
   /* ---------- Les témoignages : un paquet de cartes qu'on lance ---------- */
@@ -344,24 +492,16 @@
     if (prec) prec.addEventListener('click', rappeler);
   }
 
-  /* ---------- Ce qui suit le défilement ---------- */
+  /* ---------- Ce qui suit le défilement (calculé seulement quand on a bougé) ---------- */
   var glisses = $$('[data-glisse]').map(function (el) {
     var img = el.tagName === 'IMG' ? el : el.querySelector('img');
     return { box: el.tagName === 'IMG' ? el.parentElement : el, img: img, f: parseFloat(el.getAttribute('data-glisse')) || 0.1 };
   });
-  var vivez = $('.vivez');
-  var phrases = vivez ? $$('.vivez-liste li', vivez) : [];
-  var compte = vivez ? $('.vivez-compte b', vivez) : null;
-  var figVivez = vivez ? $('.vivez-fond figure', vivez) : null;
-  var etapeVivez = -2;
-  var chemins = $$('.pile .chemin');
-
+  var pied = $('.pied'), rdv = $('.rdv, .appel');
   function surDefilement() {
     var y = window.scrollY;
-    /* lectures */
+    if (y === dernierY) return;
     var mesuresG = glisses.map(function (g) { return g.box.getBoundingClientRect(); });
-    var rv = vivez ? vivez.getBoundingClientRect() : null;
-    var rc = chemins.map(function (c) { return c.getBoundingClientRect(); });
     var rl = lus.map(function (l) { return l.el.getBoundingClientRect(); });
     var sousEntete = false;
     if (entete) {
@@ -370,17 +510,16 @@
         if (r.top <= 40 && r.bottom >= 40) { sousEntete = true; break; }
       }
     }
-    var fin = $('.pied') ? $('.pied').getBoundingClientRect().top : 1e9;
-    var rdv = $('.rdv, .appel') ? $('.rdv, .appel').getBoundingClientRect() : null;
+    var fin = pied ? pied.getBoundingClientRect().top : 1e9;
+    var rr = rdv ? rdv.getBoundingClientRect() : null;
 
-    /* écritures */
     if (entete) {
       entete.classList.toggle('plein', y > 30 && !menuOuvert);
       entete.classList.toggle('sur-sombre', sousEntete && !menuOuvert);
-      if (!menuOuvert) entete.classList.toggle('cache', y > 500 && y > dernierY + 2);
+      if (!menuOuvert && dernierY >= 0) entete.classList.toggle('cache', y > 500 && y > dernierY + 2);
       if (y < dernierY - 2 || y < 500) entete.classList.remove('cache');
     }
-    if (flottant) flottant.classList.toggle('cache', y < vh * 0.6 || fin < vh || (rdv && rdv.top < vh * 0.8 && rdv.bottom > 0));
+    if (flottant) flottant.classList.toggle('cache', y < vh * 0.6 || fin < vh || (rr && rr.top < vh * 0.8 && rr.bottom > 0));
     dernierY = y;
 
     glisses.forEach(function (g, k) {
@@ -390,62 +529,27 @@
       g.img.style.translate = '0 ' + (-centre * g.f * r.height).toFixed(1) + 'px';
     });
 
-    if (vivez && rv) {
-      var total = rv.height - vh;
-      var p = borne(-rv.top / total, 0, 1);
-      var etape = p < 0.82 ? Math.min(phrases.length - 1, Math.floor(p / 0.82 * phrases.length)) : phrases.length;
-      if (rv.top > vh * 0.3) etape = -1;
-      if (etape !== etapeVivez) {
-        etapeVivez = etape;
-        phrases.forEach(function (li, k) {
-          li.classList.toggle('actif', k === Math.max(0, etape) && etape < phrases.length);
-          li.classList.toggle('passe', k < etape);
-        });
-        if (compte) compte.textContent = String(Math.min(phrases.length, Math.max(1, etape + 1)));
-        vivez.classList.toggle('apaise', etape >= phrases.length);
-      }
-      if (figVivez) figVivez.style.setProperty('--p', p.toFixed(3));
-    }
-
-    chemins.forEach(function (c, k) {
-      var suivante = rc[k + 1];
-      if (!suivante) return;
-      var q = borne(1 - (suivante.top - rc[k].top) / rc[k].height, 0, 1);
-      c.style.scale = (1 - q * 0.06).toFixed(4);
-      c.style.setProperty('--assombri', (q * 0.4).toFixed(3));
-    });
-
     lus.forEach(function (l, k) {
       var r = rl[k];
-      var p = borne((vh * 0.86 - r.top) / (r.height + vh * 0.3), 0, 1);
+      var p = borne((vh * 0.88 - r.top) / (r.height + vh * 0.28), 0, 1);
       var n = Math.round(p * l.m.length);
       if (n === l.n) return;
       l.n = n;
       l.m.forEach(function (m, i) { m.classList.toggle('on', i < n); });
     });
   }
-
   if (CALME) lus.forEach(function (l) { l.m.forEach(function (m) { m.classList.add('on'); }); });
 
   /* ---------- La boucle ---------- */
   function boucle(t) {
     if (lenis) lenis.raf(t);
-    if (!CALME) surDefilement();
-    animerAlerte(t);
+    surDefilement();
+    if (window.oneSuiveur) window.oneSuiveur();
+    if (window.oneSillage && !CALME) window.oneSillage(t);
     requestAnimationFrame(boucle);
   }
   requestAnimationFrame(boucle);
-  if (CALME) surDefilement();
-  function verifierPile() {
-    chemins.forEach(function (c, k) {
-      c.classList.remove('libre');
-      var haut = 96 + k * 18;
-      if (c.offsetHeight > vh - haut - 12) c.classList.add('libre');
-    });
-  }
-  verifierPile();
-  window.addEventListener('load', verifierPile);
-  window.addEventListener('resize', function () { vh = window.innerHeight; verifierPile(); });
+  window.addEventListener('resize', function () { vh = window.innerHeight; dernierY = -1; });
 
   /* ---------- Formulaire de l'aperçu ---------- */
   $$('form[data-apercu]').forEach(function (f) {
