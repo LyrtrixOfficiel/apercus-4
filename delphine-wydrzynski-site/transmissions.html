@@ -15,90 +15,97 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b1322">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b1322'/%3E%3Cpath d='M7 16a9 9 0 0 1 18 0' fill='none' stroke='%23e0bd76' stroke-width='2.2'/%3E%3Cpath d='M7 16a9 9 0 0 0 18 0' fill='none' stroke='%23e0bd76' stroke-width='2.2' opacity='.35'/%3E%3C/svg%3E">
-<link rel="preload" href="polices/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#f6f0e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23241b16'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='20' text-anchor='middle' fill='%23d8b874'%3EO%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="polices/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="polices/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=202611301031">
-<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('one-vu'))document.documentElement.classList.add('deja-vu');if(sessionStorage.getItem('one-lac'))document.documentElement.classList.add('vient')}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css?v=202611301526">
+<script>(function(){var h=document.documentElement;h.classList.add('js');try{if(/[?&]calme=1/.test(location.search))h.classList.add('calme');if(sessionStorage.getItem('one-vu'))h.classList.add('deja-vu');if(sessionStorage.getItem('one-rideau')){h.classList.add('vient','deja-vu');sessionStorage.removeItem('one-rideau')}}catch(e){}})()</script>
 </head>
 <body data-page="transmissions">
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="o" viewBox="0 0 40 40">
-    <path d="M3 20a17 17 0 0 1 34 0" fill="none" stroke="currentColor" stroke-width="2.4"/>
-    <path d="M3 20a17 17 0 0 0 34 0" fill="none" stroke="currentColor" stroke-width="2.4" opacity=".32"/>
-  </symbol>
-</svg>
-
-<canvas class="lac" aria-hidden="true"></canvas>
-<div class="lac-secours" aria-hidden="true"></div>
-
-<div class="seuil" aria-label="Avant d'entrer">
-  <p class="seuil-qui">Espace ONE · Delphine Wydrzynski</p>
-  <h2 class="seuil-titre">Avant d'entrer, <em>respirons ensemble.</em></h2>
-  <p class="seuil-consigne">Maintenez le cercle pour inspirer. Relâchez pour expirer.</p>
-  <button class="seuil-rond" type="button" aria-label="Maintenir pour inspirer"><span class="seuil-anneau"></span><span class="seuil-mot">Maintenez</span></button>
-  <p class="seuil-compte" aria-live="polite"><i></i><i></i><i></i></p>
-  <p class="seuil-fin" aria-live="polite">Le vent est tombé. <em>Bienvenue.</em></p>
-  <button class="seuil-passer" type="button">Entrer sans attendre</button>
+<div class="ouverture" aria-hidden="true">
+  <div class="ouverture-voile"></div>
+  <div class="ouverture-mot">
+    <p class="ouverture-one">ONE</p>
+    <p class="ouverture-sous">Espace · Delphine Wydrzynski</p>
+  </div>
 </div>
 
 <header class="entete">
   <a class="marque" href="index.html" aria-label="Espace ONE, Delphine Wydrzynski, accueil">
-    <span class="marque-mot"><svg class="marque-o"><use href="#o"/></svg>NE</span>
-    <span class="marque-sous">Espace<br>Delphine Wydrzynski</span>
+    <span class="marque-mot">Espace <b>ONE</b></span>
+    <span class="marque-sous">Delphine Wydrzynski</span>
   </a>
   <nav class="nav" aria-label="Pages principales">
     <a href="index.html#chemins" data-nav="espaces">Accompagnements</a>
-    <a href="seances-et-tarifs.html" data-nav="tarifs">Tarifs</a>
+    <a href="seances-et-tarifs.html" data-nav="tarifs">Séances et tarifs</a>
+    <a href="transmissions.html" data-nav="transmissions" aria-current="page">Stages</a>
     <a href="a-propos.html" data-nav="a-propos">Delphine</a>
     <a href="contact.html" data-nav="contact">Contact</a>
   </nav>
   <a class="bouton bouton-or bouton-petit entete-rdv" href="https://glaads.com/profil-professionnel/espace-one" target="_blank" rel="noopener">Réserver</a>
-  <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="bouton-menu-mot" data-ferme="Fermer">Menu</span><i></i></button>
+  <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="bouton-menu-mot">Menu</span><i></i></button>
 </header>
 
 <div class="menu" id="menu" hidden>
-  <div class="menu-groupes">
-    <nav class="menu-groupe" aria-label="Être accompagnée">
-      <p class="menu-titre">Être accompagnée</p>
-      <a href="espace-initial.html" data-lac="0.86 0.1 -0.6 1.28 0.66 0.6"><span class="menu-lien">Espace Initial</span><small>Souffler · 4 semaines</small></a>
-      <a href="parcours-one.html" data-lac="0.58 0.3 0.5 1.16 0.44 0.75"><span class="menu-lien">Parcours ONE</span><small>Retrouver son équilibre · 12 semaines</small></a>
-      <a href="immersion-one.html" data-lac="0.96 0 0.25 1.55 0.9 0.35"><span class="menu-lien">Immersion ONE</span><small>Transformer en profondeur · 4 mois</small></a>
-    </nav>
-    <nav class="menu-groupe" aria-label="Venir">
-      <p class="menu-titre">Venir</p>
-      <a href="seances-et-tarifs.html" data-lac="1 0 0 1.08 0.5 0.4"><span class="menu-lien">Séances et tarifs</span><small>La séance individuelle, 80 €</small></a>
-      <a href="transmissions.html" data-lac="0.74 0.14 -0.45 1.2 0.42 0.8"><span class="menu-lien">Stages et transmissions</span><small>Micro Massage® et LemniWave®</small></a>
-      <a href="contact.html" data-lac="1 0 -0.3 1.12 0.55 0.5"><span class="menu-lien">Contact</span><small>Meylan, ou en visio</small></a>
-    </nav>
-    <nav class="menu-groupe" aria-label="Mieux connaître">
-      <p class="menu-titre">Mieux connaître</p>
-      <a href="index.html" data-lac="0.92 0.04 0 1.06 0.5 0.5"><span class="menu-lien">Accueil</span><small>Sortir du mode alerte</small></a>
-      <a href="a-propos.html" data-lac="0.9 0.05 0.6 1.2 0.5 0.5"><span class="menu-lien">Delphine</span><small>Son parcours, son approche</small></a>
-      <a href="questions.html" data-lac="0.48 0.36 -0.2 1.15 0.5 0.6"><span class="menu-lien">Vos questions</span><small>Avant de commencer</small></a>
-    </nav>
+  <div class="menu-fond"></div>
+  <div class="menu-corps">
+    <div class="menu-groupes">
+      <nav class="menu-groupe" aria-label="Être accompagnée">
+        <p class="menu-titre">Être accompagnée</p>
+        <a href="espace-initial.html" data-photo="pampas-douce" data-dit="Quatre semaines pour souffler, 450 €"><span class="menu-lien">Espace Initial</span><small>Souffler · 4 semaines</small></a>
+        <a href="parcours-one.html" data-photo="seance" data-dit="Douze semaines pour retrouver son équilibre, 1 300 €"><span class="menu-lien">Parcours ONE</span><small>Retrouver son équilibre · 12 semaines</small></a>
+        <a href="immersion-one.html" data-photo="pampas-soleil" data-dit="Quatre mois pour transformer en profondeur, 2 000 €"><span class="menu-lien">Immersion ONE</span><small>Transformer en profondeur · 4 mois</small></a>
+      </nav>
+      <nav class="menu-groupe" aria-label="Venir">
+        <p class="menu-titre">Venir</p>
+        <a href="seances-et-tarifs.html" data-photo="voilage" data-dit="La séance individuelle, 55 min, 80 €"><span class="menu-lien">Séances et tarifs</span><small>La séance individuelle, 80 €</small></a>
+        <a href="transmissions.html" data-photo="groupe" data-dit="Apprendre les gestes, en stage"><span class="menu-lien">Stages et transmissions</span><small>Micro Massage® et LemniWave®</small></a>
+        <a href="contact.html" data-photo="mains" data-dit="À Meylan, ou en visio où que vous soyez"><span class="menu-lien">Contact</span><small>Meylan, ou en visio</small></a>
+      </nav>
+      <nav class="menu-groupe" aria-label="Mieux connaître">
+        <p class="menu-titre">Mieux connaître</p>
+        <a href="index.html" data-photo="pampas-ciel" data-dit="Sortir du mode alerte"><span class="menu-lien">Accueil</span><small>Sortir du mode alerte</small></a>
+        <a href="a-propos.html" data-photo="delphine-portrait" data-dit="Je suis Delphine"><span class="menu-lien">Delphine</span><small>Son parcours, son approche</small></a>
+        <a href="questions.html" data-photo="couverture" data-dit="Ce que l'on se demande avant de venir"><span class="menu-lien">Vos questions</span><small>Avant de commencer</small></a>
+      </nav>
+    </div>
+    <div class="menu-pied">
+      <a class="bouton bouton-or" href="https://glaads.com/profil-professionnel/espace-one" target="_blank" rel="noopener">Réserver l'appel découverte offert</a>
+      <a class="menu-contact" href="tel:+33674505068">06 74 50 50 68</a>
+      <a class="menu-contact" href="mailto:contact@dwydrzynski.com">contact@dwydrzynski.com</a>
+      <p class="menu-lieu">5 avenue du Vercors, Meylan</p>
+    </div>
   </div>
-  <div class="menu-pied">
-    <a class="bouton bouton-or" href="https://glaads.com/profil-professionnel/espace-one" target="_blank" rel="noopener">Réserver l'appel découverte offert</a>
-    <a class="menu-contact" href="tel:+33674505068">06 74 50 50 68</a>
-    <a class="menu-contact" href="mailto:contact@dwydrzynski.com">contact@dwydrzynski.com</a>
-    <p class="menu-lieu">5 avenue du Vercors, Meylan</p>
+  <div class="menu-cote" aria-hidden="true">
+    <img data-photo="pampas-ciel" src="images/pampas-ciel-800.webp" alt="" class="actif">
+    <img data-photo="pampas-douce" src="images/pampas-douce-800.webp" alt="" loading="lazy">
+    <img data-photo="seance" src="images/seance-720.webp" alt="" loading="lazy" class="chaud" style="object-position:35% 60%">
+    <img data-photo="pampas-soleil" src="images/pampas-soleil-800.webp" alt="" loading="lazy">
+    <img data-photo="voilage" src="images/voilage-800.webp" alt="" loading="lazy">
+    <img data-photo="groupe" src="images/groupe-720.webp" alt="" loading="lazy" class="chaud">
+    <img data-photo="mains" src="images/mains-720.webp" alt="" loading="lazy" class="chaud">
+    <img data-photo="delphine-portrait" src="images/delphine-portrait-720.webp" alt="" loading="lazy" class="chaud">
+    <img data-photo="couverture" src="images/couverture-800.webp" alt="" loading="lazy">
+    <p><small>Vous allez vers</small><span class="menu-cote-dit">Sortir du mode alerte</span></p>
   </div>
 </div>
 
 <main id="contenu">
-<section class="scene tete-page" data-lac="0.74 0.14 -0.45 1.2 0.42 0.8" data-ton="sombre">
-  <div class="enveloppe">
+<section class="tete-page" data-teinte="creme">
+  <div class="enveloppe tete-grille">
+  <div class="tete-texte">
     <p class="surtitre">Transmissions et stages</p>
     <h1 class="titre-page">Transmettre <em>un geste précis.</em></h1>
     <p class="chapeau">Espace ONE est aussi un lieu de transmission. Je forme des praticiens et des personnes en reconversion au Micro Massage® et au toucher sensible.</p>
     <div class="reperes"><span class="repere repere-or">Instructrice agréée</span><span class="repere">En ligne et en présentiel</span><span class="repere">En individuel ou en groupe</span></div>
+    </div>
+    <figure class="tete-photo revele-photo"><img src="images/groupe-720.webp" srcset="images/groupe-720.webp 720w, images/groupe-1400.webp 1400w" sizes="(max-width: 980px) 78vw, 34vw" alt="Un groupe de stagiaires réunies autour de Delphine" data-glisse=".08" class="chaud"></figure>
   </div>
 </section>
 
-<section class="scene scene-contenu" data-lac="0.98 0 0.3 1.1 0.5 0.4" data-ton="sombre">
+<section class="bloc bloc-nuit" data-ton="sombre">
   <div class="enveloppe deux-colonnes">
     <figure class="cadre cadre-arche revele-photo">
       <img loading="lazy" src="images/transmission-720.webp" srcset="images/transmission-720.webp 720w, images/transmission-1400.webp 1400w" sizes="(max-width: 900px) 90vw, 40vw" alt="Delphine transmet le geste à une praticienne, auprès d'une personne allongée" width="1706" height="1536">
@@ -116,7 +123,7 @@
   </div>
 </section>
 
-<section class="scene scene-contenu" data-lac="0.98 0 0.3 1.1 0.5 0.4" data-ton="sombre">
+<section class="bloc bloc-nuit" data-ton="sombre">
   <div class="enveloppe">
     <p class="surtitre revele">Les modules</p>
     <h2 class="titre-section revele">Différents modules à explorer, <em>tous complémentaires.</em></h2>
@@ -154,7 +161,7 @@
   </div>
 </section>
 
-<section class="scene appel" data-lac="1 0 0.1 1.05 0.5 0.5" data-ton="sombre">
+<section class="bloc appel" data-ton="sombre">
   <div class="enveloppe" style="text-align:center">
     <p class="surtitre revele">Le premier pas</p>
     <h2 class="titre-section revele" style="margin-inline:auto">Un appel découverte, <em>gratuit, 30 minutes.</em></h2>
@@ -169,35 +176,35 @@
 
 </main>
 
-<footer class="pied" data-ton="sombre">
-  <div class="pied-haut">
-    <a class="pied-marque" href="index.html" aria-label="Accueil">
-      <span class="marque-mot"><svg class="marque-o"><use href="#o"/></svg>NE</span>
-    </a>
-    <p class="pied-devise">Retrouver son axe. <em>Revenir à soi.</em></p>
+<footer class="pied">
+  <div class="enveloppe">
+    <div class="pied-haut">
+      <a class="pied-marque" href="index.html" aria-label="Accueil">Espace <b>ONE</b></a>
+      <p class="pied-devise">Retrouver son axe. <em>Revenir à soi.</em></p>
+    </div>
+    <div class="pied-colonnes">
+      <div>
+        <h2>Venir</h2>
+        <p>Pépinière du bien-être Happylism<br>Résidence Grand Pré, 5 avenue du Vercors<br>38240 Meylan<br><span class="pale">Sur rendez-vous, et en visio</span></p>
+      </div>
+      <div>
+        <h2>Écrire, appeler</h2>
+        <p><a href="tel:+33674505068">06 74 50 50 68</a><br><a href="mailto:contact@dwydrzynski.com">contact@dwydrzynski.com</a><br><a href="https://glaads.com/profil-professionnel/espace-one" target="_blank" rel="noopener">Réserver en ligne</a></p>
+      </div>
+      <div>
+        <h2>Le site</h2>
+        <p><a href="index.html#chemins">Accompagnements</a><br><a href="seances-et-tarifs.html">Séances et tarifs</a><br><a href="transmissions.html">Stages et transmissions</a><br><a href="questions.html">Vos questions</a></p>
+      </div>
+    </div>
+    <p class="pied-avertissement">Les pratiques proposées s'inscrivent dans une démarche de bien-être et d'accompagnement. Elles ne relèvent pas d'un acte médical, paramédical ou psychothérapeutique et ne se substituent en aucun cas à un suivi, un avis ou un traitement médical.</p>
+    <p class="pied-bas"><span>Delphine Wydrzynski · Instructrice agréée LemniWave® et Micro Massage®</span><a href="mentions-legales.html">Mentions légales</a><span>Site conçu par Kazura</span></p>
   </div>
-  <div class="pied-colonnes">
-    <div>
-      <h2>Venir</h2>
-      <p>Pépinière du bien-être Happylism<br>Résidence Grand Pré, 5 avenue du Vercors<br>38240 Meylan<br><span class="pale">Sur rendez-vous, et en visio</span></p>
-    </div>
-    <div>
-      <h2>Écrire, appeler</h2>
-      <p><a href="tel:+33674505068">06 74 50 50 68</a><br><a href="mailto:contact@dwydrzynski.com">contact@dwydrzynski.com</a><br><a href="https://glaads.com/profil-professionnel/espace-one" target="_blank" rel="noopener">Réserver en ligne</a></p>
-    </div>
-    <div>
-      <h2>Le site</h2>
-      <p><a href="index.html#chemins">Accompagnements</a><br><a href="seances-et-tarifs.html">Séances et tarifs</a><br><a href="transmissions.html">Stages et transmissions</a><br><a href="questions.html">Vos questions</a></p>
-    </div>
-  </div>
-  <p class="pied-avertissement">Les pratiques proposées s'inscrivent dans une démarche de bien-être et d'accompagnement. Elles ne relèvent pas d'un acte médical, paramédical ou psychothérapeutique et ne se substituent en aucun cas à un suivi, un avis ou un traitement médical.</p>
-  <p class="pied-bas"><span>Delphine Wydrzynski · Instructrice agréée LemniWave® et Micro Massage®</span><a href="mentions-legales.html">Mentions légales</a><span>Site conçu par Kazura</span></p>
 </footer>
 
 <a class="rdv-flottant" href="https://glaads.com/profil-professionnel/espace-one" target="_blank" rel="noopener">Réserver</a>
+<div class="rideau" aria-hidden="true"><span>Espace <b>ONE</b></span></div>
 
 <script src="js/vendor/lenis.min.js"></script>
-<script src="js/lac.js?v=202611301031"></script>
-<script src="js/site.js?v=202611301031"></script>
+<script src="js/site.js?v=202611301526"></script>
 </body>
 </html>
