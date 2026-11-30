@@ -1,12 +1,14 @@
 /* Espace ONE : toute la mise en scène, autour du lac (js/lac.js).
  *
- * Chaque « scène » donne l'état du lac qu'elle veut : data-lac="jour vent pan zoom y brume".
- * Entre deux scènes, le lac passe de l'une à l'autre au défilement. Quatre scènes de l'accueil pilotent
- * le lac elles-mêmes (data-scene) : la pluie des questions, le corps, le panoramique des « plus de »,
- * l'infini de LemniWave, et l'axe de la fin.
+ * - Le seuil : à la première visite, on entre par trois respirations (maintenir, relâcher) qui calment le lac.
+ * - Chaque section donne l'état du lac qu'elle veut : data-lac="jour vent pan zoom y brume" ; entre deux sections,
+ *   le lac passe de l'un à l'autre au défilement.
+ * - Survoler un chemin ou un lien du menu montre l'état du lac de la page où il mène.
+ * - « Où en êtes-vous ? » : chaque ressenti coché fait lever le vent ; choisir une durée le fait retomber.
+ * - Entre deux pages : la page se retire, le lac glisse vers l'état de la page suivante, qui apparaît. Aucun voile.
  *
- * Le site ne lit pas le réglage « mouvements réduits » de l'appareil : sur le PC de Mathéo, Windows coupe les
- * animations et un site qui obéit y paraît figé. Version calme sur demande : ?calme=1 (retenu), ?calme=0.
+ * Le site ne lit pas le réglage « mouvements réduits » (sur le PC de Mathéo, Windows coupe les animations et un site
+ * qui obéit y paraît figé). Version calme sur demande : ?calme=1 (retenu), ?calme=0.
  */
 (function () {
   'use strict';
@@ -26,18 +28,16 @@
   var borne = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var lisse = function (x) { x = borne(x, 0, 1); return x * x * (3 - 2 * x); };
   var mel = function (a, b, k) { return a + (b - a) * k; };
+  var lire = function (txt) { var v = String(txt).trim().split(/\s+/).map(Number); return { jour: v[0], vent: v[1], pan: v[2], zoom: v[3], y: v[4], brume: v[5] }; };
   var VH = innerHeight;
-  var accueil = corps.getAttribute('data-page') === 'accueil';
 
   /* ---------------- défilement doux ---------------- */
   var lenis = null;
-  if (!CALME && window.Lenis) {
-    lenis = new window.Lenis({ lerp: 0.085, wheelMultiplier: 0.95, touchMultiplier: 1.2 });
-  }
+  if (!CALME && window.Lenis) lenis = new window.Lenis({ lerp: 0.085, wheelMultiplier: 0.95, touchMultiplier: 1.2 });
   window.oneLenis = lenis;
   var allerA = function (cible) {
-    if (lenis) lenis.scrollTo(cible, { duration: 2.2, easing: function (t) { return 1 - Math.pow(1 - t, 4); } });
-    else if (typeof cible === 'number') scrollTo(0, cible); else cible.scrollIntoView();
+    if (lenis) lenis.scrollTo(cible, { offset: -20, duration: 2, easing: function (t) { return 1 - Math.pow(1 - t, 4); } });
+    else cible.scrollIntoView({ behavior: 'smooth' });
   };
 
   /* ---------------- le lac ---------------- */
@@ -45,192 +45,121 @@
   var lacPret = false, quandPret = [];
   var lacOk = !!(window.Lac && toile && window.Lac.init(toile, {
     dossier: 'images/',
-    pret: function () { lacPret = true; quandPret.forEach(function (f) { f(); }); }
+    pret: function () { lacPret = true; quandPret.forEach(function (f) { f(); }); quandPret = []; }
   }));
   if (!lacOk) { doc.classList.add('sans-lac'); lacPret = true; }
-  var Lac = lacOk ? window.Lac : { regler: function () {}, imposer: function () {}, goutte: function () {}, dessiner: function () {}, versPhoto: function () { return [0, 0]; }, HORIZON: .6, etat: { jour: 1, vent: 0 }, temps: function () { return 0; } };
+  var Lac = lacOk ? window.Lac : { regler: function () {}, imposer: function () {}, goutte: function () {}, dessiner: function () {}, versPhoto: function () { return [0, 0]; }, HORIZON: 0.6, etat: { jour: 1, vent: 0, pan: 0, zoom: 1, y: 0.5, brume: 0 }, temps: function () { return 0; } };
+  var goutteEau = function (force) { Lac.goutte(0.3 + Math.random() * 0.4, Lac.HORIZON + 0.14 + Math.random() * 0.22, force); };
 
-  var scenes = $$('[data-lac]').map(function (el) {
-    var v = el.getAttribute('data-lac').trim().split(/\s+/).map(Number);
-    return { el: el, v: { jour: v[0], vent: v[1], pan: v[2], zoom: v[3], y: v[4], brume: v[5] }, haut: 0, bas: 0, etat: el.getAttribute('data-etat') || '' };
+  var scenes = $$('[data-lac]').filter(function (el) { return el.tagName === 'SECTION'; }).map(function (el) {
+    return { el: el, v: lire(el.getAttribute('data-lac')), haut: 0, bas: 0 };
   });
-  var tons = $$('main > section, .pied').map(function (el) { return { el: el, ton: el.getAttribute('data-ton') || (el.classList.contains('scene') ? 'sombre' : 'clair'), haut: 0, bas: 0 }; });
-
+  var tons = $$('main > section, .pied').map(function (el) { return { el: el, ton: el.getAttribute('data-ton') || 'sombre', haut: 0, bas: 0 }; });
   function mesurer() {
     VH = innerHeight;
     var sy = scrollY;
-    scenes.forEach(function (s) { var r = s.el.getBoundingClientRect(); s.haut = r.top + sy; s.bas = r.bottom + sy; });
-    tons.forEach(function (s) { var r = s.el.getBoundingClientRect(); s.haut = r.top + sy; s.bas = r.bottom + sy; });
-    epingles.forEach(function (e) { var r = e.el.getBoundingClientRect(); e.haut = r.top + sy; e.long = Math.max(1, r.height - VH); });
+    scenes.concat(tons).forEach(function (s) { var r = s.el.getBoundingClientRect(); s.haut = r.top + sy; s.bas = r.bottom + sy; });
   }
-  if (scenes.length) Lac.imposer(scenes[0].v);
 
-  // L'avancée d'une scène épinglée : 0 quand elle touche le haut de l'écran, 1 quand elle le quitte.
-  var epingles = $$('[data-scene]').map(function (el) { return { el: el, nom: el.getAttribute('data-scene'), haut: 0, long: 1 }; });
-  var avance = function (e) { return borne((scrollY - e.haut) / e.long, 0, 1); };
+  // Arrivée depuis une autre page : le lac repart de l'état où on l'a laissé.
+  var venu = null;
+  try { venu = JSON.parse(sessionStorage.getItem('one-lac') || 'null'); sessionStorage.removeItem('one-lac'); } catch (e) {}
+  if (venu) Lac.imposer(venu); else if (scenes.length) Lac.imposer(scenes[0].v);
 
-  /* ---------------- les scènes qui pilotent le lac ---------------- */
+  /* ---------------- ce que veut le lac à chaque image ---------------- */
+  var survol = null;          // un lien survolé impose l'état du lac de sa page
+  var auSeuil = false;        // pendant le seuil, c'est la respiration qui pilote
   var pilotes = {};
-  var derniereGoutte = 0;
-  var pleut = function (t, cadence, force) {
-    if (t - derniereGoutte < cadence) return;
-    derniereGoutte = t;
-    Lac.goutte(0.08 + Math.random() * 0.84, Lac.HORIZON + 0.06 + Math.random() * 0.36, force * (0.6 + Math.random() * 0.6));
-  };
 
-  // « Vous sentez-vous souvent… » : chaque question est une goutte, puis il pleut, puis la phrase qui apaise.
-  (function () {
-    var sc = $('.alerte'); if (!sc) return;
-    var items = $$('.alerte-liste li', sc), n = $('.alerte-n', sc), vu = -1;
-    pilotes.alerte = function (p, t, lac) {
-      var k = Math.floor(borne((p - 0.06) / 0.62, 0, 0.999) * 7);
-      if (p < 0.06) k = 0;
-      k = Math.min(k, 6);
-      if (k !== vu) {
-        items.forEach(function (li, i) { li.classList.toggle('la', i === k - 1); li.classList.toggle('passe', i < k - 1); });
-        if (k > vu && k > 0) { for (var g = 0; g < 3; g++) Lac.goutte(0.2 + Math.random() * 0.6, Lac.HORIZON + 0.1 + Math.random() * 0.3, 1.3); }
-        n.textContent = k; vu = k;
-      }
-      var repond = p > 0.74;
-      sc.classList.toggle('repond', repond);
-      if (!repond && p > 0.04) pleut(t, 0.42 - k * 0.05, 0.8 + k * 0.08);
-      var apaise = lisse((p - 0.74) / 0.26);
-      lac.jour = mel(0.02, 0.16, apaise); lac.vent = mel(1, 0.72, apaise); lac.pan = mel(-0.35, 0.1, p);
-      lac.zoom = mel(1.22, 1.12, p); lac.y = 0.62; lac.brume = 0.1 * apaise;
-    };
-  })();
-
-  // Le corps : les trois phrases de la tête se barrent, puis « le corps possède son propre langage ».
-  (function () {
-    var sc = $('.corps'); if (!sc) return;
-    var barres = $$('.barre', sc);
-    pilotes.corps = function (p, t, lac) {
-      barres.forEach(function (b, i) {
-        var q = lisse((p - 0.08 - i * 0.18) / 0.16);
-        b.style.setProperty('--p', q.toFixed(3));
-        b.classList.toggle('barree', q > 0.98);
-      });
-      sc.classList.toggle('parle', p > 0.66);
-      lac.jour = mel(0.2, 0.42, p); lac.vent = mel(0.7, 0.42, lisse(p)); lac.pan = mel(0.1, -0.2, p);
-      lac.zoom = 1.14; lac.y = 0.5; lac.brume = mel(0.1, 0.5, p);
-    };
-  })();
-
-  // Les « plus de » : on longe le lac, les mots défilent de côté, le vent tombe, l'aube arrive.
-  (function () {
-    var sc = $('.plus'); if (!sc) return;
-    var piste = $('.plus-piste', sc);
-    pilotes.plus = function (p, t, lac) {
-      var course = piste.scrollWidth - innerWidth * 0.5;
-      var q = lisse(p * 1.05);
-      piste.style.transform = 'translate3d(' + (-course * q).toFixed(1) + 'px,0,0)';
-      sc.classList.toggle('fini', p > 0.86);
-      lac.jour = mel(0.46, 0.76, p); lac.vent = mel(0.36, 0.12, p); lac.pan = mel(-1, 1, q);
-      lac.zoom = 1.34; lac.y = 0.56; lac.brume = mel(0.6, 0.95, p);
-    };
-  })();
-
-  // L'approche : l'infini se trace, un point le parcourt, et les ronds dans l'eau suivent la même figure.
-  (function () {
-    var sc = $('.approche'); if (!sc) return;
-    var svg = $('.infini', sc), chemin = svg && $('path', svg), point = svg && $('.infini-point', svg);
-    var L = chemin ? chemin.getTotalLength() : 0, dernier = 0;
-    pilotes.approche = function (p, t, lac) {
-      var r = sc.getBoundingClientRect();
-      var trace = lisse((VH - r.top) / (VH * 0.9));
-      if (svg) svg.style.setProperty('--p', trace.toFixed(3));
-      if (point && L) {
-        var pt = chemin.getPointAtLength(((t * 0.09) % 1) * L);
-        point.setAttribute('cx', pt.x.toFixed(1)); point.setAttribute('cy', pt.y.toFixed(1));
-      }
-      if (t - dernier > 0.45 && r.top < VH * 0.6 && r.bottom > VH * 0.4) {
-        dernier = t;
-        var a = t * 0.9, s = Math.sin(a), c = Math.cos(a), d = 1 + s * s;
-        Lac.goutte(0.5 + 0.22 * c / d, Lac.HORIZON + 0.2 + 0.14 * s * c / d, 0.7);
-      }
-    };
-  })();
-
-  // La fin : l'axe descend jusqu'au lac, le lac est un miroir.
-  (function () {
-    var sc = $('.fin'); if (!sc) return;
-    var axe = $('.fin-axe', sc);
-    pilotes.fin = function (p, t, lac) {
-      var r = sc.getBoundingClientRect();
-      var ra = axe.getBoundingClientRect(); axe.style.setProperty('--p', lisse((VH * 0.85 - ra.top) / (VH * 0.35)).toFixed(3));
-    };
-  })();
-
-  /* ---------------- l'état du lac à chaque image ---------------- */
-  var instrument = $('.instrument'), iPoint = $('.instrument-point'), iEtat = $('.instrument-etat'), etatAffiche = '';
-  var entete = $('.entete');
-  var lacVisible = true;
-
-  function lacSelonDefilement(t) {
+  function lacSelonDefilement() {
     if (!scenes.length) return;
-    var milieu = scrollY + VH * 0.5;
-    var lac = null, etat = '';
+    var milieu = scrollY + VH * 0.5, lac = null, ici = null;
     for (var i = 0; i < scenes.length; i++) {
-      var s = scenes[i];
-      if (milieu >= s.haut && milieu <= s.bas) { lac = Object.assign({}, s.v); etat = s.etat; break; }
-      var suiv = scenes[i + 1];
+      var s = scenes[i], suiv = scenes[i + 1];
+      if (milieu >= s.haut && milieu <= s.bas) { lac = Object.assign({}, s.v); ici = s; break; }
       if (suiv && milieu > s.bas && milieu < suiv.haut) {
         var k = lisse((milieu - s.bas) / (suiv.haut - s.bas));
         lac = {}; for (var c in s.v) lac[c] = mel(s.v[c], suiv.v[c], k);
-        etat = k < 0.5 ? s.etat : suiv.etat; break;
+        break;
       }
     }
-    if (!lac) { var bout = milieu < scenes[0].haut ? scenes[0] : scenes[scenes.length - 1]; lac = Object.assign({}, bout.v); etat = bout.etat; }
-    epingles.forEach(function (e) {
-      if (!pilotes[e.nom]) return;
-      var dedans = milieu >= e.haut && milieu <= e.haut + e.long + VH;
-      if (dedans) pilotes[e.nom](avance(e), t, lac);
-      else if (e.nom === 'approche' || e.nom === 'fin') pilotes[e.nom](avance(e), t, {});
-    });
+    if (!lac) { var bout = milieu < scenes[0].haut ? scenes[0] : scenes[scenes.length - 1]; lac = Object.assign({}, bout.v); }
+    if (ici) { var nom = ici.el.getAttribute('data-scene'); if (nom && pilotes[nom]) pilotes[nom](lac); }
     Lac.regler(lac);
-    if (instrument && accueil) {
-      var calme = borne(Lac.etat.jour * 0.55 + (1 - Lac.etat.vent) * 0.45, 0, 1);
-      iPoint.style.top = (calme * 100).toFixed(1) + '%';
-      iPoint.style.setProperty('--x', (calme * 100).toFixed(1) + '%');
-      if (etat && etat !== etatAffiche) { etatAffiche = etat; iEtat.textContent = etat; }
-    }
   }
 
-  /* ---------------- l'en-tête, l'instrument : clair ou sombre selon ce qu'il y a dessous ---------------- */
-  var dernierY = scrollY, tonEntete = '';
-  function selonDessous() {
-    var y = scrollY;
-    var sous = function (py) { for (var i = 0; i < tons.length; i++) if (py >= tons[i].haut && py <= tons[i].bas) return tons[i].ton; return 'sombre'; };
-    var tonH = sous(y + 40);
-    if (tonH !== tonEntete) { tonEntete = tonH; entete.classList.toggle('clair', tonH === 'clair'); }
-    entete.classList.toggle('fond', y > 60);
-    var descend = y > dernierY + 4, monte = y < dernierY - 4;
-    if (doc.classList.contains('menu-ouvert')) entete.classList.remove('cache');
-    else if (descend && y > VH * 0.6) entete.classList.add('cache');
-    else if (monte || y < VH * 0.3) entete.classList.remove('cache');
-    dernierY = y;
-    if (instrument) instrument.classList.toggle('clair', sous(y + VH * 0.5) === 'clair');
-    if (flottant) flottant.classList.toggle('visible', y > VH * 0.75 && !doc.classList.contains('menu-ouvert'));
-  }
-  var flottant = $('.rdv-flottant');
+  /* ---------------- survols : le lac montre où mène le lien ---------------- */
+  $$('a[data-lac]').forEach(function (a) {
+    var v = lire(a.getAttribute('data-lac'));
+    a.addEventListener('pointerenter', function () { survol = v; });
+    a.addEventListener('pointerleave', function () { if (survol === v) survol = null; });
+    a.addEventListener('focus', function () { survol = v; });
+    a.addEventListener('blur', function () { if (survol === v) survol = null; });
+  });
 
-  /* ---------------- les cartes qui s'empilent ---------------- */
-  var cartes = $$('.pile .carte');
-  function empiler() {
-    for (var i = 0; i < cartes.length - 1; i++) {
-      var r = cartes[i + 1].getBoundingClientRect();
-      var k = borne(1 - (r.top - VH * 0.12) / (VH * 0.8), 0, 1);
-      cartes[i].style.setProperty('--s', (1 - k * 0.06).toFixed(4));
+  /* ---------------- « Où en êtes-vous ? » ---------------- */
+  (function () {
+    var sc = $('.ecoute'); if (!sc) return;
+    var choix = $$('.ressenti', sc), durees = $$('.duree', sc), conseils = $$('.conseil', sc), coches = 0, duree = null;
+    choix.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var oui = b.getAttribute('aria-pressed') !== 'true';
+        b.setAttribute('aria-pressed', oui ? 'true' : 'false');
+        coches = choix.filter(function (c) { return c.getAttribute('aria-pressed') === 'true'; }).length;
+        sc.classList.toggle('repond', coches > 0);
+        for (var g = 0; g < (oui ? 3 : 1); g++) goutteEau(oui ? 1.3 : 0.6);
+      });
+    });
+    durees.forEach(function (b) {
+      b.addEventListener('click', function () {
+        duree = b.getAttribute('data-vers');
+        durees.forEach(function (d) { d.setAttribute('aria-pressed', d === b ? 'true' : 'false'); });
+        conseils.forEach(function (c) { c.hidden = c.getAttribute('data-pour') !== duree; });
+        Lac.goutte(0.5, Lac.HORIZON + 0.25, 1.6);
+      });
+    });
+    pilotes.ecoute = function (lac) {
+      if (duree) { lac.jour = 0.88; lac.vent = 0.05; lac.brume = 0.6; return; }
+      lac.vent = borne(0.25 + coches * 0.13, 0, 1);
+      lac.jour = borne(0.55 - coches * 0.08, 0.04, 1);
+      lac.brume = borne(0.5 - coches * 0.08, 0, 1);
+    };
+  })();
+
+  /* ---------------- les paroles ---------------- */
+  (function () {
+    var bloc = $('[data-avis]'); if (!bloc) return;
+    var paroles = $$('.parole', bloc), points = $('.avis-points', bloc), i = 0, minuteur = null;
+    paroles.forEach(function () { points.appendChild(document.createElement('i')); });
+    var pts = $$('i', points);
+    function montrer(n, goutte) {
+      i = (n + paroles.length) % paroles.length;
+      paroles.forEach(function (p, k) { p.classList.toggle('la', k === i); });
+      pts.forEach(function (p, k) { p.classList.toggle('la', k === i); });
+      if (goutte) goutteEau(1);
+      clearTimeout(minuteur);
+      minuteur = setTimeout(function () { montrer(i + 1, true); }, 9000);
     }
-  }
+    $('.avis-prec', bloc).addEventListener('click', function () { montrer(i - 1, true); });
+    $('.avis-suiv', bloc).addEventListener('click', function () { montrer(i + 1, true); });
+    montrer(0, false);
+  })();
+
+  /* ---------------- toucher l'eau ---------------- */
+  addEventListener('pointerdown', function (e) {
+    if (auSeuil || e.target.closest('a, button, input, textarea, summary, .feuille, .bloc, .pied, .menu, .entete')) return;
+    if (!e.target.closest('.scene')) return;
+    var p = Lac.versPhoto(e.clientX, e.clientY);
+    if (p[1] > Lac.HORIZON + 0.01) Lac.goutte(p[0], p[1], 1.1);
+  }, { passive: true });
 
   /* ---------------- apparitions ---------------- */
+  var lacVisible = true;
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -12% 0px' });
-    $$('.revele, .revele-photo').forEach(function (el) { io.observe(el); });
-    // le lac ne se dessine que si on le voit
+    }, { rootMargin: '0px 0px -10% 0px' });
+    $$('.revele, .revele-photo, .approche-photo').forEach(function (el) { io.observe(el); });
     var visibles = new Set();
     var io2 = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) visibles.add(e.target); else visibles.delete(e.target); });
@@ -241,164 +170,155 @@
     $$('.revele, .revele-photo').forEach(function (el) { el.classList.add('vu'); });
   }
 
-  /* ---------------- toucher l'eau ---------------- */
-  addEventListener('pointerdown', function (e) {
-    if (e.target.closest('a, button, input, textarea, summary, .feuille, .bloc, .pied, .menu, .entete, .verre, .fin-appel, .approche-titres')) return;
-    if (!e.target.closest('.scene') && !doc.classList.contains('respire')) return;
-    var p = Lac.versPhoto(e.clientX, e.clientY);
-    if (p[1] > Lac.HORIZON + 0.01) Lac.goutte(p[0], p[1], 1.1);
-  }, { passive: true });
-
-  /* ---------------- respirer avec le lac ---------------- */
-  (function () {
-    var bouton = $('.respirer'), mot = $('.souffle-mot');
-    if (!bouton) return;
-    corps.appendChild($('.souffle')); // hors de <main>, qui s'efface pendant la respiration
-    var actif = false, minuteur = null, avant = null;
-    function cycle(inspire) {
-      if (!actif) return;
-      mot.style.opacity = 0;
-      setTimeout(function () { if (!actif) return; mot.textContent = inspire ? 'Inspirez' : 'Expirez'; mot.style.opacity = 1; }, 500);
-      if (inspire) Lac.goutte(0.5, Lac.HORIZON + 0.24, 1.6);
-      minuteur = setTimeout(function () { cycle(!inspire); }, inspire ? 4000 : 6000);
-    }
-    function entrer() {
-      actif = true; avant = Object.assign({}, Lac.etat);
-      doc.classList.add('respire'); bouton.setAttribute('aria-pressed', 'true');
-      if (lenis) lenis.stop();
-      cycle(true);
-    }
-    function sortir() {
-      if (!actif) return;
-      actif = false; clearTimeout(minuteur);
-      doc.classList.remove('respire'); bouton.setAttribute('aria-pressed', 'false');
-      if (lenis) lenis.start();
-    }
-    bouton.addEventListener('click', function (e) { e.stopPropagation(); entrer(); });
-    $('.souffle').addEventListener('click', sortir);
-    addEventListener('keydown', function (e) { if (e.key === 'Escape') sortir(); });
-    addEventListener('wheel', function () { if (actif) sortir(); }, { passive: true });
-    respirerEtat = function () { return actif; };
-  })();
-  var respirerEtat = respirerEtat || function () { return false; };
-
-  /* ---------------- les paroles ---------------- */
-  (function () {
-    var bloc = $('[data-avis]'); if (!bloc) return;
-    var paroles = $$('.parole', bloc), points = $('.avis-points'), i = 0, minuteur = null;
-    paroles.forEach(function () { points.appendChild(document.createElement('i')); });
-    var pts = $$('i', points);
-    function montrer(n, goutte) {
-      i = (n + paroles.length) % paroles.length;
-      paroles.forEach(function (p, k) { p.classList.toggle('la', k === i); });
-      pts.forEach(function (p, k) { p.classList.toggle('la', k === i); });
-      if (goutte) Lac.goutte(0.35 + Math.random() * 0.3, Lac.HORIZON + 0.22, 1);
-      clearTimeout(minuteur);
-      minuteur = setTimeout(function () { montrer(i + 1, true); }, 8000);
-    }
-    $('.avis-prec').addEventListener('click', function () { montrer(i - 1, true); });
-    $('.avis-suiv').addEventListener('click', function () { montrer(i + 1, true); });
-    montrer(0, false);
-  })();
+  /* ---------------- en-tête : clair ou sombre selon ce qu'il y a dessous ---------------- */
+  var entete = $('.entete'), flottant = $('.rdv-flottant'), dernierY = scrollY, tonEntete = '';
+  function selonDessous() {
+    var y = scrollY;
+    var ton = 'sombre';
+    for (var i = 0; i < tons.length; i++) if (y + 40 >= tons[i].haut && y + 40 <= tons[i].bas) { ton = tons[i].ton; break; }
+    if (doc.classList.contains('menu-ouvert')) ton = 'sombre';
+    if (ton !== tonEntete) { tonEntete = ton; entete.classList.toggle('clair', ton === 'clair'); }
+    entete.classList.toggle('fond', y > 60 && !doc.classList.contains('menu-ouvert'));
+    if (doc.classList.contains('menu-ouvert')) entete.classList.remove('cache');
+    else if (y > dernierY + 4 && y > VH * 0.6) entete.classList.add('cache');
+    else if (y < dernierY - 4 || y < VH * 0.3) entete.classList.remove('cache');
+    dernierY = y;
+    if (flottant) flottant.classList.toggle('visible', y > VH * 0.75);
+  }
 
   /* ---------------- menu ---------------- */
   (function () {
-    var b = $('.bouton-menu'), m = $('#menu');
+    var b = $('.bouton-menu'), m = $('#menu'), mot = $('.bouton-menu-mot');
     if (!b || !m) return;
+    $$('.menu-groupe', m).forEach(function (g, gi) { $$('a', g).forEach(function (a, ai) { a.style.setProperty('--i', gi * 1.5 + ai); }); });
+    var ici = location.pathname.split('/').pop() || 'index.html';
+    $$('a', m).forEach(function (a) { if (a.getAttribute('href') === ici) a.setAttribute('aria-current', 'page'); });
     function ouvrir(oui) {
       b.setAttribute('aria-expanded', oui ? 'true' : 'false');
+      mot.textContent = oui ? 'Fermer' : 'Menu';
       doc.classList.toggle('menu-ouvert', oui);
-      if (oui) { m.hidden = false; requestAnimationFrame(function () { m.classList.add('ouvert'); }); if (lenis) lenis.stop(); }
-      else { m.classList.remove('ouvert'); setTimeout(function () { if (!m.classList.contains('ouvert')) m.hidden = true; }, 900); if (lenis) lenis.start(); }
+      if (oui) { m.hidden = false; requestAnimationFrame(function () { requestAnimationFrame(function () { m.classList.add('ouvert'); }); }); if (lenis) lenis.stop(); }
+      else { m.classList.remove('ouvert'); survol = null; setTimeout(function () { if (!m.classList.contains('ouvert')) m.hidden = true; }, 800); if (lenis) lenis.start(); }
     }
     b.addEventListener('click', function () { ouvrir(b.getAttribute('aria-expanded') !== 'true'); });
-    $$('a', m).forEach(function (a) { a.addEventListener('click', function () { ouvrir(false); }); });
-    addEventListener('keydown', function (e) { if (e.key === 'Escape') ouvrir(false); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && doc.classList.contains('menu-ouvert')) ouvrir(false); });
+    window.oneMenu = ouvrir;
   })();
 
-  /* ---------------- liens : ancres douces, voile entre deux pages ---------------- */
-  var voile = $('.voile');
+  /* ---------------- liens : ancres douces, et le lac qui glisse vers la page suivante ---------------- */
+  var lacsDesPages = {};
+  $$('#menu a[data-lac]').forEach(function (a) { lacsDesPages[a.getAttribute('href')] = lire(a.getAttribute('data-lac')); });
+  var partir = null;
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
     var href = a.getAttribute('href') || '';
     if (/^(tel:|mailto:|https?:)/.test(href)) return;
     var url = new URL(href, location.href);
-    var memePage = url.pathname === location.pathname;
-    if (url.hash && (memePage || href.charAt(0) === '#')) {
+    var fichier = url.pathname.split('/').pop() || 'index.html';
+    var memePage = url.pathname === location.pathname || (fichier === 'index.html' && /\/$/.test(location.pathname));
+    if (memePage && url.hash) {
       var cible = document.getElementById(url.hash.slice(1));
-      if (cible) { e.preventDefault(); allerA(cible); history.replaceState(null, '', url.hash); }
+      if (cible) { e.preventDefault(); if (doc.classList.contains('menu-ouvert') && window.oneMenu) window.oneMenu(false); setTimeout(function () { allerA(cible); }, 60); }
       return;
     }
     if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
     e.preventDefault();
-    try { sessionStorage.setItem('one-voile', '1'); } catch (err) {}
-    voile.classList.remove('part');
-    voile.classList.add('descend');
-    setTimeout(function () { location.href = url.href; }, 850);
+    var vers = lacsDesPages[fichier] || survol;
+    if (vers) { survol = vers; Lac.regler(vers); }
+    doc.classList.add('depart');
+    partir = function () {
+      try { sessionStorage.setItem('one-lac', JSON.stringify(Lac.etat)); } catch (err) {}
+      location.href = url.href;
+    };
+    setTimeout(function () { if (partir) partir(); }, 900);
   });
-  addEventListener('pageshow', function (e) { if (e.persisted) { voile.classList.remove('descend'); doc.classList.add('arrive'); } });
+  addEventListener('pageshow', function (e) { if (e.persisted) { doc.classList.remove('depart', 'menu-ouvert'); doc.classList.add('arrive'); survol = null; } });
 
   /* ---------------- arrivée ---------------- */
   var arrivee = function () {
     if (doc.classList.contains('arrive')) return;
     doc.classList.add('arrive');
-    if (voile.classList.contains('descend')) {
-      voile.classList.add('part');
-      setTimeout(function () { voile.style.transition = 'none'; voile.classList.remove('descend', 'part'); voile.offsetHeight; voile.style.transition = ''; }, 1100);
-    }
-    if (location.hash) { var c = document.getElementById(location.hash.slice(1)); if (c) setTimeout(function () { allerA(c); }, 400); }
+    if (location.hash) { var c = document.getElementById(location.hash.slice(1)); if (c) setTimeout(function () { allerA(c); }, 500); }
   };
 
-  var viaVoile = false;
-  try { viaVoile = sessionStorage.getItem('one-voile') === '1'; sessionStorage.removeItem('one-voile'); } catch (e) {}
-  if (viaVoile) { voile.style.transition = 'none'; voile.classList.add('descend'); voile.offsetHeight; voile.style.transition = ''; }
-
-  var chargement = $('.chargement');
-  if (!chargement || doc.classList.contains('deja-vu')) {
-    if (chargement) chargement.remove();
-    var go = function () { setTimeout(arrivee, 120); };
-    if (lacPret) go(); else { quandPret.push(go); setTimeout(arrivee, 2500); }
-  } else {
-    // Première visite : la nuit, l'horizon se trace et l'axe le traverse pendant que le lac se charge.
-    var pc = $('.chargement-pc'), motC = $('.chargement-mot'), t0 = performance.now(), avant = t0, affiche = 0, fini = false;
-    var MOTS = [[0, 'Le vent souffle'], [0.35, 'Le vent tombe'], [0.7, 'Le lac se pose'], [1, 'Bienvenue']];
-    var reel = function () { return (lacPret ? 0.7 : 0.15) + (document.fonts && document.fonts.status === 'loaded' ? 0.3 : 0); };
-    (function boucle(m) {
-      if (fini) return;
-      var cible = Math.min(reel(), (m - t0) / 2600);
-      affiche = mel(affiche, cible, 1 - Math.exp(-(m - avant) / 260)); avant = m;
-      if (cible >= 1 && affiche > 0.995) affiche = 1;
-      chargement.style.setProperty('--p', affiche.toFixed(3));
-      pc.textContent = Math.round(affiche * 100);
-      for (var i = MOTS.length - 1; i >= 0; i--) if (affiche >= MOTS[i][0]) { if (motC.textContent !== MOTS[i][1]) motC.textContent = MOTS[i][1]; break; }
-      if (affiche >= 1) {
-        fini = true;
-        try { sessionStorage.setItem('one-vu', '1'); } catch (e) {}
-        setTimeout(function () { chargement.classList.add('ouvre'); setTimeout(arrivee, 500); setTimeout(function () { chargement.remove(); }, 1800); }, 350);
-        return;
-      }
-      requestAnimationFrame(boucle);
-    })(t0);
-    setTimeout(function () { lacPret = true; }, 7000);
-  }
+  /* ---------------- le seuil : trois respirations ---------------- */
+  (function () {
+    var seuil = $('.seuil');
+    if (!seuil) { arrivee(); return; }
+    if (doc.classList.contains('deja-vu')) {
+      seuil.remove();
+      if (lacPret) setTimeout(arrivee, 80); else { quandPret.push(function () { setTimeout(arrivee, 80); }); setTimeout(arrivee, 2500); }
+      return;
+    }
+    auSeuil = true;
+    doc.classList.add('au-seuil');
+    if (lenis) lenis.stop();
+    Lac.imposer({ jour: 0, vent: 1, pan: 0, zoom: 1.1, y: 0.5, brume: 0 });
+    var rond = $('.seuil-rond', seuil), mot = $('.seuil-mot', seuil), points = $$('.seuil-compte i', seuil);
+    var ETAPES = [{ jour: 0.3, vent: 0.62, brume: 0.2 }, { jour: 0.62, vent: 0.28, brume: 0.6 }, { jour: 0.92, vent: 0.04, brume: 0.5 }];
+    var faites = 0, tient = false, debut = 0, s = 0, fini = false, avant = performance.now();
+    function presser(e) {
+      if (fini || tient) return;
+      if (e && e.preventDefault) e.preventDefault();
+      tient = true; debut = performance.now();
+      rond.classList.add('tient'); mot.textContent = 'Inspirez';
+      if (e && e.pointerId != null && rond.setPointerCapture) { try { rond.setPointerCapture(e.pointerId); } catch (err) {} }
+    }
+    function relacher() {
+      if (!tient) return;
+      tient = false; rond.classList.remove('tient');
+      var duree = performance.now() - debut;
+      if (duree < 1200) { mot.textContent = 'Plus longtemps'; return; }
+      mot.textContent = 'Expirez';
+      Lac.goutte(0.5, Lac.HORIZON + 0.22, 1.7);
+      points[faites].classList.add('fait');
+      Lac.regler(ETAPES[faites]);
+      faites++;
+      if (faites >= 3) terminer(false);
+      else setTimeout(function () { if (!tient && !fini) mot.textContent = 'Maintenez'; }, 4500);
+    }
+    function terminer(vite) {
+      fini = true;
+      Lac.regler(ETAPES[2]);
+      try { sessionStorage.setItem('one-vu', '1'); } catch (err) {}
+      setTimeout(function () { seuil.classList.add('calme'); }, vite ? 0 : 1400);
+      setTimeout(function () {
+        seuil.classList.add('fini'); doc.classList.remove('au-seuil'); auSeuil = false;
+        if (lenis) lenis.start();
+        arrivee();
+        setTimeout(function () { seuil.remove(); }, 1900);
+      }, vite ? 300 : 3600);
+    }
+    rond.addEventListener('pointerdown', presser);
+    rond.addEventListener('pointerup', relacher);
+    rond.addEventListener('pointercancel', relacher);
+    rond.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    addEventListener('keydown', function (e) { if (auSeuil && (e.code === 'Space' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); presser(); } });
+    addEventListener('keyup', function (e) { if (auSeuil && (e.code === 'Space' || e.key === 'Enter')) relacher(); });
+    $('.seuil-passer', seuil).addEventListener('click', function () { terminer(true); });
+    // l'anneau suit le souffle : il s'ouvre en 4 secondes quand on tient, se referme en 6 quand on relâche
+    (function anime(m) {
+      if (!seuil.isConnected) return;
+      var dt = Math.min(0.1, (m - avant) / 1000); avant = m;
+      s = tient ? Math.min(1, s + dt / 4) : Math.max(0, s - dt / 6);
+      rond.style.setProperty('--s', lisse(s).toFixed(3));
+      if (tient && performance.now() - debut > 6500) relacher();
+      requestAnimationFrame(anime);
+    })(avant);
+  })();
 
   /* ---------------- la boucle ---------------- */
   mesurer();
-  addEventListener('resize', function () { mesurer(); });
+  addEventListener('resize', mesurer);
   addEventListener('load', mesurer);
   setInterval(mesurer, 1500);
-
-  function image(m) {
+  (function image(m) {
     if (lenis) lenis.raf(m);
-    var t = Lac.temps();
-    if (respirerEtat()) Lac.regler({ jour: 0.9, vent: 0, brume: 0.7, zoom: 1.04, y: 0.5, pan: 0 });
-    else lacSelonDefilement(t);
+    if (!auSeuil) { if (survol) Lac.regler(survol); else lacSelonDefilement(); }
     selonDessous();
-    if (cartes.length) empiler();
-    if (lacVisible || respirerEtat() || scrollY < VH) Lac.dessiner(m);
+    if (lacVisible || auSeuil || survol || doc.classList.contains('menu-ouvert') || scrollY < VH) Lac.dessiner(m);
     requestAnimationFrame(image);
-  }
-  requestAnimationFrame(image);
+  })(performance.now());
 })();
 
 // Aperçu : le formulaire ne part pas, on le dit.
