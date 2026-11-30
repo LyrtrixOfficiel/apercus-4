@@ -909,3 +909,14 @@ a.widget:hover .w-photo.illustration img { transform: none; }
 @media (min-width: 900px) { .duo-affiche { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); } }
 .panneau.texte-long > p { max-width: 70ch; }
 .panneau.texte-long strong { font-weight: 700; }
+
+/* 25/11 : l'affiche A4 de l'initiation au psychodrame */
+.photo-carte.affiche.affiche-a4 { aspect-ratio: 1400 / 1979; background: #0b2a6b; }
+
+/* 30/11 : huit accompagnements sur l'accueil (les vendredis psy) : trois, trois, puis deux cartes plus larges */
+@media (min-width: 900px) {
+  .widgets.six.huit { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .widgets.six.huit > .widget { grid-column: span 2; }
+  .widgets.six.huit > .widget:nth-last-child(-n+2) { grid-column: span 3; }
+}
+.photo-carte.affiche.affiche-fiche { aspect-ratio: 1240 / 1754; }
