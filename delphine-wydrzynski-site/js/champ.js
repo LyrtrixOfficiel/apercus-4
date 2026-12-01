@@ -32,7 +32,7 @@
   /* Hauteur des tiges selon la position horizontale (0 à gauche, 1 à droite), en part de la hauteur du canvas. */
   var PROFILS = {
     accueil: function (x, etroit) {
-      if (etroit) return 0.11 + 0.1 * Math.sin(x * Math.PI);
+      if (etroit) return 0.15 + 0.2 * lisse(0.15, 1, x);
       var droite = lisse(0.34, 0.8, x);
       return 0.11 + 0.5 * droite - 0.06 * Math.exp(-Math.pow((x - 0.97) / 0.06, 2));
     },
@@ -53,7 +53,7 @@
     var cle = ton + dpr;
     if (cachePlumes[cle]) return cachePlumes[cle];
     var pal = PALETTES[ton], liste = [];
-    for (var v = 0; v < 9; v++) liste.push(peindrePlume(pal, hasard(911 + v * 7919), 250, dpr));
+    for (var v = 0; v < 7; v++) liste.push(peindrePlume(pal, hasard(911 + v * 7919), 250, dpr));
     cachePlumes[cle] = liste;
     return liste;
   }
@@ -128,6 +128,7 @@
     this.densite = o.densite || 1;
     this.echelle = o.echelle || 1;
     this.coupure = o.coupure || 0.74;
+    this.dprMax = o.dprMax || 0;
     this.agitation = 0;
     this.cibleAgit = 0;
     this.pointeur = { x: -9999, y: -9999, vx: 0, vy: 0, actif: false, t: 0 };
@@ -189,7 +190,7 @@
   Champ.prototype.mesurer = function () {
     var r = this.hote.getBoundingClientRect();
     this.rect = r;
-    this.dpr = Math.min(window.devicePixelRatio || 1, tactile ? 1.6 : 1.75);
+    this.dpr = Math.min(window.devicePixelRatio || 1, this.dprMax || (tactile ? 1.5 : 1.25));
     var c0 = this.calques[0].getBoundingClientRect();
     this.W = Math.max(1, Math.round(c0.width));
     this.H = Math.max(1, Math.round(c0.height));
@@ -225,7 +226,7 @@
         retard: (x / W) * 0.75 + r() * 0.25
       });
     }
-    var nH = Math.round(W / (this.etroit ? 7 : 6) * this.densite);
+    var nH = Math.round(W / (this.etroit ? 8 : 7) * this.densite);
     for (var k = 0; k < nH; k++) {
       var hx = r() * W, hz = r();
       var hh = H * (0.12 + r() * 0.2) * (0.6 + 0.4 * hz) * (this.etroit ? 0.85 : 1) * Math.min(1.35, 0.55 + this.profil(hx / W, this.etroit));
@@ -242,6 +243,12 @@
     var tout = tiges.map(function (t) { t.type = 0; return t; }).concat(herbes.map(function (h) { h.type = 1; return h; }));
     tout.sort(function (a, b) { return a.z - b.z; });
     this.tout = tout;
+    /* tout ce qui ne bouge pas est calculé une fois : couche (4 profondeurs), couleur, épaisseur */
+    var pal = this.pal;
+    tout.forEach(function (e) {
+      e.couche = Math.min(3, Math.floor(e.z * 4));
+      if (e.type) e.coul = pal.herbe.indexOf(e.c);
+    });
   };
 
   Champ.prototype.lancer = function () {
@@ -300,48 +307,91 @@
   Champ.prototype.changerEtat = function (e) { this.etat = e; this.surEtat(e); };
 
   Champ.prototype.dessiner = function () {
-    var H = this.H, W = this.W, pal = this.pal, sp = this.sprites;
-    var nC = this.calques.length;
+    var H = this.H, W = this.W, pal = this.pal, sp = this.sprites, dpr = this.dpr;
+    var nC = this.calques.length, sombre = this.ton === 'sombre';
     for (var c = 0; c < nC; c++) {
-      var g = this.ctx[c];
-      g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-      g.clearRect(0, 0, W, H);
+      var g0 = this.ctx[c];
+      g0.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g0.clearRect(0, 0, W, H);
     }
-    for (var i = 0; i < this.tout.length; i++) {
-      var e = this.tout[i];
-      var g2 = this.ctx[nC > 1 && e.z >= this.coupure ? 1 : 0];
-      var croit = CALME ? 1 : lisse(e.retard * 0.55, e.retard * 0.55 + 0.45, this.pousse);
-      if (croit <= 0) continue;
-      var brume = 0.45 + 0.55 * e.z;
-      var ang = e.a + e.penche;
-      var h = e.h * (0.25 + 0.75 * croit);
-      var bx = e.x, by = H + 6;
-      var tx = bx + Math.sin(ang) * h, ty = by - Math.cos(ang) * h;
-      if (e.type === 1) {
-        var cx = bx + Math.sin(ang * 0.35) * h * 0.45, cy = by - h * 0.62;
-        var l = e.l, col = e.c;
-        g2.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (0.5 + 0.5 * brume).toFixed(3) + ')';
-        g2.beginPath();
-        g2.moveTo(bx - l, by);
-        g2.quadraticCurveTo(cx - l * 0.55, cy, tx, ty);
-        g2.quadraticCurveTo(cx + l * 0.55, cy, bx + l, by);
-        g2.closePath();
-        g2.fill();
-        continue;
+    /* On dessine par couches de profondeur : dans chaque couche, toutes les herbes d'une même couleur
+       en un seul tracé, puis toutes les tiges en un seul trait, puis les plumets. Une vingtaine d'appels au lieu de cinq cents. */
+    var tout = this.tout, n = tout.length, i = 0, nCoul = pal.herbe.length;
+    var tc = pal.tige;
+    for (var couche = 0; couche < 4; couche++) {
+      var debutC = i;
+      while (i < n && tout[i].couche === couche) i++;
+      if (i === debutC) continue;
+      var brume = 0.45 + 0.55 * ((couche + 0.5) / 4);
+      var gC = this.ctx[nC > 1 && (couche + 0.5) / 4 >= this.coupure ? 1 : 0];
+      /* les herbes */
+      for (var k = 0; k < nCoul; k++) {
+        var col = pal.herbe[k], vide = true;
+        gC.beginPath();
+        for (var j = debutC; j < i; j++) {
+          var e = tout[j];
+          if (e.type !== 1 || e.coul !== k) continue;
+          var cr = CALME ? 1 : lisse(e.retard * 0.55, e.retard * 0.55 + 0.45, this.pousse);
+          if (cr <= 0) continue;
+          var ang = e.a + e.penche, h = e.h * (0.25 + 0.75 * cr), bx = e.x, by = H + 6;
+          var tx = bx + Math.sin(ang) * h, ty = by - Math.cos(ang) * h;
+          var cx = bx + Math.sin(ang * 0.35) * h * 0.45, cy = by - h * 0.62, l = e.l;
+          gC.moveTo(bx - l, by);
+          gC.quadraticCurveTo(cx - l * 0.55, cy, tx, ty);
+          gC.quadraticCurveTo(cx + l * 0.55, cy, bx + l, by);
+          gC.closePath();
+          vide = false;
+        }
+        if (vide) continue;
+        gC.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (0.5 + 0.5 * brume).toFixed(3) + ')';
+        gC.fill();
       }
-      var kx = bx + Math.sin(ang * 0.42) * h * 0.52, ky = by - h * 0.56;
-      var tc = pal.tige;
-      g2.strokeStyle = 'rgba(' + tc[0] + ',' + tc[1] + ',' + tc[2] + ',' + (0.35 + 0.55 * brume).toFixed(3) + ')';
-      g2.lineWidth = 0.8 + e.z * 1.5;
-      g2.beginPath(); g2.moveTo(bx, by); g2.quadraticCurveTo(kx, ky, tx, ty); g2.stroke();
-      var orient = Math.atan2(tx - kx, ky - ty);
-      var s = sprites(sp, e.p), sc = e.s * (0.35 + 0.65 * croit);
-      g2.save();
-      g2.translate(tx, ty);
-      g2.rotate(orient);
-      g2.globalAlpha = (this.ton === 'sombre' ? 0.38 : 0.55) + 0.45 * brume;
-      g2.drawImage(s.c, -s.W * sc / 2, -s.H * sc * 0.9, s.W * sc, s.H * sc);
-      g2.restore();
+      /* les tiges, d'un seul trait */
+      var plumetsC = [];
+      gC.beginPath();
+      for (var m = debutC; m < i; m++) {
+        var t = tout[m];
+        if (t.type !== 0) continue;
+        var crT = CALME ? 1 : lisse(t.retard * 0.55, t.retard * 0.55 + 0.45, this.pousse);
+        if (crT <= 0) continue;
+        var angT = t.a + t.penche, hT = t.h * (0.25 + 0.75 * crT), bxT = t.x, byT = H + 6;
+        var txT = bxT + Math.sin(angT) * hT, tyT = byT - Math.cos(angT) * hT;
+        var kx = bxT + Math.sin(angT * 0.42) * hT * 0.52, ky = byT - hT * 0.56;
+        gC.moveTo(bxT, byT); gC.quadraticCurveTo(kx, ky, txT, tyT);
+        plumetsC.push(t, txT, tyT, Math.atan2(txT - kx, ky - tyT), crT);
+      }
+      if (plumetsC.length) {
+        gC.strokeStyle = 'rgba(' + tc[0] + ',' + tc[1] + ',' + tc[2] + ',' + (0.35 + 0.55 * brume).toFixed(3) + ')';
+        gC.lineWidth = 0.8 + ((couche + 0.5) / 4) * 1.5;
+        gC.stroke();
+      }
+      /* les plumets : une image tournée, posée au bout de chaque tige */
+      gC.globalAlpha = (sombre ? 0.38 : 0.55) + 0.45 * brume;
+      for (var q = 0; q < plumetsC.length; q += 5) {
+        var tq = plumetsC[q], s = sprites(sp, tq.p), sc = tq.s * (0.35 + 0.65 * plumetsC[q + 4]);
+        var co = Math.cos(plumetsC[q + 3]), si = Math.sin(plumetsC[q + 3]);
+        gC.setTransform(dpr * co, dpr * si, -dpr * si, dpr * co, dpr * plumetsC[q + 1], dpr * plumetsC[q + 2]);
+        gC.drawImage(s.c, -s.W * sc / 2, -s.H * sc * 0.9, s.W * sc, s.H * sc);
+      }
+      gC.setTransform(dpr, 0, 0, dpr, 0, 0);
+      gC.globalAlpha = 1;
+    }
+    this.mesurerCadence();
+  };
+
+  /* Si la machine peine (moins de 40 images par seconde en moyenne), on baisse la finesse une fois, sans que ça se voie. */
+  Champ.prototype.mesurerCadence = function () {
+    if (CALME || this.allege) return;
+    var now = performance.now();
+    if (this.tCad) {
+      var d = now - this.tCad;
+      if (d < 200) { this.cad = (this.cad || 16) * 0.95 + d * 0.05; this.nCad = (this.nCad || 0) + 1; }
+    }
+    this.tCad = now;
+    if (this.nCad > 90 && this.cad > 25 && this.dpr > 1) {
+      this.allege = true;
+      this.dprMax = 1;
+      this.mesurer();
     }
   };
   function sprites(liste, k) { return liste[k % liste.length]; }

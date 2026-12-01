@@ -1,7 +1,8 @@
-/* Espace ONE · version 5 « le champ » : toute la mise en scène.
- * Le champ de pampas (champ.js) à l'accueil, au premier pas et au pied de chaque page ; les phrases qu'on touche ;
- * les panneaux qui s'ouvrent ; le toucher lent de l'approche ; les cartes qu'on lance.
- * Aucun écran d'attente : la page est là tout de suite, et on change de page en un quart de seconde.
+/* Espace ONE · version 6 « le champ » : toute la mise en scène.
+ * Un court voile à la toute première arrivée (le signe infini se dessine, puis l'écran s'ouvre en deux, comme le menu) ;
+ * le champ de pampas (champ.js) à l'accueil, au premier pas et en tête de chaque page ; la ligne du « mode alerte »
+ * qui se calme au fil du défilement ; les panneaux qui s'ouvrent ; les cartes qu'on lance.
+ * Ensuite, plus aucune attente : on change de page en un quart de seconde.
  * Ne lit jamais prefers-reduced-motion (le Windows de Mathéo le demande, le site paraîtrait figé) : ?calme=1 pour tout poser.
  */
 (function () {
@@ -80,9 +81,29 @@
     b.setAttribute('aria-label', b.getAttribute('aria-label') || t);
   });
 
+  /* ---------- Le voile de la première arrivée : court, puis il s'ouvre en deux ---------- */
+  var voile = $('.voile');
+  var apresVoile = function (fn) {
+    if (!html.classList.contains('voile-on')) fn();
+    else document.addEventListener('one-voile', fn, { once: true });
+  };
+  if (voile && html.classList.contains('voile-on')) {
+    var t0 = window.oneT0 || 0, parti = false;
+    var partir = function () {
+      if (parti) return; parti = true;
+      setTimeout(function () {
+        html.classList.add('voile-part');
+        document.dispatchEvent(new Event('one-voile'));
+        setTimeout(function () { html.classList.remove('voile-on', 'voile-part'); if (voile.parentNode) voile.parentNode.removeChild(voile); }, 1200);
+      }, Math.max(0, 1250 - (performance.now() - t0)));
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(partir);
+    window.addEventListener('load', partir);
+    setTimeout(partir, 1500);
+  } else if (voile) voile.parentNode.removeChild(voile);
+
   /* ---------- Ce qui entre : tout de suite en haut de page, au fil du défilement ensuite ---------- */
-  $$('.phrases li').forEach(function (li, k) { li.style.setProperty('--i', k); });
-  var aVoir = $$('.revele, .revele-photo, [data-lettres], .sans-besoin, .phrases');
+  var aVoir = $$('.revele, .revele-photo, [data-lettres], .sans-besoin');
   if (CALME || !('IntersectionObserver' in window)) {
     aVoir.forEach(function (el) { el.classList.add('vu'); });
   } else {
@@ -94,10 +115,12 @@
       });
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
     aVoir.forEach(function (el) { io.observe(el); });
-    requestAnimationFrame(function () {
-      aVoir.forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        if (r.top < vh && r.bottom > 0) { el.classList.add('vu'); io.unobserve(el); }
+    apresVoile(function () {
+      requestAnimationFrame(function () {
+        aVoir.forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < vh && r.bottom > 0) { el.classList.add('vu'); io.unobserve(el); }
+        });
       });
     });
   }
@@ -118,9 +141,9 @@
     };
     if (tactile) dire('Glissez le doigt dans les herbes.');
     var retour;
-    new window.OneChamp(accueil, {
-      calques: [$('.champ-fond', accueil), $('.champ-devant', accueil)],
-      profil: 'accueil', ton: 'clair', coupure: 0.7,
+    apresVoile(function () { new window.OneChamp(accueil, {
+      calques: [$('.champ-fond', accueil)],
+      profil: 'accueil', ton: 'clair',
       surEtat: function (e) {
         clearTimeout(retour);
         if (e === 'agite') dire('Tout s\'agite. Maintenant, arrêtez-vous.', 'agite');
@@ -129,10 +152,10 @@
           retour = setTimeout(function () { dire(tactile ? 'Glissez le doigt dans les herbes.' : 'Passez la main dans les herbes.'); }, 7000);
         }
       }
-    });
+    }); });
   }
   var rdvChamp = $('.champ-fin');
-  if (rdvChamp && window.OneChamp) new window.OneChamp(rdvChamp.parentElement, { calques: [rdvChamp], profil: 'soir', ton: 'sombre', densite: 0.7, echelle: 0.72 });
+  if (rdvChamp && window.OneChamp) new window.OneChamp(rdvChamp.parentElement, { calques: [rdvChamp], profil: 'soir', ton: 'sombre', densite: 0.7, echelle: 0.72, dprMax: 1 });
   $$('.tete-page').forEach(function (tete) {
     if (!window.OneChamp) return;
     var c = document.createElement('canvas');
@@ -140,7 +163,7 @@
     c.setAttribute('aria-hidden', 'true');
     tete.insertBefore(c, tete.firstChild);
     var t = tete.getAttribute('data-teinte');
-    new window.OneChamp(tete, { calques: [c], profil: 'soir', ton: (t === 'cacao' || t === 'nuit') ? 'sombre' : 'clair', densite: 0.7, echelle: 0.9 });
+    new window.OneChamp(tete, { calques: [c], profil: 'soir', ton: (t === 'cacao' || t === 'nuit') ? 'sombre' : 'clair', densite: 0.7, echelle: 0.9, dprMax: 1 });
   });
 
   /* ---------- En-tête ---------- */
@@ -273,151 +296,59 @@
     window.addEventListener('load', function () { var c = cibleDe(h); if (c) allerA(c.y, true); });
   }
 
-  /* ---------- Les phrases qu'on touche ---------- */
-  var phrases = $$('.phrases button');
-  var bilan = $('.bilan');
-  if (phrases.length && bilan) {
-    var compte = $('.bilan-compte b', bilan), texte = $('.bilan-texte', bilan), lien = $('.bilan-lien', bilan);
-    var conseils = [
-      { n: 0, t: 'Prenez votre temps. Il n\'y a pas de bonne réponse.' },
-      { n: 1, t: '<strong>Votre corps vous parle déjà.</strong> Pour commencer en douceur, Espace Initial : quatre semaines pour souffler.', a: 'chemin-initial', b: 'Voir Espace Initial' },
-      { n: 3, t: '<strong>Votre système nerveux fait de son mieux pour vous protéger.</strong> Le Parcours ONE est fait pour l\'aider à se poser.', a: 'chemin-parcours', b: 'Voir le Parcours ONE' },
-      { n: 5, t: '<strong>C\'est peut-être devenu votre normalité.</strong> Immersion ONE vous donne le temps d\'un changement profond.', a: 'chemin-immersion', b: 'Voir Immersion ONE' }
-    ];
-    var majBilan = function () {
-      var n = phrases.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).length;
-      compte.textContent = String(n);
-      compte.classList.remove('saute'); void compte.offsetWidth; compte.classList.add('saute');
-      setTimeout(function () { compte.classList.remove('saute'); }, 380);
-      var c = conseils[0];
-      conseils.forEach(function (k) { if (n >= k.n) c = k; });
-      texte.innerHTML = c.t;
-      if (c.a) {
-        lien.hidden = false;
-        lien.setAttribute('href', '#' + c.a);
-        lien.setAttribute('aria-label', c.b);
-        var r1 = $$('.r1 .r', lien), r2 = $$('.r2 .r', lien);
-        if (r1.length) {
-          var ligne = function (cl) { return '<span class="' + cl + '">' + Array.from(c.b).map(function (ch, k) { return '<span class="r" style="--i:' + k + '">' + ch + '</span>'; }).join('') + '</span>'; };
-          $('.roule', lien).innerHTML = ligne('r1') + ligne('r2');
-        } else lien.textContent = c.b;
-      } else lien.hidden = true;
+  /* ---------- Le constat : une ligne en « mode alerte » (rapide, hachée, terre cuite) qui se calme
+     en une respiration lente et dorée à mesure qu'on descend. La souris la soulève doucement. ---------- */
+  var constat = $('[data-constat]');
+  if (constat) {
+    var texteC = $('.constat-texte', constat);
+    texteC.innerHTML = texteC.innerHTML.split(/(<[^>]+>|\s+)/).map(function (m) {
+      if (!m || /^</.test(m) || /^\s+$/.test(m)) return m;
+      return '<span class="mot-lu">' + m + '</span>';
+    }).join('');
+    var motsC = $$('.mot-lu', texteC);
+    var svgC = $('.constat-onde', constat), trait = $('.onde-trait', svgC), ombre = $('.onde-ombre', svgC);
+    var C = { w: 0, h: 0, p: 0, n: -1, visible: false, px: -1, py: 0, pa: 0, calme: false, coul: '' };
+    var tailleC = function () {
+      var r = svgC.getBoundingClientRect();
+      C.w = Math.max(1, Math.round(r.width)); C.h = Math.max(1, Math.round(r.height));
+      svgC.setAttribute('viewBox', '0 0 ' + C.w + ' ' + C.h);
     };
-    phrases.forEach(function (b) {
-      b.addEventListener('click', function () {
-        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
-        majBilan();
-      });
-    });
-    /* une photo suit la souris au-dessus des phrases */
-    var suiveur = $('.suiveur');
-    if (suiveur && !tactile) {
-      var imgs = $$('img', suiveur);
-      var pos = { x: 0, y: 0, cx: 0, cy: 0, r: 0, dedans: false };
-      var liste = $('.phrases');
-      liste.addEventListener('pointermove', function (e) {
-        if (e.pointerType !== 'mouse') return;
-        pos.cx = e.clientX; pos.cy = e.clientY;
-        if (!pos.dedans) { pos.x = e.clientX; pos.y = e.clientY; }
-        pos.dedans = true;
-        var b = e.target.closest('button');
-        if (b) {
-          var p = b.getAttribute('data-photo');
-          imgs.forEach(function (im) { im.classList.toggle('actif', im.getAttribute('data-photo') === p); });
-          suiveur.classList.add('visible');
-        }
-      });
-      liste.addEventListener('pointerleave', function () { pos.dedans = false; suiveur.classList.remove('visible'); });
-      window.oneSuiveur = function () {
-        if (!pos.dedans && !suiveur.classList.contains('visible')) return;
-        var rl = liste.getBoundingClientRect();
-        if (pos.cx < rl.left || pos.cx > rl.right || pos.cy < rl.top || pos.cy > rl.bottom) { pos.dedans = false; suiveur.classList.remove('visible'); }
-        var dx = pos.cx - pos.x;
-        pos.x += dx * 0.14; pos.y += (pos.cy - pos.y) * 0.14;
-        pos.r += (borne(dx * 0.05, -9, 9) - pos.r) * 0.12;
-        suiveur.style.transform = 'translate(' + (pos.x + 34).toFixed(1) + 'px, ' + (pos.y - suiveur.offsetHeight / 2).toFixed(1) + 'px) rotate(' + pos.r.toFixed(2) + 'deg)';
-      };
-    }
-  }
-
-  /* ---------- Le toucher lent : la lumière n'apparaît que si l'on ralentit ---------- */
-  var sillage = $('[data-sillage]');
-  if (sillage) {
-    var can = $('canvas', sillage), g = can.getContext('2d');
-    var dprS = Math.min(window.devicePixelRatio || 1, 1.75), SW = 0, SH = 0;
-    var pinceau = document.createElement('canvas');
-    (function () {
-      var R = 64; pinceau.width = pinceau.height = R * 2;
-      var pg = pinceau.getContext('2d'), gr = pg.createRadialGradient(R, R, 0, R, R, R);
-      gr.addColorStop(0, 'rgba(255, 226, 170, .55)');
-      gr.addColorStop(0.35, 'rgba(232, 180, 110, .22)');
-      gr.addColorStop(1, 'rgba(200, 140, 80, 0)');
-      pg.fillStyle = gr; pg.fillRect(0, 0, R * 2, R * 2);
-    })();
-    var taille = function () {
-      var r = sillage.getBoundingClientRect();
-      SW = Math.round(r.width); SH = Math.round(r.height);
-      can.width = Math.round(SW * dprS); can.height = Math.round(SH * dprS);
-      g.setTransform(dprS, 0, 0, dprS, 0, 0);
-    };
-    taille();
-    window.addEventListener('resize', taille);
-    var S = { x: 0, y: 0, t: 0, actif: false, chaleur: 0, dernier: 0, visible: false, auto: 0, etat: 'a' };
-    var poser = function (x0, y0, x1, y1, force) {
-      var d = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.ceil(d / 5));
-      g.globalCompositeOperation = 'lighter';
-      for (var k = 0; k <= n; k++) {
-        var x = x0 + (x1 - x0) * k / n, y = y0 + (y1 - y0) * k / n, rr = 30 + 16 * force;
-        g.globalAlpha = 0.24 * force;
-        g.drawImage(pinceau, x - rr, y - rr, rr * 2, rr * 2);
+    tailleC();
+    window.addEventListener('resize', tailleC);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { C.visible = es[0].isIntersecting; }, { rootMargin: '60px 0px' }).observe(constat);
+    else C.visible = true;
+    constat.addEventListener('pointermove', function (e) {
+      var r = svgC.getBoundingClientRect();
+      C.px = e.clientX - r.left; C.py = e.clientY - r.top; C.pa = 1;
+    }, { passive: true });
+    var lisseC = function (a, b, x) { var t = borne((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+    window.oneConstat = function (now) {
+      if (!C.visible) return;
+      var r = constat.getBoundingClientRect();
+      var cible = CALME ? 1 : borne(-r.top / Math.max(1, r.height - vh), 0, 1);
+      C.p += (cible - C.p) * 0.1;
+      var n = Math.round(borne(C.p / 0.6, 0, 1) * motsC.length);
+      if (n !== C.n) { C.n = n; motsC.forEach(function (m, i) { m.classList.toggle('on', i < n); }); }
+      var calme = C.p > 0.68;
+      if (calme !== C.calme) { C.calme = calme; constat.classList.toggle('posee', calme); }
+      /* la ligne */
+      var t = now / 1000, w = C.w, h = C.h, a = 1 - lisseC(0.08, 0.82, C.p);
+      var base = h * (etroit() ? 0.88 : 0.86), A1 = h * 0.055, A2 = h * 0.04 * (0.75 + 0.25 * Math.sin(t * 0.7));
+      C.pa *= 0.97;
+      var d = '', pas = w / 200;
+      for (var i = 0; i <= 200; i++) {
+        var x = i * pas;
+        var hache = Math.sin(x * 0.09 + t * 9) * 0.45 + Math.sin(x * 0.23 - t * 13) * 0.25 + Math.sin(x * 0.051 + t * 5) * 0.35;
+        var sp = ((x + t * 260) % 190) - 95;
+        hache += Math.exp(-sp * sp / 36) * -2.2 + Math.exp(-(sp - 9) * (sp - 9) / 26) * 1.2;
+        var y = base + a * A1 * hache + (1 - a) * A2 * Math.sin(x / w * Math.PI * 2.2 - t * 0.55);
+        if (C.pa > 0.01) { var dx = x - C.px; y += (C.py - y) * 0.32 * C.pa * Math.exp(-dx * dx / 24000); }
+        d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
       }
-      g.globalAlpha = 1;
-    };
-    var etatSillage = function (e) {
-      if (S.etat === e) return;
-      S.etat = e; sillage.setAttribute('data-etat', e);
-    };
-    sillage.setAttribute('data-etat', 'a');
-    var bouge = function (cx, cy) {
-      var r = sillage.getBoundingClientRect(), x = cx - r.left, y = cy - r.top, now = performance.now();
-      if (S.actif && now - S.t < 150) {
-        var v = Math.hypot(x - S.x, y - S.y) / Math.max(8, now - S.t);
-        if (v < 0.55) {
-          var force = 1 - v / 0.55;
-          poser(S.x, S.y, x, y, 0.45 + force * 0.55);
-          S.chaleur = Math.min(1, S.chaleur + Math.hypot(x - S.x, y - S.y) * 0.0012 * (0.5 + force));
-          if (S.chaleur > 0.55) etatSillage('c');
-          else if (S.etat === 'b') etatSillage('a');
-        } else if (v > 1.1) {
-          etatSillage('b');
-        }
-      }
-      S.x = x; S.y = y; S.t = now; S.actif = true; S.dernier = now;
-    };
-    sillage.addEventListener('pointermove', function (e) { bouge(e.clientX, e.clientY); }, { passive: true });
-    sillage.addEventListener('touchmove', function (e) { var t = e.touches[0]; if (t) bouge(t.clientX, t.clientY); }, { passive: true });
-    sillage.addEventListener('pointerleave', function () { S.actif = false; });
-    sillage.addEventListener('touchend', function () { S.actif = false; }, { passive: true });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { S.visible = es[0].isIntersecting; }, { threshold: 0.2 }).observe(sillage);
-    var ax = null, ay = null;
-    window.oneSillage = function (now) {
-      if (!S.visible) return;
-      /* la lumière s'efface doucement */
-      g.globalCompositeOperation = 'destination-out';
-      g.fillStyle = 'rgba(0,0,0,0.028)';
-      g.fillRect(0, 0, SW, SH);
-      g.globalCompositeOperation = 'source-over';
-      S.chaleur = Math.max(0, S.chaleur - 0.0016);
-      sillage.classList.toggle('chaud', S.chaleur > 0.35);
-      if (S.etat === 'c' && S.chaleur < 0.2) etatSillage('a');
-      /* sans main posée, la lumière dessine seule le signe infini, lentement (LemniWave) */
-      if (now - S.dernier > 2600) {
-        S.auto += 0.011;
-        var a = Math.min(SW, SH) * 0.36, t = S.auto, d = 1 + Math.sin(t) * Math.sin(t);
-        var x = SW / 2 + a * 1.15 * Math.cos(t) / d, y = SH * 0.42 + a * Math.sin(t) * Math.cos(t) / d;
-        if (ax !== null) poser(ax, ay, x, y, 0.55);
-        ax = x; ay = y;
-      } else { ax = null; }
+      trait.setAttribute('d', d);
+      ombre.setAttribute('d', d);
+      var k = 1 - a, coul = 'rgb(' + Math.round(176 - 8 * k) + ',' + Math.round(87 + 43 * k) + ',' + Math.round(58 + 5 * k) + ')';
+      if (coul !== C.coul) { C.coul = coul; trait.style.stroke = coul; }
     };
   }
 
@@ -544,8 +475,7 @@
   function boucle(t) {
     if (lenis) lenis.raf(t);
     surDefilement();
-    if (window.oneSuiveur) window.oneSuiveur();
-    if (window.oneSillage && !CALME) window.oneSillage(t);
+    if (window.oneConstat) window.oneConstat(t);
     requestAnimationFrame(boucle);
   }
   requestAnimationFrame(boucle);

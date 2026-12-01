@@ -19,10 +19,19 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23241b16'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='20' text-anchor='middle' fill='%23d8b874'%3EO%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="polices/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="polices/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=202611302337">
-<script>(function(){var h=document.documentElement;h.classList.add('js');if(/[?&]calme=1/.test(location.search))h.classList.add('calme')})()</script>
+<link rel="stylesheet" href="css/style.css?v=202612012012">
+<script>(function(){var h=document.documentElement;h.classList.add('js');window.oneT0=performance.now();if(/[?&]calme=1/.test(location.search)){h.classList.add('calme');return}try{if(!sessionStorage.getItem('oneVu')){sessionStorage.setItem('oneVu','1');h.classList.add('voile-on')}}catch(e){}})()</script>
 </head>
 <body data-page="accueil">
+
+<div class="voile" aria-hidden="true">
+  <div class="voile-haut"></div>
+  <div class="voile-bas"></div>
+  <div class="voile-centre">
+    <svg class="voile-infini" viewBox="0 0 220 100"><path pathLength="1" d="M110 50 C 132 18, 158 8, 182 14 C 206 20, 214 44, 206 62 C 196 84, 162 88, 138 72 C 126 64, 118 57, 110 50 C 102 43, 94 36, 82 28 C 58 12, 24 16, 14 38 C 6 56, 14 80, 38 86 C 62 92, 88 82, 110 50"/></svg>
+    <p class="voile-mot"><span>Espace</span> <b>ONE</b></p>
+  </div>
+</div>
 
 <header class="entete">
   <a class="marque" href="index.html" aria-label="Espace ONE, Delphine Wydrzynski, accueil">
@@ -88,51 +97,26 @@
 <section class="accueil" id="accueil">
   <div class="accueil-ciel" aria-hidden="true"></div>
   <canvas class="champ-fond" aria-hidden="true"></canvas>
-  <figure class="accueil-elle revele-photo">
-    <img src="images/delphine-portrait-720.webp" srcset="images/delphine-portrait-720.webp 720w, images/delphine-portrait-1400.webp 1400w" sizes="(max-width: 980px) 56vw, 26vw" alt="Delphine Wydrzynski, souriante" width="1400" height="1389" fetchpriority="high">
-    <figcaption><strong>Delphine Wydrzynski</strong>Praticienne en régulation du système nerveux</figcaption>
-  </figure>
-  <canvas class="champ-devant" aria-hidden="true"></canvas>
   <div class="enveloppe accueil-texte">
     <p class="etiquette revele">Espace ONE · Meylan et en visio</p>
     <h1 class="titre-geant" data-lettres>Sortir du <em>mode alerte.</em></h1>
-    <p class="chapeau revele" style="--d:.25s">Une approche corporelle, par le toucher, pour les femmes qui ont beaucoup porté, beaucoup donné et beaucoup tenu. Séance individuelle 80 €, accompagnements de 4 semaines à 4 mois.</p>
+    <p class="chapeau revele" style="--d:.25s">Une approche corporelle, par le toucher, pour les femmes qui ont beaucoup porté, beaucoup donné et beaucoup tenu.</p>
     <div class="actions revele" style="--d:.4s">
       <a class="bouton bouton-or" href="https://glaads.com/profil-professionnel/espace-one" target="_blank" rel="noopener" data-roule>Réserver l'appel découverte offert</a>
-      <a class="bouton bouton-creux" href="#ressemble" data-roule>Où en êtes-vous ?</a>
+      <a class="bouton bouton-creux" href="#chemins" data-roule>Les accompagnements</a>
     </div>
   </div>
   <p class="champ-aide" aria-hidden="true"><span class="champ-aide-mot">Passez la main dans les herbes.</span></p>
 </section>
 
-<section class="ressemble" id="ressemble">
-  <div class="enveloppe ressemble-grille">
-    <div class="ressemble-tete">
-      <p class="etiquette revele">Où en êtes-vous ?</p>
-      <h2 class="titre-section" data-lettres>Vous sentez-vous <em>souvent…</em></h2>
-      <p class="ressemble-aide revele">Touchez les phrases qui vous ressemblent.</p>
-      <div class="bilan revele" aria-live="polite">
-        <p class="bilan-compte"><b>0</b> sur 6</p>
-        <p class="bilan-texte">Prenez votre temps. Il n'y a pas de bonne réponse.</p>
-        <a class="bouton bilan-lien" href="#chemins" hidden>Voir les accompagnements</a>
-      </div>
+<section class="constat" id="constat" data-constat>
+  <div class="constat-scene">
+    <svg class="constat-onde" aria-hidden="true" preserveAspectRatio="none"><path class="onde-ombre"></path><path class="onde-trait"></path></svg>
+    <div class="enveloppe constat-corps">
+      <p class="etiquette constat-etiquette"><span class="constat-avant">Le mode alerte</span><span class="constat-apres">Le corps qui se pose</span></p>
+      <p class="constat-texte" data-defile>Vous gérez. Vous assurez. Vous faites face. Pourtant, la fatigue s'installe, la charge mentale ne redescend jamais complètement, et à force, cela devient votre normalité.</p>
+      <p class="constat-fin">Ici, on ne vous demande pas d'en faire plus. On passe par le corps, pour qu'il puisse enfin <em>se poser.</em></p>
     </div>
-    <ul class="phrases">
-      <li><button type="button" aria-pressed="false" data-photo="couverture"><span class="phrase-texte"><em>épuisée</em>, alors que vous n'avez rien fait d'extraordinaire</span><span class="phrase-signe" aria-hidden="true"></span></button></li>
-      <li><button type="button" aria-pressed="false" data-photo="pampas-soleil"><span class="phrase-texte">en <em>alerte</em> permanente</span><span class="phrase-signe" aria-hidden="true"></span></button></li>
-      <li><button type="button" aria-pressed="false" data-photo="pampas-douce"><span class="phrase-texte"><em>incapable de ralentir</em>, même quand tout est calme</span><span class="phrase-signe" aria-hidden="true"></span></button></li>
-      <li><button type="button" aria-pressed="false" data-photo="voilage"><span class="phrase-texte">facilement <em>submergée</em> par vos émotions</span><span class="phrase-signe" aria-hidden="true"></span></button></li>
-      <li><button type="button" aria-pressed="false" data-photo="mains"><span class="phrase-texte"><em>déconnectée</em> de votre corps</span><span class="phrase-signe" aria-hidden="true"></span></button></li>
-      <li><button type="button" aria-pressed="false" data-photo="repos"><span class="phrase-texte"><em>fatiguée</em> de comprendre sans réussir à changer</span><span class="phrase-signe" aria-hidden="true"></span></button></li>
-    </ul>
-  </div>
-  <div class="suiveur" aria-hidden="true">
-    <img data-photo="couverture" src="images/couverture-800.webp" alt="" loading="lazy">
-    <img data-photo="pampas-soleil" src="images/pampas-soleil-800.webp" alt="" loading="lazy">
-    <img data-photo="pampas-douce" src="images/pampas-douce-800.webp" alt="" loading="lazy">
-    <img data-photo="voilage" src="images/voilage-800.webp" alt="" loading="lazy">
-    <img data-photo="mains" src="images/mains-720.webp" alt="" loading="lazy" style="object-position:42% 50%">
-    <img data-photo="repos" src="images/repos-800.webp" alt="" loading="lazy">
   </div>
 </section>
 
@@ -141,74 +125,69 @@
     <div class="chemins-tete">
       <div>
         <p class="etiquette revele">Les accompagnements</p>
-        <h2 class="titre-section" data-lettres>Choisissez l'endroit où vous en êtes <em>aujourd'hui.</em></h2>
+        <h2 class="titre-section" data-lettres>Trois accompagnements, selon où vous en <em>êtes.</em></h2>
       </div>
-      <p class="revele">Trois espaces, un même fil : revenir au corps, à votre rythme. Et la séance à l'unité, pour essayer. Passez sur chacun pour l'ouvrir.</p>
+      <p class="revele">Des séances individuelles avec Delphine, à Meylan ou en visio, sur quatre semaines, douze semaines ou quatre mois. Plus le chemin est long, plus le changement s'installe en profondeur.</p>
     </div>
   </div>
   <div class="panneaux">
-    <article class="panneau" id="chemin-initial" style="--teinte: 236, 222, 200">
+    <article class="panneau" id="chemin-initial" style="--teinte: 222, 204, 178">
       <img class="panneau-photo" src="images/pampas-douce-800.webp" srcset="images/pampas-douce-800.webp 800w, images/pampas-douce-1600.webp 1600w" sizes="(max-width: 980px) 100vw, 50vw" alt="" loading="lazy">
-      <div class="panneau-ferme" aria-hidden="true"><span>Espace Initial</span><small>4 semaines</small></div>
+      <div class="panneau-ferme" aria-hidden="true"><b>01</b><span>Espace Initial</span><small>4 semaines</small></div>
       <div class="panneau-ouvert">
-        <p class="panneau-verbe">Souffler</p>
+        <p class="panneau-etape"><b>01</b> Le premier pas</p>
         <h3 class="panneau-nom">Espace Initial</h3>
         <p class="panneau-pitch">Quand tout semble un peu trop. Une parenthèse pour ralentir, relâcher la pression et retrouver un peu d'espace en vous.</p>
         <div class="panneau-bas">
-          <p class="panneau-chiffres"><span>4 semaines</span><strong>450 €</strong></p>
+          <p class="panneau-chiffres"><span>4 semaines d'accompagnement</span><strong>450 €</strong></p>
           <a class="bouton bouton-blanc" href="espace-initial.html" data-roule>Découvrir</a>
         </div>
       </div>
     </article>
-    <article class="panneau ouvert" id="chemin-parcours" style="--teinte: 211, 184, 156">
-      <img class="panneau-photo" src="images/seance-720.webp" srcset="images/seance-720.webp 720w, images/seance-1400.webp 1400w" sizes="(max-width: 980px) 100vw, 50vw" alt="Delphine pendant une séance, au cabinet" loading="lazy" style="object-position:35% 50%">
-      <div class="panneau-ferme" aria-hidden="true"><span>Parcours ONE</span><small>12 semaines</small></div>
+    <article class="panneau ouvert" id="chemin-parcours" style="--teinte: 176, 142, 104">
+      <img class="panneau-photo" src="images/pampas-lumiere-800.webp" srcset="images/pampas-lumiere-800.webp 800w, images/pampas-lumiere-1600.webp 1600w" sizes="(max-width: 980px) 100vw, 50vw" alt="" loading="lazy">
+      <div class="panneau-ferme" aria-hidden="true"><b>02</b><span>Parcours ONE</span><small>12 semaines</small></div>
       <div class="panneau-ouvert">
-        <p class="panneau-verbe">Retrouver son équilibre · le cœur</p>
+        <p class="panneau-etape"><b>02</b> Le cœur de l'accompagnement</p>
         <h3 class="panneau-nom">Parcours ONE</h3>
-        <p class="panneau-pitch">Pour sortir progressivement de l'hypervigilance et retrouver davantage de stabilité et de sécurité intérieure.</p>
+        <p class="panneau-pitch">Pour sortir progressivement de l'hypervigilance et retrouver davantage de stabilité et de sécurité intérieure. Ce n'est pas une succession de séances : c'est un chemin.</p>
         <div class="panneau-bas">
-          <p class="panneau-chiffres"><span>12 semaines</span><strong>1 300 €</strong></p>
+          <p class="panneau-chiffres"><span>12 semaines d'accompagnement</span><strong>1 300 €</strong></p>
           <a class="bouton bouton-blanc" href="parcours-one.html" data-roule>Découvrir</a>
         </div>
       </div>
     </article>
-    <article class="panneau" id="chemin-immersion" style="--teinte: 91, 66, 54">
+    <article class="panneau" id="chemin-immersion" style="--teinte: 74, 54, 44">
       <img class="panneau-photo" src="images/pampas-soleil-800.webp" srcset="images/pampas-soleil-800.webp 800w, images/pampas-soleil-1600.webp 1600w" sizes="(max-width: 980px) 100vw, 50vw" alt="" loading="lazy">
-      <div class="panneau-ferme" aria-hidden="true"><span>Immersion ONE</span><small>4 mois</small></div>
+      <div class="panneau-ferme" aria-hidden="true"><b>03</b><span>Immersion ONE</span><small>4 mois</small></div>
       <div class="panneau-ouvert">
-        <p class="panneau-verbe">Transformer en profondeur</p>
+        <p class="panneau-etape"><b>03</b> En profondeur</p>
         <h3 class="panneau-nom">Immersion ONE</h3>
-        <p class="panneau-pitch">Le temps, l'espace et l'accompagnement nécessaires pour des changements plus profonds et plus durables.</p>
+        <p class="panneau-pitch">Quand la tension est installée depuis longtemps. Le temps, l'espace et l'accompagnement nécessaires pour des changements plus profonds et plus durables.</p>
         <div class="panneau-bas">
-          <p class="panneau-chiffres"><span>4 mois</span><strong>2 000 €</strong></p>
+          <p class="panneau-chiffres"><span>4 mois d'accompagnement</span><strong>2 000 €</strong></p>
           <a class="bouton bouton-blanc" href="immersion-one.html" data-roule>Découvrir</a>
         </div>
       </div>
     </article>
-    <article class="panneau" id="chemin-seance" style="--teinte: 36, 27, 22">
-      <img class="panneau-photo" src="images/voilage-800.webp" srcset="images/voilage-800.webp 800w, images/voilage-1600.webp 1600w" sizes="(max-width: 980px) 100vw, 50vw" alt="" loading="lazy">
-      <div class="panneau-ferme" aria-hidden="true"><span>Une séance</span><small>55 min</small></div>
-      <div class="panneau-ouvert">
-        <p class="panneau-verbe">Pour essayer</p>
-        <h3 class="panneau-nom">Une séance</h3>
-        <p class="panneau-pitch">Vous restez habillée, allongée, dans un espace calme. Le toucher est subtil, lent, précis. Rien à faire, rien à réussir.</p>
-        <div class="panneau-bas">
-          <p class="panneau-chiffres"><span>55 min</span><strong>80 €</strong></p>
-          <a class="bouton bouton-blanc" href="seances-et-tarifs.html" data-roule>Tous les tarifs</a>
-        </div>
-      </div>
-    </article>
+  </div>
+  <div class="enveloppe chemins-autres">
+    <a class="autre revele" href="seances-et-tarifs.html">
+      <span class="autre-titre">Envie d'essayer d'abord ?</span>
+      <span class="autre-texte">Une séance individuelle, 55 min, 80 €. Sans engagement.</span>
+      <span class="autre-fleche" aria-hidden="true">&#8594;</span>
+    </a>
+    <a class="autre revele" href="transmissions.html" style="--d:.1s">
+      <span class="autre-titre">Vous êtes praticienne ?</span>
+      <span class="autre-texte">Les stages pour apprendre LemniWave<sup>®</sup> et Micro Massage<sup>®</sup> sont sur une autre page.</span>
+      <span class="autre-fleche" aria-hidden="true">&#8594;</span>
+    </a>
   </div>
 </section>
 
 <section class="approche" id="approche" data-ton="sombre">
   <div class="enveloppe approche-grille">
-    <div class="sillage" data-sillage>
-      <img src="images/seance-nb-720.webp" srcset="images/seance-nb-720.webp 720w, images/seance-nb-1400.webp 1400w" sizes="(max-width: 980px) 92vw, 44vw" alt="Delphine pendant une séance, les mains posées sur une couverture" loading="lazy">
-      <canvas aria-hidden="true"></canvas>
-      <p class="sillage-mot" aria-hidden="true"><span class="sillage-a">Posez la main ici, et bougez <em>lentement.</em></span><span class="sillage-b">Plus lentement…</span><span class="sillage-c">Voilà. C'est ce toucher-là.</span></p>
-    </div>
+    <figure class="approche-photo revele-photo"><img src="images/mains-720.webp" srcset="images/mains-720.webp 720w, images/mains-1400.webp 1400w" sizes="(max-width: 980px) 92vw, 44vw" alt="Des mains posées sur une épaule, pendant une séance" loading="lazy" data-glisse=".08"></figure>
     <div class="approche-texte">
       <p class="etiquette revele">L'approche</p>
       <h2 class="titre-section" data-lettres>Le corps possède <em>son propre langage.</em></h2>
@@ -220,7 +199,7 @@
       </div>
       <div class="methodes revele">
         <div class="methode"><h3>En séance</h3><p>Vous restez habillée, allongée. Vous pouvez simplement vous déposer et laisser le corps répondre.</p></div>
-        <div class="methode"><h3>LemniWave<sup>®</sup> et Micro Massage<sup>®</sup></h3><p>Delphine en est instructrice agréée : elle les pratique, et elle les transmet.</p></div>
+        <div class="methode"><h3>LemniWave<sup>®</sup> et Micro Massage<sup>®</sup></h3><p>Deux méthodes douces, dont Delphine est instructrice agréée.</p></div>
       </div>
     </div>
   </div>
@@ -228,15 +207,15 @@
 
 <section class="delphine" id="delphine">
   <div class="enveloppe delphine-grille">
-    <div class="delphine-photo">
-      <figure class="cadre revele-photo"><img src="images/delphine-sourire-720.webp" srcset="images/delphine-sourire-720.webp 720w, images/delphine-sourire-1400.webp 1400w" sizes="(max-width: 980px) 86vw, 38vw" alt="Portrait de Delphine Wydrzynski, souriante" loading="lazy" data-glisse=".06"></figure>
-    </div>
+    <figure class="delphine-photo revele-photo">
+      <img src="images/delphine-pensive-720.webp" srcset="images/delphine-pensive-720.webp 720w, images/delphine-pensive-1400.webp 1400w" sizes="(max-width: 980px) 86vw, 36vw" alt="Delphine Wydrzynski, de profil" loading="lazy" data-glisse=".06">
+      <figcaption>Delphine Wydrzynski<small>Instructrice agréée LemniWave® et Micro Massage®</small></figcaption>
+    </figure>
     <div>
       <p class="etiquette revele">Qui vous accompagne</p>
-      <h2 class="delphine-nom" data-lettres>Je suis <em>Delphine.</em></h2>
-      <p class="delphine-texte" data-mots>J'ai découvert les approches somatiques à un moment où je cherchais moins de lutte et plus de paix intérieure. Je ne cherche pas à « faire ». Je crée les conditions pour que le corps retrouve sa capacité naturelle de régulation.</p>
-      <p class="delphine-titres revele">Instructrice agréée LemniWave® et Micro Massage®</p>
-      <div class="actions revele"><a class="bouton" href="a-propos.html" data-roule>Mon parcours</a></div>
+      <h2 class="titre-section delphine-phrase" data-lettres>Moins de lutte, plus de <em>paix intérieure.</em></h2>
+      <p class="delphine-texte" data-mots>J'ai découvert les approches somatiques à un moment où je cherchais exactement cela. Aujourd'hui, je ne cherche pas à « faire ». Je crée les conditions pour que le corps retrouve sa capacité naturelle de régulation.</p>
+      <div class="actions revele"><a class="bouton" href="a-propos.html" data-roule>Son parcours</a></div>
     </div>
   </div>
 </section>
@@ -307,7 +286,7 @@
 <a class="rdv-flottant" href="https://glaads.com/profil-professionnel/espace-one" target="_blank" rel="noopener">Réserver</a>
 
 <script src="js/vendor/lenis.min.js"></script>
-<script src="js/champ.js?v=202611302337"></script>
-<script src="js/site.js?v=202611302337"></script>
+<script src="js/champ.js?v=202612012012"></script>
+<script src="js/site.js?v=202612012012"></script>
 </body>
 </html>
