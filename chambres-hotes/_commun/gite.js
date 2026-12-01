@@ -52,7 +52,7 @@
   var badge = M.classement ? '<p class="badge"><b>' + (/(\d)/.test(M.classement) ? new Array(+M.classement.match(/\d/)[0] + 1).join('★') : '★') + '</b>' + e(M.classement) + '</p>' : '';
   var desc = (M.desc || []).map(function (p) { return '<p>' + e(p) + '</p>'; }).join('');
   var faits = [];
-  faits.push(CH ? '<p class="monte"><b>' + (connus ? logements.length : M.nbch || '...') + '</b><span>' + (connus ? 'chambres et logements' : M.nbch ? 'chambres, chacune la sienne' : 'chambres, à compléter') + '</span></p>' : '<p class="monte"><b>' + (M.capa ? M.capa : connus ? logements.length : '1') + '</b><span>' + (M.capa ? 'personnes, au plus' : connus ? 'gîtes à louer' : 'gîte rien que pour vous') + '</span></p>');
+  faits.push(CH ? '<p class="monte"><b>' + (connus ? logements.length : M.nbch || '...') + '</b><span>' + (connus ? 'chambres et logements' : M.nbch === 1 ? 'chambre, rien que pour vous' : M.nbch ? 'chambres, chacune la sienne' : 'chambres, à compléter') + '</span></p>' : '<p class="monte"><b>' + (M.capa ? M.capa : connus ? logements.length : '1') + '</b><span>' + (M.capa ? 'personnes, au plus' : connus ? 'gîtes à louer' : 'gîte rien que pour vous') + '</span></p>');
   faits.push('<p class="monte"><b>' + (villeP ? villeP[1] + ' km' : '...') + '</b><span>' + (villeP ? 'de ' + e(villeP[0]) + ', à vol d’oiseau' : 'de la ville la plus proche') + '</span></p>');
   faits.push('<p class="monte"><b>0 %</b><span>de commission quand on réserve ici, en direct</span></p>');
   var ruban = [genre, ville, M.dep, CH ? 'Petit-déjeuner compris' : 'Location en direct', 'Sans commission', 'Réservation en direct'].filter(Boolean);
