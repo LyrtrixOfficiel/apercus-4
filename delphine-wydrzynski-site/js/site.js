@@ -1,7 +1,8 @@
-/* Espace ONE · version 6 « le champ » : toute la mise en scène.
- * Un court voile à la toute première arrivée (le signe infini se dessine, puis l'écran s'ouvre en deux, comme le menu) ;
- * le champ de pampas (champ.js) à l'accueil, au premier pas et en tête de chaque page ; la ligne du « mode alerte »
- * qui se calme au fil du défilement ; les panneaux qui s'ouvrent ; les cartes qu'on lance.
+/* Espace ONE · version 7 « le fil qui se dénoue » : toute la mise en scène.
+ * Un court voile à la toute première arrivée (le signe infini se dessine, puis l'écran s'ouvre en deux, comme le menu).
+ * Sous l'en-tête, un fil d'or emmêlé : il se dénoue à mesure qu'on descend, et l'état affiché passe de « En alerte » à « Posée ».
+ * Le champ de pampas qu'on couche de la main ; les galets de la charge qui s'empilent mal puis trouvent leur équilibre ;
+ * une séance qu'on traverse de gauche à droite ; la règle des semaines des accompagnements ; les cartes qu'on lance.
  * Ensuite, plus aucune attente : on change de page en un quart de seconde.
  * Ne lit jamais prefers-reduced-motion (le Windows de Mathéo le demande, le site paraîtrait figé) : ?calme=1 pour tout poser.
  */
@@ -95,15 +96,15 @@
         html.classList.add('voile-part');
         document.dispatchEvent(new Event('one-voile'));
         setTimeout(function () { html.classList.remove('voile-on', 'voile-part'); if (voile.parentNode) voile.parentNode.removeChild(voile); }, 1200);
-      }, Math.max(0, 1250 - (performance.now() - t0)));
+      }, Math.max(0, 1500 - (performance.now() - t0)));
     };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(partir);
     window.addEventListener('load', partir);
-    setTimeout(partir, 1500);
+    setTimeout(partir, 1700);
   } else if (voile) voile.parentNode.removeChild(voile);
 
   /* ---------- Ce qui entre : tout de suite en haut de page, au fil du défilement ensuite ---------- */
-  var aVoir = $$('.revele, .revele-photo, [data-lettres], .sans-besoin');
+  var aVoir = $$('.revele, .revele-photo, [data-lettres], .sans-besoin, .moment, [data-durees]');
   if (CALME || !('IntersectionObserver' in window)) {
     aVoir.forEach(function (el) { el.classList.add('vu'); });
   } else {
@@ -296,61 +297,270 @@
     window.addEventListener('load', function () { var c = cibleDe(h); if (c) allerA(c.y, true); });
   }
 
-  /* ---------- Le constat : une ligne en « mode alerte » (rapide, hachée, terre cuite) qui se calme
-     en une respiration lente et dorée à mesure qu'on descend. La souris la soulève doucement. ---------- */
-  var constat = $('[data-constat]');
-  if (constat) {
-    var texteC = $('.constat-texte', constat);
-    texteC.innerHTML = texteC.innerHTML.split(/(<[^>]+>|\s+)/).map(function (m) {
+  var lisse = function (a, b, x) { var t = borne((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  var melange = function (c1, c2, k) { return 'rgb(' + c1.map(function (v, i) { return Math.round(v + (c2[i] - v) * k); }).join(',') + ')'; };
+  var souris = { x: -1e4, y: -1e4 };
+  window.addEventListener('pointermove', function (e) { souris.x = e.clientX; souris.y = e.clientY; }, { passive: true });
+
+  /* ---------- Le fil d'or sous l'en-tête, et l'état : emmêlé en haut de page, dénoué en bas ----------
+     Le fil est une trochoïde : ses boucles existent tant que leur rayon dépasse le pas. On réduit ce rayon
+     avec le défilement (et localement sous la souris) : les boucles s'ouvrent, puis il ne reste qu'une onde lente. */
+  var fil = $('.fil'), filTrait = fil && $('.fil-trait', fil), filOmbre = fil && $('.fil-ombre', fil), filNoeud = fil && $('.fil-noeud', fil);
+  var etat = $('.etat'), etatMot = $('.etat-mot'), etatLigne = etat && $('.etat-ligne path', etat);
+  var ETATS = ['En alerte', 'Tendue', 'Relâchée', 'Apaisée', 'Posée', 'Posée'];
+  var ALERTE = [176, 87, 58], OR = [168, 130, 63];
+  var parEtat = $$('[data-etat]');
+  var F = { w: 0, x0: 0, y0: 12, k: CALME ? 1 : 0, local: 0, mot: 0, coul: '' };
+  function mesurerFil() {
+    if (!fil) return;
+    var r = fil.getBoundingClientRect();
+    F.w = Math.max(10, r.width); F.x0 = r.left;
+    fil.setAttribute('viewBox', '0 0 ' + F.w.toFixed(0) + ' 44');
+    if (filNoeud) filNoeud.setAttribute('transform', 'translate(' + (F.w + 13).toFixed(1) + ' ' + F.y0 + ')');
+  }
+  mesurerFil();
+  window.addEventListener('resize', mesurerFil);
+  var docH = function () { return Math.max(1, document.documentElement.scrollHeight - vh); };
+  window.oneFil = function (now) {
+    if (!fil) return;
+    var t = now / 1000;
+    var cible = CALME ? 1 : borne(window.scrollY / docH() * 1.22, 0, 1);
+    F.k += (cible - F.k) * 0.06;
+    var T = 1 - lisse(0, 0.92, F.k);            /* 1 = emmêlé, 0 = dénoué */
+    var sx = souris.x - F.x0, proche = Math.abs(souris.y - (fil.getBoundingClientRect().top + F.y0)) < 70;
+    F.local += ((proche ? 1 : 0) - F.local) * 0.08;
+    var N = Math.max(6, Math.round(F.w / 64)), a = F.w / (Math.PI * 2 * N), pas = Math.PI * 2 / 16, U = Math.PI * 2 * N;
+    var d = '', x, y, u, b, n, relache;
+    for (u = 0; u <= U + 1e-6; u += pas) {
+      var xb = a * u;
+      n = 0.5 + 0.5 * (0.5 + 0.5 * Math.sin(xb * 0.012 + 1.1 + t * 0.05)) * (0.6 + 0.4 * Math.sin(xb * 0.0053 + 2.3 - t * 0.03));
+      relache = F.local * Math.exp(-(xb - sx) * (xb - sx) / 16000);
+      b = a * 2.7 * n * T * (1 - 0.92 * relache);
+      x = xb - b * Math.sin(u);
+      y = F.y0 + b * (1 - Math.cos(u)) * 0.58 + T * 5 * Math.sin(xb * 0.021 + t * 0.4) + (1 - T) * 3.2 * Math.sin(xb * 0.011 - t * 0.8) * (0.4 + 0.6 * Math.sin(xb * 0.002 + t * 0.2));
+      d += (d ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+    }
+    filTrait.setAttribute('d', d);
+    filOmbre.setAttribute('d', d);
+    /* l'état */
+    var i = 0;
+    if (parEtat.length) {
+      for (var e = 0; e < parEtat.length; e++) { var r = parEtat[e].getBoundingClientRect(); if (r.top < vh * 0.55) i = +parEtat[e].getAttribute('data-etat') || 0; }
+    } else i = Math.min(4, Math.floor(F.k * 4.99));
+    if (CALME) i = 4;
+    if (i !== F.mot && etatMot) {
+      F.mot = i;
+      etatMot.classList.add('change');
+      setTimeout(function () { etatMot.textContent = ETATS[F.mot]; etatMot.classList.remove('change'); }, 220);
+    }
+    var coul = melange(ALERTE, OR, lisse(0, 0.7, F.k));
+    if (coul !== F.coul && etat) { F.coul = coul; etat.style.setProperty('--c', coul); }
+    if (etatLigne) {
+      var dl = '', A = 1 - lisse(0, 0.8, F.k);
+      for (var j = 0; j <= 28; j++) {
+        var xx = j * 2, sp = ((xx + t * 46) % 34) - 17;
+        var h = A * (Math.sin(xx * 0.9 + t * 11) * 1.6 + Math.exp(-sp * sp / 2.5) * -7 + Math.exp(-(sp - 2.4) * (sp - 2.4) / 2.5) * 4);
+        dl += (j ? 'L' : 'M') + xx + ' ' + (11 + h + (1 - A) * 3.4 * Math.sin(xx / 56 * Math.PI * 2 - t * 1.1)).toFixed(1);
+      }
+      etatLigne.setAttribute('d', dl);
+    }
+  };
+
+  /* ---------- La charge : huit galets qui portent chacun une chose à tenir. Ils tombent un à un et s'empilent de travers ;
+     plus bas, ils se reposent un par un, du plus grand au plus petit, en équilibre. ---------- */
+  var charge = $('[data-charge]');
+  if (charge) {
+    var phrase = $('.charge-phrase', charge);
+    phrase.innerHTML = phrase.innerHTML.split(/(<[^>]+>|\s+)/).map(function (m) {
       if (!m || /^</.test(m) || /^\s+$/.test(m)) return m;
       return '<span class="mot-lu">' + m + '</span>';
     }).join('');
-    var motsC = $$('.mot-lu', texteC);
-    var svgC = $('.constat-onde', constat), trait = $('.onde-trait', svgC), ombre = $('.onde-ombre', svgC);
-    var C = { w: 0, h: 0, p: 0, n: -1, visible: false, px: -1, py: 0, pa: 0, calme: false, coul: '' };
-    var tailleC = function () {
-      var r = svgC.getBoundingClientRect();
-      C.w = Math.max(1, Math.round(r.width)); C.h = Math.max(1, Math.round(r.height));
-      svgC.setAttribute('viewBox', '0 0 ' + C.w + ' ' + C.h);
-    };
-    tailleC();
-    window.addEventListener('resize', tailleC);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { C.visible = es[0].isIntersecting; }, { rootMargin: '60px 0px' }).observe(constat);
-    else C.visible = true;
-    constat.addEventListener('pointermove', function (e) {
-      var r = svgC.getBoundingClientRect();
-      C.px = e.clientX - r.left; C.py = e.clientY - r.top; C.pa = 1;
-    }, { passive: true });
-    var lisseC = function (a, b, x) { var t = borne((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-    window.oneConstat = function (now) {
-      if (!C.visible) return;
-      var r = constat.getBoundingClientRect();
-      var cible = CALME ? 1 : borne(-r.top / Math.max(1, r.height - vh), 0, 1);
-      C.p += (cible - C.p) * 0.1;
-      var n = Math.round(borne(C.p / 0.6, 0, 1) * motsC.length);
-      if (n !== C.n) { C.n = n; motsC.forEach(function (m, i) { m.classList.toggle('on', i < n); }); }
-      var calme = C.p > 0.68;
-      if (calme !== C.calme) { C.calme = calme; constat.classList.toggle('posee', calme); }
-      /* la ligne */
-      var t = now / 1000, w = C.w, h = C.h, a = 1 - lisseC(0.08, 0.82, C.p);
-      var base = h * (etroit() ? 0.88 : 0.86), A1 = h * 0.055, A2 = h * 0.04 * (0.75 + 0.25 * Math.sin(t * 0.7));
-      C.pa *= 0.97;
-      var d = '', pas = w / 200;
-      for (var i = 0; i <= 200; i++) {
-        var x = i * pas;
-        var hache = Math.sin(x * 0.09 + t * 9) * 0.45 + Math.sin(x * 0.23 - t * 13) * 0.25 + Math.sin(x * 0.051 + t * 5) * 0.35;
-        var sp = ((x + t * 260) % 190) - 95;
-        hache += Math.exp(-sp * sp / 36) * -2.2 + Math.exp(-(sp - 9) * (sp - 9) / 26) * 1.2;
-        var y = base + a * A1 * hache + (1 - a) * A2 * Math.sin(x / w * Math.PI * 2.2 - t * 0.55);
-        if (C.pa > 0.01) { var dx = x - C.px; y += (C.py - y) * 0.32 * C.pa * Math.exp(-dx * dx / 24000); }
-        d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+    var motsP = $$('.mot-lu', phrase);
+    var cairn = $('.cairn', charge);
+    var PIERRES = [
+      { mot: 'Tout gérer', c: [214, 196, 172], l: 0.62, r: 0.38 },
+      { mot: 'Penser à tout', c: [104, 80, 66], l: 0.47, r: 0.42, fonce: 1 },
+      { mot: 'Assurer', c: [229, 215, 196], l: 0.56, r: 0.34 },
+      { mot: 'Faire face', c: [186, 160, 132], l: 0.4, r: 0.44 },
+      { mot: 'Tenir bon', c: [70, 56, 48], l: 0.5, r: 0.36, fonce: 1 },
+      { mot: 'Ne rien oublier', c: [222, 190, 128], l: 0.44, r: 0.38 },
+      { mot: 'Être là pour tous', c: [158, 140, 124], l: 0.38, r: 0.46 },
+      { mot: 'Encore un effort', c: [236, 226, 212], l: 0.33, r: 0.4 }
+    ];
+    var PENTE = [[0, -3], [16, 7], [-12, -9], [30, 12], [10, -6], [44, 15], [26, -10], [58, 19]];
+    var hasard = function (g) { return function () { g = (g * 16807) % 2147483647; return (g - 1) / 2147483646; }; };
+    var dessinerPierre = function (cv, w, h, pad, p, k) {
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5), R = hasard(97 + k * 131);
+      cv.width = Math.round((w + pad * 2) * dpr); cv.height = Math.round((h + pad * 2) * dpr);
+      var c = cv.getContext('2d');
+      c.setTransform(dpr, 0, 0, dpr, pad + w / 2, pad + h / 2);
+      var f1 = R() * 6, f2 = R() * 6, f3 = R() * 6;
+      var forme = function () {
+        c.beginPath();
+        for (var i = 0; i <= 72; i++) {
+          var th = i / 72 * Math.PI * 2;
+          var rr = 1 + 0.05 * Math.sin(2 * th + f1) + 0.035 * Math.sin(3 * th + f2) + 0.015 * Math.sin(5 * th + f3);
+          var x = Math.cos(th) * w / 2 * rr, y = Math.sin(th) * h / 2 * rr;
+          if (y > 0) y *= 0.86;
+          i ? c.lineTo(x, y) : c.moveTo(x, y);
+        }
+        c.closePath();
+      };
+      var base = 'rgb(' + p.c.join(',') + ')';
+      c.save(); forme();
+      c.shadowColor = 'rgba(60, 40, 28, .32)'; c.shadowBlur = 22; c.shadowOffsetY = 10;
+      c.fillStyle = base; c.fill(); c.restore();
+      c.save(); forme(); c.clip();
+      var g = c.createRadialGradient(-w * 0.18, -h * 0.42, 2, -w * 0.1, -h * 0.2, w * 0.75);
+      g.addColorStop(0, 'rgba(255, 252, 244, ' + (p.fonce ? .28 : .55) + ')'); g.addColorStop(0.55, 'rgba(255, 250, 240, 0)');
+      c.fillStyle = g; c.fillRect(-w, -h, w * 2, h * 2);
+      var g2 = c.createLinearGradient(0, -h / 2, 0, h / 2);
+      g2.addColorStop(0.45, 'rgba(40, 26, 18, 0)'); g2.addColorStop(1, 'rgba(40, 26, 18, ' + (p.fonce ? .45 : .28) + ')');
+      c.fillStyle = g2; c.fillRect(-w, -h, w * 2, h * 2);
+      for (var s2 = 0; s2 < w * h / 34; s2++) {
+        var sx2 = (R() - 0.5) * w, sy2 = (R() - 0.5) * h, cl = R() > 0.5;
+        c.fillStyle = cl ? 'rgba(255, 250, 240, ' + (0.05 + R() * 0.12) + ')' : 'rgba(40, 28, 20, ' + (0.04 + R() * 0.1) + ')';
+        c.fillRect(sx2, sy2, 0.6 + R() * 1.4, 0.6 + R() * 1.4);
       }
-      trait.setAttribute('d', d);
-      ombre.setAttribute('d', d);
-      var k = 1 - a, coul = 'rgb(' + Math.round(176 - 8 * k) + ',' + Math.round(87 + 43 * k) + ',' + Math.round(58 + 5 * k) + ')';
-      if (coul !== C.coul) { C.coul = coul; trait.style.stroke = coul; }
+      if (k % 3 === 1) {
+        c.strokeStyle = 'rgba(255, 248, 236, ' + (p.fonce ? .14 : .32) + ')'; c.lineWidth = 1.6 + R() * 2;
+        c.beginPath(); c.moveTo(-w * 0.6, -h * 0.1 + R() * h * 0.3); c.bezierCurveTo(-w * 0.2, -h * 0.3, w * 0.2, h * 0.2, w * 0.6, -h * 0.05); c.stroke();
+      }
+      c.restore();
+    };
+    var G = { p: CALME ? 1 : 0, cw: 0, ch: 0, pierres: [], posee: false, n: -1, visible: false };
+    var galets = PIERRES.map(function (p, k) {
+      var el = document.createElement('div');
+      el.className = 'galet' + (p.fonce ? ' fonce' : '');
+      el.innerHTML = '<canvas></canvas><span>' + p.mot + '</span>';
+      cairn.appendChild(el);
+      return { el: el, cv: el.firstChild, sp: el.lastChild, p: p, k: k };
+    });
+    var mesurerCairn = function () {
+      var r = cairn.getBoundingClientRect();
+      G.cw = r.width; G.ch = r.height;
+      var somme = PIERRES.reduce(function (s3, p) { return s3 + p.l * p.r * 0.84; }, 0) * G.cw;
+      var e = Math.min(1, (G.ch * 0.9) / somme, 1.15);
+      var pad = 26;
+      var yA = G.ch, yB = G.ch;
+      /* l'équilibre : du plus grand au plus petit */
+      var ordre = galets.slice().sort(function (m, n2) { return n2.p.l - m.p.l; });
+      galets.forEach(function (g3) { g3.w = g3.p.l * G.cw * e; g3.h = g3.w * g3.p.r; g3.pad = pad; });
+      galets.forEach(function (g3, k) {
+        var hh = g3.h * 0.84;
+        g3.ax = G.cw / 2 + PENTE[k][0] * e * (G.cw / 480); g3.ay = yA - hh / 2 - 4; g3.ar = PENTE[k][1];
+        yA -= hh;
+        g3.sp.style.inset = pad + 'px';
+        g3.el.style.width = (g3.w + pad * 2) + 'px'; g3.el.style.height = (g3.h + pad * 2) + 'px';
+        dessinerPierre(g3.cv, g3.w, g3.h, pad, g3.p, k);
+      });
+      ordre.forEach(function (g3, rang) {
+        var hh = g3.h * 0.84;
+        g3.bx = G.cw / 2 + (rang % 2 ? 3 : -3); g3.by = yB - hh / 2 - 4; g3.br = rang % 2 ? 1.2 : -1.4; g3.rang = rang;
+        yB -= hh;
+      });
+      G.n = -1;
+    };
+    mesurerCairn();
+    window.addEventListener('resize', mesurerCairn);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { G.visible = es[0].isIntersecting; }, { rootMargin: '80px 0px' }).observe(charge);
+    else G.visible = true;
+    var rebond = function (x) { var c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+    window.oneCharge = function () {
+      if (!G.visible && !CALME) return;
+      var r = charge.getBoundingClientRect();
+      var cible = CALME ? 1 : borne(-r.top / Math.max(1, r.height - vh), 0, 1);
+      if (Math.abs(cible - G.p) < 0.0004 && G.n >= 0) return;
+      G.p += (cible - G.p) * 0.12;
+      var n = Math.round(borne(G.p / 0.46, 0, 1) * motsP.length);
+      if (n !== G.n) { G.n = n; motsP.forEach(function (m, i) { m.classList.toggle('on', i < n); }); }
+      var posee = G.p > 0.66;
+      if (posee !== G.posee) { G.posee = posee; charge.classList.toggle('posee', posee); }
+      galets.forEach(function (g3, k) {
+        var chute = CALME ? 1 : borne((G.p - (0.02 + k * 0.05)) / 0.07, 0, 1);
+        var e1 = chute > 0 ? rebond(chute) : 0;
+        var x = g3.ax, y = g3.ay - (1 - e1) * (G.ch + 300), rot = g3.ar * (0.4 + 0.6 * chute);
+        var m = CALME ? 1 : lisse(0, 1, (G.p - (0.52 + g3.rang * 0.03)) / 0.16);
+        if (m > 0) {
+          x = x + (g3.bx - x) * m;
+          y = y + (g3.by - y) * m - Math.sin(m * Math.PI) * 46;
+          rot = rot + (g3.br - rot) * m;
+        }
+        g3.el.style.opacity = chute > 0 ? '1' : '0';
+        g3.el.style.zIndex = String(m > 0.5 ? 20 - g3.rang : k + 1);
+        g3.el.style.transform = 'translate3d(' + (x - g3.w / 2 - g3.pad).toFixed(1) + 'px,' + (y - g3.h / 2 - g3.pad).toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg)';
+      });
     };
   }
+
+  /* ---------- Une séance : la piste défile de gauche à droite pendant qu'on descend, un fil se trace le long ---------- */
+  var seance = $('.seance'), piste = $('.seance-piste'), seanceN = $('.seance-n');
+  var moments = $$('.moment');
+  var S = { dist: 0, q: -1, n: -1 };
+  var filSeance = $('.seance-fil'), filSeanceTrait = filSeance && $('.seance-fil-trait', filSeance);
+  function mesurerSeance() {
+    if (!seance || !piste) return;
+    if (etroit()) { seance.style.height = ''; piste.style.transform = ''; S.dist = 0; return; }
+    S.dist = Math.max(0, piste.offsetWidth - window.innerWidth);
+    seance.style.height = (vh + S.dist + vh * 0.15) + 'px';
+    if (filSeanceTrait) {
+      var W = piste.offsetWidth, H = piste.offsetHeight, d = '';
+      filSeance.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      var pr = piste.getBoundingClientRect(), pts = [[0, H * 0.3]];
+      moments.forEach(function (m) {
+        var ph = $('.moment-photo', m) || $('.sans-besoin p', m);
+        if (!ph) return;
+        var r2 = ph.getBoundingClientRect();
+        pts.push([r2.left - pr.left + r2.width / 2, r2.top - pr.top + r2.height * 0.36]);
+      });
+      pts.push([W, pts[pts.length - 1][1]]);
+      for (var k = 0; k < pts.length - 1; k++) {
+        var p0 = pts[Math.max(0, k - 1)], p1 = pts[k], p2 = pts[k + 1], p3 = pts[Math.min(pts.length - 1, k + 2)];
+        if (!k) d = 'M' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1);
+        d += 'C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ',' +
+          (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ',' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+      }
+      filSeanceTrait.setAttribute('d', d);
+      filSeanceTrait.setAttribute('pathLength', '1');
+      filSeanceTrait.style.strokeDasharray = '1';
+    }
+    S.q = -1;
+  }
+  if (seance) { mesurerSeance(); window.addEventListener('load', mesurerSeance); }
+  window.oneSeance = function () {
+    if (!seance || !S.dist) return;
+    var r = seance.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > vh) return;
+    var q = CALME ? 0 : borne(-r.top / S.dist, 0, 1);
+    if (q === S.q) return;
+    S.q = q;
+    var x = -q * S.dist;
+    piste.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+    if (filSeanceTrait) filSeanceTrait.style.strokeDashoffset = String(1 - Math.min(1, (q * S.dist + window.innerWidth * 0.75) / piste.offsetWidth));
+    var n = 0, mieux = 1e9;
+    moments.forEach(function (m, k) {
+      if (k > 4) return;
+      var c = m.offsetLeft + m.offsetWidth / 2 + x - window.innerWidth / 2;
+      if (Math.abs(c) < mieux) { mieux = Math.abs(c); n = k; }
+    });
+    if (n !== S.n && seanceN) { S.n = n; seanceN.textContent = '0' + (n + 1); }
+  };
+
+  /* ---------- Les accompagnements : une règle de 17 semaines ; chaque galet plein est une semaine ---------- */
+  var durees = $$('.duree');
+  var dureesPhoto = $('.durees-photo'), dureesDit = $('.durees-dit');
+  durees.forEach(function (d) {
+    var n = +d.getAttribute('data-semaines') || 1, regle = $('.duree-regle', d), h = '';
+    for (var k = 0; k < 17; k++) h += '<i class="' + (k < n ? 'plein' : '') + '" style="--k:' + k + ';--r:' + (((k * 53) % 23) - 11) + 'deg"></i>';
+    regle.innerHTML = h;
+    var montrer = function () {
+      durees.forEach(function (e2) { e2.classList.toggle('actif', e2 === d); });
+      if (dureesPhoto) $$('img', dureesPhoto).forEach(function (im) { im.classList.toggle('actif', im.getAttribute('data-photo') === d.getAttribute('data-photo')); });
+      if (dureesDit) dureesDit.textContent = d.getAttribute('data-dit') || '';
+    };
+    d.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') montrer(); });
+    d.addEventListener('focus', montrer);
+  });
 
   /* ---------- Les témoignages : un paquet de cartes qu'on lance ---------- */
   var paquet = $('[data-paquet]');
@@ -447,8 +657,6 @@
     if (entete) {
       entete.classList.toggle('plein', y > 30 && !menuOuvert);
       entete.classList.toggle('sur-sombre', sousEntete && !menuOuvert);
-      if (!menuOuvert && dernierY >= 0) entete.classList.toggle('cache', y > 500 && y > dernierY + 2);
-      if (y < dernierY - 2 || y < 500) entete.classList.remove('cache');
     }
     if (flottant) flottant.classList.toggle('cache', y < vh * 0.6 || fin < vh || (rr && rr.top < vh * 0.8 && rr.bottom > 0));
     dernierY = y;
@@ -475,11 +683,13 @@
   function boucle(t) {
     if (lenis) lenis.raf(t);
     surDefilement();
-    if (window.oneConstat) window.oneConstat(t);
+    if (window.oneFil) window.oneFil(t);
+    if (window.oneCharge) window.oneCharge();
+    if (window.oneSeance) window.oneSeance();
     requestAnimationFrame(boucle);
   }
   requestAnimationFrame(boucle);
-  window.addEventListener('resize', function () { vh = window.innerHeight; dernierY = -1; });
+  window.addEventListener('resize', function () { vh = window.innerHeight; dernierY = -1; mesurerSeance(); });
 
   /* ---------- Formulaire de l'aperçu ---------- */
   $$('form[data-apercu]').forEach(function (f) {

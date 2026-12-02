@@ -19,7 +19,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23241b16'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='20' text-anchor='middle' fill='%23d8b874'%3EO%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="polices/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="polices/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=202612012012">
+<link rel="stylesheet" href="css/style.css?v=202612020235">
 <script>(function(){var h=document.documentElement;h.classList.add('js');window.oneT0=performance.now();if(/[?&]calme=1/.test(location.search)){h.classList.add('calme');return}try{if(!sessionStorage.getItem('oneVu')){sessionStorage.setItem('oneVu','1');h.classList.add('voile-on')}}catch(e){}})()</script>
 </head>
 <body data-page="contact">
@@ -32,12 +32,15 @@
     <p class="voile-mot"><span>Espace</span> <b>ONE</b></p>
   </div>
 </div>
+<script>(function(){var h=document.documentElement;if(!h.classList.contains('voile-on'))return;var p=document.querySelector('.voile-infini path');if(!p)return;p.style.animation='none';p.style.strokeDasharray='none';p.style.strokeDashoffset='0';var N=200,A=92,t0=performance.now();function pt(t,m){var s=Math.sin(t),c=Math.cos(t),d=1+s*s,b=(1-m)*30;return[110+A*c/d+b*Math.sin(7*t+.5)*Math.cos(3*t),50+A*s*c/d*1.15+b*Math.cos(9*t+1)*Math.sin(2*t)]}function f(now){var e=(now-t0)/1000,m=Math.min(1,Math.max(0,(e-.4)/.75)),n=Math.max(2,Math.round(N*Math.min(1,e/.55))),d='',i,q;m=m*m*(3-2*m);for(i=0;i<=n;i++){q=pt(i/N*Math.PI*2,m);d+=(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}p.setAttribute('d',d);p.style.stroke='rgb('+Math.round(176-8*m)+','+Math.round(87+43*m)+','+Math.round(58+5*m)+')';if(e<1.25&&document.contains(p))requestAnimationFrame(f)}requestAnimationFrame(f)})()</script>
 
 <header class="entete">
   <a class="marque" href="index.html" aria-label="Espace ONE, Delphine Wydrzynski, accueil">
     <span class="marque-mot">Espace <b>ONE</b></span>
     <span class="marque-sous">Delphine Wydrzynski</span>
   </a>
+  <p class="etat" aria-hidden="true"><svg class="etat-ligne" viewBox="0 0 56 22"><path></path></svg><span class="etat-mots"><small>Votre état</small><b class="etat-mot">En alerte</b></span></p>
+  <svg class="fil" aria-hidden="true"><path class="fil-ombre"></path><path class="fil-trait"></path><g class="fil-noeud"><path d="M0 0 C 5 -7, 12 -7, 12 0 C 12 7, 5 7, 0 0 C -5 -7, -12 -7, -12 0 C -12 7, -5 7, 0 0"></path></g></svg>
   <nav class="nav" aria-label="Pages principales">
     <a href="index.html#chemins" data-nav="espaces">Accompagnements</a>
     <a href="seances-et-tarifs.html" data-nav="tarifs">Séances et tarifs</a>
@@ -170,7 +173,7 @@
 <a class="rdv-flottant" href="https://glaads.com/profil-professionnel/espace-one" target="_blank" rel="noopener">Réserver</a>
 
 <script src="js/vendor/lenis.min.js"></script>
-<script src="js/champ.js?v=202612012012"></script>
-<script src="js/site.js?v=202612012012"></script>
+<script src="js/champ.js?v=202612020235"></script>
+<script src="js/site.js?v=202612020235"></script>
 </body>
 </html>
