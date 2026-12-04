@@ -1,4 +1,4 @@
-/* Espace ONE, version 9 « le fil d'or ». Défilement doux, apparitions au défilement, lignes qui s'allument à la lecture,
+/* Espace ONE, version 11. Défilement doux, apparitions au défilement, lignes qui s'allument à la lecture,
  * le fil d'or de l'infini dans « Une séance, concrètement », les témoignages, le menu qui s'ouvre par le haut et
  * par le bas, les questions qui s'ouvrent en douceur, un fondu court d'une page à l'autre, le rond pour remonter.
  * On ne lit jamais le réglage « mouvements réduits » de Windows : ?calme=1 pose tout, sur demande. */
@@ -72,6 +72,7 @@
     fil.setAttribute('viewBox', '0 0 ' + W + ' ' + Hs);
     var etroit = W < 900;
     var pts = [];
+    if (etroit) { tracerEtroit(R, W); return; }
     var tete = $('.seance-tete', seance).getBoundingClientRect();
     pts.push([etroit ? 9 : W * 0.5, tete.bottom - R.top + 30]);
     $$('[data-moment]', seance).forEach(function (m) {
@@ -91,6 +92,37 @@
       var p = pts[i - 1], q = pts[i], my = (q[1] - p[1]) * 0.5;
       d += 'C' + p[0].toFixed(1) + ' ' + (p[1] + my).toFixed(1) + ',' + q[0].toFixed(1) + ' ' + (q[1] - my).toFixed(1) + ',' + q[0].toFixed(1) + ' ' + q[1].toFixed(1);
       if (i < pts.length - 1 && q[2] > 8) d += infini(q[0], q[1], q[2]);
+    }
+    trait.setAttribute('d', d);
+    fond.setAttribute('d', d);
+    longueur = trait.getTotalLength();
+    trait.style.strokeDasharray = longueur + ' ' + longueur;
+    avancerFil();
+  }
+  // au téléphone : les photos alternent à gauche et à droite ; le fil noue l'infini dans l'espace libre à côté de
+  // chaque photo, longe le bord de l'écran à côté du texte, puis traverse entre deux moments
+  function tracerEtroit(R, W) {
+    var marge = 9, pad = 20;
+    var tete = $('.seance-tete', seance).getBoundingClientRect();
+    var p = [[W * 0.5, tete.bottom - R.top + 26, 0]];
+    $$('[data-moment]', seance).forEach(function (m) {
+      var c = $('.cadre', m).getBoundingClientRect(), t = $('.moment-texte', m).getBoundingClientRect();
+      var aGauche = (c.left - R.left) < (R.right - c.right);
+      var libreA = aGauche ? c.right - R.left : pad, libreB = aGauche ? W - pad : c.left - R.left;
+      var xk = (libreA + libreB) / 2, r = Math.max(0, Math.min(17, (libreB - libreA - 16) / 3.4));
+      var bord = aGauche ? W - marge : marge;
+      p.push([xk, c.top - R.top + 6, 0]);
+      p.push([xk, c.top - R.top + c.height * 0.5, r]);
+      p.push([bord, c.bottom - R.top, 0]);
+      p.push([bord, t.bottom - R.top + 6, 0]);
+    });
+    var fin = $('.sans-besoin', seance).getBoundingClientRect();
+    p.push([W * 0.5, fin.top - R.top - 26, 0]);
+    var d = 'M' + p[0][0].toFixed(1) + ' ' + p[0][1].toFixed(1);
+    for (var i = 1; i < p.length; i++) {
+      var a = p[i - 1], q = p[i], my = (q[1] - a[1]) * 0.5;
+      d += 'C' + a[0].toFixed(1) + ' ' + (a[1] + my).toFixed(1) + ',' + q[0].toFixed(1) + ' ' + (q[1] - my).toFixed(1) + ',' + q[0].toFixed(1) + ' ' + q[1].toFixed(1);
+      if (q[2] > 6) d += infini(q[0], q[1], q[2]);
     }
     trait.setAttribute('d', d);
     fond.setAttribute('d', d);
@@ -143,8 +175,30 @@
     }
     dernierY = y;
   }
+  /* ---------- Les photos glissent doucement dans leur cadre au défilement ---------- */
+  var photos = [];
+  if (!calme && 'IntersectionObserver' in window) {
+    var iop = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var k = photos.indexOf(e.target);
+        if (e.isIntersecting && k < 0) photos.push(e.target);
+        else if (!e.isIntersecting && k >= 0) photos = photos.filter(function (x) { return x !== e.target; });
+      });
+    }, { rootMargin: '80px 0px' });
+    $$('.cadre > img').forEach(function (im) { iop.observe(im); });
+  }
+  function glisser() {
+    var H = window.innerHeight;
+    for (var i = 0; i < photos.length; i++) {
+      var c = photos[i].parentNode.getBoundingClientRect();
+      var p = (c.top + c.height / 2 - H / 2) / (H / 2 + c.height / 2);
+      p = Math.max(-1, Math.min(1, p));
+      photos[i].style.translate = '0 ' + (-p * c.height * 0.042).toFixed(1) + 'px';
+    }
+  }
   function chaqueImage() {
     allumer();
+    if (photos.length) glisser();
     if (filVisible) avancerFil();
     requestAnimationFrame(chaqueImage);
   }
@@ -219,10 +273,13 @@
       if (dit) dit.textContent = ici.dataset.dit;
     }
     $$('.menu-groupe a', menu).forEach(function (a) {
-      a.addEventListener('pointerenter', function () {
+      var montrer = function () {
         $$('.menu-cote img', menu).forEach(function (im) { im.classList.toggle('actif', im.dataset.photo === a.dataset.photo); });
         if (dit) dit.textContent = a.dataset.dit;
-      });
+      };
+      a.addEventListener('pointerenter', montrer);
+      a.addEventListener('pointerdown', montrer);
+      a.addEventListener('focus', montrer);
     });
   }
   function ouvrirMenu() {

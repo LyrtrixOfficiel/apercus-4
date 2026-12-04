@@ -22,7 +22,7 @@
 <link rel="preload" href="polices/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="images/papier.webp" as="image">
 <link rel="preload" href="images/velours.webp" as="image">
-<link rel="stylesheet" href="css/style.css?v=202612041614">
+<link rel="stylesheet" href="css/style.css?v=202612041734">
 <script>(function(){var h=document.documentElement;h.classList.add('js');if(/[?&]calme=1/.test(location.search))h.classList.add('calme');else{try{if(sessionStorage.getItem('voile')){h.classList.add('arrive');sessionStorage.removeItem('voile')}}catch(e){}}setTimeout(function(){h.classList.add('secours')},2500)})()</script>
 </head>
 <body data-page="merci">
@@ -49,7 +49,7 @@
 
 <div class="menu" id="menu" hidden>
   <div class="menu-fond"></div>
-  <div class="menu-corps">
+  <div class="menu-corps" data-lenis-prevent>
     <div class="menu-groupes">
       <nav class="menu-groupe" aria-label="Être accompagnée">
         <p class="menu-titre">Être accompagnée</p>
@@ -91,6 +91,7 @@
     <img data-photo="pampas-pose" src="images/pampas-pose-800.webp" alt="" loading="lazy">
     <p><small>Vous allez vers</small><span class="menu-cote-dit">Sortir du mode alerte</span></p>
   </div>
+  <svg class="menu-fil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 96C35 74 70 104 100 88"/></svg>
 </div>
 
 <main id="contenu">
@@ -137,7 +138,7 @@
 <script src="js/vendor/lenis.min.js"></script>
 <button class="haut" type="button" aria-label="Remonter en haut de la page"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="anneau-fond" cx="26" cy="26" r="24"/><circle class="anneau" cx="26" cy="26" r="24" pathLength="1"/></svg><span aria-hidden="true">&#8593;</span></button>
 
-<script src="js/fil.js?v=202612041614"></script>
-<script src="js/site.js?v=202612041614"></script>
+<script src="js/fil.js?v=202612041734"></script>
+<script src="js/site.js?v=202612041734"></script>
 </body>
 </html>
