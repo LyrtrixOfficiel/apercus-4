@@ -49,7 +49,6 @@ button { font: inherit; color: inherit; }
   display: inline-flex; align-items: center; gap: 14px;
   font: 600 12px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--or);
 }
-.surtitre::before { content: ""; width: 34px; height: 1px; background: currentColor; opacity: .7; }
 .clair .surtitre { color: var(--or-sombre); }
 h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.04; letter-spacing: -.01em; margin: 0; }
 h2 { font-size: clamp(40px, 5.6vw, 84px); }
@@ -155,10 +154,6 @@ p { margin: 0 0 1em; }
 .clair .fond { opacity: .16; mix-blend-mode: multiply; }
 .clair .voile { background: radial-gradient(90% 70% at 20% 10%, rgba(255, 255, 255, .7), transparent 70%); }
 .photo-fond .voile { background: linear-gradient(180deg, rgba(13, 13, 14, .78), rgba(13, 13, 14, .45) 40%, rgba(13, 13, 14, .85)); }
-/* reflet qui suit la souris sur le granit poli */
-.reflet { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .8s;
-  background: radial-gradient(520px circle at var(--rx, 50%) var(--ry, 50%), rgba(226, 199, 143, .10), transparent 60%); }
-.scene:hover .reflet { opacity: 1; }
 .filet-or { height: 1px; background: linear-gradient(90deg, transparent, var(--or) 20%, var(--or) 80%, transparent); opacity: .45; border: 0; margin: 0; }
 
 /* ---------- Titres gravés ---------- */
@@ -194,8 +189,15 @@ p { margin: 0 0 1em; }
 
 /* ---------- Accueil : la plaque de granit ---------- */
 .plaque { position: relative; height: 100svh; min-height: 620px; background: var(--nuit); overflow: hidden; }
-.plaque canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.plaque .sans-gl { position: absolute; inset: 0; display: none; place-items: center; text-align: center; background: url(../img/u/granit-etoile-p.jpg) center / cover; }
+.plaque canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.8s ease; }
+.plaque.gl-pret canvas { opacity: 1; }
+/* pendant que la pierre se prépare : une étincelle d'or qui respire, à l'endroit où la gravure commencera */
+.plaque::after { content: ""; position: absolute; left: 50%; top: 42%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; z-index: 1;
+  background: #ffe2a8; box-shadow: 0 0 18px 6px rgba(255, 196, 110, .55), 0 0 60px 20px rgba(255, 170, 80, .18);
+  animation: souffle 1.6s ease-in-out infinite; transition: opacity .8s; }
+.plaque.gl-pret::after, .plaque.repli::after { opacity: 0; animation: none; }
+@keyframes souffle { 0%, 100% { transform: scale(.7); opacity: .55; } 50% { transform: scale(1.25); opacity: 1; } }
+.plaque .sans-gl { position: absolute; inset: 0; display: none; background: #070708 url(../img/accueil-repli.jpg) center 35% / cover no-repeat; }
 .plaque.repli canvas { display: none; }
 .plaque.repli .sans-gl { display: grid; }
 .plaque .sans-gl span { font: 500 clamp(54px, 9vw, 140px)/1 var(--serif); letter-spacing: .06em; text-transform: uppercase; color: var(--or); text-shadow: 0 -1px 0 rgba(0, 0, 0, .8), 0 1px 0 rgba(255, 255, 255, .15); }
@@ -256,10 +258,11 @@ p { margin: 0 0 1em; }
 /* esquisse (accueil) */
 .esquisse-appel { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
 .mini-composeur { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
-.mini-composeur svg { width: 100%; height: 100%; overflow: visible; }
-.mini-composeur .formes { position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); display: flex; gap: 8px; }
-.mini-composeur .formes button { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--or); background: transparent; padding: 0; cursor: pointer; }
-.mini-composeur .formes button[aria-pressed="true"] { background: var(--or); }
+.mini-composeur svg, .mini-composeur canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }
+.mini-composeur { aspect-ratio: 1 / .95; }
+.mini-composeur .formes { position: absolute; left: 0; right: 0; bottom: -6px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; }
+.mini-composeur .formes button { background: none; border: 0; padding: 6px 0; cursor: pointer; font: 500 18px/1 var(--serif); color: var(--gris-clair); transition: color .3s; }
+.mini-composeur .formes button[aria-pressed="true"] { color: var(--or-vif); font-style: italic; }
 
 /* réalisations défilantes */
 .ruban { display: flex; gap: 18px; width: max-content; animation: ruban 80s linear infinite; }
@@ -286,10 +289,12 @@ p { margin: 0 0 1em; }
 .secteur { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(36px, 6vw, 90px); align-items: center; }
 .carte { position: relative; aspect-ratio: 1 / 1.05; border-radius: 3px; overflow: hidden; background: rgba(13, 13, 14, .62); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(196, 164, 103, .2); }
 .carte svg { width: 100%; height: 100%; }
-.communes { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 30px; padding: 0; list-style: none; }
-.communes li { padding: 9px 15px; border: 1px solid var(--filet); border-radius: 999px; font-size: 14px; color: rgba(243, 239, 232, .85); }
-.clair .communes li { color: var(--encre); border-color: rgba(143, 115, 63, .35); }
-.communes li.base { background: var(--or); color: var(--nuit); border-color: var(--or); font-weight: 600; }
+.communes { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 26px 0 30px; padding: 0; list-style: none; font: 500 clamp(22px, 2vw, 28px)/1.3 var(--serif); }
+.communes li { color: rgba(243, 239, 232, .9); }
+.communes li { margin-right: .9em; }
+.clair .communes li { color: rgba(243, 239, 232, .9); }
+.communes li { margin-right: .9em; }
+.communes li.base { color: var(--or-vif); font-style: italic; }
 
 /* bandeau contact */
 .bandeau { text-align: center; }
@@ -304,20 +309,20 @@ p { margin: 0 0 1em; }
 .clair .prose p { color: #4a463f; }
 .prose h3 { margin: 1.6em 0 .5em; }
 .liste-or { list-style: none; padding: 0; margin: 1.2em 0; display: grid; gap: 12px; }
-.liste-or li { position: relative; padding-left: 26px; }
-.liste-or li::before { content: ""; position: absolute; left: 0; top: .72em; width: 12px; height: 1px; background: var(--or); }
-.clair .liste-or li::before { background: var(--or-sombre); }
+.liste-or li { position: relative; font-size: 1.04em; }
+.liste-or li::first-letter { color: var(--or); }
+.clair .liste-or li::first-letter { color: var(--or-sombre); }
 
-.cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.carte-txt { position: relative; padding: 34px 30px 30px; border: 1px solid var(--filet); border-radius: 3px; background: linear-gradient(160deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, 0)); overflow: hidden; transition: border-color .5s, transform .6s var(--courbe); }
-.carte-txt::before { content: ""; position: absolute; inset: 0; background: radial-gradient(400px circle at var(--rx, 50%) var(--ry, 0%), rgba(196, 164, 103, .14), transparent 60%); opacity: 0; transition: opacity .5s; pointer-events: none; }
-.carte-txt:hover { border-color: rgba(196, 164, 103, .7); transform: translateY(-4px); }
-.carte-txt:hover::before { opacity: 1; }
-.clair .carte-txt { background: rgba(255, 255, 255, .55); border-color: rgba(143, 115, 63, .25); }
-.carte-txt h3 { margin-bottom: 12px; }
+.cartes { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(40px, 6vw, 100px); }
+.carte-txt { position: relative; padding: 30px 0 34px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 24px; align-items: baseline; transition: transform .6s var(--courbe); }
+.carte-txt:hover { transform: translateX(8px); }
+.carte-txt:hover h3 { color: var(--or-vif); }
+.clair .carte-txt:hover h3 { color: var(--or-sombre); }
+
+.carte-txt h3 { margin: 0; font-size: clamp(28px, 2.6vw, 38px); transition: color .4s; }
 .carte-txt p { font-size: 15.5px; color: rgba(243, 239, 232, .74); margin: 0; }
 .clair .carte-txt p { color: #57524a; }
-.carte-txt .ico { width: 40px; height: 40px; color: var(--or); margin-bottom: 22px; }
+.carte-txt .ico { display: none; }
 .clair .carte-txt .ico { color: var(--or-sombre); }
 
 .galerie-mixte { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
@@ -331,8 +336,12 @@ p { margin: 0 0 1em; }
 /* teintes */
 .teintes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
 .teinte { border-radius: 3px; overflow: hidden; border: 1px solid var(--filet); background: var(--granit-2); }
-.teinte i { display: block; aspect-ratio: 1; background-size: cover; position: relative; }
-.teinte i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255, 255, 255, .22), transparent 40%, transparent 60%, rgba(255, 255, 255, .08)); }
+.teinte i { display: block; aspect-ratio: 1; position: relative; overflow: hidden; }
+.teinte canvas { width: 100%; height: 100%; display: block; transform: scale(1.02); transition: transform 1.2s var(--courbe); }
+.teinte:hover canvas { transform: scale(1.12); }
+.teinte i::before { content: ""; position: absolute; inset: -20%; z-index: 1; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .28) 50%, transparent 62%); transform: translateX(-70%); transition: transform 1.4s var(--courbe); }
+.teinte:hover i::before { transform: translateX(70%); }
+.teinte i::after { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(120% 90% at 20% 10%, rgba(255, 255, 255, .22), transparent 55%), linear-gradient(0deg, rgba(0, 0, 0, .25), transparent 40%); }
 .teinte span { display: block; padding: 12px 14px; font-size: 14px; color: var(--pierre); }
 .clair .teinte { background: rgba(255, 255, 255, .7); border-color: rgba(143, 115, 63, .25); }
 .clair .teinte span { color: var(--encre); }
@@ -399,7 +408,9 @@ p { margin: 0 0 1em; }
 /* ---------- Composer ---------- */
 .composeur { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(28px, 4vw, 60px); align-items: start; }
 .atelier-vue { position: sticky; top: calc(var(--entete) + 20px); aspect-ratio: 1 / .92; border-radius: 4px; overflow: hidden; background: radial-gradient(120% 90% at 50% 10%, #2b2a28, #111 70%); border: 1px solid rgba(196, 164, 103, .18); }
-.atelier-vue svg { width: 100%; height: 100%; display: block; }
+.atelier-vue svg, .atelier-vue canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.atelier-vue canvas:active { cursor: grabbing; }
+.atelier-vue .rejouer { position: absolute; top: 14px; right: 14px; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(196, 164, 103, .5); background: rgba(13, 13, 14, .6); color: var(--or-vif); font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(8px); }
 .atelier-vue .note { position: absolute; left: 16px; bottom: 14px; right: 16px; font-size: 12.5px; color: var(--gris-clair); }
 .reglages { display: grid; gap: 30px; }
 .reglage h3 { font: 600 12px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--or); margin-bottom: 14px; }
@@ -461,7 +472,7 @@ p { margin: 0 0 1em; }
   .galerie-mixte > * { grid-column: span 1 !important; margin-top: 0 !important; aspect-ratio: 3 / 4 !important; }
   .champs { grid-template-columns: 1fr; }
   .atelier-vue { position: relative; top: 0; aspect-ratio: auto; margin: 0 calc(var(--marge) * -.5); }
-  .atelier-vue svg { height: auto; aspect-ratio: 600 / 640; }
+  .atelier-vue canvas { height: auto; aspect-ratio: 1 / 1.05; }
   .atelier-vue .note { position: static; padding: 0 16px 14px; }
   .metier p { max-height: 8em; opacity: 1; }
   .appel-mobile { display: flex; position: fixed; z-index: 40; left: 12px; right: 12px; bottom: 12px; gap: 8px; transform: translateY(140%); transition: transform .6s var(--courbe); }
@@ -488,3 +499,33 @@ p { margin: 0 0 1em; }
   .plaque .actions .bouton { flex: 1 1 100%; justify-content: center; }
   .questions summary { font-size: 21px; }
 }
+
+/* ---------- Réalisations : trois colonnes qui glissent à des vitesses différentes ---------- */
+.expo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
+.expo .col { display: grid; gap: 18px; will-change: transform; }
+.expo .col:nth-child(2) { margin-top: 90px; }
+.expo .col:nth-child(3) { margin-top: 30px; }
+.expo figure { margin: 0; overflow: hidden; border-radius: 3px; aspect-ratio: 3 / 4; }
+.expo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); transform: scale(1.04); transition: transform 1.4s var(--courbe), filter .8s; }
+.expo figure:hover img { transform: scale(1.1); filter: saturate(1.05); }
+
+/* ---------- Le chemin d'une pierre : quatre photos qui se découpent comme au ciseau ---------- */
+.chemin { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2vw, 28px); align-items: start; }
+.chemin .pas { margin: 0; }
+.chemin .pas:nth-child(2) { margin-top: 60px; } .chemin .pas:nth-child(3) { margin-top: 20px; } .chemin .pas:nth-child(4) { margin-top: 80px; }
+.chemin .coupe { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 3px; clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); transition: clip-path 1.4s var(--courbe); transition-delay: var(--d, 0s); }
+.chemin .vu .coupe, .chemin .pas.vu .coupe { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.chemin .coupe img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.15); transition: transform 2s var(--courbe); transition-delay: var(--d, 0s); }
+.chemin .pas.vu .coupe img { transform: scale(1.02); }
+.chemin h3 { font-size: clamp(30px, 2.8vw, 42px); font-style: italic; margin: 22px 0 10px; color: var(--or-sombre); }
+.granit .chemin h3 { color: var(--or); }
+.chemin p { font-size: 15.5px; color: #57524a; margin: 0; }
+.granit .chemin p { color: rgba(243, 239, 232, .72); }
+@media (max-width: 1100px) { .chemin { grid-template-columns: 1fr 1fr; } .chemin .pas:nth-child(n) { margin-top: 0; } .chemin .pas:nth-child(even) { margin-top: 50px; } }
+@media (max-width: 820px) {
+  .expo { grid-template-columns: 1fr 1fr; }
+  .expo .col:nth-child(3) { display: none; }
+  .cartes { grid-template-columns: 1fr; }
+  .carte-txt { grid-template-columns: 1fr; gap: 8px; }
+}
+@media (max-width: 560px) { .chemin { grid-template-columns: 1fr; } .chemin .pas:nth-child(n) { margin-top: 0; } .chemin .coupe { aspect-ratio: 4 / 3.4; } }

@@ -14,7 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=mx99zzne">
+<link rel="stylesheet" href="css/site.css?v=mx9d9rgj">
+<script type="importmap">{"imports": {"three": "./js/vendor/three/build/three.module.min.js"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"L'Avenir d'Alsace","description":"Marbrerie funéraire : monuments, gravure, dorure, entretien de sépultures et articles funéraires en Alsace.","telephone":"+33388089374","email":"contact@lavenir-dalsace.fr","foundingDate":"1957","address":{"@type":"PostalAddress","streetAddress":"43 rue Principale","postalCode":"67140","addressLocality":"Saint-Pierre","addressCountry":"FR"},"areaServed":["Bas-Rhin","Haut-Rhin"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"09:00","closes":"12:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"14:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"09:00","closes":"12:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"14:00","closes":"17:00"}]}</script>
 </head>
 <body class="page-monuments">
@@ -68,7 +69,7 @@
 </section>
 
 <section class="scene clair">
-  <div class="fond" data-px="0.08"><img src="img/u/granit-clair-p.jpg" alt=""></div>
+  <div class="fond" data-px="0.08"><img src="img/u/granit-clair-p.jpg" alt="" loading="lazy" decoding="async"></div>
   <div class="voile"></div>
   <div class="dedans deux">
     <div class="cadre-photo" style="aspect-ratio:3/4;border-radius:3px"><img src="img/r/vigne-famille-p.jpg" srcset="img/r/vigne-famille-p.jpg 900w, img/r/vigne-famille.jpg 1800w" sizes="(max-width: 820px) 100vw, 60vw" width="1920" height="2560" alt="Stèle en granit gravée d'une vigne" loading="lazy" decoding="async" data-grand="img/r/vigne-famille.jpg"></div>
@@ -87,8 +88,8 @@
 </section>
 
 <section class="scene granit">
-  <div class="fond" data-px="0.1"><img src="img/u/granit-nuit-p.jpg" alt=""></div>
-  <div class="voile"></div><div class="reflet"></div>
+  <div class="fond" data-px="0.1"><img src="img/u/granit-nuit-p.jpg" alt="" loading="lazy" decoding="async"></div>
+  <div class="voile"></div>
   <div class="dedans">
     <div class="entete-section">
       <div>
@@ -126,7 +127,7 @@
 </section>
 
 <section class="scene clair">
-  <div class="fond" data-px="0.08"><img src="img/u/granit-clair-p.jpg" alt=""></div>
+  <div class="fond" data-px="0.08"><img src="img/u/granit-clair-p.jpg" alt="" loading="lazy" decoding="async"></div>
   <div class="voile"></div>
   <div class="dedans">
     <div class="entete-section">
@@ -137,13 +138,13 @@
       <p class="chapo" data-r>Noir profond, gris, bleuté, rosé, brun ou vert : chaque granit a son grain et sa lumière. Les teintes ci-dessous donnent une idée ; les vraies pierres vous attendent à l'exposition.</p>
     </div>
     <div class="teintes">
-      <div class="teinte" data-r><i style="background-image:url(img/u/granit-etoile-p.jpg)"></i><span>Noir</span></div>
-      <div class="teinte" data-r style="--d:.06s"><i style="background-image:url(img/u/granit-clair-p.jpg);filter:brightness(.82)"></i><span>Gris</span></div>
-      <div class="teinte" data-r style="--d:.12s"><i style="background-image:url(img/u/granit-etoile-p.jpg);filter:sepia(.4) hue-rotate(170deg) saturate(2.2) brightness(1.15)"></i><span>Bleu nuit</span></div>
-      <div class="teinte" data-r style="--d:.18s"><i style="background-image:url(img/u/granit-clair-p.jpg);filter:sepia(.55) hue-rotate(-25deg) saturate(1.5)"></i><span>Rose</span></div>
-      <div class="teinte" data-r style="--d:.24s"><i style="background-image:url(img/u/granit-clair-p.jpg);filter:sepia(.9) saturate(1.1) brightness(.62)"></i><span>Brun</span></div>
-      <div class="teinte" data-r style="--d:.3s"><i style="background-image:url(img/u/granit-etoile-p.jpg);filter:sepia(.5) hue-rotate(80deg) saturate(1.6) brightness(1.2)"></i><span>Vert</span></div>
-      <div class="teinte" data-r style="--d:.36s"><i style="background-image:url(img/u/granit-clair-p.jpg);filter:sepia(1) hue-rotate(-30deg) saturate(2) brightness(.8)"></i><span>Grès rose des Vosges</span></div>
+      <div class="teinte" data-r style="--d:0.00s"><i><canvas data-teinte="noir" aria-hidden="true"></canvas></i><span>Noir</span></div>
+      <div class="teinte" data-r style="--d:0.06s"><i><canvas data-teinte="gris" aria-hidden="true"></canvas></i><span>Gris</span></div>
+      <div class="teinte" data-r style="--d:0.12s"><i><canvas data-teinte="bleu" aria-hidden="true"></canvas></i><span>Bleu nuit</span></div>
+      <div class="teinte" data-r style="--d:0.18s"><i><canvas data-teinte="rose" aria-hidden="true"></canvas></i><span>Rose</span></div>
+      <div class="teinte" data-r style="--d:0.24s"><i><canvas data-teinte="brun" aria-hidden="true"></canvas></i><span>Brun</span></div>
+      <div class="teinte" data-r style="--d:0.30s"><i><canvas data-teinte="vert" aria-hidden="true"></canvas></i><span>Vert</span></div>
+      <div class="teinte" data-r style="--d:0.36s"><i><canvas data-teinte="gres" aria-hidden="true"></canvas></i><span>Grès rose des Vosges</span></div>
     </div>
   </div>
 </section>
@@ -169,7 +170,7 @@
 </section>
 
 <section class="scene clair">
-  <div class="fond" data-px="0.08"><img src="img/u/granit-clair-p.jpg" alt=""></div>
+  <div class="fond" data-px="0.08"><img src="img/u/granit-clair-p.jpg" alt="" loading="lazy" decoding="async"></div>
   <div class="voile"></div>
   <div class="dedans">
     <div class="entete-section">
@@ -179,11 +180,11 @@
       </div>
       <p class="chapo" data-r>Après les obsèques, nous prenons en charge chaque étape, pour que vous n'ayez qu'à choisir.</p>
     </div>
-    <div class="etapes">
-      <div class="etape"><span class="barre"></span><h3>Choisir</h3><p>À l'exposition, sur catalogue ou avec l'esquisse en ligne : modèle, granit et finitions.</p></div>
-      <div class="etape"><span class="barre" style="--d:.15s"></span><h3>Dessiner</h3><p>Le plan, la gravure et les ornements vous sont soumis avec le devis.</p></div>
-      <div class="etape"><span class="barre" style="--d:.3s"></span><h3>Préparer</h3><p>Fabrication et gravure de la pierre, demande de travaux pour le cimetière.</p></div>
-      <div class="etape"><span class="barre" style="--d:.45s"></span><h3>Poser</h3><p>Fossoyage si nécessaire, pose du monument, des articles et des finitions.</p></div>
+    <div class="chemin">
+      <figure class="pas" data-r><div class="coupe"><img src="img/r/exposition-1-p.jpg" srcset="img/r/exposition-1-p.jpg 900w, img/r/exposition-1.jpg 1800w" sizes="(max-width: 820px) 100vw, 60vw" width="1920" height="1440" alt="Les monuments de l'exposition de Saint-Pierre" loading="lazy" decoding="async" data-grand="img/r/exposition-1.jpg"></div><figcaption><h3>Rencontrer</h3><p>À l'exposition de Saint-Pierre ou par téléphone, nous écoutons ce que vous imaginez et ce que la personne aimait.</p></figcaption></figure>
+      <figure class="pas" data-r style="--d:.12s"><div class="coupe"><img src="img/r/gravure-pissenlit-p.jpg" srcset="img/r/gravure-pissenlit-p.jpg 900w, img/r/gravure-pissenlit.jpg 1008w" sizes="(max-width: 820px) 100vw, 60vw" width="1008" height="756" alt="Dalle de granit gravée d'un pissenlit" loading="lazy" decoding="async" data-grand="img/r/gravure-pissenlit.jpg"></div><figcaption><h3>Dessiner</h3><p>Forme, granit, gravure, ornements : nous dessinons le monument et vous remettons un devis détaillé.</p></figcaption></figure>
+      <figure class="pas" data-r style="--d:.24s"><div class="coupe"><img src="img/u/ciseau-p.jpg" srcset="img/u/ciseau-p.jpg 1000w, img/u/ciseau.jpg 2400w" sizes="(max-width: 820px) 100vw, 60vw" width="2400" height="1600" alt="Main d'un tailleur de pierre tenant un ciseau" loading="lazy" decoding="async" data-grand="img/u/ciseau.jpg"></div><figcaption><h3>Graver</h3><p>La pierre est préparée, gravée et dorée. Nous préparons aussi la demande de travaux pour le cimetière.</p></figcaption></figure>
+      <figure class="pas" data-r style="--d:.36s"><div class="coupe"><img src="img/r/caveau-pose-p.jpg" srcset="img/r/caveau-pose-p.jpg 900w, img/r/caveau-pose.jpg 1800w" sizes="(max-width: 820px) 100vw, 60vw" width="1920" height="1440" alt="Monument posé sur son caveau" loading="lazy" decoding="async" data-grand="img/r/caveau-pose.jpg"></div><figcaption><h3>Poser</h3><p>Fossoyage si besoin, pose du monument et des articles : la sépulture est prête pour le recueillement.</p></figcaption></figure>
     </div>
     <p style="margin-top:56px;display:flex;flex-wrap:wrap;gap:12px" data-r>
       <a class="bouton" href="composer.html">Esquisser votre monument</a>
@@ -193,7 +194,7 @@
 </section>
 
 <section class="scene granit bandeau">
-  <div class="fond" data-px="0.1"><img src="img/r/exposition-2-p.jpg" alt=""></div>
+  <div class="fond" data-px="0.1"><img src="img/r/exposition-2-p.jpg" alt="" loading="lazy" decoding="async"></div>
   <div class="voile" style="background:rgba(13,13,14,.78)"></div>
   <div class="dedans">
     <span class="surtitre" data-r>L'exposition</span>
@@ -258,7 +259,7 @@
 </div>
 
 <script src="js/vendor/lenis.min.js"></script>
-<script src="js/site.js?v=mx99zzne"></script>
-
+<script src="js/site.js?v=mx9d9rgj"></script>
+<script type="module" src="js/teintes.js?v=mx9d9rgj"></script>
 </body>
 </html>

@@ -81,7 +81,7 @@
   }), { rootMargin: '0px 0px -12% 0px', threshold: 0.05 });
   document.querySelectorAll('[data-r], .grave, .cadre-photo, .etapes, .vue-groupe').forEach((el) => io.observe(el));
   // filet de sécurité : si l'observateur tarde (onglet en arrière-plan, navigateur ancien), on vérifie nous-mêmes
-  const SEL = '[data-r]:not(.vu), .grave:not(.vu), .cadre-photo:not(.vu), .etapes:not(.vu), .vue-groupe:not(.vu)';
+  const SEL = '[data-r]:not(.vu), .grave:not(.vu), .cadre-photo:not(.vu), .vue-groupe:not(.vu)';
   let attenteVerif = false;
   const verifier = () => {
     attenteVerif = false;
@@ -105,13 +105,16 @@
   };
   addEventListener('scroll', () => requestAnimationFrame(parallaxe), { passive: true }); parallaxe();
 
-  // reflet doré qui suit la souris sur le granit et les cartes
-  if (!tactile) document.querySelectorAll('.scene, .carte-txt').forEach((el) => {
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--rx', (e.clientX - r.left) + 'px'); el.style.setProperty('--ry', (e.clientY - r.top) + 'px');
+  // colonnes de réalisations qui glissent à des vitesses différentes
+  const cols = [...document.querySelectorAll('[data-vit]')];
+  if (cols.length) {
+    const glisse = () => cols.forEach((c) => {
+      const r = c.parentElement.getBoundingClientRect();
+      const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      c.style.transform = `translate3d(0, ${(p * parseFloat(c.dataset.vit)).toFixed(1)}px, 0)`;
     });
-  });
+    addEventListener('scroll', () => requestAnimationFrame(glisse), { passive: true }); glisse();
+  }
 
   // carte du secteur : les communes à leur vraie place (latitude, longitude), le Rhin, et les trajets depuis Saint-Pierre
   document.querySelectorAll('[data-carte]').forEach((box) => {
@@ -126,8 +129,7 @@
     const [bx, by] = P(V[0][1], V[0][2]);
     let s = `<svg viewBox="0 0 560 600" role="img" aria-label="Carte des communes où nous intervenons">`;
     s += `<defs><radialGradient id="halo"><stop offset="0" stop-color="#c4a467" stop-opacity=".5"/><stop offset="1" stop-color="#c4a467" stop-opacity="0"/></radialGradient></defs>`;
-    for (let i = 0; i < 12; i++) s += `<line x1="0" x2="560" y1="${i * 50}" y2="${i * 50}" stroke="rgba(243,239,232,.04)"/>`;
-    s += `<path d="M${VOSGES.map((p) => P(p[0], p[1]).join(' ')).join(' L')}" fill="none" stroke="rgba(243,239,232,.035)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>`;
+        s += `<path d="M${VOSGES.map((p) => P(p[0], p[1]).join(' ')).join(' L')}" fill="none" stroke="rgba(243,239,232,.035)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>`;
     s += `<text x="${P(48.24, 7.06)[0]}" y="${P(48.24, 7.06)[1]}" fill="rgba(243,239,232,.4)" font-size="12" letter-spacing="4" font-family="Manrope" transform="rotate(-75 ${P(48.24, 7.06).join(' ')})">VOSGES</text>`;
     s += `<path class="rhin" d="M${RHIN.map((p) => P(p[0], p[1]).join(' ')).join(' L')}" fill="none" stroke="#6f8ea3" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
     s += `<text x="${+P(48.33, 7.74)[0] + 10}" y="${P(48.33, 7.74)[1]}" fill="#8fa9ba" font-size="13" font-style="italic" font-family="Cormorant Garamond">le Rhin</text>`;
