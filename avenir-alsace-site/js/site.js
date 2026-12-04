@@ -4,6 +4,33 @@
   const html = document.documentElement;
   const tactile = matchMedia('(hover: none)').matches;
 
+  // ouverture de l'accueil : le rideau, puis tout s'anime ; une seule fois par visite
+  const ouverture = document.querySelector('.ouverture-accueil');
+  const intro = document.querySelector('.intro');
+  if (ouverture) {
+    let vu = false; try { vu = sessionStorage.getItem('intro-vue') === '1'; } catch (e) {}
+    const ouvrir = () => ouverture.classList.add('ouvert');
+    if (!intro || vu) { if (intro) intro.classList.add('fini'); requestAnimationFrame(() => setTimeout(ouvrir, 60)); }
+    else {
+      try { sessionStorage.setItem('intro-vue', '1'); } catch (e) {}
+      setTimeout(() => intro.classList.add('t1'), 120);
+      setTimeout(() => { intro.classList.add('t2'); }, 1500);
+      setTimeout(ouvrir, 1750);
+      setTimeout(() => intro.classList.add('fini'), 2900);
+    }
+    // les photos bougent doucement avec la souris, chacune à sa profondeur
+    const photos = [...ouverture.querySelectorAll('[data-prof]')];
+    let mx = 0, my = 0, cx = 0, cy = 0;
+    if (!matchMedia('(hover: none)').matches) addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+    const flotte = () => {
+      cx += (mx - cx) * .06; cy += (my - cy) * .06;
+      const d = Math.min(1, scrollY / innerHeight);
+      photos.forEach((p) => { const k = +p.dataset.prof; p.style.transform = `translate3d(${(-cx * k).toFixed(2)}px, ${(-cy * k - d * k * (innerWidth < 900 ? .6 : 2.2)).toFixed(2)}px, 0)`; });
+      requestAnimationFrame(flotte);
+    };
+    requestAnimationFrame(flotte);
+  }
+
   // défilement doux (molette comprise), comme sur les autres sites Kazura
   let lenis = null;
   if (window.Lenis) {
