@@ -189,19 +189,22 @@ void main(){
     requestAnimationFrame(image);
   }
 
+  // la dalle démarre tout de suite (granit calculé) ; la photo de granit s'y mêle dès qu'elle est arrivée
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tG);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([20, 20, 20, 255]));
   const img = new Image();
   img.onload = () => {
     imgG = img;
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tG);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-    (document.fonts ? document.fonts.load('500 100px "Cormorant Garamond"') : Promise.resolve()).catch(() => {}).then(() => {
-      try { taille(); } catch (e) { console.warn(e); return repli(); }
-      let attente; addEventListener('resize', () => { clearTimeout(attente); attente = setTimeout(taille, 200); });
-      requestAnimationFrame(image);
-    });
   };
-  img.onerror = repli;
   img.src = plaque.dataset.granit;
+  const police = document.fonts ? Promise.race([document.fonts.load('500 100px "Cormorant Garamond"'), new Promise((ok) => setTimeout(ok, 2500))]) : Promise.resolve();
+  police.catch(() => {}).then(() => {
+    try { taille(); } catch (e) { console.warn(e); return repli(); }
+    let attente; addEventListener('resize', () => { clearTimeout(attente); attente = setTimeout(taille, 200); });
+    requestAnimationFrame(image);
+  });
   // la plaque s'éloigne doucement quand on descend
   addEventListener('scroll', () => {
     const p = Math.min(1, scrollY / innerHeight);
