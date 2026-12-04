@@ -5,27 +5,29 @@
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/three/examples/jsm/controls/OrbitControls.js';
 import { RoundedBoxGeometry } from './vendor/three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { TEINTES, gravure, materiauGrave, materiauPierre, steleGeometrie, studio, graniteCanvas } from './pierre3d.js';
+import { TEINTES, gravure, materiauGrave, materiauPierre, steleGeometrie, studioClair, ombreDouce, graniteCanvas } from './pierre3d.js';
 
 const FORMES = { cintree: 'Cintrée', droite: 'Droite', vague: 'Vague', goutte: 'Goutte', coeur: 'Cœur', livre: 'Livre ouvert', croix: 'Croix' };
 const DORURES = { or: 'Feuille d’or', argent: 'Argent', blanc: 'Peinte en blanc', creux: 'Gravure creuse' };
 const POLICES = { romain: 'Romaines', anglaise: 'Anglaises', baton: 'Bâton' };
-const ORNEMENTS = { aucun: 'Aucun', croix: 'Croix', coeur: 'Cœur', laurier: 'Laurier', medaillon: 'Médaillon' };
-const TOMBALE = { rien: 'Rien', vase: 'Un vase', jardiniere: 'Une jardinière', plaque: 'Une plaque' };
+const ORNEMENTS = { aucun: 'Aucun', croix: 'Croix', coeur: 'Cœur', laurier: 'Laurier' };
+const TOMBALE = { rien: 'Rien', vase: 'Un vase', jardiniere: 'Une jardinière' };
 const FINITION = {
   or: { c: '#dcb46c', metal: .82, rug: .3 }, argent: { c: '#d2d6dc', metal: .9, rug: .25 },
   blanc: { c: '#efe9df', metal: 0, rug: .55 }, creux: { c: '#000000', metal: 0, rug: .5 },
 };
 // où commence le texte sur chaque forme (fraction de la hauteur, depuis le haut) et largeur utile
-const ZONE = { cintree: [.26, .74], droite: [.16, .78], vague: [.28, .74], goutte: [.36, .72], coeur: [.32, .6], livre: [.24, .76], croix: [.5, .2] };
+// zone gravable de chaque forme : haut, bas (fractions de la hauteur, depuis le haut) et largeur utile
+const ZONE = { cintree: [.2, .86, .7], droite: [.12, .86, .74], vague: [.24, .86, .7], goutte: [.34, .88, .62], coeur: [.24, .66, .54], livre: [.18, .86, .66], croix: [.6, .92, .19] };
 
 function atelier(canvas, opts = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+  renderer.setClearColor(0x000000, 0);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
   const scene = new THREE.Scene();
-  scene.environment = studio(renderer, 1.1); scene.environmentIntensity = .85;
+  scene.environment = studioClair(renderer); scene.environmentIntensity = 1;
   const camera = new THREE.PerspectiveCamera(32, 1, .05, 50);
   const controles = new OrbitControls(camera, canvas);
   controles.target.set(0, .42, .78); controles.enableDamping = true; controles.enablePan = false;
@@ -38,69 +40,68 @@ function atelier(canvas, opts = {}) {
   const placer = (az, el, d) => { camera.position.set(controles.target.x + Math.sin(az) * Math.cos(el) * d, controles.target.y + Math.sin(el) * d, controles.target.z + Math.cos(az) * Math.cos(el) * d); camera.lookAt(controles.target); };
   placer(-.55, .38, dist0);
 
-  const cle = new THREE.DirectionalLight(0xfff0dc, 2.4); cle.position.set(-2.2, 3.6, 2.6); cle.castShadow = true;
-  cle.shadow.mapSize.set(2048, 2048); cle.shadow.camera.left = -2; cle.shadow.camera.right = 2; cle.shadow.camera.top = 2.5; cle.shadow.camera.bottom = -1.5; cle.shadow.bias = -.0004; cle.shadow.radius = 5;
-  scene.add(cle);
-  const contre = new THREE.DirectionalLight(0xbfd0ff, 1.1); contre.position.set(2.5, 2, -3); scene.add(contre);
-  const sol = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: .55 }));
+  // lumière de studio : une grande source douce, l'ombre posée sur un sol invisible
+  const cle = new THREE.DirectionalLight(0xffffff, 1.5); cle.position.set(-2.4, 4.2, 3); cle.castShadow = true;
+  cle.shadow.mapSize.set(2048, 2048); Object.assign(cle.shadow.camera, { left: -2.2, right: 2.2, top: 2.6, bottom: -1.6 });
+  cle.shadow.bias = -.0004; cle.shadow.radius = 12; cle.shadow.blurSamples = 20;
+  scene.add(cle, new THREE.HemisphereLight(0xffffff, 0xcfc8bd, .4));
+  const sol = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: .2 }));
   sol.rotation.x = -Math.PI / 2; sol.receiveShadow = true; scene.add(sol);
-  // gravier clair autour, comme au cimetière, en disque fondu
-  const gravier = (() => {
-    const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d');
-    const g = x.createRadialGradient(256, 256, 40, 256, 256, 256); g.addColorStop(0, 'rgba(70,66,60,.9)'); g.addColorStop(1, 'rgba(70,66,60,0)');
-    x.fillStyle = g; x.fillRect(0, 0, 512, 512);
-    for (let i = 0; i < 9000; i++) { const a = Math.random() * 6.28, r = Math.pow(Math.random(), .7) * 240; x.fillStyle = `rgba(${150 + Math.random() * 70 | 0},${145 + Math.random() * 60 | 0},${135 + Math.random() * 55 | 0},${.5 * (1 - r / 250)})`; x.fillRect(256 + Math.cos(a) * r, 256 + Math.sin(a) * r, 2 + Math.random() * 2.5, 2 + Math.random() * 2); }
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-  })();
-  const tapis = new THREE.Mesh(new THREE.CircleGeometry(2.3, 64), new THREE.MeshStandardMaterial({ map: gravier, transparent: true, roughness: 1, depthWrite: false }));
-  tapis.rotation.x = -Math.PI / 2; tapis.position.set(0, .001, .7); tapis.receiveShadow = true; scene.add(tapis);
+  const contact = ombreDouce(1.9, 2.8, .4); contact.position.set(0, .002, .8); scene.add(contact);
 
   const monument = new THREE.Group(); scene.add(monument);
   let stele = null, matStele = null, socle = null, tombale = null, deco = new THREE.Group(); monument.add(deco);
   const mats = {};
   const pierre = (teinte, ech) => { const k = teinte + ech; return mats[k] || (mats[k] = materiauPierre(teinte, ech)); };
 
-  let s = Object.assign({ forme: 'cintree', teinte: 'gris', nom: 'Famille Muller', lignes: 'Jean 1938 - 2024\nMarie 1941 - ', police: 'romain', dorure: 'or', ornement: 'croix', tombale: 'vase' }, opts.etat || {});
+  let s = Object.assign({ forme: 'cintree', teinte: 'gris', nom: 'Famille Muller', lignes: 'Jean 1938 - 2024\nMarie 1941 - 2023', police: 'romain', dorure: 'or', ornement: 'croix', tombale: 'vase' }, opts.etat || {});
 
   function dessinGravure(x, l, h) {
-    const [y0f, wf] = ZONE[s.forme] || ZONE.cintree;
-    let y = h * y0f;
-    const largeurMax = l * wf;
-    const fam = s.police === 'anglaise' ? 'Pinyon Script' : s.police === 'baton' ? 'Manrope' : 'Cormorant Garamond';
-    const poids = s.police === 'baton' ? 600 : s.police === 'anglaise' ? 400 : 600;
-    const ecrire = (txt, taille, majus) => {
-      const t0 = majus && s.police !== 'anglaise' ? txt.toUpperCase() : txt;
-      let t = taille * (s.police === 'anglaise' ? 1.35 : 1);
-      x.font = `${poids} ${t}px "${fam}"`;
-      const esp = s.police === 'anglaise' ? 0 : t * (s.police === 'baton' ? .12 : .07);
-      const larg = () => { let v = 0; for (const ch of t0) v += x.measureText(ch).width + esp; return v - esp; };
+    const [haut, bas, lf] = ZONE[s.forme] || ZONE.cintree;
+    const largeurMax = l * lf;
+    const anglaise = s.police === 'anglaise', baton = s.police === 'baton';
+    const fam = anglaise ? 'Pinyon Script' : baton ? 'Manrope' : 'Cormorant Garamond';
+    const poids = baton ? 600 : anglaise ? 400 : 600;
+    const croix = s.forme === 'croix';
+    // les lignes à graver : le nom (en capitales sauf en anglaises), puis les inscriptions, plus petites
+    const items = [];
+    const nom = (s.nom || '').trim();
+    if (nom) items.push({ t: anglaise ? nom : nom.toUpperCase(), taille: h * (croix ? .045 : anglaise ? .115 : .09), esp: anglaise ? 0 : baton ? .14 : .1, apres: .5 });
+    (s.lignes || '').split('\n').map((v) => v.trim()).filter(Boolean).slice(0, 4).forEach((v) => items.push({ t: v, taille: h * (croix ? .03 : anglaise ? .066 : .052), esp: anglaise ? 0 : .05, apres: .42 }));
+    const mesurer = (it) => {
+      let t = it.taille; x.font = `${poids} ${t}px "${fam}"`;
+      const larg = () => { let v = 0; for (const ch of it.t) v += x.measureText(ch).width + t * it.esp; return v - t * it.esp; };
       let w = larg(); if (w > largeurMax) { t *= largeurMax / w; x.font = `${poids} ${t}px "${fam}"`; w = larg(); }
-      let cx = l / 2 - w / 2; y += t;
-      for (const ch of t0) { x.fillText(ch, cx, y); cx += x.measureText(ch).width + esp; }
-      y += t * .35;
+      it.tf = t; it.w = w;
     };
-    // ornement au-dessus du nom
-    const o = s.ornement, u = l * .055;
-    if (s.forme !== 'croix' && o !== 'aucun') {
-      const cx = l / 2, cy = y - u * .3;
+    items.forEach(mesurer);
+    const u = l * .05, orn = !croix && s.ornement !== 'aucun';
+    const hautOrn = orn ? u * 2.4 : 0;
+    const total = hautOrn + items.reduce((v, it, i) => v + it.tf + (i < items.length - 1 ? it.tf * it.apres : 0), 0);
+    const zone = (bas - haut) * h;
+    let y = haut * h + Math.max(0, (zone - total) * .42);
+    if (orn) {
+      const cx = l / 2, cy = y + u * .9;
       x.save();
-      if (o === 'croix') { x.fillRect(cx - u * .13, cy - u * 1.1, u * .26, u * 2); x.fillRect(cx - u * .62, cy - u * .55, u * 1.24, u * .24); }
-      if (o === 'coeur') { x.beginPath(); x.moveTo(cx, cy + u * .8); x.bezierCurveTo(cx - u * 1.3, cy, cx - u * .7, cy - u * 1.1, cx, cy - u * .45); x.bezierCurveTo(cx + u * .7, cy - u * 1.1, cx + u * 1.3, cy, cx, cy + u * .8); x.fill(); }
-      if (o === 'laurier') {
-        x.lineWidth = u * .09;
+      if (s.ornement === 'croix') { x.fillRect(cx - u * .11, cy - u * .95, u * .22, u * 1.9); x.fillRect(cx - u * .52, cy - u * .5, u * 1.04, u * .2); }
+      if (s.ornement === 'coeur') { x.beginPath(); x.moveTo(cx, cy + u * .75); x.bezierCurveTo(cx - u * 1.2, cy, cx - u * .65, cy - u * 1, cx, cy - u * .4); x.bezierCurveTo(cx + u * .65, cy - u * 1, cx + u * 1.2, cy, cx, cy + u * .75); x.fill(); }
+      if (s.ornement === 'laurier') {
+        x.lineWidth = u * .08; x.lineCap = 'round';
         [-1, 1].forEach((d) => {
-          x.beginPath(); x.moveTo(cx, cy + u * .7); x.quadraticCurveTo(cx + d * u * 1.4, cy + u * .3, cx + d * u * 1.7, cy - u * .9); x.stroke();
-          for (let i = 0; i < 6; i++) { const t = i / 6, px = cx + d * (u * .25 + t * u * 1.45), py = cy + u * .6 - t * u * 1.45; x.save(); x.translate(px, py); x.rotate(d * (-.6 - t * .8)); x.beginPath(); x.ellipse(0, 0, u * .32, u * .12, 0, 0, 6.29); x.fill(); x.restore(); }
+          x.beginPath(); x.moveTo(cx + d * u * .1, cy + u * .8); x.quadraticCurveTo(cx + d * u * 1.2, cy + u * .55, cx + d * u * 1.55, cy - u * .7); x.stroke();
+          for (let i = 0; i < 5; i++) { const t = (i + .5) / 5, px = cx + d * (u * .3 + t * u * 1.15), py = cy + u * .72 - t * u * 1.3; x.save(); x.translate(px, py); x.rotate(d * (-.5 - t * .9)); x.beginPath(); x.ellipse(0, 0, u * .3, u * .11, 0, 0, 6.29); x.fill(); x.restore(); }
         });
       }
-      if (o === 'medaillon') { x.lineWidth = u * .16; x.beginPath(); x.ellipse(cx, cy - u * .2, u * .8, u * 1.05, 0, 0, 6.29); x.stroke(); }
       x.restore();
-      y += o === 'medaillon' ? u * 1.4 : u * 1.05;
+      y += hautOrn;
     }
-    if (s.forme === 'croix') { y = h * .52; }
-    const nom = (s.nom || '').trim();
-    if (nom) ecrire(nom, h * (s.forme === 'croix' ? .035 : .085), true);
-    (s.lignes || '').split('\n').map((v) => v.trim()).filter(Boolean).slice(0, 5).forEach((v) => ecrire(v, h * (s.forme === 'croix' ? .026 : .05), false));
+    items.forEach((it, i) => {
+      x.font = `${poids} ${it.tf}px "${fam}"`;
+      y += it.tf * (anglaise ? .8 : .78);
+      let cx = l / 2 - it.w / 2;
+      for (const ch of it.t) { x.fillText(ch, cx, y); cx += x.measureText(ch).width + it.tf * it.esp; }
+      y += it.tf * (anglaise ? .2 : .22) + (i < items.length - 1 ? it.tf * it.apres : 0);
+    });
   }
 
   let anim = { t0: -1, rejouer: false };
@@ -108,7 +109,8 @@ function atelier(canvas, opts = {}) {
     if (stele) { monument.remove(stele); stele.geometry.dispose(); matStele && matStele.dispose(); }
     const { geo, w, h } = steleGeometrie(s.forme, .76, .98, .11, .012);
     const g = gravure(dessinGravure, 1024, Math.round(1024 * h / w), 1.6);
-    matStele = materiauGrave(s.teinte, g, 1.1, FINITION[s.dorure].c);
+    const clair = ['gris', 'rose', 'gres'].includes(s.teinte);
+    matStele = materiauGrave(s.teinte, g, 1.1, s.dorure === 'or' && clair ? '#b07f2c' : FINITION[s.dorure].c);
     const U = matStele.userData.U, f = FINITION[s.dorure];
     U.uMetal.value = f.metal; U.uRugOr.value = f.rug;
     if (s.dorure === 'creux') U.uOr.value.set('#000000');
@@ -128,11 +130,11 @@ function atelier(canvas, opts = {}) {
     if (s.tombale === 'vase') {
       const pts = [[0, 0], [.07, 0], [.075, .02], [.06, .05], [.055, .16], [.075, .2], [.075, .215], [0, .215]].map(([a, b]) => new THREE.Vector2(a, b));
       const v = new THREE.Mesh(new THREE.LatheGeometry(pts, 48), m); v.position.set(.3, .12, .55); v.castShadow = true; deco.add(v);
-      fleurs(deco, .3, .335, .55, 9, .07);
     }
     if (s.tombale === 'jardiniere') {
       const j = new THREE.Mesh(new RoundedBoxGeometry(.6, .1, .2, 3, .01), m); j.position.set(0, .17, .62); j.castShadow = true; deco.add(j);
-      fleurs(deco, 0, .23, .62, 16, .26, .07);
+      const buis = new THREE.Mesh(new RoundedBoxGeometry(.54, .09, .15, 6, .04), new THREE.MeshStandardMaterial({ color: 0x3f5236, roughness: .95 }));
+      buis.position.set(0, .25, .62); buis.castShadow = true; deco.add(buis);
     }
     if (s.tombale === 'plaque') {
       const p = new THREE.Mesh(new RoundedBoxGeometry(.3, .2, .025, 3, .006), pierre('noir', .4));
@@ -248,9 +250,9 @@ if (mini) polices.catch(() => {}).then(() => {
   const suite = [
     { forme: 'cintree', teinte: 'gris', nom: 'Famille Muller', lignes: '', police: 'romain', dorure: 'or', ornement: 'croix', tombale: 'vase' },
     { forme: 'vague', teinte: 'noir', nom: 'Klein', lignes: '', police: 'anglaise', dorure: 'or', ornement: 'laurier', tombale: 'jardiniere' },
-    { forme: 'goutte', teinte: 'bleu', nom: 'Famille Weber', lignes: '', police: 'baton', dorure: 'argent', ornement: 'aucun', tombale: 'plaque' },
+    { forme: 'goutte', teinte: 'bleu', nom: 'Famille Weber', lignes: '', police: 'baton', dorure: 'argent', ornement: 'aucun', tombale: 'vase' },
     { forme: 'coeur', teinte: 'rose', nom: 'Schmitt', lignes: '', police: 'anglaise', dorure: 'or', ornement: 'aucun', tombale: 'vase' },
-    { forme: 'livre', teinte: 'brun', nom: 'Famille Meyer', lignes: '', police: 'romain', dorure: 'blanc', ornement: 'medaillon', tombale: 'rien' },
+    { forme: 'livre', teinte: 'noir', nom: 'Famille Meyer', lignes: '', police: 'romain', dorure: 'or', ornement: 'laurier', tombale: 'rien' },
   ];
   let A;
   try { A = atelier(mini.querySelector('canvas'), { auto: true, etat: suite[0] }); } catch (e) { console.warn(e); mini.classList.add('sans-3d'); return; }

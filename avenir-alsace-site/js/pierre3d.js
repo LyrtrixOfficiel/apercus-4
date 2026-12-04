@@ -10,7 +10,7 @@ import { mergeVertices } from './vendor/three/examples/jsm/utils/BufferGeometryU
 
 // ---------- Granit ----------
 export const TEINTES = {
-  noir:  { nom: 'Noir',      fond: '#09090a', grains: [['#131315', .4, 1.4], ['#1f1f22', .2, 1.2], ['#38383c', .06, 1], ['#6a6a6e', .012, .8], ['#bdbdbd', .0025, .6]], poli: .1 },
+  noir:  { nom: 'Noir',      fond: '#070708', grains: [['#0f0f11', .4, 1.3], ['#18181b', .2, 1.1], ['#2a2a2e', .05, .9], ['#4c4c50', .008, .7], ['#9a9a9a', .0012, .5]], poli: .06, marbre: .25 },
   gris:  { nom: 'Gris',      fond: '#7d7d80', grains: [['#2a2a2c', .16, 1.3], ['#56565a', .26, 1.3], ['#a8a8aa', .28, 1.2], ['#dcdcdc', .12, 1], ['#151515', .05, .8]], poli: .12 },
   bleu:  { nom: 'Bleu nuit', fond: '#121722', grains: [['#1f2838', .38, 1.5], ['#2f4566', .16, 1.3], ['#4f78b0', .06, 1.1], ['#8fb6e8', .02, .8], ['#0a0c10', .1, 1]], poli: .08, reflets: '#5f8fd8' },
   rose:  { nom: 'Rose',      fond: '#a9776c', grains: [['#c99b8f', .3, 1.4], ['#7c4a43', .16, 1.2], ['#e6cbc2', .14, 1.1], ['#2e2220', .07, .9], ['#f3e4dd', .04, .8]], poli: .12 },
@@ -31,7 +31,7 @@ export function graniteCanvas(cle, taille = 1024) {
   // marbrures lentes (nuages), puis veines pour les granits veinés, puis couches pour le grès
   for (let i = 0; i < 26; i++) {
     const g = x.createRadialGradient(r() * taille, r() * taille, 0, r() * taille, r() * taille, taille * (.15 + r() * .35));
-    g.addColorStop(0, `rgba(${r() < .5 ? '255,255,255' : '0,0,0'},${.035 + r() * .04})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    g.addColorStop(0, `rgba(${r() < .5 ? '255,255,255' : '0,0,0'},${(.035 + r() * .04) * (t.marbre ?? 1)})`); g.addColorStop(1, 'rgba(0,0,0,0)');
     x.fillStyle = g; x.fillRect(0, 0, taille, taille);
   }
   if (t.veines) {
@@ -221,4 +221,41 @@ export function studio(renderer, force = 1) {
   const env = pm.fromScene(sc, .02).texture;
   pm.dispose();
   return env;
+}
+
+// Un studio clair de photographe : murs gris perle en dégradé, deux grandes boîtes à lumière et un bandeau.
+// Le poli du granit y reflète des formes douces et nettes ; en tournant cet environnement (scene.environmentRotation),
+// les reflets glissent lentement sur la pierre.
+export function studioClair(renderer) {
+  const sc = new THREE.Scene();
+  const fond = new THREE.Mesh(new THREE.SphereGeometry(20, 48, 24), new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false,
+    vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: 'varying vec3 vP; void main(){ float h = normalize(vP).y; vec3 c = mix(vec3(.025,.024,.023), vec3(.2,.195,.19), smoothstep(-.35, .8, h)); gl_FragColor = vec4(c, 1.); }',
+  }));
+  sc.add(fond);
+  const boite = (w, h, x, y, z, i) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, .98, .95).multiplyScalar(i), side: THREE.DoubleSide }));
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); sc.add(m);
+  };
+  boite(7, 4, -6, 5, 6, 4.5);
+  boite(4, 7, 8, 2, 3, 2.6);
+  boite(14, 1.4, 0, 9, -2, 3);
+  boite(3, 1.2, 2, 1.5, 9, 1.6);
+  boite(12, 2.6, 0, 5.5, 11, .9);
+  const pm = new THREE.PMREMGenerator(renderer);
+  const env = pm.fromScene(sc, .01).texture;
+  pm.dispose();
+  return env;
+}
+
+// Ombre de contact très douce sous un objet posé (un disque en dégradé, multiplié sur le sol clair)
+export function ombreDouce(largeur, profondeur, force = .5) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+  const g = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+  g.addColorStop(0, `rgba(0,0,0,${force})`); g.addColorStop(.45, `rgba(0,0,0,${force * .55})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(largeur, profondeur), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.renderOrder = -1;
+  return m;
 }

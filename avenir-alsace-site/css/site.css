@@ -188,23 +188,28 @@ p { margin: 0 0 1em; }
 .vu .cadre-photo::after, .cadre-photo.vu::after { transform: scaleY(0); }
 
 /* ---------- Accueil : la plaque de granit ---------- */
-.plaque { position: relative; height: 100svh; min-height: 620px; background: var(--nuit); overflow: hidden; }
+.plaque { position: relative; height: 100svh; min-height: 620px; overflow: hidden; color: var(--encre);
+  background: radial-gradient(120% 85% at 50% 30%, #f7f5f1 0%, #ebe7e0 45%, #d6d0c7 100%); }
 .plaque canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.8s ease; }
 .plaque.gl-pret canvas { opacity: 1; }
 /* pendant que la pierre se prépare : une étincelle d'or qui respire, à l'endroit où la gravure commencera */
 .plaque::after { content: ""; position: absolute; left: 50%; top: 42%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; z-index: 1;
-  background: #ffe2a8; box-shadow: 0 0 18px 6px rgba(255, 196, 110, .55), 0 0 60px 20px rgba(255, 170, 80, .18);
+  background: #c9a35c; box-shadow: 0 0 14px 4px rgba(201, 163, 92, .45);
   animation: souffle 1.6s ease-in-out infinite; transition: opacity .8s; }
 .plaque.gl-pret::after, .plaque.repli::after { opacity: 0; animation: none; }
 @keyframes souffle { 0%, 100% { transform: scale(.7); opacity: .55; } 50% { transform: scale(1.25); opacity: 1; } }
-.plaque .sans-gl { position: absolute; inset: 0; display: none; background: #070708 url(../img/accueil-repli.jpg) center 35% / cover no-repeat; }
+.plaque .sans-gl { position: absolute; inset: 0; display: none; background: url(../img/accueil-repli.jpg) center 35% / cover no-repeat; }
 .plaque.repli canvas { display: none; }
 .plaque.repli .sans-gl { display: grid; }
 .plaque .sans-gl span { font: 500 clamp(54px, 9vw, 140px)/1 var(--serif); letter-spacing: .06em; text-transform: uppercase; color: var(--or); text-shadow: 0 -1px 0 rgba(0, 0, 0, .8), 0 1px 0 rgba(255, 255, 255, .15); }
 .plaque .haut, .plaque .bas-plaque { position: absolute; left: var(--marge); right: var(--marge); z-index: 2; }
 .plaque .haut { top: calc(var(--entete) + 4vh); display: flex; justify-content: center; }
 .plaque .bas-plaque { bottom: clamp(28px, 6vh, 64px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; }
-.plaque .bas-plaque p { margin: 0; max-width: 34em; font-size: clamp(16px, 1.35vw, 19px); color: rgba(243, 239, 232, .8); }
+.plaque .bas-plaque p { margin: 0; max-width: 34em; font-size: clamp(16px, 1.35vw, 19px); color: #4a463f; }
+.plaque .surtitre { color: var(--or-sombre); }
+.plaque .bouton.vide { --t: var(--encre); border-color: rgba(28, 27, 25, .28); }
+.plaque .bouton.vide:hover { color: var(--or-sombre); border-color: var(--or-sombre); }
+.plaque .indice-defile { color: var(--gris); }
 .plaque .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .plaque .apparait { opacity: 0; transform: translateY(16px); transition: opacity 1.2s, transform 1.4s var(--courbe); }
 .plaque.prete .apparait { opacity: 1; transform: none; }
@@ -258,9 +263,9 @@ p { margin: 0 0 1em; }
 /* esquisse (accueil) */
 .esquisse-appel { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
 .mini-composeur { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
-.mini-composeur svg, .mini-composeur canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }
-.mini-composeur { aspect-ratio: 1 / .95; }
-.mini-composeur .formes { position: absolute; left: 0; right: 0; bottom: -6px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; }
+.mini-composeur svg, .mini-composeur canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; border-radius: 6px; }
+.mini-composeur { aspect-ratio: 1 / .95; border-radius: 6px; background: radial-gradient(110% 90% at 50% 28%, #f7f5f1 0%, #e9e5de 50%, #d3cdc4 100%); box-shadow: 0 30px 80px rgba(0, 0, 0, .4); }
+.mini-composeur .formes { position: absolute; left: 0; right: 0; bottom: -48px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; }
 .mini-composeur .formes button { background: none; border: 0; padding: 6px 0; cursor: pointer; font: 500 18px/1 var(--serif); color: var(--gris-clair); transition: color .3s; }
 .mini-composeur .formes button[aria-pressed="true"] { color: var(--or-vif); font-style: italic; }
 
@@ -407,11 +412,11 @@ p { margin: 0 0 1em; }
 
 /* ---------- Composer ---------- */
 .composeur { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(28px, 4vw, 60px); align-items: start; }
-.atelier-vue { position: sticky; top: calc(var(--entete) + 20px); aspect-ratio: 1 / .92; border-radius: 4px; overflow: hidden; background: radial-gradient(120% 90% at 50% 10%, #2b2a28, #111 70%); border: 1px solid rgba(196, 164, 103, .18); }
+.atelier-vue { position: sticky; top: calc(var(--entete) + 20px); aspect-ratio: 1 / .92; border-radius: 6px; overflow: hidden; background: radial-gradient(110% 90% at 50% 28%, #f7f5f1 0%, #e9e5de 50%, #d3cdc4 100%); box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
 .atelier-vue svg, .atelier-vue canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
 .atelier-vue canvas:active { cursor: grabbing; }
-.atelier-vue .rejouer { position: absolute; top: 14px; right: 14px; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(196, 164, 103, .5); background: rgba(13, 13, 14, .6); color: var(--or-vif); font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(8px); }
-.atelier-vue .note { position: absolute; left: 16px; bottom: 14px; right: 16px; font-size: 12.5px; color: var(--gris-clair); }
+.atelier-vue .rejouer { position: absolute; top: 14px; right: 14px; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(196, 164, 103, .5); background: rgba(255, 255, 255, .7); color: var(--or-sombre); font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(8px); }
+.atelier-vue .note { position: absolute; left: 18px; bottom: 14px; right: 18px; font-size: 12.5px; color: var(--gris); }
 .reglages { display: grid; gap: 30px; }
 .reglage h3 { font: 600 12px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--or); margin-bottom: 14px; }
 .choix { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -474,6 +479,7 @@ p { margin: 0 0 1em; }
   .atelier-vue { position: relative; top: 0; aspect-ratio: auto; margin: 0 calc(var(--marge) * -.5); }
   .atelier-vue canvas { height: auto; aspect-ratio: 1 / 1.05; }
   .atelier-vue .note { position: static; padding: 0 16px 14px; }
+  .mini-composeur { margin-bottom: 40px; }
   .metier p { max-height: 8em; opacity: 1; }
   .appel-mobile { display: flex; position: fixed; z-index: 40; left: 12px; right: 12px; bottom: 12px; gap: 8px; transform: translateY(140%); transition: transform .6s var(--courbe); }
   .appel-mobile.vue { transform: none; }
@@ -529,3 +535,28 @@ p { margin: 0 0 1em; }
   .carte-txt { grid-template-columns: 1fr; gap: 8px; }
 }
 @media (max-width: 560px) { .chemin { grid-template-columns: 1fr; } .chemin .pas:nth-child(n) { margin-top: 0; } .chemin .coupe { aspect-ratio: 4 / 3.4; } }
+
+/* ---------- En-tête posé sur l'accueil clair ---------- */
+.page-index .entete:not(.plein) .marque b, .page-index .entete:not(.plein) .nav a, .page-index .entete:not(.plein) .tel,
+.page-index .entete:not(.plein) .bouton-menu { color: var(--encre); }
+.page-index .entete:not(.plein) .marque small { color: var(--gris); }
+.page-index .entete:not(.plein) .marque svg { color: var(--or-sombre); }
+.page-index .entete:not(.plein) .tel { border-color: rgba(28, 27, 25, .25); }
+.page-index .entete:not(.plein) .tel:hover { background: var(--encre); color: var(--pierre); }
+.page-index .entete:not(.plein) .bouton-menu { border-color: rgba(28, 27, 25, .3); }
+.page-index .entete:not(.plein) .nav a::after { background: var(--or-sombre); }
+html.menu-ouvert .page-index .entete .marque b, html.menu-ouvert .page-index .entete .bouton-menu { color: var(--pierre); border-color: rgba(243, 239, 232, .3); }
+
+/* ---------- Passage d'une page à l'autre ----------
+   La page qui part recule et s'assombrit ; la nouvelle monte comme une dalle qu'on lève, bord d'or en tête. */
+@view-transition { navigation: auto; }
+.entete { view-transition-name: entete; }
+::view-transition-group(entete) { animation: none; }
+::view-transition-old(root) { animation: vt-sortie .75s cubic-bezier(.7, 0, .3, 1) both; }
+::view-transition-new(root) { animation: vt-entree 1s cubic-bezier(.65, 0, .2, 1) both; }
+@keyframes vt-sortie { to { transform: scale(.93) translateY(-2%); opacity: .2; filter: brightness(.55) blur(2px); } }
+@keyframes vt-entree { from { clip-path: inset(100% 0 0 0); transform: translateY(8%); } to { clip-path: inset(0 0 0 0); transform: none; } }
+.rideau-or { position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 90; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--or) 15%, #f1dba6 50%, var(--or) 85%, transparent);
+  box-shadow: 0 0 18px 2px rgba(201, 163, 92, .55); transform: translateY(100vh); animation: rideau 1s cubic-bezier(.65, 0, .2, 1) both; }
+@keyframes rideau { 0% { transform: translateY(100vh); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(0); opacity: 0; } }
