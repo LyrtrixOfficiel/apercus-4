@@ -1,4 +1,4 @@
-/* Espace ONE, version 9 « le fil d'or ». Reprend la signature de son ancien site : le papier crème, le velours noir
+/* Espace ONE, version 10. Reprend la signature de son ancien site : le papier crème, le velours noir
  * et la fine ligne d'or qui ondule entre les deux.
  * À l'arrivée, la ligne d'or se trace avec de petits pics nerveux (le mode alerte) qui s'apaisent en deux secondes
  * en une onde douce ; le velours monte du bas puis ne bouge plus. Seule la ligne d'or respire, lentement (9 s), de quelques pixels.
@@ -9,7 +9,8 @@
   var calme = html.classList.contains('calme');
   var NS = 'http://www.w3.org/2000/svg';
   var vagues = [];
-  var t0 = performance.now();
+  // après un changement de page, la ligne attend que le voile se lève
+  var t0 = performance.now() + (html.classList.contains('arrive') ? 450 : 0);
 
   function lisse(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
   function sortie(t) { return 1 - Math.pow(1 - t, 3); }
@@ -18,7 +19,7 @@
   var FORMES = {
     // accueil : le velours remonte vers la droite comme sur sa bannière, la ligne d'or le croise
     une: {
-      bord: function (u, r) { return 0.60 - 0.44 * lisse(0.28, 1.04, u) + 0.05 * Math.sin(u * 4.1 + 0.6 + r * 0.9) + 0.012 * Math.sin(u * 9 + r * 2); },
+      bord: function (u, r) { return 0.60 - 0.30 * lisse(0.28, 1.04, u) + 0.05 * Math.sin(u * 4.1 + 0.6 + r * 0.9) + 0.012 * Math.sin(u * 9 + r * 2); },
       or: function (u, r) { return 0.545 - 0.05 * Math.sin(u * 3.0 + 0.3) + 0.14 * lisse(0.50, 1.0, u) - 0.03 * r * Math.sin(u * 5 + 1); }
     },
     // pages : plus bas, plus plat

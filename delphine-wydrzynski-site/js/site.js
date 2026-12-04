@@ -174,14 +174,23 @@
       if (cible) { e.preventDefault(); if (menuOuvert) fermerMenu(); allerA(cible); history.replaceState(null, '', url.hash); }
       return;
     }
-    // vers une autre page du site : un fondu court
+    // vers une autre page du site : le voile de velours monte, la ligne d'or en tête, puis se lève sur la page suivante
     if (url.origin === location.origin && /\.html$|\/$/.test(url.pathname) && a.target !== '_blank' && !a.hasAttribute('download') && href.indexOf('mailto:') && href.indexOf('tel:')) {
       e.preventDefault();
+      if (calme) { location.href = a.href; return; }
+      try { sessionStorage.setItem('voile', '1'); } catch (x) {}
+      html.classList.remove('arrive');
       html.classList.add('sortie');
-      setTimeout(function () { location.href = a.href; }, menuOuvert ? 260 : 200);
+      setTimeout(function () { location.href = a.href; }, 640);
     }
   });
-  window.addEventListener('pageshow', function () { html.classList.remove('sortie'); });
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    // retour arrière : la page revient telle quelle, sans voile
+    html.classList.add('sans-voile'); html.classList.remove('sortie', 'arrive');
+    try { sessionStorage.removeItem('voile'); } catch (x) {}
+    requestAnimationFrame(function () { requestAnimationFrame(function () { html.classList.remove('sans-voile'); }); });
+  });
   // arrivée sur une ancre (index.html#accompagnements depuis une autre page)
   if (location.hash) { var c0 = document.getElementById(location.hash.slice(1)); if (c0) setTimeout(function () { if (lenis) lenis.scrollTo(c0, { offset: -70, immediate: true }); }, 60); }
   // pages préparées au survol

@@ -22,10 +22,12 @@
 <link rel="preload" href="polices/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="images/papier.webp" as="image">
 <link rel="preload" href="images/velours.webp" as="image">
-<link rel="stylesheet" href="css/style.css?v=202612040206">
-<script>(function(){var h=document.documentElement;h.classList.add('js');if(/[?&]calme=1/.test(location.search))h.classList.add('calme');setTimeout(function(){h.classList.add('secours')},2500)})()</script>
+<link rel="stylesheet" href="css/style.css?v=202612041614">
+<script>(function(){var h=document.documentElement;h.classList.add('js');if(/[?&]calme=1/.test(location.search))h.classList.add('calme');else{try{if(sessionStorage.getItem('voile')){h.classList.add('arrive');sessionStorage.removeItem('voile')}}catch(e){}}setTimeout(function(){h.classList.add('secours')},2500)})()</script>
 </head>
 <body data-page="accueil">
+
+<div class="voile" aria-hidden="true"><svg viewBox="0 0 1440 1300" preserveAspectRatio="none" focusable="false"><path d="M0 138C380 38 980 28 1440 108"/><path d="M0 1162C420 1282 1060 1272 1440 1192"/></svg><span class="voile-mot">Espace <b>ONE</b></span></div>
 
 <a class="aller-contenu" href="#contenu">Aller au contenu</a>
 
@@ -105,10 +107,12 @@
         <a class="bouton bouton-creux" href="#accompagnements">Les accompagnements</a>
       </div>
     </div>
-    <figure class="une-photo" data-entre-photo>
-      <img src="images/toucher-44-800.webp" srcset="images/toucher-44-800.webp 800w, images/toucher-44-1600.webp 1600w" sizes="(max-width: 900px) 74vw, 30vw" alt="Des mains posées avec douceur sur la tête d'une femme allongée, les yeux fermés" fetchpriority="high">
-    </figure>
   </div>
+  <figure class="une-photo">
+    <img src="images/repos-13-800.webp" srcset="images/repos-13-800.webp 800w, images/repos-13-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 45vw" alt="Une femme, les yeux fermés, le visage dans une lumière dorée" fetchpriority="high">
+  </figure>
+  <svg class="une-fil une-fil-cote" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M13 0C1 200-3 380 0 520C3 700 11 820 9 1000"/></svg>
+  <svg class="une-fil une-fil-bas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 96C35 74 70 104 100 88"/></svg>
   <div class="vague vague-une" data-vague data-forme="une" data-depart></div>
   <ul class="une-reperes" data-entre style="--d:1.2s">
     <li><b>Séance de 55 min</b> allongée, habillée</li>
@@ -338,7 +342,7 @@
 <script src="js/vendor/lenis.min.js"></script>
 <button class="haut" type="button" aria-label="Remonter en haut de la page"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="anneau-fond" cx="26" cy="26" r="24"/><circle class="anneau" cx="26" cy="26" r="24" pathLength="1"/></svg><span aria-hidden="true">&#8593;</span></button>
 
-<script src="js/fil.js?v=202612040206"></script>
-<script src="js/site.js?v=202612040206"></script>
+<script src="js/fil.js?v=202612041614"></script>
+<script src="js/site.js?v=202612041614"></script>
 </body>
 </html>

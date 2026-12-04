@@ -167,14 +167,25 @@ body:has(.tete-sombre) .entete:not(.plein) .bouton-menu { background: rgba(245, 
 .vague-fil { top: 0; bottom: 0; height: auto; z-index: 0; opacity: .9; }
 
 /* ---------- Accueil : la une, comme sa bannière ---------- */
-.une { --hv: clamp(250px, 44vh, 520px); position: relative; min-height: 100svh; display: flex; flex-direction: column; padding-top: clamp(96px, 12vh, 132px); overflow: hidden; background: var(--creme); }
-.une-grille { position: relative; z-index: 1; flex: 1; display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, .72fr); align-items: center; gap: clamp(32px, 5vw, 90px); padding-bottom: calc(var(--hv) * .5 + 34px); }
+.une { --hv: clamp(230px, 40vh, 480px); --pw: clamp(380px, 45vw, 1000px); --gauche: max(var(--bord), calc((100vw - var(--large)) / 2 + var(--bord))); position: relative; min-height: 100svh; display: flex; flex-direction: column; padding-top: clamp(96px, 12vh, 132px); overflow: hidden; background: var(--creme); }
+.une-grille { position: relative; z-index: 3; flex: 1; display: flex; align-items: center; padding-bottom: calc(var(--hv) * .5 + 34px); }
+.une-texte { width: min(660px, calc(100vw - var(--pw) - var(--gauche) - clamp(28px, 4vw, 72px))); }
+.une .titre-geant { font-size: clamp(3.4rem, 6.2vw, 8rem); }
 .une-qui { font: 650 .8rem/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--or-fonce); margin-bottom: 1.6rem; }
 .une-sous { margin-top: 1.4rem; font: italic 400 clamp(1.5rem, 2.2vw, 2.1rem)/1.2 var(--serif); color: var(--texte); }
 .une .chapeau { margin-top: .9rem; color: var(--texte); max-width: 31em; }
-.une-photo { position: relative; z-index: 1; align-self: end; justify-self: end; width: min(100%, 430px); margin-bottom: calc(var(--hv) * -.3); }
-.une-photo img { object-position: 50% 30%; }
-.une-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--rayon); box-shadow: 0 40px 80px -40px rgba(27, 23, 20, .5); }
+/* la grande photo, bord gauche ondulé comme la ligne d'or ; le velours passe dessus */
+.une-photo { position: absolute; z-index: 1; top: clamp(82px, 10vh, 100px); right: 0; bottom: 0; width: var(--pw); margin: 0; overflow: hidden; background: var(--sable); -webkit-mask: url("../images/bord-photo.svg") 0 0 / 100% 100% no-repeat; mask: url("../images/bord-photo.svg") 0 0 / 100% 100% no-repeat; }
+.une-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; animation: devoile 1.9s var(--entree) .1s both; }
+@keyframes devoile { from { clip-path: inset(100% 0 0 0); transform: scale(1.16); } to { clip-path: inset(0 0 0 0); transform: none; } }
+.une-fil { position: absolute; z-index: 1; overflow: visible; pointer-events: none; fill: none; stroke: var(--or-vif); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+.une-fil path { vector-effect: non-scaling-stroke; }
+.une-fil-cote { animation: trace-cote 2.4s var(--entree) .5s both; }
+.une-fil-bas { animation: trace-bas 2.2s var(--entree) .6s both; }
+@keyframes trace-cote { from { clip-path: inset(-2% -20% 100% -20%); } to { clip-path: inset(-2% -20% -2% -20%); } }
+@keyframes trace-bas { from { clip-path: inset(-20% 100% -20% -2%); } to { clip-path: inset(-20% -2% -20% -2%); } }
+.une-fil-cote { top: clamp(82px, 10vh, 100px); right: 0; bottom: 0; width: var(--pw); height: calc(100% - clamp(82px, 10vh, 100px)); }
+.une-fil-bas { display: none; }
 .une-reperes { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 clamp(24px, 4vw, 64px); width: 100%; max-width: var(--large); margin: 0 auto; padding: 0 var(--bord) clamp(22px, 3.4vh, 34px); font-size: .9rem; color: var(--clair-60); }
 .une-reperes b { display: block; font-weight: 700; color: var(--clair); }
 
@@ -451,9 +462,34 @@ body:has(.tete-sombre) .entete:not(.plein) .bouton-menu { background: rgba(245, 
 .legal h2 { margin: 2.4rem 0 .6rem; font: 400 1.6rem/1.2 var(--serif); color: var(--encre); }
 .legal p { max-width: 46em; }
 
-/* ---------- Passage d'une page à l'autre : un fondu court, sans écran ---------- */
-main, .pied { transition: opacity .22s ease; }
-.sortie main, .sortie .pied { opacity: 0; }
+/* ---------- Passage d'une page à l'autre : un voile de velours, bords ondulés, la ligne d'or en tête ---------- */
+.voile { position: fixed; z-index: 95; left: 0; top: 0; width: 100%; height: 130vh; display: grid; place-items: center; background: var(--velours); color: var(--clair); pointer-events: none; transform: translate3d(0, 101vh, 0); visibility: hidden; -webkit-mask: url("../images/voile.svg") 0 0 / 100% 100% no-repeat; mask: url("../images/voile.svg") 0 0 / 100% 100% no-repeat; }
+.voile svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--or-vif); stroke-width: 1.3; }
+.voile path { vector-effect: non-scaling-stroke; }
+.voile-mot { font: 400 clamp(2rem, 4vw, 3.4rem)/1 var(--serif); letter-spacing: .01em; opacity: 0; transform: translateY(14px); transition: opacity .4s, transform .6s var(--entree); }
+.voile-mot b { font-weight: 400; color: var(--or-clair); }
+.sortie .voile { visibility: visible; transform: translate3d(0, -15vh, 0); transition: transform .62s cubic-bezier(.7, 0, .25, 1); }
+.sortie .voile-mot { opacity: 1; transform: none; transition-delay: .3s; }
+.arrive .voile { visibility: visible; animation: leve .95s cubic-bezier(.65, 0, .25, 1) .12s both; }
+.arrive .voile-mot { opacity: 1; transform: none; animation: efface .4s ease .1s both; }
+@keyframes leve { from { transform: translate3d(0, -15vh, 0); } to { transform: translate3d(0, -135vh, 0); visibility: hidden; } }
+@keyframes efface { from { opacity: 1; } to { opacity: 0; } }
+.sans-voile .voile { transition: none !important; animation: none !important; visibility: hidden !important; }
+/* les entrées de page attendent un peu que le voile se lève */
+.arrive :is(.une, .tete) [data-titre] .mot > span { animation-delay: calc(.5s + var(--i) * 70ms); }
+.arrive [data-entre] { animation-delay: calc(var(--d, .2s) + .4s); }
+.arrive .une-photo img { animation-delay: .4s; }
+.arrive .une-fil { animation-delay: .8s; }
+
+/* ---------- Les seuils : chaque section entre sur la précédente par une courbe douce, plus de coupe droite ---------- */
+main > section { position: relative; }
+main > section + section::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: calc(1px - var(--seuil)); height: var(--seuil); background: inherit; pointer-events: none; -webkit-mask: url("../images/seuil-a.svg") 0 0 / 100% 100% no-repeat; mask: url("../images/seuil-a.svg") 0 0 / 100% 100% no-repeat; }
+main > section:nth-of-type(odd) + section::after { -webkit-mask-image: url("../images/seuil-b.svg"); mask-image: url("../images/seuil-b.svg"); }
+main > section + :is(.corps, .bloc-nuit, .appel)::after { background: url("../images/seuil-a-or.svg") 0 0 / 100% 100% no-repeat, var(--velours); }
+main > section:nth-of-type(odd) + :is(.corps, .bloc-nuit, .appel)::after { background: url("../images/seuil-b-or.svg") 0 0 / 100% 100% no-repeat, var(--velours); }
+main > :is(.une, .tete) + section::after, main > .bloc-nuit + .bloc-nuit::after, main > .tete-sombre + :is(.corps, .bloc-nuit)::after { display: none; }
+:root { --seuil: clamp(38px, 6vw, 110px); }
+.seance, .avis, .appel { overflow: visible; overflow-x: clip; }
 
 /* ---------- Tablette et téléphone ---------- */
 @media (max-width: 1100px) {
@@ -479,11 +515,17 @@ main, .pied { transition: opacity .22s ease; }
   .menu-pied { padding-top: 18px; gap: 10px 22px; }
   .plus-de li { font-size: 1.62rem; }
 
-  .une, .vague-une { --hv: clamp(210px, 33vh, 290px); }
-  .une { padding-top: 98px; }
+  .une, .vague-une { --hv: clamp(200px, 30vh, 270px); }
+  .une { min-height: 0; padding-top: 80px; }
+  .une-photo { position: relative; order: -1; top: auto; right: auto; bottom: auto; flex: none; width: 100%; height: clamp(260px, 44svh, 420px); -webkit-mask-image: url("../images/bord-photo-bas.svg"); mask-image: url("../images/bord-photo-bas.svg"); }
+  .une-photo img { object-position: 50% 32%; }
+  .une-fil-cote { display: none; }
+  .une-fil-bas { display: block; top: 80px; left: 0; width: 100%; height: clamp(260px, 44svh, 420px); }
+  .une-grille { padding-top: 22px; }
+  .une-texte { width: 100%; }
+  .une .titre-geant { font-size: clamp(3.2rem, 15vw, 4.6rem); }
   .une-qui { font-size: .8rem; letter-spacing: .12em; margin-bottom: 1.1rem; }
   .une-grille { grid-template-columns: 1fr; gap: 30px; align-items: start; padding-bottom: calc(var(--hv) * .8 + 12px); }
-  .une-photo { display: none; }
   .une-reperes { grid-template-columns: repeat(2, auto); gap: 0 28px; font-size: .84rem; padding-bottom: 20px; }
   .une-reperes li:nth-child(2) { display: none; }
   .une .actions .bouton, .tete .actions .bouton { flex: 1 1 100%; }
