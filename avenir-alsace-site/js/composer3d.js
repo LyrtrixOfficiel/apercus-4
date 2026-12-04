@@ -41,13 +41,13 @@ function atelier(canvas, opts = {}) {
   placer(-.55, .38, dist0);
 
   // lumière de studio : une grande source douce, l'ombre posée sur un sol invisible
-  const cle = new THREE.DirectionalLight(0xffffff, 1.5); cle.position.set(-2.4, 4.2, 3); cle.castShadow = true;
+  const cle = new THREE.DirectionalLight(0xfff2e0, 1.9); cle.position.set(-2.4, 4.2, 3); cle.castShadow = true;
   cle.shadow.mapSize.set(2048, 2048); Object.assign(cle.shadow.camera, { left: -2.2, right: 2.2, top: 2.6, bottom: -1.6 });
   cle.shadow.bias = -.0004; cle.shadow.radius = 12; cle.shadow.blurSamples = 20;
   scene.add(cle, new THREE.HemisphereLight(0xffffff, 0xcfc8bd, .4));
-  const sol = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: .2 }));
+  const sol = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: .5 }));
   sol.rotation.x = -Math.PI / 2; sol.receiveShadow = true; scene.add(sol);
-  const contact = ombreDouce(1.9, 2.8, .4); contact.position.set(0, .002, .8); scene.add(contact);
+  const contact = ombreDouce(1.9, 2.8, .7); contact.position.set(0, .002, .8); scene.add(contact);
 
   const monument = new THREE.Group(); scene.add(monument);
   let stele = null, matStele = null, socle = null, tombale = null, deco = new THREE.Group(); monument.add(deco);
