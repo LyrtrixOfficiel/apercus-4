@@ -390,8 +390,6 @@
   /* ---------------- le cadre ---------------- */
   var nav = PAGES.map(function (p) { return '<a href="#' + p.id + '" data-page="' + p.id + '">' + e(p.nom) + '</a>'; }).join('');
   var credits = (F.credits || []).join(', ');
-  var bonjour = H.classList.contains('bonjour-actif') ?
-    '<div class="rideau" aria-hidden="true"><div class="ri-tole"></div><div class="ri-texte"><p class="ri-salut">' + mots('Bonjour' + (PRENOM ? ' ' + PRENOM : '') + ',') + '</p><p class="titre ri-nom">' + mots(NOM) + '</p><p class="cap ri-metier">' + e(METIER) + ' à ' + e(VILLE) + '</p></div><div class="ri-barre"></div></div>' : '';
   var corps =
     '<canvas class="scene" id="scene" aria-hidden="true"></canvas><div class="repli" aria-hidden="true">' + img(PH.repli, '', '100vw') + '</div>' +
     '<div class="apercu"><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '</a><p>Aperçu préparé pour <b>' + e(NOM) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p></div>' +
@@ -400,7 +398,7 @@
     '<nav class="menu" id="menu" aria-label="Menu" hidden><div class="menu-liens">' + PAGES.map(function (p) { return '<a href="#' + p.id + '" data-page="' + p.id + '"><small>' + nb(p.heure) + ', ' + e(p.moment) + '</small><span class="titre">' + mots(p.nom) + '</span></a>'; }).join('') + '</div>' +
     '<div class="menu-bas">' + (TEL ? '<a class="bt bt-fort" href="tel:' + telLien(TEL) + '">' + nb(TEL) + '</a>' : '') + '<button class="bt" id="fermer-menu" type="button">Fermer</button></div></nav>' +
     '<main id="contenu">' + PAGES.map(function (p) { return '<div class="page" id="' + p.id + '" data-page="' + p.id + '" hidden>' + CONTENUS[p.id] + '</div>'; }).join('') + '</main>' +
-    '<div class="passage" aria-hidden="true"><p class="pa-heure"></p><p class="titre pa-titre"></p><p class="pa-moment"></p></div>' + bonjour +
+    '<div class="passage" aria-hidden="true"><p class="pa-heure"></p><p class="titre pa-titre"></p><p class="pa-moment"></p></div>' +
     '<footer class="pied"><div class="store-bord" aria-hidden="true"></div><div class="pi-haut"><p class="titre pi-grand">Votre site peut avoir autant de pages que vous voulez.</p><ul class="pi-pages">' +
     PAGES.map(function (p) { return '<li><a href="#' + p.id + '" data-page="' + p.id + '">' + e(p.nom) + '</a></li>'; }).join('') +
     T.pages.map(function (t) { return '<li class="plus">' + e(t) + '</li>'; }).join('') + '</ul></div>' +
@@ -666,21 +664,65 @@
   window.addEventListener('hashchange', function () { var h = (location.hash || '').slice(1).replace(/[^\w-]/g, ''); if (h && $('#' + h) && $('#' + h).classList.contains('page')) changer(h); });
   setTimeout(function () { mesurerReperes(); surDefile(lenis ? lenis.scroll : window.pageYOffset); }, 60);
 
-  /* ---------------- le volet Bonjour : le rideau de fer se lève sur le comptoir ---------------- */
-  var rideau = $('.rideau');
-  if (rideau) {
-    if (lenis) lenis.stop();
-    if (troisD) poser({ heure: 0, focus: 2.4, ouv: 0.5 }, false);
-    var fini = false;
-    var finir = function () {
-      if (fini) return; fini = true;
-      rideau.classList.add('monte');
-      setTimeout(function () { rideau.remove(); H.classList.remove('bonjour-actif'); if (lenis) { lenis.start(); lenis.resize(); } mesurerReperes(); }, 1300);
-    };
-    requestAnimationFrame(function () { rideau.classList.add('go'); });
-    setTimeout(finir, 2500);
-    rideau.addEventListener('click', finir);
-    D.addEventListener('keydown', function k() { finir(); D.removeEventListener('keydown', k); });
+  /* ---------------- l'ouverture : le bar s'éclaire pendant le chargement. La caméra part du verre posé sur le zinc, dans la
+     pénombre ; le soleil monte dans la salle à mesure que tout se charge et la caméra recule le long du comptoir jusqu'au
+     plan de l'accueil ; puis la bande de papier au nom du bar monte se poser sous la scène, avec son store ---------------- */
+  /* p (0 à 1) : le chargement, qui attend vraiment les polices et la première image de la scène (0,9 s au moins, 2,5 s au plus) ;
+     q (0 à 1) : la transition vers l'accueil. ?gel=0.4 fige une image (1.5 : la transition à moitié), pour les captures. */
+  function ouvrir(o) {
+    var gel = /[?&]gel=([\d.]+)/.exec(Q), t0 = performance.now(), avant = t0, pret = false, p = 0, q = 0, t1 = 0;
+    Promise.all(o.attendre.map(function (x) { return Promise.resolve(x).catch(function () {}); })).then(function () { pret = true; });
+    setTimeout(function () { pret = true; }, 2050);
+    if (gel) { var g = Math.min(2, +gel[1]); (function fige() { o.rendu(Math.min(g, 1), Math.max(0, g - 1)); requestAnimationFrame(fige); })(); return; }
+    (function image(t) {
+      var dt = Math.min(64, t - avant); avant = t;
+      if (!t1) { p = Math.min(pret ? 1 : 0.86, p + dt / (pret && t - t0 > o.duree ? 260 : o.duree)); if (p >= 1 && t - t0 >= 900) t1 = t; }
+      else q = Math.min(1, (t - t1) / o.tr);
+      o.rendu(p, q);
+      if (q < 1) requestAnimationFrame(image); else o.fin();
+    })(t0);
   }
+  function borne(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function seg(x, a, b) { return borne((x - a) / (b - a)); }
+  function doux(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function sortie(x) { return 1 - Math.pow(1 - x, 3); }
+
+  var heroO = H.classList.contains('chargement') && troisD && idDepart === 'zinc' ? $('#zinc .enseigne') : null;
+  if (heroO) {
+    if (lenis) lenis.stop();
+    var bandeO = $('.en-bande', heroO), dedansO = $$('.en-gauche > *, .en-droite > *, .defiler', heroO), teteO = $('.tete'), apercuO = $('.apercu');
+    var A = { px: 0.12, py: 1.24, pz: 0.56, tx: -0.62, ty: 1.15, tz: 0.04, fov: 22, ox: 0, heure: 0, focus: 0.9, ouv: 1.9, clair: 0.3, halo: 0.4 };
+    var voileO = D.createElement('div'); voileO.className = 'ouv-voile'; voileO.setAttribute('aria-hidden', 'true'); D.body.insertBefore(voileO, D.body.firstChild.nextSibling);
+    var B = POSES.zinc, premiere = new Promise(function (ok) { requestAnimationFrame(function () { requestAnimationFrame(ok); }); });
+    ouvrir({
+      duree: 1050, tr: 1000,
+      attendre: [D.fonts ? D.fonts.ready : 0, premiere],
+      rendu: function (p, q) {
+        var c = doux(.58 * p + .42 * q), pose = {};
+        /* le regard reste sur le verre pendant que la caméra recule, puis glisse vers le comptoir entier */
+        var ct = Math.pow(c, 2.4);
+        Object.keys(A).forEach(function (k) { var b = k in B ? B[k] : 1; pose[k] = A[k] + (b - A[k]) * (k.charAt(0) === 't' ? ct : c); });
+        pose.py += .32 * Math.sin(Math.PI * c); pose.fov += 8 * Math.sin(Math.PI * c);
+        pose.clair = .3 + .7 * sortie(seg(.75 * p + .25 * q, 0, 1)); pose.halo = .4 + .6 * seg(q, 0, 1);
+        /* la pénombre du bar pas encore ouvert, que le soleil chasse */
+        voileO.style.opacity = (1 - sortie(seg(.8 * p + .2 * q, .05, 1))) * .82;
+        Z.pose(pose, true);
+        /* la bande de papier monte se poser sous la scène, son store en tête */
+        var m = sortie(seg(q, .1, .85));
+        bandeO.style.transform = 'translate3d(0,' + ((1 - m) * 110).toFixed(2) + '%,0)';
+        dedansO.forEach(function (x, i) { var b = sortie(seg(q, .32 + i * .06, .82 + i * .04)); x.style.opacity = b; x.style.transform = 'translateY(' + ((1 - b) * 16).toFixed(1) + 'px)'; });
+        var h = sortie(seg(q, .45, 1));
+        teteO.style.transform = 'translateY(' + ((1 - h) * -100).toFixed(1) + '%)'; teteO.style.opacity = h; apercuO.style.opacity = h;
+      },
+      fin: function () {
+        voileO.remove();
+        [bandeO, teteO, apercuO].concat(dedansO).forEach(function (x) { x.style.transform = ''; x.style.opacity = ''; });
+        H.classList.remove('chargement');
+        var fin = {}; for (var k in B) fin[k] = B[k]; fin.clair = 1; fin.halo = 1; Z.pose(fin, true);
+        if (lenis) { lenis.start(); lenis.resize(); }
+        mesurerReperes(); surDefile(lenis ? lenis.scroll : window.pageYOffset);
+      }
+    });
+  } else H.classList.remove('chargement');
   window.ZINC = { changer: changer, poses: POSES, reperes: function () { return reperes; } };
 })();

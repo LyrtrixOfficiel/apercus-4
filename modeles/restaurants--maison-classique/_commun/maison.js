@@ -2,7 +2,7 @@
    Toute la maquette est écrite ici à partir de window.FICHE (voir _outils/generer.py).
    L'idée : le site est une grande carte de restaurant imprimée sur beau papier. Un cadre de filets doubles borde l'écran,
    la typographie fait le travail (serif de caractère, petites capitales, chiffres romains, folios), de grandes photos
-   réelles bien cadrées arrivent doucement. Bonjour : la couverture de la carte qui s'ouvre. Entre deux pages : une feuille
+   réelles bien cadrées arrivent doucement. Ouverture : le cadre se trace et le nom se compose. Entre deux pages : une feuille
    qui tourne. La carte (page II) est une carte en trois volets qui se déplie au défilement. Réserver : un carton-réponse,
    une phrase à trous, qui part par SMS ou par appel depuis le téléphone du visiteur.
    Script classique, sans module : la page s'ouvre aussi depuis le disque. Ne lit jamais prefers-reduced-motion. */
@@ -486,12 +486,10 @@
     (TEL ? '<a class="bt" href="tel:' + telLien(TEL) + '">Appeler le ' + nbsp(TEL) + '</a>' : '') + '<button class="bt menu-x" type="button" id="menu-x">Fermer</button></div></div>' +
     '<div class="cadre" aria-hidden="true"><i></i></div><div class="grain" aria-hidden="true"></div>' +
     '<div class="tourne" id="tourne" aria-hidden="true"><div class="feuille"><div class="f-in"><p class="f-n"></p><p class="f-t"></p>' + FLEURON + '<p class="petites f-nom">' + e(NOM) + '</p></div><span class="f-ombre"></span></div></div>';
-  var bonjour = '';
-  if (H.classList.contains('bonjour-actif')) {
-    bonjour = '<div class="bonjour" id="bonjour" aria-hidden="true"><div class="bj-f"><div class="bj-in"><p class="bj-salut">' + ('Bonjour' + (PRENOM ? ' ' + PRENOM : '') + ',').split('').map(function (c, i) { return '<span style="--i:' + i + '">' + (c === ' ' ? '&nbsp;' : e(c)) + '</span>'; }).join('') + '</p>' + FLEURON +
-      '<p class="bj-nom">' + NOM.split(' ').map(function (m, k) { return '<span class="mo">' + m.split('').map(function (c, i) { return '<span style="--i:' + (i + k * 3) + '">' + e(c) + '</span>'; }).join('') + '</span>'; }).join(' ') + '</p><p class="petites bj-l">' + e(METIER) + LOSANGE + e(VILLE) + '</p></div><span class="bj-ombre"></span></div></div>';
-  }
-  D.body.insertAdjacentHTML('afterbegin', corps + bonjour);
+  // l'ouverture (voir tout en bas) : le cadre de filets se trace, le fleuron, puis le nom se compose
+  var ouv = H.classList.contains('chargement') ? '<svg class="ouv-cadre" id="ouv-cadre" aria-hidden="true"><path class="o1" pathLength="1"/><path class="o1" pathLength="1"/><path class="o2" pathLength="1"/><path class="o2" pathLength="1"/></svg>' +
+    FLEURON.replace('class="fleuron"', 'class="ouv-fleuron" id="ouv-fleuron"') : '';
+  D.body.insertAdjacentHTML('afterbegin', corps + ouv);
   /* le nom en très grand : taille réglée sur sa longueur */
   var lg = NOM.length;
   H.style.setProperty('--nom-k', String(clamp(14 / Math.max(lg, 8), 0.42, 1.2).toFixed(3)));
@@ -742,8 +740,7 @@
   $$('.cv-b', EC)[1].setAttribute('aria-pressed', 'true');
   choisirJour(premier < JOURS_L.length ? premier : 0);
 
-  /* ---------------- le bonjour : la couverture de la carte s'ouvre ---------------- */
-  var BJ = $('#bonjour');
+  /* ---------------- le départ ---------------- */
   function demarrer() {
     H.classList.add('pret');
     guetter();
@@ -762,10 +759,122 @@
   verti = window.innerWidth < 900;
   brancherPlats();
   if (location.hash) { var h0 = location.hash.slice(1); if (D.getElementById(h0)) setTimeout(function () { aller(h0); }, 60); }
-  if (BJ) {
+  /* ---------------- l'ouverture : la carte se compose ----------------
+     Pendant le chargement (polices, photo d'accueil décodée), sur le papier nu, le double filet du cadre se trace autour de
+     l'écran (il part du haut et se referme en bas), le fleuron se dessine au centre, puis le nom de la maison se compose
+     mot à mot dans la typographie du titre. Quand tout est prêt, le fleuron et le nom glissent à leur place dans l'accueil
+     (ils deviennent le fleuron et le titre), le tracé devient le cadre de la page, les photos se découvrent et les lignes
+     de l'accueil arrivent. ?gel=0..2 fige une image (captures) ; ?sansbonjour et ?calme=1 sautent l'ouverture. */
+  var OC = $('#ouv-cadre'), OF = $('#ouv-fleuron');
+  if (H.classList.contains('chargement') && OC) (function () {
     if (lenis) lenis.stop();
-    H.classList.add('bj-go');
-    setTimeout(function () { BJ.classList.add('ouvre'); demarrer(); if (lenis) lenis.start(); }, 2150);
-    setTimeout(function () { if (BJ.parentNode) BJ.parentNode.removeChild(BJ); H.classList.remove('bonjour-actif', 'bj-go'); }, 3200);
-  } else demarrer();
+    var surAccueil = !location.hash || location.hash === '#accueil';
+    var HE = $('#accueil .heros'), NOMH = $('.h-nom', HE), FLH = $('.fleuron', HE), CADRE = $('.cadre'), CI = $('.cadre i');
+    var MAIN = $('#main'), TT = $('#tete'), AP = $('.apercu'), PIED = $('.pied');
+    // l'accueil est posé d'avance (caché) : le titre et le fleuron sont déjà à leur place, les autres lignes arriveront
+    var aps = $$('.ap', HE), lignes = [];
+    aps.forEach(function (a) { a.style.transition = 'none'; a.classList.add('vu'); });
+    if (NOMH) { NOMH.classList.add('vu'); NOMH.style.opacity = '0'; }
+    if (FLH) { FLH.classList.add('vu'); FLH.style.opacity = '0'; }
+    aps.forEach(function (a) { Array.prototype.forEach.call(a.children, function (c) { if (c !== NOMH && c !== FLH) { lignes.push(c); c.style.opacity = '0'; } }); });
+    // le nom du chargement : une copie du titre, mot à mot
+    var CL = D.createElement('div');
+    CL.className = 'ouv-nom'; CL.setAttribute('aria-hidden', 'true');
+    CL.innerHTML = NOMH ? NOMH.innerHTML : e(NOM);
+    D.body.appendChild(CL);
+    var MOTS = $$('.mo > span', CL), nM = MOTS.length, MOTSH = NOMH ? $$('.mo', NOMH) : [];
+    var CHEM = $$('path', OC), FP = $$('path', OF).filter(function (x) { return !x.classList.contains('plein'); }), FPL = $('.plein', OF);
+    var parti = false;
+    var im = $('#accueil .heros img');
+    function rendu(p, q) {
+      var W = innerWidth, Hh = innerHeight, cs = getComputedStyle(CADRE), m = parseFloat(cs.top) || 0;
+      // le double filet : deux moitiés partent du milieu du haut et se rejoignent au milieu du bas
+      OC.setAttribute('viewBox', '0 0 ' + W + ' ' + Hh); OC.setAttribute('width', W); OC.setAttribute('height', Hh);
+      [[m + 0.5, cs.borderTopColor, sortie(seg(p, 0, 0.7))], [m + 5.5, getComputedStyle(CI).borderTopColor, sortie(seg(p, 0.14, 0.84))]].forEach(function (f, k) {
+        var a = f[0], x0 = a, x1 = W - a, y0 = a, y1 = Hh - a, cx = W / 2;
+        CHEM[k * 2].setAttribute('d', 'M' + cx + ' ' + y0 + 'H' + x0 + 'V' + y1 + 'H' + cx);
+        CHEM[k * 2 + 1].setAttribute('d', 'M' + cx + ' ' + y0 + 'H' + x1 + 'V' + y1 + 'H' + cx);
+        CHEM[k * 2].style.stroke = CHEM[k * 2 + 1].style.stroke = f[1];
+        CHEM[k * 2].style.strokeDashoffset = CHEM[k * 2 + 1].style.strokeDashoffset = String(1 - f[2]);
+      });
+      // le titre : sa typographie, l'étendue de ses mots
+      var r = NOMH ? NOMH.getBoundingClientRect() : { left: W * 0.1, top: Hh * 0.45, width: W * 0.8, height: 60 };
+      if (NOMH) {
+        var c = getComputedStyle(NOMH), st = CL.style;
+        st.fontFamily = c.fontFamily; st.fontSize = c.fontSize; st.fontWeight = c.fontWeight; st.letterSpacing = c.letterSpacing;
+        st.lineHeight = c.lineHeight; st.textAlign = c.textAlign; st.color = c.color;
+      }
+      CL.style.width = r.width + 'px'; CL.style.left = r.left + 'px'; CL.style.top = r.top + 'px';
+      var tg = 1e5, td = -1e5, th = 1e5, tb = -1e5;
+      MOTSH.forEach(function (x) { var b = x.getBoundingClientRect(); tg = Math.min(tg, b.left); td = Math.max(td, b.right); th = Math.min(th, b.top); tb = Math.max(tb, b.bottom); });
+      if (!MOTSH.length) { tg = r.left; td = r.left + r.width; th = r.top; tb = r.top + r.height; }
+      var tw = td - tg, hn = tb - th, s0 = Math.min(1, W * 0.84 / Math.max(1, tw));
+      // au départ, le fleuron et le nom sont groupés au centre de l'écran
+      var gH = 24 + 26 + hn * s0, gT = Hh / 2 - gH / 2;
+      var k = surAccueil ? doux(seg(q, 0.08, 0.68)) : 0;
+      var ncx = W / 2 + ((tg + td) / 2 - W / 2) * k, ncy = gT + 50 + hn * s0 / 2 + ((th + tb) / 2 - (gT + 50 + hn * s0 / 2)) * k;
+      CL.style.transformOrigin = ((tg + td) / 2 - r.left).toFixed(1) + 'px ' + ((th + tb) / 2 - r.top).toFixed(1) + 'px';
+      CL.style.transform = 'translate3d(' + (ncx - (tg + td) / 2).toFixed(1) + 'px,' + (ncy - (th + tb) / 2).toFixed(1) + 'px,0) scale(' + (s0 + (1 - s0) * k).toFixed(4) + ')';
+      MOTS.forEach(function (x, i) {
+        var a = 0.34 + i * 0.3 / Math.max(1, nM);
+        x.style.transform = 'translate3d(0,' + (108 * (1 - sortie(seg(p, a, a + 0.36)))).toFixed(1) + '%,0)';
+      });
+      // le fleuron
+      var fx = W / 2, fy = gT + 12, fr = FLH && surAccueil ? FLH.getBoundingClientRect() : null;
+      if (fr) { fx += (fr.left + fr.width / 2 - fx) * k; fy += (fr.top + fr.height / 2 - fy) * k; }
+      OF.style.transform = 'translate3d(' + (fx - 59).toFixed(1) + 'px,' + (fy - 12).toFixed(1) + 'px,0)';
+      var dess = String(1 - sortie(seg(p, 0.08, 0.55)));
+      FP.forEach(function (x) { x.style.strokeDashoffset = dess; });
+      FPL.style.opacity = String(seg(p, 0.45, 0.6));
+      // la page arrive : l'en-tête, les photos qui se découvrent, les lignes de l'accueil une à une
+      var fond = String(seg(q, 0.3, 0.45));
+      MAIN.style.opacity = fond;
+      if (PIED) PIED.style.opacity = fond;
+      var bandeau = String(seg(q, 0.45, 0.85));
+      if (TT) TT.style.opacity = bandeau;
+      if (AP) AP.style.opacity = bandeau;
+      lignes.forEach(function (x, i) { var v = sortie(seg(q, 0.52 + i * 0.05, 0.82 + i * 0.05)); x.style.opacity = String(v); x.style.transform = 'translate3d(0,' + ((1 - v) * 16).toFixed(1) + 'px,0)'; });
+      if (q >= 0.4 && !parti) { parti = true; demarrer(); }
+      // le tracé devient le cadre ; la copie du nom et du fleuron cède la place aux vrais
+      if (surAccueil) {
+        var v2 = seg(q, 0.8, 0.95);
+        if (NOMH) NOMH.style.opacity = String(v2);
+        if (FLH) FLH.style.opacity = String(v2);
+        CL.style.opacity = OF.style.opacity = String(1 - seg(q, 0.86, 0.98));
+        if (!FLH) OF.style.opacity = String(1 - seg(q, 0, 0.3));
+      } else CL.style.opacity = OF.style.opacity = String(1 - seg(q, 0.1, 0.5));
+    }
+    function fin() {
+      [OC, OF, CL].forEach(function (x) { if (x.parentNode) x.parentNode.removeChild(x); });
+      H.classList.remove('chargement');
+      [MAIN, PIED, TT, AP, NOMH, FLH].concat(lignes).forEach(function (x) { if (x) { x.style.removeProperty('opacity'); x.style.removeProperty('transform'); } });
+      aps.forEach(function (a) { a.style.removeProperty('transition'); });
+      if (!parti) demarrer();
+      if (lenis) lenis.start();
+    }
+    ouvrir({ attendre: [D.fonts && D.fonts.ready, im && im.decode ? im.decode() : null], duree: 1000, tr: 1400, rendu: rendu, fin: fin });
+  })();
+  else {
+    [OC, OF].forEach(function (x) { if (x && x.parentNode) x.parentNode.removeChild(x); });
+    H.classList.remove('chargement');
+    demarrer();
+  }
+
+  // le chargement : p (0 à 1) avance avec ce qu'on attend (au moins 0,9 s, au plus 2 s), puis q (0 à 1) joue la transition
+  function ouvrir(o) {
+    var gel = /[?&]gel=([\d.]+)/.exec(location.search), t0 = performance.now(), avant = t0, pret = false, p = 0, q = 0, t1 = 0;
+    Promise.all(o.attendre.map(function (x) { return Promise.resolve(x).catch(function () {}); })).then(function () { pret = true; });
+    setTimeout(function () { pret = true; }, 2050);
+    if (gel) { var g = Math.min(2, +gel[1]); requestAnimationFrame(function fige() { o.rendu(Math.min(g, 1), Math.max(0, g - 1)); requestAnimationFrame(fige); }); return; }
+    (function image(t) {
+      var dt = Math.min(64, t - avant); avant = t;
+      if (!t1) { p = Math.min(pret ? 1 : 0.86, p + dt / (pret && t - t0 > o.duree ? 260 : o.duree)); if (p >= 1 && t - t0 >= 900) t1 = t; }
+      else q = Math.min(1, (t - t1) / o.tr);
+      o.rendu(p, q);
+      if (q < 1) requestAnimationFrame(image); else o.fin();
+    })(t0);
+  }
+  function seg(x, a, b) { x = (x - a) / (b - a); return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function doux(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function sortie(x) { return 1 - Math.pow(1 - x, 3); }
 })();

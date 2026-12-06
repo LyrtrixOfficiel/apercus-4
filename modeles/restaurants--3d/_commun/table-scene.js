@@ -13,17 +13,8 @@
   function webgl() { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (x) { return false; } }
   if (!THREE || !webgl() || /[?&]sans3d/.test(location.search)) { if (S.repli) S.repli('webgl'); return; }
   function go() { try { demarrer(); } catch (x) { if (window.console) console.warn('scène 3D', x); if (S.repli) S.repli('erreur'); } }
-  // Pendant le Bonjour, les gros morceaux de travail (construction, compilation des shaders, première image) ne
-  // tombent jamais autour de la chute du lin : passé 1,5 s, ils attendent que le lin soit tombé et l'accueil affiché.
-  // Ainsi le Bonjour part toujours à l'heure ; si la scène n'est pas prête, la table arrive après l'accueil.
-  function quand(f) {
-    var n = performance.now();
-    if (S.depart !== 'bonjour') return f();
-    if (!S.bonjourFini) { if (n < 1500) return f(); (S.apresBonjour = S.apresBonjour || []).push(f); return; }
-    var reste = S.bonjourFini + 1700 - n;
-    if (reste > 0) setTimeout(f, reste); else f();
-  }
-  S.quand = quand;
+  // la scène se construit tout de suite : pendant l'ouverture, la page attend sa première image (voir table3d.js)
+  function quand(f) { return f(); }
   quand(go);
 
   function demarrer() {
@@ -198,7 +189,7 @@
 
     /* ================================================================ la nappe */
     // un disque de lin posé sur la table ronde : le dessus, l'arrondi du bord, puis la tombée qui forme des plis
-    // (des plis en cône qui naissent au bord et s'ouvrent vers l'ourlet). Elle peut aussi tomber du ciel (le Bonjour) :
+    // (des plis en cône qui naissent au bord et s'ouvrent vers l'ourlet). Elle peut aussi tomber du ciel (l'ouverture) :
     // aPlat est la nappe encore tenue à plat au-dessus de la table, mélangée à la nappe posée par uChute.
     var NA = Math.round(240 * SEG), NS = Math.round(70 * SEG);
     var rn = alea(77);
@@ -682,8 +673,8 @@
     var visible = true, cache = document.hidden, horloge = new THREE.Clock(), t0 = 0;
     document.addEventListener('visibilitychange', function () { cache = document.hidden; if (!cache) horloge.getDelta(); });
     var ombresAJour = 2;
-    // départ : le Bonjour peut demander que la nappe tombe et que la table se dresse ; sinon tout est déjà en place
-    var debut = S.depart === 'bonjour' ? 0 : 1;
+    // départ : l'ouverture demande que la nappe tombe et que la table se dresse ; sinon tout est déjà en place
+    var debut = S.depart === 'chargement' ? 0 : 1;
     uChute.value = debut;
     etat.chute = debut;
     etat.heure = S.heure || 0;
@@ -739,14 +730,21 @@
       t0 += dt;
       U.uTemps.value = t0;
       lireCible();
-      // la nappe tombe (Bonjour), puis la table se dresse
+      // la nappe tombe (ouverture), puis la table se dresse
       if (S.dresser && etat.chute < 1) { etat.chute = Math.min(1, etat.chute + dt / 1.1); uChute.value = etat.chute; ombresAJour = 2; }
       var bougeC = majCouverts(dt);
+      // pendant l'ouverture, la page donne l'avancée du dressage (0 à 1) : la nappe tombe, puis chaque couvert se pose
+      if (typeof S.dressage === 'number') {
+        var dg = S.dressage;
+        etat.chute = lisse(0, 0.5, dg); uChute.value = etat.chute;
+        PLACES.forEach(function (pl, i) { pl.p = i < etat.n ? borne((dg - 0.3 - i * 0.06) / 0.45, 0, 1) : 0; placer(pl); });
+        bougeC = true;
+      }
       majVin(dt);
       var hv = borne(S.heure || 0, 0, 1);
       etat.heure += (hv - etat.heure) * Math.min(1, dt * (CALME ? 8 : 2.4));
       appliquerHeure(etat.heure, t0);
-      amortir(cam, camVoulue, CALME ? 1 : Math.min(1, dt * 2.6));
+      amortir(cam, camVoulue, CALME || S.camDirecte ? 1 : Math.min(1, dt * 2.6));
       placerCamera();
       if (bougeC || S.ombre || Math.abs(hv - etat.heure) > 0.002) { ombresAJour = 2; S.ombre = false; }
       if (ombresAJour > 0) { renderer.shadowMap.needsUpdate = true; ombresAJour--; }
@@ -754,7 +752,7 @@
       if (!S.pret) { S.pret = true; if (S.surPret) S.surPret(); html.classList.add('scene-prete'); }
     }
     // Les shaders se compilent une matière à la fois, en rendant la main au navigateur entre deux (puis en tâche de
-    // fond avec KHR_parallel_shader_compile) : la page ne gèle jamais longtemps, le Bonjour part à l'heure et la table
+    // fond avec KHR_parallel_shader_compile) : la page ne gèle jamais longtemps, l'ouverture reste fluide et la table
     // apparaît dès qu'elle est prête.
     var lance = false;
     function lancer() { if (lance) return; lance = true; S.chrono = performance.now(); image(); }

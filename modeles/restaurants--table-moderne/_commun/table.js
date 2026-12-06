@@ -689,7 +689,7 @@
     ajuster();
     $$('.heros [data-rv]', pg).forEach(function (x) { x.classList.add('vu'); });
     surveiller(pg);
-    var t = performance.now() + (H.classList.contains('bonjour-actif') ? 2600 : 150);
+    var t = performance.now() + (H.classList.contains('chargement') ? 1e9 : 150);   // pendant l'ouverture, les bandes attendent son signal
     $$('[data-auto]', pg).forEach(function (f) { if (f._b) { f._b.t0 = t; f._b.p = -1; } });
     D.title = (nom === 'accueil' ? '' : PAGES.filter(function (p) { return p[0] === nom; })[0][1] + ', ') + NOM + ', ' + METIER.toLowerCase() + (VILLE ? ' à ' + VILLE : '');
   }
@@ -748,32 +748,82 @@
   var tete = $('.tete');
   window.addEventListener('scroll', function () { tete.classList.toggle('pose', (window.pageYOffset || 0) > 30); }, { passive: true });
 
-  /* ---------------- le bonjour ---------------- */
-  function bonjour() {
-    if (!H.classList.contains('bonjour-actif')) return;
-    var v = D.createElement('div');
-    v.className = 'bonjour';
-    v.setAttribute('aria-hidden', 'true');
-    v.innerHTML = [0, 1, 2, 3, 4, 5].map(function (i) { return '<span class="bj-b" style="--i:' + i + '"></span>'; }).join('') +
-      '<div class="bj-in"><div class="bj-assiette">' + assiette(ASS, 'bj') + '</div><div class="bj-txt">' +
-      compo(PRENOM ? 'Bonjour ' + PRENOM + ',' : 'Bonjour,', 'p', 'bj-salut') + compo(NOM, 'p', 'bj-nom') + '<p class="bj-ligne">' + e(LIGNE) + '</p></div></div>';
-    D.body.appendChild(v);
-    var nomEl = $('.bj-nom', v);
-    /* le nom tient sur l'écran */
-    var wmax = v.querySelector('.bj-txt').clientWidth;
-    nomEl.style.fontSize = '100px';
-    var w = $('.cp', nomEl).offsetWidth;
-    var lignes = window.innerWidth < 760 ? 2.6 : 1.4;
-    if (w) nomEl.style.fontSize = Math.max(34, Math.min(window.innerWidth < 760 ? 64 : 150, 100 * wmax * lignes / w * 0.9)) + 'px';
-    requestAnimationFrame(function () {
-      v.classList.add('go');
-      $('.bj-salut', v).classList.add('vu');
-      setTimeout(function () { nomEl.classList.add('vu'); }, 520);
-      $('.assiette', v).classList.add('vu', 'joue');
-    });
-    setTimeout(function () { v.classList.add('part'); H.classList.remove('bonjour-actif'); }, 2350);
-    setTimeout(function () { v.remove(); }, 3300);
+  /* ---------------- l'ouverture : le nom se compose, les traits de coupe se tracent, la page se découpe en bandes ----------------
+     Pendant le chargement (polices, photo d'accueil décodée), la page est nue : le nom de la maison se compose lettre à
+     lettre à sa place exacte de titre, et cinq traits fins se tracent de haut en bas (la grille, les futures coupes).
+     Quand tout est prêt, la page se découpe le long de ces traits : les six bandes partent l'une vers le haut, l'autre
+     vers le bas, et découvrent l'accueil autour du nom, qui reste. ?gel=0..2 fige une image (captures) ;
+     ?sansbonjour et ?calme=1 sautent l'ouverture. */
+  function ouverture() {
+    if (!H.classList.contains('chargement')) return;
+    var pg = $('.page[data-page="' + PAGE + '"]'), NOMH = $('.heros h1.nom', pg) || $('h1', pg);
+    var cache = $$('.heros [data-rv]', pg).filter(function (x) { return x !== NOMH; });
+    cache.forEach(function (x) { x.classList.remove('vu'); });
+    var B = D.createElement('div');
+    B.className = 'ouv-bandes'; B.setAttribute('aria-hidden', 'true');
+    B.innerHTML = [0, 1, 2, 3, 4, 5].map(function (i) { return '<span class="ob">' + (i < 5 ? '<i></i>' : '') + '</span>'; }).join('');
+    D.body.appendChild(B);
+    var BD = $$('.ob', B), TR = $$('.ob i', B);
+    var CL = null, LT = [];
+    if (NOMH) {
+      CL = D.createElement('div');
+      CL.className = 'compo ouv-nom'; CL.setAttribute('aria-hidden', 'true');
+      CL.innerHTML = $('.cp', NOMH).outerHTML;
+      D.body.appendChild(CL);
+      LT = $$('.l', CL);
+    }
+    if (lenis) lenis.stop();
+    var parti = false, im = $('.heros img', pg);
+    function rendu(p, q) {
+      // le nom, à sa place de titre, lettre à lettre
+      if (CL) {
+        var r = NOMH.getBoundingClientRect(), c = getComputedStyle(NOMH), st = CL.style;
+        st.fontFamily = c.fontFamily; st.fontSize = c.fontSize; st.fontWeight = c.fontWeight; st.fontStretch = c.fontStretch;
+        st.letterSpacing = c.letterSpacing; st.lineHeight = c.lineHeight; st.textTransform = c.textTransform; st.textAlign = c.textAlign; st.color = c.color;
+        st.left = r.left + 'px'; st.top = r.top + 'px'; st.width = r.width + 'px';
+        var n = LT.length;
+        LT.forEach(function (l, i) {
+          var a = 0.04 + 0.62 * i / Math.max(1, n - 1);
+          l.style.transform = 'translate3d(0,' + (112 * (1 - sortie(seg(p, a, a + 0.3)))).toFixed(1) + '%,0)';
+        });
+        st.opacity = String(1 - seg(q, 0.86, 0.98));
+      }
+      // les traits de coupe, puis les bandes qui partent
+      TR.forEach(function (t, i) { t.style.transform = 'scaleY(' + sortie(seg(p, 0.08 + i * 0.09, 0.58 + i * 0.09)).toFixed(4) + ')'; t.style.opacity = String(0.16 * (1 - seg(q, 0.05, 0.3))); });
+      BD.forEach(function (b, i) { var v = doux(seg(q, 0.04 + i * 0.05, 0.6 + i * 0.05)); b.style.transform = 'translate3d(0,' + ((i % 2 ? 101 : -101) * v).toFixed(2) + '%,0)'; });
+      if (q > 0 && !parti) {
+        parti = true;
+        $$('[data-auto]', pg).forEach(function (f) { if (f._b) { f._b.t0 = performance.now() + 120; f._b.p = -1; } });
+      }
+      if (q >= 0.3) cache.forEach(function (x) { x.classList.add('vu'); });
+    }
+    function fin() {
+      if (B.parentNode) B.parentNode.removeChild(B);
+      if (CL && CL.parentNode) CL.parentNode.removeChild(CL);
+      cache.forEach(function (x) { x.classList.add('vu'); });
+      H.classList.remove('chargement');
+      if (lenis) lenis.start();
+      ajuster();
+    }
+    ouvrir({ attendre: [D.fonts && D.fonts.ready, im && im.decode ? im.decode() : null], duree: 1000, tr: 1250, rendu: rendu, fin: fin });
   }
+  // le chargement : p (0 à 1) avance avec ce qu'on attend (au moins 0,9 s, au plus 2 s), puis q (0 à 1) joue la transition
+  function ouvrir(o) {
+    var gel = /[?&]gel=([\d.]+)/.exec(Q), t0 = performance.now(), avant = t0, pret = false, p = 0, q = 0, t1 = 0;
+    Promise.all(o.attendre.map(function (x) { return Promise.resolve(x).catch(function () {}); })).then(function () { pret = true; });
+    setTimeout(function () { pret = true; }, 2050);
+    if (gel) { var g = Math.min(2, +gel[1]); requestAnimationFrame(function fige() { o.rendu(Math.min(g, 1), Math.max(0, g - 1)); requestAnimationFrame(fige); }); return; }
+    (function image(t) {
+      var dt = Math.min(64, t - avant); avant = t;
+      if (!t1) { p = Math.min(pret ? 1 : 0.86, p + dt / (pret && t - t0 > o.duree ? 260 : o.duree)); if (p >= 1 && t - t0 >= 900) t1 = t; }
+      else q = Math.min(1, (t - t1) / o.tr);
+      o.rendu(p, q);
+      if (q < 1) requestAnimationFrame(image); else o.fin();
+    })(t0);
+  }
+  function seg(x, a, b) { x = (x - a) / (b - a); return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function doux(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function sortie(x) { return 1 - Math.pow(1 - x, 3); }
 
   /* ---------------- départ ---------------- */
   enregistrer(D);
@@ -781,7 +831,7 @@
   if (!PAGES.some(function (p) { return p[0] === depart; })) depart = 'accueil';
   montrer(depart);
   surveiller($('.pied'));
-  bonjour();
+  ouverture();
   lancerAuto();
   requestAnimationFrame(boucle);
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(ajuster);

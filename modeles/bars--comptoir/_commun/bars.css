@@ -59,7 +59,6 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 body { margin: 0; font-family: var(--f-corps); font-size: 18px; line-height: 1.55; background: var(--nuit); overflow-x: hidden; }
-html.bonjour-actif body { overflow: hidden; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 button, input { font: inherit; color: inherit; }
@@ -106,43 +105,18 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .allumees .ampoule { background: radial-gradient(circle at 50% 25%, #fffaf0, var(--lampe) 65%, #d98a2c); box-shadow: 0 0 12px 4px rgba(var(--lampe-rgb), .9), 0 0 50px 16px rgba(var(--lampe-rgb), .35); transition-delay: calc(var(--i) * 140ms); }
 .allumees .cone { opacity: 1; transition-delay: calc(var(--i) * 140ms); }
 
-/* ---------------- volet Bonjour : les lampes s'allument une à une ---------------- */
-.bonjour { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer;
-  background: radial-gradient(ellipse 80% 60% at 50% 100%, var(--nuit3), var(--nuit) 60%, #050302); transition: transform .9s cubic-bezier(.75, 0, .2, 1); }
-.bonjour.leve { transform: translateY(-102%); }
-.l-bonjour .fil { height: calc(var(--fil) + 4vh); }
-.l-bonjour .cone { top: calc(var(--fil) + 4vh + 22px); height: 80vh; }
-.bonjour.go .l-bonjour .ampoule { background: radial-gradient(circle at 50% 25%, #fffaf0, var(--lampe) 65%, #d98a2c); box-shadow: 0 0 12px 4px rgba(var(--lampe-rgb), .9), 0 0 60px 20px rgba(var(--lampe-rgb), .38);
-  animation: clignote .5s steps(1) both; animation-delay: calc(140ms + var(--i) * 170ms); transition: none; }
-.bonjour.go .l-bonjour .cone { opacity: 1; transition: opacity .6s; transition-delay: calc(160ms + var(--i) * 170ms); }
+/* ---------------- l'ouverture : la salle dans le noir, les lampes s'allument une à une (le chargement), puis la lumière
+   descend sur l'accueil et l'enseigne s'allume (bars.js, « l'ouverture ») ---------------- */
+html.chargement, html.chargement body { background: #050302; }
+html.chargement body { overflow: hidden; }
+html.chargement .apercu, html.chargement .tete { opacity: 0; }
+html.chargement .enseigne.allume .l { animation: none; }
+.ouv-nuit { position: absolute; left: 0; right: 0; top: 0; height: 260%; z-index: 2; pointer-events: none; transform: translate3d(0, -38%, 0); will-change: transform;
+  background: linear-gradient(180deg, rgba(5, 3, 2, 0) 0, rgba(5, 3, 2, 0) 16%, rgba(5, 3, 2, .82) 30%, #050302 38%, #050302 100%); }
+.lampe.on .ampoule { background: radial-gradient(circle at 50% 25%, #fffaf0, var(--lampe) 65%, #d98a2c); box-shadow: 0 0 12px 4px rgba(var(--lampe-rgb), .9), 0 0 50px 16px rgba(var(--lampe-rgb), .35);
+  transition: none; animation: clignote .42s steps(1) both; }
+.lampe.on .cone { opacity: 1; transition: opacity .45s; transition-delay: 0s; }
 @keyframes clignote { 0% { filter: brightness(.2); } 25% { filter: brightness(1.2); } 45% { filter: brightness(.4); } 60%, 100% { filter: none; } }
-.bj-texte { position: relative; z-index: 5; text-align: center; padding: 0 20px; margin-top: 6vh; }
-.bj-salut { font-family: var(--f-titre); font-size: calc(min(8.4vw, 13vh, 132px) * var(--k)); line-height: 1.05; text-transform: var(--titre-casse); color: var(--creme); }
-.bj-salut .l { display: inline-block; opacity: 0; }
-.bonjour.go .bj-salut .l { animation: allume 1s both; animation-delay: calc(520ms + var(--k) * 48ms); }
-@keyframes allume {
-  0% { opacity: 0; text-shadow: none; }
-  12% { opacity: .9; text-shadow: 0 0 .08em rgba(var(--lampe-rgb), .9); }
-  20% { opacity: .15; text-shadow: none; }
-  34% { opacity: 1; }
-  42% { opacity: .55; }
-  56%, 100% { opacity: 1; text-shadow: 0 0 .05em rgba(var(--lampe-rgb), .9), 0 0 .45em rgba(var(--lampe-rgb), .45); }
-}
-.bj-nom { font-family: var(--f-acc); font-style: var(--acc-style); font-size: min(4.6vw, 7vh, 64px); line-height: 1.1; color: var(--laiton); margin-top: 18px; opacity: 0; transform: translateY(14px); }
-.bj-metier { font-weight: 800; font-size: 15px; letter-spacing: .2em; text-transform: uppercase; margin-top: 16px; opacity: 0; }
-.bonjour.go .bj-nom { opacity: 1; transform: none; transition: opacity .7s 1.45s, transform .9s 1.45s cubic-bezier(.2, .7, .2, 1); }
-.bonjour.go .bj-metier { opacity: .8; transition: opacity .7s 1.75s; }
-.bj-comptoir { position: absolute; left: 0; right: 0; bottom: 0; height: 17vh; z-index: 4;
-  background: linear-gradient(180deg, #ece7dd 0, #9f9991 4px, #514c47 9px, rgba(0, 0, 0, .6) 11px, transparent 30px),
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, .14) 0 2px, transparent 2px 23px, rgba(255, 255, 255, .03) 23px 25px, transparent 25px 52px),
-    linear-gradient(180deg, var(--bois), var(--bois-f)); }
-.bj-comptoir .reflet { position: absolute; left: 0; right: 0; top: 0; height: 12px; opacity: 0; transition: opacity 1s 1.2s;
-  background: radial-gradient(ellipse 6% 100% at 7.1% 0, rgba(var(--lampe-rgb), .95), transparent), radial-gradient(ellipse 6% 100% at 21.4% 0, rgba(var(--lampe-rgb), .95), transparent),
-    radial-gradient(ellipse 6% 100% at 35.7% 0, rgba(var(--lampe-rgb), .95), transparent), radial-gradient(ellipse 6% 100% at 50% 0, rgba(var(--lampe-rgb), .95), transparent),
-    radial-gradient(ellipse 6% 100% at 64.3% 0, rgba(var(--lampe-rgb), .95), transparent), radial-gradient(ellipse 6% 100% at 78.6% 0, rgba(var(--lampe-rgb), .95), transparent),
-    radial-gradient(ellipse 6% 100% at 92.9% 0, rgba(var(--lampe-rgb), .95), transparent); }
-.bonjour.go .reflet { opacity: 1; }
-
 /* ---------------- aperçu, en-tête, menu ---------------- */
 .apercu { position: relative; z-index: 60; display: flex; align-items: center; gap: 14px; min-height: 38px; padding: 7px max(16px, 3vw); background: #060403; color: rgba(245, 232, 210, .78); font-size: 13.5px; line-height: 1.35; }
 .apercu b { color: var(--creme); }
@@ -548,13 +522,14 @@ html.nom-long .enseigne { font-size: calc(min(6.2vw, 11.5vh, 112px) * var(--k));
   .fil { height: calc(var(--fil) * .55); }
   .cone { top: calc(var(--fil) * .55 + 16px); width: 300px; margin-left: -150px; height: 380px; }
   .l-heros .lampe:nth-child(n+6), .l-page .lampe:nth-child(n+5) { display: none; }
+  .l-heros .lampe { left: calc((var(--i) + .5) * 20%); }
+  /* 07/12 : les lampes des autres pages (4 au plus au téléphone) se répartissent sur toute la largeur au lieu de rester tassées à gauche */
+  .l-page .lampe { left: calc((var(--i) + .5) * 100% / min(var(--nl, 4), 4)); }
   .enseigne { font-size: calc(min(14vw, 13vh) * var(--k)); }
   html.nom-moyen .enseigne { font-size: calc(min(12vw, 11vh) * var(--k)); }
   html.nom-long .enseigne { font-size: calc(min(10vw, 9vh) * var(--k)); }
   .titre-p { font-size: calc(min(15vw, 12vh) * var(--k)); }
   .titre-s { font-size: calc(min(9vw, 46px) * var(--k)); }
-  .bj-salut { font-size: calc(min(12.5vw, 11vh) * var(--k)); }
-  .bj-nom { font-size: 30px; }
   .hc-bande { grid-template-columns: 1fr; padding-bottom: 40px; }
   .hc-p.p1, .hc-p.p3 { display: none; }
   .hc-p { max-height: 36vh; }

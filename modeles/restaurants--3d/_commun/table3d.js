@@ -9,7 +9,7 @@
   var D = document, H = D.documentElement, Q = location.search;
   var CALME = H.classList.contains('calme');
   var FIXE = /[?&]fixe=1/.test(Q);
-  var BONJOUR = H.classList.contains('bonjour-actif');
+  var CHARGE = H.classList.contains('chargement');   // l'ouverture (voir tout en bas) ; ?sansbonjour et ?calme=1 la sautent
 
   function e(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function $(s, r) { return (r || D).querySelector(s); }
@@ -432,7 +432,7 @@
     return h;
   }
 
-  /* ===================== le pied de page, le Bonjour, l'en-tête ===================== */
+  /* ===================== le pied de page, l'en-tête ===================== */
   function pied() {
     var credits = (F.credits || []).join(', ');
     return '<footer class="pied"><div class="enveloppe"><div class="pied-g"><div class="pied-nom"><span class="mono" aria-hidden="true">' + e(INITIALES) + '</span><p class="pn-n">' + e(NOM) + '</p><p class="pn-l">' + e(LIGNE) + '</p></div>' +
@@ -443,11 +443,6 @@
       '<a class="kz" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura</span></a>' +
       '<p class="plait">Cette maquette vous plaît ? Répondez simplement au message.</p></div></div></footer>';
   }
-  var salut = 'Bonjour' + (PRENOM ? ' ' + PRENOM : '') + ',';
-  var bonjour = BONJOUR ? '<div class="bonjour" id="bonjour" aria-hidden="true"><div class="bj-lin"><div class="bj-in"><p class="bj-salut">' + salut.split(' ').map(function (m, k) {
-    return '<span class="mo">' + m.split('').map(function (c, i) { return '<span style="--i:' + (i + k * 4) + '">' + e(c) + '</span>'; }).join('') + '</span>';
-  }).join(' ') + '</p><p class="bj-nom">' + mots(NOM) + '</p><p class="bj-l">' + e(LIGNE) + '</p></div><span class="bj-mono">' + e(INITIALES) + '</span></div></div>' : '';
-
   var corps = '<div id="scene" aria-hidden="true"></div><div class="repli" aria-hidden="true">' + img(PH.repli || PH.salle, '', '100vw') + '</div>' +
     '<div class="apercu"><p>Aperçu préparé pour ' + e(NOM) + ' : textes, photos, couleurs, pages, tout se modifie selon vos goûts.</p><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a></div>' +
     '<header class="tete" id="tete"><a class="tete-nom" href="#table" data-page="table"><b>' + e(NOM) + '</b><span>' + e(LIGNE) + '</span></a>' +
@@ -463,17 +458,19 @@
     '<div class="page" id="p-reserver" data-page-id="reserver">' + pageReserver() + '</div>' +
     '<div class="page" id="p-venir" data-page-id="venir">' + pageVenir() + '</div>' +
     '</main>' + pied() +
-    '<div class="serviette" id="serviette" aria-hidden="true"><div class="sv-lin"><p class="sv-m"></p><p class="sv-t"></p><span class="sv-mono">' + e(INITIALES) + '</span></div></div>' + bonjour;
+    '<div class="serviette" id="serviette" aria-hidden="true"><div class="sv-lin"><p class="sv-m"></p><p class="sv-t"></p><span class="sv-mono">' + e(INITIALES) + '</span></div></div>' +
+    (CHARGE ? '<div class="ouv-lin" id="ouv-lin" aria-hidden="true"></div>' : '');
   D.body.insertAdjacentHTML('afterbegin', corps);
 
   /* ===================== la scène : window.TABLE ===================== */
   var TBL = window.TABLE = {
     ambiance: PAL[PALETTE],
     cible: POSES.accueil, heure: 0, couverts: 4, vin: 0, decal: { x: 0, y: 0 },
-    depart: BONJOUR ? 'bonjour' : '', dresser: !BONJOUR, visible: true,
+    depart: CHARGE ? 'chargement' : '', dresser: !CHARGE, visible: true,
     repli: function () { H.classList.add('sans3d'); }
   };
-  if (BONJOUR) TBL.cible = POSES.arrivee;
+  // pendant l'ouverture, la page tient la caméra et le dressage de la table image par image (voir tout en bas)
+  if (CHARGE) { TBL.cible = POSES.arrivee; TBL.camDirecte = true; TBL.dressage = 0; }
 
   /* ===================== le défilement, les pages, la caméra ===================== */
   var lenis = null;
@@ -508,7 +505,7 @@
     if (r.plein) return { x: 0, y: -0.12 };
     return { x: r.cote === 'g' ? 0.21 : r.cote === 'd' ? -0.21 : 0, y: 0 };
   }
-  var derPose = '';
+  var derPose = '', camOuv = null;
   function suivre() {
     if (!REP.length || TBL.attente) return;
     var c = sy() + innerHeight * 0.5, i = 0;
@@ -517,7 +514,8 @@
     var t = r1 === r0 || c <= r0.y ? 0 : lisse((c - r0.y) / (r1.y - r0.y));
     var pz = interpole(POSES[r0.pose], POSES[r1.pose], t);
     var cle = pz.a.toFixed(2) + pz.d.toFixed(3) + pz.h.toFixed(3) + pz.c.join(',') + pz.f.toFixed(2);
-    if (cle !== derPose) { derPose = cle; TBL.cible = pz; }
+    if (camOuv) TBL.cible = camOuv;
+    else if (cle !== derPose) { derPose = cle; TBL.cible = pz; }
     var d0 = decalDe(r0), d1 = decalDe(r1);
     TBL.decal = { x: mel(d0.x, d1.x, t), y: mel(d0.y, d1.y, t) };
     var h0 = r0.heure != null ? r0.heure : 0, h1 = r1.heure != null ? r1.heure : h0;
@@ -529,7 +527,7 @@
     TBL.couverts = PAGE === 'reserver' ? couverts : (PAGE === 'table' || PAGE === 'venir') ? 4 : 2;
   }
   // la scène n'est calculée que si un plan transparent est à l'écran
-  var retenus = BONJOUR ? [] : null;   // pendant le Bonjour, le premier plan attend que le lin soit tombé
+  var retenus = CHARGE ? [] : null;   // pendant l'ouverture, les lignes de l'accueil attendent que la table se dresse
   var plansVus = new Set();
   var ioPlan = 'IntersectionObserver' in window ? new IntersectionObserver(function (l) {
     l.forEach(function (x) { if (x.isIntersecting) plansVus.add(x.target); else plansVus.delete(x.target); });
@@ -547,15 +545,9 @@
       else if (CALME || FIXE) el.classList.add('vu');
       else {
         if (el.classList.contains('ap') && !el.style.getPropertyValue('--d')) el.style.setProperty('--d', String(2 + k++));
-        if (retenus) {
-          // pendant le Bonjour, l'apparition est programmée d'avance : 3,25 s après le début du chargement, juste
-          // derrière la chute du lin
-          retenus.push(el); el.classList.add('retenu');
-        }
-        requestAnimationFrame(function () { requestAnimationFrame(function () {
-          if (el.classList.contains('retenu')) el.style.setProperty('--bj', Math.max(0, 3250 - performance.now()) + 'ms');
-          el.classList.add('vu');
-        }); });
+        // pendant l'ouverture, les lignes de l'accueil attendent la table (le nom, lui, est tenu par l'ouverture)
+        if (retenus && !el.classList.contains('nom')) { retenus.push(el); return; }
+        requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('vu'); }); });
       }
     });
     if (ioPlan) { plansVus.clear(); $$('.plan', D).forEach(function (p) { ioPlan.unobserve(p); }); $$('.plan', pg).forEach(function (p) { ioPlan.observe(p); }); }
@@ -728,30 +720,88 @@
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(mesurer);
   requestAnimationFrame(boucle);
 
-  /* ---------------- le Bonjour : la nappe de lin, puis la table se dresse ---------------- */
-  if (BONJOUR) {
-    var BJ = $('#bonjour');
-    TBL.attente = true; TBL.visible = true;
+  /* ---------------- l'ouverture : le nom se pique d'un point de couture, puis la nappe tombe et la table se dresse ----------------
+     Pendant le chargement (polices, première image de la scène 3D), le nom de la maison monte mot à mot sur un lin
+     de la couleur du site, et un fil en points avant se coud dessous, point par point. Quand tout est prêt, le lin
+     s'efface sur la table en 3D : la nappe, tenue à plat au-dessus, tombe ; les couverts se posent un à un ; la caméra
+     descend de haut sur la vue de l'accueil, et le nom glisse à sa place de titre. ?gel=0..2 fige une image (captures). */
+  if (CHARGE) (function () {
+    var OL = $('#ouv-lin'), NOMH = $('#p-table .nom'), TT = $('#tete'), AP = $('.apercu');
+    if (!OL || !NOMH) { H.classList.remove('chargement'); TBL.camDirecte = false; TBL.dressage = null; TBL.dresser = true; return; }
+    var CL = D.createElement('div'), FIL = D.createElement('span');
+    CL.className = 'ouv-nom'; CL.setAttribute('aria-hidden', 'true');
+    CL.innerHTML = NOMH.innerHTML;
+    FIL.className = 'ouv-fil'; CL.appendChild(FIL);
+    D.body.appendChild(CL);
+    var MOTS = $$('.mo > span', CL), nM = MOTS.length, MOTSH = $$('.mo', NOMH);
     if (lenis) lenis.stop();
-    var fini = false;
-    var finir = function () {
-      if (fini) return; fini = true;
-      TBL.dresser = true;
-      BJ.classList.add('part');
-      var l = retenus || []; retenus = null;
-      TBL.bonjourFini = performance.now();
-      if (TBL.apresBonjour) { var a = TBL.apresBonjour; TBL.apresBonjour = null; a.forEach(function (f) { TBL.quand ? TBL.quand(f) : f(); }); }
-      setTimeout(function () { TBL.attente = false; TBL.visible = plansVus.size > 0; derPose = ''; suivre(); }, 350);
-      setTimeout(function () { l.forEach(function (el) { el.classList.remove('retenu'); }); H.classList.remove('bonjour-actif'); if (BJ.parentNode) BJ.parentNode.removeChild(BJ); if (lenis) lenis.start(); }, 1300);
+    var scenePrete = new Promise(function (ok) {
+      if (TBL.pret || H.classList.contains('sans3d')) ok();
+      TBL.surPret = ok;
+      var rp = TBL.repli; TBL.repli = function (x) { rp(x); ok(); };
+    });
+    var rendu = function (p, q) {
+      var W = innerWidth, Hh = innerHeight, r = NOMH.getBoundingClientRect(), c = getComputedStyle(NOMH), st = CL.style;
+      st.fontFamily = c.fontFamily; st.fontSize = c.fontSize; st.fontWeight = c.fontWeight; st.fontStyle = c.fontStyle;
+      st.letterSpacing = c.letterSpacing; st.lineHeight = c.lineHeight; st.textAlign = c.textAlign; st.color = c.color;
+      st.width = r.width + 'px'; st.left = r.left + 'px'; st.top = r.top + 'px';
+      // l'étendue réelle du texte (le titre est un bloc plus large que ses mots)
+      var tg = 1e5, td = -1e5, th = 1e5, tb = -1e5;
+      MOTSH.forEach(function (m) { var b = m.getBoundingClientRect(); tg = Math.min(tg, b.left); td = Math.max(td, b.right); th = Math.min(th, b.top); tb = Math.max(tb, b.bottom); });
+      // le nom part du centre de l'écran, un peu plus grand, et glisse à sa place de titre
+      var s0 = Math.min(W < 700 ? 1 : 1.12, W * 0.86 / Math.max(1, td - tg));
+      var k = doux(seg(q, 0.1, 0.8));
+      var dx = (W / 2 - (tg + td) / 2) * (1 - k), dy = (Hh / 2 - (th + tb) / 2) * (1 - k);
+      st.transformOrigin = ((tg + td) / 2 - r.left).toFixed(1) + 'px ' + ((th + tb) / 2 - r.top).toFixed(1) + 'px';
+      st.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0) scale(' + (s0 + (1 - s0) * k).toFixed(4) + ')';
+      MOTS.forEach(function (m, i) {
+        var a = 0.04 + i * 0.36 / Math.max(1, nM);
+        m.style.transform = 'translate3d(0,' + (108 * (1 - sortie(seg(p, a, a + 0.42)))).toFixed(1) + '%,0)';
+      });
+      // le fil : un point de 11 px de plus à chaque pas du chargement
+      FIL.style.left = (tg - r.left).toFixed(1) + 'px';
+      FIL.style.width = Math.floor(p * (td - tg) / 11) * 11 + 'px';
+      FIL.style.opacity = String(1 - seg(q, 0, 0.3));
+      CL.style.opacity = String(1 - seg(q, 0.86, 0.98));
+      NOMH.style.opacity = String(seg(q, 0.8, 0.95));
+      OL.style.opacity = String(1 - sortie(seg(q, 0.04, 0.62)));
+      // la table : la caméra descend sur l'accueil, la nappe tombe, les couverts se posent
+      camOuv = interpole(POSES.arrivee, POSES.accueil, doux(q));
+      TBL.cible = camOuv;
+      TBL.dressage = q;
+      var v = String(seg(q, 0.5, 0.9));
+      if (TT) TT.style.opacity = v;
+      if (AP) AP.style.opacity = v;
+      if (q > 0.5 && retenus) { var l = retenus; retenus = null; l.forEach(function (el) { el.classList.add('vu'); }); }
     };
-    // le volet reste 2,8 s après le début du chargement (le temps de lire), puis tombe en 1,15 s : il a quitté l'écran
-    // vers 4 s. La scène ne travaille pas autour de ce moment (voir quand() dans table-scene.js) : si elle n'est pas
-    // prête, la table arrive après l'accueil. Filet de sécurité : le lin tombe aussi seul (table3d.css).
-    (function attendre() {
-      if (performance.now() > 2800) { finir(); return; }
-      setTimeout(attendre, 120);
-    })();
-    BJ.addEventListener('click', finir);
-    D.addEventListener('keydown', function k() { finir(); D.removeEventListener('keydown', k); });
+    var fin = function () {
+      H.classList.remove('chargement');
+      if (OL.parentNode) OL.parentNode.removeChild(OL);
+      if (CL.parentNode) CL.parentNode.removeChild(CL);
+      [TT, AP, NOMH].forEach(function (x) { if (x) x.style.removeProperty('opacity'); });
+      if (retenus) { retenus.forEach(function (el) { el.classList.add('vu'); }); retenus = null; }
+      camOuv = null; derPose = ''; TBL.camDirecte = false; TBL.dressage = null; TBL.dresser = true;
+      if (lenis) lenis.start();
+      mesurer(); suivre();
+    };
+    ouvrir({ attendre: [D.fonts && D.fonts.ready, scenePrete], duree: 1000, tr: 1500, rendu: rendu, fin: fin });
+  })();
+
+  // le chargement : p (0 à 1) avance avec ce qu'on attend (au moins 0,9 s, au plus 2 s), puis q (0 à 1) joue la transition
+  function ouvrir(o) {
+    var gel = /[?&]gel=([\d.]+)/.exec(Q), t0 = performance.now(), avant = t0, pret = false, p = 0, q = 0, t1 = 0;
+    Promise.all(o.attendre.map(function (x) { return Promise.resolve(x).catch(function () {}); })).then(function () { pret = true; });
+    setTimeout(function () { pret = true; }, 2050);
+    if (gel) { var g = Math.min(2, +gel[1]); (function fige() { o.rendu(Math.min(g, 1), Math.max(0, g - 1)); requestAnimationFrame(fige); })(); return; }
+    (function image(t) {
+      var dt = Math.min(64, t - avant); avant = t;
+      if (!t1) { p = Math.min(pret ? 1 : 0.86, p + dt / (pret && t - t0 > o.duree ? 260 : o.duree)); if (p >= 1 && t - t0 >= 900) t1 = t; }
+      else q = Math.min(1, (t - t1) / o.tr);
+      o.rendu(p, q);
+      if (q < 1) requestAnimationFrame(image); else o.fin();
+    })(t0);
   }
+  function seg(x, a, b) { return borne((x - a) / (b - a), 0, 1); }
+  function doux(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function sortie(x) { return 1 - Math.pow(1 - x, 3); }
 })();

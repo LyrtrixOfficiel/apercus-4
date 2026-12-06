@@ -38,7 +38,8 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 body { margin: 0; background: var(--fond); color: var(--encre); font: 400 clamp(1.05rem, .95rem + .35vw, 1.28rem)/1.55 var(--f-texte); overflow-x: hidden; }
-html.bonjour-actif body { overflow: hidden; }
+html.chargement body { overflow: hidden; }
+html.chargement .tete { opacity: 0; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
@@ -69,7 +70,7 @@ figure { margin: 0; }
 .cr.ecrit i { animation: trace .34s cubic-bezier(.25, .7, .35, 1) both; }
 html.calme .cr i { opacity: 1; animation: none !important; }
 @keyframes trace { 0% { opacity: 0; transform: translate(-.05em, .05em) scale(.8); } 55% { opacity: 1; } 100% { opacity: 1; transform: none; } }
-.ardoise .cr, .bonjour .cr, .menu .cr, .pied-ardoise .cr {
+.ardoise .cr, .menu .cr, .pied-ardoise .cr {
   color: var(--craie); text-shadow: 0 0 1px rgba(255, 255, 255, .35), 0 0 12px rgba(255, 255, 255, .06);
   -webkit-mask-image: var(--grain); mask-image: var(--grain); -webkit-mask-size: 150px; mask-size: 150px;
 }
@@ -81,7 +82,7 @@ html.calme .cr i { opacity: 1; animation: none !important; }
   background: #2a2d2c url(photos/texture-01-800.webp) center/cover; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .5), inset 0 0 60px rgba(0, 0, 0, .55); }
 .ardoise > .surface::before { content: ''; position: absolute; inset: 0; background: url(poussiere.png) 0 0/420px; opacity: .45; pointer-events: none; z-index: -1; }
 .ardoise > .surface::after { content: ''; position: absolute; inset: 0; background: rgba(5, 8, 8, .55); opacity: 0; pointer-events: none; }
-.cadre-bois, .ardoise.mini, .ardoise.grande, .bonjour { --cadre: clamp(10px, 1vw, 16px); }
+.cadre-bois, .ardoise.mini, .ardoise.grande { --cadre: clamp(10px, 1vw, 16px); }
 .cadre-bois > .ardoise, .ardoise.mini, .ardoise.grande { padding: var(--cadre); border-radius: 10px;
   background: linear-gradient(135deg, #a07650 0%, var(--bois1) 22%, var(--bois2) 55%, #7a5536 78%, #4b301d 100%);
   box-shadow: inset 0 1px 0 rgba(255, 230, 190, .35), inset 0 -2px 0 rgba(0, 0, 0, .35), 0 30px 60px -24px rgba(0, 0, 0, .55), 0 8px 18px -10px rgba(0, 0, 0, .4); }
@@ -95,15 +96,16 @@ html.calme .cr i { opacity: 1; animation: none !important; }
 .moyen { display: block; font-size: calc(clamp(1.5rem, 2vw, 2.2rem) * var(--k)); line-height: 1.25; }
 .tres-gros { font-size: calc(clamp(3.2rem, min(7.4vw, 15vh), 8.6rem) * var(--k)); line-height: .98; }
 
-/* ---------------- le bonjour ---------------- */
-.bonjour { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: #252827 url(photos/texture-01.webp) center/cover; }
-.bonjour::before { content: ''; position: absolute; inset: 0; border: var(--cadre) solid #6b4a30; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .35), inset 0 0 120px rgba(0, 0, 0, .6); pointer-events: none; }
-.bonjour .surface { position: relative; text-align: center; padding: 6vw; display: flex; flex-direction: column; align-items: center; gap: .1em; }
-.bonjour .bj-1 { font-size: calc(clamp(2.6rem, min(6.5vw, 13vh), 6.6rem) * var(--k)); opacity: .9; }
-.bonjour .bj-2 { font-size: calc(clamp(3.2rem, min(9vw, 19vh), 10rem) * var(--k)); line-height: 1; text-wrap: balance; }
-.bonjour .bj-3 { margin-top: .8em; font-size: calc(clamp(1.3rem, 2vw, 2rem) * var(--k)); opacity: .7; }
-.bonjour.part { animation: bjpart .55s cubic-bezier(.6, 0, .4, 1) forwards; }
-@keyframes bjpart { to { opacity: 0; transform: translateY(-4%); } }
+/* ---------------- l'ouverture : la grande ardoise du chargement (elle rétrécit jusqu'à l'ardoise de l'accueil) ---------------- */
+.ouv-ardoise { position: fixed; z-index: 300; left: 0; top: 0; width: 100vw; height: 100vh; border-radius: 0; transform-origin: 50% 50%; will-change: transform; }
+.ouv-ardoise > .surface { padding: 0; }
+.ouv-in { position: absolute; left: 50%; top: 50%; width: 100vw; transform: translate(-50%, -50%); padding: 0 7vw; box-sizing: border-box; text-align: center; display: flex; flex-direction: column; align-items: center; gap: .2em; }
+.ouv-in .ouv-lieu { font-size: calc(clamp(1.4rem, 2vw, 2.3rem) * var(--k)); opacity: .8; line-height: 1.3; }
+.ouv-in .ouv-nom { font-size: calc(clamp(3.2rem, min(9vw, 19vh), 10rem) * var(--k)); line-height: 1; text-wrap: balance; }
+/* disposition c : les mots du chargement volent jusqu'à la grande ardoise, qui les reçoit déjà écrits */
+.ouv-mots { position: fixed; inset: 0; z-index: 301; pointer-events: none; border-radius: 0; }
+.ouv-mot { position: absolute; transform-origin: 0 0; white-space: nowrap; will-change: transform; }
+.cr.deja i { opacity: 1; animation: none; }
 
 /* ---------------- le rideau bonne femme ---------------- */
 .rideau { position: fixed; inset: 0; z-index: 200; pointer-events: none; }

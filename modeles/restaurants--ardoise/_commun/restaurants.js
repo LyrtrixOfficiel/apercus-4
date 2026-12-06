@@ -1,6 +1,6 @@
 /* Restaurants et bistrots, DA « L'ardoise » (restaurants--ardoise, 02/12/2026).
    Toute la maquette est écrite ici à partir de window.FICHE (voir _outils/generer.py).
-   L'ardoise du jour est le fil du site : la craie écrit « Bonjour », le plat du jour, la carte, les horaires.
+   L'ardoise du jour est le fil du site : la craie écrit le nom à l'ouverture, le plat du jour, la carte, les horaires.
    Un rideau de bistrot passe entre deux pages. Deux moments à toucher : l'ardoise de la semaine (jour par jour)
    et la réservation d'une table (qui part par SMS ou par appel, depuis le téléphone du visiteur).
    Script classique, sans module : la page s'ouvre aussi depuis le disque. */
@@ -498,7 +498,7 @@
 
   /* ---------------- l'ossature ---------------- */
   var nav = PAGES.map(function (p) { return '<a href="#' + p[0] + '" data-p="' + p[0] + '">' + p[1] + '</a>'; }).join('');
-  var bonjour = '<div class="bonjour" id="bonjour" aria-hidden="true"><div class="surface">' + craie('Bonjour' + (PRENOM ? ' ' + PRENOM : '') + ',', 'bj-1') + craie(NOM, 'bj-2') + craie(lieu, 'bj-3') + '</div></div>';
+  var ouv = H.classList.contains('chargement') ? '<div class="ardoise grande ouv-ardoise" id="ouv-ardoise" aria-hidden="true"><div class="surface"><div class="ouv-in">' + craie(lieu, 'ouv-lieu') + craie(NOM, 'ouv-nom') + '</div></div></div>' : '';
   var rideau = '<div class="rideau" id="rideau" aria-hidden="true"><div class="tringle"></div><div class="pan g"><span class="embrasse"></span></div><div class="pan d"><span class="embrasse"></span></div></div>';
   var tete = '<header class="tete" id="tete"><a class="marque" href="#accueil"><b>' + e(NOM) + '</b><small>' + e(lieu) + '</small></a>' +
     '<nav class="nav" aria-label="Pages">' + nav + '</nav>' +
@@ -511,7 +511,7 @@
     accueil: heros() + murPro() + sectionJour() + sectionCuisine() + sectionServices() + sectionSalle() + sectionTable(),
     ardoise: pageArdoise(), maison: pageMaison(), reserver: pageReserver(), venir: pageVenir()
   };
-  D.body.insertAdjacentHTML('beforeend', bonjour + rideau + tete + '<main id="contenu">' +
+  D.body.insertAdjacentHTML('beforeend', ouv + rideau + tete + '<main id="contenu">' +
     PAGES.map(function (p) { return '<div class="page" data-page="' + p[0] + '" hidden>' + contenus[p[0]] + '</div>'; }).join('') + '</main>' + pied());
 
   /* ---------------- le mouvement ---------------- */
@@ -694,8 +694,12 @@
   var tempo;
   ['#r-nom', '#r-mot'].forEach(function (s) { var el = $(s); if (el) el.addEventListener('input', function () { clearTimeout(tempo); tempo = setTimeout(majResa, 350); }); });
 
-  /* ---------------- le bonjour ---------------- */
-  var bj = $('#bonjour');
+  /* ---------------- l'ouverture : la craie écrit le nom sur une grande ardoise, puis l'ardoise devient celle de l'accueil ----------------
+     Pendant le chargement (polices, photo d'accueil décodée), l'ardoise couvre l'écran et la craie écrit le nom de la
+     maison lettre à lettre, au rythme du chargement. Puis un coup de chiffon l'efface, et l'ardoise rétrécit dans son
+     cadre de bois jusqu'à la place de l'ardoise de l'accueil (le plat du jour, ou la grande ardoise du nom), où la craie
+     reprend aussitôt. ?gel=0..2 fige une image (captures) ; ?sansbonjour et ?calme=1 sautent l'ouverture. */
+  var OA = $('#ouv-ardoise');
   var depart = (location.hash || '#accueil').slice(1);
   montrer(PAGES.some(function (p) { return p[0] === depart; }) ? depart : 'accueil');
   function lancerHeros() {
@@ -705,22 +709,118 @@
     if (mini) setTimeout(function () { mini.classList.add('vu'); ecrire($$('.cr', mini), 300, 36); }, 300);
     H.classList.add('pret');
   }
-  if (H.classList.contains('bonjour-actif') && bj) {
-    rid.classList.add('ferme', 'sans-transition');
-    var fin = ecrire([$('.bj-1', bj)], 200, 46);
-    fin = ecrire([$('.bj-2', bj)], fin + 60, 40);
-    fin = ecrire([$('.bj-3', bj)], fin + 40, 14);
-    setTimeout(function () {
-      bj.classList.add('part');
-      rid.classList.remove('sans-transition');
-      setTimeout(function () { rid.classList.remove('ferme'); rid.classList.add('ouvre'); lancerHeros(); }, 260);
-      setTimeout(function () { bj.remove(); H.classList.remove('bonjour-actif'); rid.classList.remove('ouvre'); }, 1300);
-    }, Math.min(fin + 300, 2300));
-  } else {
-    if (bj) bj.remove();
-    H.classList.remove('bonjour-actif');
+  if (H.classList.contains('chargement') && OA) (function () {
+    var mini = $('.heros .ardoise.mini'), grande = $('.heros .ardoise.grande'), cible = mini || grande;
+    if (cible && !cible.offsetParent) cible = null;
+    var IN = $('.ouv-in', OA), LET = $$('.cr i', OA), nL = LET.length, faits = 0, tete = $('#tete'), ecrit = false;
+    if (lenis) lenis.stop();
+    if (mini) { mini.style.transition = 'none'; mini.style.opacity = '0'; mini.classList.add('vu'); }
+    if (grande) grande.style.opacity = '0';
+    var im = $('.heros img');
+    // 07/12, disposition c (la grande ardoise du nom) : plus de chiffon ni de nom écrit deux fois. Les mots écrits pendant le
+    // chargement s'envolent chacun à leur place sur la grande ardoise de l'accueil, qui arrive déjà écrite (le plat du jour
+    // s'écrit vite pendant la fin du trajet) : à la fin de l'ouverture, elle est lisible.
+    var modeC = !!cible && cible === grande, vols = null;
+    function preparerVols() {
+      vols = [];
+      var cou = D.createElement('div'); cou.className = 'ardoise ouv-mots'; cou.setAttribute('aria-hidden', 'true');
+      [['.ouv-lieu', '.lieu-craie .cr', 0.8], ['.ouv-nom', '.nom-craie .cr', 1]].forEach(function (z) {
+        var so = $(z[0], OA), de = $(z[1], grande);
+        if (!so || !de) return;
+        var src = $$('.m', so), dst = $$('.m', de), fs = parseFloat(getComputedStyle(so).fontSize), ft = parseFloat(getComputedStyle(de).fontSize);
+        src.forEach(function (m, i) {
+          if (!dst[i]) return;
+          var r = m.getBoundingClientRect(), c = D.createElement('span');
+          c.className = 'cr ouv-mot'; c.innerHTML = '<span class="m">' + m.innerHTML + '</span>';
+          $$('i', c).forEach(function (l) { l.style.animation = 'none'; l.style.opacity = '1'; });
+          c.style.cssText = 'left:' + r.left.toFixed(1) + 'px;top:' + r.top.toFixed(1) + 'px;font-size:' + fs + 'px;line-height:' + getComputedStyle(so).lineHeight + ';opacity:' + z[2];
+          cou.appendChild(c);
+          vols.push({ el: c, de: r, vers: dst[i], s: ft / fs });
+        });
+      });
+      $$('.lieu-craie .cr, .nom-craie .cr', grande).forEach(function (c) { c.classList.add('deja'); });
+      D.body.appendChild(cou); vols.cou = cou;
+      IN.style.visibility = 'hidden';
+    }
+    function rendu(p, q) {
+      var W = innerWidth, Hh = innerHeight;
+      // la craie : une lettre de plus à chaque pas du chargement
+      var n = Math.floor(seg(p, 0.04, 0.92) * nL + 0.001);
+      for (; faits < n; faits++) LET[faits].style.animation = 'trace .34s cubic-bezier(.25, .7, .35, 1) both';
+      if (modeC) {
+        if (q > 0 && !vols) preparerVols();
+        if (vols) {
+          var kv = doux(seg(q, 0.04, 0.82));
+          vols.forEach(function (v) {
+            var b = v.vers.getBoundingClientRect();
+            v.el.style.transform = 'translate3d(' + ((b.left - v.de.left) * kv).toFixed(1) + 'px,' + ((b.top - v.de.top) * kv).toFixed(1) + 'px,0) scale(' + (1 + (v.s - 1) * kv).toFixed(4) + ')';
+          });
+          vols.cou.style.opacity = String(1 - seg(q, 0.93, 0.99));
+          if (q >= 0.45 && !ecrit) {
+            ecrit = true;
+            ecrire($$('.cr', grande).filter(function (c) { return !c.classList.contains('deja'); }), 0, 9);
+            H.classList.add('pret');
+          }
+        }
+      } else {
+        // le coup de chiffon, de gauche à droite
+        var x = -10 + 140 * seg(q, 0, 0.42);
+        IN.style.webkitMaskImage = IN.style.maskImage = q > 0 ? 'linear-gradient(100deg, transparent ' + (x - 22).toFixed(1) + '%, #000 ' + x.toFixed(1) + '%)' : '';
+      }
+      // l'ardoise rétrécit dans son cadre jusqu'à sa place dans l'accueil
+      var w = W * 0.5, h = Hh * 0.4, cx = W / 2, cy = Hh / 2, rot = 0;
+      if (cible) {
+        var r = cible.getBoundingClientRect();
+        w = cible.offsetWidth; h = cible.offsetHeight; cx = r.left + r.width / 2; cy = r.top + r.height / 2; rot = cible === mini ? -2.5 : 0;
+      }
+      var k = doux(seg(q, 0.12, 0.85)), lw = W + (w - W) * k, lh = Hh + (h - Hh) * k;
+      var st = OA.style;
+      st.width = lw.toFixed(1) + 'px'; st.height = lh.toFixed(1) + 'px';
+      st.transform = 'translate3d(' + (W / 2 + (cx - W / 2) * k - lw / 2).toFixed(1) + 'px,' + (Hh / 2 + (cy - Hh / 2) * k - lh / 2).toFixed(1) + 'px,0) rotate(' + (rot * k).toFixed(2) + 'deg)';
+      st.borderRadius = (10 * seg(q, 0.1, 0.4)).toFixed(1) + 'px';
+      if (q >= 0.8 && !ecrit) {
+        ecrit = true;
+        if (grande) ecrire($$('.cr', grande), 120, 30);
+        if (mini) ecrire($$('.cr', mini), 120, 34);
+        H.classList.add('pret');
+      }
+      if (cible) { cible.style.opacity = String(seg(q, 0.84, 0.96)); st.opacity = String(1 - seg(q, 0.92, 1)); }
+      else st.opacity = String(1 - seg(q, 0.55, 0.95));
+      if (tete) tete.style.opacity = String(seg(q, 0.45, 0.85));
+    }
+    function fin() {
+      OA.remove();
+      if (vols) vols.cou.remove();
+      H.classList.remove('chargement');
+      [mini, grande, tete].forEach(function (x) { if (x) { x.style.removeProperty('opacity'); x.style.removeProperty('transition'); } });
+      if (!ecrit) lancerHeros();
+      if (lenis) lenis.start();
+      murs();
+    }
+    ouvrir({ attendre: [D.fonts && D.fonts.ready, im && im.decode ? im.decode() : null], duree: 1000, tr: 1300, rendu: rendu, fin: fin });
+  })();
+  else {
+    if (OA) OA.remove();
+    H.classList.remove('chargement');
     lancerHeros();
   }
+
+  // le chargement : p (0 à 1) avance avec ce qu'on attend (au moins 0,9 s, au plus 2 s), puis q (0 à 1) joue la transition
+  function ouvrir(o) {
+    var gel = /[?&]gel=([\d.]+)/.exec(Q), t0 = performance.now(), avant = t0, pret = false, p = 0, q = 0, t1 = 0;
+    Promise.all(o.attendre.map(function (x) { return Promise.resolve(x).catch(function () {}); })).then(function () { pret = true; });
+    setTimeout(function () { pret = true; }, 2050);
+    if (gel) { var g = Math.min(2, +gel[1]); requestAnimationFrame(function fige() { o.rendu(Math.min(g, 1), Math.max(0, g - 1)); requestAnimationFrame(fige); }); return; }
+    (function image(t) {
+      var dt = Math.min(64, t - avant); avant = t;
+      if (!t1) { p = Math.min(pret ? 1 : 0.86, p + dt / (pret && t - t0 > o.duree ? 260 : o.duree)); if (p >= 1 && t - t0 >= 900) t1 = t; }
+      else q = Math.min(1, (t - t1) / o.tr);
+      o.rendu(p, q);
+      if (q < 1) requestAnimationFrame(image); else o.fin();
+    })(t0);
+  }
+  function seg(x, a, b) { x = (x - a) / (b - a); return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function doux(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   var tr; window.addEventListener('resize', function () { clearTimeout(tr); tr = setTimeout(murs, 150); });
   window.addEventListener('load', murs);
 })();

@@ -1,7 +1,7 @@
 /* Bars indépendants, DA « Le comptoir » (bars--comptoir, 02/12/2026).
    Toute la maquette est écrite ici à partir de window.FICHE (voir _outils/generer.py).
-   Le bar le soir, en vraies photos. À l'ouverture, les lampes du comptoir s'allument une à une et « Bonjour » s'allume
-   comme une enseigne ; entre deux pages, un verre glisse le long du comptoir ; le programme de la semaine est à la craie.
+   Le bar le soir, en vraies photos. À l'ouverture, la salle est dans le noir, les lampes du comptoir s'allument une à une
+   (le chargement), puis la lumière descend sur l'accueil et le nom s'allume comme une enseigne ; entre deux pages, un verre glisse le long du comptoir ; le programme de la semaine est à la craie.
    Deux moments à toucher : « Ce soir au bar » (calculé selon le jour et l'heure de Paris) et la réservation d'une table
    ou d'une privatisation (des verres s'alignent sur le comptoir ; la demande part par SMS ou par appel, depuis le
    téléphone du visiteur). Script classique, sans module : la page s'ouvre aussi depuis le disque. */
@@ -220,7 +220,7 @@
       var fil = [64, 92, 76, 100, 70, 88, 80, 96, 72][i % 9];
       h += '<span class="lampe" style="--i:' + i + ';--x:' + ((i + 0.5) * 100 / n).toFixed(2) + '%;--fil:' + fil + 'px"><span class="fil"></span><span class="abat"></span><span class="ampoule"></span><span class="cone"></span></span>';
     }
-    return '<div class="lampes ' + (cls || '') + '" aria-hidden="true">' + h + '</div>';
+    return '<div class="lampes ' + (cls || '') + '" style="--nl:' + n + '" aria-hidden="true">' + h + '</div>';
   }
 
   /* ================= les pages ================= */
@@ -386,11 +386,7 @@
   /* ---------------- le cadre ---------------- */
   var nav = PAGES.map(function (p) { return '<a href="#' + p[0] + '" data-page="' + p[0] + '">' + e(p[1]) + '</a>'; }).join('');
   var credits = (F.credits || []).join(', ');
-  var bonjour = H.classList.contains('bonjour-actif') ? '<div class="bonjour" id="bonjour" role="presentation">' + lampes(7, 'l-bonjour') +
-    '<div class="bj-texte"><p class="bj-salut">' + lettres('Bonjour' + (PRENOM ? ' ' + PRENOM : '') + ',') + '</p><p class="bj-nom">' + mots(NOM) + '</p><p class="bj-metier">' + e(METIER) + ' à ' + e(VILLE) + '</p></div>' +
-    '<div class="bj-comptoir"><span class="reflet"></span></div></div>' : '';
-  var corps = bonjour +
-    '<div class="apercu"><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a><p>Aperçu préparé pour <b>' + e(NOM) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p></div>' +
+  var corps = '<div class="apercu"><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a><p>Aperçu préparé pour <b>' + e(NOM) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p></div>' +
     '<header class="tete"><a class="marque" href="#accueil" data-page="accueil">' + e(NOM) + '</a><nav class="nav" aria-label="Pages">' + nav + '</nav><a class="bt plein bt-resa" href="#reserver">Réserver</a><button class="bt-menu" id="bt-menu" type="button" aria-controls="menu" aria-expanded="false">Menu</button></header>' +
     '<nav class="menu" id="menu" aria-label="Menu" hidden>' + lampes(4, 'l-menu') + '<div class="menu-liens">' + nav + '</div><div class="menu-bas">' + (TEL ? '<a class="bt plein" href="tel:' + telLien(TEL) + '">' + nb(TEL) + '</a>' : '') + '<button class="bt" id="fermer-menu" type="button">Fermer</button></div></nav>' +
     '<main id="contenu">' + PAGES.map(function (p) { return '<div class="page" id="' + p[0] + '" data-page="' + p[0] + '" hidden>' + p[2] + '</div>'; }).join('') + '</main>' +
@@ -661,23 +657,65 @@
   choisirJour(prochains[0].x, $('button', jEl));
   verres();
 
-  /* ---------------- le volet Bonjour : les lampes s'allument une à une ---------------- */
-  var bj = $('#bonjour');
+  /* ---------------- l'ouverture : la salle est dans le noir, les lampes du comptoir s'allument une à une (c'est le
+     chargement), puis la lumière descend sur la salle et l'enseigne s'allume en grésillant : c'est l'accueil ---------------- */
   function allumerHeros() { $$('.page.active .l-heros, .page.active .l-page').forEach(function (l) { l.classList.add('allumees'); }); }
-  if (bj) {
+  /* p (0 à 1) : le chargement, qui attend vraiment les polices et les photos de l'accueil (0,9 s au moins, 2,5 s au plus) ;
+     q (0 à 1) : la transition vers l'accueil. ?gel=0.4 fige une image (1.5 : la transition à moitié), pour les captures. */
+  function ouvrir(o) {
+    var gel = /[?&]gel=([\d.]+)/.exec(Q), t0 = performance.now(), avant = t0, pret = false, p = 0, q = 0, t1 = 0;
+    Promise.all(o.attendre.map(function (x) { return Promise.resolve(x).catch(function () {}); })).then(function () { pret = true; });
+    setTimeout(function () { pret = true; }, 2050);
+    if (gel) { var g = Math.min(2, +gel[1]); requestAnimationFrame(function () { o.rendu(Math.min(g, 1), Math.max(0, g - 1)); }); return; }
+    (function image(t) {
+      var dt = Math.min(64, t - avant); avant = t;
+      if (!t1) { p = Math.min(pret ? 1 : 0.86, p + dt / (pret && t - t0 > o.duree ? 260 : o.duree)); if (p >= 1 && t - t0 >= 900) t1 = t; }
+      else q = Math.min(1, (t - t1) / o.tr);
+      o.rendu(p, q);
+      if (q < 1) requestAnimationFrame(image); else o.fin();
+    })(t0);
+  }
+  function borne(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function seg(x, a, b) { return borne((x - a) / (b - a)); }
+  function doux(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function sortie(x) { return 1 - Math.pow(1 - x, 3); }
+
+  var hero = H.classList.contains('chargement') ? $('.page.active .heros') : null;
+  if (hero) {
     if (lenis) lenis.stop();
-    var fini = false;
-    var finir = function () {
-      if (fini) return; fini = true;
-      bj.classList.add('leve');
-      allumerHeros();
-      setTimeout(function () { bj.remove(); H.classList.remove('bonjour-actif'); if (lenis) { lenis.start(); lenis.resize(); } }, 900);
-    };
-    requestAnimationFrame(function () { bj.classList.add('go'); });
-    setTimeout(finir, 3000);
-    bj.addEventListener('click', finir);
-    D.addEventListener('keydown', function k() { finir(); D.removeEventListener('keydown', k); });
+    var nuitO = D.createElement('div'); nuitO.className = 'ouv-nuit'; nuitO.setAttribute('aria-hidden', 'true'); hero.appendChild(nuitO);
+    var ens = $('.enseigne', hero), lets = $$('.enseigne .l', hero);
+    var autres = $$('.kicker, .accroche, .actions', hero), haut = $$('.apercu, .tete');
+    var lps = $$('.l-heros .lampe', hero).filter(function (l) { return l.offsetParent !== null; });
+    ouvrir({
+      duree: 1000, tr: 950,
+      attendre: [D.fonts ? D.fonts.ready : 0].concat($$('img', hero).map(function (i) { return i.decode ? i.decode() : 0; })),
+      rendu: function (p, q) {
+        var n = lps.length;
+        lps.forEach(function (l, i) { l.classList.toggle('on', p >= 0.06 + 0.82 * i / Math.max(1, n - 1)); });
+        /* la lumière descend des lampes sur la salle */
+        nuitO.style.transform = 'translate3d(0,' + (-38 + 80 * doux(seg(q, 0, .92))) + '%,0)';
+        /* l'enseigne, éteinte pendant le chargement, s'allume lettre par lettre en grésillant */
+        var N = lets.length;
+        lets.forEach(function (l, k) {
+          var u = (q - .04 - .4 * k / Math.max(1, N - 1)) / .3;
+          l.style.opacity = u < 0 ? .1 : u < .14 ? .85 : u < .26 ? .2 : u < .42 ? 1 : u < .52 ? .55 : 1;
+        });
+        var a = sortie(seg(q, .45, .95));
+        autres.forEach(function (x, i) { var b = sortie(seg(q, .42 + i * .08, .92 + i * .04)); x.style.opacity = b; x.style.transform = 'translateY(' + ((1 - b) * 22).toFixed(1) + 'px)'; });
+        haut.forEach(function (x) { x.style.opacity = a; });
+      },
+      fin: function () {
+        nuitO.remove();
+        if (ens) ens.classList.remove('allume');
+        lets.concat(autres, haut).forEach(function (x) { x.style.opacity = ''; x.style.transform = ''; });
+        H.classList.remove('chargement');
+        allumerHeros();
+        if (lenis) { lenis.start(); lenis.resize(); }
+      }
+    });
   } else {
+    H.classList.remove('chargement');
     setTimeout(allumerHeros, 120);
   }
   /* chaque page allume ses lampes en arrivant */

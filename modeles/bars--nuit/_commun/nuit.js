@@ -462,14 +462,13 @@
   /* ---------------- le cadre ---------------- */
   var nav = PAGES.map(function (p) { return '<a href="#' + p[0] + '" data-page="' + p[0] + '">' + e(p[1]) + '</a>'; }).join('');
   var credits = (F.credits || []).join(', ');
-  var bonjourTxt = H.classList.contains('bonjour-actif') ? '<div class="bj-texte"><p class="bj-salut">' + lettres('Bonjour' + (PRENOM ? ' ' + PRENOM : '') + ',') + '</p><p class="titre bj-nom">' + mots(NOM) + '</p><p class="cap bj-metier">' + e(METIER) + ' à ' + e(VILLE) + '</p></div>' : '';
   var corps =
     '<div class="apercu"><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a><p>Aperçu préparé pour <b>' + e(NOM) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p></div>' +
     '<header class="tete"><a class="marque" href="#accueil" data-page="accueil">' + mots(NOM) + '</a><nav class="nav" aria-label="Pages">' + nav + '</nav><a class="bt bt-or bt-resa" href="#reserver">Réserver</a><button class="bt-menu" id="bt-menu" type="button" aria-controls="menu" aria-expanded="false">Menu</button></header>' +
     '<nav class="menu" id="menu" aria-label="Menu" hidden><div class="menu-liens">' + PAGES.map(function (p) { return '<a href="#' + p[0] + '" data-page="' + p[0] + '"><small class="cap">' + e(p[3]) + '</small><span class="titre">' + mots(p[1]) + '</span></a>'; }).join('') + '</div>' +
     '<div class="menu-bas">' + (TEL ? '<a class="bt bt-or" href="tel:' + telLien(TEL) + '">' + nb(TEL) + '</a>' : '') + '<button class="bt" id="fermer-menu" type="button">Fermer</button></div></nav>' +
     '<main id="contenu">' + PAGES.map(function (p) { return '<div class="page" id="' + p[0] + '" data-page="' + p[0] + '" hidden>' + p[2] + '</div>'; }).join('') + '</main>' +
-    '<div class="extinction' + (bonjourTxt ? ' bonjour on ferme noir' : '') + '" aria-hidden="true"><div class="ex-iris"></div><div class="ex-noir"></div><div class="ex-lueur"></div>' + bonjourTxt + '<div class="ex-texte"><p class="cap ex-moment"></p><p class="titre ex-titre"></p></div></div>' +
+    '<div class="extinction" aria-hidden="true"><div class="ex-iris"></div><div class="ex-noir"></div><div class="ex-lueur"></div><div class="ex-texte"><p class="cap ex-moment"></p><p class="titre ex-titre"></p></div></div>' +
     '<footer class="pied"><div class="pi-haut"><p class="titre pi-grand">Votre site peut avoir <em>autant de pages</em> que vous voulez.</p><ul class="pi-pages">' +
     PAGES.map(function (p) { return '<li><a href="#' + p[0] + '" data-page="' + p[0] + '">' + e(p[1]) + '</a></li>'; }).join('') +
     T.pages.map(function (t) { return '<li class="plus">' + e(t) + '</li>'; }).join('') + '</ul></div>' +
@@ -733,24 +732,73 @@
   choisirJour(prochains[0].x, $('button', jEl));
   nombre();
 
-  /* ---------------- le volet Bonjour : un point de lumière, puis la salle s'allume ---------------- */
-  if (ex.classList.contains('bonjour')) {
-    if (lenis) lenis.stop();
-    var fini = false;
-    var finir = function () {
-      if (fini) return; fini = true;
-      ex.classList.add('rouvre'); ex.classList.remove('ferme');
-      var hn = $('.page.active .h-nom');
-      if (hn) { hn.classList.remove('allume'); void hn.offsetWidth; setTimeout(function () { hn.classList.add('allume'); }, 250); }
-      setTimeout(function () {
-        ex.classList.remove('on', 'rouvre', 'noir', 'bonjour');
-        var t = $('.bj-texte', ex); if (t) t.remove();
-        H.classList.remove('bonjour-actif'); if (lenis) { lenis.start(); lenis.resize(); }
-      }, 1000);
-    };
-    requestAnimationFrame(function () { ex.classList.add('go'); });
-    setTimeout(finir, 2900);
-    ex.addEventListener('click', finir);
-    D.addEventListener('keydown', function k() { finir(); D.removeEventListener('keydown', k); });
+  /* ---------------- l'ouverture : dans le noir, le nom du bar s'allume comme un néon qui grésille, lettre par lettre (c'est
+     le chargement) ; puis l'enseigne glisse à sa place dans l'accueil, la lumière s'ouvre autour d'elle et le néon se pose
+     en lettres claires : c'est le titre de l'accueil ---------------- */
+  /* p (0 à 1) : le chargement, qui attend vraiment les polices et la photo d'accueil (0,9 s au moins, 2,5 s au plus) ;
+     q (0 à 1) : la transition vers l'accueil. ?gel=0.4 fige une image (1.5 : la transition à moitié), pour les captures. */
+  function ouvrir(o) {
+    var gel = /[?&]gel=([\d.]+)/.exec(Q), t0 = performance.now(), avant = t0, pret = false, p = 0, q = 0, t1 = 0;
+    Promise.all(o.attendre.map(function (x) { return Promise.resolve(x).catch(function () {}); })).then(function () { pret = true; });
+    setTimeout(function () { pret = true; }, 2050);
+    if (gel) { var g = Math.min(2, +gel[1]); requestAnimationFrame(function () { o.rendu(Math.min(g, 1), Math.max(0, g - 1)); }); return; }
+    (function image(t) {
+      var dt = Math.min(64, t - avant); avant = t;
+      if (!t1) { p = Math.min(pret ? 1 : 0.86, p + dt / (pret && t - t0 > o.duree ? 260 : o.duree)); if (p >= 1 && t - t0 >= 900) t1 = t; }
+      else q = Math.min(1, (t - t1) / o.tr);
+      o.rendu(p, q);
+      if (q < 1) requestAnimationFrame(image); else o.fin();
+    })(t0);
   }
-})();
+  function borne(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function seg(x, a, b) { return borne((x - a) / (b - a)); }
+  function doux(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function sortie(x) { return 1 - Math.pow(1 - x, 3); }
+
+  var heroO = H.classList.contains('chargement') ? $('.page.active .heros') : null, hnO = heroO && $('.h-nom', heroO);
+  if (hnO) {
+    if (lenis) lenis.stop();
+    var noirO = D.createElement('div'), lueurO = D.createElement('div'), nomO = hnO.cloneNode(true);
+    noirO.className = 'ouv-noir'; lueurO.className = 'ouv-lueur'; nomO.className = 'titre h-nom ouv-nom';
+    [noirO, lueurO, nomO].forEach(function (x) { x.setAttribute('aria-hidden', 'true'); D.body.appendChild(x); });
+    var cs = getComputedStyle(hnO); nomO.style.textAlign = cs.textAlign;
+    var letsO = $$('.l', nomO), vraies = $$('.l', hnO), autresO = $$('.kicker, .h-accroche, .h-actions', heroO), hautO = $$('.apercu, .tete');
+    hnO.style.opacity = 0;
+    ouvrir({
+      duree: 1050, tr: 1000,
+      attendre: [D.fonts ? D.fonts.ready : 0].concat($$('img', heroO).map(function (i) { return i.decode ? i.decode() : 0; })),
+      rendu: function (p, q) {
+        var r = hnO.getBoundingClientRect(), W = innerWidth, Hh = innerHeight;
+        nomO.style.width = r.width + 'px'; nomO.style.left = r.left + 'px'; nomO.style.top = r.top + 'px';
+        /* le néon, au centre de l'écran, puis à sa place */
+        var s0 = Math.min(W < 700 ? 1.5 : 1.1, W * .86 / r.width), m = doux(seg(q, 0, .72));
+        var dx = (W / 2 - (r.left + r.width / 2)) * (1 - m), dy = (Hh / 2 - (r.top + r.height / 2)) * (1 - m), s = s0 + (1 - s0) * m;
+        nomO.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0) scale(' + s.toFixed(4) + ')';
+        /* les lettres s'allument une à une en grésillant */
+        var N = letsO.length, allumees = 0;
+        letsO.forEach(function (l, k) {
+          var t = .04 + .78 * k / Math.max(1, N - 1), on = p >= t && (p > t + .09 || Math.sin((p - t) * 210 + k * 7) > -.2);
+          l.classList.toggle('on', on); if (on) allumees++;
+        });
+        lueurO.style.opacity = (.25 + .75 * allumees / Math.max(1, N)) * (p > 0 ? 1 : 0) * (1 - seg(q, .3, .9));
+        lueurO.style.transform = 'translate3d(' + ((r.left + r.width / 2 - W / 2) * m).toFixed(1) + 'px,' + ((r.top + r.height / 2 - Hh / 2) * m).toFixed(1) + 'px,0)';
+        /* la lumière s'ouvre autour de l'enseigne */
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2, R = Math.hypot(Math.max(cx, W - cx), Math.max(cy, Hh - cy)) * 1.35 + 0.22 * Math.max(W, Hh);
+        noirO.style.setProperty('--cx', cx.toFixed(0) + 'px'); noirO.style.setProperty('--cy', cy.toFixed(0) + 'px');
+        noirO.style.setProperty('--r', (R * sortie(seg(q, .18, 1))).toFixed(0) + 'px');
+        /* le néon se pose en lettres claires */
+        var c = seg(q, .55, .92);
+        nomO.style.opacity = 1 - c; hnO.style.opacity = c;
+        if (c > 0) vraies.forEach(function (l) { l.style.transition = 'none'; l.style.opacity = 1; l.style.transform = 'none'; });
+        autresO.forEach(function (x, i) { var b = sortie(seg(q, .5 + i * .08, .92 + i * .03)); x.style.opacity = b; x.style.transform = 'translateY(' + ((1 - b) * 18).toFixed(1) + 'px)'; });
+        hautO.forEach(function (x) { x.style.opacity = sortie(seg(q, .6, 1)); });
+      },
+      fin: function () {
+        [noirO, lueurO, nomO].forEach(function (x) { x.remove(); });
+        hnO.classList.add('allume');
+        [hnO].concat(vraies, autresO, hautO).forEach(function (x) { x.style.opacity = ''; x.style.transform = ''; x.style.transition = ''; });
+        H.classList.remove('chargement');
+        if (lenis) { lenis.start(); lenis.resize(); }
+      }
+    });
+  } else H.classList.remove('chargement');})();
