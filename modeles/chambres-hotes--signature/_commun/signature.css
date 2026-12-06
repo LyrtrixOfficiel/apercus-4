@@ -43,7 +43,7 @@ button, input, textarea { font: inherit; color: inherit; }
 ::selection { background: var(--v); color: var(--sur-v); }
 :focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
 .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-html.bonjour-actif body { overflow: hidden; }
+html.ouverture-active body { overflow: hidden; }
 
 /* typographie */
 .t { font-family: var(--titre); font-stretch: var(--titre-st); font-weight: var(--titre-gr); text-transform: var(--titre-casse); line-height: var(--titre-lh); letter-spacing: var(--titre-ls); margin: 0; }
@@ -432,25 +432,20 @@ html.js:not(.calme) .lieux li.vu .barrek i { transform: scaleX(1); }
 .pied .fin { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; padding-top: 26px; border-top: 2px solid rgba(255, 255, 255, .1); font-size: 15px; }
 .pied .fin p { margin: 0; }
 
-/* ---------- l'ouverture : les persiennes ---------- */
-.ouverture { position: fixed; inset: 0; z-index: 90; background: #0b0907; overflow: hidden; }
-.ouverture .dehors { position: absolute; inset: 0; transform-origin: 50% 50%; background: #f6ead2; }
-.ouverture .dehors img { width: 100%; height: 100%; object-fit: cover; filter: var(--etal); }
-.ouverture canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.ouverture .mots-ouv { position: absolute; left: 0; right: 0; bottom: 7svh; padding: 0 var(--marge); text-align: center; color: #f5ead8; pointer-events: none; text-shadow: 0 2px 24px rgba(0, 0, 0, .7); }
-.ouverture .bjr { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 330; font-variation-settings: 'SOFT' 80, 'opsz' 144; font-size: clamp(42px, 7vw, 96px); line-height: 1; margin: 0; opacity: 0; transform: translateY(18px); }
-.ouverture .qui { margin: 14px 0 0; font: 600 12.5px/1.4 'Archivo', sans-serif; letter-spacing: .2em; text-transform: uppercase; opacity: 0; }
-.ouverture .qui b { display: block; font-family: var(--titre); font-stretch: var(--titre-st); font-weight: var(--titre-gr); text-transform: var(--titre-casse); letter-spacing: var(--titre-ls); font-size: clamp(30px, 5vw, 64px); line-height: 1; margin-top: 8px; }
-[data-polices=douce] .ouverture .qui b { font-variation-settings: 'SOFT' 100, 'opsz' 144; }
-.ouverture .passer { position: absolute; right: 14px; top: 14px; border: 0; background: rgba(255, 255, 255, .1); color: #f5ead8; border-radius: 99px; padding: 9px 15px; font: 600 12px/1 'Archivo', sans-serif; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
-.ouverture.fini { pointer-events: none; }
+/* ---------- l'ouverture : un beau volet en gros plan ---------- */
+.ouverture { position: fixed; inset: 0; z-index: 90; overflow: hidden; perspective: 1400px; touch-action: none; }
+.ouverture.gl { background: var(--v); }
+.ouverture.gl.pret { background: transparent; transition: background-color 0s .4s; }
+.ouverture canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .35s ease-out; }
+.ouverture.gl.pret canvas { opacity: 1; }
+.ouverture:not(.gl) canvas, .ouverture.gl .bat { display: none; }
+.ouverture .bat { position: absolute; top: -2%; bottom: -2%; width: 50%; background: var(--v); backface-visibility: hidden;
+  background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, .28) 0 2px, transparent 2px 33.3%), linear-gradient(transparent 17%, rgba(255, 255, 255, .08) 17% 22%, transparent 22% 78%, rgba(255, 255, 255, .08) 78% 83%, transparent 83%); }
+.ouverture .bat.g { left: 0; transform-origin: 0 50%; }
+.ouverture .bat.d { right: 0; transform-origin: 100% 50%; }
 
 /* ---------- le calme ---------- */
 html.calme *, html.calme *::before, html.calme *::after { transition: none !important; animation: none !important; }
-@media (min-aspect-ratio: 5/4) {
-  .ouverture .mots-ouv { left: var(--marge); right: auto; bottom: auto; top: 50%; transform: translateY(-50%); text-align: left; width: 28vw; padding: 0; }
-  .ouverture .bjr { font-size: clamp(42px, 4.4vw, 92px); }
-}
 
 /* ---------- 3e tour (06/12) ---------- */
 /* les photos des chambres se découvrent de haut en bas, comme un volet roulant qu'on remonte */
@@ -471,4 +466,36 @@ html.nom-vu .tete .marque { opacity: 0; transform: translateY(-8px); pointer-eve
   .disp-c .heros .haut { grid-column: 1 / -1; }
   .disp-c .heros .ph { grid-column: 1 / -1; grid-row: 2; width: 100%; height: 100%; min-height: 0; }
   .disp-c .heros .bande { grid-column: 2; grid-row: 2; align-self: end; justify-self: end; position: relative; z-index: 3; background: var(--v); padding: 26px 0 0 28px; margin: 0 -1px -1px 0; }
+}
+
+/* ---------- 07/12 : l'accueil que révèle le volet ---------- */
+/* l'en-tête se fond dans l'accueil tant que le grand nom est à l'écran : plus de bande vide au-dessus de la photo */
+.tete { transition: background-color .45s var(--lent); }
+html.nom-vu .tete { background: transparent; }
+.page[data-p=accueil] .heros { margin-top: calc(-1 * var(--entete)); }
+.disp-a .heros .ph { height: calc(min(48svh, 460px) + var(--entete)); }
+.disp-a .heros .ph::after { content: ''; position: absolute; inset: 0 0 auto; height: calc(var(--entete) + 70px); z-index: 3; pointer-events: none; background: linear-gradient(rgba(10, 10, 8, .42), rgba(10, 10, 8, 0)); }
+.disp-b .heros > .bande:first-child { padding-top: calc(var(--entete) + 14px); }
+.disp-c .heros { padding-top: calc(var(--entete) + 12px); }
+@media (min-width: 900px) {
+  .disp-a .heros { height: calc(100svh - 38px); }
+  .disp-b .heros { min-height: calc(100svh - 40px); }
+  .disp-b .heros > .bande:first-child { padding-top: calc(var(--entete) + 40px); }
+  .disp-c .heros { padding-top: calc(var(--entete) + 26px); height: calc(100svh - 38px); }
+  .disp-b .heros .ph::after { content: ''; position: absolute; inset: 0 0 auto; height: calc(var(--entete) + 60px); z-index: 3; pointer-events: none; background: linear-gradient(rgba(10, 10, 8, .38), rgba(10, 10, 8, 0)); }
+}
+/* au téléphone, la bande d'aperçu tient sur une ligne */
+@media (max-width: 699px) { .apercu .ap-plus { display: none; } .apercu { padding-top: 8px; padding-bottom: 8px; } }
+/* les emplacements à remplir se lisent comme tels, en italique, sans se répéter */
+.chambre .info p.a-remplir { font: italic 400 18px/1.45 'Fraunces', serif; opacity: .8; }
+/* la 3e chambre au téléphone : photo à gauche, le nom qui mord sur sa droite (plus deux photos calées à droite de suite) */
+@media (max-width: 899px) {
+  .ch-c .cadre-ph { width: 74%; justify-self: start; }
+  .ch-c .nomch { justify-self: end; text-align: right; padding: .14em 0 0 .3em; }
+}
+
+/* sur l'accueil, la navigation posée sur la photo reste lisible */
+@media (min-width: 900px) {
+  .tete nav { transition: background-color .45s var(--lent); border-radius: 99px; padding: 4px; }
+  html.nom-vu .tete nav { background: rgba(14, 14, 12, .38); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 }
