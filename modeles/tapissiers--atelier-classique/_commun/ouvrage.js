@@ -429,9 +429,10 @@
     return '<div class="etoffe-voile" id="' + id + '" aria-hidden="true"><div class="moitie haut">' + haut + '</div><div class="moitie bas">' + bas + '</div>' +
       '<svg class="cordeau" viewBox="0 0 1000 40" preserveAspectRatio="none"><path pathLength="1" d="M0 20 Q 500 20 1000 20"/></svg>' + (extra || '') + '</div>';
   };
-  var salut = PRENOM ? 'Bonjour ' + PRENOM + ',' : 'Bonjour,';
+  if (H.classList.contains('bonjour-actif')) { H.classList.remove('bonjour-actif'); H.classList.add('ouverture'); } // pages générées avant le 07/12
+  if (H.classList.contains('ouverture')) H.classList.add('ouv-tient');
   var html =
-    voile('bonjour', '<p class="salut">' + mots(salut) + '</p>', '<p class="voici">voici le site de</p>' + estampille('grande').replace(' rv-s', ''), '<button type="button" class="passer">Passer</button>') +
+    (H.classList.contains('ouverture') ? voile('ouv', '<p class="titre-p"></p>', '<p class="sous-p"></p>') : '') +
     voile('passage', '<p class="titre-p"></p>', '<p class="sous-p"></p>') +
     '<nav class="etoffe-voile" id="sommaire" aria-label="Sommaire" aria-hidden="true"><div class="moitie haut"><span class="cap" style="color:inherit;opacity:.7;margin-bottom:6px">Sommaire</span>' +
     PAGES.slice(0, 2).map(function (p) { return '<a href="#' + p.id + '"><b>' + e(p.nom) + '</b><small>' + e(p.sous) + '</small></a>'; }).join('') + '</div><div class="moitie bas">' +
@@ -670,20 +671,67 @@
   }
   ecrire();
   // le lien « Le noter dans ma notice » met l'époque déduite
-  /* ---------- l'ouverture : Bonjour, l'estampille se frappe, le cordeau claque, l'étoffe s'ouvre ---------- */
-  var bj = $('#bonjour');
-  function finBonjour() { H.classList.remove('bonjour-actif'); if (bj && bj.parentNode) bj.parentNode.removeChild(bj); if (lenis) lenis.start(); }
-  if (H.classList.contains('bonjour-actif')) {
+  /* ---------- l'ouverture (07/12/2026 : remplace le volet Bonjour) ----------
+     Le chargement : l'étoffe de l'atelier est fermée sur l'écran, le titre du chapitre posé dessus, comme au passage
+     d'une page à l'autre ; le cordeau de laiton se tend d'un bord à l'autre au rythme du chargement (polices et photo
+     d'accueil ; 0,9 s au moins, 2,5 s au plus). Quand tout est prêt, le cordeau claque, l'étoffe s'ouvre en deux sur la
+     page et ses titres se lèvent : la dernière image de l'ouverture est l'accueil.
+     ?ouverture=0.4 fige le chargement à 40 %, ?ouverture=1.5 la transition à moitié (captures). */
+  (function () {
+    var v = $('#ouv');
+    if (!v) return;
+    if (CALME) { v.parentNode.removeChild(v); H.classList.remove('ouverture', 'ouv-tient'); return; }
+    var T_MIN = 900, T_MAX = 2500, T_TR = 1150;
+    var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? parseFloat(m[1]) : null;
+    var pg = PAGES.filter(function (x) { return x.id === courante; })[0] || PAGES[0];
+    $('.titre-p', v).textContent = pg.nom; $('.sous-p', v).textContent = pg.sous;
     if (lenis) lenis.stop();
-    var tenir = /[?&]tenir/.test(Q);
-    setTimeout(function () { bj.classList.add('t1'); }, 80);
-    setTimeout(function () { bj.classList.add('t2'); }, 760);
-    if (!tenir) {
-      setTimeout(function () { bj.classList.add('t3'); }, 1450);
-      setTimeout(function () { claquer($('.cordeau', bj)); }, 1900);
-      setTimeout(function () { bj.classList.add('t4'); }, 2120);
-      setTimeout(finBonjour, 3050);
+    function bloque(ev) { ev.preventDefault(); }
+    function touche(ev) { if ([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].indexOf(ev.key) >= 0) ev.preventDefault(); }
+    addEventListener('wheel', bloque, { passive: false });
+    addEventListener('touchmove', bloque, { passive: false });
+    addEventListener('keydown', touche);
+    var haut = $('.moitie.haut', v), bas = $('.moitie.bas', v), cord = $('.cordeau', v), fil = $('.cordeau path', v);
+    function bor(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    function lisse(x) { x = bor(x); return x * x * (3 - 2 * x); }
+    function eio(x) { x = bor(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    function ouvre(x) { x = bor(x); return x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2; }
+    // p : avancée du chargement (0 à 1) ; k : la transition (null pendant le chargement)
+    function dessiner(p, k) {
+      fil.style.strokeDashoffset = (1 - eio(p)).toFixed(4);
+      var ms = k == null ? 0 : k * T_TR, amp = ms > 0 && ms < 520 ? 9 * Math.exp(-ms / 140) * Math.sin(ms / 24) : 0;
+      fil.setAttribute('d', 'M0 20 Q 500 ' + (20 + amp).toFixed(2) + ' 1000 20');
+      var o = k == null ? 0 : ouvre((k - 0.2) / 0.78);
+      haut.style.transform = 'translate3d(0,' + (-101 * o).toFixed(3) + '%,0)';
+      bas.style.transform = 'translate3d(0,' + (101 * o).toFixed(3) + '%,0)';
+      cord.style.opacity = k == null ? 1 : (1 - lisse((k - 0.2) / 0.16)).toFixed(3);
     }
-    $('.passer', bj).addEventListener('click', finBonjour);
-  } else if (bj) bj.parentNode.removeChild(bj);
+    var lache = false;
+    function lacher() { if (lache) return; lache = true; H.classList.remove('ouv-tient'); }
+    function finir() {
+      lacher();
+      H.classList.remove('ouverture'); if (v.parentNode) v.parentNode.removeChild(v);
+      removeEventListener('wheel', bloque); removeEventListener('touchmove', bloque); removeEventListener('keydown', touche);
+      if (lenis) lenis.start();
+    }
+    dessiner(0, null);
+    var im = $('.page.active .heros-ph img') || $('.page.active img');
+    var att = [document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : Promise.resolve()];
+    if (im) { try { im.loading = 'eager'; } catch (x) {} att.push(im.decode ? im.decode().catch(function () {}) : Promise.resolve()); }
+    var pret = false, tout = Promise.race([Promise.all(att), new Promise(function (ok) { setTimeout(ok, T_MAX); })]);
+    tout.then(function () { pret = true; });
+    if (fige != null) {
+      tout.then(function () { if (fige <= 1) dessiner(fige, null); else { var k = Math.min(1, fige - 1); if (k > 0.3) lacher(); dessiner(1, k); } });
+      return;
+    }
+    var t0 = performance.now(), tOuv = null;
+    requestAnimationFrame(function image(now) {
+      var t = now - t0;
+      if (tOuv == null && ((pret && t >= T_MIN) || t >= T_MAX)) { tOuv = t; window.OUVERTURE = { debut: now }; }
+      var k = tOuv == null ? null : bor((t - tOuv) / T_TR);
+      if (k != null && k > 0.3) lacher();
+      dessiner(Math.min(1, t / T_MIN), k);
+      if (k === 1) finir(); else requestAnimationFrame(image);
+    });
+  })();
 })();

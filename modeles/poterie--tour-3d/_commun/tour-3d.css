@@ -80,9 +80,9 @@ h3 { font-family: var(--serif); font-weight: var(--serif-w); font-size: 1.6rem; 
 .kz svg { width: 22px; height: 22px; }
 .menu-bt { display: none; min-height: 42px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--encre); color: var(--fond); font-weight: 600; cursor: pointer; }
 
-/* ---------- la matière : la plaque de terre (menu, transition, Bonjour) ---------- */
+/* ---------- la matière : la plaque de terre (menu, transition) ---------- */
 .argile { background-color: var(--argile); }
-.menu, .plaque, .bonjour .bj-in {
+.menu, .plaque {
   background-color: var(--argile);
   background-image: var(--grain), repeating-linear-gradient(176deg, rgba(255, 255, 255, 0.035) 0 2px, rgba(0, 0, 0, 0.03) 2px 5px, transparent 5px 19px),
     radial-gradient(120% 90% at 30% 20%, rgba(255, 255, 255, 0.14), transparent 60%), radial-gradient(90% 80% at 80% 90%, rgba(0, 0, 0, 0.22), transparent 70%);
@@ -107,29 +107,13 @@ html.menu-ouvert .mapiece { background: rgba(0, 0, 0, 0.15); }
 .plaque-t { font-family: var(--serif); font-weight: var(--serif-w); font-size: clamp(3.4rem, 9vw, 8rem); line-height: 1; margin: 0; max-width: none; color: rgba(255, 250, 242, 0.92); text-shadow: 0 2px 0 rgba(0, 0, 0, 0.28), 0 -1px 0 rgba(255, 255, 255, 0.08); }
 .plaque-n { font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; margin: 1.2em auto 0; opacity: 0.75; max-width: none; }
 
-/* ---------- le volet Bonjour : un pain de terre, le fil qui le coupe ---------- */
-.bonjour { position: fixed; inset: 0; z-index: 80; cursor: pointer; }
-.bonjour .moitie { position: absolute; left: 0; right: 0; height: 50.2%; overflow: hidden; }
-.bonjour .haut { top: 0; }
-.bonjour .bas { bottom: 0; }
-.bj-in { position: absolute; left: 0; right: 0; height: 100vh; display: grid; place-items: center; }
-.bas .bj-in { bottom: 0; }
-.bj-c { text-align: center; padding: 0 24px; }
-.bj-b { font-family: var(--em-f); font-style: italic; font-weight: var(--em-w); font-size: clamp(1.7rem, 4vw, 3rem); margin: 0 auto 0.1em; max-width: none; opacity: 0; transform: translateY(14px); }
-.bj-n { font-family: var(--serif); font-weight: var(--serif-w); font-size: clamp(3rem, min(10vw, 17vh), 9.5rem); line-height: 1; margin: 0 auto; max-width: 14ch; color: #f6efe4; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3), 0 0 1px rgba(0, 0, 0, 0.2); opacity: 0; transform: translateY(18px); text-wrap: balance; }
-.bj-m { font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; margin: 1.6em auto 0; opacity: 0; max-width: none; }
-.bonjour.go .bj-b { animation: bjMonte .9s .15s var(--dur) forwards; }
-.bonjour.go .bj-n { animation: bjMonte 1s .55s var(--dur) forwards; }
-.bonjour.go .bj-m { animation: bjMonte .8s 1.05s var(--dur) forwards; }
-@keyframes bjMonte { to { opacity: 1; transform: none; } }
-.fil { position: absolute; left: 0; top: 50%; height: 2px; width: 100%; background: linear-gradient(90deg, rgba(240, 232, 220, 0), rgba(240, 232, 220, 0.95) 30%, #fff); transform-origin: 0 50%; transform: scaleX(0); box-shadow: 0 0 6px rgba(255, 255, 255, 0.5); }
-.bonjour.go .fil { animation: fil .5s 1.75s cubic-bezier(.6, 0, .3, 1) forwards; }
-@keyframes fil { 0% { transform: scaleX(0); opacity: 1; } 80% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
-.bonjour.fini .haut { transform: translateY(-101%); transition: transform .85s cubic-bezier(.65, 0, .25, 1); }
-.bonjour.fini .bas { transform: translateY(101%); transition: transform .85s cubic-bezier(.65, 0, .25, 1); }
-.bonjour.fini .fil { opacity: 0; }
-.bonjour.vite.fini .haut, .bonjour.vite.fini .bas { transition-duration: .5s; }
-html.bonjour-actif body { overflow: hidden; }
+/* ---------- l'ouverture (07/12/2026) : la terre monte sur le tour, la caméra recule jusqu'à l'accueil ---------- */
+.ouv { position: fixed; inset: 0; z-index: 80; background: var(--fond); pointer-events: none; transition: opacity .45s ease; }
+.ouv.vu { opacity: 0; }
+html.ouverture body { overflow: hidden; }
+html.ouv-tient .heros-in, html.ouv-tient .defile { opacity: 0 !important; transform: translateY(34px) !important; }
+html.ouv-tient .tete, html.ouv-tient .apercu { opacity: 0; }
+.tete, .apercu { transition: opacity .8s ease; }
 
 /* ---------- la scène ---------- */
 .scene-fond { position: fixed; inset: 0; z-index: 0; }

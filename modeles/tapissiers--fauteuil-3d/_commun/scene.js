@@ -1,7 +1,7 @@
 // Le fauteuil : la scène 3D temps réel (module ES, three.js r161 en copie locale, aucune requête externe).
 // Un cabriolet Louis XV construit en code au milieu d'un atelier de tapissier, sous une verrière. La page (fauteuil.js)
 // tient le récit : elle écrit dans window.FAUTEUIL la prise de vue voulue (S.cible), le nombre de couches retirées
-// (S.defait, de 0 : habillé, à 5 : carcasse nue ; S.defaitForce le tient pendant le Bonjour), la coupe (S.coupe), la garniture
+// (S.defait, de 0 : habillé, à 5 : carcasse nue ; S.defaitForce le tient pendant l'ouverture), la coupe (S.coupe), la garniture
 // (S.garniture : crin ou mousse) et le tissu (S.tissu, S.tissuV). Ici, tout rejoint ces cibles en douceur.
 // Tout est procédural : carcasse balayée le long de courbes, garnitures en coussins paramétriques, tissus écrits en shader
 // (velours, lin, rayures, bouclette, cuir, toile de Jouy dessinée au canevas), crin, ressorts biconiques, sangles de jute,

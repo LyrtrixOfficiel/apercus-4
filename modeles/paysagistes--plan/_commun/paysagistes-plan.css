@@ -42,7 +42,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 body { margin: 0; font-family: var(--f-x); font-stretch: var(--x-s); font-size: clamp(16px, .25vw + 14.6px, 19px); line-height: 1.55; background: var(--fond); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-html.bonjour-actif body { overflow: hidden; }
+html.ouverture body { overflow: hidden; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -614,29 +614,12 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; background: v
 .pi-kz { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding-top: 18px; margin-top: 8px; border-top: 1px solid var(--ligne); }
 .pi-rep { font-weight: 700; }
 
-/* ================= le volet Bonjour ================= */
-.volet { position: fixed; inset: 0; z-index: 200; background: var(--fond); clip-path: inset(0 0 0 0); transition: clip-path .85s var(--ease); }
-.volet.fini { clip-path: inset(0 0 100% 0); }
-.vo-f { position: absolute; inset: clamp(12px, 2vw, 26px); }
-.vo-l { position: absolute; background: var(--encre); transition: transform 1s var(--ease); }
-.vo-h1, .vo-h2 { left: 0; right: 0; height: 1.5px; transform: scaleX(0); }
-.vo-v1, .vo-v2 { top: 0; bottom: 0; width: 1.5px; transform: scaleY(0); }
-.vo-h1 { top: 0; transform-origin: left; } .vo-h2 { bottom: 0; transform-origin: right; } .vo-v1 { right: 0; transform-origin: top; } .vo-v2 { left: 0; transform-origin: bottom; }
-.volet.joue .vo-l { transform: none; } .volet.joue .vo-v1 { transition-delay: .2s; } .volet.joue .vo-h2 { transition-delay: .35s; } .volet.joue .vo-v2 { transition-delay: .5s; }
-.vo-b { position: absolute; left: clamp(18px, 3vw, 56px); top: clamp(18px, 6vh, 70px); font-size: clamp(54px, min(10vw, 17vh), 250px); opacity: 0; transform: translateY(30px); }
-.vo-pr { color: var(--acc-t); white-space: nowrap; }
-.vo-plan { position: absolute; right: clamp(18px, 3vw, 56px); bottom: clamp(18px, 4vh, 50px); width: min(54vw, 70vh * 1.5); height: auto; overflow: visible; }
-.vo-plan path { fill: none; stroke: var(--encre); stroke-width: 2.6; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.vo-plan path.fort { stroke-width: 5; stroke: var(--acc); }
-.vo-cart { position: absolute; left: clamp(18px, 3vw, 56px); bottom: clamp(18px, 4vh, 50px); display: grid; gap: 4px; padding: 14px 18px; border: 1.5px solid var(--encre); opacity: 0; transform: translateY(12px); max-width: 40vw; }
-.vo-cart span { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--doux); }
-.vo-cart b { font-family: var(--f-t); font-weight: var(--t-w); font-stretch: var(--t-s); text-transform: var(--t-tr); font-size: clamp(22px, 2.2vw, 40px); line-height: 1.05; }
-.volet.joue .vo-b { opacity: 1; transform: none; transition: opacity .7s .15s, transform 1s var(--sortie) .15s; }
-.volet.joue .vo-plan path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s var(--ease); }
-.volet.joue .vo-plan path:nth-child(2) { transition-delay: .35s; } .volet.joue .vo-plan path:nth-child(3) { transition-delay: .5s; } .volet.joue .vo-plan path:nth-child(4) { transition-delay: .65s; }
-.volet.joue .vo-plan path:nth-child(5) { transition-delay: .8s; } .volet.joue .vo-plan path:nth-child(6) { transition-delay: .95s; } .volet.joue .vo-plan path:nth-child(7) { transition-delay: 1.05s; }
-.volet.joue .vo-cart { opacity: 1; transform: none; transition: opacity .7s 1.05s, transform .9s var(--sortie) 1.05s; }
-html:not(.bonjour-actif) .volet:not(.fini) { display: none; }
+/* ================= l'ouverture (07/12/2026) : le plan masse se trace en grand, puis se range dans le cadre ================= */
+.ouv { position: fixed; inset: 0; z-index: 200; pointer-events: none; }
+.ouv-fond { position: absolute; inset: 0; background: var(--fond); }
+.ouv .ouv-pl { position: absolute; margin: 0; transform-origin: 0 0; will-change: transform; }
+.ouv .ouv-pl .tr, .ouv .ouv-pl .teintes path, .ouv .ouv-pl .etq { transition: none; }
+html.ouverture body { overflow: hidden; }
 
 /* ================= le passage d'un calque à l'autre ================= */
 .passage { position: fixed; inset: 0; z-index: 150; pointer-events: none; visibility: hidden; }

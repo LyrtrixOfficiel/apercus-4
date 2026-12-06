@@ -7,6 +7,8 @@
   'use strict';
   var W = window, D = document, H = D.documentElement, F = W.FICHE || {}, Q = location.search;
   var CALME = H.classList.contains('calme'), FIXE = /[?&]fixe=1/.test(Q);
+  if (H.classList.contains('bonjour-actif')) { H.classList.remove('bonjour-actif'); H.classList.add('ouverture'); } // pages générées avant le 07/12
+  if (H.classList.contains('ouverture')) H.classList.add('ouv-tient');
   if (FIXE) H.classList.add('fixe');
   var $ = function (s, r) { return (r || D).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || D).querySelectorAll(s)); };
@@ -332,15 +334,14 @@
     '<div class="page" id="p-siege">' + pageSiege() + '</div>' +
     pied() + '</main>' +
     '<div class="passage" aria-hidden="true"><div class="etiquette"><span class="num"></span><b></b></div></div>' +
-    '<div class="bonjour" role="dialog" aria-label="Bonjour"><div class="rais"><i></i><i></i><i></i><i></i></div><div class="tag"><span class="ficelle"></span><div class="etiquette">' +
-    '<span class="salut">Bonjour' + (PRENOM ? ' ' + e(PRENOM) : '') + ',</span><span class="qui">voici le site de</span><span class="nom">' + e(NOM) + '</span></div></div><button class="passer" type="button">Passer</button></div>';
+    (H.classList.contains('ouverture') ? '<div class="ouv" id="ouv" aria-hidden="true"></div>' : '');
   D.body.insertAdjacentHTML('afterbegin', html);
 
   /* ================================================================== le défilement et la caméra */
   var lenis = null;
   if (W.Lenis && !CALME) lenis = new W.Lenis({ lerp: 0.09, wheelMultiplier: 0.9, smoothWheel: true, syncTouch: false });
   var SY = W.scrollY || 0, VH = W.innerHeight, PORTRAIT = W.innerWidth < 1024;
-  var PAGE = '', ancres = [], pleins = [];
+  var PAGE = '', ancres = [], pleins = [], OUVRE = H.classList.contains('ouverture');
   function mesurer() {
     VH = W.innerHeight; PORTRAIT = W.innerWidth < 1024;
     var pg = $('#p-' + PAGE); if (!pg) return;
@@ -364,7 +365,7 @@
     return o;
   }
   function recit() {
-    if (!ancres.length) return;
+    if (!ancres.length || OUVRE) return; // pendant l'ouverture, c'est elle qui tient la caméra
     var y = SY, i = 0;
     while (i < ancres.length - 1 && ancres[i + 1].y <= y) i++;
     var A = ancres[i], B = ancres[Math.min(i + 1, ancres.length - 1)];
@@ -521,7 +522,7 @@
     setTimeout(function () { if (!S.pret3d && !H.classList.contains('sans3d')) S.repli('lent'); }, 15000);
   }
 
-  /* ================================================================== départ : le Bonjour, puis la page demandée */
+  /* ================================================================== départ : la page demandée */
   teintes(); majTissu();
   var depart = (location.hash || '#atelier').slice(1);
   montrer($('#p-' + depart) ? depart : 'atelier');
@@ -529,19 +530,66 @@
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(lancer);
   setTimeout(lancer, 700); setTimeout(lancer, 2000);
   W.addEventListener('load', lancer);
-  var BJ = $('.bonjour');
-  function finBonjour() {
-    if (!BJ.isConnected || BJ.classList.contains('part')) return;
-    BJ.classList.add('part');
-    S.defaitForce = null;
-    setTimeout(function () { H.classList.remove('bonjour-actif'); BJ.remove(); if (lenis) lenis.start(); }, 1000);
-  }
-  if (H.classList.contains('bonjour-actif')) {
-    S.defaitForce = 5; if (lenis) lenis.stop();
-    requestAnimationFrame(function () { BJ.classList.add('on'); });
-    $('.passer', BJ).addEventListener('click', finBonjour);
-    // le fauteuil attend nu, en carcasse ; il se garnit quand la scène est prête et que l'étiquette s'en va (au plus tard à 6 s)
-    var t0 = Date.now();
-    if (!/[?&]tenir/.test(Q)) (function attendre() { var d = Date.now() - t0; if (d > 2500 && (S.pret3d || H.classList.contains('sans3d') || d > 6000)) setTimeout(finBonjour, S.pret3d ? 250 : 0); else setTimeout(attendre, 100); })();
-  } else { BJ.remove(); }
+  /* ================================================================== départ : l'ouverture (07/12/2026 : remplace le volet Bonjour)
+     Le chargement : l'atelier s'allume sur le fauteuil, vu de plus près, qui tourne lentement et se garnit couche par
+     couche au rythme du chargement (polices et première image 3D ; 1,2 s au moins, 2,5 s au plus) : carcasse, sangles,
+     ressorts, crin, toile blanche. Quand tout est prêt, le tissu se tend sur le fauteuil pendant que la caméra recule
+     jusqu'au cadrage exact de l'accueil et que le texte, l'en-tête et le voile arrivent : la dernière image de
+     l'ouverture est l'accueil. ?ouverture=0.4 fige le chargement à 40 %, ?ouverture=1.5 la transition à moitié. */
+  (function () {
+    var el = $('#ouv');
+    if (!el) return;
+    if (CALME || PAGE !== 'atelier' || H.classList.contains('sans3d')) { el.remove(); H.classList.remove('ouverture', 'ouv-tient'); OUVRE = false; recit(); return; }
+    var T_MIN = 1200, T_MAX = 2500, T_TR = 1300;
+    var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? parseFloat(m[1]) : null;
+    if (lenis) lenis.stop();
+    function bloque(ev) { ev.preventDefault(); }
+    function touche(ev) { if ([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].indexOf(ev.key) >= 0) ev.preventDefault(); }
+    W.addEventListener('wheel', bloque, { passive: false });
+    W.addEventListener('touchmove', bloque, { passive: false });
+    W.addEventListener('keydown', touche);
+    function bor(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    function sortie(x) { x = bor(x); return 1 - Math.pow(1 - x, 3); }
+    function eio(x) { x = bor(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    // le cadrage d'arrivée : exactement celui que l'accueil donne en haut de page
+    function arrivee() { return adapter(POSES[DISP === 'b' ? 'herosB' : 'heros']); }
+    // p : avancée du chargement (0 à 1) ; k : la transition (null pendant le chargement)
+    function poser(p, k) {
+      var B = arrivee(), v = k == null ? 0 : eio(k / 0.95), c = {};
+      var A = { az: B.az - 78 + 48 * sortie(p), el: B.el + 9, dist: B.dist * (PORTRAIT ? 0.5 : 0.8), x: B.x, y: B.y - 0.02, z: B.z, dx: 0, dy: PORTRAIT ? 0.04 : 0, coupe: 0, auto: 0 };
+      CHAMPS.forEach(function (n) { if (n === 'defait') return; c[n] = A[n] + (B[n] - A[n]) * v; });
+      S.cible = c; S.coupe = false; S.auto = 0; S.saut = true;
+      // la garniture : de la carcasse nue (5) à la toile blanche (1) pendant le chargement, puis le tissu (0)
+      S.defaitForce = k == null ? 5 - 4 * sortie(p) : 1 - eio(k / 0.6);
+    }
+    var lache = false;
+    function lacher() { if (lache) return; lache = true; H.classList.remove('ouv-tient'); }
+    function finir() {
+      lacher(); OUVRE = false;
+      S.defaitForce = null; S.saut = false;
+      H.classList.remove('ouverture'); el.remove();
+      W.removeEventListener('wheel', bloque); W.removeEventListener('touchmove', bloque); W.removeEventListener('keydown', touche);
+      if (lenis) lenis.start();
+      recit();
+    }
+    poser(0, null);
+    var pret = false, polices = false;
+    var att = D.fonts && D.fonts.ready ? D.fonts.ready.catch(function () {}) : Promise.resolve();
+    att.then(function () { polices = true; });
+    setTimeout(function () { polices = true; }, T_MAX);
+    if (fige != null) {
+      (function tenir() { if (fige <= 1) poser(fige, null); else { var k = Math.min(1, fige - 1); if (k > 0.35) lacher(); poser(1, k); } requestAnimationFrame(tenir); })();
+      return;
+    }
+    var t0 = performance.now(), tOuv = null;
+    requestAnimationFrame(function image(now) {
+      var t = now - t0;
+      pret = polices && (S.pret3d || H.classList.contains('sans3d'));
+      if (tOuv == null && ((pret && t >= T_MIN) || t >= T_MAX)) { tOuv = t; W.OUVERTURE = { debut: now }; }
+      var k = tOuv == null ? null : bor((t - tOuv) / T_TR);
+      if (k != null && k > 0.35) lacher();
+      poser(Math.min(1, t / T_MIN), k);
+      if (k === 1) finir(); else requestAnimationFrame(image);
+    });
+  })();
 })();

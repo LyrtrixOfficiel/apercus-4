@@ -289,29 +289,17 @@ main { position: relative; z-index: 2; }
 .calme .app, .fixe .app { opacity: 1; transform: none; }
 .calme .app-ph img, .fixe .app-ph img { clip-path: none; transform: none; }
 
-/* ---------- le Bonjour : l'atelier dans le noir, l'étiquette du fauteuil ---------- */
-.bonjour { position: fixed; inset: 0; z-index: 60; display: none; place-items: center; background: #15110e; color: #f1e9dc; }
-.bonjour-actif .bonjour { display: grid; }
-.bonjour .rais { position: absolute; inset: 0; overflow: hidden; }
-.bonjour .rais i { position: absolute; top: -20%; height: 140%; width: 9vw; background: linear-gradient(180deg, rgba(255, 238, 210, .0), rgba(255, 238, 210, .16), rgba(255, 238, 210, 0)); transform: skewX(-18deg) translateX(-40vw); opacity: 0; }
-.bonjour.on .rais i { animation: rai 2.4s cubic-bezier(.3, 0, .2, 1) forwards; }
-.bonjour .rais i:nth-child(2) { animation-delay: .12s; width: 5vw; } .bonjour .rais i:nth-child(3) { animation-delay: .24s; width: 7vw; } .bonjour .rais i:nth-child(4) { animation-delay: .36s; width: 4vw; }
-@keyframes rai { 0% { opacity: 0; transform: skewX(-18deg) translateX(-30vw); } 40% { opacity: 1; } 100% { opacity: .9; transform: skewX(-18deg) translateX(var(--x, 60vw)); } }
-.bonjour .rais i:nth-child(1) { --x: 38vw; } .bonjour .rais i:nth-child(2) { --x: 49vw; } .bonjour .rais i:nth-child(3) { --x: 58vw; } .bonjour .rais i:nth-child(4) { --x: 70vw; }
-.bonjour .tag { position: relative; transform-origin: 0 50%; transform: rotate(-70deg) translateY(-30px); opacity: 0; }
-.bonjour.on .tag { animation: tag 1.4s cubic-bezier(.3, 1.4, .5, 1) .25s forwards; }
-@keyframes tag { 0% { opacity: 0; transform: rotate(-70deg) translateY(-30px); } 25% { opacity: 1; } 100% { opacity: 1; transform: rotate(-3deg); } }
-.bonjour .etiquette { --rot: 0deg; width: min(560px, 84vw); padding: 30px 34px 30px 78px; color: #2a1e12; }
-.bonjour .etiquette::before { content: ''; position: absolute; }
-.bonjour .ficelle { position: absolute; right: 100%; top: 50%; width: 46vw; height: 2px; background: #b89a6a; transform-origin: right center; transform: translateY(-1px) rotate(-4deg); }
-.bonjour .salut { font: italic var(--titre-poids) min(58px, 12vw)/1.05 var(--titre); letter-spacing: var(--titre-ls); display: block; }
-.bonjour .qui { font: 13px/1.4 var(--tag); letter-spacing: .12em; text-transform: uppercase; display: block; margin-top: 12px; opacity: .8; }
-.bonjour .nom { font: var(--titre-poids) min(36px, 7.6vw)/1.1 var(--titre); display: block; margin-top: 4px; }
-.bonjour.part { animation: bjpart 1s cubic-bezier(.6, 0, .3, 1) forwards; }
-.bonjour.part .tag { animation: tagpart .9s cubic-bezier(.6, 0, .4, 1) forwards; }
-@keyframes bjpart { to { opacity: 0; visibility: hidden; } }
-@keyframes tagpart { from { opacity: 1; transform: rotate(-3deg); } to { opacity: 0; transform: rotate(8deg) translateY(-60vh); } }
-.bonjour .passer { position: absolute; bottom: 24px; right: 24px; background: none; border: 1px solid rgba(241, 233, 220, .4); color: inherit; border-radius: 999px; padding: 8px 16px; font-size: 13px; cursor: pointer; }
+/* ---------- l'ouverture (07/12/2026) : le fauteuil se garnit, puis la caméra se pose sur l'accueil ---------- */
+.ouv { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+html.ouverture #scene canvas { transition-duration: .7s; }
+.bande, .tete { transition: opacity .8s ease .15s, transform .9s cubic-bezier(.2, .7, .2, 1) .15s; }
+.voile { transition: opacity 1s ease; }
+html.ouv-tient .bande, html.ouv-tient .tete { opacity: 0; transform: translateY(-14px); }
+html.ouv-tient .voile { opacity: 0 !important; }
+html.ouv-tient .heros .app { opacity: 0 !important; transform: translateY(26px) !important; }
+/* disposition b : le cartouche du texte (fond et filet) arrive avec le texte, jamais vide sur le chargement */
+.disp-b .heros .col { transition: opacity .8s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
+html.disp-b.ouv-tient .heros .col { opacity: 0; transform: translateY(26px); }
 
 /* ---------- passage d'une page à l'autre : l'étiquette du chapitre tombe, la caméra tourne ---------- */
 .passage { position: fixed; inset: 0; z-index: 40; pointer-events: none; display: grid; place-items: center; }

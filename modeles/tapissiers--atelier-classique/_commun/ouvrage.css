@@ -392,23 +392,22 @@ p { margin: 0 0 1em; }
 .cordeau { position: absolute; left: 0; top: 50%; width: 100%; height: 40px; margin-top: -20px; overflow: visible; z-index: 3; }
 .cordeau path { fill: none; stroke: var(--laiton); stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: 1; }
 
-#bonjour { pointer-events: auto; }
-#bonjour .salut { font-family: var(--titre); font-style: italic; font-weight: var(--titre-it-poids); font-size: clamp(46px, 7vw, 120px); line-height: 1; margin: 0; text-align: center; padding: 0 20px; }
-#bonjour .salut .mot { opacity: 0; transform: translateY(30%); transition: opacity .7s, transform .9s cubic-bezier(.2,.7,.2,1); }
-#bonjour .voici { font-family: var(--cap); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; opacity: 0; transition: opacity .6s; margin: 0 0 16px; }
-#bonjour .estampille { color: var(--sur-accent); opacity: 0; transform: rotate(-1.2deg) scale(1.35); filter: blur(2px); max-width: calc(100vw - 40px); }
-#bonjour .estampille span { white-space: normal; }
-#bonjour.t1 .salut .mot { opacity: 1; transform: none; }
-#bonjour.t1 .salut .mot:nth-child(2) { transition-delay: .12s; }
-#bonjour.t2 .voici { opacity: .8; }
-#bonjour.t2 .estampille { opacity: 1; transform: rotate(-1.2deg) scale(1); filter: none; transition: opacity .12s, transform .32s cubic-bezier(.3,1.6,.5,1), filter .2s; }
-#bonjour.t3 .cordeau path, .etoffe-voile.trace .cordeau path { stroke-dashoffset: 0; transition: stroke-dashoffset .5s cubic-bezier(.6,0,.3,1); }
-#bonjour.t4 .moitie.haut, .etoffe-voile.ouvre .moitie.haut { transform: translateY(-101%); transition: transform .85s cubic-bezier(.7,0,.2,1); }
-#bonjour.t4 .moitie.bas, .etoffe-voile.ouvre .moitie.bas { transform: translateY(101%); transition: transform .85s cubic-bezier(.7,0,.2,1); }
-#bonjour.t4 .cordeau, .etoffe-voile.ouvre .cordeau { opacity: 0; transition: opacity .25s; }
-#bonjour.t4 { pointer-events: none; }
+/* l'ouverture (07/12/2026) : l'étoffe fermée, le cordeau se tend au rythme du chargement, claque, l'étoffe s'ouvre sur la page */
+#ouv .moitie { will-change: transform; }
+#ouv .cordeau path { transition: none; }
+html:not(.ouverture) #ouv { display: none; }
+.etoffe-voile.trace .cordeau path { stroke-dashoffset: 0; transition: stroke-dashoffset .5s cubic-bezier(.6,0,.3,1); }
+.etoffe-voile.ouvre .moitie.haut { transform: translateY(-101%); transition: transform .85s cubic-bezier(.7,0,.2,1); }
+.etoffe-voile.ouvre .moitie.bas { transform: translateY(101%); transition: transform .85s cubic-bezier(.7,0,.2,1); }
+.etoffe-voile.ouvre .cordeau { opacity: 0; transition: opacity .25s; }
+html.ouv-tient .rv { opacity: 0 !important; transform: translateY(18px) !important; }
+html.ouv-tient .rv-t .rv-in { clip-path: inset(-20% 100% -30% -2%) !important; }
+html.ouv-tient .cordeau-ligne.rv-l { transform: scaleX(0) !important; }
+html.ouv-tient .ph.rv-p::before, html.ouv-tient .ph.rv-p::after { transform: none !important; }
+html.ouv-tient .estampille.rv-s { opacity: 0 !important; transform: rotate(-1.2deg) scale(1.3) !important; filter: blur(1.5px) !important; }
+
+/* le bouton Fermer du sommaire */
 .passer { position: absolute; right: 18px; bottom: 18px; z-index: 4; background: transparent; border: 1px solid color-mix(in srgb, var(--sur-accent) 50%, transparent); color: var(--sur-accent); font-family: var(--cap); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; padding: 9px 14px; cursor: pointer; }
-html:not(.bonjour-actif) #bonjour { display: none; }
 
 #passage .moitie { transition: transform .85s cubic-bezier(.7,0,.2,1); }
 #passage .moitie.haut { transform: translateY(-101%); }
@@ -416,8 +415,8 @@ html:not(.bonjour-actif) #bonjour { display: none; }
 #passage.ferme .moitie { transform: none; transition: transform .55s cubic-bezier(.7,0,.25,1); }
 #passage .cordeau { opacity: 0; }
 #passage.trace .cordeau { opacity: 1; }
-#passage .titre-p { font-family: var(--titre); font-style: italic; font-weight: var(--titre-it-poids); font-size: clamp(44px, 6vw, 104px); line-height: 1; text-align: center; padding: 0 20px; }
-#passage .sous-p { font-family: var(--cap); font-size: 12px; letter-spacing: .28em; text-transform: uppercase; opacity: .8; text-align: center; padding: 0 20px; }
+#passage .titre-p, #ouv .titre-p { font-family: var(--titre); font-style: italic; font-weight: var(--titre-it-poids); font-size: clamp(44px, 6vw, 104px); line-height: 1; text-align: center; padding: 0 20px; }
+#passage .sous-p, #ouv .sous-p { font-family: var(--cap); font-size: 12px; letter-spacing: .28em; text-transform: uppercase; opacity: .8; text-align: center; padding: 0 20px; }
 #passage .cordeau path { transition: none; }
 #passage.trace .cordeau path { transition: stroke-dashoffset .4s cubic-bezier(.6,0,.3,1); }
 

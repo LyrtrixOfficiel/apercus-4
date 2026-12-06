@@ -585,12 +585,10 @@
     '<p class="pi-petit">Aperçu préparé pour ' + e(nom) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p>' +
     '<div class="pi-kz">' + KZ('kz', 'Site imaginé par Kazura') + '<p class="pi-rep">Cette maquette vous plaît ? Répondez simplement au message.</p></div></div></footer>';
 
-  var bonjour = prenom ? 'Bonjour <span class="vo-pr">' + e(prenom) + ',</span>' : 'Bonjour,';
+  // le plan du texte de passage (transition entre les pages)
   var voPlan = '<path pathLength="1" d="M40 30L1165 48L1170 770L30 760Z" class="fort"/><path pathLength="1" d="' + Z.maison.t + '"/><path pathLength="1" d="' + Z.terrasse.t + '"/><path pathLength="1" d="' + arbT + '"/><path pathLength="1" d="' + Z.pelouse.t + '"/><path pathLength="1" d="' + Z.massifs.t + '"/><path pathLength="1" d="' + Z.bassin.t + '"/>';
-  var html = '<div class="volet" id="volet" aria-hidden="true"><div class="vo-f"><i class="vo-l vo-h1"></i><i class="vo-l vo-v1"></i><i class="vo-l vo-h2"></i><i class="vo-l vo-v2"></i>' +
-    '<p class="vo-b">' + bonjour + '</p>' +
-    '<svg class="vo-plan" viewBox="0 0 1200 800">' + voPlan + '</svg>' +
-    '<div class="vo-cart"><span>Projet</span><b>' + e(nom) + '</b><span>' + e(metier) + ' ' + e(aVille) + '</span></div></div></div>' +
+  if (H.classList.contains('bonjour-actif')) { H.classList.remove('bonjour-actif'); H.classList.add('ouverture'); } // pages générées avant le 07/12
+  var html = (H.classList.contains('ouverture') ? '<div class="ouv" id="ouv" aria-hidden="true"><span class="ouv-fond"></span></div>' : '') +
     '<p class="apercu"><span>Aperçu préparé pour ' + e(nom) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</span>' + KZ('kz') + '</p>' +
     '<header class="tete" id="tete"><a class="marque" href="#terrain"><b>' + e(nom) + '</b><span>' + e(metier) + ' ' + e(aVille) + '</span></a>' +
     '<nav class="nav" aria-label="Pages">' + nav + '</nav>' +
@@ -937,15 +935,87 @@
   /* ---------- démarrage ---------- */
   legende(); elevation(); projet();
   aller(location.hash.slice(1) || 'terrain', true);
-  var volet = $('#volet');
   function entrer() { H.classList.add('entre'); if (active === 'terrain') jouerHeros(); }
-  if (H.classList.contains('bonjour-actif')) {
+  /* ---------- l'ouverture (07/12/2026 : remplace le volet Bonjour) ----------
+     Le chargement : sur le papier du site, le plan masse de l'accueil (le vrai, celui du cadre) se trace en grand au
+     milieu de l'écran, trait par trait, au rythme du chargement (polices et photo d'accueil ; 1 s au moins, 2,5 s au
+     plus), puis ses zones se teintent. Quand tout est prêt, le plan se range à sa place dans le cadre de l'accueil
+     pendant que les cotes se tirent autour de lui et que le titre monte ; la photo apparaît ensuite à travers ses zones,
+     comme avant. Aucun écran intermédiaire. ?ouverture=0.4 fige le chargement à 40 %, ?ouverture=1.5 la transition à
+     moitié (captures). */
+  var ouvEl = $('#ouv'), plH = $('.pl-heros');
+  if (ouvEl && plH && !calme && active === 'terrain' && plH.offsetParent) ouvrir();
+  else { if (ouvEl) ouvEl.parentNode.removeChild(ouvEl); H.classList.remove('ouverture'); entrer(); }
+  function ouvrir() {
+    var T_MIN = 1000, T_MAX = 2500, T_TR = 1000;
+    var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
-    requestAnimationFrame(function () { requestAnimationFrame(function () { volet.classList.add('joue'); }); });
-    var fin = function () { if (volet.classList.contains('fini')) return; volet.classList.add('fini'); H.classList.remove('bonjour-actif'); if (lenis) lenis.start(); entrer(); setTimeout(function () { volet.remove(); }, 900); };
-    setTimeout(fin, 2900);
-    volet.addEventListener('click', fin);
-  } else { volet.remove(); entrer(); }
+    var fond = $('.ouv-fond', ouvEl);
+    // une place fantôme garde la forme du plan dans le cadre ; le plan lui-même passe dans l'ouverture le temps du chargement
+    var fant = document.createElement('div');
+    fant.className = plH.className; fant.setAttribute('aria-hidden', 'true'); fant.style.visibility = 'hidden';
+    plH.parentNode.insertBefore(fant, plH);
+    ouvEl.appendChild(plH);
+    plH.classList.add('ouv-pl');
+    var trs = $$('.tr', plH).filter(function (t) { return !t.classList.contains('tirets') && !(t.closest && t.closest('.pl-mini')); });
+    var tir = $$('.tr.tirets', plH), tei = $$('.teintes path', plH), etq = $$('.etq', plH);
+    var G = {};
+    function mesurer() {
+      var r = fant.getBoundingClientRect();
+      plH.style.left = r.left + 'px'; plH.style.top = r.top + 'px'; plH.style.width = r.width + 'px'; plH.style.height = r.height + 'px';
+      var vw = innerWidth, vh = innerHeight, k = Math.min(vw * (vw < 700 ? 0.9 : 0.74) / r.width, vh * 0.7 / r.height);
+      G.k = Math.max(1, k); G.dx = (vw - r.width * G.k) / 2 - r.left; G.dy = (vh - r.height * G.k) / 2 - r.top;
+    }
+    function lisse(x) { x = borne(x, 0, 1); return x * x * (3 - 2 * x); }
+    function eio(x) { x = borne(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    // le tracé selon l'avancée p du chargement (de 0 à 1), le rangement selon k (null pendant le chargement)
+    function dessiner(p, k) {
+      var n = trs.length;
+      trs.forEach(function (t, i) { var d = i / Math.max(1, n) * 0.5; t.style.strokeDashoffset = (1 - eio((p - d) / 0.45)).toFixed(4); });
+      var o = lisse((p - 0.72) / 0.28).toFixed(3);
+      tir.forEach(function (t) { t.style.opacity = o; });
+      tei.forEach(function (t) { t.style.opacity = o; });
+      etq.forEach(function (t) { t.style.opacity = (lisse((p - 0.6) / 0.3) * 0.8).toFixed(3); });
+      var v = k == null ? 0 : eio(k / 0.85), s = G.k + (1 - G.k) * v;
+      plH.style.transform = 'translate3d(' + (G.dx * (1 - v)).toFixed(1) + 'px,' + (G.dy * (1 - v)).toFixed(1) + 'px,0) scale(' + s.toFixed(4) + ')';
+      fond.style.opacity = k == null ? 1 : (1 - lisse((k - 0.15) / 0.6)).toFixed(3);
+    }
+    var lache = false;
+    function lacher() { if (lache) return; lache = true; H.classList.add('entre'); }
+    function finir() {
+      lacher();
+      plH.classList.add('trace');
+      fant.parentNode.replaceChild(plH, fant);
+      plH.classList.remove('ouv-pl'); plH.style.cssText = '';
+      trs.concat(tir, tei, etq).forEach(function (t) { t.style.strokeDashoffset = ''; t.style.opacity = ''; });
+      H.classList.remove('ouverture'); ouvEl.parentNode.removeChild(ouvEl);
+      if (lenis) lenis.start();
+      // la suite de l'accueil : la photo apparaît à travers les zones, puis le plan se range dans le coin
+      hT.forEach(clearTimeout);
+      hT = [setTimeout(function () { plH.classList.add('fenetres'); }, 250),
+        setTimeout(function () { plH.classList.add('photo'); }, 1250),
+        setTimeout(function () { plH.classList.add('reduit'); }, 2250)];
+    }
+    mesurer(); dessiner(0, null);
+    var im = $('.heros .pl-ph img') || $('.heros img');
+    var att = [document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : Promise.resolve()];
+    if (im) { try { im.loading = 'eager'; } catch (x) {} att.push(im.decode ? im.decode().catch(function () {}) : Promise.resolve()); }
+    var pret = false, tout = Promise.race([Promise.all(att), new Promise(function (ok) { setTimeout(ok, T_MAX); })]);
+    tout.then(function () { pret = true; mesurer(); });
+    if (fige != null) {
+      tout.then(function () { mesurer(); if (fige <= 1) dessiner(fige, null); else { var k = Math.min(1, fige - 1); if (k > 0.15) lacher(); dessiner(1, k); } });
+      return;
+    }
+    var t0 = performance.now(), tOuv = null;
+    requestAnimationFrame(function image(now) {
+      var t = now - t0;
+      if (tOuv == null && ((pret && t >= T_MIN) || t >= T_MAX)) { tOuv = t; mesurer(); window.OUVERTURE = { debut: now }; }
+      var k = tOuv == null ? null : borne((t - tOuv) / T_TR, 0, 1);
+      if (k != null && k > 0.15) lacher();
+      dessiner(Math.min(1, t / T_MIN), k);
+      if (k === 1) finir(); else requestAnimationFrame(image);
+    });
+  }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { mesurer(); if (lenis) lenis.resize(); });
   addEventListener('load', function () { mesurer(); if (lenis) lenis.resize(); auDefilement(scrollY); });
 })();

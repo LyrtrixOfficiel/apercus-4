@@ -6,7 +6,7 @@
    du visiteur colore le jardin, et le site dit ce que le jardinier fait ce mois-ci. « Votre jardin » : on décrit le sien,
    la scène se compose pareil, et la demande part par SMS ou par mail depuis le téléphone du visiteur.
    Les panneaux de texte sont pleins (jamais de texte sur la 3D) ; les vraies photos vivent dans les panneaux.
-   Ne lit jamais prefers-reduced-motion : ?calme=1 adoucit, ?sansbonjour saute le volet.
+   Ne lit jamais prefers-reduced-motion : ?calme=1 adoucit (sans ouverture), ?sansbonjour saute l'ouverture (le chargement).
    Essais : ?palette=vert-anglais|bleu-charron|rouge-basque|gris-zinc|ocre  ?polices=serif|garamond|etroit  ?dispo=a|b|c
    ?date=2027-05-01  ?saison=0..3  ?sans3d  ?fixe=1 (captures) */
 (function () {
@@ -364,7 +364,7 @@
       pied +
     '</main>' +
     '<div class="passage" aria-hidden="true"><canvas></canvas><p class="passage-t"></p></div>' +
-    (H.classList.contains('bonjour-actif') ? '<div class="bonjour" id="bonjour" aria-hidden="true"><div class="bj-bandes">' + Array.apply(null, Array(9)).map(function (x, j) { return '<i style="--j:' + j + '"></i>'; }).join('') + '</div><p class="bj-1"></p><p class="bj-2"></p></div>' : ''));
+    (H.classList.contains('ouverture') || H.classList.contains('bonjour-actif') ? '<div class="ouv" id="ouv" aria-hidden="true"><canvas></canvas></div>' : ''));
 
   /* ---------- les titres : des mots entiers qui montent ---------- */
   $$('.titre.mots').forEach(function (h) {
@@ -461,7 +461,7 @@
   function observer(r) { $$('.ap, .rv, .titre.mots, .panneau', r).forEach(function (el) { if (obs) obs.observe(el); else el.classList.add('vu'); }); }
 
   /* ---------- la main dans l'herbe ---------- */
-  function horsUI(t) { return !(t && t.closest && t.closest('.panneau, .pile, .pied, .passage, .bonjour, a, button, input, select')); }
+  function horsUI(t) { return !(t && t.closest && t.closest('.panneau, .pile, .pied, .passage, .ouv, a, button, input, select')); }
   document.addEventListener('pointermove', function (ev) { if (scene && ev.pointerType === 'mouse' && horsUI(ev.target)) scene.toucher(ev.clientX, ev.clientY, false); }, { passive: true });
   document.addEventListener('pointerleave', function () { if (scene) scene.relacher(); });
   document.addEventListener('touchstart', function (ev) { if (scene && ev.touches[0] && horsUI(ev.target)) { scene.relacher(); scene.toucher(ev.touches[0].clientX, ev.touches[0].clientY, true); } }, { passive: true });
@@ -479,23 +479,92 @@
   }
   function etatFini() { var o = etatDepart(); ORDRE.forEach(function (k) { o[MAP[k]] = 1; }); o.arrosage = OFFRE.arrosage ? 1 : 0; o.dessouch = OFFRE.dessouchage || !OFFRE.abattage ? 1 : 0; o.vieille = 0; return o; }
 
-  /* ---------- le volet Bonjour : des bandes de pelouse tondue qui s'en vont, une à une ---------- */
-  function bonjour(fini) {
-    var V = $('#bonjour'); if (!V) { fini(); return; }
-    $('.bj-1', V).innerHTML = qui ? 'Bonjour ' + e(qui) + ',' : 'Bonjour,';
-    $('.bj-2', V).innerHTML = 'voici le site de <b>' + e(nom) + '</b>';
-    requestAnimationFrame(function () { V.classList.add('l1'); });
-    setTimeout(function () { V.classList.add('l2'); }, calme ? 300 : 650);
-    var parti = false;
-    function partir() {
-      if (parti) return; parti = true;
-      setTimeout(function () {
-        V.classList.add('part'); H.classList.remove('bonjour-actif'); H.classList.add('bonjour-fini'); var n = $('#nom'); if (n) n.classList.add('vu');
-        setTimeout(function () { V.remove(); fini(); }, calme ? 600 : 1300);
-      }, calme ? 500 : 1500);
+  /* ---------- l'ouverture (07/12/2026 : remplace le volet Bonjour) ----------
+     Le chargement : sur la nuit du site, une herbe sombre pousse du bas de l'écran pendant que le jardin 3D se prépare
+     (polices et première image de la scène ; 0,9 s au moins, 2,5 s au plus). Puis une tondeuse invisible la fauche de
+     gauche à droite, comme au passage de page : derrière, le vrai jardin, où l'herbe 3D pousse en vague du premier plan
+     vers la maison pendant que la caméra descend du ciel et se pose à sa place d'accueil ; le panneau monte. Aucun écran
+     intermédiaire : la dernière image de l'ouverture est l'accueil. ?ouverture=0.4 fige le chargement à 40 %,
+     ?ouverture=1.5 la transition à moitié (captures). */
+  var POSE_CIEL = [[1.2, 11.5, 21.0], [-0.2, -0.6, -1.5]], POSE_ARR = [[0.4, 3.2, 11.7], [-0.2, 0.4, -1.5]];
+  function borne(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function ouvrir(fini) {
+    var O = $('#ouv'), C = O && $('canvas', O);
+    if (!O || !C) { fini(); return; }
+    var X = C.getContext('2d'), T_MIN = 800, T_MAX = 2500, T_TR = 1400;
+    var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? parseFloat(m[1]) : null;
+    if (lenis) lenis.stop();
+    H.classList.add('ouv-tient');
+    var css = getComputedStyle(H);
+    function couleur(v, d) { return css.getPropertyValue(v).trim() || d; }
+    var NUIT = couleur('--nuit', '#0f1d17'), N2 = couleur('--nuit-2', '#182a22'), N3 = couleur('--nuit-3', '#22382e'), CL = couleur('--clair', '#a7d4b6');
+    var dpr = Math.min(2, window.devicePixelRatio || 1), L = 1, Hc = 1, br = [];
+    (function () {
+      L = C.width = Math.round(innerWidth * dpr); Hc = C.height = Math.round(innerHeight * dpr);
+      var s = 11, n = Math.round(innerWidth / 2.4);
+      function r() { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }
+      // trois rangs : au fond les plus hauts et les plus sombres, devant les plus courts, quelques pointes claires
+      for (var i = 0; i < n; i++) { var c = r(); br.push({ x: (i + r()) / n * L, h: c < 0.45 ? 0.9 + r() * 0.45 : c < 0.85 ? 0.62 + r() * 0.4 : 0.34 + r() * 0.3, p: (r() - 0.5) * 0.8, w: 0.7 + r() * 0.8, c: c, d: r(), f: r() * 6.28 }); }
+      br.sort(function (a, b) { return a.c - b.c; });
+    })();
+    var LARG = L / br.length * 4.2;
+    function lisse(a, b, x) { x = borne((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }
+    function sortie(x) { x = borne(x, 0, 1); return 1 - Math.pow(1 - x, 3); }
+    function eio(x) { x = borne(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    // une image du voile : t en ms depuis le début, k l'avancée de la fauche (null pendant le chargement)
+    function voile(t, k) {
+      X.clearRect(0, 0, L, Hc);
+      var front = k == null ? -1 : -L * 0.1 + eio(k / 0.8) * L * 1.32, trace = L * 0.16;
+      if (front < L) { X.fillStyle = NUIT; X.fillRect(Math.max(0, front), 0, L, Hc); }
+      for (var i = 0; i < br.length; i++) {
+        var b = br[i], x = b.x;
+        var g = sortie((t - b.d * 260 - (1 - b.c) * 120) / (T_MIN * 0.85));
+        var hb = Hc * b.h * g;
+        if (k != null && x < front) hb *= Math.max(0, 1 - (front - x) / trace);
+        if (hb < 2) continue;
+        var w = LARG * b.w * (0.6 + 0.4 * g), pen = b.p + Math.sin(t / 900 + b.f) * 0.05;
+        X.fillStyle = b.c < 0.45 ? N2 : b.c < 0.88 ? N3 : CL;
+        X.globalAlpha = b.c < 0.88 ? 1 : 0.16;
+        X.beginPath(); X.moveTo(x - w, Hc); X.quadraticCurveTo(x - w * 0.25, Hc - hb * 0.62, x + pen * hb * 0.32, Hc - hb); X.quadraticCurveTo(x + w * 0.25, Hc - hb * 0.62, x + w, Hc); X.fill();
+      }
+      X.globalAlpha = 1;
     }
-    if (scene) scene.pret(partir); else partir();
-    setTimeout(partir, 1100);
+    // le jardin derrière : la caméra descend du ciel, l'herbe 3D pousse
+    function jardin(k) {
+      if (!scene) return;
+      var c = sortie(k), a = POSE_CIEL, b = POSE_ARR;
+      var p = [0, 1, 2].map(function (i) { return a[0][i] + (b[0][i] - a[0][i]) * c; }), q = [0, 1, 2].map(function (i) { return a[1][i] + (b[1][i] - a[1][i]) * c; });
+      scene.camera([p, q], true);
+      scene.pousse(k >= 1 ? 1 : sortie((k - 0.04) / 0.9));
+    }
+    var lache = false;
+    function lacher() { if (lache) return; lache = true; H.classList.remove('ouv-tient'); var n = $('#nom'); if (n) n.classList.add('vu'); }
+    function finir() {
+      lacher(); jardin(1); O.remove(); H.classList.remove('ouverture');
+      if (lenis) lenis.start();
+      fini();
+    }
+    jardin(0); voile(0, null);
+    var pret = false;
+    var att = [document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : Promise.resolve()];
+    if (scene) att.push(new Promise(function (ok) { scene.pret(function () { requestAnimationFrame(ok); }); }));
+    Promise.race([Promise.all(att), new Promise(function (ok) { setTimeout(ok, T_MAX); })]).then(function () { pret = true; });
+    if (fige != null) {
+      Promise.race([Promise.all(att), new Promise(function (ok) { setTimeout(ok, T_MAX); })]).then(function () {
+        if (fige <= 1) { jardin(0); voile(fige * T_MIN, null); }
+        else { var k = Math.min(1, fige - 1); jardin(k); voile(T_MIN, k); if (k > 0.5) lacher(); }
+      });
+      return;
+    }
+    var t0 = performance.now(), tOuv = null;
+    requestAnimationFrame(function image(now) {
+      var t = now - t0;
+      if (tOuv == null && ((pret && t >= T_MIN) || t >= T_MAX)) { tOuv = t; window.OUVERTURE = { debut: now }; }
+      var k = tOuv == null ? null : borne((t - tOuv) / T_TR, 0, 1);
+      if (k != null) { jardin(k); if (k > 0.5) lacher(); }
+      voile(t, k);
+      if (k === 1) finir(); else requestAnimationFrame(image);
+    });
   }
 
   /* ---------- le passage d'une page à l'autre : l'herbe pousse, couvre, puis se fait tondre ---------- */
@@ -648,8 +717,10 @@
     aller(IDS.indexOf(depart) >= 0 ? depart : 'accueil', true);
     majDemande();
     function nomVu() { var n = $('#nom'); if (n) setTimeout(function () { n.classList.add('vu'); }, 120); }
-    if (H.classList.contains('bonjour-actif')) bonjour(function () { H.classList.remove('bonjour-actif'); H.classList.add('bonjour-fini'); nomVu(); });
-    else { H.classList.add('bonjour-fini'); nomVu(); }
+    if (H.classList.contains('bonjour-actif')) { H.classList.remove('bonjour-actif'); H.classList.add('ouverture'); } // pages générées avant le 07/12
+    // l'ouverture seulement en arrivant sur l'accueil (sur une autre page, le site s'affiche tel quel)
+    if (H.classList.contains('ouverture') && !calme && PAGE === 'accueil') ouvrir(function () { H.classList.add('bonjour-fini'); });
+    else { H.classList.remove('ouverture'); var o = $('#ouv'); if (o) o.remove(); H.classList.add('bonjour-fini'); nomVu(); }
   }
   var pret = false;
   function go() { if (pret) return; pret = true; demarrer(); }

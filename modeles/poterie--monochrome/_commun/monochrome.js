@@ -266,8 +266,8 @@
   /*  ÉCRITURE DE LA PAGE                                                */
   /* =================================================================== */
   var html = '';
-  html += '<div class="bonjour" id="bonjour" aria-hidden="true"><div class="bj-noir"><p class="bj-salut">' + (PRENOM ? 'Bonjour ' + e(PRENOM) + ',' : 'Bonjour,') + '</p></div>' +
-    '<div class="bj-blanc"><p class="etiq">' + e(METIER) + ', ' + e(VILLE) + '</p>' + geant('p', NOM, '2,.42', 'bj-nom', '3,.4').replace(' data-r', '') + '<div class="bj-fil"></div></div></div>';
+  if (H.classList.contains('bonjour-actif')) { H.classList.remove('bonjour-actif'); H.classList.add('ouverture'); } // pages générées avant le 07/12
+  if (H.classList.contains('ouverture')) { H.classList.add('ouv-tient'); html += '<div class="ouv" id="ouv" aria-hidden="true"><div class="ouv-noir"><span class="ouv-lum"></span></div></div>'; }
   html += '<div class="apercu">Aperçu préparé pour <b>' + e(NOM) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</div>';
   var nav = PAGES.map(function (p) { return '<a href="#' + p.id + '" data-page="' + p.id + '"><span class="r">' + p.r + '</span>' + p.t + '</a>'; }).join('');
   html += '<header class="tete"><a class="nom" href="#exposition">' + e(NOM) + '</a><nav aria-label="Les salles">' + nav + '</nav>' +
@@ -529,23 +529,6 @@
     mesurerFour();
   }
 
-  /* Le volet Bonjour */
-  var bj = $('#bonjour');
-  if (H.classList.contains('bonjour-actif') && bj) {
-    composer($('.bj-nom', bj));
-    var fini = false;
-    var partir = function () {
-      if (fini) return; fini = true;
-      bj.classList.add('part');
-      setTimeout(function () { H.classList.remove('bonjour-actif'); if (bj.parentNode) bj.parentNode.removeChild(bj); if (lenis) lenis.start(); }, 720);
-    };
-    if (lenis) lenis.stop();
-    setTimeout(partir, 2550);
-    bj.addEventListener('click', partir);
-    window.addEventListener('keydown', partir, { once: true });
-    bj.addEventListener('touchstart', partir, { passive: true });
-  } else if (bj) { bj.parentNode.removeChild(bj); H.classList.remove('bonjour-actif'); }
-
   /* Les salles et le texte de salle */
   var courante = null, enCours = false;
   var rideau = $('#rideau');
@@ -790,6 +773,93 @@
   /* Départ */
   afficher(routeDuHash());
   observer(document);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ajusterTout(); var b = $('.bj-nom'); if (b) composer(b); tic(); });
+  /* L'ouverture (07/12/2026 : remplace le volet Bonjour)
+     Le chargement : la galerie est dans le noir ; au milieu, la photo de couverture, avec son cartel, s'allume comme une
+     pièce qu'on éclaire : elle se dévoile de bas en haut (le geste des cadres du site) au rythme du chargement (polices et
+     photo ; 1 s au moins, 2,5 s au plus). Quand tout est prêt, le noir monte comme le texte de salle, la photo glisse à
+     sa place dans la couverture et le grand nom se lève : la dernière image de l'ouverture est l'accueil.
+     ?ouverture=0.4 fige le chargement à 40 %, ?ouverture=1.5 la transition à moitié (captures). */
+  (function () {
+    var el = $('#ouv'), cp = $('.couv-photo'), cadre = cp && $('.cadre', cp), im = cadre && $('img', cadre);
+    if (!el) return;
+    if (CALME || courante !== 'exposition' || !im) { el.parentNode.removeChild(el); H.classList.remove('ouverture', 'ouv-tient'); return; }
+    var T_MIN = 1000, T_MAX = 2500, T_TR = 1100;
+    var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? parseFloat(m[1]) : null;
+    if (lenis) lenis.stop();
+    // pas de overflow:hidden (la barre de défilement ferait sauter la page à la fin) : on retient seulement la molette
+    function bloque(ev) { ev.preventDefault(); }
+    function touche(ev) { if ([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].indexOf(ev.key) >= 0) ev.preventDefault(); }
+    window.addEventListener('wheel', bloque, { passive: false });
+    window.addEventListener('touchmove', bloque, { passive: false });
+    window.addEventListener('keydown', touche);
+    var noir = $('.ouv-noir', el), lum = $('.ouv-lum', el);
+    // la copie de la photo et de son cartel, posée exactement sur l'originale, puis déplacée au centre par une transformation
+    var cl = cp.cloneNode(true);
+    cl.className = 'couv-photo ouv-photo';
+    $$('[data-r]', cl).forEach(function (x) { x.removeAttribute('data-r'); x.classList.remove('vu'); });
+    var ci = $('img', cl), ca = $('.cartel', cl) || document.createElement('i');
+    ci.removeAttribute('loading'); ci.removeAttribute('srcset'); ci.src = im.currentSrc || im.src;
+    el.appendChild(cl);
+    var G = {};
+    function mesurer() {
+      var r = cp.getBoundingClientRect(), rc = cadre.getBoundingClientRect();
+      cl.style.left = r.left + 'px'; cl.style.top = r.top + 'px'; cl.style.width = r.width + 'px'; cl.style.height = r.height + 'px';
+      var vw = innerWidth, vh = innerHeight, tel = vw < 821;
+      var k = Math.min(1, vw * (tel ? 0.84 : 0.46) / rc.width, vh * (tel ? 0.46 : 0.5) / rc.height);
+      G.k = k;
+      // le centre du cadre (pas du bloc) au centre de l'écran, un peu au-dessus pour laisser la place au cartel
+      G.dx = vw / 2 - (rc.left + rc.width / 2);
+      G.dy = vh * 0.47 - (rc.top + rc.height / 2);
+      G.ox = rc.left - r.left + rc.width / 2; G.oy = rc.top - r.top + rc.height / 2;
+      cl.style.transformOrigin = G.ox + 'px ' + G.oy + 'px';
+    }
+    function bor(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    function lisse(x) { x = bor(x); return x * x * (3 - 2 * x); }
+    function sortie(x) { x = bor(x); return 1 - Math.pow(1 - x, 3); }
+    function eio(x) { x = bor(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    // p : avancée du chargement (0 à 1) ; k : la transition (null pendant le chargement)
+    function dessiner(p, k) {
+      var a = sortie(p / 0.9);
+      ci.style.clipPath = 'inset(' + ((1 - a) * 100).toFixed(2) + '% 0 0 0)';
+      ci.style.transform = 'scale(' + (1.14 - 0.14 * sortie(p)).toFixed(4) + ')';
+      ci.style.filter = 'grayscale(1) contrast(1.07) brightness(' + (0.35 + 0.67 * lisse(p)).toFixed(3) + ')';
+      lum.style.opacity = (lisse(p / 0.7) * (k == null ? 1 : 1 - lisse(k / 0.4))).toFixed(3);
+      var v = k == null ? 0 : eio(k / 0.9), s = G.k + (1 - G.k) * v;
+      cl.style.transform = 'translate3d(' + (G.dx * (1 - v)).toFixed(1) + 'px,' + (G.dy * (1 - v)).toFixed(1) + 'px,0) scale(' + s.toFixed(4) + ')';
+      // le cartel : clair sur le noir, puis à l'encre une fois sur la page
+      cl.classList.toggle('sur-page', k != null && k > 0.42);
+      ca.style.opacity = lisse((p - 0.08) / 0.34).toFixed(3);
+      noir.style.transform = 'translate3d(0,' + (k == null ? 0 : -100 * eio(k / 0.78)).toFixed(3) + '%,0)';
+    }
+    var lache = false;
+    function lacher() { if (lache) return; lache = true; H.classList.remove('ouv-tient'); }
+    function finir() {
+      lacher();
+      H.classList.remove('ouverture');
+      if (el.parentNode) el.parentNode.removeChild(el);
+      window.removeEventListener('wheel', bloque); window.removeEventListener('touchmove', bloque); window.removeEventListener('keydown', touche);
+      if (lenis) lenis.start();
+    }
+    mesurer(); dessiner(0, null);
+    var att = [document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : Promise.resolve()];
+    att.push(im.decode ? im.decode().catch(function () {}) : Promise.resolve());
+    var pret = false, tout = Promise.race([Promise.all(att), new Promise(function (ok) { setTimeout(ok, T_MAX); })]);
+    tout.then(function () { pret = true; ajusterTout(); mesurer(); });
+    if (fige != null) {
+      tout.then(function () { setTimeout(function () { mesurer(); if (fige <= 1) dessiner(fige, null); else { var k = Math.min(1, fige - 1); if (k > 0.3) lacher(); dessiner(1, k); } }, 60); });
+      return;
+    }
+    var t0 = performance.now(), tOuv = null;
+    requestAnimationFrame(function image(now) {
+      var t = now - t0;
+      if (tOuv == null && ((pret && t >= T_MIN) || t >= T_MAX)) { tOuv = t; mesurer(); window.OUVERTURE = { debut: now }; }
+      var k = tOuv == null ? null : bor((t - tOuv) / T_TR);
+      mesurer();
+      if (k != null && k > 0.3) lacher();
+      dessiner(Math.min(1, t / T_MIN), k);
+      if (k === 1) finir(); else requestAnimationFrame(image);
+    });
+  })();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ajusterTout(); tic(); });
   window.addEventListener('load', function () { ajusterTout(); if (lenis) lenis.resize(); });
 })();

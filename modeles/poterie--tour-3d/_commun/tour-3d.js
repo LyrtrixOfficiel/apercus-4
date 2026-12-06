@@ -204,7 +204,8 @@
   html += '</main>';
   html += pied();
   html += '<div class="plaque" aria-hidden="true"><div class="plaque-in"><p class="plaque-t"></p><p class="plaque-n">' + e(nom) + '</p></div></div>';
-  if (H.classList.contains('bonjour-actif')) html += bonjour();
+  if (H.classList.contains('bonjour-actif')) { H.classList.remove('bonjour-actif'); H.classList.add('ouverture'); } // pages générées avant le 07/12
+  if (H.classList.contains('ouverture')) html += '<div class="ouv" id="ouv" aria-hidden="true"></div>';
   B.insertAdjacentHTML('beforeend', html);
 
   /* ---------------- gabarits ---------------- */
@@ -338,11 +339,6 @@
       '<a class="kzp" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura<small>Site imaginé par Kazura, créateur de sites pour les artisans et les indépendants</small></span></a>' +
       '<p class="rep">Cette maquette vous plaît ? Répondez simplement au message.</p></div></footer>';
   }
-  function bonjour() {
-    var c = '<div class="bj-c"><p class="bj-b">' + (prenom ? 'Bonjour ' + e(prenom) + ',' : 'Bonjour,') + '</p><p class="bj-n">' + e(nom) + '</p><p class="bj-m">' + e(metier) + ' à ' + e(ville) + '</p></div>';
-    return '<div class="bonjour" aria-hidden="true"><div class="moitie haut"><div class="bj-in">' + c + '</div></div><div class="moitie bas"><div class="bj-in">' + c + '</div></div><i class="fil"></i></div>';
-  }
-
   /* ================= la scène ================= */
   var canvas = $('#scene');
   var petit = Math.min(innerWidth, innerHeight) < 700 || /Mobi|Android/i.test(navigator.userAgent);
@@ -651,6 +647,7 @@
   });
 
   /* ================= la boucle ================= */
+  var OUV = null;
   var etiq = $('.etiquette'), etiqOk = null, zoneOk = null, voile = $('.voile'), voileV = -1, tempEl = null, dernierT = performance.now(), indiceVu = false, zoneR = '';
   function boucle(t) {
     requestAnimationFrame(boucle);
@@ -664,6 +661,7 @@
     tLisse = premiere ? tCible : tLisse + (tCible - tLisse) * Math.min(1, dt * 7);
     premiere = false;
     var s = etat(tLisse);
+    if (OUV) OUV(s, t);
     // le cadrage : la pièce à côté de la feuille (ordinateur), au-dessus (téléphone)
     var heros = pageCourante && pageCourante.id === 'p-terre' && tLisse < 0.6;
     if (large) { s.fx = dispo === 'b' && heros ? 0.5 : coteScene > 0 ? 0.7 : 0.3; s.fy = dispo === 'b' && heros ? 0.76 : 0.5; if (dispo === 'b' && heros) s.dist *= 1.12; }
@@ -711,23 +709,57 @@
     }
   }
 
-  /* ================= le volet Bonjour ================= */
-  var bj = $('.bonjour');
-  function finBonjour() { if (!bj) return; bj.classList.add('fini'); H.classList.remove('bonjour-actif'); setTimeout(function () { if (bj && bj.parentNode) bj.parentNode.removeChild(bj); bj = null; }, 900); }
-  if (bj) {
-    requestAnimationFrame(function () { bj.classList.add('go'); });
-    var tb = setTimeout(finBonjour, 2900);
-    var passer = function () { clearTimeout(tb); bj && bj.classList.add('vite'); finBonjour(); };
-    bj.addEventListener('pointerdown', passer);
-    document.addEventListener('keydown', function k1() { passer(); document.removeEventListener('keydown', k1); });
-  }
-
   /* départ */
   majEmaux();
   var h0 = location.hash.slice(1);
   montrer(IDS[h0] ? h0 : 'terre');
   if (aTourne) H.classList.add('a-tourne');
   bon(); composer(); lecture(); majPiece();
+  /* ================= l'ouverture (07/12/2026 : remplace le volet Bonjour) =================
+     Le chargement : le mur de l'atelier, puis la scène s'allume, vue de haut et de près sur la girelle qui tourne : une galette de
+     terre y monte et devient la motte (au rythme du chargement : polices et première image 3D ; 1 s au moins, 2,5 s au
+     plus). Quand tout est prêt, la caméra recule et se pose exactement à sa place d'accueil pendant que le texte, l'en-tête
+     et le nom arrivent : la dernière image de l'ouverture est l'accueil, la motte continue de danser.
+     ?ouverture=0.4 fige le chargement à 40 %, ?ouverture=1.5 la transition à moitié (captures). */
+  (function () {
+    var el = $('.ouv');
+    if (!el) return;
+    if (!a3d || calme || !pageCourante || pageCourante.id !== 'p-terre') { el.parentNode.removeChild(el); H.classList.remove('ouverture'); return; }
+    var T_MIN = 1000, T_MAX = 2500, T_TR = 1000;
+    var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? parseFloat(m[1]) : null;
+    H.classList.add('ouv-tient');
+    if (lenis) lenis.stop();
+    var mo = FORMES.motte, GAL = { r: mo.r.map(function (v, i) { return v * (1.16 - i * 0.012); }), H: 0.14, o: 0, th: 0.3, fl: 0.4 }, fO = { r: [0, 0, 0, 0, 0, 0, 0, 0] };
+    var pret = false, t0 = null, tOuv = null, images = 0, lache = false;
+    var att = [document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : Promise.resolve()];
+    Promise.race([Promise.all(att), new Promise(function (ok) { setTimeout(ok, T_MAX); })]).then(function () { pret = true; });
+    function bor(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    function sortie(x) { x = bor(x); return 1 - Math.pow(1 - x, 3); }
+    function eio(x) { x = bor(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    function lacher() { if (lache) return; lache = true; H.classList.remove('ouv-tient'); var hi = $('.heros-in'); if (hi) hi.classList.add('vu'); }
+    function finir() { lacher(); H.classList.remove('ouverture'); if (el.parentNode) el.parentNode.removeChild(el); if (lenis) lenis.start(); OUV = null; }
+    // s : l'état de la scène calculé pour l'accueil ; l'ouverture le modifie, puis le rejoint exactement
+    OUV = function (s, now) {
+      if (t0 == null) t0 = now;
+      var t = now - t0, p, k;
+      if (++images === 3) el.classList.add('vu');
+      if (fige != null) { p = Math.min(1, fige); k = fige > 1 ? Math.min(1, fige - 1) : null; if (k != null && k > 0.3) lacher(); }
+      else {
+        if (tOuv == null && ((pret && images > 3 && t >= T_MIN) || t >= T_MAX)) { tOuv = t; window.OUVERTURE = { debut: performance.now() }; }
+        p = Math.min(1, t / T_MIN); k = tOuv == null ? null : bor((t - tOuv) / T_TR);
+      }
+      // la terre monte : une galette devient la motte
+      s.formeO = S3.melange(GAL, mo, sortie(p * 1.05), fO);
+      // la caméra : plus haute et plus proche, elle tourne un peu, puis recule jusqu'au cadrage de l'accueil
+      var v = k == null ? 0 : eio(k / 0.95);
+      var A = { az: 1.15 - 0.45 * sortie(p), el: 0.62, dist: 10.8, ty: 0.75, spin: 1.25, wobble: 0.04 };
+      ['az', 'el', 'dist', 'ty', 'spin', 'wobble'].forEach(function (c) { s[c] = A[c] + (s[c] - A[c]) * v; });
+      if (k != null && k > 0.3) lacher();
+      if (k === 1 && fige == null) finir();
+    };
+    // sans image 3D au bout de 2,5 s (carte graphique absente ou perdue), on ouvre tout de suite
+    setTimeout(function () { if (OUV && images === 0) finir(); }, T_MAX + 400);
+  })();
   var attente;
   window.addEventListener('resize', function () { clearTimeout(attente); attente = setTimeout(mesurer, 120); });
   window.addEventListener('load', mesurer);

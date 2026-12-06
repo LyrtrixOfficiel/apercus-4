@@ -359,7 +359,7 @@
       uTaille: { value: 1 }, uTonte: { value: 1 }, uDebrous: { value: 1 }, uAbattage: { value: 1 }, uDessouch: { value: 1 }, uElagage: { value: 1 },
       uCloture: { value: 1 }, uTerrasse: { value: 1 }, uMassif: { value: 1 }, uArrosage: { value: 0 }, uJet: { value: 0 },
       uVisHaie: { value: 1 }, uVisArbre: { value: 1 }, uVisMassif: { value: 1 }, uVisTerrasse: { value: 1 }, uVisCloture: { value: 1 }, uVisMort: { value: 0 }, uVieille: { value: 0 },
-      uCoupe: { value: new T.Vector4(1, 1, 1, 1) },
+      uCoupe: { value: new T.Vector4(1, 1, 1, 1) }, uPousse: { value: 1 },
       // la saison
       uHerbeMil: v3(0.1, 0.24, 0.04), uHerbePointe: v3(0.3, 0.45, 0.1), uFeuilles: { value: 1 }, uAutomne: { value: 0 }, uPrintemps: { value: 0 },
       uFeuillesSol: { value: 0 }, uGraminee: v3(0.15, 0.27, 0.06), uLavande: { value: 1 }, uBaies: { value: 1 },
@@ -704,7 +704,7 @@
         uniforms: U, side: T.DoubleSide,
         vertexShader: ENTETE + [
           'attribute vec4 aRacine; attribute vec4 aForme; attribute vec4 aType;',
-          'uniform sampler2D tTrace;',
+          'uniform sampler2D tTrace; uniform float uPousse;',
           'varying vec3 vPos; varying vec3 vN; varying float vT; varying float vR; varying float vType; varying float vCoupe; varying float vOmbre; varying float vRaide; varying float vBande;',
           'void main() {',
           '  vBande = 0.0;',
@@ -732,6 +732,8 @@
           '    if (r > 0.001) dir = dc / r;',
           '    courbe = type < 2.5 ? 0.35 + r * 2.5 : 0.08 + r * 0.8; souple = type < 2.5 ? 1.3 : 0.5;',
           '  }',
+          // l'ouverture : l'herbe pousse en vague, du premier plan vers le fond (uPousse de 0 à 1 ; à 1, rien ne change)
+          '  if (uPousse < 1.0) { float gp = clamp((uPousse * 27.0 - length(aRacine.xz - vec2(0.4, 9.0)) - aRacine.w * 1.5) / 5.0, 0.0, 1.0); hb *= gp * gp * (3.0 - 2.0 * gp); }',
           '  if (hb < 0.004) { gl_Position = vec4(0.0, 0.0, -2.0, 1.0); return; }',
           '  vec2 v = vent(aRacine.xz, 0.8 + aRacine.w) * (0.4 + 0.6 * aRacine.w) * min(1.0, hb * 3.5) * souple;',
           '  vec2 uvM = (aRacine.xz - vec2(-9.0, -10.0)) / vec2(18.0, 20.0);',
@@ -1357,6 +1359,7 @@
       pret: function (f) { if (premiere) f(); else prets.push(f); },
       actif: function (b) { actif = b; dernier = performance.now(); },
       redim: redim,
+      pousse: function (x) { U.uPousse.value = x; },
       peinture: function (c) { U.uPeinture.value.set(c[0], c[1], c[2]); },
       infos: function () { return { herbe: herbe.n, cartes: cartes.n, couronne: couronne.n, triangles: renderer.info.render.triangles, appels: renderer.info.render.calls }; },
       detruire: function () { cancelAnimationFrame(raf); renderer.dispose(); }
