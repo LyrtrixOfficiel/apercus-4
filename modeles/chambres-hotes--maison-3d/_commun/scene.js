@@ -6,13 +6,21 @@
 // au canevas, herbe en brins, ciel (soleil, nuages, étoiles, lune à sa vraie phase), brume. Le rendu s'arrête quand l'onglet
 // est caché ou que la scène n'est pas visible.
 import * as THREE from './js/three.module.min.js';
+import { creerJardin } from './jardin.js';
 
 const S = window.SOIR;
 const M = window.MAISON || {};
 const html = document.documentElement;
 const TOIT = html.dataset.toit || 'plate';
 const PIERRE = html.dataset.pierre || 'calcaire';
-const AILE = html.dataset.aile !== 'non';
+// la silhouette : maison de maître (deux étages, cinq travées), longère (un niveau, lucarnes), mas (porte décentrée, annexe basse)
+const FORME = ['maitre', 'longere', 'mas'].includes(html.dataset.forme) ? html.dataset.forme : 'maitre';
+const FORMES = { maitre: { W: 13.2, D: 8, HM: 6.2, porte: 0 }, longere: { W: 18, D: 6.8, HM: 3.3, porte: -1.2 }, mas: { W: 11.6, D: 9, HM: 5.6, porte: 1.8 } };
+const FO = FORMES[FORME];
+const AILE = html.dataset.aile !== 'non' && FORME === 'maitre';
+const VOLETS = /^#[0-9a-f]{6}$/i.test(html.dataset.volets || '') ? html.dataset.volets : '';
+const SAISON = html.dataset.saison || 'ete';
+const PROFIL = html.dataset.jardin || 'centre';
 const PALETTE = html.dataset.palette || 'ambre';
 const MOBILE = matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 560;
 const CALME = html.classList.contains('calme');
@@ -41,8 +49,8 @@ float fbm(vec2 p) { float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++) { s += a
 `;
 
 /* ------------------------------------------------------------------ le terrain (fonction partagée JS) */
-// Le chemin : de la cour jusqu'au loin, en courbe douce.
-const CHEMIN = [[0, 7], [1.5, 14], [5, 24], [10, 34], [15, 46], [19, 60], [21, 80], [19, 110], [12, 150], [4, 200], [-6, 260]];
+// Le chemin : de la porte jusqu'au loin, en courbe douce (une allée dans le jardin, puis un chemin de terre).
+const CHEMIN = [[FO.porte, FO.D / 2 + 0.9], [FO.porte * 0.35 + 0.6, 10], [1.5, 14], [5, 24], [10, 34], [15, 46], [19, 60], [21, 80], [19, 110], [12, 150], [4, 200], [-6, 260]];
 function distChemin(x, z) {
   let d = 1e9;
   for (let i = 0; i < CHEMIN.length - 1; i++) {
@@ -245,10 +253,15 @@ function demarrer() {
   }
   const chPts = CHEMIN.map((c) => new THREE.Vector2(c[0], c[1]));
   const LUMS = 8;
-  const uSol = { uChemin: { value: chPts }, uLumPos: { value: Array.from({ length: LUMS }, () => new THREE.Vector3()) }, uLumI: { value: new Array(LUMS).fill(0) }, uNuitS: { value: 0 } };
+  const uSol = { uSolGazon: { value: new THREE.Color(0x3a5520) }, uSolPre: { value: new THREE.Color(0x5d6328) }, uJardin: { value: new THREE.Vector4(0, 0, 0, 0) },
+    uParterres: { value: Array.from({ length: 4 }, () => new THREE.Vector4()) }, uRonds: { value: Array.from({ length: 3 }, () => new THREE.Vector3()) },
+    uParvis: { value: new THREE.Vector4() }, uEmprises: { value: Array.from({ length: 3 }, () => new THREE.Vector4()) },
+    uChemin: { value: chPts }, uLumPos: { value: Array.from({ length: LUMS }, () => new THREE.Vector3()) }, uLumI: { value: new Array(LUMS).fill(0) }, uNuitS: { value: 0 } };
   const matSol = injecter(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0 }), {
     cle: 'sol', uniforms: uSol,
     ftete: /* glsl */`
+      uniform vec3 uSolGazon; uniform vec3 uSolPre; uniform vec4 uJardin; uniform vec4 uParterres[4]; uniform vec3 uRonds[3]; uniform vec4 uParvis; uniform vec4 uEmprises[3];
+      float boite(vec2 p, vec4 b) { vec2 q = abs(p - b.xy) - b.zw; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0); }
       uniform vec2 uChemin[${CHEMIN.length}]; uniform vec3 uLumPos[${LUMS}]; uniform float uLumI[${LUMS}]; uniform float uNuitS;
       float dChemin(vec2 p) { float d = 1e9; for (int i = 0; i < ${CHEMIN.length - 1}; i++) { vec2 a = uChemin[i], b = uChemin[i + 1];
         vec2 v = b - a, w = p - a; float t = clamp(dot(w, v) / dot(v, v), 0.0, 1.0); d = min(d, length(w - v * t)); } return d; }
@@ -266,25 +279,39 @@ function demarrer() {
       float n = fbm(p * 0.35), n2 = fbm(p * 0.05 + 3.0), n3 = bruit(p * 3.1);
       vec3 herbe = mix(vec3(0.20, 0.28, 0.09), vec3(0.34, 0.37, 0.13), n2);
       herbe = mix(herbe, vec3(0.42, 0.40, 0.19), smoothstep(0.55, 0.8, n) * 0.6);
+      // près de la maison, le pré prend la couleur de la saison
+      herbe = mix(herbe, uSolPre * (0.8 + 0.4 * n2), (1.0 - smoothstep(25.0, 55.0, dm)) * 0.75);
       herbe *= 0.86 + 0.28 * n3;
+      // de près, le sol du pré est fait de brins : une trame fine et sombre entre les touffes
+      herbe *= mix(0.72 + 0.4 * bruit(p * vec2(31.0, 37.0)) * bruit(p * vec2(9.0, 7.0) + 3.0), 1.0, smoothstep(6.0, 30.0, length(vWPos - cameraPosition)));
       // au loin, les champs et les haies du bocage
       float haie; float idc = champs(p, haie);
       vec3 champ = idc < 0.3 ? vec3(0.42, 0.40, 0.17) : idc < 0.55 ? vec3(0.23, 0.31, 0.10) : idc < 0.72 ? vec3(0.36, 0.27, 0.15) : idc < 0.86 ? vec3(0.5, 0.45, 0.22) : vec3(0.19, 0.25, 0.09);
       champ *= 0.9 + 0.2 * fbm(p * 0.08);
       champ = mix(champ, vec3(0.08, 0.12, 0.05), haie * 0.85);
       vec3 c = mix(herbe, champ, smoothstep(38.0, 75.0, dm));
-      // la cour en gravier et le chemin
+      // la pelouse du jardin, tondue en bandes
+      float pel = 1.0 - smoothstep(-0.6, 0.6, boite(p, uJardin) + (n - 0.5) * 1.6);
+      vec3 gazon = uSolGazon * (0.86 + 0.22 * n3) * (0.92 + 0.16 * n2);
+      gazon *= 0.94 + 0.08 * step(0.5, fract((p.x + p.y * 0.12) * 0.42));
+      c = mix(c, gazon, pel);
+      // la terre des massifs
+      float terre = 0.0;
+      for (int i = 0; i < 4; i++) { vec4 b = uParterres[i]; if (b.z > 0.0) terre = max(terre, 1.0 - smoothstep(-0.05, 0.25, boite(p, b) + (n3 - 0.5) * 0.2)); }
+      for (int i = 0; i < 3; i++) { vec3 r = uRonds[i]; if (r.z > 0.0) terre = max(terre, 1.0 - smoothstep(-0.05, 0.25, length(p - r.xy) - r.z + (n3 - 0.5) * 0.2)); }
+      vec3 humus = vec3(0.13, 0.085, 0.05) * (0.75 + 0.5 * bruit(p * 9.0));
+      c = mix(c, humus, terre);
+      // le gravier du parvis et de l'allée, puis le chemin de terre
       float dc = dChemin(p);
-      vec2 cq = abs(p - vec2(0.0, 7.0)) - vec2(8.5, 3.2);
-      float cour = length(max(cq, 0.0)) + min(max(cq.x, cq.y), 0.0);
+      float large = mix(0.85, 1.4, smoothstep(9.0, 14.0, p.y));
       vec3 gravier = vec3(0.56, 0.5, 0.42) * (0.82 + 0.3 * bruit(p * 22.0)) * (0.9 + 0.15 * n);
-      float g = 1.0 - smoothstep(-0.4, 0.6 + n * 0.8, min(cour, dc - 1.4));
+      float g = 1.0 - smoothstep(-0.25, 0.25 + n * 0.5, min(boite(p, uParvis), dc - large));
       vec3 ornieres = gravier * (0.86 + 0.14 * smoothstep(0.2, 0.6, abs(fract(dc * 0.55) - 0.5)));
-      c = mix(c, mix(gravier, ornieres, step(cour, dc - 1.4) * 0.0 + (1.0 - step(cour, 0.0)) * 0.5), g);
+      c = mix(c, mix(gravier, ornieres, smoothstep(12.0, 16.0, p.y) * 0.5), g);
       // au pied des murs, la terre est plus sombre
-      vec2 mq = abs(p - vec2(${AILE ? '3.2' : '0.0'}, ${AILE ? '-0.5' : '0.0'})) - vec2(${AILE ? '10.2' : '7.0'}, 4.6);
-      float mur = length(max(mq, 0.0)) + min(max(mq.x, mq.y), 0.0);
-      c *= mix(0.55, 1.0, smoothstep(0.0, 1.6, mur));
+      float mur = 1e3;
+      for (int i = 0; i < 3; i++) { vec4 e = uEmprises[i]; if (e.z > 0.0) mur = min(mur, boite(p, e)); }
+      c *= mix(0.6, 1.0, smoothstep(0.0, 1.2, mur));
       diffuseColor.rgb = c;
     }`,
     emis: /* glsl */`{
@@ -307,7 +334,10 @@ function demarrer() {
     gres: ['#b8826c', '#946454', '#d0b09c', 0.31],
   };
   const PI_ = PIERRES[PIERRE] || PIERRES.calcaire;
-  const uMur = { uPierreA: { value: new THREE.Color(PI_[0]) }, uPierreB: { value: new THREE.Color(PI_[1]) }, uMortier: { value: new THREE.Color(PI_[2]) }, uRang: { value: PI_[3] } };
+  // chaque maison a sa pierre : une nuance tirée de l'empreinte autour de la teinte de la région
+  const RP = alea(3000 + (M.graine || 7)), dT = (RP() - 0.5) * 0.03, dS = (RP() - 0.5) * 0.08, dL = (RP() - 0.5) * 0.07;
+  const nuance = (hex) => new THREE.Color(hex).offsetHSL(dT, dS, dL);
+  const uMur = { uPierreA: { value: nuance(PI_[0]) }, uPierreB: { value: nuance(PI_[1]) }, uMortier: { value: nuance(PI_[2]) }, uRang: { value: PI_[3] * (0.9 + RP() * 0.2) } };
   const PIERRE_GLSL = /* glsl */`
     uniform vec3 uPierreA; uniform vec3 uPierreB; uniform vec3 uMortier; uniform float uRang;
     vec3 pierre(vec2 uv) {
@@ -372,8 +402,9 @@ function demarrer() {
         diffuseColor.rgb = c; }`,
     });
   }
-  const matVolet = matBois(PAL_VOLETS[PALETTE] || PAL_VOLETS.ambre, true, 'volet');
-  const matPorte = matBois(PAL_PORTE[PALETTE] || PAL_PORTE.ambre, false, 'porte');
+  const cVolet = VOLETS || PAL_VOLETS[PALETTE] || PAL_VOLETS.ambre;
+  const matVolet = matBois(cVolet, true, 'volet');
+  const matPorte = matBois(VOLETS ? new THREE.Color(VOLETS).offsetHSL(0, -0.05, -0.1) : PAL_PORTE[PALETTE] || PAL_PORTE.ambre, false, 'porte');
   const matGrange = matBois('#6b4a33', true, 'grange');
   const matSombre = new THREE.MeshStandardMaterial({ color: 0x2a2420, roughness: 0.9 });
 
@@ -411,18 +442,18 @@ function demarrer() {
   });
 
   const maison = new THREE.Group(); scene.add(maison);
-  const W = 13.2, D = 8, HM = 6.2, X0 = -W / 2, X1 = W / 2;
+  const { W, D, HM } = FO, X0 = -W / 2, X1 = W / 2, PX = FO.porte;
   const montee = (D / 2 + 0.45) * TT.pente;
 
   // des volumes de pierre : boîte + pignons
-  function corps(x0, x1, z0, z1, h, pente, deb) {
+  function corps(x0, x1, z0, z1, h, pente, deb, parent = maison) {
     const g = new THREE.BoxGeometry(x1 - x0, h, z1 - z0); g.translate((x0 + x1) / 2, h / 2, (z0 + z1) / 2);
-    const m = new THREE.Mesh(g, matMur); m.castShadow = m.receiveShadow = true; maison.add(m);
+    const m = new THREE.Mesh(g, matMur); m.castShadow = m.receiveShadow = true; parent.add(m);
     const ri = (z1 - z0) / 2 * pente; const zc = (z0 + z1) / 2;
     const pos = [];
     for (const x of [x0, x1]) { const s = x === x0 ? -1 : 1; pos.push(x, h, z0, x, h + ri, zc, x, h, z1); if (s < 0) { const n = pos.length; [pos[n - 6], pos[n - 3]] = [pos[n - 3], pos[n - 6]]; [pos[n - 5], pos[n - 2]] = [pos[n - 2], pos[n - 5]]; [pos[n - 4], pos[n - 1]] = [pos[n - 1], pos[n - 4]]; } }
     const gp = new THREE.BufferGeometry(); gp.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); gp.computeVertexNormals();
-    const mp = new THREE.Mesh(gp, matMur); mp.castShadow = mp.receiveShadow = true; maison.add(mp);
+    const mp = new THREE.Mesh(gp, matMur); mp.castShadow = mp.receiveShadow = true; parent.add(mp);
     // les deux pans du toit (uv en mètres) et la planche de rive
     const deb2 = deb || 0.45, ex = 0.32;
     const yb = h - deb2 * pente, yh = h + ri + 0.03;
@@ -436,22 +467,33 @@ function demarrer() {
       m2.position.set((x0 + x1) / 2, (yb + yh) / 2 + 0.06, (zb + zc) / 2);
       m2.rotation.set(s < 0 ? -(Math.PI / 2 - ang) : (Math.PI / 2 - ang), s < 0 ? Math.PI : 0, 0);
       if (s < 0) m2.rotation.set(Math.PI / 2 - ang, Math.PI, 0); else m2.rotation.set(-(Math.PI / 2 - ang), 0, 0);
-      m2.castShadow = m2.receiveShadow = true; maison.add(m2);
+      m2.castShadow = m2.receiveShadow = true; parent.add(m2);
       // épaisseur visible au bas du pan
       const bord = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0 + ex * 2, 0.12, 0.2), matSombre);
-      bord.position.set((x0 + x1) / 2, yb - 0.02, zb - s * 0.04); maison.add(bord);
+      bord.position.set((x0 + x1) / 2, yb - 0.02, zb - s * 0.04); parent.add(bord);
     }
     // le faîtage
     const faite = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, x1 - x0 + ex * 2, 10, 1), matToit);
-    faite.rotation.z = Math.PI / 2; faite.position.set((x0 + x1) / 2, yh + 0.06, zc); faite.castShadow = true; maison.add(faite);
+    faite.rotation.z = Math.PI / 2; faite.position.set((x0 + x1) / 2, yh + 0.06, zc); faite.castShadow = true; parent.add(faite);
     return { yh, ri };
   }
   const pMain = corps(X0, X1, -D / 2, D / 2, HM, TT.pente);
   const AX0 = X1, AX1 = X1 + 6.6, AZ0 = -3.4, AZ1 = 2.9, AH = 4.1;
   if (AILE) corps(AX0 - 0.2, AX1, AZ0, AZ1, AH, TT.pente);
+  // le mas : une annexe basse accolée à gauche (l'ancienne remise devenue chambres)
+  const NX0 = X0 - 6.2, NX1 = X0 + 0.2, NZ0 = -3.2, NZ1 = 3.4, NH = 3.7;
+  if (FORME === 'mas') corps(NX0, NX1, NZ0, NZ1, NH, TT.pente);
+  const fz = D / 2, fxg = X0;
+  // la longère : des lucarnes passantes dans le plan de la façade, coiffées de leur petit toit
+  const LUC = FORME === 'longere' ? [-6.8, PX, 4.4] : [];
+  for (const cx of LUC) {
+    const g = new THREE.Group(); g.position.set(cx, HM - 0.4, 0); g.rotation.y = Math.PI / 2; maison.add(g);
+    corps(-(fz + 0.02), -(fz - 2.6), -0.78, 0.78, 1.95, 1.0, 0.15, g);
+  }
 
   // cheminées
-  for (const cx of [X0 + 1.1, 3.6]) {
+  const CHEM = FORME === 'longere' ? [X0 + 0.55, X1 - 0.55] : FORME === 'mas' ? [X0 + 1.3, X1 - 2.2] : [X0 + 1.1, 3.6];
+  for (const cx of CHEM) {
     const ch = new THREE.Mesh(new THREE.BoxGeometry(0.85, 2.0, 0.6), matMur); ch.position.set(cx, HM + montee + 0.2, -0.2); ch.castShadow = true; maison.add(ch);
     const cap = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.12, 0.75), matTaille); cap.position.set(cx, HM + montee + 1.25, -0.2); cap.castShadow = true; maison.add(cap);
   }
@@ -459,26 +501,48 @@ function demarrer() {
   /* -------- fenêtres, volets, encadrements -------- */
   // f : x ou z le long du mur, face : 'av' (z+), 'ar' (z-), 'g' (x-), 'd' (x+)
   const FEN = [];
-  const fz = D / 2, fxg = X0;
   const ajout = (o) => { FEN.push(o); return FEN.length - 1; };
-  const BAS = 1.55, HAUT = 4.6;
-  // façade avant : cinq travées
-  const xs = [-4.6, -2.3, 0, 2.3, 4.6];
-  const iHaut = xs.map((x) => ajout({ face: 'av', x, y: HAUT, z: fz, w: 0.98, h: 1.32 }));
-  xs.forEach((x) => { if (x !== 0) ajout({ face: 'av', x, y: BAS, z: fz, w: 1.06, h: 1.46, bas: true }); });
-  const iG = ajout({ face: 'g', x: fxg, y: HAUT, z: 0.2, w: 0.95, h: 1.28 });
-  ajout({ face: 'g', x: fxg, y: BAS, z: -1.4, w: 1.0, h: 1.4, bas: true });
-  ajout({ face: 'g', x: fxg, y: HM + montee * 0.45, z: 0, w: 0.62, h: 0.78, petite: true });
-  for (const x of [-3.5, 0, 3.5]) { ajout({ face: 'ar', x, y: HAUT, z: -fz, w: 0.95, h: 1.28 }); ajout({ face: 'ar', x, y: BAS, z: -fz, w: 1.0, h: 1.4, bas: true }); }
-  let iAile = -1;
-  if (AILE) {
-    iAile = ajout({ face: 'av', x: AX0 + 4.9, y: 2.85, z: AZ1, w: 0.82, h: 0.95 });
-    ajout({ face: 'd', x: AX1, y: 2.6, z: -0.2, w: 0.85, h: 1.0 });
-  } else ajout({ face: 'd', x: X1, y: HAUT, z: 0.2, w: 0.95, h: 1.28 });
-  // l'ordre des chambres : on tourne autour de la maison
-  const CHAMBRES = [iHaut[0], iHaut[2], iHaut[4], iG, AILE ? iAile : FEN.length - 1, iHaut[1]];
-  const CUISINE = FEN.findIndex((f) => f.face === 'av' && f.bas && f.x === -2.3);
-  const SEJOUR = FEN.findIndex((f) => f.face === 'av' && f.bas && f.x === 2.3);
+  const BAS = FORME === 'mas' ? 1.5 : 1.55, HAUT = FORME === 'mas' ? 4.15 : 4.6;
+  let CHAMBRES, CUISINE, SEJOUR;
+  const basAv = (x) => FEN.findIndex((f) => f.face === 'av' && f.bas && f.x === x);
+  if (FORME === 'longere') {
+    const xsB = [-6.8, -4.0, 1.6, 4.4, 7.2];
+    xsB.forEach((x) => ajout({ face: 'av', x, y: BAS, z: fz, w: 1.0, h: 1.36, bas: true }));
+    const iL = LUC.map((x) => ajout({ face: 'av', x, y: HM + 0.5, z: fz + 0.02, w: 0.8, h: 0.95, lucarne: true }));
+    const iG = ajout({ face: 'g', x: X0, y: HM + 0.95, z: 0, w: 0.8, h: 1.0 });
+    ajout({ face: 'g', x: X0, y: BAS, z: -1.0, w: 0.95, h: 1.3, bas: true });
+    const iD = ajout({ face: 'd', x: X1, y: HM + 0.95, z: 0, w: 0.8, h: 1.0 });
+    for (const x of [-5, 0, 5]) ajout({ face: 'ar', x, y: BAS, z: -fz, w: 0.95, h: 1.3, bas: true });
+    CHAMBRES = [iL[0], iL[1], iL[2], iG, iD, basAv(7.2)];
+    CUISINE = basAv(-4.0); SEJOUR = basAv(1.6);
+  } else if (FORME === 'mas') {
+    const iH = [-3.8, -1.0, PX, 4.4].map((x) => ajout({ face: 'av', x, y: HAUT, z: fz, w: 0.86, h: 1.12 }));
+    for (const x of [-3.8, -1.0, 4.4]) ajout({ face: 'av', x, y: BAS, z: fz, w: 0.96, h: 1.36, bas: true });
+    const iN = [NX0 + 1.9, NX0 + 4.4].map((x) => ajout({ face: 'av', x, y: 1.6, z: NZ1, w: 0.9, h: 1.2, bas: true, annexe: true }));
+    ajout({ face: 'g', x: NX0, y: 2.0, z: 0.1, w: 0.8, h: 1.0 });
+    const iD = ajout({ face: 'd', x: X1, y: HAUT, z: 0, w: 0.86, h: 1.12 });
+    ajout({ face: 'd', x: X1, y: BAS, z: -1.5, w: 0.96, h: 1.3, bas: true });
+    for (const x of [-3, 1, 3.5]) { ajout({ face: 'ar', x, y: HAUT, z: -fz, w: 0.86, h: 1.12 }); ajout({ face: 'ar', x, y: BAS, z: -fz, w: 0.96, h: 1.3, bas: true }); }
+    CHAMBRES = [iH[0], iH[2], iH[3], iN[0], iD, iH[1]];
+    CUISINE = basAv(-1.0); SEJOUR = basAv(4.4);
+  } else {
+    // façade avant : cinq travées
+    const xs = [-4.6, -2.3, 0, 2.3, 4.6];
+    const iHaut = xs.map((x) => ajout({ face: 'av', x, y: HAUT, z: fz, w: 0.98, h: 1.32 }));
+    xs.forEach((x) => { if (x !== 0) ajout({ face: 'av', x, y: BAS, z: fz, w: 1.06, h: 1.46, bas: true }); });
+    const iG = ajout({ face: 'g', x: fxg, y: HAUT, z: 0.2, w: 0.95, h: 1.28 });
+    ajout({ face: 'g', x: fxg, y: BAS, z: -1.4, w: 1.0, h: 1.4, bas: true });
+    ajout({ face: 'g', x: fxg, y: HM + montee * 0.45, z: 0, w: 0.62, h: 0.78, petite: true });
+    for (const x of [-3.5, 0, 3.5]) { ajout({ face: 'ar', x, y: HAUT, z: -fz, w: 0.95, h: 1.28 }); ajout({ face: 'ar', x, y: BAS, z: -fz, w: 1.0, h: 1.4, bas: true }); }
+    let iAile = -1;
+    if (AILE) {
+      iAile = ajout({ face: 'av', x: AX0 + 4.9, y: 2.85, z: AZ1, w: 0.82, h: 0.95 });
+      ajout({ face: 'd', x: AX1, y: 2.6, z: -0.2, w: 0.85, h: 1.0 });
+    } else ajout({ face: 'd', x: X1, y: HAUT, z: 0.2, w: 0.95, h: 1.28 });
+    // l'ordre des chambres : on tourne autour de la maison
+    CHAMBRES = [iHaut[0], iHaut[2], iHaut[4], iG, AILE ? iAile : FEN.length - 1, iHaut[1]];
+    CUISINE = basAv(-2.3); SEJOUR = basAv(2.3);
+  }
 
   function repere(f) {
     // centre de la fenêtre (sur le mur), normale, axe horizontal le long du mur
@@ -505,7 +569,7 @@ function demarrer() {
     poser(morceaux, c, n, t, w + e * 2 + 0.1, 0.1, 0.2, 0, -h / 2 - 0.05, 0.06);    // appui
     poser(morceaux, c, n, t, e, h, 0.12, -(w / 2 + e / 2), 0, 0.02);
     poser(morceaux, c, n, t, e, h, 0.12, (w / 2 + e / 2), 0, 0.02);
-    if (!f.petite) {
+    if (!f.petite && !f.lucarne) {
       const ang = (f.bas ? 0.15 : 0.05);
       for (const s of [-1, 1]) {
         // volets ouverts, rabattus contre le mur
@@ -515,8 +579,10 @@ function demarrer() {
   });
   // chaînes d'angle de la maison
   const coins = [[X0, D / 2], [X1, D / 2], [X0, -D / 2], [X1, -D / 2]];
+  if (FORME === 'mas') coins.push([NX0, NZ1], [NX0, NZ0]);
   coins.forEach(([cx, cz], k) => {
-    for (let y = 0.15, i = 0; y < HM - 0.2; y += 0.42, i++) {
+    const hc = cx === NX0 ? NH : HM;
+    for (let y = 0.15, i = 0; y < hc - 0.2; y += 0.42, i++) {
       const long = i % 2 === 0 ? 0.62 : 0.36, court = i % 2 === 0 ? 0.36 : 0.62;
       const sx = Math.sign(cx), sz = Math.sign(cz);
       morceaux.push(new THREE.Matrix4().compose(new THREE.Vector3(cx - sx * long / 2 + sx * 0.03, y + 0.2, cz + sz * 0.03), new THREE.Quaternion(), new THREE.Vector3(long, 0.38, 0.08)));
@@ -524,28 +590,28 @@ function demarrer() {
     }
   });
   // la porte d'entrée et son encadrement, la porte de grange
-  const porteC = new THREE.Vector3(0, 1.18, fz);
+  const porteC = new THREE.Vector3(PX, 1.18, fz);
   poser(morceaux, porteC, new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0), 1.6, 0.28, 0.16, 0, 1.3, 0.02);
   poser(morceaux, porteC, new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0), 0.2, 2.4, 0.14, -0.72, 0, 0.02);
   poser(morceaux, porteC, new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0), 0.2, 2.4, 0.14, 0.72, 0, 0.02);
-  poser(morceaux, new THREE.Vector3(0, 0.06, fz + 0.45), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0), 2.0, 0.14, 0.9, 0, 0, 0);
-  // bandeau entre les étages
-  poser(morceaux, new THREE.Vector3(0, 3.35, fz), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0), W, 0.14, 0.08, 0, 0, 0.02);
-  poser(morceaux, new THREE.Vector3(0, HM - 0.12, fz), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0), W + 0.1, 0.24, 0.14, 0, 0, 0.04);
-  poser(morceaux, new THREE.Vector3(0, HM - 0.12, -fz), new THREE.Vector3(0, 0, -1), new THREE.Vector3(-1, 0, 0), W + 0.1, 0.24, 0.14, 0, 0, 0.04);
+  poser(morceaux, new THREE.Vector3(PX, 0.06, fz + 0.45), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0), 2.0, 0.14, 0.9, 0, 0, 0);
+  // bandeau entre les étages (la maison de maître seulement)
+  if (FORME === 'maitre') poser(morceaux, new THREE.Vector3(0, 3.35, fz), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0), W, 0.14, 0.08, 0, 0, 0.02);
+  poser(morceaux, new THREE.Vector3(0, HM - 0.2, fz), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0), W + 0.1, 0.24, 0.14, 0, 0, 0.04);
+  poser(morceaux, new THREE.Vector3(0, HM - 0.2, -fz), new THREE.Vector3(0, 0, -1), new THREE.Vector3(-1, 0, 0), W + 0.1, 0.24, 0.14, 0, 0, 0.04);
   const unite = new THREE.BoxGeometry(1, 1, 1);
   const imTaille = new THREE.InstancedMesh(unite, matTaille, morceaux.length);
   morceaux.forEach((m, i) => imTaille.setMatrixAt(i, m)); imTaille.castShadow = imTaille.receiveShadow = true; maison.add(imTaille);
   const imVolets = new THREE.InstancedMesh(unite, matVolet, volets.length);
   volets.forEach((m, i) => imVolets.setMatrixAt(i, m)); imVolets.castShadow = imVolets.receiveShadow = true; maison.add(imVolets);
-  const porte = new THREE.Mesh(new THREE.BoxGeometry(1.22, 2.32, 0.08), matPorte); porte.position.set(0, 1.17, fz + 0.02); porte.receiveShadow = true; maison.add(porte);
+  const porte = new THREE.Mesh(new THREE.BoxGeometry(1.22, 2.32, 0.08), matPorte); porte.position.set(PX, 1.17, fz + 0.02); porte.receiveShadow = true; maison.add(porte);
   if (AILE) {
     const pg = new THREE.Mesh(new THREE.BoxGeometry(2.7, 2.9, 0.1), matGrange); pg.position.set(AX0 + 2.2, 1.45, AZ1 + 0.03); pg.receiveShadow = true; maison.add(pg);
     poser(morceaux, new THREE.Vector3(AX0 + 2.2, 3.0, AZ1), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0), 3.2, 0.3, 0.16, 0, 0, 0.03);
   }
   // la lanterne de l'entrée
   const matLampe = new THREE.MeshStandardMaterial({ color: 0x1d1a18, emissive: 0xffb060, emissiveIntensity: 0, roughness: 0.6 });
-  const lampe = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.3, 0.2), matLampe); lampe.position.set(1.05, 2.55, fz + 0.18); maison.add(lampe);
+  const lampe = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.3, 0.2), matLampe); lampe.position.set(PX + 1.05, Math.min(2.55, HM - 0.5), fz + 0.18); maison.add(lampe);
 
   /* -------- le verre des fenêtres : reflets le jour, chambres allumées le soir -------- */
   const nF = FEN.length;
@@ -615,7 +681,7 @@ function demarrer() {
     sp.position.copy(f.c).addScaledVector(f.n, 0.35); sp.scale.setScalar(Math.max(f.w, f.h) * 2.6); maison.add(sp); return sp;
   });
   const haloLampe = new THREE.Sprite(new THREE.SpriteMaterial({ map: texHalo, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0, fog: false }));
-  haloLampe.position.set(1.05, 2.55, fz + 0.4); haloLampe.scale.setScalar(1.6); maison.add(haloLampe);
+  haloLampe.position.set(PX + 1.05, Math.min(2.55, HM - 0.5), fz + 0.4); lanterne.position.set(PX + 1.05, Math.min(2.55, HM - 0.5), fz + 0.45); haloLampe.scale.setScalar(1.6); maison.add(haloLampe);
 
   /* ================================================================== les arbres (feuillages en cartes) */
   function texFeuilles(teintes, n, graine) {
@@ -674,7 +740,9 @@ function demarrer() {
     gf.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); gf.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); gf.setIndex(idx);
     return gf;
   }
+  const TRONCS = [];
   function arbre(x, z, o) {
+    if (Math.hypot(x, z - 4) < 32) TRONCS.push([x, z, Math.max(0.6, o.tronc * 2.2)]);
     const g = new THREE.Group(); const y0 = hauteur(x, z); g.position.set(x, y0, z); g.rotation.y = R() * 6.28;
     const r = alea(Math.floor(x * 13 + z * 7 + 99));
     const tronc = new THREE.Mesh(new THREE.CylinderGeometry(o.tronc * 0.55, o.tronc, o.fut + 0.6, 9, 3), matEcorce);
@@ -697,7 +765,7 @@ function demarrer() {
   arbre(-21, 14, { tronc: 0.28, fut: 1.5, rx: 2.5, ry: 2.0, cartes: 260, carte: 1.2, branches: 2, teinte: JAUNI });
   arbre(24, 9, { tronc: 0.32, fut: 1.8, rx: 3.0, ry: 2.4, cartes: 320, carte: 1.3, branches: 2, teinte: VERT });
   if (TOIT === 'canal') {
-    for (const [x, z] of [[9.5, 8.5], [11.2, 9.4], [-7.8, 13.5]]) arbre(x, z, { tronc: 0.18, fut: 0.6, rx: 0.9, ry: 4.2, cartes: 220, carte: 0.9, teinte: [0.8, 0.85, 0.78], sombre: true });
+    for (const [x, z] of [[9.5, 8.5], [11.2, 9.4], [-6.6, 17.8]]) arbre(x, z, { tronc: 0.18, fut: 0.6, rx: 0.9, ry: 4.2, cartes: 220, carte: 0.9, teinte: [0.8, 0.85, 0.78], sombre: true });
   }
   // une haie d'arbres au fond, le long d'un ruisseau
   for (let i = 0; i < (MOBILE ? 8 : 13); i++) {
@@ -721,11 +789,6 @@ function demarrer() {
     mm.compose(new THREE.Vector3(cx, yc + 15.6, cz), new THREE.Quaternion(), new THREE.Vector3(4.1, 9, 7.6)); imT.setMatrixAt(nH, mm);
     imM.castShadow = imT.castShadow = false; scene.add(imM, imT);
   }
-  // massifs au pied de la maison
-  for (const [x, z, s] of [[-5.6, 4.9, 1], [5.4, 4.9, 0.9], [-6.9, 2.5, 0.8], [6.2, AILE ? 3.6 : 4.9, 0.7], [-3.4, 4.8, 0.6]]) {
-    arbre(x, z, { tronc: 0.05, fut: 0.0, rx: 0.9 * s, ry: 0.6 * s, cartes: 90, carte: 0.7, teinte: [0.9, 0.95, 0.85], sombre: true });
-  }
-
   // les bois lointains : des houppiers en cartes de feuillage, posés en bosquets sur les collines
   {
     const variantes = [0, 1, 2].map((k) => couronne({ rx: 3.2, ry: 2.6, cartes: MOBILE ? 140 : 120, carte: 1.9, teinte: k === 1 ? [0.86, 0.92, 0.82] : k === 2 ? [1.02, 1.0, 0.86] : [0.95, 1, 0.92] }, alea(70 + k)));
@@ -743,52 +806,6 @@ function demarrer() {
       mm.compose(new THREE.Vector3(x, hauteur(x, z) - 1.2 * s, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, R() * 6, 0)), new THREE.Vector3(s, s * (0.8 + R() * 0.5), s));
       im.setMatrixAt(im.count++, mm); k++;
     }
-  }
-
-  /* ================================================================== l'herbe */
-  {
-    const n = MOBILE ? 26000 : 90000;
-    const gb = new THREE.BufferGeometry();
-    const P = [], T2 = [];
-    const segs = 3;
-    for (let i = 0; i <= segs; i++) { const t = i / segs, w = 0.026 * (1 - t * 0.8); P.push(-w, t, 0, w, t, 0); T2.push(t, t); }
-    const idx = []; for (let i = 0; i < segs; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
-    gb.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); gb.setAttribute('aT', new THREE.Float32BufferAttribute(T2, 1));
-    gb.setAttribute('normal', new THREE.Float32BufferAttribute(new Array(P.length).fill(0).map((_, i) => (i % 3 === 1 ? 1 : 0)), 3));
-    gb.setIndex(idx);
-    const mat = injecter(new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), {
-      cle: 'herbe',
-      vtete: 'attribute float aT; varying float vT;',
-      vdebut: /* glsl */`vT = aT; {
-        vec3 base = (modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
-        float raf = sin(uTemps * 1.6 - base.x * 0.18 + base.z * 0.07) * 0.5 + 0.5;
-        raf = smoothstep(0.2, 1.0, raf) * 0.7 + 0.3 * sin(uTemps * 3.1 + base.x * 1.7 + base.z * 1.3);
-        vec3 ventM = vec3(0.9, 0.0, 0.35) * uVent * raf * 0.32 * aT * aT;
-        mat3 im = mat3(instanceMatrix); float s2 = dot(im[0], im[0]);
-        transformed += (transpose(im) * ventM) / s2;
-        transformed.y -= aT * aT * uVent * raf * 0.06;
-      }`,
-      ftete: 'varying float vT;',
-      couleur: 'diffuseColor.rgb *= mix(0.55, 1.12, vT);',
-    });
-    const im = new THREE.InstancedMesh(gb, mat, n);
-    const mm = new THREE.Matrix4(), col = new THREE.Color(); let k = 0;
-    for (let t = 0; t < n * 3 && k < n; t++) {
-      // plus dense près de la maison et du chemin d'arrivée
-      const a = R() * 6.28, d = 4 + Math.pow(R(), 1.35) * 60;
-      const x = Math.cos(a) * d * 1.1, z = Math.sin(a) * d + 8;
-      if (Math.abs(x - (AILE ? 3.2 : 0)) < (AILE ? 10.6 : 7.4) && Math.abs(z + (AILE ? 0.5 : 0)) < 4.9) continue;
-      if (Math.abs(x) < 9 && z > 3.4 && z < 10.6) continue;
-      if (distChemin(x, z) < 1.8) continue;
-      if (Math.hypot(x + 10.5, z - 8.2) < 2.6) continue;
-      const hh = 0.14 + R() * 0.22 + fbm2(x * 0.2, z * 0.2, 2) * 0.3 * (0.5 + 0.5 * Math.min(1, d / 25));
-      mm.compose(new THREE.Vector3(x, hauteur(x, z) - 0.02, z), new THREE.Quaternion().setFromEuler(new THREE.Euler((R() - 0.5) * 0.35, R() * 6.28, (R() - 0.5) * 0.35)), new THREE.Vector3(0.8 + R() * 0.8, hh, 1));
-      im.setMatrixAt(k, mm);
-      const sec = fbm2(x * 0.07 + 3, z * 0.07, 2);
-      col.setRGB(0.36 + sec * 0.32 + R() * 0.06, 0.46 + sec * 0.12 + R() * 0.05, 0.16 + R() * 0.04);
-      im.setColorAt(k, col); k++;
-    }
-    im.count = k; im.receiveShadow = true; im.frustumCulled = false; scene.add(im);
   }
 
   /* ================================================================== la table dehors, sous le noyer */
@@ -841,7 +858,8 @@ function demarrer() {
   const matAmpoule = new THREE.MeshStandardMaterial({ color: 0x6a5a40, emissive: 0xff9a40, emissiveIntensity: 0, roughness: 0.3 });
   const ampoules = [], halosA = [];
   {
-    const fils = [[new THREE.Vector3(-12.2, 3.5, 9.6), new THREE.Vector3(-6.7, 3.6, 3.9)], [new THREE.Vector3(-12.6, 3.4, 9.2), new THREE.Vector3(-7.6, 2.9, 12.6)]];
+    const coinG = FORME === 'longere' ? new THREE.Vector3(X0 + 0.3, HM - 0.4, fz + 0.1) : FORME === 'mas' ? new THREE.Vector3(NX1 - 1.6, NH - 0.4, NZ1 + 0.1) : new THREE.Vector3(-6.7, 3.6, 3.9);
+    const fils = [[new THREE.Vector3(-12.2, 3.5, 9.6), coinG], [new THREE.Vector3(-12.6, 3.4, 9.2), new THREE.Vector3(-15.8, 2.9, 12.4)]];
     const matFil = new THREE.LineBasicMaterial({ color: 0x1a1612 });
     const gA = new THREE.SphereGeometry(0.035, 10, 8);
     for (const [a, b] of fils) {
@@ -855,7 +873,7 @@ function demarrer() {
       }
     }
     // poteau au bout de la seconde guirlande
-    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 3.0, 8), matBoisT); pot.position.set(-7.6, hauteur(-7.6, 12.6) + 1.45, 12.6); pot.castShadow = true; scene.add(pot);
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 3.0, 8), matBoisT); pot.position.set(-15.8, hauteur(-15.8, 12.4) + 1.45, 12.4); pot.castShadow = true; scene.add(pot);
   }
 
   // un muret de pierre sèche devant la cour
@@ -913,7 +931,31 @@ function demarrer() {
     POSES['ch-' + i] = { p, v: f.c.clone().addScaledVector(f.t, -side * 2.2), f: 34 };
     POSES['resa-ch-' + i] = POSES['ch-' + i];
   });
-  const cam = { p: V(15, 1.7, 42), v: V(-3, 3.4, 0), f: 36, h: S.h || 0, decal: 0 };
+  /* ================================================================== le jardin */
+  const uLum = { uLumDir: { value: new THREE.Vector3(0, 1, 0) }, uLumC: { value: new THREE.Color() }, uLumPos: uSol.uLumPos, uLumI: uSol.uLumI, uNuitS: uSol.uNuitS };
+  const vues = [];
+  // les vues d'arrivée (les premières qu'on voit, et le plus longtemps) ont droit à une herbe plus drue à leurs pieds
+  for (const k in POSES) { const o = POSES[k], prio = k.startsWith('arrivee'); vues.push({ p: o.p, v: o.v, prio }, { p: o.v.clone().add(o.p.clone().sub(o.v).multiplyScalar(1.28)), v: o.v, prio }); }
+  const emprises = [[X0 - 0.3, X1 + 0.3, -D / 2 - 0.3, D / 2 + 0.3]];
+  if (AILE) emprises.push([AX0 - 0.3, AX1 + 0.3, AZ0 - 0.3, AZ1 + 0.3]);
+  if (FORME === 'mas') emprises.push([NX0 - 0.3, NX1, NZ0 - 0.3, NZ1 + 0.3]);
+  let JARDIN = null;
+  try {
+    JARDIN = creerJardin({
+      THREE, scene, U, uLum, GLSL_BRUIT, hauteur, distChemin, MOBILE, alea, fbm2, emprises, fenetres: FEN, porte: { x: PX },
+      facade: { zF: fz, X0, X1, XD: AILE ? AX1 : X1 }, poses: vues, murets: [[-9.5, -2.4, 11.3], [2.4, 7.5, 11.3]],
+      table: { x: -10.4, z: 8.2, r: 2.5 }, troncs: TRONCS, chemin: CHEMIN, profil: PROFIL, saison: SAISON, graine: M.graine || 7, hautes: FORME !== 'longere',
+    });
+    const J = JARDIN.jardin;
+    uSol.uJardin.value.set((J.x0 + J.x1) / 2, (J.z0 + J.z1) / 2, (J.x1 - J.x0) / 2, (J.z1 - J.z0) / 2);
+    JARDIN.parterres.slice(0, 4).forEach((p, i) => uSol.uParterres.value[i].set(p[0], p[1], p[2], p[3]));
+    JARDIN.ronds.slice(0, 3).forEach((r, i) => uSol.uRonds.value[i].set(r[0], r[1], r[2]));
+    uSol.uParvis.value.set(...JARDIN.parvis);
+    uSol.uSolGazon.value.copy(JARDIN.sol.gazon); uSol.uSolPre.value.copy(JARDIN.sol.pre);
+  } catch (x) { console.warn('jardin', x); }
+  emprises.slice(0, 3).forEach((e, i) => uSol.uEmprises.value[i].set((e[0] + e[1]) / 2, (e[2] + e[3]) / 2, (e[1] - e[0]) / 2 - 0.3, (e[3] - e[2]) / 2 - 0.3));
+
+  const cam = { p: V(15, 1.7, 42), v: V(-3, 3.4, 0), f: 36, h: S.h || 0, decal: 0, decalF: 0, leve: 0, champ: 1 };
   const cib = { p: V(), v: V(), f: 36 };
   let premier = true;
   function poseDe(nom) { return POSES[nom] || POSES.arrivee; }
@@ -971,7 +1013,9 @@ function demarrer() {
     const k = saut ? 1 : 1 - Math.exp(-dt * (S.vitesse || 2.6));
     cam.p.lerp(cib.p, k); cam.v.lerp(cib.v, k); cam.f = mel(cam.f, cib.f, k);
     cam.h = mel(cam.h, borne(S.h || 0), saut ? 1 : 1 - Math.exp(-dt * 2.2));
-    cam.decal = mel(cam.decal, S.decal || 0, saut ? 1 : 1 - Math.exp(-dt * 3));
+    const kd = saut ? 1 : 1 - Math.exp(-dt * 3);
+    cam.decal = mel(cam.decal, S.decal || 0, kd);
+    cam.decalF = mel(cam.decalF, S.decalF || 0, kd); cam.leve = mel(cam.leve, S.leve || 0, kd); cam.champ = mel(cam.champ, S.champ || 1, kd);
     S.saut = false; premier = false;
     // la caméra garde ses distances avec le sol et s'éloigne un peu en portrait
     const portrait = camera.aspect < 1;
@@ -981,10 +1025,13 @@ function demarrer() {
     camera.position.copy(tmp);
     camera.lookAt(cam.v.x, cam.v.y + (portrait ? -0.6 : 0), cam.v.z);
     const asp = Math.max(camera.aspect, portrait ? 0.62 : 1.2);
-    camera.fov = 2 * Math.atan(Math.tan(cam.f * Math.PI / 360) * 1.6 / asp) * 180 / Math.PI;
+    camera.fov = 2 * Math.atan(Math.tan(cam.f * Math.PI / 360) * 1.6 / asp * cam.champ) * 180 / Math.PI;
     if (camera.aspect > 2.1) camera.fov *= 0.96;
-    camera.filmOffset = portrait ? 0 : cam.decal * 4.2;
+    // décalage optique : en unités de récit (cam.decal) et, pour l'accueil « b », en fraction de la largeur (cam.decalF)
+    camera.filmOffset = portrait ? 0 : cam.decal * 4.2 + cam.decalF * 35 * 2 * Math.tan(camera.fov * Math.PI / 360) * camera.aspect;
     camera.updateProjectionMatrix();
+    // et en hauteur au téléphone : l'image monte sans pencher la caméra (les murs restent droits)
+    if (Math.abs(cam.leve) > 1e-4) { camera.projectionMatrix.elements[9] -= 2 * cam.leve; camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert(); }
 
     // l'heure
     const P = heure(cam.h);
@@ -1001,6 +1048,7 @@ function demarrer() {
     uVitre.uFogC.value.copy(P.brume); uVitre.uFogD.value = P.dens;
     uBrumeSol.uVoile.value = P.voile; uBrumeSol.uC.value.copy(P.brume).lerp(P.horizon, 0.3);
     U.uVent.value = CALME ? 0 : 0.75 - P.nuit * 0.35;
+    uLum.uLumDir.value.copy(P.soleil); uLum.uLumC.value.copy(P.lum);
 
     // les fenêtres : en automatique selon l'heure, ou tenues par la page
     const soir = lisse(0.3, 0.4, P.h) * (1 - lisse(0.74, 0.8, P.h));
@@ -1038,7 +1086,7 @@ function demarrer() {
       uSol.uLumPos.value[j].set(f.c.x + f.n.x * (f.bas ? 1.6 : 3.2), f.bas ? 1.5 : 2.2, f.c.z + f.n.z * (f.bas ? 1.6 : 3.2));
       uSol.uLumI.value[j] = lumF[ch] * (f.bas ? 0.9 : 0.35); j++;
     }
-    uSol.uLumPos.value[LUMS - 2].set(1, 2.0, fz + 1.2); uSol.uLumI.value[LUMS - 2] = 0.8;
+    uSol.uLumPos.value[LUMS - 2].set(PX + 1, 2.0, fz + 1.2); uSol.uLumI.value[LUMS - 2] = 0.8;
     uSol.uLumPos.value[LUMS - 1].set(-10.4, 2.6, 8.2); uSol.uLumI.value[LUMS - 1] = guirl * 0.7;
 
     renderer.render(scene, camera);
@@ -1049,5 +1097,5 @@ function demarrer() {
   camera.position.copy(cam.p); camera.lookAt(cam.v);
   const go = () => requestAnimationFrame(image);
   if (renderer.compileAsync) renderer.compileAsync(scene, camera).then(go, go); else go();
-  S.scene3d = { FEN, CHAMBRES };
+  S.scene3d = { FEN, CHAMBRES, forme: FORME, saison: SAISON, profil: PROFIL, jardin: JARDIN && JARDIN.compte };
 }

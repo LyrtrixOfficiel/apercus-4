@@ -618,3 +618,66 @@ html.calme .pt-lab { opacity: 1; }
   .fe-txt { flex-direction: column; gap: 6px; }
   .fe-num { order: 0; }
 }
+
+/* ================= 06/12 : le niveau relevé, même idée (la fente, le cartouche, la grotesque fine) ================= */
+body { font-size: 17.5px; }
+h2 { font-size: clamp(34px, 4.5vw, 86px); font-weight: var(--tl); letter-spacing: -.038em; line-height: 1; }
+@media (min-width: 901px) { .lieu { grid-template-columns: 1.25fr minmax(300px, .85fr); } }
+.lieu-grand { font-size: clamp(28px, 3.35vw, 64px); font-weight: var(--tl); letter-spacing: -.032em; line-height: 1.06; max-width: 17em; margin: 16px 0 34px; }
+.lieu-mots { font-size: 17px; }
+
+/* la séquence : la fente panoramique pleine largeur, puis le plan moyen et le gros plan */
+.sequence { padding: 0 0 clamp(80px, 15vh, 180px); }
+.seq-pano { position: relative; margin: 0; }
+.seq-pano .cadre { height: min(calc(100vw / 2.39), 88vh); }
+.seq-leg { display: flex; justify-content: space-between; gap: 20px; padding: 14px var(--g) 0; color: var(--encre2); }
+.seq-duo { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0 6vw; padding: clamp(60px, 12vh, 150px) var(--g) 0; align-items: start; }
+.seq-moyen .cadre { height: min(94vh, 58vw); }
+.seq-txt { display: grid; gap: clamp(44px, 11vh, 130px); padding-top: clamp(30px, 14vh, 180px); }
+.seq-grand { font-size: clamp(26px, 2.8vw, 54px); font-weight: var(--tw); letter-spacing: -.03em; line-height: 1.1; max-width: 13em; }
+.seq-gros { width: 74%; justify-self: end; }
+.seq-gros .cadre { height: min(56vh, 32vw); }
+.seq-gros > .cadre { transition-delay: .25s; }
+.sequence figcaption.mono { margin-top: 12px; color: var(--encre2); font-size: 10.5px; }
+
+/* la planche contact (9 photos et plus) */
+.contact { padding: 0 var(--g) clamp(80px, 15vh, 180px); }
+.ct-tete { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--encre); margin-bottom: clamp(26px, 5vh, 56px); }
+.ct-tete .mono { color: var(--encre2); margin-bottom: 12px; }
+.ct-grille.rv { transform: none; transition: opacity 1.4s ease; }
+.ct-rang { display: flex; gap: clamp(8px, .9vw, 14px); margin-bottom: clamp(8px, .9vw, 14px); }
+.ct-ph { position: relative; min-width: 0; padding: 0; border: 0; overflow: hidden; background: var(--fond2); cursor: zoom-in; }
+.ct-ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--doux), filter .6s; }
+.ct-ph:hover img { transform: scale(1.045); }
+
+/* venir : la vue s'ouvre en fente sur tout l'écran, les mots posés dessus */
+.venir { position: relative; min-height: 96vh; min-height: 96svh; display: flex; align-items: flex-end; overflow: hidden; background: var(--sombre); }
+.ve-pano { position: absolute; inset: 0; margin: 0; }
+.ve-pano .c-in img { width: 100%; height: 100%; object-fit: cover; }
+.ve-pano::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 10, 9, .28) 0, rgba(10, 10, 9, 0) 26%, rgba(10, 10, 9, .1) 48%, rgba(10, 10, 9, .74) 100%); pointer-events: none; }
+.ve-pano .illus { z-index: 3; }
+.ve-txt { position: relative; z-index: 2; padding: 0 var(--g) clamp(44px, 10vh, 110px); color: #fff; max-width: 1180px; text-shadow: 0 1px 24px rgba(0, 0, 0, .3); }
+.ve-txt h2 { font-size: clamp(46px, 7.6vw, 156px); letter-spacing: -.05em; line-height: .94; margin: 12px 0 22px -.04em; }
+.ve-txt p:not(.mono) { max-width: 30em; opacity: .92; margin-bottom: 30px; font-size: clamp(17px, 1.2vw, 20px); }
+.ve-txt .bt { text-shadow: none; }
+
+/* autour : la portée en hachures d'architecte plutôt qu'en dégradé */
+.portee { background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--accent) 34%, transparent) 0 1px, transparent 1px 11px), color-mix(in srgb, var(--accent) 5%, transparent); }
+.pt-lab b { font-size: 15px; }
+
+/* les espaces : des fiches plus lisibles */
+.specs dd { font-size: 17px; }
+.e-fiche h2 { font-size: clamp(32px, 3.6vw, 66px); }
+
+@media (max-width: 900px) {
+  .lieu-grand { font-size: clamp(26px, 7.4vw, 40px); max-width: none; }
+  .seq-pano .cadre { height: 62vw; }
+  .seq-duo { grid-template-columns: 1fr; gap: 36px; padding-top: 50px; }
+  .seq-moyen .cadre { height: 118vw; max-height: 80vh; }
+  .seq-txt { padding-top: 0; gap: 36px; }
+  .seq-gros { width: 78%; }
+  .seq-gros .cadre { height: 62vw; }
+  .seq-leg { flex-direction: column; gap: 2px; }
+  .venir { min-height: 88svh; }
+  .ve-txt h2 { font-size: clamp(42px, 13vw, 72px); }
+}

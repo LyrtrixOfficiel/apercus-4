@@ -107,6 +107,14 @@
   var REPORTAGE = PROPRES.slice();
   if (ILLUS) REPORTAGE = REPORTAGE.concat(pxs(PH.maison, ''));
   var CHAMBRES_PH = PROPRES.length >= 3 ? PROPRES : pxs(PH.chambres, '');
+  /* 06/12 : autant de photos qu'il en a, jamais deux fois la même sur une page. suite(n, déjà vues, secours) prend
+     ses photos dans l'ordre, puis le secours (illustration) s'il en manque. */
+  function suite(n, exclure, secours) {
+    var vus = (exclure || []).filter(Boolean).map(function (p) { return p.s; }), out = [];
+    PROPRES.concat(secours || []).forEach(function (p) { if (p && out.length < n && vus.indexOf(p.s) < 0) { out.push(p); vus.push(p.s); } });
+    return out;
+  }
+  var NP = PROPRES.length;
   var PAYSAGE = pxs(PH.paysage, '');
   var SOIR = px(PH.soir, '');
   var DETAILS = pxs(PH.details, '');
@@ -154,12 +162,18 @@
     if (!CH && NCH) lignes.push(NCH + ' chambre' + (NCH > 1 ? 's' : ''));
     if (M.classement) lignes.push(nettoie(M.classement));
     if (CH) lignes.push('petit-déjeuner compris');
-    var couv2 = REPORTAGE[1] || CHAMBRES_PH[0] || COUV, couv3 = REPORTAGE[2] || CHAMBRES_PH[1] || PAYSAGE[0] || COUV;
+    /* les photos de l'accueil, toutes différentes : la couverture, (le triptyque), l'édito, la citation, le sommaire */
+    var DISPC = /disp-c/.test(H.className);
+    var secAcc = ILLUS ? REPORTAGE.slice(NP).concat(pxs(PH.chambres, ''), DETAILS) : DETAILS.concat(pxs(PH.chambres, ''));
+    var vusAcc = [COUV];
+    var tri = DISPC ? suite(2, vusAcc, secAcc.concat(PAYSAGE)) : [];
+    vusAcc = vusAcc.concat(tri);
+    var couv2 = tri[0] || COUV, couv3 = tri[1] || COUV;
     var h = '<section class="couv" aria-label="Couverture">' +
       '<div class="couv-photos">' +
         '<figure class="couv-p1">' + img(COUV, '(max-width: 760px) 100vw, 70vw', '', 'La maison, ' + NOM) + '<div class="teinte" aria-hidden="true"></div></figure>' +
-        '<figure class="couv-p2">' + img(couv2, '30vw') + '</figure>' +
-        '<figure class="couv-p3">' + img(couv3, '30vw') + '</figure>' +
+        (DISPC ? '<figure class="couv-p2">' + img(couv2, '30vw') + '</figure>' +
+        '<figure class="couv-p3">' + img(couv3, '30vw') + '</figure>' : '') +
       '</div>' +
       '<div class="couv-mots">' +
         '<p class="numero"><span>' + e(SAISON) + ' ' + ANNEE + '</span><span>' + e(CE) + ' à ' + e(M.ville) + '</span></p>' +
@@ -190,7 +204,8 @@
         'Une maison à ' + M.ville + ', ' + (DANS || '') + ', pour vous seuls le temps du séjour. Les clés, le calme, et la région à découvrir.').replace(/,\s*\./, '.') + '</p>' +
         '<p class="a-ecrire">Ici, votre mot d’accueil : votre maison, son histoire, ce que vos hôtes aiment y trouver.</p></div>';
     }
-    var cote = DETAILS[0] && ILLUS ? DETAILS[0] : (REPORTAGE[3] || REPORTAGE[1] || COUV);
+    var cote = ILLUS && DETAILS[0] && !NP ? DETAILS[0] : (suite(1, vusAcc, secAcc)[0] || COUV);
+    vusAcc.push(cote);
     var bref = [];
     if (CH) {
       bref.push(['Chambres', NCH ? String(NCH) : null]);
@@ -210,32 +225,39 @@
       fig(cote, { c: 'edito-ph', tailles: '(max-width: 760px) 100vw, 30vw', idx: REPORTAGE.indexOf(cote) >= 0 ? REPORTAGE.indexOf(cote) : null }) +
     '</section>';
 
-    /* la fenêtre : on ouvre les volets en défilant */
+    /* la vue, en plein cadre : les volets se sont ouverts au Bonjour, on ne les rouvre pas (retour du 06/12) */
     var vue = (MOMENT === 'soir' || MOMENT === 'nuit') && SOIR ? SOIR : (PAYSAGE[0] || COUV);
     var mot = { matin: 'Le matin se lève sur', jour: 'Le jour sur', soir: 'Le soir tombe sur', nuit: 'La nuit sur' }[MOMENT] || 'Le jour sur';
-    h += '<section class="fenetre" aria-label="Ouvrir les volets">' +
-      '<div class="fen-colle">' +
-        '<figure class="fen-vue">' + img(vue, '100vw', '', 'La vue') + '</figure>' +
-        '<div class="fen-legende"><p>' + e(mot) + '</p><p class="grand">' + e(M.ville) + '</p></div>' +
-        '<div class="fen-volet fv-g" aria-hidden="true"><i></i></div><div class="fen-volet fv-d" aria-hidden="true"><i></i></div>' +
-        '<p class="fen-invite" aria-hidden="true">Ouvrez les volets</p>' +
-      '</div>' +
+    h += '<section class="vue plx" aria-label="La vue">' +
+        '<figure class="vue-ph">' + img(vue, '100vw', '', 'La vue') + '</figure>' +
+        '<div class="vue-leg"><p class="rv">' + e(mot) + '</p><p class="grand rv" style="--i:3">' + e(M.ville) + '</p></div>' +
     '</section>';
 
     /* la citation en grand */
-    var gp = REPORTAGE[4] || REPORTAGE[2] || PAYSAGE[1] || COUV;
+    var gp = suite(1, vusAcc, secAcc.concat(PAYSAGE.slice(1)))[0] || COUV;
+    vusAcc.push(gp);
     h += '<section class="citation">' +
       '<blockquote><p>' + titreMots('« ' + (CITATION || (CH ? 'Le matin, le petit-déjeuner est servi à la maison.' : 'Une maison pour vous seuls, le temps du séjour.')) + ' »') + '</p>' +
       '<footer>' + (CITATION ? e(PRENOM ? PRENOM + ', à propos de la maison' : 'À propos de la maison') : e(CH ? 'Ce qu’est une chambre d’hôtes' : 'Ce qu’est un gîte')) + '</footer></blockquote>' +
       fig(gp, { c: 'cit-ph', tailles: '(max-width: 760px) 100vw, 45vw', idx: REPORTAGE.indexOf(gp) >= 0 ? REPORTAGE.indexOf(gp) : null }) +
     '</section>';
 
+    /* le portfolio : s'il a beaucoup de photos, l'accueil en montre une partie, en rangées justifiées */
+    var porto = NP >= 9 ? suite(Math.min(8, NP - vusAcc.length), vusAcc, []) : [];
+    if (porto.length >= 4) {
+      vusAcc = vusAcc.concat(porto);
+      h += '<section class="porto"><div class="porto-tete"><p class="rub">En images</p><h2>' + titreMots('La maison en ' + NP + ' photos.') + '</h2>' +
+        lien('maison', 'Tout le reportage ' + FLECHE, 'bt') + '</div>' +
+        '<div class="reportage" data-ids="' + porto.map(function (p) { return REPORTAGE.indexOf(p); }).join(',') + '"></div></section>';
+    }
+    var somPh = suite(3, vusAcc, DETAILS.concat(PAYSAGE, pxs(PH.chambres, '')));
+
     /* le sommaire, comme celui d'un magazine */
     var som = [
-      { id: 'maison', t: NOMMAISON, d: CH ? 'Les pièces, la lumière, le confort.' : 'La maison, pièce par pièce.', p: CHAMBRES_PH[0] || REPORTAGE[0] },
+      { id: 'maison', t: NOMMAISON, d: CH ? 'Les pièces, la lumière, le confort.' : 'La maison, pièce par pièce.', p: somPh[0] || COUV },
       { id: 'autour', t: 'Autour', d: AUTOUR.length ? AUTOUR.length + ' lieux à voir, le plus proche à ' + AUTOUR[0][2] + ' km.' : 'Ce qu’il y a à voir autour.', p: PAYSAGE[1] || PAYSAGE[0] },
-      { id: 'pratique', t: 'Infos pratiques', d: 'Tarifs, arrivée, questions, venir.', p: DETAILS[1] || REPORTAGE[5] || COUV },
-      { id: 'reserver', t: 'Réserver', d: 'Vos dates, en direct avec ' + HOTE + '.', p: SOIR || REPORTAGE[6] || COUV }
+      { id: 'pratique', t: 'Infos pratiques', d: 'Tarifs, arrivée, questions, venir.', p: somPh[1] || DETAILS[1] || COUV },
+      { id: 'reserver', t: 'Réserver', d: 'Vos dates, en direct avec ' + HOTE + '.', p: SOIR || somPh[2] || COUV }
     ];
     h += '<section class="sommaire"><div class="som-tete"><p class="rub">Au sommaire</p><h2>' + titreMots('Dans ce numéro') + '</h2></div><ol>' +
       som.map(function (s, i) {
@@ -278,7 +300,7 @@
     return rows.map(function (r) {
       var somme = r.p.reduce(function (a, p) { return a + ratio(p); }, 0);
       return '<div class="rang rang-' + r.t + '" style="--somme:' + somme.toFixed(3) + '">' + r.p.map(function (p) {
-        var idx = depart + liste.indexOf(p);
+        var idx = REPORTAGE.indexOf(p);
         return fig(p, { c: 'r-ph', style: 'flex:' + ratio(p).toFixed(3) + ' 1 0;aspect-ratio:' + ratio(p).toFixed(3), tailles: r.t === 'plein' ? '100vw' : '(max-width: 760px) 100vw, ' + Math.max(20, Math.round(100 * ratio(p) / somme)) + 'vw', idx: idx });
       }).join('') + '</div>';
     }).join('');
@@ -289,8 +311,9 @@
     if (!force && U === dernierU) return false;
     dernierU = U;
     $$('.reportage').forEach(function (el) {
-      var a = +el.getAttribute('data-de'), b = +el.getAttribute('data-a');
-      el.innerHTML = rangees(REPORTAGE.slice(a, b), a, U);
+      var ids = el.getAttribute('data-ids');
+      var liste = ids ? ids.split(',').map(function (i) { return REPORTAGE[+i]; }).filter(Boolean) : [];
+      el.innerHTML = rangees(liste, 0, U);
     });
     return true;
   }
@@ -302,19 +325,21 @@
         'Un gîte à ' + M.ville + (M.capa ? ', pour ' + M.capa + ' personnes' : '') + '. Toute la maison pour vous, le temps du séjour.') + '</p>' +
       (PROPRES.length ? '<p class="note-ph">' + PROPRES.length + ' photo' + (PROPRES.length > 1 ? 's' : '') + ' de la maison. Touchez une photo pour l’agrandir.</p>' : '<p class="note-ph">Photos d’illustration, à remplacer par les vôtres. Touchez une photo pour l’agrandir.</p>') +
     '</header>';
-    /* reportage : coupé en deux par les chambres */
-    var moitie = Math.max(2, Math.ceil(REPORTAGE.length / 2));
-    h += '<div class="reportage" data-de="0" data-a="' + moitie + '"></div>';
-
     /* les chambres ou les logements */
     var pieces = [];
     if (LOG.length) pieces = LOG;
     else if (CH) for (var i = 1; i <= Math.min(NCH || 2, 6); i++) pieces.push('Chambre ' + i);
+    /* chaque chambre a sa photo (la couverture en dernier recours) ; le reportage montre toutes les autres, aucune deux fois */
+    var phPieces = NP >= 3 ? suite(pieces.length, NP > pieces.length ? [COUV] : [], [COUV]) : pieces.map(function (n, i) { return CHAMBRES_PH[i % Math.max(1, CHAMBRES_PH.length)]; });
+    var reste = REPORTAGE.filter(function (p) { return phPieces.indexOf(p) < 0; });
+    var moitie = Math.max(2, Math.ceil(reste.length / 2));
+    function ids(l) { return l.map(function (p) { return REPORTAGE.indexOf(p); }).join(','); }
+    if (reste.length) h += '<div class="reportage" data-ids="' + ids(reste.slice(0, moitie)) + '"></div>';
     if (pieces.length) {
       h += '<section class="pieces"><div class="pieces-tete"><p class="rub">' + (CH ? 'Les chambres' : 'Les logements') + '</p><h2>' + titreMots(CH ? (pieces.length > 1 ? pieces.length + ' chambres, une clé chacune.' : 'Une chambre, sa clé.') : pieces.length + ' logements.') + '</h2>' +
         (!LOG.length ? '<p class="a-ecrire">Le nom de chaque chambre, ses lits, sa salle d’eau : à vos mots.</p>' : '') + '</div>';
       h += pieces.map(function (n, i) {
-        var p = CHAMBRES_PH[i % Math.max(1, CHAMBRES_PH.length)];
+        var p = phPieces[i] || phPieces[0];
         var idx = REPORTAGE.indexOf(p);
         return '<article class="piece' + (i % 2 ? ' inverse' : '') + '">' +
           fig(p, { c: 'piece-ph', tailles: '(max-width: 760px) 100vw, 55vw', idx: idx >= 0 ? idx : null }) +
@@ -332,7 +357,7 @@
         '<div><dt>Voyageurs</dt><dd class="vide">à préciser</dd></div><div><dt>Chambres</dt><dd class="vide">à préciser</dd></div>') + '</dl>' +
         lien('reserver', 'Demander mes dates ' + FLECHE, 'bt plein') + '</section>';
     }
-    if (REPORTAGE.length > moitie) h += '<div class="reportage" data-de="' + moitie + '" data-a="' + REPORTAGE.length + '"></div>';
+    if (reste.length > moitie) h += '<div class="reportage" data-ids="' + ids(reste.slice(moitie)) + '"></div>';
 
     /* le confort, en grands mots */
     var conf = EQ.length ? EQ : null;
@@ -517,7 +542,7 @@
 
   /* ============ construction ============ */
   var tete = '<header class="tete">' +
-    '<a class="marque" href="#accueil" data-aller="accueil"><b>' + e(NOM) + '</b><small>' + e(GENRE + ' à ' + M.ville) + '</small></a>' +
+    '<a class="marque" href="#accueil" data-aller="accueil"><b>' + e(GENERIQUE ? M.ville : NOM) + '</b><small>' + e(GENERIQUE ? GENRE : GENRE + ' à ' + M.ville) + '</small></a>' +
     '<nav class="menu" aria-label="Menu principal">' + PAGES.map(function (p) { return lien(p.id, e(p.nom)); }).join('') + '</nav>' +
     '<a class="bt plein tete-resa" href="#reserver" data-aller="reserver">Réserver</a>' +
     '<button type="button" class="bt-menu" aria-expanded="false" aria-controls="menu-tel">Menu</button>' +
@@ -656,41 +681,23 @@
     });
   });
 
-  /* ---------- la fenêtre : les volets s'ouvrent avec le défilement ; parallaxe des grandes photos ---------- */
-  var FEN = $('.fenetre'), FVG = $('.fv-g'), FVD = $('.fv-d'), FINV = $('.fen-invite'), FLEG = $('.fen-legende');
-  var fenHaut = 0, fenH = 1, vh = W.innerHeight, plx = [];
+  /* ---------- parallaxe des grandes photos (la vue, les pleins cadres) ---------- */
+  var vh = W.innerHeight, plx = [];
   function mesurer() {
     derSY = -1;
     vh = W.innerHeight;
     var y0 = lenis ? lenis.scroll : W.scrollY;
-    if (FEN && !FEN.closest('.page').hidden) { var r = FEN.getBoundingClientRect(); fenHaut = r.top + y0; fenH = Math.max(1, r.height - vh); }
     plx = $$('.page:not([hidden]) .plx').map(function (el) { var r = el.getBoundingClientRect(); return { el: el.querySelector('img') || el, haut: r.top + y0, h: r.height }; });
   }
-  var derFen = -1;
   var derSY = -1;
   function boucle() {
-    if (SY === derSY && derFen >= 0) return;      /* rien n'a bougé : on ne touche à rien */
+    if (SY === derSY) return;      /* rien n'a bougé : on ne touche à rien */
     derSY = SY;
     if (!CALME && !FIXE) {
-      if (FEN && courante === 'accueil') {
-        var p = Math.min(1, Math.max(0, (SY - fenHaut + vh * 0.15) / (fenH * 0.85)));
-        if (Math.abs(p - derFen) > 0.001) {
-          derFen = p;
-          var a = Math.min(1, p * 1.25);
-          var ang = a * 84;
-          FVG.style.transform = 'rotateY(' + ang + 'deg)';
-          FVD.style.transform = 'rotateY(' + (-ang) + 'deg)';
-          FINV.style.opacity = String(Math.max(0, 1 - a * 3));
-          FLEG.style.opacity = String(Math.max(0, Math.min(1, (a - 0.55) * 3)));
-          FLEG.style.transform = 'translate3d(0,' + (1 - Math.min(1, Math.max(0, (a - 0.55) * 3))) * 30 + 'px,0)';
-        }
-      }
       for (var i = 0; i < plx.length; i++) {
         var o = plx[i], c = (o.haut + o.h / 2) - (SY + vh / 2);
         if (Math.abs(c) < vh * 1.5) o.el.style.transform = 'translate3d(0,' + (c * -0.07).toFixed(1) + 'px,0) scale(1.12)';
       }
-    } else if (FEN && derFen < 0) {
-      derFen = 1; FVG.style.transform = 'rotateY(84deg)'; FVD.style.transform = 'rotateY(-84deg)'; FINV.style.opacity = '0'; FLEG.style.opacity = '1';
     }
   }
   function raf(t) { if (lenis) lenis.raf(t); boucle(); requestAnimationFrame(raf); }

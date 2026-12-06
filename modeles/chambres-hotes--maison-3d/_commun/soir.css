@@ -181,6 +181,10 @@ html.entree .titre .mot, html:not(.bonjour-actif) .hero.vu .titre .mot { opacity
 .mo0 { grid-row: span 2; }
 .mo4 { grid-column: 2 / span 2; }
 .mo3 { display: none; }
+.mosaique.n1 { grid-template-columns: 1fr; grid-template-rows: 383px; }
+.mosaique.n2 { grid-template-columns: 1.3fr 1fr; grid-template-rows: 383px; }
+.mosaique.n1 .mo0, .mosaique.n2 .mo0 { grid-row: auto; }
+.mosaique.n3 { grid-template-columns: 1.6fr 1fr; }
 .sous { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; padding: 18px 38px 26px; margin: 0 !important; }
 .sous .illus-txt { margin: 0; }
 .panneau.centre { width: min(860px, 92vw); padding: 44px 48px 36px; text-align: left; }
@@ -201,9 +205,8 @@ html:not(.nuit)[data-palette="lune"] .soiree .hr { color: #3e5a86; }
 .chambre-ph img { filter: brightness(.28) saturate(.5); transition: filter 1.6s ease; }
 .m-chambre.actif .chambre-ph img, html.calme .chambre-ph img { filter: none; }
 .confort { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 0; margin: 8px 0 0; font: 400 clamp(24px, 2.2vw, 36px)/1.25 var(--titre); }
-.galerie { display: flex; flex-wrap: wrap; gap: 3px; padding: 0 3px 3px; }
-.galerie::after { content: ''; flex-grow: 1000; }
-.ga { flex: calc(var(--r) * 1) 1 calc(var(--r) * 170px); height: 170px; border: 0; padding: 0; overflow: hidden; cursor: zoom-in; background: #222; }
+.galerie { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; padding: 0 3px 3px; }
+.ga { flex: 0 0 auto; width: calc(var(--r) * 170px); height: 170px; border: 0; padding: 0; overflow: hidden; cursor: zoom-in; background: #222; }
 .ga img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s; }
 .ga:hover img { transform: scale(1.05); }
 .m-galerie .illus-txt { padding: 0 38px 22px; }
@@ -232,7 +235,7 @@ html:not(.nuit)[data-palette="lune"] .km { color: #3e5a86; }
 .villes { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 15px; color: var(--txt2); }
 .villes b { color: var(--txt); }
 .prix b { font: 400 clamp(40px, 4vw, 62px)/1 var(--titre); color: var(--txt); }
-.vide-prix b { font-style: italic; color: var(--txt2); }
+
 .heures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0; }
 .heures dt { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--txt2); }
 .heures dd { margin: 5px 0 0; font-size: 15.5px; }
@@ -312,17 +315,8 @@ html.nuit .resume { background: var(--encre2); }
 .bonjour.on { display: block; }
 .bonjour.part { opacity: 0; }
 .bj-ciel { position: absolute; inset: 0; background: linear-gradient(#060b24 0%, #18225a 52%, #5c4777 80%, #b37c7c 100%); }
-.bj-maison { position: absolute; left: 50%; bottom: 7vh; height: min(56vh, 56vw); width: auto; aspect-ratio: 400 / 210; overflow: visible; transform: translateX(-50%); transition: transform 1.2s cubic-bezier(.5, 0, .2, 1); }
-.bonjour::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 8vh; background: #070a18; }
-.bonjour.part .bj-maison { transform: translateX(-50%) scale(1.14); transform-origin: 50% 85%; }
-.bj-maison .sol, .bj-maison .arbre { fill: #070a18; } .bj-maison .mur { fill: #11152b; } .bj-maison .toit { fill: #0a0d1e; } .bj-maison .porte { fill: #0b0e1f; }
-.bj-maison .f { fill: #1d2440; }
-.bonjour.on .bj-maison .f { animation: allume .6s ease forwards; }
-.bj-maison .f0 { animation-delay: .45s !important; } .bj-maison .f2 { animation-delay: .75s !important; } .bj-maison .f1 { animation-delay: 1.05s !important; }
-.bj-maison .f6 { animation-delay: 1.3s !important; } .bj-maison .f9 { animation-delay: 1.45s !important; } .bj-maison .f3 { animation-delay: 1.6s !important; }
-.bj-maison .f4, .bj-maison .f5, .bj-maison .f7, .bj-maison .f8 { animation-delay: 9s !important; }
 @keyframes allume { 0% { fill: #1d2440; } 35% { fill: #ffd9a8; } 100% { fill: #ffb565; filter: drop-shadow(0 0 3px rgba(255, 170, 80, .9)); } }
-.bj-mots { position: absolute; left: 0; right: 0; top: calc(var(--bande) + 12vh); text-align: center; color: #fff; padding: 0 16px; }
+.bj-mots { position: absolute; left: 0; right: 0; top: calc(var(--bande) + 26vh); text-align: center; color: #fff; padding: 0 16px; }
 .bj-mots p { margin: 0; opacity: 0; transform: translateY(16px); }
 .bonjour.on .bj-mots p { animation: monte 1s cubic-bezier(.2, .7, .2, 1) forwards; }
 .bj-1 { font: italic 400 clamp(28px, 3.6vw, 54px)/1.1 var(--italique); color: #ffcf9a; animation-delay: .5s !important; }
@@ -425,10 +419,15 @@ html.calme *, html.calme *::before, html.calme *::after { animation: none !impor
   .mo0 { grid-row: auto; grid-column: span 2; }
   .mo4 { grid-column: auto; }
   .mo3 { display: block; }
+  .mosaique.n1 { grid-template-columns: 1fr; grid-template-rows: 240px; }
+  .mosaique.n2 { grid-template-columns: 1fr; grid-template-rows: 200px 200px; }
+  .mosaique.n1 .mo0, .mosaique.n2 .mo0 { grid-column: auto; }
+  .mosaique.n3 { grid-template-columns: 1fr 1fr; grid-template-rows: 170px 120px; }
+  .mosaique.n4 .mo4 { grid-column: span 2; }
   .sous { padding: 16px 22px 22px; }
   .soiree a { grid-template-columns: 92px 1fr auto; gap: 12px; }
   .soiree .hr { font-size: 26px; }
-  .ga { height: 110px; flex-basis: calc(var(--r) * 110px); }
+  .ga { height: 110px; width: calc(var(--r) * 110px); }
   .ciel-res dl { grid-template-columns: 1fr 1fr; }
   .heures { grid-template-columns: 1fr 1fr; }
   .lieux li { grid-template-columns: 74px 1fr; }

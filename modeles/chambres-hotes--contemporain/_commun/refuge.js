@@ -33,7 +33,7 @@
   var saisons = ['Hiver', 'Hiver', 'Printemps', 'Printemps', 'Printemps', 'Été', 'Été', 'Été', 'Automne', 'Automne', 'Automne', 'Hiver'];
   var AUJ = new Date();
   var saison = saisons[AUJ.getMonth()] + ' ' + AUJ.getFullYear();
-  function coord(v, pos, neg) { if (v == null || v === '') return ''; v = +v; return Math.abs(v).toFixed(4).replace('.', ',') + '° ' + (v >= 0 ? pos : neg); }
+  function coord(v, pos, neg) { if (v == null || v === '') return ''; v = +v; return Math.abs(v).toFixed(4).replace('.', ',') + '°\u00a0' + (v >= 0 ? pos : neg); }
   var gps = F.lat != null && F.lat !== '' ? coord(F.lat, 'N', 'S') + ', ' + coord(F.lon, 'E', 'O') : '';
   var lieuCourt = genre + ' à ' + F.ville;
   var deVous = hote ? hote : (ch ? 'vos hôtes' : 'votre hôte');
@@ -67,16 +67,19 @@
   var P = {};
   P.heros = prendre(ph.heros, true);
   P.lieu = prendre(ph.lieu);
+  /* 06/12 : chaque chambre a sa photo à lui, avant les autres plans ; jamais deux fois la même sur une page */
+  P.chambres = espaces.map(function (x, i) { return prendre((ph.chambres || [])[i % Math.max(1, (ph.chambres || []).length)]); });
   P.plans = [prendre((ph.plans || [])[0], true), prendre((ph.plans || [])[1]), prendre((ph.plans || [])[2])];
   P.espaces = prendre(ph.espaces, true);
   P.invit = prendre(ph.invit, true);
   P.fiche = prendre(ph.fiche, true);
   P.reserver = prendre(ph.reserver);
   P.paysages = (ph.paysages || []).map(IL);
-  P.chambres = espaces.map(function (x, i) { return PROP.length ? PROP[(i + 1) % PROP.length] : IL((ph.chambres || [])[i % Math.max(1, (ph.chambres || []).length)]); });
   P.galerie = PROP.slice();
   if (P.galerie.length < 8) (ph.galerie || []).forEach(function (k) { if (P.galerie.length < 10) P.galerie.push(IL(k)); });
   var aIllus = !PROP.length;
+  function parmi(p, l) { for (var i = 0; i < l.length; i++) if (l[i] && p && l[i].s === p.s) return true; return false; }
+  function idxGal(p) { for (var i = 0; i < P.galerie.length; i++) if (P.galerie[i].s === p.s) return i; return 0; }
 
   function img(p, cls, alt, grand) {
     if (!p) return '';
@@ -139,12 +142,35 @@
     '<div class="lieu-g"><p class="mono rv">Le lieu</p><p class="lieu-grand rv">' + e(lieuGrand) + '</p>' + signe + lieuMots + '</div>' +
     cadre(P.lieu, 'lieu-photo rv-c', 'Intérieur', false) + '</section>';
 
-  var plans = '<section class="plans">' +
-    '<div class="plans-tete"><p class="mono rv">Trois plans</p><h2 class="rv">De loin, puis de près.</h2><p class="rv">' + (ch ? 'La maison dans son paysage, une pièce dans sa lumière, et la matière des choses : ce que l’on vient chercher ici tient en trois plans.' : 'Le gîte dans son paysage, une pièce dans sa lumière, et la matière des choses : ce que l’on vient chercher ici tient en trois plans.') + '</p></div>' +
-    '<div class="plans-rang">' +
-    [['Plan d’ensemble', 'la maison et son paysage'], ['Plan moyen', 'une pièce, la lumière du jour'], ['Gros plan', 'la matière, le détail']].map(function (t, i) {
-      return '<figure class="plan pl' + (i + 1) + ' rv-c"><div class="cadre"><div class="c-in par">' + img(P.plans[i], '', t[0], i === 0) + '</div>' + marque(P.plans[i]) + '</div><figcaption><b>' + t[0] + '</b><span class="mono">' + t[1] + '</span></figcaption></figure>';
-    }).join('') + '</div></section>';
+  /* la séquence : une fente panoramique pleine largeur qui s'ouvre (plan d'ensemble), puis un plan moyen et un gros plan */
+  var plans = '<section class="sequence">' +
+    '<figure class="seq-pano rv-c"><div class="cadre"><div class="c-in par">' + img(P.plans[0], '', 'La maison dans son paysage', true) + '</div>' + marque(P.plans[0]) + '</div>' +
+    '<figcaption class="seq-leg"><span class="mono">Plan d’ensemble</span><span class="mono">' + e(F.ville) + (gps ? ', ' + e(gps) : '') + '</span></figcaption></figure>' +
+    '<div class="seq-duo">' +
+      '<figure class="seq-moyen rv-c"><div class="cadre"><div class="c-in par">' + img(P.plans[1], '', 'Une pièce dans sa lumière', false) + '</div>' + marque(P.plans[1]) + '</div><figcaption class="mono">Plan moyen, une pièce dans sa lumière</figcaption></figure>' +
+      '<div class="seq-txt"><p class="seq-grand rv">' + (ch ? 'La maison dans son paysage, une chambre dans sa lumière, la matière des choses.' : 'Le gîte dans son paysage, une pièce dans sa lumière, la matière des choses.') + '</p>' +
+      '<figure class="seq-gros rv-c"><div class="cadre"><div class="c-in par">' + img(P.plans[2], '', 'Le détail', false) + '</div>' + marque(P.plans[2]) + '</div><figcaption class="mono">Gros plan, la matière</figcaption></figure></div>' +
+    '</div></section>';
+
+  /* la planche contact : s'il a beaucoup de photos (9 et plus), l'accueil en montre encore jusqu'à 9 */
+  var surAccueil = [P.heros, P.lieu, P.plans[0], P.plans[1], P.plans[2], P.invit];
+  var contactPh = PROP.length >= 9 ? PROP.filter(function (p) { return !parmi(p, surAccueil); }).slice(0, 9) : [];
+  var contact = contactPh.length >= 4 ? '<section class="contact"><div class="ct-tete"><div><p class="mono rv">Planche contact</p><h2 class="rv">La maison en ' + PROP.length + ' photos.</h2></div>' +
+    '<a class="bt ligne rv" href="#espaces">Toutes les vues' + FLECHE + '</a></div><div class="ct-grille rv"></div></section>' : '';
+  /* rangées justifiées : chaque rangée remplit la largeur, chaque photo garde ses proportions ; refaites si l'écran change */
+  function rangeesContact() {
+    var gr = $('.ct-grille'); if (!gr) return;
+    var w = innerWidth, U = w <= 600 ? 1.9 : w <= 1100 ? 2.8 : 3.6, rows = [], cur = [], som = 0;
+    contactPh.forEach(function (p) { cur.push(p); som += p.l / p.h; if (som >= U) { rows.push(cur); cur = []; som = 0; } });
+    if (cur.length) { if (rows.length && som < U * 0.55) rows[rows.length - 1] = rows[rows.length - 1].concat(cur); else rows.push(cur); }
+    var k = 0;
+    gr.innerHTML = rows.map(function (r) {
+      return '<div class="ct-rang">' + r.map(function (p) {
+        var ra = (p.l / p.h).toFixed(3);
+        return '<button class="ct-ph" type="button" data-v="' + idxGal(p) + '" style="flex:' + ra + ' 1 0;aspect-ratio:' + ra + ';--i:' + (k++) + '" aria-label="Agrandir la photo">' + img(p, '', 'Photo de la maison', false) + '</button>';
+      }).join('') + '</div>';
+    }).join('');
+  }
 
   /* en bref : seulement des faits de la fiche */
   var bref = [];
@@ -160,12 +186,13 @@
   var brefH = '<section class="bref"><div class="bref-tete"><p class="mono rv">En bref</p><p class="rv">' + e(maj(lieuCourt)) + ', ' + e(dans) + '.</p></div><dl class="chiffres">' +
     bref.slice(0, 5).map(function (b, i) { return '<div class="ch rv" style="--i:' + i + '"><dd>' + e(b[0]) + '</dd><dt class="mono">' + e(b[1]) + '</dt></div>'; }).join('') + '</dl></section>';
 
-  var invit = '<section class="invit sombre">' +
-    '<div class="invit-txt"><p class="mono rv">Venir</p><h2 class="rv">Venez quand vous voulez.</h2><p class="rv">' + (hote ? 'Écrivez à ' + e(hote) + ' : vos dates, vos questions. Vous échangez directement, sans intermédiaire.' : 'Écrivez à la maison : vos dates, vos questions. On vous répond directement, sans intermédiaire.') + '</p>' +
-    '<a class="bt plein clair rv" href="#reserver">Demander mes dates' + FLECHE + '</a></div>' +
-    cadre(P.invit, 'invit-photo fente-vue', 'La vue', true) + '</section>';
+  /* venir : la vue en fente qui s'ouvre sur toute la largeur, les mots posés dessus */
+  var invit = '<section class="venir sombre">' +
+    '<figure class="ve-pano fente-vue"><div class="c-in">' + img(P.invit, '', 'La vue', true) + '</div>' + marque(P.invit) + '</figure>' +
+    '<div class="ve-txt"><p class="mono rv">Venir</p><h2 class="rv">Venez quand vous voulez.</h2><p class="rv">' + (hote ? 'Écrivez à ' + e(hote) + ' : vos dates, vos questions. Vous échangez directement, sans intermédiaire.' : 'Écrivez à la maison : vos dates, vos questions. On vous répond directement, sans intermédiaire.') + '</p>' +
+    '<a class="bt plein clair rv" href="#reserver">Demander mes dates' + FLECHE + '</a></div></section>';
 
-  var pAccueil = heros + lieu + plans + brefH + invit;
+  var pAccueil = heros + lieu + plans + brefH + contact + invit;
 
   /* ---------- tête de page commune ---------- */
   function tete(id, p, h1, sous, style) {
@@ -192,9 +219,12 @@
       '<dl class="specs rv">' + sp.map(function (s) { return '<div><dt>' + s[0] + '</dt><dd>' + s[1] + '</dd></div>'; }).join('') + '</dl>' +
       '<a class="bt ligne rv" href="#reserver" data-espace="' + e(x.nom) + '">' + (x.gite ? 'Demander le gîte' : 'Demander ' + (ch ? 'cette chambre' : 'ce logement')) + FLECHE + '</a></div></article>';
   }).join('');
-  var galerie = '<section class="galerie"><div class="g-tete"><div><p class="mono rv">' + (PROP.length ? 'Les photos de la maison' : 'Les photos') + '</p><h2 class="rv">Toutes les vues, ' + P.galerie.length + ' photos.</h2></div>' +
+  var surEsp = [P.espaces].concat(P.chambres);
+  var bandePh = P.galerie.filter(function (p) { return !parmi(p, surEsp); });
+  var galerie = !bandePh.length ? '' : '<section class="galerie"><div class="g-tete"><div><p class="mono rv">' + (PROP.length ? 'Les photos de la maison' : 'Les photos') + '</p><h2 class="rv">' + (bandePh.length < P.galerie.length ? 'Les autres vues, ' + bandePh.length + ' photo' + (bandePh.length > 1 ? 's' : '') + '.' : 'Toutes les vues, ' + P.galerie.length + ' photos.') + '</h2></div>' +
     '<div class="g-bts"><button class="rond" type="button" data-g="-1" aria-label="Photos précédentes">' + FLECHE + '</button><button class="rond" type="button" data-g="1" aria-label="Photos suivantes">' + FLECHE + '</button></div></div>' +
-    '<div class="g-bande" tabindex="0" aria-label="Photos, à faire glisser">' + P.galerie.map(function (p, i) {
+    '<div class="g-bande" tabindex="0" aria-label="Photos, à faire glisser">' + bandePh.map(function (p) {
+      var i = idxGal(p);
       return '<button class="g-ph" type="button" data-v="' + i + '" style="--r:' + (p.l / p.h).toFixed(3) + '" aria-label="Agrandir la photo ' + (i + 1) + '">' + img(p, '', 'Photo ' + (i + 1), false) + marque(p) + '</button>';
     }).join('') + '</div><p class="g-aide mono">Faites glisser, ou touchez une photo pour l’agrandir.' + (PROP.length && P.galerie.length > PROP.length ? ' Les dernières sont des photos d’illustration.' : '') + '</p></section>';
   var compris = ch ? '<section class="compris"><p class="mono rv">Dans chaque chambre</p><p class="compris-grand rv">Le lit fait à l’arrivée, le linge de toilette, et le petit-déjeuner du matin.</p><p class="rv">C’est la règle des chambres d’hôtes : tout cela est compris dans la nuit.' + (F.eq && F.eq.length ? ' Et ici : ' + e(F.eq.join(', ').toLowerCase()) + '.' : '') + '</p></section>'
@@ -428,6 +458,8 @@
     $$('[data-g]').forEach(function (b) { b.addEventListener('click', function () { bande.scrollBy({ left: +b.dataset.g * bande.clientWidth * 0.7, behavior: 'smooth' }); }); });
     bande.addEventListener('click', function (ev) { var b = ev.target.closest('.g-ph'); if (b && !bande.dataset.bloque) ouvrirVisio(+b.dataset.v); });
   }
+  document.addEventListener('click', function (ev) { var b = ev.target.closest('.ct-ph'); if (b) ouvrirVisio(+b.dataset.v); });
+  rangeesContact();
   var visio = $('#visio'), vIdx = 0;
   function poserVisio(i, sens) {
     vIdx = (i + P.galerie.length) % P.galerie.length;
@@ -614,7 +646,7 @@
 
   var tRes;
   ajuster();
-  addEventListener('resize', function () { clearTimeout(tRes); tRes = setTimeout(function () { ajuster(); mesurer(); placer(); auDefile(); }, 150); });
+  addEventListener('resize', function () { clearTimeout(tRes); tRes = setTimeout(function () { rangeesContact(); ajuster(); mesurer(); placer(); auDefile(); }, 150); });
   addEventListener('load', function () { ajuster(); mesurer(); placer(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ajuster(); placer(); mesurer(); });
 })();

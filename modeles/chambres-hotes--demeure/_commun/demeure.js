@@ -1,7 +1,7 @@
 /* Chambres d'hôtes et gîtes, DA « La demeure » (Kazura, 05/12/2026). Sobre et classique.
    Le site est le livret d'une maison de famille de grande tenue, composé comme un beau livre :
    la serpente (le papier de soie qui protège les gravures) se soulève au Bonjour, d'une page à l'autre et sur chaque photo ;
-   le chiffre de la maison (son monogramme) signe l'en-tête, les pages, et se gaufre sur la lettre de demande ;
+   le nom de la maison, composé en capitales espacées, signe l'en-tête, la page de garde, le menu et la lettre ;
    tout est composé sur un axe, à la française.
    Toute la page est écrite ici à partir de window.MAISON (écrit par _outils/generer.py).
    Script classique, sans module : la page s'ouvre aussi depuis le disque (file://).
@@ -101,14 +101,9 @@
     var l = mots.slice(0, 2).map(function (w) { return sansAccent(w.charAt(0)).toUpperCase(); });
     return l.join('');
   })();
-  function chiffre(cls, titre) {
-    var deux = INITIALES.length > 1;
-    return '<svg class="chiffre ' + (cls || '') + '" viewBox="0 0 120 150" role="img" aria-label="' + e(titre || ('Le chiffre de ' + NOM)) + '">' +
-      '<ellipse class="c-o" cx="60" cy="75" rx="55" ry="70" pathLength="1"/>' +
-      '<ellipse class="c-i" cx="60" cy="75" rx="49.5" ry="64" pathLength="1"/>' +
-      '<path class="c-l" d="M60 1.5l3.2 3.5-3.2 3.5-3.2-3.5zM60 141.5l3.2 3.5-3.2 3.5-3.2-3.5z"/>' +
-      '<text x="60" y="' + (deux ? 92 : 96) + '" text-anchor="middle" class="c-t' + (deux ? ' deux' : '') + '">' + e(INITIALES) + '</text></svg>';
-  }
+  /* le nom de la maison, composé en petites capitales espacées entre deux filets : la seule « marque » du site */
+  function nomType(cls) { return '<p class="nt ' + (cls || '') + '" aria-hidden="true"><span>' + e(GENERIQUE ? M.ville : NOM) + '</span></p>'; }
+  function chiffre() { return ''; }
 
   var MAINTENANT = new Date();
   var SALUT = 'Bonjour';
@@ -128,14 +123,20 @@
   var PH = M.ph || {};
   function pxs(liste, leg) { return (liste || []).map(function (k) { return px(k, leg); }).filter(Boolean); }
   var NP = PROPRES.length;
-  function propre(i) { return NP ? PROPRES[i % NP] : null; }
-  var COUV = NP ? PROPRES[M.couv || 0] || PROPRES[0] : px((PH.couv || [])[0]);
-  var AILES = NP >= 2 ? [PROPRES[(M.couv || 0) === 0 ? 1 : 0], PROPRES[(M.couv || 0) === 0 ? 2 % NP : (M.couv || 0)]] : NP === 1 ? [PROPRES[0], px((PH.aile || [])[1])] : pxs(PH.aile);
+  var ICOUV = NP ? Math.min(M.couv || 0, NP - 1) : 0;
+  /* n photos : celles du propriétaire d'abord (sauf celles déjà montrées sur la page), puis, s'il en manque, des photos d'illustration ; jamais deux fois la même */
+  function suite(n, exclure, secours) {
+    var vus = (exclure || []).filter(Boolean).map(function (p) { return p.s; }), out = [];
+    PROPRES.concat(secours || []).forEach(function (p) { if (p && out.length < n && vus.indexOf(p.s) < 0) { out.push(p); vus.push(p.s); } });
+    return out;
+  }
+  var COUV = NP ? PROPRES[ICOUV] : px((PH.couv || [])[0]);
   var ILLUS = NP < 3;
+  /* le portique (frontispice b) n'a pas de grande photo : ses deux ailes commencent par la photo de couverture */
+  var AILES = DISP === 'b' ? (NP ? [COUV].concat(suite(1, [COUV], pxs(PH.aile))) : pxs(PH.aile)) : suite(2, [COUV], pxs(PH.aile));
   var ALBUM = PROPRES.slice();
   if (ILLUS) ALBUM = ALBUM.concat(pxs([(PH.couv || [])[0]]).concat(pxs(PH.maison)));
-  var CHAMBRES_PH = NP >= 3 ? PROPRES.filter(function (p, i) { return i !== (M.couv || 0); }) : pxs(PH.chambres);
-  if (!CHAMBRES_PH.length) CHAMBRES_PH = PROPRES.slice();
+  function albumIndex(p) { for (var i = 0; i < ALBUM.length; i++) if (ALBUM[i].s === p.s) return i; return 0; }
   var PAYSAGE = pxs(PH.paysage, 'Les environs');
   var TABLE = px(PH.table);
   var DETAILS = pxs(PH.details);
@@ -155,7 +156,7 @@
     var leg = o.leg === false ? '' : (o.leg != null ? o.leg : (p.propre ? '' : p.leg));
     var illus = !p.propre && o.leg !== false;
     var cap = leg || illus ? '<figcaption>' + (leg ? '<span>' + e(leg) + '</span>' : '') + (illus ? '<i>photo d’illustration</i>' : '') + '</figcaption>' : '';
-    return '<figure class="ph rv ' + (o.c || '') + '"' + (o.st ? ' style="' + o.st + '"' : '') + (o.vis != null ? ' data-vis="' + o.vis + '" tabindex="0" role="button" aria-label="Agrandir la photo"' : '') + '>' +
+    return '<figure class="ph rv ' + (p.propre ? 'pr ' : 'il ') + (o.c || '') + '"' + (o.st ? ' style="' + o.st + '"' : '') + (o.vis != null ? ' data-vis="' + o.vis + '" tabindex="0" role="button" aria-label="Agrandir la photo"' : '') + '>' +
       '<div class="ph-c"><div class="ph-i' + (o.plx ? ' plx' : '') + '">' + img(p, o.tailles, o.alt) + '</div></div>' + cap + '</figure>';
   }
 
@@ -243,17 +244,23 @@
       '<div class="mot-grille">' + '<aside class="mot-bref"><p class="petite-rub">En bref</p>' + bref() + '</aside>' + corps + '</div>' +
       '</section>';
     /* la maison en images */
-    var deja = [COUV].concat(DISP === 'b' ? AILES : []).filter(Boolean).map(function (p) { return p.s; });
-    var g = ALBUM.filter(function (p) { return deja.indexOf(p.s) < 0; }).slice(0, 5);
-    if (g.length >= 3) {
+    var deja = DISP === 'b' ? AILES.slice() : [COUV];
+    var g = suite(NP >= 12 ? 9 : 5, deja, ILLUS ? pxs([(PH.couv || [])[0]]).concat(pxs(PH.maison)) : []);
+    var dejaInv = deja.concat(g.length >= 3 ? g : []);
+    if (g.length >= 6) {
+      h += '<section class="planches cadre">' +
+        '<header class="pl-tete">' + rub(NP ? 'La maison en images' : 'La maison, en images') + lien('chambres', 'Toutes les photos' + (NP > g.length + 2 ? ' (' + NP + ')' : '') + FLECHE, 'lien-fl') + '</header>' +
+        '<div class="al-grille pl-just">' + g.map(function (p) { var r = Math.max(.62, Math.min(1.7, ratio(p))); return fig(p, { c: 'al', vis: albumIndex(p), st: '--r:' + r.toFixed(3), tailles: '(max-width: 760px) 50vw, 33vw' }); }).join('') + '</div>' +
+        '</section>';
+    } else if (g.length >= 3) {
       h += '<section class="planches cadre">' +
         '<header class="pl-tete">' + rub(NP ? 'La maison en images' : 'La maison, en images') + lien('chambres', 'Toutes les photos' + FLECHE, 'lien-fl') + '</header>' +
-        '<div class="pl-grille pl-' + Math.min(g.length, 5) + '">' + g.map(function (p, i) { return fig(p, { c: 'pl pl-' + i, vis: i, tailles: i === 0 ? '(max-width: 760px) 100vw, 55vw' : '(max-width: 760px) 50vw, 25vw' }); }).join('') + '</div>' +
+        '<div class="pl-grille pl-' + Math.min(g.length, 5) + '">' + g.map(function (p, i) { return fig(p, { c: 'pl pl-' + i, vis: albumIndex(p), tailles: i === 0 ? '(max-width: 760px) 100vw, 55vw' : '(max-width: 760px) 50vw, 25vw' }); }).join('') + '</div>' +
         '</section>';
     }
     /* la citation, sur la page de garde */
     var cit = CITATION && CITATION !== titreMot ? CITATION : (CH ? 'Une chambre, un petit-déjeuner, et tout le temps qu’il faut.' : 'Une maison à soi, et le pays tout autour.');
-    h += '<section class="garde"><div class="cadre">' + chiffre('g-chiffre', 'Le chiffre de la maison') + '<p class="garde-txt rv-mots">' + mots(cit) + '</p>' +
+    h += '<section class="garde"><div class="cadre">' + nomType('g-nt rv') + '<p class="garde-txt rv-mots">' + mots(cit) + '</p>' +
       (CITATION && CITATION !== titreMot ? '<p class="garde-sig">' + e(NOM) + ', en quelques mots</p>' : '') + '</div></section>';
     /* votre séjour ici */
     h += '<section class="sejour cadre" id="sejour">' +
@@ -266,7 +273,7 @@
       '<div class="sj-d"><div class="programme" aria-live="polite"></div></div>' +
       '</section>';
     /* l'invitation */
-    h += '<section class="invite cadre">' + fig(JARDIN && !NP ? JARDIN : (propre(3) || FIN), { c: 'inv-ph', plx: true, tailles: '(max-width: 760px) 100vw, 50vw' }) +
+    h += '<section class="invite cadre">' + fig(suite(1, dejaInv, [JARDIN, FIN])[0], { c: 'inv-ph', plx: true, tailles: '(max-width: 760px) 100vw, 50vw' }) +
       '<div class="inv-txt">' + rub('Réserver en direct', true) + '<h2 class="rv-mots">' + mots(PRENOM ? PRENOM + ' vous attend.' : 'On vous attend.') + '</h2>' + filet() +
       '<p>Écrivez à la maison : vos dates, le nombre de voyageurs, un mot. La demande part de votre téléphone, par SMS ou par mail, et ' + e(HOTE) + ' ' + REPOND + ' pour confirmer. Aucune plateforme entre vous, aucun frais de réservation.</p>' +
       '<div class="actions">' + lien('reserver', 'Écrire à la maison' + FLECHE, 'bt plein') + (TEL ? '<a class="bt" href="tel:' + TEL + '">' + e(TELTXT) + '</a>' : '') + '</div></div>' +
@@ -281,12 +288,15 @@
   var PIECES = (function () {
     if (CH) {
       var noms = LOG.length ? LOG : Array.apply(null, { length: Math.min(Math.max(NCH, 2), 6) }).map(function (x, i) { return ORDRE[i] + ' chambre'; });
-      return noms.map(function (n, i) { return { nom: n, ph: CHAMBRES_PH[i % CHAMBRES_PH.length], meta: 'Chambre ' + NOMBRESM[i + 1] + ' sur ' + NOMBRESM[noms.length], demande: LOG.length ? n : 'Chambre ' + (i + 1) }; });
+      var phc = suite(noms.length, NP > 1 ? [COUV] : [], pxs(PH.chambres).concat(pxs(PH.pieces)));
+      return noms.map(function (n, i) { return { nom: n, ph: phc[i % phc.length], meta: 'Chambre ' + NOMBRESM[i + 1] + ' sur ' + NOMBRESM[noms.length], demande: LOG.length ? n : 'Chambre ' + (i + 1) }; });
     }
-    if (LOG.length > 1) return LOG.map(function (n, i) { return { nom: n, ph: CHAMBRES_PH[i % CHAMBRES_PH.length], meta: 'Logement ' + NOMBRESM[i + 1] + ' sur ' + NOMBRESM[LOG.length], demande: n }; });
+    var phl = suite(LOG.length, NP > 1 ? [COUV] : [], pxs(PH.chambres).concat(pxs(PH.pieces)));
+    if (LOG.length > 1) return LOG.map(function (n, i) { return { nom: n, ph: phl[i % phl.length], meta: 'Logement ' + NOMBRESM[i + 1] + ' sur ' + NOMBRESM[LOG.length], demande: n }; });
     var pp = pxs(PH.pieces);
-    var liste = [{ nom: 'Le séjour', ph: propre(0) || pp[0] }, { nom: 'La cuisine', ph: propre(1) || pp[1] }, { nom: NCH > 1 ? 'Les chambres' : 'La chambre', ph: propre(2) || pp[2] }];
-    if (a(/jardin|terrasse/i) || !EQ.length) liste.push({ nom: a(/terrasse/i) && !a(/jardin/i) ? 'La terrasse' : 'Le jardin', ph: propre(3) || pp[3] });
+    var php = suite(4, NP > 1 ? [COUV] : [], pp.concat(pxs(PH.chambres)));
+    var liste = [{ nom: 'Le séjour', ph: php[0] }, { nom: 'La cuisine', ph: php[1] }, { nom: NCH > 1 ? 'Les chambres' : 'La chambre', ph: php[2] }];
+    if (a(/jardin|terrasse/i) || !EQ.length) liste.push({ nom: a(/terrasse/i) && !a(/jardin/i) ? 'La terrasse' : 'Le jardin', ph: php[3] });
     return liste.map(function (x, i) { x.meta = 'Pièce ' + NOMBRESM[i + 1] + ' sur ' + NOMBRESM[liste.length]; x.demande = ''; return x; });
   })();
   function pageChambres() {
@@ -358,7 +368,7 @@
         '<dl>' + tarifs.map(function (t) { var v = M.prix && /nuit pour deux|^La nuit$/.test(t[0]); return '<div><dt>' + e(t[0]) + '<small>' + e(t[1]) + '</small></dt><dd' + (v ? '' : ' class="a-ecrire"') + '>' + (v ? euros(M.prix) : 'votre prix') + '</dd></div>'; }).join('') +
         '<div><dt>Taxe de séjour<small>par personne et par nuit</small></dt><dd>selon la commune</dd></div></dl>' +
         '<p class="petit">Le prix de ' + e(HOTE) + ', en direct : aucun frais de réservation ajouté.</p></div>' +
-      fig(propre(4) || TABLE, { c: 'ct-ph', plx: true, tailles: '(max-width: 760px) 100vw, 45vw' }) +
+      fig(NP > 1 ? PROPRES[NP - 1 === ICOUV ? NP - 2 : NP - 1] : TABLE, { c: 'ct-ph', plx: true, tailles: '(max-width: 760px) 100vw, 45vw' }) +
       '</section>';
     h += '<section class="heures cadre">' +
       '<div class="rv"><p class="petite-rub">Arrivée</p><p class="hr-grand a-ecrire">à partir de … h</p></div>' +
@@ -409,8 +419,7 @@
         '<p class="lt-a">' + e(PRENOM ? 'Bonjour ' + PRENOM + ',' : 'Bonjour,') + '</p>' +
         '<div class="lt-corps"></div>' +
         '<p class="lt-sig"></p>' +
-        '<div class="lt-sceau" aria-hidden="true">' + chiffre('gaufre', '') + '</div>' +
-      '</article>' +
+              '</article>' +
       '<div class="envoi">' + (MOBILE ? '<a class="bt plein env-sms" href="#">Envoyer par SMS' + FLECHE + '</a>' : '') + (MAIL ? '<a class="bt env-mail" href="#">Envoyer par mail</a>' : '') +
         (TEL ? '<a class="bt env-tel" href="tel:' + TEL + '">Appeler ' + e(TELTXT) + '</a>' : '') + '</div>' +
       '<p class="petit envoi-n">La lettre s’ouvre dans votre téléphone, vous l’envoyez vous-même. ' + e(HOTEC) + ' ' + REPOND + ' pour confirmer.</p></div>' +
@@ -493,7 +502,7 @@
     '<nav class="menu menu-d" aria-label="Menu principal, seconde partie">' + cote(['infos', 'reserver']) + '</nav>' +
     '<a class="tel-resa" href="#reserver" data-aller="reserver">Réserver</a>' +
   '</header>';
-  var menuTel = '<div id="menu-tel" class="menu-tel" hidden><nav aria-label="Menu">' + chiffre('mt-chiffre') +
+  var menuTel = '<div id="menu-tel" class="menu-tel" hidden><nav aria-label="Menu">' + nomType('mt-nt') +
     PAGES.map(function (p, i) { return '<a href="#' + p.id + '" data-aller="' + p.id + '" style="--i:' + i + '">' + e(p.nom) + '</a>'; }).join('') +
     (TEL ? '<a class="mt-tel" href="tel:' + TEL + '" style="--i:5">' + e(TELTXT) + '</a>' : '') + '</nav></div>';
   /* la serpente : le papier de soie du Bonjour et des changements de page */
