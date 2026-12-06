@@ -1,0 +1,56 @@
+{
+ "photo-1": {
+  "photographe": "Melike  B",
+  "page": "https://www.pexels.com/photo/a-bunch-of-flowers-in-buckets-27910543/",
+  "licence": "Licence Pexels",
+  "w": 1800,
+  "h": 1351,
+  "portrait": false,
+  "alt": "Colorful display of assorted flowers in a Zurich florist shop, showcasing diverse blooms and bouquets."
+ },
+ "photo-2": {
+  "photographe": "kaboompics",
+  "page": "https://www.pexels.com/photo/crop-florist-arranging-flowers-in-shop-4466544/",
+  "licence": "Licence Pexels",
+  "w": 1800,
+  "h": 2700,
+  "portrait": true,
+  "alt": "Crop unrecognizable florist composing chrysanthemum bouquet in workshop near messy table covered with cut leaves and floristry tools"
+ },
+ "photo-3": {
+  "photographe": "Melike  B",
+  "page": "https://www.pexels.com/photo/elegant-bridal-bouquet-with-pink-peonies-28460753/",
+  "licence": "Licence Pexels",
+  "w": 1800,
+  "h": 2700,
+  "portrait": true,
+  "alt": "Close-up of a beautiful bridal bouquet featuring pink peonies, perfect for weddings."
+ },
+ "photo-4": {
+  "photographe": "Matthias Briz",
+  "page": "https://www.pexels.com/photo/clay-pots-on-shelves-in-shop-14723067/",
+  "licence": "Licence Pexels",
+  "w": 1800,
+  "h": 1200,
+  "portrait": false,
+  "alt": "A beautifully arranged pottery shop interior featuring shelves of ceramics and vibrant indoor plants."
+ },
+ "photo-5": {
+  "photographe": "Hallie Le",
+  "page": "https://www.pexels.com/photo/charming-vietnamese-florist-shop-interior-view-38618585/",
+  "licence": "Licence Pexels",
+  "w": 1800,
+  "h": 1200,
+  "portrait": false,
+  "alt": "Interior of a cozy Vietnamese florist shop filled with various colorful flowers in vases, creating a warm atmosphere."
+ },
+ "photo-6": {
+  "photographe": "Mr.  Pugo",
+  "page": "https://www.pexels.com/photo/vibrant-bouquet-of-spring-flowers-35421156/",
+  "licence": "Licence Pexels",
+  "w": 1800,
+  "h": 2700,
+  "portrait": true,
+  "alt": "Colorful bouquet featuring daisies, asters, and daffodils with vivid yellow and purple hues."
+ }
+}
