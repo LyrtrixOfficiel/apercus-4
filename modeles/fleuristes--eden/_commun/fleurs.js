@@ -2,7 +2,9 @@
    Tout est dessiné en 2D (canvas), en aplats : aucune 3D, donc aucune déformation.
    Chaque tête de fleur est dessinée une fois puis réutilisée ; seules la tige et l'inclinaison changent à chaque image.
    Ajouts pour la série : bleuet et renoncule, germination du centre vers les bords (option germe), une seule boucle
-   partagée avec le défilement doux (FLORE.avant), et FLORE.reveiller() quand une page cachée devient visible. */
+   partagée avec le défilement doux (FLORE.avant), et FLORE.reveiller() quand une page cachée devient visible.
+   07/12 (l'ouverture) : options vitesse (la pousse va plus vite), ecart (px : les fleurs de gauche glissent à gauche, celles de
+   droite à droite, entières) et trainee (elles penchent vers le milieu pendant qu'elles s'écartent). */
 (function () {
   'use strict';
   var TAU = Math.PI * 2;
@@ -336,7 +338,7 @@
     var c = this.c, o = this.o, dpr = this.dpr, L = this.L, H = this.H, i, f;
     if (!L) return;
     if (!this.parti) { this.parti = true; this.t0 = t; }
-    var age = (t - this.t0) / 1000, calme = E.calme ? .6 : 1, lent = o.lent ? .5 : 1;
+    var age = (t - this.t0) / 1000 * (o.vitesse || 1), calme = E.calme ? .6 : 1, lent = o.lent ? .5 : 1;
     if (t - this.dernier > 2500) this.px = -9999; // le doigt est parti
     this.pvx *= Math.pow(.02, dt); this.souffle *= Math.pow(.05, dt);
     var R = L < 700 ? 96 : 130, tt = t / 1000;
@@ -354,6 +356,7 @@
       var gt = sortie(Math.min(1, f.g * 1.3)), gh = rebond((f.g - .4) / .6), Lg = f.Lg * gt;
       // vent, doigt, ressort
       var vent = (Math.sin(tt * .9 * f.vit * lent + f.ph + f.x * .004) * .055 + Math.sin(tt * .37 * lent + f.ph * 2) * .035) * calme + this.souffle;
+      var ox = 0; if (o.ecart) ox = f.xn < .5 ? -o.ecart : o.ecart; if (o.trainee) vent += (f.xn < .5 ? 1 : -1) * o.trainee;
       var hx = f.x + Math.sin(f.a + f.courbe * .3) * Lg, hy = f.y - Math.cos(f.a) * Lg, pous = 0;
       if (this.px > -9000) {
         var dx = hx - this.px, dy = hy - this.py, d = Math.sqrt(dx * dx + dy * dy);
@@ -370,7 +373,7 @@
       // tige
       var a = f.a, tx = f.x + Math.sin(a) * Lg + f.courbe * Lg * .12, ty = f.y - Math.cos(a) * Lg, qx = f.x + f.courbe * Lg * .3, qy = f.y - Lg * .56;
       var ep = Math.max(3.5, f.r * .2) * (.8 + f.z * .3), vt = f.cT;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.setTransform(dpr, 0, 0, dpr, ox * dpr, 0);
       c.strokeStyle = vt; c.lineWidth = ep; c.lineCap = 'round'; c.beginPath(); c.moveTo(f.x, f.y); c.quadraticCurveTo(qx, qy, tx, ty); c.stroke();
       // feuilles
       for (var j = 0; j < 2; j++) {
@@ -378,14 +381,14 @@
         var w = 1 - u, bx = w * w * f.x + 2 * w * u * qx + u * u * tx, by = w * w * f.y + 2 * w * u * qy + u * u * ty;
         var tg = Math.atan2(2 * w * (qy - f.y) + 2 * u * (ty - qy), 2 * w * (qx - f.x) + 2 * u * (tx - qx));
         var ang = tg + fe[1] * (.95 - Math.abs(f.v) * .02), ll = f.r * 1.5 * fe[2] * sortie((gt - u - .1) * 3), ca = Math.cos(ang) * ll * dpr, sa = Math.sin(ang) * ll * dpr;
-        c.setTransform(ca, sa, -sa * fe[1], ca * fe[1], bx * dpr, by * dpr);
+        c.setTransform(ca, sa, -sa * fe[1], ca * fe[1], (bx + ox) * dpr, by * dpr);
         c.fillStyle = f.cF[j]; c.fill(feuille);
       }
       // tête : tournée, jamais étirée
       if (gh > .01) {
         var sp = f.sp, face = ESP[f.esp].face, rot = face ? a * .55 + f.tourne * .08 - .04 + Math.sin(tt * .5 + f.ph) * .05 * calme : a * 1.15 + f.courbe * .25;
         var co = Math.cos(rot) * gh * dpr, si = Math.sin(rot) * gh * dpr;
-        c.setTransform(co, si, -si, co, tx * dpr, ty * dpr); c.drawImage(sp.cv, -sp.ax, -sp.ay, sp.w, sp.h);
+        c.setTransform(co, si, -si, co, (tx + ox) * dpr, ty * dpr); c.drawImage(sp.cv, -sp.ax, -sp.ay, sp.w, sp.h);
       }
       f.tx = tx; f.ty = ty;
     }

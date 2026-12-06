@@ -76,23 +76,16 @@ h1 em,h2 em,.adr em{font-family:var(--acc);font-style:var(--acc-style);font-weig
 .puces button i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(61,15,36,.2)}
 .puces button i.multi{background:conic-gradient(#f9c842 0 33%,#7cb342 0 66%,#f2669c 0)}
 
-/* ---------- le volet Bonjour ---------- */
-.bonjour{display:none}
-.bonjour-actif .bonjour{display:block;position:fixed;inset:0;z-index:90;background:var(--heros);color:var(--heros-encre);transition:transform 1s cubic-bezier(.7,0,.2,1);will-change:transform}
-.bonjour.fini{display:none !important}
-.bj-jardin{position:absolute;left:0;right:0;bottom:0;width:100%;height:62%;pointer-events:none}
-.bj-mots{position:absolute;inset:0 0 30% 0;display:flex;flex-direction:column;justify-content:center;padding:0 7vw}
-.bj1,.bj2{font:var(--t-poids) clamp(64px,17vw,190px)/.9 var(--titre);letter-spacing:var(--t-esp);opacity:0;filter:blur(18px);transform:translateY(.12em)}
-.bj2{font-family:var(--acc);font-style:var(--acc-style);font-weight:var(--acc-poids);color:var(--accent);padding-left:.4em}
-.bj3{font:600 clamp(18px,2.4vw,26px)/1.3 var(--texte);margin-top:22px;opacity:0;transform:translateY(14px)}
-.bj3 b{font-weight:800}
-.bonjour.joue .bj1{animation:net 1.1s .05s cubic-bezier(.2,.7,.2,1) forwards}
-.bonjour.joue .bj2{animation:net 1.1s .45s cubic-bezier(.2,.7,.2,1) forwards}
-.bonjour.joue .bj3{animation:arrive .7s 1.05s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes arrive{to{opacity:1;transform:none}}
-@keyframes net{to{opacity:1;filter:blur(0);transform:none}}
-.bonjour.part{transform:translateY(-106%)}
-.bonjour::after{content:"";position:absolute;left:0;right:0;top:100%;height:34px;background:radial-gradient(circle at 50% 0,var(--heros) 0 68%,transparent 70%) 0 0/68px 34px repeat-x}
+/* ---------- l'ouverture (07/12, remplace le volet Bonjour) : un pré qui fleurit, puis s'écarte comme un rideau ---------- */
+.ouv{display:none}
+.ouverture .ouv{display:block;position:fixed;inset:0;z-index:90;pointer-events:none}
+.ouv-g,.ouv-d{position:absolute;top:0;bottom:0;width:50.5%;background:var(--heros);will-change:transform}
+.ouv-g{left:0}
+.ouv-d{right:0}
+.ouv-g::after,.ouv-d::before{content:"";position:absolute;top:0;bottom:0;width:17px;background:radial-gradient(circle at 0 50%,var(--heros) 0 68%,transparent 70%) 0 0/17px 34px repeat-y}
+.ouv-g::after{left:100%}
+.ouv-d::before{right:100%;transform:scaleX(-1)}
+.ouv-jardin{position:absolute;left:0;bottom:0;width:100%;height:76%}
 
 /* ---------- la ligne pour le prospect ---------- */
 .apercu{font:600 12.5px/1.35 var(--texte);text-align:center;padding:0 16px}
@@ -174,7 +167,7 @@ h1 em,h2 em,.adr em{font-family:var(--acc);font-style:var(--acc-style);font-weig
 .geste{margin-top:18px;font-weight:700;font-size:15.5px;opacity:.88;animation:monte .7s 1.5s cubic-bezier(.2,.8,.2,1) backwards;max-width:21em;transition:opacity .5s}
 .geste.fait{opacity:.5}
 @keyframes monte{from{opacity:0;transform:translateY(22px)}}
-.bonjour-actif:not(.entre) .nom .le,.bonjour-actif:not(.entre) .sous,.bonjour-actif:not(.entre) .lieu,.bonjour-actif:not(.entre) .heros .actions,.bonjour-actif:not(.entre) .geste{animation-play-state:paused}
+.ouverture:not(.entre) .nom .le,.ouverture:not(.entre) .sous,.ouverture:not(.entre) .lieu,.ouverture:not(.entre) .heros .actions,.ouverture:not(.entre) .geste{animation-play-state:paused}
 .heros .bt:not(.plein){background:var(--creme);color:var(--vin)}
 /* disposition b : au centre, une prairie en bas */
 .disp-b .heros-l{align-items:center;text-align:center}

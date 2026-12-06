@@ -3,7 +3,7 @@
    Ce qui bouge : la fleur qui s’ouvre (anneaux d’une même photo qui tournent jusqu’à se rejoindre), le pétale qui tombe,
    le papier qui s’enroule (passage d’une page à l’autre, emballage du bouquet), les photos dévoilées par des masques.
    Un seul moment interactif : composer son bouquet, qui devient la demande envoyée par SMS ou mail depuis le téléphone du
-   visiteur. Ne lit jamais prefers-reduced-motion : ?calme=1 adoucit, ?sansbonjour saute le volet d’accueil.
+   visiteur. Ne lit jamais prefers-reduced-motion : ?calme=1 adoucit, ?sansbonjour saute l’ouverture.
    Essais : ?palette=lin|craie|poudre|kraft|nuit|encre  ?polices=didone|instrument|grotesque|livre  ?dispo=a|b|c  ?date=2027-05-01 */
 (function () {
   'use strict';
@@ -402,10 +402,11 @@
   /* ================= le squelette ================= */
   var navHtml = PAGES.slice(1).filter(function (p) { return p.id !== 'commander'; }).map(function (p) { return '<a href="#' + p.id + '" data-lien="' + p.id + '">' + e(p.nom) + '</a>'; }).join('');
   var plus = ['Abonnement de fleurs', 'Ateliers de composition', 'Fleurs séchées', 'Fleurs pour les entreprises', 'Le journal de la saison', 'Vos créations en photos'];
-  var bonjour = '<div class="bonjour" id="bonjour" aria-hidden="true"><div class="bj-l">' + eclo(4, 'bj-eclo') + '<div><h1 class="t lettres">' +
-    (qui ? 'Bonjour <em class="mot">' + e(qui) + ',</em>' : 'Bonjour,') + '</h1><p>voici le site de <b>' + e(nom) + '</b>, fleuriste ' + e(aVille) + '.</p></div></div></div>';
+  // l’ouverture (07/12, remplace le volet Bonjour) : le papier de l’atelier fermé, une fleur qui s’assemble, le nom en italique
+  var ouvHtml = '<div class="ouv" id="ouv" aria-hidden="true"><i class="pan g papier-t"></i><i class="pan d papier-t"></i>' +
+    '<p class="ouv-nom">' + e(nom) + '</p><div class="ouv-fl"><div class="eclo"><i></i><i></i><i></i><i></i><i></i></div></div></div>';
   document.body.innerHTML = fr(
-    bonjour +
+    ouvHtml +
     '<p class="apercu haut"><span>Aperçu préparé pour ' + e(nom) + '. Textes, photos, couleurs, pages&nbsp;: tout se modifie selon vos goûts.</span>' + KZ + '</p>' +
     '<header class="tete" id="tete"><div class="l tete-l"><a class="marque" href="#accueil">' + MOTS_NOM.map(function (m) { return '<span class="mot">' + e(m) + '</span>'; }).join(' ') + '<small>Fleuriste' + (ville ? ' ' + e(aVille) : '') + '</small></a>' +
       '<nav class="nav" aria-label="Pages">' + navHtml + '</nav><a class="btn petit" href="#commander">Commander</a><button class="burger" id="burger" type="button" aria-controls="menu" aria-expanded="false">Menu</button></div></header>' +
@@ -531,7 +532,7 @@
   }, { rootMargin: '0px 0px -6% 0px', threshold: .08 }) : null;
   function observer(page) {
     $$('.rv, .ap, .lettres, .eclo', page).forEach(function (el) {
-      if (el === hNom || el.closest('.bonjour')) return;
+      if (el === hNom || el.closest('.ouv')) return;
       if (calme || !vigie) { el.classList.add(el.classList.contains('eclo') ? 'ouverte' : 'vu'); return; }
       var cible = el.classList.contains('rv') ? el.parentNode : el;
       if (!cible._cibles) cible._cibles = []; if (cible._cibles.indexOf(el) < 0) cible._cibles.push(el);
@@ -720,16 +721,119 @@
   var minuteur;
   window.addEventListener('resize', function () { clearTimeout(minuteur); minuteur = setTimeout(function () { ajusterNom(); mesurerFlottants(); if (lenis) lenis.resize(); }, 150); });
 
-  var bj = $('#bonjour');
-  if (H.classList.contains('bonjour-actif') && !calme) {
-    var bjE = $('.eclo', bj), bjT = $('h1', bj);
-    requestAnimationFrame(function () { requestAnimationFrame(function () { bj.classList.add('go'); bjE.classList.add('ouverte'); bjT.classList.add('vu'); }); });
+  /* ================= l’ouverture (07/12 : remplace le volet Bonjour) =================
+     Le chargement : le papier de l’atelier (les deux pans des passages de page) est fermé ; au milieu, la photo de l’accueil
+     s’assemble en cinq anneaux qui tournent et se remettent en place (le geste de « la fleur qui s’ouvre »), le nom en
+     italique dessous. Quand les polices et cette photo sont prêtes (1 s au moins, 2,5 s au plus), le papier s’enroule vers
+     le haut comme dans les passages de page, et la fleur, devenue une seule photo, se pose exactement à sa place dans
+     l’accueil (cercle de la disposition b, arche des dispositions a et c) : c’est la même photo, rien ne saute. Si sa
+     place est hors de l’écran (téléphone), elle monte avec le papier. ?ouverture=x fige l’image (0 à 1 : le chargement ;
+     1 à 2 : la transition), pour les captures. */
+  var ouvEl = $('#ouv');
+  if (H.classList.contains('bonjour-actif')) { H.classList.remove('bonjour-actif'); H.classList.add('ouverture'); } // pages générées avant le 07/12
+  var cible = courante === 'accueil' ? $(DISPO === 'b' ? '#heros .h-eclo' : DISPO === 'c' ? '#heros .h-photos .arche' : '#heros .ph1') : null;
+  var cibleImg = cible && $('img', cible);
+  if (H.classList.contains('ouverture') && !calme && ouvEl && cibleImg) ouvrir();
+  else { H.classList.remove('ouverture'); if (ouvEl) ouvEl.parentNode.removeChild(ouvEl); setTimeout(entreeHeros, 120); }
+
+  function attendre(imgs, max) {
+    var l = [document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : Promise.resolve()];
+    imgs.forEach(function (im) {
+      try { im.loading = 'eager'; } catch (x) {}
+      l.push(im.decode ? im.decode().catch(function () {}) : new Promise(function (ok) { if (im.complete) ok(); else { im.onload = im.onerror = ok; } }));
+    });
+    return Promise.race([Promise.all(l), new Promise(function (ok) { setTimeout(ok, max); })]);
+  }
+  function ouvrir() {
+    var T_MIN = 1000, T_MAX = 2500, T_TR = 1000;
+    var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
-    setTimeout(function () { bj.classList.add('part'); setTimeout(entreeHeros, 350); }, 2100);
-    setTimeout(function () { H.classList.remove('bonjour-actif'); bj.remove(); if (lenis) lenis.start(); }, 3300);
-  } else {
-    H.classList.remove('bonjour-actif');
-    if (bj) bj.remove();
-    setTimeout(entreeHeros, 120);
+    var heros = $('#heros'), pg = $('.pan.g', ouvEl), pd = $('.pan.d', ouvEl), nomEl = $('.ouv-nom', ouvEl), vol = $('.ouv-fl', ouvEl), ec = $('.eclo', vol);
+    var anneaux = $$('i', ec);
+    // la photo de l’accueil dans les anneaux (même fichier, même cadrage)
+    var src = cibleImg.currentSrc || cibleImg.getAttribute('src'), pos = getComputedStyle(cibleImg).objectPosition;
+    anneaux.forEach(function (a) { var im = document.createElement('img'); im.alt = ''; im.src = src; im.style.objectPosition = pos; a.appendChild(im); });
+    var une = document.createElement('img'); une.alt = ''; une.src = src; une.className = 'ouv-une'; une.style.objectPosition = pos; vol.appendChild(une);
+    // les apparitions de l’accueil attendent que le papier se lève
+    if (vigie) $$('.rv, .ap, .eclo', heros).forEach(function (el) { vigie.unobserve(el.classList.contains('rv') ? el.parentNode : el); });
+    // la place d’arrivée prend tout de suite son état final (sans transition), cachée jusqu’à ce que la fleur s’y pose
+    var trans = [cible].concat($$('i, img', cible));
+    trans.forEach(function (x) { x.style.transition = 'none'; });
+    cible.classList.add(DISPO === 'b' ? 'ouverte' : 'vu'); cible.classList.add('ouv-cible');
+    var R0 = [-18, 34, -52, 70, -90], S0 = [1.28, 1.42, 1.6, 1.85, 2.2];
+    function e3(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function e4(t) { return t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; }
+    function sortie(t) { return 1 - Math.pow(1 - t, 3); }
+    var D, C, cercle;
+    function mesurer() {
+      var vw = innerWidth, vh = innerHeight, S = Math.round(Math.min(vh * .46, vw * .62, 440));
+      D = { x: (vw - S) / 2, y: vh * .45 - S / 2, w: S, h: S, r: [S / 2, S / 2, S / 2, S / 2] };
+      nomEl.style.top = (D.y + S + Math.min(34, vh * .04)) + 'px';
+      var r = cible.getBoundingClientRect(), arche = DISPO !== 'b';
+      cercle = r.width > 0 && r.top < vh - 80 && r.bottom > 80;
+      C = { x: r.left, y: r.top, w: r.width, h: r.height, r: arche ? [r.width / 2, r.width / 2, 0, 0] : [r.width / 2, r.width / 2, r.width / 2, r.width / 2] };
+    }
+    function boite(b) {
+      vol.style.left = b.x.toFixed(1) + 'px'; vol.style.top = b.y.toFixed(1) + 'px'; vol.style.width = b.w.toFixed(1) + 'px'; vol.style.height = b.h.toFixed(1) + 'px';
+      vol.style.borderRadius = b.r.map(function (v) { return v.toFixed(1) + 'px'; }).join(' ');
+    }
+    function pan(el, e, cote) {
+      el.style.transform = 'translate(' + (cote * 30 * e).toFixed(2) + '%,' + (-118 * e).toFixed(2) + '%) rotate(' + (cote * 14 * e).toFixed(2) + 'deg)';
+    }
+    // l’image de l’ouverture : t en ms pendant le chargement (k null), puis k de 0 à 1 pendant la transition
+    function dessiner(t, k) {
+      var p = borne(t / T_MIN, 0, 1), apparait = sortie(borne(t / 380, 0, 1));
+      if (k == null) {
+        boite(D); vol.style.opacity = apparait; vol.style.transform = 'scale(' + (.9 + .1 * apparait).toFixed(4) + ')';
+        anneaux.forEach(function (a, i) {
+          var u = e3(borne((p - i * .05) / .8, 0, 1));
+          a.style.transform = 'rotate(' + (R0[i] * (1 - u)).toFixed(2) + 'deg) scale(' + (1 + (S0[i] - 1) * (1 - u)).toFixed(4) + ')';
+        });
+        nomEl.style.opacity = sortie(borne((t - 250) / 600, 0, 1)); nomEl.style.transform = 'translateY(' + (12 * (1 - sortie(borne((t - 250) / 700, 0, 1)))).toFixed(1) + 'px)';
+        pan(pg, 0, -1); pan(pd, 0, 1);
+        return;
+      }
+      // la fleur assemblée devient une seule photo, qui se pose à sa place (ou monte avec le papier)
+      ec.style.display = 'none'; une.style.display = 'block'; vol.style.transform = '';
+      var u = e4(borne(k / .92, 0, 1));
+      if (cercle) {
+        boite({ x: D.x + (C.x - D.x) * u, y: D.y + (C.y - D.y) * u, w: D.w + (C.w - D.w) * u, h: D.h + (C.h - D.h) * u, r: D.r.map(function (v, i) { return v + (C.r[i] - v) * u; }) });
+        vol.style.opacity = 1; vol.style.boxShadow = '0 24px 60px rgba(40,28,16,' + (.22 * (1 - u)).toFixed(3) + ')';
+      } else {
+        boite(D); vol.style.transform = 'translateY(' + (-innerHeight * .7 * u).toFixed(1) + 'px)'; vol.style.opacity = (1 - u).toFixed(3);
+      }
+      nomEl.style.opacity = (1 - sortie(borne(k / .25, 0, 1))).toFixed(3); nomEl.style.transform = 'translateY(' + (-30 * e3(borne(k / .4, 0, 1))).toFixed(1) + 'px)';
+      pan(pg, e4(borne(k * T_TR / 900, 0, 1)), -1); pan(pd, e4(borne((k * T_TR - 60) / 900, 0, 1)), 1);
+    }
+    var revele = false;
+    function reveler() {
+      if (revele) return; revele = true;
+      entreeHeros(); observer(heros);
+    }
+    function finir() {
+      cible.classList.remove('ouv-cible');
+      H.classList.remove('ouverture'); ouvEl.parentNode.removeChild(ouvEl);
+      if (lenis) lenis.start();
+      requestAnimationFrame(function () { requestAnimationFrame(function () { trans.forEach(function (x) { x.style.transition = ''; }); }); });
+    }
+    mesurer(); dessiner(0, null);
+    if (fige != null) {
+      attendre([cibleImg, une], T_MAX).then(function () {
+        mesurer();
+        if (fige <= 1) dessiner(fige * T_MIN, null);
+        else { reveler(); dessiner(T_MIN, Math.min(1, fige - 1)); }
+      });
+      return;
+    }
+    var t0 = performance.now(), pret = false, tOuv = null;
+    attendre([cibleImg, une], T_MAX).then(function () { pret = true; });
+    requestAnimationFrame(function image(now) {
+      var t = now - t0;
+      if (tOuv == null && ((pret && t >= T_MIN) || t >= T_MAX)) { tOuv = now; mesurer(); window.OUVERTURE = { debut: now }; }
+      var k = tOuv == null ? null : borne((now - tOuv) / T_TR, 0, 1);
+      if (k != null && k > .22) reveler();
+      dessiner(tOuv == null ? t : T_MIN, k);
+      if (k === 1) finir(); else requestAnimationFrame(image);
+    });
   }
 })();

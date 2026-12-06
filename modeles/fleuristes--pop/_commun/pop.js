@@ -6,7 +6,8 @@
    défile ; chaque page fait entrer les siennes ; le passage d’une page à l’autre pose une grande fleur sur un aplat.
    Un seul moment interactif : poser ses fleurs une à une sur la table (page Commander) ; le bouquet devient la demande
    envoyée par SMS ou par mail depuis le téléphone du visiteur. Ne lit jamais prefers-reduced-motion : ?calme=1 adoucit,
-   ?sansbonjour saute le volet d’accueil.
+   ?sansbonjour saute l’ouverture (le chargement : les fleurs de l’affiche composent un bouquet, puis vont se poser à leur
+   place). ?ouverture=0.4 fige l’ouverture à 40 % du chargement (1.5 : à la moitié de la transition), pour les captures.
    Essais : ?palette=coquelicot|pomme|mimosa|orange|creme|fuchsia  ?polices=archivo|anton|bricolage  ?dispo=a|b|c  ?date=2027-05-01 */
 (function () {
   'use strict';
@@ -461,10 +462,8 @@
   /* ================= le squelette ================= */
   var navHtml = PAGES.slice(1).filter(function (p) { return p.id !== 'commander'; }).map(function (p) { return '<a href="#' + p.id + '" data-lien="' + p.id + '">' + e(p.nom) + '</a>'; }).join('');
   var plus = ['Abonnement de fleurs', 'Ateliers de composition', 'Fleurs séchées', 'Événements', 'Le journal de la saison', 'Vos créations en photos'];
-  var BJ_PL = [{ g: 'tete', x: 16, y: 26, w: 15, r: -12, xm: 18, ym: 15, wm: 34 }, { g: 'tige', x: 86, y: 108, w: 14, r: -14, de: 'd', xm: 84, ym: 108, wm: 30 }, { g: 'feuille', x: 10, y: 108, w: 22, r: 26, de: 'g', xm: 10, ym: 108, wm: 44 },
-    { g: 'tete', x: 84, y: 24, w: 13, r: 10, de: 'd', xm: 82, ym: 18, wm: 30 }, { g: 'tete', x: 28, y: 86, w: 12, r: 6, xm: 30, ym: 84, wm: 28 }, { g: 'tete', x: 70, y: 84, w: 12, r: -8, xm: 66, ym: 86, wm: 28 }];
-  var bonjour = '<div class="bonjour" id="bonjour" aria-hidden="true">' + bouquet(BJ_PL, 'bj-fl', { tot: true }) +
-    '<div class="bj-t"><p class="bj-b">Bonjour' + (qui ? ' <span>' + e(qui) + '</span>,' : ',') + '</p><p class="bj-s">voici le site de <b>' + e(nom) + '</b></p></div></div>';
+  // 07/12 : l’ouverture (le chargement) ; les fleurs qu’elle compose sont celles de l’affiche, déplacées le temps du chargement
+  var ouvHtml = '<div class="ouv" id="ouv" aria-hidden="true"><div class="ouv-fond"><i class="ouv-droite"></i></div><i class="ouv-disque"></i><div class="ouv-clip"></div></div>';
   var bandeau = '<div class="prospect"><p>Aperçu préparé pour <b>' + e(nom) + '</b>. Textes, photos, couleurs, pages&nbsp;: tout se modifie selon vos goûts.</p>' + KZ + '</div>';
   var voile = '<div class="voile" id="voile" aria-hidden="true"><div class="v-fl"></div><p class="v-nom"><small></small><b></b></p></div>';
   var pied =
@@ -483,7 +482,7 @@
       '<div class="prospect bas"><p>Cette maquette vous plaît&nbsp;? Répondez simplement au message.</p>' + KZ + '</div></footer>';
 
   document.body.insertAdjacentHTML('afterbegin',
-    bonjour + voile + bandeau +
+    ouvHtml + voile + bandeau +
     '<header class="tete" id="tete"><div class="tete-l"><a class="marque" href="#accueil">' + e(nom) + '<small>Fleuriste' + (ville ? ' ' + e(aVille) : '') + '</small></a>' +
       '<nav class="nav" aria-label="Les pages">' + navHtml + '</nav><a class="btn petit" href="#commander" data-lien="commander">Commander</a>' +
       '<button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i></button></div></header>' +
@@ -567,7 +566,7 @@
   }, { rootMargin: '0px 0px -8% 0px', threshold: .06 }) : null;
   function observer(page) {
     $$('.rv, .ap, .lettres, .bq', page).forEach(function (el) {
-      if (el === hNom || el.closest('.bonjour') || el.closest('.grandit') || el.id === 'tBq' || el.closest('.heros')) return;
+      if (el === hNom || el.closest('.ouv') || el.closest('.grandit') || el.id === 'tBq' || el.closest('.heros')) return;
       if (calme || !vigie) { el.classList.add('vu'); return; }
       var cible = el.classList.contains('rv') ? el.parentNode : el;
       if (!cible._cibles) cible._cibles = []; if (cible._cibles.indexOf(el) < 0) cible._cibles.push(el);
@@ -853,15 +852,135 @@
   var minuteur;
   window.addEventListener('resize', function () { clearTimeout(minuteur); minuteur = setTimeout(function () { cache = {}; nomCle = ''; ajusterNom(); mesurerGrandit(); if (lenis) lenis.resize(); }, 150); });
 
-  var bj = $('#bonjour');
-  if (H.classList.contains('bonjour-actif') && !calme) {
+  /* ================= l’ouverture (07/12 : remplace le volet Bonjour) =================
+     Le chargement : sur l’aplat de l’affiche, les fleurs de l’affiche arrivent une à une (feuillages, tiges, puis têtes)
+     et composent un bouquet sur un disque de couleur. Quand les polices et les fleurs sont prêtes (0,8 s au moins,
+     2,5 s au plus), le disque se referme, le bouquet s’ouvre et chaque fleur file se poser à sa place sur l’affiche,
+     pendant que le nom monte lettre à lettre : le bouquet devient l’accueil, sans écran intermédiaire.
+     Les fleurs sont celles de l’accueil elles-mêmes (le bloc .bq est posé dans l’ouverture le temps du chargement, puis
+     remis à sa place) : à la fin, rien ne saute. Tout est calculé image par image à partir du temps (?ouverture=x le fige). */
+  if (H.classList.contains('bonjour-actif')) { H.classList.remove('bonjour-actif'); H.classList.add('ouverture'); } // pages générées avant le 07/12
+  var ouvEl = $('#ouv'), bqH = $('#heros .bq');
+  // (si l’on arrive directement sur une autre page que l’accueil, pas d’ouverture : la page s’affiche telle quelle)
+  if (H.classList.contains('ouverture') && !calme && ouvEl && bqH && bqH.offsetParent) ouvrir();
+  else { H.classList.remove('ouverture'); if (ouvEl) ouvEl.remove(); setTimeout(entreeHeros, 100); }
+
+  function attendre(imgs, max) {
+    var l = [document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : Promise.resolve()];
+    imgs.forEach(function (im) {
+      if (!im) return;
+      try { im.loading = 'eager'; } catch (x) {}
+      l.push(im.decode ? im.decode().catch(function () {}) : new Promise(function (ok) { if (im.complete) ok(); else { im.onload = im.onerror = ok; } }));
+    });
+    return Promise.race([Promise.all(l), new Promise(function (ok) { setTimeout(ok, max); })]);
+  }
+  function ouvrir() {
+    var T_MIN = 1050, T_MAX = 2500, T_TR = 850, PAS = 55, VOL = 520;
+    var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
-    requestAnimationFrame(function () { requestAnimationFrame(function () { bj.classList.add('go'); $('.bq', bj).classList.add('vu'); }); });
-    setTimeout(function () { bj.classList.add('part'); setTimeout(entreeHeros, 250); }, 2200);
-    setTimeout(function () { H.classList.remove('bonjour-actif'); bj.remove(); if (lenis) lenis.start(); }, 3200);
-  } else {
-    H.classList.remove('bonjour-actif');
-    if (bj) bj.remove();
-    setTimeout(entreeHeros, 100);
+    var heros = $('#heros'), clip = $('.ouv-clip', ouvEl), fond = $('.ouv-fond', ouvEl), droite = $('.ouv-droite', ouvEl), disque = $('.ouv-disque', ouvEl);
+    // une place fantôme garde la forme du bloc de fleurs dans l’affiche (on y mesure où chaque fleur doit finir)
+    var fant = document.createElement('div');
+    fant.className = bqH.className; fant.setAttribute('aria-hidden', 'true'); fant.style.visibility = 'hidden';
+    bqH.parentNode.insertBefore(fant, bqH);
+    clip.appendChild(bqH);
+    var fls = $$('.fl', bqH), pl = HERO_PL[DISPO] || [];
+    // le bouquet du chargement (en % d’un carré) : feuillages en éventail, tiges, têtes ; la première place de chaque genre est la plus centrale
+    var BQ = { feuille: [{ x: 43, y: 98, h: 70, r: -42 }, { x: 57, y: 98, h: 66, r: 40 }],
+      tige: [{ x: 50, y: 99, h: 86, r: -1 }, { x: 46, y: 99, h: 78, r: -18 }, { x: 54, y: 99, h: 78, r: 16 }],
+      tete: [{ x: 50, y: 58, w: 38, r: 3 }, { x: 28, y: 48, w: 31, r: -13 }, { x: 72, y: 46, w: 31, r: 12 }, { x: 50, y: 31, w: 29, r: -3 }, { x: 34, y: 70, w: 26, r: 8 }, { x: 66, y: 70, w: 26, r: -8 }] };
+    var ORD = { feuille: 0, tige: 1, tete: 2 }, cpt = {};
+    var FL = fls.map(function (fl, i) {
+      var g = fl.getAttribute('data-g'); if (!BQ[g]) g = (pl[i] && pl[i].g) || 'tete'; if (!BQ[g]) g = 'tete';
+      var p = BQ[g][(cpt[g] = (cpt[g] || 0) + 1) - 1] || BQ.tete[0];
+      var st = fl.style;
+      return { fl: fl, fe: fl.firstChild, g: g, p: p, z0: st.zIndex, px: parseFloat(st.getPropertyValue('--px')) / 100, py: parseFloat(st.getPropertyValue('--py')) / 100,
+        r: parseFloat(st.getPropertyValue('--r')) || 0, rr: parseFloat(st.getPropertyValue('--rr')) || 1 };
+    });
+    // l’ordre d’arrivée : feuillages, puis tiges, puis têtes (de l’arrière vers l’avant)
+    FL.slice().sort(function (a, b) { return ORD[a.g] - ORD[b.g] || a.p.y - b.p.y; }).forEach(function (f, j) { f.j = j; });
+    FL.forEach(function (f) { f.fl.style.zIndex = f.g === 'feuille' ? 1 : f.g === 'tige' ? 2 : 3 + Math.round(f.p.y / 10); });
+    // le bouquet : au milieu de l’écran (l’aplat le couvre en entier), calculé une fois (il ne bouge plus ensuite)
+    var G = (function () {
+      var vw = innerWidth, vh = innerHeight;
+      var S = Math.min(vh * .72, vw * .84, 760), cx = vw / 2, cy = vh * .5, d = S * .92;
+      disque.style.cssText = 'left:' + (cx - d / 2) + 'px;top:' + (cy - S * .1 - d / 2) + 'px;width:' + d + 'px;height:' + d + 'px';
+      return { S: S, bx: cx - S / 2, by: cy - S * .58 };
+    })();
+    // où chaque fleur finit (mesuré dans la place fantôme), refait quand les polices sont là et au moment d’ouvrir
+    function mesurer() {
+      var hr = heros.getBoundingClientRect(), fr = fant.getBoundingClientRect(), vw = innerWidth, vh = innerHeight, S = G.S, bx = G.bx, by = G.by;
+      G.ins = [Math.max(0, hr.top), Math.max(0, vw - hr.right), Math.max(0, vh - hr.bottom), Math.max(0, hr.left)];
+      bqH.style.cssText = 'left:' + fr.left + 'px;top:' + fr.top + 'px;width:' + fr.width + 'px;height:' + fr.height + 'px;right:auto;bottom:auto;transform:none;margin:0';
+      var dr = $('.h-droite', heros);
+      if (dr) { var d = dr.getBoundingClientRect(); droite.style.cssText = 'display:block;left:' + d.left + 'px;top:' + d.top + 'px;width:' + d.width + 'px;height:' + d.height + 'px'; }
+      FL.forEach(function (f) {
+        var r = f.fl.getBoundingClientRect();
+        var hx = r.left + f.px * r.width, hy = r.top + f.py * r.height, W = Math.max(1, r.width);
+        var Wb = f.p.w ? f.p.w / 100 * S : f.p.h / 100 * S * f.rr;
+        var gx = bx + f.p.x / 100 * S, gy = by + f.p.y / 100 * S;
+        f.b = { x: gx - hx, y: gy - hy, a: f.p.r - f.r, k: Wb / W };
+        // d’où elle arrive : les têtes par les côtés ou par le haut, les tiges et les feuillages par le bas
+        var cote = f.p.x < 47 ? -1 : f.p.x > 53 ? 1 : 0;
+        f.o = f.g === 'tete' ? (cote ? { x: cote * vw * .62, y: -vh * .12, a: cote * 50 } : { x: vw * .06, y: -vh * .78, a: -30 })
+          : { x: (cote || (f.j % 2 ? 1 : -1)) * vw * .1, y: vh * .82, a: (cote || 1) * 34 };
+      });
+    }
+    function ease3(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function sortie(t) { return 1 - Math.pow(1 - t, 3); }
+    function ressort(t) { var c = 1.25; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
+    function poser(f, tx, ty, a, k, op) {
+      f.fe.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) rotate(' + a.toFixed(2) + 'deg) scale(' + k.toFixed(4) + ')';
+      f.fe.style.opacity = op;
+    }
+    // l’image de l’ouverture à l’instant t (ms depuis le début) ; k = avancée de la transition (null pendant le chargement)
+    function dessiner(t, k) {
+      var dq = borne(t / 480, 0, 1);
+      var sDq = k == null ? ressort(dq) : ressort(dq) * (1 - ease3(borne(k / .42, 0, 1)));
+      disque.style.transform = 'scale(' + Math.max(0, sDq).toFixed(4) + ')';
+      fond.style.opacity = k == null ? 1 : (1 - ease3(borne((k - .12) / .4, 0, 1))).toFixed(3);
+      // pendant la transition, la scène se resserre sur l’affiche : ce qui dépasse glisse sous la tête du site
+      var c = k == null ? 0 : ease3(borne(k / .9, 0, 1));
+      clip.style.clipPath = c ? 'inset(' + G.ins.map(function (v) { return (v * c).toFixed(1) + 'px'; }).join(' ') + ')' : '';
+      FL.forEach(function (f) {
+        var u = borne((t - 70 - f.j * PAS) / VOL, 0, 1), e = f.g === 'tete' ? ressort(u) : sortie(u);
+        var x = f.b.x + f.o.x * (1 - e), y = f.b.y + f.o.y * (1 - e), a = f.b.a + f.o.a * (1 - e), s = f.b.k;
+        if (k != null) {
+          var v = ease3(borne((k - f.j * .018) / .84, 0, 1));
+          x = f.b.x * (1 - v); y = f.b.y * (1 - v); a = f.b.a * (1 - v); s = 1 + (f.b.k - 1) * (1 - v);
+        }
+        poser(f, x, y, a, s, u > 0 || k != null ? 1 : 0);
+      });
+    }
+    function finir() {
+      if (fant.parentNode) fant.parentNode.replaceChild(bqH, fant);
+      bqH.style.cssText = ''; bqH.classList.add('vu');
+      FL.forEach(function (f) { f.fe.style.transition = 'none'; f.fe.style.transform = ''; f.fe.style.opacity = ''; f.fl.style.zIndex = f.z0; });
+      H.classList.remove('ouverture', 'ouv-revele'); ouvEl.remove();
+      if (lenis) lenis.start();
+      requestAnimationFrame(function () { requestAnimationFrame(function () { FL.forEach(function (f) { f.fe.style.transition = ''; }); }); });
+    }
+    mesurer();
+    dessiner(0, null);
+    var imgs = fls.map(function (fl) { return $('img', fl); }).concat($$('#heros .h-ph img'));
+    if (fige != null) {
+      // pour les captures : une seule image, figée
+      attendre(imgs, T_MAX).then(function () {
+        mesurer();
+        if (fige <= 1) dessiner(fige * T_MIN, null);
+        else { H.classList.add('ouv-revele'); entreeHeros(); dessiner(T_MIN, Math.min(1, fige - 1)); }
+      });
+      return;
+    }
+    var t0 = performance.now(), pret = false, tOuv = null, aReveler = true;
+    attendre(imgs, T_MAX).then(function () { pret = true; if (tOuv == null) mesurer(); });
+    requestAnimationFrame(function image(now) {
+      var t = now - t0;
+      if (tOuv == null && ((pret && t >= T_MIN) || t >= T_MAX)) { tOuv = t; mesurer(); H.classList.add('ouv-revele'); window.OUVERTURE = { debut: now }; }
+      var k = tOuv == null ? null : borne((t - tOuv) / T_TR, 0, 1);
+      if (k != null && k > .12 && aReveler) { aReveler = false; entreeHeros(); }
+      dessiner(tOuv == null ? t : tOuv, k);
+      if (k === 1) finir(); else requestAnimationFrame(image);
+    });
   }
 })();

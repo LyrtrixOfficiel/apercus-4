@@ -34,7 +34,7 @@ html{-webkit-text-size-adjust:100%;background:var(--fond)}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{font:var(--tx-poids) 18px/1.55 var(--texte);color:var(--encre);background:var(--fond);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-html.bonjour-actif body{overflow:hidden;height:100svh}
+html.ouverture body{overflow:hidden;height:100svh}
 a{color:inherit}
 button,input,textarea,select{font:inherit;color:inherit}
 img{display:block;max-width:100%}
@@ -144,20 +144,19 @@ em,.it{font-family:var(--titre-it);font-style:italic;font-weight:400;font-stretc
  100%{opacity:var(--fin,1);transform:translate(var(--x),var(--y)) rotate(72deg) rotateX(58deg)}
 }
 
-/* ---------------- le volet Bonjour ---------------- */
-.bonjour{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:var(--fond);overflow:hidden}
-html.bonjour-actif .bonjour{display:flex}
-.bonjour .bj-l{display:grid;grid-template-columns:auto auto;align-items:center;gap:clamp(24px,5vw,90px);padding:24px}
-.bonjour .eclo{width:min(56vh,40vw)}
-.bonjour h1{font-size:clamp(54px,min(9.5vw,15vh),150px)}
-.bonjour h1 em{color:var(--accent)}
-.bonjour p{margin-top:18px;max-width:27em;font-size:clamp(17px,1.5vw,22px);color:var(--doux);opacity:0;transform:translateY(16px);transition:opacity 1s .9s,transform 1.2s .9s cubic-bezier(.2,.7,.2,1)}
-.bonjour p b{color:var(--encre);font-weight:500}
-.bonjour.go p{opacity:1;transform:none}
-.bonjour h1 .le{opacity:0;filter:blur(8px);transform:translateY(.25em);transition:opacity 1s,filter 1.1s,transform 1.2s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.2s + var(--i) * 45ms)}
-.bonjour.go h1 .le{opacity:1;filter:none;transform:none}
-.bonjour.part{transform:translateY(-104%);transition:transform 1.15s cubic-bezier(.75,0,.2,1);box-shadow:0 30px 60px rgba(0,0,0,.2)}
-@media (max-width:760px){.bonjour .bj-l{grid-template-columns:1fr;justify-items:center;text-align:center}.bonjour .eclo{width:min(64vw,40vh)}.bonjour p{margin-left:auto;margin-right:auto}}
+/* ---------------- l'ouverture (07/12, remplace le volet Bonjour) : le papier fermé, la photo de l'accueil qui s'assemble, puis se pose ---------------- */
+.ouv{display:none}
+html.ouverture .ouv{display:block;position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden}
+.ouv .pan{position:absolute;top:-12%;bottom:-12%;width:64%;box-shadow:0 0 50px rgba(0,0,0,.22);will-change:transform}
+.ouv .pan.g{left:-4%;transform-origin:100% 100%}
+.ouv .pan.d{right:-4%;transform-origin:0 100%;background-color:var(--pan2)}
+.ouv .pan.d::before{content:"";position:absolute;inset:0 auto 0 0;width:38%;background:linear-gradient(90deg,rgba(0,0,0,.16),transparent)}
+.ouv-nom{position:absolute;left:0;right:0;padding:0 20px;text-align:center;color:#2a2219;font:italic 400 clamp(26px,3.4vw,46px)/1.05 var(--titre-it);opacity:0}
+.ouv-fl{position:absolute;overflow:hidden;background:var(--fond2);box-shadow:0 24px 60px rgba(40,28,16,.22);will-change:transform}
+.ouv-fl .eclo{width:100%;height:100%;background:none}
+.ouv-fl .eclo i{transition:none}
+.ouv-une{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ouv-cible{visibility:hidden}
 
 /* ---------------- la transition de page : deux pans de papier qui s’enroulent ---------------- */
 .voile{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}

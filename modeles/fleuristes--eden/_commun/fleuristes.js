@@ -3,7 +3,7 @@
    Script classique (pas de module) : la page s'ouvre aussi depuis le disque. Le dessin des fleurs est dans fleurs.js.
    L'âme d'Eden Fleurs : le nom en très gros, un jardin dessiné qui pousse, se couche sous la main et où l'on plante une
    fleur d'un toucher, des papillons, une tige qui pousse en lisant, un massif fleuri entre chaque rubrique.
-   Le réglage « mouvements réduits » n'est JAMAIS lu : tout bouge toujours. ?calme=1 adoucit, ?sansbonjour saute le volet,
+   Le réglage « mouvements réduits » n'est JAMAIS lu : tout bouge toujours. ?calme=1 adoucit, ?sansbonjour saute l'ouverture,
    ?date=AAAA-MM-JJ essaie un autre jour (fleurs du mois, fêtes), ?palette= ?polices= ?dispo= forcent un tirage.
    Rien n'est inventé sur le fleuriste : ce qu'on ignore est un emplacement en pointillés. */
 (function () {
@@ -411,13 +411,11 @@
   /* ---------------- le squelette ---------------- */
   var navHtml = PAGES.slice(1).map(function (p) { return '<a href="#' + p.id + '" data-lien="' + p.id + '">' + e(p.nom) + '</a>'; }).join('');
   var plus = ['Abonnements floraux', 'Ateliers d’art floral', 'Fleurs séchées', 'Saint-Valentin', 'Fête des mères', 'Plantes de balcon', 'Entreprises et hôtels', 'Vos créations en photos'];
-  var bj = qui ? ['Bonjour', qui + ','] : ['Bonjour,'];
   var marque = MOTS_NOM.length > 1 ? e(MOTS_NOM.slice(0, -1).join(' ')) + ' <b>' + e(MOTS_NOM[MOTS_NOM.length - 1]) + '</b>' : '<b>' + e(nom) + '</b>';
   var photographes = (F.credits || []).join(', ');
   document.body.innerHTML = fr(
     '<a class="evitement" href="#contenu">Aller au contenu</a>' +
-    '<div class="bonjour" id="bonjour" aria-hidden="true"><canvas class="bj-jardin" id="bjJardin"></canvas><div class="bj-mots"><p class="bj1">' + e(bj[0]) + '</p>' + (bj[1] ? '<p class="bj2">' + e(bj[1]) + '</p>' : '') +
-      '<p class="bj3">voici le site de <b>' + e(nom) + '</b></p></div></div>' +
+    '<div class="ouv" id="ouv" aria-hidden="true"><div class="ouv-g"></div><div class="ouv-d"></div><canvas class="ouv-jardin" id="ouvJardin"></canvas></div>' +
     '<p class="apercu haut"><span>Aperçu préparé pour ' + e(nom) + '. Textes, photos, couleurs, pages&nbsp;: tout se modifie selon vos goûts.</span></p>' +
     '<header class="tete" id="tete"><div class="tete-l"><a class="marque' + (nom.length > 17 ? ' long' : '') + '" href="#accueil">' + marque + '</a><nav aria-label="Pages" class="nav">' + navHtml + '</nav>' +
       '<div class="tete-d">' + KZ('kz') + (tel ? '<a class="bt-app" ' + telLien + '>Appeler</a>' : '') + '<button class="bt-menu" id="btMenu" type="button" aria-controls="menu" aria-expanded="false">Menu</button></div></div><div class="store" aria-hidden="true"></div></header>' +
@@ -551,14 +549,68 @@
     [jPied, jardinFin].forEach(function (j) { j.o.especes = es; j.o.lent = dl ? 1 : 0; j.pet = []; if (dl) j.pap = []; if (j.L) j.semer(); });
   }
 
-  /* ================= le volet Bonjour : les mots sortent du flou, le jardin germe du centre, le volet se lève ================= */
-  var bjEl = $('#bonjour'), entre = false;
-  var bjJardin = null;
+  /* ================= l'ouverture (07/12 : remplace le volet Bonjour) =================
+     Le chargement : sur la couleur de l'accueil, un pré de fleurs dessinées (les mêmes fleurs que le site) germe du milieu
+     vers les bords et fleurit. Quand les polices et la photo de la page sont prêtes (1 s au moins, 2,5 s au plus), le pré
+     s'écarte comme un rideau : chaque moitié file sur le côté avec ses fleurs entières, qui penchent vers le milieu, et
+     le site apparaît dans l'ouverture, avec son propre jardin qui finit de fleurir, pendant que le nom monte. Aucun texte, aucun écran
+     intermédiaire. ?ouverture=x fige l'image (0 à 1 : le chargement ; 1 à 2 : l'écart), pour les captures. */
+  var ouvEl = $('#ouv'), entre = false;
   function entrer() {
-    if (entre) return; entre = true; H.classList.add('entre'); bjEl.classList.add('part');
-    jardin.parti = true; jardin.t0 = performance.now() + 250;
-    if (lenis) lenis.start();
-    setTimeout(function () { H.classList.remove('bonjour-actif'); bjEl.classList.add('fini'); if (bjJardin) { bjJardin.vu = false; E.jardins.splice(E.jardins.indexOf(bjJardin), 1); } }, 1200);
+    if (entre) return; entre = true; H.classList.add('entre');
+    if (jardin.t0 > performance.now()) { jardin.parti = true; jardin.t0 = performance.now() + 120; }
+  }
+  function attendre(imgs, max) {
+    var l = [document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : Promise.resolve()];
+    imgs.forEach(function (im) {
+      try { im.loading = 'eager'; } catch (x) {}
+      l.push(im.decode ? im.decode().catch(function () {}) : new Promise(function (ok) { if (im.complete) ok(); else { im.onload = im.onerror = ok; } }));
+    });
+    return Promise.race([Promise.all(l), new Promise(function (ok) { setTimeout(ok, max); })]);
+  }
+  function ouvrir() {
+    var T_MIN = 1000, T_MAX = 2500, T_TR = 950;
+    var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? parseFloat(m[1]) : null;
+    if (lenis) lenis.stop();
+    jardin.parti = true; jardin.t0 = performance.now() + 1e8;
+    var g = $('.ouv-g', ouvEl), d = $('.ouv-d', ouvEl);
+    // si l'on arrive directement sur une page (Deuil, Mariages, Plantes...), le pré prend sa couleur et ses fleurs (deuil : blanc et feuillage)
+    var pg = $('.page.active'), bloc0 = pg && $('.heros, .bloc', pg), col = fond(bloc0 || heros), th = ESP_PAGE[active], dl = active === 'deuil';
+    ouvEl.style.setProperty('--heros', col);
+    var jo = new E.Jardin($('#ouvJardin'), { especes: th ? th.e : MELANGE, densite: dl ? 80 : 118, haut: .93, rayon: [20, 42], fond: col, butte: 0, graine: (F.graine || 11) + 3, pousse: 'auto', germe: 1, vitesse: 2.4, max: 260, lent: dl ? 1 : 0 });
+    jo.vu = true; jo.parti = true; jo.t0 = performance.now();
+    var t0 = jo.t0, pret = false, tOuv = null, fini = false;
+    // la photo du premier écran (l'arche de l'accueil, la photo d'une page) : on attend qu'elle soit décodée
+    attendre($$('.page.active img', $('#contenu')).filter(function (im) { return im.getBoundingClientRect().top < innerHeight; }).slice(0, 2), T_MAX).then(function () { pret = true; });
+    function doux(k) { return k < .5 ? 8 * k * k * k * k : 1 - Math.pow(-2 * k + 2, 4) / 2; }
+    function ecarter(k) {
+      var e = doux(k) * (innerWidth / 2 + 170);
+      g.style.transform = 'translate3d(' + (-e).toFixed(1) + 'px,0,0)'; d.style.transform = 'translate3d(' + e.toFixed(1) + 'px,0,0)';
+      jo.o.ecart = e; jo.o.trainee = Math.sin(Math.PI * borne(k * 1.15, 0, 1)) * (dl ? .22 : .55);
+    }
+    function finir() {
+      fini = true; H.classList.remove('ouverture'); jo.vu = false;
+      var i = E.jardins.indexOf(jo); if (i >= 0) E.jardins.splice(i, 1);
+      ouvEl.parentNode.removeChild(ouvEl); if (lenis) lenis.start();
+    }
+    E.avant(function (t) {
+      if (fini) return;
+      if (fige != null) {
+        // pour les captures : l'âge du pré reste figé ; au-delà de 1, l'écart est figé lui aussi
+        jo.t0 = t - Math.min(1, fige) * T_MIN;
+        if (fige > 1) { entrer(); ecarter(Math.min(1, fige - 1)); }
+        return;
+      }
+      if (tOuv == null && ((pret && t - t0 >= T_MIN) || t - t0 >= T_MAX)) {
+        // le jardin de l'accueil a déjà commencé à pousser derrière le pré : il finit de fleurir quand le pré s'écarte
+        tOuv = t; window.OUVERTURE = { debut: t }; jardin.parti = true; jardin.t0 = t - 650;
+      }
+      if (tOuv == null) return;
+      var k = borne((t - tOuv) / T_TR, 0, 1);
+      if (k > .08) entrer();
+      ecarter(k);
+      if (k >= 1) finir();
+    });
   }
 
   /* ================= le défilement doux ================= */
@@ -1039,15 +1091,8 @@
   /* ================= départ ================= */
   montrer(lirePage(), false);
   batirCrete();
-  if (H.classList.contains('bonjour-actif') && !calme) {
-    if (lenis) lenis.stop();
-    jardin.parti = true; jardin.t0 = performance.now() + 1e8;
-    bjJardin = new E.Jardin($('#bjJardin'), { especes: MELANGE, densite: 70, haut: .62, rayon: [18, 36], fond: fond(bjEl), butte: 0, graine: 3, pousse: 'auto', germe: 1, papillons: 2 });
-    bjJardin.vu = true;
-    var pret = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(), t0 = performance.now();
-    pret.then(function () { bjEl.classList.add('joue'); bjJardin.parti = true; bjJardin.t0 = performance.now() + 350; setTimeout(entrer, Math.max(1500, 2600 - (performance.now() - t0) * .3)); });
-    setTimeout(entrer, 4600);
-    bjEl.addEventListener('pointerdown', entrer);
-  } else { H.classList.remove('bonjour-actif'); H.classList.add('entre'); }
+  if (H.classList.contains('bonjour-actif')) { H.classList.remove('bonjour-actif'); H.classList.add('ouverture'); } // pages générées avant le 07/12
+  if (H.classList.contains('ouverture') && !calme && ouvEl) ouvrir();
+  else { H.classList.remove('ouverture'); if (ouvEl) ouvEl.parentNode.removeChild(ouvEl); H.classList.add('entre'); }
   E.demarrer();
 })();

@@ -34,7 +34,7 @@ h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 ::selection { background: var(--n); color: var(--p); }
 :focus-visible { outline: 3px solid var(--n); outline-offset: 3px; }
-html.bonjour-actif body { overflow: hidden; }
+html.ouverture body { overflow: hidden; }
 /* les fleurs qui attendent hors du cadre ne doivent jamais élargir la page (clip garde les éléments collants) */
 #contenu, .pied, .prospect { overflow-x: clip; }
 
@@ -48,7 +48,7 @@ html.bonjour-actif body { overflow: hidden; }
 .aplat-po { background: var(--po); color: var(--n); }
 
 /* les grands titres : grotesque énorme et serrée */
-.gt, .nom, .dl-titre, .bj-b, .v-nom b, .pied-nom { font-family: var(--ft); font-stretch: var(--fts); font-weight: var(--ftw); text-transform: var(--tt); letter-spacing: var(--ls); line-height: var(--lh); }
+.gt, .nom, .dl-titre, .v-nom b, .pied-nom { font-family: var(--ft); font-stretch: var(--fts); font-weight: var(--ftw); text-transform: var(--tt); letter-spacing: var(--ls); line-height: var(--lh); }
 .gt { font-size: clamp(46px, 7.4vw, 150px); padding-top: .1em; }
 .sur { font-family: var(--fx); font-weight: 700; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 18px; }
 .p { font-size: clamp(17px, 1.25vw, 21px); max-width: 38em; }
@@ -445,16 +445,20 @@ html.bonjour-actif body { overflow: hidden; }
 .v-nom small { display: block; font-weight: 700; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 8px; }
 .v-nom b { display: block; font-size: clamp(64px, 13vw, 260px); }
 
-/* ---------------- le volet Bonjour ---------------- */
-.bonjour { position: fixed; inset: 0; z-index: 100; background: var(--a); color: var(--sa); display: grid; place-items: center; overflow: hidden; clip-path: inset(0 0 0 0); transition: clip-path .95s cubic-bezier(.75, 0, .2, 1); }
-html:not(.bonjour-actif) .bonjour { display: none; }
-.bonjour.part { clip-path: inset(0 0 100% 0); }
-.bj-t { position: relative; z-index: 2; text-align: center; padding: 0 20px; }
-.bj-b { font-size: clamp(64px, 11vw, 230px); white-space: nowrap; opacity: 0; transform: translateY(40px) scale(.94); transition: opacity .6s ease .15s, transform 1s cubic-bezier(.2, 1.3, .4, 1) .15s; }
-.bj-b span { color: var(--a2t); }
-.bj-s { margin-top: 3vh; font-size: clamp(18px, 1.8vw, 30px); font-weight: 500; opacity: 0; transform: translateY(20px); transition: opacity .6s ease .9s, transform .8s ease .9s; }
-.bonjour.go .bj-b, .bonjour.go .bj-s { opacity: 1; transform: none; }
-.bj-fl .fe { transition-duration: 1s; }
+/* ---------------- l'ouverture (07/12, remplace le volet Bonjour) : les fleurs de l'affiche composent un bouquet sur l'aplat, puis vont se poser ---------------- */
+.ouv { display: none; }
+html.ouverture .ouv { display: block; position: fixed; inset: 0; z-index: 100; pointer-events: none; }
+.ouv-fond { position: absolute; inset: 0; background: var(--a); }
+.disp-c .ouv-fond { background: var(--b); }
+.ouv-droite { display: none; position: fixed; background: var(--b); }
+.ouv-disque { position: absolute; border-radius: 50%; background: var(--b); transform: scale(0); will-change: transform; }
+.disp-c .ouv-disque { background: var(--a); }
+.disp-b .ouv-disque { display: none; }
+.ouv-clip { position: absolute; inset: 0; }
+.ouv .bq { position: absolute; }
+.ouv .fl .fe { transform-origin: var(--px) var(--py); transition: none !important; will-change: transform, opacity; }
+html.ouverture .h-c .h-ph { clip-path: circle(0 at 50% 42%); }
+html.ouverture.ouv-revele .h-c .h-ph { clip-path: circle(85% at 50% 42%); transition: clip-path .95s cubic-bezier(.6, 0, .2, 1) .05s; }
 
 /* ---------------- le pied ---------------- */
 .pied { background: var(--n); color: var(--p); }
@@ -505,8 +509,6 @@ html[data-page=deuil] .pied-g { border-color: rgba(255, 255, 255, .25); }
   .h-scene { padding: 15vh 0 3vh; }
   .h-a .fl { z-index: 1 !important; }
   .h-a .h-bas { padding-bottom: 9vh; }
-  .bj-b { white-space: normal; font-size: clamp(54px, 17vw, 96px); line-height: .92; }
-  .bj-b span { white-space: nowrap; }
   .h-b { grid-template-columns: 1fr; grid-template-rows: auto minmax(42vh, 1fr); }
   .h-gauche { padding: 4vh 20px 3vh; }
   .h-bq { width: min(96vw, 52vh); inset: auto auto -2% 50%; transform: translateX(-50%); }
