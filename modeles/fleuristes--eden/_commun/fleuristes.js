@@ -494,9 +494,18 @@
     if (j.L >= 760) {
       if (DISPO === 'a') m = lisse(heroZone.droite - 40, heroZone.droite + 340, x);
       else if (DISPO === 'b') m = x > heroZone.gauche - 60 && x < heroZone.droite + 60 ? 0 : .5 * lisse(0, 260, Math.min(Math.abs(x - heroZone.gauche + 60), Math.abs(x - heroZone.droite - 60)));
-      else if (heroZone.arche) { var ar = heroZone.arche, al = ar.left - heroZone.hl, aw = ar.width, cx = al + aw / 2, d = Math.abs(x - cx) / (aw * .5); m = x < heroZone.droite + 20 ? 0 : d < 1 ? .3 + .25 * d : lisse(aw * 1.6, aw * .5, Math.abs(x - cx)) * .9; }
+      else if (heroZone.arche) { var ar0 = heroZone.arche, cx0 = ar0.left - heroZone.hl + ar0.width / 2; m = x < heroZone.droite + 20 ? 0 : lisse(ar0.width * 1.6, ar0.width * .5, Math.abs(x - cx0)) * .9; }
     }
-    return heroZone.bas + (heroZone.haute - heroZone.bas) * m;
+    var h = heroZone.bas + (heroZone.haute - heroZone.bas) * m;
+    // 06/12 : la photo de l'arche reste lisible. Sous l'arche, les fleurs ne montent que devant son bas (16 % de sa
+    // hauteur) ; autour, elles gardent toute leur hauteur et l'encadrent. Une marge d'une tête de fleur de chaque côté.
+    if (heroZone.arche) {
+      var ar = heroZone.arche, al = ar.left - heroZone.hl, ad = al + ar.width;
+      var base = (j.H - 54) - (ar.bottom - heroZone.ht), cap = Math.max(110, base + ar.height * .16);
+      var dist = x < al ? al - x : x > ad ? x - ad : 0, marge = j.L < 760 ? 30 : 66;
+      if (h > cap) h = cap + (h - cap) * lisse(marge * .35, marge, dist);
+    }
+    return h;
   }
   var jardin = new E.Jardin($('#jardin'), {
     especes: MELANGE, densite: DISPO === 'b' ? 74 : 60, haut: 1, rayon: [20, 40], fond: fond(heros), sol: fond($('.boutique')), butte: 54, graine: (F.graine || 11), pousse: 'auto', papillons: 4,

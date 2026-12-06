@@ -112,9 +112,9 @@ b, strong { font-weight: 500; }
 .cadre.photo img { box-shadow: 0 0 0 1px rgba(0, 0, 0, .25); }
 .cadre .cartel { padding-left: 2px; }
 /* la petite lampe de tableau et sa lumière qui se pose */
-.cadre .lampe { position: absolute; z-index: 3; top: -20px; left: 50%; width: 34%; max-width: 170px; height: 9px; transform: translateX(-50%); border-radius: 5px;
+.cadre .lampe, .tab .lampe { position: absolute; z-index: 3; top: -20px; left: 50%; width: 34%; max-width: 170px; height: 9px; transform: translateX(-50%); border-radius: 5px;
   background: linear-gradient(var(--metal), var(--metal2)); box-shadow: 0 2px 6px rgba(0, 0, 0, .6); }
-.cadre .lampe::before { content: ''; position: absolute; left: 50%; top: 8px; width: 3px; height: 16px; margin-left: -1.5px; background: var(--metal2); }
+.cadre .lampe::before, .tab .lampe::before { content: ''; position: absolute; left: 50%; top: 8px; width: 3px; height: 16px; margin-left: -1.5px; background: var(--metal2); }
 .cadre::after { content: ''; position: absolute; z-index: 2; pointer-events: none; left: -16%; right: -16%; top: -14px; height: 78%;
   background: radial-gradient(ellipse 44% 62% at 50% 0, rgba(var(--lum), .24), rgba(var(--lum), .06) 50%, transparent 72%); mix-blend-mode: screen; opacity: 0; transition: opacity 2.4s .7s ease;
   -webkit-mask-image: linear-gradient(transparent 0, #000 16%, #000 70%, transparent); mask-image: linear-gradient(transparent 0, #000 16%, #000 70%, transparent); }
@@ -170,41 +170,112 @@ html.lumiere .heros .actions { transition-delay: 1s; }
 .heros-c .chapo { grid-area: chapo; margin-top: 0; }
 .heros-c .actions { grid-area: actions; margin-top: 24px; }
 
-/* ---------- accueil : la maison ---------- */
-.maison { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(50px, 7vw, 150px); align-items: center; }
-.grande-phrase { font: var(--tp) clamp(28px, 2.7vw, 50px)/1.28 var(--t); letter-spacing: var(--tl); margin: 26px 0 0; text-wrap: pretty; }
-.signe { font: italic 400 19px var(--ti); color: var(--doux); margin: 18px 0 0; }
-.faits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 44px; margin: 50px 0 0; }
-.faits dt { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--doux); }
-.faits dd { margin: 5px 0 0; font-size: 16px; line-height: 1.5; }
-.maison-photo .toile { aspect-ratio: 4 / 5; }
+/* ---------- la lumière qui traverse tout le site au défilement (jamais la souris) ---------- */
+.lueur { position: fixed; inset: -10% -40%; z-index: 4; pointer-events: none; --sp: 0; mix-blend-mode: screen; opacity: .9;
+  background: linear-gradient(104deg, transparent 30%, rgba(var(--lum), .028) 38%, rgba(var(--lum), .06) 44%, rgba(var(--lum), .022) 50%, transparent 58%);
+  transform: translate3d(calc(-16% + var(--sp) * 32%), 0, 0); will-change: transform; }
+html.bonjour-actif .lueur { opacity: 0; }
 
-/* ---------- accueil : l'accrochage ---------- */
-.accrochage { text-align: center; }
-.accrochage .titre, .saison .titre, .salles .titre, .tenir .titre, .fetes .titre { margin-left: auto; margin-right: auto; }
-.mur { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: clamp(60px, 5vw, 100px) clamp(30px, 4vw, 80px); margin-top: 90px; text-align: left; }
-.mur .c1 { --h: clamp(200px, 19vw, 330px); margin-top: 70px; }
-.mur .c2 { --h: clamp(210px, 21vw, 360px); margin-top: 20px; }
-.mur .c3 { --h: clamp(190px, 18vw, 320px); margin-top: 90px; }
-.mur .cadre:nth-child(n+5) { margin-top: 0; }
+/* ---------- accueil : les bouquets, un mur de salon la nuit ---------- */
+.ba-tete { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(30px, 5vw, 100px); align-items: end; }
+.ba-tete .titre { font-size: clamp(44px, 5.8vw, 108px); }
+.ba-droite .chapo { margin: 0; }
+.mur-nuit { position: relative; margin-top: clamp(50px, 6vw, 100px); --l: 0; }
+.mur-rayon { position: absolute; z-index: 3; inset: -6% -4%; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(100deg, transparent 0 30%, rgba(var(--lum), .07) 42%, rgba(var(--lum), .12) 48%, rgba(var(--lum), .05) 55%, transparent 66%);
+  background-size: 260% 100%; background-position: calc(100% - var(--l) * 100%) 0;
+  -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(transparent, #000 8%, #000 92%, transparent); }
+.mur-cols { display: flex; align-items: flex-start; gap: clamp(26px, 3.4vw, 64px); }
+.mur-col { flex: 1 1 0; min-width: 0; }
+.mur-col:nth-child(2) { padding-top: clamp(40px, 6vw, 110px); }
+.tab { break-inside: avoid; margin: 0 0 clamp(40px, 4.6vw, 86px); position: relative; padding-top: 22px;
+  opacity: 0; transform: translate3d(0, 40px, 0); transition: opacity 1.6s cubic-bezier(.2, .6, .2, 1), transform 1.6s cubic-bezier(.2, .6, .2, 1); }
+.tab.vu { opacity: 1; transform: none; }
+.tab.t1, .tab.t4 { transition-delay: .18s; } .tab.t2, .tab.t5 { transition-delay: .36s; }
+.tab .lampe { top: 2px; }
+.tab .baguette { position: relative; padding: clamp(7px, .7vw, 11px); background: linear-gradient(135deg, var(--metal) 0%, var(--metal2) 22%, var(--metal) 48%, var(--metal2) 74%, var(--metal) 100%);
+  box-shadow: 0 40px 70px -28px #000, 0 0 0 1px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .18), inset 0 0 0 4px rgba(0, 0, 0, .25); }
+.tab.photo .baguette { padding: 6px; background: linear-gradient(135deg, #2a221b, #0a0806 40%, #1f1914 70%, #0a0806); }
+.tab.photo .pp { background: var(--pp); padding: clamp(10px, 7%, 34px); box-shadow: inset 0 2px 8px rgba(0, 0, 0, .35); }
+.tab-img { overflow: hidden; background: var(--fond2); }
+.tab-img img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 2.6s cubic-bezier(.2, .6, .2, 1); }
+.tab.vu .tab-img img { transform: none; }
+.tab::after { content: ''; position: absolute; z-index: 2; pointer-events: none; left: -12%; right: -12%; top: 6px; height: 70%;
+  background: radial-gradient(ellipse 44% 62% at 50% 0, rgba(var(--lum), .22), rgba(var(--lum), .05) 50%, transparent 72%); mix-blend-mode: screen; opacity: 0; transition: opacity 2.4s .6s ease;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 16%, #000 70%, transparent); mask-image: linear-gradient(transparent 0, #000 16%, #000 70%, transparent); }
+.tab.vu::after { opacity: 1; }
+.tab .cartel { margin-top: 14px; }
+.bouquets-a .note a { color: var(--encre); text-decoration-color: var(--or2); text-underline-offset: 6px; }
 
-/* ---------- accueil : la saison ---------- */
-.saison, .salles, .tenir, .fetes { text-align: center; }
-.frise { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 46px); margin-top: 80px; text-align: left; }
-.frise .toile { aspect-ratio: 3 / 4; }
-.frise .f1, .frise .f3 { margin-top: 100px; }
+/* ---------- la parole du fleuriste ---------- */
+.parole { text-align: center; }
+.parole blockquote { margin: 0 auto; max-width: 30em; }
+.parole p { font: var(--tp) clamp(28px, 3vw, 54px)/1.3 var(--t); letter-spacing: var(--tl); margin: 0; text-wrap: balance; }
+.parole footer { margin-top: 26px; font: italic 400 20px var(--ti); color: var(--or); }
 
-/* ---------- accueil : les salles ---------- */
-.salles-liste { margin: 70px auto 0; max-width: 1300px; text-align: left; }
-.salle { display: grid; grid-template-columns: 96px minmax(0, 1fr) minmax(0, .8fr); align-items: center; gap: clamp(20px, 3vw, 50px); padding: 22px 0; color: inherit; text-decoration: none;
-  border-bottom: 1px solid rgba(var(--lum), .09); }
-.salle:first-child { border-top: 1px solid rgba(var(--lum), .09); }
-.salle-ph { display: block; width: 96px; aspect-ratio: 4 / 5; overflow: hidden; background: var(--fond2); }
-.salle-ph img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .38; filter: brightness(.7); transition: opacity 1.2s, filter 1.2s; }
-.salle-nom { font: var(--tp) clamp(30px, 3.4vw, 62px)/1.12 var(--t); letter-spacing: var(--tl); transition: transform 1s cubic-bezier(.2, .6, .2, 1), color 1s; }
-.salle-mot { color: var(--doux); font-size: 15px; line-height: 1.5; }
-.salle:hover .salle-ph img, .salle:focus-visible .salle-ph img { opacity: 1; filter: none; }
-.salle:hover .salle-nom, .salle:focus-visible .salle-nom { transform: translateX(14px); color: var(--or); }
+/* ---------- les occasions : de grandes salles ---------- */
+.salons-tete { padding-bottom: 0; }
+.salon { position: relative; max-width: 1680px; margin: clamp(60px, 7vw, 130px) auto 0; padding: 0 var(--marge); }
+.salon-lien { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; color: inherit; text-decoration: none; position: relative; }
+.salon-ph { grid-column: 1 / span 8; grid-row: 1; }
+.salon-ph .toile { height: min(78svh, 760px); }
+.salon-texte { grid-column: 8 / span 5; grid-row: 1; z-index: 4; align-self: end; margin-bottom: clamp(30px, 6svh, 70px); padding: clamp(26px, 2.6vw, 46px);
+  background: color-mix(in srgb, var(--fond) 90%, transparent); box-shadow: 0 30px 80px -30px #000; display: flex; flex-direction: column; gap: 14px; }
+.salon.inv .salon-ph { grid-column: 5 / span 8; }
+.salon.inv .salon-texte { grid-column: 1 / span 5; }
+.salon-nom { font: var(--tp) clamp(46px, 5.4vw, 104px)/1 var(--t); letter-spacing: var(--tl); color: var(--encre); transition: color .8s; }
+.salon-mot { color: var(--doux); font-size: 17px; line-height: 1.6; }
+.salon-va { margin-top: 8px; font-size: 14.5px; color: var(--or); letter-spacing: .02em; }
+.salon-va::after { content: ' →'; display: inline-block; transition: transform .8s cubic-bezier(.2, .6, .2, 1); }
+.salon-lien:hover .salon-va::after, .salon-lien:focus-visible .salon-va::after { transform: translateX(8px); }
+.salon-lien:hover .salon-nom { color: var(--or); }
+.salon-detail { grid-column: 9 / span 3; grid-row: 1; align-self: start; z-index: 3; margin-top: -60px; aspect-ratio: 1 / 1; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .6), 0 0 0 7px var(--metal2), 0 0 0 8px var(--metal), 0 40px 60px -20px #000;
+  opacity: 0; transform: translate3d(0, 50px, 0); transition: opacity 1.8s .3s, transform 1.8s .3s cubic-bezier(.2, .6, .2, 1); }
+.salon-detail.vu { opacity: 1; transform: none; }
+.salon.inv .salon-detail { grid-column: 2 / span 3; }
+.salon-detail img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.salon.avec-detail .salon-texte { margin-bottom: clamp(30px, 6svh, 70px); }
+
+/* ---------- la nature morte du mois ---------- */
+.nm-grille { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(30px, 5vw, 100px); align-items: center; }
+.nm-scene { position: relative; aspect-ratio: 5 / 4; background: radial-gradient(ellipse 62% 56% at 40% 44%, var(--fond3), transparent 72%); }
+.nm-table { position: absolute; left: 4%; right: 4%; bottom: 7%; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--lum), .22), transparent); }
+.nm-f { position: absolute; aspect-ratio: 1; transform: translate3d(-50%, -46%, 0) scale(.9); opacity: 0; mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(closest-side, #000 42%, transparent 98%); mask-image: radial-gradient(closest-side, #000 42%, transparent 98%);
+  transition: opacity 2.4s ease, transform 2.8s cubic-bezier(.2, .7, .2, 1); }
+.nm-f img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.9) contrast(1.05); }
+.nm-scene.vu .nm-f { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1); }
+.nm-scene.vu .f1 { transition-delay: .6s; } .nm-scene.vu .f2 { transition-delay: 1.2s; } .nm-scene.vu .f3 { transition-delay: 1.8s; }
+.nm-f.f0 { z-index: 2; } .nm-f.f3 { z-index: 3; }
+.nm-liste { list-style: none; padding: 0; margin: 34px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 30px; }
+.nm-liste b { display: block; font: italic 400 26px/1.2 var(--ti); color: var(--encre); }
+.nm-liste span { display: block; font-size: 13.5px; line-height: 1.5; color: var(--doux); margin-top: 4px; }
+.nm-liste em { font-family: var(--ti); font-size: 15px; }
+
+/* ---------- commander ---------- */
+.cmd-grille { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(30px, 6vw, 120px); align-items: start; }
+.cmd-fete { margin: 30px 0 0; color: var(--doux); font-size: 17px; max-width: 26em; }
+.cmd-fete b { font: italic 400 1.25em var(--ti); color: var(--or); font-weight: 400; }
+.cmd-liste { border-top: 1px solid rgba(var(--lum), .12); margin-top: 10px; }
+.cmd-l { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'nom fl' 'mot fl'; column-gap: 20px; padding: clamp(24px, 2.4vw, 38px) 0;
+  border-bottom: 1px solid rgba(var(--lum), .12); color: inherit; text-decoration: none; overflow: hidden; }
+.cmd-l::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 20%, rgba(var(--lum), .08) 50%, transparent 80%);
+  transform: translate3d(-100%, 0, 0); transition: transform 1.2s cubic-bezier(.3, .1, .2, 1); }
+.cmd-l:hover::before, .cmd-l:focus-visible::before { transform: translate3d(100%, 0, 0); }
+.cmd-nom { grid-area: nom; font: var(--tp) clamp(34px, 3.6vw, 66px)/1.1 var(--t); letter-spacing: var(--tl); }
+.cmd-mot { grid-area: mot; color: var(--doux); font-size: 15.5px; margin-top: 6px; }
+.cmd-fl { grid-area: fl; align-self: center; font: 300 clamp(26px, 2.4vw, 40px)/1 'Inter', sans-serif; color: var(--or); transition: transform .9s cubic-bezier(.2, .6, .2, 1); }
+.cmd-l:hover .cmd-fl { transform: translateX(10px); }
+
+/* ---------- venir : la vitrine allumée ---------- */
+.venir { position: relative; margin-top: clamp(40px, 5vw, 90px); }
+.venir-ph .toile { height: min(92svh, 880px); }
+.venir-ph .toile::before { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, var(--fond) 0, color-mix(in srgb, var(--fond) 82%, transparent) 30%, transparent 64%), linear-gradient(0deg, var(--fond), transparent 30%); }
+.venir-texte { position: absolute; z-index: 3; left: var(--marge); bottom: clamp(50px, 9svh, 110px); max-width: min(640px, 50vw); }
+.venir .adresse { text-shadow: 0 2px 30px rgba(0, 0, 0, .7); }
+.venir-auj { margin: 12px 0 0; color: var(--doux); font-size: 15.5px; }
 
 /* ---------- accueil : le seuil de la boutique ---------- */
 .seuil { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(50px, 7vw, 140px); align-items: center; }
@@ -428,11 +499,16 @@ html.lumiere .heros .actions { transition-delay: 1s; }
   .entete-page { display: block; }
   .entete-page .chapo { margin-top: 26px; }
   .heros-c .chapo { margin-top: 22px; }
-  .maison, .seuil, .boutique, .deuil, .nu-grille, .facon-grille, .atelier-c, .ecriture, .ecriture.inv { grid-template-columns: minmax(0, 1fr); }
+  .seuil, .boutique, .deuil, .nu-grille, .facon-grille, .atelier-c, .ecriture, .ecriture.inv { grid-template-columns: minmax(0, 1fr); }
   .ecriture.inv .clair { order: 0; }
   .deuil-ph, .c-gauche { position: relative; top: 0; }
-  .frise { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .frise .f1, .frise .f3 { margin-top: 50px; }
+  .ba-tete, .nm-grille, .cmd-grille { grid-template-columns: minmax(0, 1fr); }
+  .salon-lien { display: block; }
+  .salon-ph .toile { height: 62svh; }
+  .salon { padding: 0; }
+  .salon-texte { position: relative; margin: -90px var(--marge) 0; }
+  .salon-detail { display: none; }
+  .venir-texte { max-width: none; right: var(--marge); }
   .fetes-liste { grid-template-columns: minmax(0, 1fr); gap: 56px; }
   .index { columns: 1; }
   .c-tableau { width: min(100%, 520px); }
@@ -446,16 +522,35 @@ html.lumiere .heros .actions { transition-delay: 1s; }
   .bande { padding-top: 84px; padding-bottom: 84px; }
   .titre { font-size: clamp(36px, 10vw, 54px); }
   .entete-page .titre, .deuil .titre { font-size: clamp(42px, 12vw, 60px); }
-  .faits { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .mur { gap: 64px 24px; margin-top: 70px; }
-  .mur .cadre { --h: 64vw !important; margin-top: 0 !important; }
-  .mur .cadre.photo { --h: 74vw !important; }
-  .frise { gap: 16px; }
-  .salle { grid-template-columns: 64px minmax(0, 1fr); gap: 4px 18px; padding: 18px 0; }
-  .salle-ph { width: 64px; grid-row: span 2; }
-  .salle-ph img { opacity: .9; filter: none; }
-  .salle-nom { font-size: 28px; }
-  .salle-mot { font-size: 13.5px; }
+  .mur-cols { gap: 16px; }
+  .mur-col:nth-child(2) { padding-top: 46px; }
+  .tab { margin-bottom: 30px; padding-top: 16px; }
+  .tab .baguette { padding: 5px; }
+  .tab.photo .pp { padding: 7px; }
+  .tab .lampe { width: 40%; }
+  .tab .cartel { margin-top: 10px; }
+  .tab .cartel b { font-size: 15px; }
+  .tab .cartel .illu { font-size: 9px; letter-spacing: .12em; }
+
+  .salon-ph .toile { height: 58svh; }
+  .salon-texte { margin-top: -70px; padding: 24px 22px; }
+  .salon-nom { font-size: 46px; }
+  .salon-mot { font-size: 15.5px; }
+  .nm-scene { aspect-ratio: 1; margin: 0 calc(var(--marge) * -1); }
+  .nm-texte { display: contents; }
+  .nm-grille { gap: 0; }
+  .nm .entete { order: 1; }
+  .nm-scene { order: 2; margin-top: 10px; }
+  .nm .chapo { order: 3; margin-top: 0; }
+  .nm-liste { order: 4; }
+  .nm .actions { order: 5; }
+  .nm { padding-top: 40px; }
+  .nm-liste { gap: 16px 18px; }
+  .nm-liste b { font-size: 22px; }
+  .cmd-nom { font-size: 32px; }
+  .venir-ph .toile { height: 88svh; }
+  .venir-ph .toile::before { background: linear-gradient(0deg, var(--fond) 0, color-mix(in srgb, var(--fond) 85%, transparent) 45%, transparent 80%); }
+  .venir-texte { bottom: 40px; }
   .clair.large .toile { height: 58svh; }
   .b-cols { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .duo { grid-template-columns: minmax(0, 1fr); }

@@ -173,7 +173,7 @@
     { id: 'anemone', nom: 'Anémones', min: 'anémones', lat: 'Anemone coronaria', g: 'tige-anemone', mois: [11, 12, 1, 2, 3, 9], quand: 'de l’automne au printemps' },
     { id: 'dahlia', nom: 'Dahlias', min: 'dahlias', lat: 'Dahlia', g: 'tige-dahlia', mois: [7, 8, 9, 10], quand: 'de juillet aux gelées' },
     { id: 'hortensia', nom: 'Hortensias', min: 'hortensias', lat: 'Hydrangea macrophylla', g: 'tige-hortensia', mois: [6, 7, 8, 9, 10, 11], quand: 'l’été, puis séchés à l’automne' },
-    { id: 'arum', nom: 'Arums', min: 'arums', lat: 'Zantedeschia aethiopica', g: 'tige-lys', k: [1, 2], mois: [3, 4, 5, 6, 12], quand: 'du printemps à l’été' },
+    { id: 'arum', nom: 'Arums', min: 'arums', lat: 'Zantedeschia aethiopica', g: 'tige-lys', k: [1], mois: [3, 4, 5, 6, 12], quand: 'du printemps à l’été' },
     { id: 'lys', nom: 'Lys', min: 'lys', lat: 'Lilium', g: 'tige-lys', k: [3], mois: [6, 7, 8] , quand: 'au cœur de l’été' },
     { id: 'orchidee', nom: 'Orchidées', min: 'orchidées', lat: 'Phalaenopsis', g: 'tige-orchidee', mois: [11, 12, 1, 2], quand: 'toute l’année, en pot' },
     { id: 'feuillage', nom: 'Eucalyptus', min: 'eucalyptus', lat: 'Eucalyptus gunnii', g: 'tige-feuillage', mois: [10, 11, 12, 1, 2], quand: 'toute l’année', fond: true }
@@ -233,9 +233,6 @@
       '<span class="lampe" aria-hidden="true"></span><div class="baguette"><div class="pp">' + img(k, '(max-width: 760px) 80vw, 34vw') + '</div></div>' +
       (cart ? '<figcaption class="cartel">' + cart + '</figcaption>' : '') + '</figure>';
   }
-  function cadreVide(h) {
-    return '<figure class="cadre vide" style="--r:0.8' + (h ? ';--h:' + h : '') + '"><span class="lampe" aria-hidden="true"></span><div class="baguette"><div class="pp"><p>Ici, <i>vos créations</i><span>vos plus beaux bouquets, accrochés comme des tableaux</span></p></div></div></figure>';
-  }
   function titre(sur, t, cls) {
     return '<header class="entete monte ' + (cls || '') + '"><p class="sur">' + sur + '</p><h2 class="titre">' + t + '</h2></header>';
   }
@@ -262,55 +259,92 @@
     return '<section class="heros heros-' + (DISP === 'a' && PERSO.length ? 'b' : DISP) + '"><span class="faisceau" aria-hidden="true"></span>' + (DISP === 'c' ? fig + texte : texte + fig) + '</section>';
   }
 
-  function maison() {
-    var phrase = F.description ? '« ' + e(F.description) + ' »' :
-      'Chaque fleur est choisie pour sa couleur, son port de tête, <em>la façon dont elle prendra la lumière.</em> Puis on compose, lentement, jusqu’à ce que le bouquet vous ressemble.';
-    var signe = F.description && PRENOM ? '<p class="signe">' + e(PRENOM) + ', ' + 'fleuriste' + (VILLE ? ' à ' + e(VILLE) : '') + '</p>' : '';
-    var faits = [];
-    faits.push(['Le métier', 'Fleuriste' + (VILLE ? ' à ' + e(VILLE) : '')]);
-    if (F.creation) faits.push(['Depuis', e(F.creation)]);
-    if (ADR) faits.push(['La boutique', e(ADR)]);
-    if (ET) faits.push(['Aujourd’hui', e(ET.txt)]);
-    if (F.communes && F.communes.length) faits.push(['Livraison', e(liste(F.communes))]);
-    return '<section class="maison bande"><div class="maison-texte"><p class="sur monte">La maison</p><p class="grande-phrase monte">' + phrase + '</p>' + signe +
-      '<dl class="faits monte">' + faits.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join('') + '</dl></div>' +
-      clair(persoOu('atelier', 0), 'maison-photo', null, '(max-width: 760px) 100vw, 44vw') + '</section>';
+  // un tableau accroché au mur du salon : cadre doré, ou baguette noire et passe-partout pour les photos du fleuriste
+  function tableau(k, i, cart) {
+    var o = ph(k);
+    return '<figure class="tab ' + (o.perso ? 'photo' : 'peinture') + ' t' + (i % 6) + '" data-hh="' + (1 / o.r + (cart ? .22 : .06) + (o.perso ? .12 : 0)).toFixed(3) + '"><span class="lampe" aria-hidden="true"></span><div class="baguette"><div class="pp">' +
+      '<div class="tab-img" style="aspect-ratio:' + o.r + '">' + img(k, '(max-width: 760px) 50vw, 32vw') + '</div></div></div>' +
+      (cart ? '<figcaption class="cartel">' + cart + '</figcaption>' : '') + '</figure>';
+  }
+  var NOMS_B = ['Bouquet de saison', 'Composition du soir', 'Bouquet champêtre', 'Bouquet à offrir', 'Composition de table', 'Bouquet rond', 'Haut et graphique', 'Bouquet du marché', 'Petit bouquet', 'Composition basse'];
+
+  // le mur des bouquets : toutes les photos du fleuriste (jusqu'à max), complétées par des illustrations s'il en a peu
+  function mur(max, cls) {
+    var reste = PERSO.slice(nPerso, nPerso + max), ks = reste.slice();
+    nPerso += reste.length;
+    var mini = 6;
+    for (var i = 0; ks.length < mini; i++) ks.push(pool('sombre', 4 + i));
+    return '<div class="mur-nuit ' + (cls || '') + '"><span class="mur-rayon" aria-hidden="true"></span><div class="mur-cols">' +
+      ks.map(function (k, i) { return tableau(k, i, typeof k === 'object' ? null : cartel(NOMS_B[i % NOMS_B.length], '')); }).join('') + '</div></div>';
+  }
+  function bouquetsAccueil() {
+    var n = PERSO.length - nPerso;
+    var t = n > 0 ? 'Ce que <i>' + e(NOM) + '</i> compose' : 'Composés pour vous, <i>tige par tige</i>';
+    var c = n > 0 ? 'Les créations de la boutique, accrochées comme des tableaux.' :
+      'Chaque fleur est choisie pour sa couleur, son port de tête, la façon dont elle prendra la lumière. Puis on compose, lentement, jusqu’à ce que le bouquet vous ressemble.';
+    return '<section class="bouquets-a bande"><div class="ba-tete">' + titre('Les bouquets', t) + '<div class="ba-droite monte"><p class="chapo">' + c + '</p>' +
+      '<div class="actions"><a class="bt plein" href="#composer">Composer le vôtre</a><a class="bt" href="#bouquets">Tous les bouquets</a></div></div></div>' +
+      mur(9) + (n > 9 ? '<p class="note monte"><a href="#bouquets">Les ' + (n - 9) + ' autres créations, sur la page Bouquets</a></p>' : '') + '</section>';
   }
 
-  function accrochage() {
-    var reste = PERSO.slice(nPerso, nPerso + 8), html;
-    if (reste.length) {
-      nPerso += reste.length;
-      html = reste.map(function (k, i) { return cadre(k, 'c' + (i % 4), null); }).join('');
-      return '<section class="accrochage bande">' + titre('Sortis de l’atelier', 'Ce que <i>' + e(NOM) + '</i> compose') +
-        '<div class="mur">' + html + '</div><p class="note monte">Les photos de ' + e(NOM) + ', accrochées comme des tableaux.</p></section>';
-    }
-    html = [pool('sombre', 4), pool('sombre', 5), pool('sombre', 6)].map(function (k, i) {
-      return cadre(k, 'c' + i, cartel(['Nature morte aux pivoines', 'Bouquet du soir', 'Composition d’automne'][i], ''));
-    }).join('') + cadreVide();
-    return '<section class="accrochage bande">' + titre('L’accrochage', 'Vos bouquets, <i>accrochés comme des tableaux</i>') +
-      '<div class="mur">' + html + '</div><p class="note monte">Ici prendront place les photos de vos créations. Celles-ci sont des photos d’illustration.</p></section>';
+  function parole() {
+    if (!F.description) return '';
+    return '<section class="parole bande"><blockquote class="monte"><p>« ' + e(F.description) + ' »</p>' +
+      (PRENOM ? '<footer>' + e(PRENOM) + ', fleuriste' + (VILLE ? ' à ' + e(VILLE) : '') + '</footer>' : '') + '</blockquote></section>';
   }
 
-  function saison() {
-    return '<section class="saison bande">' + titre('La saison', 'En ce moment, <i>en ' + MOIS[AUJ.getMonth()] + '</i>') +
-      '<div class="frise">' + SAISON.map(function (f, i) {
-        return clair(f.k1, 'f' + i, cartel(f.nom, '<em>' + f.lat + '</em>, ' + f.quand), '(max-width: 760px) 50vw, 24vw');
-      }).join('') + '</div><p class="note monte">Les fleurs arrivent selon les marchés et les producteurs : ' + e(NOM) + ' vous dira ce qui est là cette semaine.</p></section>';
-  }
-
-  function salles() {
+  // les occasions : de grandes salles, chacune sa lumière
+  function salons() {
     var S = [
-      ['bouquets', 'Les bouquets', 'de saison, champêtres, ronds, hauts et graphiques', pool('macro', 0)],
-      ['evenements', 'Mariages et événements', 'le jour J, les tables, l’arche, les fêtes', pool('mariage', 0)],
-      ['deuil', 'Le deuil', 'gerbes, couronnes, compositions, avec délicatesse', pool('deuil', 0)],
-      ['composer', 'Composer un bouquet', 'choisissez les fleurs, la demande part de votre téléphone', pool('macro', 1)],
-      ['boutique', 'La boutique', ADR ? e(ADR) : 'l’adresse, les horaires, la livraison', persoOu('atelier', 1)]
+      { id: 'composer', occ: 'Un anniversaire', nom: 'Offrir', mot: 'Un anniversaire, un merci, une naissance, un amour : dites pour qui, on compose pour elle, pour lui.', va: 'Composer un bouquet à offrir', k: pool('macro', 0), d: pool('macro', 2) },
+      { id: 'evenements', nom: 'Les mariages', mot: 'Le bouquet de la mariée, l’arche, les tables, la voiture : les fleurs d’un grand jour, à vos couleurs et à votre saison.', va: 'Préparer le jour J', k: pool('mariage', 0), d: pool('mariage', 1) },
+      { id: 'deuil', nom: 'Le deuil', mot: 'Gerbes, couronnes, compositions : des fleurs pour accompagner, préparées avec soin et sans hâte.', va: 'Fleurs de deuil', k: pool('deuil', 0) },
+      { id: 'bouquets', nom: 'Pour la maison', mot: 'La table du dimanche, l’entrée, le bureau : des fleurs de saison qui changent avec les semaines.', va: 'Voir les bouquets', k: pool('sombre', 11), d: pool('macro', 1) }
     ];
-    return '<section class="salles bande">' + titre('Les salles', 'Où voulez‑vous <i>aller&nbsp;?</i>') + '<nav class="salles-liste" aria-label="Les pages du site">' +
-      S.map(function (s) {
-        return '<a class="salle monte" href="#' + s[0] + '"><span class="salle-ph">' + img(s[3], '220px') + '</span><span class="salle-nom">' + s[1] + '</span><span class="salle-mot">' + s[2] + '</span></a>';
-      }).join('') + '</nav></section>';
+    return '<section class="salons">' + '<div class="bande salons-tete">' + titre('Les occasions', 'Pour offrir, pour fêter, <i>pour se souvenir</i>') + '</div>' +
+      S.map(function (s, i) {
+        return '<article class="salon' + (i % 2 ? ' inv' : '') + (s.d ? ' avec-detail' : '') + '">' +
+          '<a class="salon-lien" href="#' + s.id + '"' + (s.occ ? ' data-occ="' + e(s.occ) + '"' : '') + ' aria-label="' + e(s.nom) + '">' +
+          clair(s.k, 'salon-ph', null, '(max-width: 760px) 100vw, 66vw') +
+          (s.d ? '<span class="salon-detail" aria-hidden="true">' + img(s.d, '(max-width: 760px) 40vw, 20vw') + '</span>' : '') +
+          '<span class="salon-texte monte"><span class="salon-nom">' + s.nom + '</span><span class="salon-mot">' + s.mot + '</span><span class="salon-va">' + s.va + '</span></span></a></article>';
+      }).join('') + '</section>';
+  }
+
+  // la nature morte du mois : les fleurs de saison, posées ensemble dans la même ombre
+  var NM_PLACES = [[40, 48, 60], [66, 36, 46], [70, 68, 40], [28, 70, 38]];
+  function natureMorte() {
+    return '<section class="nm bande"><div class="nm-grille"><div class="nm-scene" aria-hidden="true"><span class="nm-table"></span>' +
+      SAISON.map(function (f, i) { var p = NM_PLACES[i]; return '<span class="nm-f f' + i + '" style="left:' + p[0] + '%;top:' + p[1] + '%;width:' + p[2] + '%">' + img(f.k1, '(max-width: 760px) 70vw, 30vw', f.nom) + '</span>'; }).join('') +
+      '</div><div class="nm-texte">' + titre('La saison', 'Nature morte <i>' + (/^[aeiouy]/.test(MOIS[AUJ.getMonth()]) ? 'd’' : 'de ') + MOIS[AUJ.getMonth()] + '</i>') +
+      '<p class="chapo monte">Les fleurs du mois, telles qu’elles arrivent du marché et des producteurs. ' + e(NOM) + ' vous dira ce qui est là cette semaine.</p>' +
+      '<ul class="nm-liste monte">' + SAISON.map(function (f) { return '<li><b>' + f.nom + '</b><span><em>' + f.lat + '</em>, ' + f.quand + '</span></li>'; }).join('') + '</ul>' +
+      '<div class="actions monte"><button type="button" class="bt plein nm-prendre">Les mettre dans mon bouquet</button></div></div></div></section>';
+  }
+
+  function commander() {
+    var f = prochainesFetes(1)[0];
+    var L = [['#composer', 'Composer en ligne', 'les fleurs, la teinte, le papier : la demande part de votre téléphone']];
+    if (TEL_L) L.push([TEL_L, 'Appeler', e(TEL)]);
+    else if (F.mail) L.push(['mailto:' + e(F.mail), 'Écrire', e(F.mail)]);
+    L.push(['#boutique', 'Passer à la boutique', ADR ? e(ADR) : 'l’adresse et les horaires']);
+    return '<section class="cmd bande"><div class="cmd-grille"><div>' + titre('Commander', 'Un bouquet pour demain, <i>ou pour samedi</i>') +
+      (f ? '<p class="cmd-fete monte">Prochaine fête à fleurs : <b>' + f[0] + '</b>, ' + JOURS[f[1].getDay()] + ' ' + f[1].getDate() + (f[1].getDate() === 1 ? 'er' : '') + ' ' + MOIS[f[1].getMonth()] + ', ' + dans(f[3]) + '.</p>' : '') +
+      '</div><nav class="cmd-liste" aria-label="Commander">' + L.map(function (l) {
+        return '<a class="cmd-l monte" href="' + l[0] + '"><span class="cmd-nom">' + l[1] + '</span><span class="cmd-mot">' + l[2] + '</span><span class="cmd-fl" aria-hidden="true">→</span></a>';
+      }).join('') + '</nav></div></section>';
+  }
+
+  function venir() {
+    var k = persoOu('atelier', 0);
+    var it = F.adresse ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(F.adresse + ' ' + (F.cp || '') + ' ' + VILLE) : '';
+    var auj = HOR ? plages(AUJ.getDay()) : null;
+    return '<section class="venir">' + clair(k, 'venir-ph', null, '100vw') + '<div class="venir-texte"><p class="sur monte">Venir</p><p class="adresse monte">' +
+      (F.adresse ? e(F.adresse) + '<span>' + e((F.cp ? F.cp + ' ' : '') + VILLE) + '</span>' : e(VILLE) + '<span>' + (F.cp ? e(F.cp) : '') + '</span>') + '</p>' +
+      (ET ? '<p class="etat monte ' + (ET.ouvert ? 'ouvert' : '') + '">' + e(ET.txt) + '</p>' : '') +
+      (auj ? '<p class="venir-auj monte">Aujourd’hui : ' + (auj.length ? auj.map(function (p) { return hh(p[0]) + ' à ' + hh(p[1]); }).join(', ') : 'fermé') + '</p>' : '') +
+      (F.communes && F.communes.length ? '<p class="venir-auj monte">Livraison à ' + e(liste(F.communes)) + '</p>' : '') +
+      '<div class="actions monte">' + (it ? '<a class="bt plein" href="' + e(it) + '" target="_blank" rel="noopener">L’itinéraire</a>' : '') + '<a class="bt" href="#boutique">Horaires et contact</a></div></div></section>';
   }
 
   function horairesHtml() {
@@ -322,15 +356,12 @@
     }).join('') + '</ul><p class="petit">Horaires à confirmer auprès de la boutique.</p>';
   }
 
-  function boutiqueResume() {
-    return '<section class="seuil bande"><div class="seuil-texte"><p class="sur monte">La boutique</p><p class="adresse monte">' +
-      (F.adresse ? e(F.adresse) + '<span>' + e((F.cp ? F.cp + ' ' : '') + VILLE) + '</span>' : e(VILLE) + '<span>' + (F.cp ? e(F.cp) : '') + '</span>') + '</p>' +
-      (ET ? '<p class="etat monte ' + (ET.ouvert ? 'ouvert' : '') + '">' + e(ET.txt) + '</p>' : '') +
-      '<div class="actions monte"><a class="bt plein" href="#boutique">Venir à la boutique</a>' + btAppel() + '</div></div>' +
-      cadre(persoOu('atelier', 2), 'seuil-cadre', null) + '</section>';
-  }
-
   /* --- BOUQUETS --- */
+  function creations() {
+    if (PERSO.length < 2) return '';
+    return '<section class="bouquets-a bande">' + titre('Les créations', 'Sorties de <i>l’atelier</i>') + '<div class="mur-nuit"><span class="mur-rayon" aria-hidden="true"></span><div class="mur-cols">' +
+      PERSO.map(function (k, i) { return tableau(k, i, null); }).join('') + '</div></div></section>';
+  }
   function pageBouquets() {
     var ECR = [
       ['Champêtre', 'Des tiges libres, des fleurs du jardin, des herbes : comme cueilli le matin même, et pourtant pensé tige par tige.', pool('sombre', 7)],
@@ -341,7 +372,7 @@
     var F3 = prochainesFetes(3);
     return '<div class="entete-page bande">' + titre('Les bouquets', 'Chaque bouquet, <i>une nature morte</i> qui vit') +
       '<p class="chapo monte">Des fleurs de saison, choisies une à une au marché et chez les producteurs, puis composées pour vous : pour offrir, pour la maison, pour dire merci.</p></div>' +
-      clair(pool('sombre', 9), 'large', cartel('Bouquet de saison', 'la lumière du soir sur la table'), '100vw') +
+      clair(pool('sombre', 10), 'large', cartel('Bouquet de saison', 'la lumière du soir sur la table'), '100vw') + creations() +
       '<section class="ecritures bande">' + titre('Quatre écritures', 'Une même fleur, <i>quatre façons</i> de la dire') +
       ECR.map(function (x, i) {
         return '<div class="ecriture ' + (i % 2 ? 'inv' : '') + '">' + clair(x[2], '', null, '(max-width: 760px) 100vw, 46vw') +
@@ -457,7 +488,7 @@
     '<nav class="nav" aria-label="Menu">' + nav() + '</nav><div class="tete-d"><a class="bt plein petit-bt" href="#composer" data-lien="composer">Composer</a>' + (appel ? appel.replace('class="bt fin"', 'class="bt fin petit-bt appel-tete"') : '') +
     '<button class="burger" type="button" aria-expanded="false" aria-controls="menu-tel">Menu</button></div></header>' +
     '<main>' +
-    '<div class="page" data-page="accueil">' + heros() + maison() + accrochage() + saison() + salles() + boutiqueResume() + '</div>' +
+    '<div class="page" data-page="accueil">' + heros() + bouquetsAccueil() + parole() + salons() + natureMorte() + commander() + venir() + '</div>' +
     '<div class="page" data-page="bouquets" hidden>' + pageBouquets() + '</div>' +
     '<div class="page" data-page="evenements" hidden>' + pageEvenements() + '</div>' +
     '<div class="page" data-page="deuil" hidden>' + pageDeuil() + '</div>' +
@@ -465,7 +496,7 @@
     '<div class="page" data-page="boutique" hidden>' + pageBoutique() + '</div>' +
     '</main>' + pied() +
     '<div class="menu-tel" id="menu-tel" hidden><nav>' + PAGES.map(function (p) { return '<a href="#' + p[0] + '">' + p[1] + '</a>'; }).join('') + '</nav>' + (appel ? '<div class="menu-tel-bas">' + appel + '</div>' : '') + '</div>' +
-    '<div class="passe" aria-hidden="true"><span class="passe-ombre"></span><p class="passe-nom"></p></div>' +
+    '<div class="lueur" aria-hidden="true"></div><div class="passe" aria-hidden="true"><span class="passe-ombre"></span><p class="passe-nom"></p></div>' +
     (bonjour ? '<div class="bonjour" aria-label="Bienvenue"><span class="bj-fente" aria-hidden="true"></span><figure class="bj-fleur"><div class="toile">' + img(HEROS_K, '60vw', '', true) + '<span class="voile"></span></div></figure>' +
       '<div class="bj-textes"><p class="bj-mot">Bonjour' + (PRENOM ? ' ' + e(PRENOM) : '') + ',</p><p class="bj-nom">voici le site de <b>' + e(NOM) + '</b>, ' + 'fleuriste' + (VILLE ? ' à ' + e(VILLE) : '') + '</p></div></div>' : '')));
 
@@ -480,7 +511,7 @@
   function haut(imm) { if (lenis) lenis.scrollTo(0, { immediate: true, force: true }); else W.scrollTo(0, 0); }
 
   /* ---------- la lumière au défilement : un voile d'ombre glisse et découvre la photo ---------- */
-  var CL = [], vis = new Set(), vh = innerHeight, tete = $('.tete'), colle = false;
+  var CL = [], vis = new Set(), vh = innerHeight, tete = $('.tete'), colle = false, lueur = $('.lueur'), lueurP = -1;
   function geo() {
     vh = innerHeight;
     var y = W.scrollY;
@@ -488,11 +519,12 @@
   }
   function eclaire(y) {
     vis.forEach(function (c) {
-      var p = (y + vh - c.top) / (vh * 0.72);
+      var p = c.bal ? (y + vh - c.top) / (c.h + vh * 0.6) : (y + vh * 1.06 - c.top) / (vh * 0.5);
       p = p < 0 ? 0 : p > 1 ? 1 : p;
       p = p * p * (3 - 2 * p);
       if (Math.abs(p - c.p) > 0.002) { c.p = p; c.el.style.setProperty('--l', p.toFixed(3)); }
     });
+    if (lueur) { var dh = D.documentElement.scrollHeight - vh, sp = dh > 0 ? y / dh : 0; if (Math.abs(sp - lueurP) > 0.001) { lueurP = sp; lueur.style.setProperty('--sp', sp.toFixed(4)); } }
     var c2 = y > 30;
     if (c2 !== colle) { colle = c2; tete.classList.toggle('colle', c2); }
   }
@@ -500,8 +532,8 @@
     es.forEach(function (x) { var c = x.target._c; if (x.isIntersecting) vis.add(c); else vis.delete(c); });
     eclaire(lenis ? lenis.animatedScroll : W.scrollY);
   }, { rootMargin: '15% 0px 15% 0px' });
-  $$('.clair:not(.intro)').forEach(function (el) {
-    var c = { el: el, top: 0, h: 0, p: -1 }; el._c = c; CL.push(c);
+  $$('.clair:not(.intro), .mur-nuit').forEach(function (el) {
+    var c = { el: el, top: 0, h: 0, p: -1, bal: el.classList.contains('mur-nuit') }; el._c = c; CL.push(c);
     if (CALME) el.style.setProperty('--l', 1); else ioC.observe(el);
   });
   if (lenis) lenis.on('scroll', function (l) { eclaire(l.animatedScroll); });
@@ -511,7 +543,26 @@
   var ioM = new IntersectionObserver(function (es) {
     es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); ioM.unobserve(x.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  function observeMonte(r) { $$('.monte:not(.vu), .cadre:not(.vu):not(.intro)', r).forEach(function (el) { ioM.observe(el); }); }
+  function observeMonte(r) { $$('.monte:not(.vu), .cadre:not(.vu):not(.intro), .tab:not(.vu), .nm-scene:not(.vu), .salon-detail:not(.vu)', r).forEach(function (el) { ioM.observe(el); }); }
+
+  /* ---------- le mur : les tableaux répartis dans la colonne la plus courte ---------- */
+  var nColMur = 0;
+  function rangeMurs() {
+    var n = innerWidth <= 980 ? 2 : 3;
+    if (n === nColMur) return; nColMur = n;
+    $$('.mur-cols').forEach(function (m) {
+      var tabs = $$('.tab', m).sort(function (a, b) { return a._i - b._i; });
+      m.innerHTML = '';
+      var cols = [], hs = [];
+      for (var i = 0; i < n; i++) { var c = D.createElement('div'); c.className = 'mur-col'; m.appendChild(c); cols.push(c); hs.push(i === 1 ? .18 : 0); }
+      tabs.forEach(function (t) {
+        var j = 0; for (var i = 1; i < n; i++) if (hs[i] < hs[j] - .01) j = i;
+        cols[j].appendChild(t); hs[j] += parseFloat(t.getAttribute('data-hh')) || 1.3;
+      });
+    });
+  }
+  $$('.tab').forEach(function (t, i) { t._i = i; });
+  rangeMurs();
 
   /* ---------- le nom ---------- */
   function ajusteTout() { $$('.nom-ajuste').forEach(function (h) { if (h.offsetParent) ajusteNom(h); }); }
@@ -630,8 +681,8 @@
         ', ' + (CHOIX.papier === 'À votre idée' ? 'le papier à votre idée' : 'papier ' + CHOIX.papier.toLowerCase()) + '. ';
       if (CHOIX.occasion !== 'Pour le plaisir') t += 'C’est pour ' + CHOIX.occasion.toLowerCase() + '. ';
       if (CHOIX.jour) t += 'Pour le ' + dateLongue(new Date(CHOIX.jour + 'T12:00:00')) + ', ';
-      else t += 'Pour ';
-      t += (CHOIX.mode === 'En livraison' ? 'en livraison (je vous donne l’adresse).' : 'à retirer à la boutique.');
+      var m = CHOIX.mode === 'En livraison' ? 'en livraison (je vous donne l’adresse).' : 'à retirer à la boutique.';
+      t += CHOIX.jour ? m : m.charAt(0).toUpperCase() + m.slice(1);
       if (CHOIX.mot.trim()) t += ' Le mot sur la carte : « ' + CHOIX.mot.trim() + ' ».';
       t += ' Pouvez-vous me dire si c’est possible, et à quel prix ?';
     }
@@ -665,6 +716,20 @@
   $('.c-mot').addEventListener('input', function (ev) { CHOIX.mot = ev.target.value; message(); });
   $('.c-qui').addEventListener('input', function (ev) { CHOIX.qui = ev.target.value; message(); });
   dessine();
+  function occasion(o) {
+    var sel = $('.c-occ'); if (!sel) return;
+    CHOIX.occasion = o; sel.value = o; message();
+  }
+  D.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('[data-occ]');
+    if (a) occasion(a.getAttribute('data-occ'));
+  }, true);
+  var prendre = $('.nm-prendre');
+  if (prendre) prendre.addEventListener('click', function () {
+    CHOIX.fleurs = SAISON.map(function (f) { return f.id; }).slice(0, 5); dessine();
+    if (location.hash !== '#composer') history.pushState(null, '', '#composer');
+    aller('composer');
+  });
 
   /* ---------- démarrage ---------- */
   var depart = hashPage();
@@ -693,7 +758,7 @@
   function go() { if (parti) return; parti = true; demarre(); }
   pret.then(go); setTimeout(go, 1200);
   var tr;
-  W.addEventListener('resize', function () { clearTimeout(tr); tr = setTimeout(function () { ajusteTout(); geo(); eclaire(lenis ? lenis.animatedScroll : W.scrollY); }, 160); });
+  W.addEventListener('resize', function () { clearTimeout(tr); tr = setTimeout(function () { rangeMurs(); ajusteTout(); geo(); eclaire(lenis ? lenis.animatedScroll : W.scrollY); }, 160); });
   W.addEventListener('load', function () { geo(); eclaire(lenis ? lenis.animatedScroll : W.scrollY); });
   // les images qui arrivent changent les hauteurs : on remesure, sans jamais le faire pendant le défilement
   var tg;
