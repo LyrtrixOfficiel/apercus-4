@@ -24,6 +24,10 @@
     bleu: ['#7391f2', '#4a64c6', '#b6c7ff'],
     blush: ['#ffd5d8', '#f4a9b3', '#fff2f0'],
     prune: ['#8d3f7a', '#662a59', '#bb6ba6'],
+    // 06/12 : les blancs du deuil et des mariages (ivoire chaud, blanc froid un peu vert) et un rose poudré
+    ivoire: ['#fbf1dc', '#e6d2ad', '#fffaf0'],
+    neige: ['#f7f8f1', '#d5dfca', '#ffffff'],
+    poudre: ['#f6d1cc', '#e2a7a6', '#fde7e3'],
   };
   E.VERTS = { tige: '#3f9c57', clair: '#6cc070', fonce: '#2c7a45', sauge: '#9fc6a7', saugeFonce: '#78a886' };
   var COEUR = '#2c1631', JAUNE = '#f9c842', JAUNE2 = '#e19f1d';
@@ -112,8 +116,10 @@
     orchidee: { boite: [1.08, 1.08, 1.08, 1.08], face: 1, d: function (c, r, t) {
       couronne(c, 3, r, r * .26, t[1], 0, 1);
       c.fillStyle = t[0]; c.save(); c.rotate(TAU / 4 + .12); petale(c, r, r * .5); c.restore(); c.save(); c.rotate(-TAU / 4 - .12); petale(c, r, r * .5); c.restore();
-      c.fillStyle = '#d62b63'; c.save(); c.rotate(TAU / 2); petale(c, r * .5, r * .26); c.restore();
-      disque(c, 0, -r * .02, r * .13, JAUNE); disque(c, 0, r * .12, r * .06, '#a2194a');
+      // le labelle : framboise sur une orchidée de couleur, jaune pâle sur une blanche, rose tendre sur une poudrée
+      var cl = hex(t[0]), som = cl[0] + cl[1] + cl[2], pale = som > 700, tendre = !pale && som > 600;
+      c.fillStyle = pale ? '#f0d27e' : tendre ? '#e58aa2' : '#d62b63'; c.save(); c.rotate(TAU / 2); petale(c, r * .5, r * .26); c.restore();
+      disque(c, 0, -r * .02, r * .13, pale ? '#f7e3a4' : JAUNE); disque(c, 0, r * .12, r * .06, pale ? '#d6ad4e' : tendre ? '#c9587a' : '#a2194a');
     } },
     bleuet: { boite: [1.05, 1.05, 1.05, 1.05], face: 1, d: function (c, r, t) {
       function ev(n, L, W, col, rot) { c.fillStyle = col; for (var i = 0; i < n; i++) { c.save(); c.rotate(rot + i * TAU / n); c.beginPath(); c.moveTo(0, 0); c.lineTo(-W, -L * .8); c.lineTo(-W * .5, -L); c.lineTo(0, -L * .82); c.lineTo(W * .5, -L); c.lineTo(W, -L * .8); c.closePath(); c.fill(); c.restore(); } }
@@ -143,6 +149,39 @@
       c.strokeStyle = E.VERTS.saugeFonce; c.lineWidth = Math.max(2, r * .1); c.lineCap = 'round'; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(r * .1, -r * 1.7, 0, -r * 3.2); c.stroke();
       for (var i = 0; i < 7; i++) { var y = -r * .45 - i * r * .42, s = r * (.44 - i * .035); disque(c, -s * .95, y, s, i % 2 ? E.VERTS.sauge : E.VERTS.saugeFonce); disque(c, s * .95, y - r * .2, s, i % 2 ? E.VERTS.saugeFonce : E.VERTS.sauge); }
       disque(c, 0, -r * 3.25, r * .2, E.VERTS.sauge);
+    } },
+    // 06/12 : les fleurs du deuil et des mariages
+    chrysantheme: { boite: [1.06, 1.06, 1.06, 1.06], face: 1, d: function (c, r, t) {
+      couronne(c, 24, r, r * .075, t[1], 0, 1); couronne(c, 22, r * .9, r * .08, t[0], TAU / 44, 1);
+      couronne(c, 18, r * .7, r * .085, t[2], .1, 1); couronne(c, 14, r * .5, r * .09, t[0], .25, 1);
+      couronne(c, 10, r * .32, r * .09, t[1], .4, 1); couronne(c, 7, r * .17, r * .08, t[2], .6, 1);
+    } },
+    gypsophile: { boite: [1.3, 2.45, 1.3, .1], d: function (c, r, t) {
+      var B = [[-.95, -1.7], [-.5, -2.12], [0, -2.28], [.52, -2.08], [.98, -1.66], [-.62, -1.22], [.66, -1.28], [.12, -1.62]], i, k;
+      c.strokeStyle = E.VERTS.saugeFonce; c.lineWidth = Math.max(1, r * .035); c.lineCap = 'round';
+      for (i = 0; i < B.length; i++) { c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(B[i][0] * r * .25, B[i][1] * r * .55, B[i][0] * r, B[i][1] * r); c.stroke(); }
+      for (i = 0; i < B.length; i++) for (k = 0; k < 8; k++) {
+        var a = k * 2.4 + i, d = r * (.05 + .17 * ((k * 37 + i * 11) % 10) / 10), x = B[i][0] * r + Math.cos(a) * d, y = B[i][1] * r + Math.sin(a) * d, s = r * (.075 + .03 * (k % 2));
+        disque(c, x, y, s, t[1]); disque(c, x - s * .15, y - s * .15, s * .78, k % 3 ? t[0] : t[2]);
+      }
+    } },
+    muguet: { boite: [.8, 2.6, 1.05, .1], d: function (c, r, t) {
+      c.fillStyle = E.VERTS.fonce; c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(-r * .85, -r * .6, -r * .7, -r * 1.7, -r * .2, -r * 2.3); c.bezierCurveTo(-r * .25, -r * 1.5, -r * .2, -r * .7, 0, 0); c.fill();
+      c.strokeStyle = E.VERTS.tige; c.lineWidth = Math.max(1.2, r * .05); c.lineCap = 'round';
+      c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(r * .12, -r * 1.4, r * .55, -r * 2.4); c.stroke();
+      for (var i = 0; i < 6; i++) {
+        var u = .42 + i * .1, w = 1 - u, x = 2 * w * u * r * .12 + u * u * r * .55, y = 2 * w * u * -r * 1.4 + u * u * -r * 2.4, s = r * (.17 - i * .015);
+        c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + r * .2, y, x + r * .22, y + r * .16); c.stroke();
+        var bx = x + r * .22, by = y + r * .16 + s * .9;
+        disque(c, bx, by, s, t[1]); disque(c, bx - s * .12, by - s * .15, s * .86, t[0]);
+        disque(c, bx - s * .55, by + s * .75, s * .28, t[0]); disque(c, bx, by + s * .85, s * .28, t[2]); disque(c, bx + s * .55, by + s * .75, s * .28, t[0]);
+      }
+    } },
+    arum: { boite: [.78, 2.3, .78, .1], d: function (c, r, t) {
+      c.fillStyle = t[1]; c.beginPath(); c.moveTo(-r * .09, 0); c.bezierCurveTo(-r * .5, -r * .7, -r * .72, -r * 1.5, -r * .56, -r * 2.02); c.bezierCurveTo(-r * .2, -r * 2.28, r * .42, -r * 2.2, r * .72, -r * 1.76); c.bezierCurveTo(r * .46, -r * 1.5, r * .4, -r * .7, r * .09, 0); c.closePath(); c.fill();
+      c.fillStyle = t[0]; c.beginPath(); c.moveTo(-r * .05, -r * .12); c.bezierCurveTo(-r * .42, -r * .76, -r * .58, -r * 1.46, -r * .47, -r * 1.92); c.bezierCurveTo(-r * .12, -r * 2.08, r * .32, -r * 1.98, r * .58, -r * 1.72); c.bezierCurveTo(r * .32, -r * 1.42, r * .3, -r * .7, r * .05, -r * .12); c.closePath(); c.fill();
+      c.fillStyle = t[2]; c.beginPath(); c.moveTo(-r * .1, -r * 1.2); c.bezierCurveTo(-r * .3, -r * 1.6, -r * .1, -r * 1.95, r * .25, -r * 1.85); c.bezierCurveTo(r * .05, -r * 1.65, r * .02, -r * 1.4, -r * .1, -r * 1.2); c.fill();
+      c.fillStyle = JAUNE; c.beginPath(); c.ellipse(0, -r * 1.42, r * .075, r * .34, .15, 0, TAU); c.fill();
     } },
     feuille: { boite: [1.1, 2.4, 1.1, .1], d: function (c, r) {
       c.fillStyle = E.VERTS.fonce; c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(-r * 1.5, -r * .5, -r * 1.1, -r * 2.0, 0, -r * 2.3); c.bezierCurveTo(r * 1.1, -r * 2.0, r * 1.5, -r * .5, 0, 0); c.fill();
@@ -323,7 +362,7 @@
         if (d < R) {
           var k = 1 - d / R; k *= k;
           pous = (dx >= 0 ? 1 : -1) * k * .85 + borne(this.pvx * .0016, -.9, .9) * k;
-          if (Math.abs(this.pvx) > 500 && k > .35 && Math.random() < .05 && ESP[f.esp].face) this.petales(hx, hy, f.teinte, 2, .6);
+          if (!o.lent && Math.abs(this.pvx) > 500 && k > .35 && Math.random() < .05 && ESP[f.esp].face) this.petales(hx, hy, f.teinte, 2, .6);
         }
       }
       var acc = (vent + pous - f.a) * f.raide - f.v * 5.2;

@@ -3,8 +3,10 @@
 @font-face { font-family: 'Fell'; src: url(polices/fell-canon.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Fell'; src: url(polices/fell-canon-italique.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: 'Marcellus'; src: url(polices/marcellus.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Cormorant'; src: url(polices/cormorant-var.woff2) format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Cormorant'; src: url(polices/cormorant-italique-var.woff2) format('woff2'); font-weight: 300 700; font-style: italic; font-display: swap; }
+/* 06/12 : Cormorant remplacé par EB Garamond (jeu « precieux ») : en grand, les accents de Cormorant (é, ê, î) deviennent
+   des pointes fines et raides, même avec le fichier complet ; EB Garamond garde le Garamond fin, accents nets */
+@font-face { font-family: 'EB Garamond'; src: url(polices/garamond.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'EB Garamond'; src: url(polices/garamond-italique.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: 'Inter'; src: url(polices/inter-300.woff2) format('woff2'); font-weight: 300; font-display: swap; }
 @font-face { font-family: 'Inter'; src: url(polices/inter-400.woff2) format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Inter'; src: url(polices/inter-500.woff2) format('woff2'); font-weight: 500; font-display: swap; }
@@ -19,9 +21,9 @@
 [data-palette="grenat"] { --metal: #c9a265; --metal2: #6c4b2d; --fond: #110607; --fond2: #1b0b0c; --fond3: #2a1315; --encre: #f4e3dd; --doux: #bc9d96; --or: #e5917c; --or2: #873832; --lum: 255, 210, 192; --pp: #f0e5df; }
 
 /* ---------- polices : fines et précieuses ---------- */
-:root, [data-polices="flamand"] { --t: 'Fell', 'Cormorant', Georgia, serif; --ti: 'Fell', Georgia, serif; --tp: 400; --tl: -0.012em; }
+:root, [data-polices="flamand"] { --t: 'Fell', 'EB Garamond', Georgia, serif; --ti: 'Fell', Georgia, serif; --tp: 400; --tl: -0.012em; }
 [data-polices="gravure"] { --t: 'Marcellus', Georgia, serif; --ti: 'Fell', Georgia, serif; --tp: 400; --tl: 0; }
-[data-polices="precieux"] { --t: 'Cormorant', Georgia, serif; --ti: 'Cormorant', Georgia, serif; --tp: 300; --tl: -0.01em; }
+[data-polices="precieux"] { --t: 'EB Garamond', Georgia, serif; --ti: 'EB Garamond', Georgia, serif; --tp: 400; --tl: -0.01em; }
 
 * { box-sizing: border-box; }
 html { background: var(--fond); color: var(--encre); -webkit-text-size-adjust: 100%; overflow-x: clip; }
@@ -570,4 +572,42 @@ html.bonjour-actif .lueur { opacity: 0; }
   .heros-mur .cartel { margin-top: 10px; }
   .tel-grand a { font-size: clamp(34px, 10vw, 48px); }
   .nu-boutons button { font-size: 24px; }
+}
+
+/* ---------- occasions (06/12) ---------- */
+/* le deuil : une lumière calme, l'accent rose ou cuivre s'efface vers un gris crème */
+.page[data-page="deuil"], .salon-deuil, .composer.mode-deuil { --or: color-mix(in srgb, var(--encre) 72%, var(--doux)); --lum: 232, 230, 224; }
+.salon-petits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2vw, 34px); max-width: 760px; margin: clamp(36px, 4vw, 60px) 0 0 auto; }
+.salon-petits .toile { aspect-ratio: 4 / 5; }
+.salon-petits .cartel b { font-size: 16px; }
+/* les fêtes : une petite toile au-dessus de la date */
+.fete-ph { width: min(220px, 70%); margin: 0 auto 26px; }
+.fete-ph .toile { aspect-ratio: 4 / 5; }
+/* mariages : la mariée, la boutonnière, les tables */
+.fl-tabs { display: grid; grid-template-columns: 1.15fr .8fr 1fr; gap: clamp(20px, 2.6vw, 46px); align-items: start; margin-top: 60px; }
+.fl-tabs .toile { aspect-ratio: 4 / 5; }
+.fl-tabs .t1 { margin-top: 90px; }
+.fl-tabs .t2 { margin-top: 30px; }
+/* deuil : les fleurs du souvenir, un mur de petites toiles blanches */
+.souvenir .chapo { max-width: 40em; }
+.souv-mur { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(16px, 2vw, 36px); align-items: start; margin-top: 60px; }
+.souv-mur .toile { aspect-ratio: 3 / 4; }
+.souv-mur .t1, .souv-mur .t3 { margin-top: 70px; }
+.c-occ-mot { margin-top: 10px; font-style: italic; }
+@media (max-width: 980px) {
+  .salon-petits { margin: 30px var(--marge) 0; max-width: none; }
+  .souv-mur { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .souv-mur .t1, .souv-mur .t3 { margin-top: 40px; }
+  .souv-mur .t4 { display: none; }
+  .fl-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fl-tabs .t0 { grid-column: 1 / -1; }
+  .fl-tabs .t0 .toile { aspect-ratio: 4 / 3; }
+  .fl-tabs .t1 { margin-top: 0; }
+  .fl-tabs .t2 { margin-top: 40px; }
+}
+@media (max-width: 640px) {
+  .salon-petits { gap: 10px; }
+  .salon-petits .cartel span { display: none; }
+  .salon-petits .cartel b { font-size: 14px; }
+  .fete-ph { width: 62%; }
 }

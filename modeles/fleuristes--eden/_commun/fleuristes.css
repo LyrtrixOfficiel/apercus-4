@@ -431,8 +431,8 @@ h1 em,h2 em,.adr em{font-family:var(--acc);font-style:var(--acc-style);font-weig
 .md-fleurs{display:flex;gap:6px;margin:12px 0 18px}
 .md-fleurs span{animation:pousse .6s calc(var(--n)*90ms) cubic-bezier(.3,1.6,.5,1) backwards}
 @keyframes pousse{from{transform:scale(0) rotate(-50deg)}}
-.ma-liste{background:var(--rose);color:var(--rose-encre)}
-.ma-liste h2 em{color:var(--rose-em)}
+.ma-liste{background:var(--blush);color:var(--vin)} /* 06/12 : un mariage lumineux, plus de rose vif */
+.ma-liste h2 em,.ma-liste .kicker{color:var(--blush-em)}
 .ml-g{display:grid;gap:30px;align-items:center}
 .ml-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .ml-photos .cadre{aspect-ratio:3/4.3}

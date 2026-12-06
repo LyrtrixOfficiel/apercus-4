@@ -114,13 +114,13 @@
     var meres = dernierDimanche(a, 4), pent = paques(a); pent.setDate(pent.getDate() + 49);
     if (meres.getMonth() === pent.getMonth() && meres.getDate() === pent.getDate()) meres = dimanche(a, 5, 1);
     return [
-      { n: 'La Saint-Valentin', d: new Date(a, 1, 14), t: 'Des roses rouges, bien sûr. Ou tout simplement ses fleurs préférées.' },
-      { n: 'La fête des grands-mères', d: dimanche(a, 2, 1), t: 'Un bouquet de printemps, ou une plante qui dure.' },
-      { n: 'Le 1er mai', d: new Date(a, 4, 1), t: 'Le brin de muguet, qui porte bonheur.' },
-      { n: 'La fête des mères', d: meres, t: 'Le grand jour des fleuristes : on commande quelques jours avant.' },
-      { n: 'La fête des pères', d: dimanche(a, 5, 3), t: 'Une plante, un bouquet champêtre, pourquoi pas.' },
-      { n: 'La Toussaint', d: new Date(a, 10, 1), t: 'Les chrysanthèmes et les compositions pour fleurir les tombes.' },
-      { n: 'Noël', d: new Date(a, 11, 25), t: 'Amaryllis, houx, sapin : la table et la porte en fête.' }
+      { n: 'La Saint-Valentin', g: 'fete-valentin', d: new Date(a, 1, 14), t: 'Des roses rouges, bien sûr. Ou tout simplement ses fleurs préférées.' },
+      { n: 'La fête des grands-mères', g: 'ton-poudre', d: dimanche(a, 2, 1), t: 'Un bouquet de printemps, ou une plante qui dure.' },
+      { n: 'Le 1er mai', g: 'fete-muguet', d: new Date(a, 4, 1), t: 'Le brin de muguet, qui porte bonheur.' },
+      { n: 'La fête des mères', g: 'fete-meres', d: meres, t: 'Le grand jour des fleuristes : on commande quelques jours avant.' },
+      { n: 'La fête des pères', g: 'lum-douce', d: dimanche(a, 5, 3), t: 'Une plante, un bouquet champêtre, pourquoi pas.' },
+      { n: 'La Toussaint', g: 'fete-toussaint', d: new Date(a, 10, 1), t: 'Les chrysanthèmes et les compositions pour fleurir les tombes.' },
+      { n: 'Noël', g: 'fete-noel', d: new Date(a, 11, 25), t: 'Amaryllis, houx, sapin : la table et la porte en fête.' }
     ];
   }
   var jour0 = new Date(AUJ.getFullYear(), AUJ.getMonth(), AUJ.getDate());
@@ -143,17 +143,35 @@
 
   /* ---------------- le compositeur : ses fleurs, ses teintes, ses papiers ---------------- */
   var ESPECES = [['rose', 'Roses', 'Rosa'], ['pivoine', 'Pivoines', 'Paeonia'], ['renoncule', 'Renoncules', 'Ranunculus'], ['tulipe', 'Tulipes', 'Tulipa'],
-    ['anemone', 'Anémones', 'Anemone'], ['gerbera', 'Gerberas', 'Gerbera'], ['pavot', 'Pavots', 'Papaver'], ['sechees', 'Fleurs séchées', 'Lunaria, Cortaderia']].filter(function (x) { return NB['tige-' + x[0]]; });
+    ['anemone', 'Anémones', 'Anemone'], ['gerbera', 'Gerberas', 'Gerbera'], ['pavot', 'Pavots', 'Papaver'], ['sechees', 'Fleurs séchées', 'Lunaria, Cortaderia'],
+    ['lys', 'Lys', 'Lilium'], ['chrysantheme', 'Chrysanthèmes', 'Chrysanthemum'], ['orchidee', 'Orchidées', 'Phalaenopsis'], ['gypsophile', 'Gypsophile', 'Gypsophila'],
+    ['feuillage', 'Eucalyptus', 'Eucalyptus']].filter(function (x) { return NB['tige-' + x[0]] || (x[0] === 'orchidee' && NB['lum-douce'] >= 7); });
   var ESP_PH = { rose: 3, anemone: 2, renoncule: 1, tulipe: 1, sechees: 2 };
-  function phEsp(f) { var n = NB['tige-' + f] || 0; return n ? cle('tige-' + f, Math.min(n, ESP_PH[f] || 1)) : null; }
+  // pour un deuil ou un mariage, la rose et la renoncule sont blanches
+  var ESP_BLANC = { rose: 1, renoncule: 2 };
+  function phEsp(f, blanc) {
+    if (f === 'orchidee') return NB['tige-orchidee'] ? cle('tige-orchidee', 1) : cle('lum-douce', 7);
+    var n = NB['tige-' + f] || 0; return n ? cle('tige-' + f, Math.min(n, (blanc && ESP_BLANC[f]) || ESP_PH[f] || 1)) : null;
+  }
+  // les fleurs que le compositeur propose selon l’occasion (index de OCCAS)
+  var ESP_OCC = { def: ['rose', 'pivoine', 'renoncule', 'tulipe', 'anemone', 'gerbera', 'pavot', 'sechees'],
+    2: ['rose', 'pivoine', 'renoncule', 'tulipe', 'anemone', 'pavot'], 4: ['renoncule', 'pivoine', 'rose', 'tulipe', 'gypsophile'],
+    6: ['pivoine', 'rose', 'renoncule', 'gypsophile', 'feuillage', 'lys'], 7: ['lys', 'rose', 'chrysantheme', 'orchidee', 'feuillage'] };
   var TONS = [['poudre', 'Poudré', '#efc6bd', 'dans les tons poudrés'], ['blanc', 'Blanc', '#f6f2ea', 'dans les blancs'], ['vif', 'Vif', '#c2263a', 'dans les tons vifs'],
     ['solaire', 'Solaire', '#efb02c', 'dans les jaunes et les orangés'], ['champetre', 'Champêtre', 'conic-gradient(#e0574a 0 25%,#f0b52e 0 50%,#6b7bd1 0 75%,#f2ede4 0)', 'champêtre, de toutes les couleurs'],
     ['violet', 'Violet', '#7b4a9c', 'dans les violets et les mauves'], ['sec', 'Séché', '#c9b089', 'en fleurs séchées']].filter(function (x) { return NB['ton-' + x[0]]; });
   var TAILLES = [['petit', 'Petit', .84, 'un petit bouquet'], ['moyen', 'Moyen', .94, 'un bouquet moyen'], ['genereux', 'Généreux', 1.04, 'un bouquet généreux']];
   var PAPIERS = [['kraft', 'Kraft', '#c49a68', 'emballé dans du papier kraft'], ['soie', 'Soie blanche', '#f6f1ea', 'emballé dans du papier de soie blanc'],
     ['poudre', 'Poudré', '#ecc9c1', 'emballé dans un papier poudré'], ['noir', 'Noir', '#2b2826', 'emballé dans un papier noir'], ['sans', 'Sans papier', '#cdb489', 'sans papier, simplement noué de raphia']];
-  var OCCAS = [['Pour offrir', 'pour offrir'], ['Un anniversaire', 'pour un anniversaire'], ['Je t’aime', 'pour dire je t’aime'], ['Merci', 'pour dire merci'],
-    ['Une naissance', 'pour une naissance'], ['Pour la maison', 'pour la maison'], ['Un mariage', 'pour un mariage'], ['Un deuil', 'pour un deuil']];
+  // [bouton, dans la demande, teinte proposée, mot d’exemple sur la carte]
+  var OCCAS = [['Pour offrir', 'pour offrir', '', 'Avec toute mon affection.'], ['Un anniversaire', 'pour un anniversaire', '', 'Joyeux anniversaire, maman.'],
+    ['Je t’aime', 'pour dire je t’aime', 'vif', 'Je t’aime.'], ['Merci', 'pour dire merci', 'champetre', 'Merci pour tout !'],
+    ['Une naissance', 'pour une naissance', 'poudre', 'Bienvenue, petite Jeanne !'], ['Pour la maison', 'pour la maison', '', 'Rien, ou quelques mots.'],
+    ['Un mariage', 'pour un mariage', 'blanc', ''], ['Un deuil', 'pour un deuil', 'blanc', 'À notre ami, avec toute notre affection.']];
+  var FORMES = [['gerbe', 'Une gerbe', 'une gerbe'], ['couronne', 'Une couronne', 'une couronne'], ['coussin', 'Un coussin', 'un coussin de fleurs'],
+    ['dessus', 'Un dessus de cercueil', 'un dessus de cercueil'], ['bouquet', 'Un bouquet', 'un bouquet pour la famille'], ['plante', 'Une plante', 'une plante']];
+  // une photo par fête : les fleurs de chaque fête
+  function phFete(g) { var l = groupe(g); return l.length ? l[GRAINE % l.length] : tire('bouquet', 5); }
 
   /* ================= les pages ================= */
   var PAGES = [
@@ -217,7 +235,7 @@
     (creations.length ? '<section class="bloc creations"><div class="l"><p class="kick maj ap"><b>Vos créations</b></p><h2 class="ap">Sortis <em>de l’atelier</em></h2>' +
       '<div class="mur n' + Math.min(creations.length, 4) + '">' + creations.map(function (p) { return '<div class="ph rv perso" style="--r:' + borne(p.r, .66, 1.5) + '">' + img(p, 'Une création de ' + nom, '(max-width: 900px) 50vw, 25vw') + '</div>'; }).join('') + '</div></div></section>' : '') +
     '<section class="bloc sommaire"><div class="l"><p class="kick maj ap"><b>Le site</b></p><h2 class="ap">Feuilleter <em>la boutique</em></h2><nav class="som" aria-label="Les pages du site">' +
-      [['bouquets', 'Bouquets', 'de saison, à composer', tire('bouquet', 1)], ['plantes', 'Plantes', 'selon votre lumière', tire('plantes', 0)], ['mariages', 'Mariages', 'du bouquet à la salle', tire('mariage', 0)],
+      [['bouquets', 'Bouquets', 'de saison, à composer', tire('bouquet', 1)], ['plantes', 'Plantes', 'selon votre lumière', tire('plantes', 0)], ['mariages', 'Mariages', 'du bouquet à la salle', tire('mariee', 0)],
         ['deuil', 'Deuil', 'dire au revoir avec des fleurs', tire('deuil', 0)], ['cadeaux', 'Cadeaux', 'les fêtes qui arrivent', tire('offrir', 0)], ['commander', 'Commander', 'votre bouquet en quelques choix', tire('bouquet', 2)]]
         .map(function (x, i) { return '<a class="ap d' + (i % 2) + '" href="#' + x[0] + '"><span><span class="s-n">' + x[1] + '</span><span class="s-d">' + x[2] + '</span></span>' + cadre(x[3], '', '160px') + '</a>'; }).join('') +
     '</nav></div></section>' +
@@ -276,23 +294,28 @@
   var PROGRAMME = [['Le bouquet de la mariée', 'et son petit frère, celui qu’on lance'], ['La boutonnière', 'pour le marié, les témoins, les papas'], ['La cérémonie', 'l’arche, l’allée, la mairie ou l’église'],
     ['Les tables', 'centres de table, chemins de fleurs, plan de table'], ['La voiture', 'un bouquet sur le capot, quelques rubans'], ['Les cheveux', 'une couronne, un peigne, quelques fleurs piquées']];
   var mariages =
-    '<section class="fairepart"><div class="l fp-g">' + cadre(tire('mariage', 0), 'arche rv', '(max-width: 900px) 100vw, 24vw') +
+    '<section class="fairepart"><div class="l fp-g">' + cadre(tire('mariee', 0), 'arche rv', '(max-width: 900px) 100vw, 24vw') +
       '<div class="fp-mid"><p class="kick maj ap" style="justify-content:center"><b>Mariages</b></p><h1 class="t titre-p lettres">Le jour J, <em>en fleurs</em></h1>' +
       '<p class="chapeau ap d1">Du bouquet de la mariée aux centres de table, les fleurs se pensent ensemble, à vos couleurs et à votre saison.</p>' +
       '<div class="cta ap d2" style="justify-content:center"><a class="btn" href="#commander" data-occ="6">Parlons de votre date</a></div></div>' +
-      cadre(tire('mariage', 1), 'arche rv', '(max-width: 900px) 100vw, 24vw') + '</div></section>' +
+      cadre(tire('tables', 0), 'arche rv', '(max-width: 900px) 100vw, 24vw') + '</div></section>' +
     '<section class="bloc" style="padding-top:20px"><div class="l"><ul class="programme">' + PROGRAMME.map(function (x, i) { return '<li class="ap d' + (i % 3) + '"><b>' + x[0] + '</b><span>' + x[1] + '</span></li>'; }).join('') + '</ul>' +
-      '<div class="mosa-m">' + [2, 3, 4, 0].map(function (j, i) { var k = i === 3 ? tire('mains', 3) : tire('mariage', j); return cadre(k, 'rv' + (i % 2 ? ' fente' : ''), '(max-width: 900px) 50vw, 24vw'); }).join('') + '</div>' +
+      '<div class="mosa-m">' + [[tire('mariee', 1), 'Le bouquet de la mariée'], [tire('boutonniere', 0), 'La boutonnière'], [tire('ceremonie', 0), 'La cérémonie'], [tire('tables', 1), 'Les tables']].map(function (x, i) {
+        return '<figure>' + cadre(x[0], 'rv' + (i % 2 ? ' fente' : ''), '(max-width: 900px) 50vw, 24vw') + '<figcaption class="leg"><em>' + x[1] + '</em></figcaption></figure>'; }).join('') + '</div>' +
       '<p class="leg" style="justify-content:flex-end"><span class="illu">photos d’illustration</span></p></div></section>' +
     '<section class="bloc profond"><div class="l"><p class="kick maj ap"><b>Le calendrier des fleurs</b></p><h2 class="ap">Chaque mois <em>a ses fleurs</em></h2>' +
       '<ul class="calendrier">' + MOIS.map(function (m, i) { return '<li class="ap d' + (i % 4) + (i === AUJ.getMonth() ? ' ici-m' : '') + '"><b>' + cap(MOIS_NOMS[i]) + '</b><span>' + m.slice(0, 3).map(function (x) { return x[0]; }).join(', ') + '</span></li>'; }).join('') + '</ul>' +
-      '<p class="p ap" style="margin-top:34px">Choisir des fleurs de saison, c’est la garantie de fleurs plus belles, qui tiennent toute la journée.</p></div></section>' +
+      '<p class="p ap" style="margin-top:34px">Choisir des fleurs de saison, c’est la garantie de fleurs plus belles, qui tiennent toute la journée. Celles qu’on aime pour un mariage&nbsp;: pivoines, roses de jardin, renoncules, gypsophile, eucalyptus, en blanc, en ivoire ou en poudré.</p></div></section>' +
     '<section class="bloc"><div class="l"><p class="kick maj ap"><b>Comment on travaille</b></p><p class="facon ap">Tout commence par <em>un rendez-vous</em>&nbsp;: vos couleurs, le lieu, le nombre de tables, vos envies. Vient ensuite une proposition écrite, puis <em>le jour J</em>, la livraison et la mise en place si vous le souhaitez, pour que vous n’ayez à penser à rien.</p>' +
       '<div class="cta ap"><a class="btn" href="#commander" data-occ="6">Demander un rendez-vous</a></div></div></section>';
 
   /* ---------- deuil ---------- */
   var COMPOS = [['La gerbe', 'posée sur le cercueil ou à ses pieds'], ['La couronne', 'ronde et pleine, la plus traditionnelle'], ['Le coussin', 'un cœur ou un coussin de fleurs serrées'],
     ['Le dessus de cercueil', 'une longue composition'], ['Le bouquet', 'pour la maison de la famille'], ['La plante', 'qui dure, pour se souvenir']];
+  var BLANCS = [['lys', 'Lys', 'Lilium'], ['rose', 'Roses blanches', 'Rosa'], ['chrysantheme', 'Chrysanthèmes', 'Chrysanthemum'], ['orchidee', 'Orchidées', 'Phalaenopsis'], ['feuillage', 'Feuillage', 'Eucalyptus']]
+    .filter(function (x) { return phEsp(x[0], true); });
+  var P_GERBE = (P.gerbe || []).slice(0, 2);
+  var LEG_DEUIL = { 'adieu-04': 'Une gerbe de lys et de roses blanches', 'adieu-05': 'Des lys blancs, pour la maison de la famille', 'adieu-06': 'Lys, chrysanthèmes et feuillage' };
   var deuil =
     '<section class="deuil-t bloc"><div class="l deuil-g">' + cadre(tire('deuil', 0), 'rv', '(max-width: 900px) 100vw, 46vw') +
       '<div class="deuil-col"><p class="kick maj ap"><b>Deuil</b></p><h1 class="t titre-p lettres">Dire <em>au revoir</em></h1>' +
@@ -301,17 +324,29 @@
       '<p class="p ap">Les fleurs peuvent être portées au funérarium, à l’église, au cimetière ou chez la famille, avec un ruban et quelques mots.</p>' +
       '<p class="p ap">' + ici('Ici, les communes et les délais de livraison') + '</p>' +
       (tel ? '<div class="ap" style="margin-top:40px"><p class="maj doux" style="margin-bottom:10px">Par téléphone</p><a class="tel-g" ' + telLien + '>' + e(tel) + '</a></div>' : '<div class="cta ap"><a class="btn" href="#commander" data-occ="7">Écrire une demande</a></div>') +
-      '</div></div></section>';
+      '</div></div></section>' +
+    '<section class="bloc"><div class="l"><p class="kick maj ap"><b>Les fleurs du souvenir</b></p><h2 class="ap">Des fleurs <em>blanches</em>, le plus souvent</h2>' +
+      '<p class="p ap" style="margin-top:20px;max-width:40em">Le blanc, le crème, un vert tendre&nbsp;: ce sont les couleurs que l’on choisit le plus pour dire au revoir. Les fleurs préférées de la personne ont aussi toute leur place&nbsp;: dites-le simplement.</p>' +
+      '<ul class="blancs">' + BLANCS.map(function (x, i) { return '<li class="ap d' + (i % 4) + '">' + cadre(phEsp(x[0], true), 'rv', '(max-width: 900px) 50vw, 19vw', x[1]) + '<p class="t">' + x[1] + '</p><p class="noms">' + x[2] + '</p></li>'; }).join('') + '</ul>' +
+      '<div class="deuil-ph">' + P_GERBE.map(function (k, i) { return '<figure>' + cadre(k, 'rv' + (i ? ' fente' : ''), '(max-width: 900px) 100vw, 45vw') + '<figcaption class="leg"><em>' + (LEG_DEUIL[k] || 'Des fleurs blanches') + '</em>' + illu(k) + '</figcaption></figure>'; }).join('') + '</div>' +
+      '<div class="cta ap" style="margin-top:44px"><a class="btn" href="#commander" data-occ="7">Préparer une demande</a></div></div></section>';
 
   /* ---------- cadeaux ---------- */
   var offK = sienne() || tire('offrir', 0);
+  var OCC_C = [[4, tire('naissance', 0), 'Une naissance', 'Renoncules, roses poudrées, gypsophile', 'Des tons tendres et légers, pour la maman et pour la maison.'],
+    [2, phFete('fete-valentin'), 'Je t’aime', 'Roses rouges, pivoines, renoncules', 'Des roses rouges, bien sûr. Ou ses fleurs à elle, à lui.'],
+    [1, tire('offrir', 1), 'Un anniversaire', 'Ses couleurs, ses fleurs préférées', 'Un bouquet qui lui ressemble, et un mot sur la carte.'],
+    [3, phFete('ton-champetre'), 'Merci', 'Un bouquet champêtre', 'Pour une hôtesse, une maîtresse, un voisin&nbsp;: un merci qui se voit.']];
   var cadeaux =
     '<section class="p-tete"><div class="l offrir-g">' + cadre(offK, 'rv arche', '(max-width: 900px) 100vw, 50vw') +
       '<div><p class="kick maj ap"><b>Cadeaux</b></p><h1 class="t titre-p lettres">Offrir <em>des fleurs</em></h1>' +
       '<p class="chapeau ap d1" style="margin-top:26px">Pour un anniversaire, un merci, une naissance, ou sans raison. Avec une carte et quelques mots, à emporter ou à faire porter.</p>' +
       '<div class="cta ap d2"><a class="btn" href="#commander">Composer un bouquet</a></div><p class="leg">' + illu(offK) + '</p></div></div></section>' +
+    '<section class="bloc" style="padding-top:30px"><div class="l"><p class="kick maj ap"><b>Pour chaque occasion</b></p><h2 class="ap">À chacun <em>ses fleurs</em></h2>' +
+      '<ul class="occas">' + OCC_C.map(function (x, i) { return '<li class="ap d' + i + '"><a href="#commander" data-occ="' + x[0] + '">' + cadre(x[1], 'rv' + (i === 1 ? ' arche' : ''), '(max-width: 900px) 50vw, 24vw') + '<p class="t">' + x[2] + '</p><p class="noms">' + x[3] + '</p><p class="p">' + x[4] + '</p></a></li>'; }).join('') + '</ul>' +
+      '<p class="leg" style="justify-content:flex-end"><span class="illu">photos d’illustration</span></p></div></section>' +
     '<section class="bloc profond"><div class="l"><p class="kick maj ap"><b>À noter</b></p><h2 class="ap">Les prochaines <em>fêtes à fleurs</em></h2>' +
-      '<ul class="ephem">' + PROCHAINES.map(function (x, i) { return '<li class="ap d' + (i % 4) + '"><span class="j">' + x.d.getDate() + '</span><p class="n">' + e(x.n) + '<small>' + MOIS_NOMS[x.d.getMonth()] + ', ' + dans(x.d) + '</small></p><p class="x">' + e(x.t) + '</p></li>'; }).join('') + '</ul></div></section>' +
+      '<ul class="ephem">' + PROCHAINES.map(function (x, i) { return '<li class="ap d' + (i % 4) + '">' + cadre(phFete(x.g), 'rv', '(max-width: 1100px) 40vw, 17vw', x.n) + '<span class="j">' + x.d.getDate() + '</span><p class="n">' + e(x.n) + '<small>' + MOIS_NOMS[x.d.getMonth()] + ', ' + dans(x.d) + '</small></p><p class="x">' + e(x.t) + '</p></li>'; }).join('') + '</ul></div></section>' +
     '<section class="bloc"><div class="l entreprise-g"><div><p class="kick maj ap"><b>Entreprises</b></p><h2 class="ap">Fleurir <em>un accueil</em></h2>' +
       '<p class="p ap" style="margin-top:20px">Un bouquet à l’accueil chaque semaine, les tables d’un séminaire, des fleurs pour remercier un client ou fêter un départ&nbsp;: on en parle et on prévoit ensemble.</p>' +
       '<div class="cta ap"><a class="btn creux" href="#commander">Écrire une demande</a></div></div>' +
@@ -326,16 +361,17 @@
         '<div class="bq-etiq" aria-live="polite"><b id="etiqT"></b><span id="etiqS"></span></div></div><div class="c-choisies" id="choisies" aria-hidden="true"></div>' +
         '<p class="leg"><span class="illu">photo d’illustration, le bouquet suit vos choix</span></p></div>' +
       '<div class="c-choix">' +
-        '<div class="c-q"><h3>Les fleurs <small>plusieurs, si vous voulez</small></h3><div class="especes-c">' + ESPECES.map(function (x) {
-          return '<button type="button" class="esp" data-f="' + x[0] + '" aria-pressed="false">' + cadre(phEsp(x[0]), '', '120px', x[1]) + '<span>' + x[1] + '<i>' + x[2] + '</i></span></button>'; }).join('') + '</div>' +
+        '<div class="c-q c-occ"><h3>L’occasion</h3><div class="puces" id="cOcc">' + OCCAS.map(function (x, i) { return '<button type="button" data-v="' + i + '" aria-pressed="' + (i === 0) + '">' + x[0] + '</button>'; }).join('') + '</div></div>' +
+        '<div class="c-q"><h3>Les fleurs <small id="cFlSous">plusieurs, si vous voulez</small></h3><div class="especes-c">' + ESPECES.map(function (x) {
+          return '<button type="button" class="esp" data-f="' + x[0] + '" aria-pressed="false"' + (ESP_OCC.def.indexOf(x[0]) < 0 ? ' hidden' : '') + '><span class="esp-ph">' + cadre(phEsp(x[0]), 'esp-c', '120px', x[1]) + cadre(phEsp(x[0], true), 'esp-b', '120px', x[1]) + '</span><span><b class="esp-n">' + x[1] + '</b><i>' + x[2] + '</i></span></button>'; }).join('') + '</div>' +
           '<p class="p" style="margin-top:14px;font-size:15px">Selon la saison et l’arrivage&nbsp;: ce qui manque est remplacé par ce qui est le plus beau du moment.</p></div>' +
-        '<div class="c-q"><h3>La teinte</h3><div class="puces" id="cTon">' + TONS.map(function (x, i) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (i === 0) + '"><span class="pastille" style="background:' + x[2] + '"></span>' + x[1] + '</button>'; }).join('') + '</div></div>' +
-        '<div class="c-q"><h3>La taille</h3><div class="puces" id="cTaille">' + TAILLES.map(function (x, i) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (i === 1) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
-        '<div class="c-q"><h3>Le papier</h3><div class="puces" id="cPapier">' + PAPIERS.map(function (x, i) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (i === 0) + '"><span class="pastille" style="background:' + x[2] + '"></span>' + x[1] + '</button>'; }).join('') + '</div></div>' +
-        '<div class="c-q"><h3>L’occasion</h3><div class="puces" id="cOcc">' + OCCAS.map(function (x, i) { return '<button type="button" data-v="' + i + '" aria-pressed="' + (i === 0) + '">' + x[0] + '</button>'; }).join('') + '</div></div>' +
+        '<div class="c-q" id="qTon"><h3>La teinte</h3><div class="puces" id="cTon">' + TONS.map(function (x, i) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (i === 0) + '"><span class="pastille" style="background:' + x[2] + '"></span>' + x[1] + '</button>'; }).join('') + '</div></div>' +
+        '<div class="c-q" id="qForme" hidden><h3>La composition</h3><div class="puces" id="cForme">' + FORMES.map(function (x, i) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (i === 0) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
+        '<div class="c-q" id="qTaille"><h3>La taille</h3><div class="puces" id="cTaille">' + TAILLES.map(function (x, i) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (i === 1) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
+        '<div class="c-q" id="qPapier"><h3>Le papier</h3><div class="puces" id="cPapier">' + PAPIERS.map(function (x, i) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (i === 0) + '"><span class="pastille" style="background:' + x[2] + '"></span>' + x[1] + '</button>'; }).join('') + '</div></div>' +
         '<div class="c-q"><h3>Quand, et comment</h3><div class="puces" id="cMode"><button type="button" data-v="retrait" aria-pressed="true">Je passe le chercher</button><button type="button" data-v="livraison" aria-pressed="false">À livrer</button></div>' +
           '<div class="deux"><div class="champ"><label for="cDate">Pour le</label><input id="cDate" type="date"></div><div class="champ" id="cOuW" hidden><label for="cOu">Livré à (commune)</label><input id="cOu" type="text" autocomplete="address-level2"></div></div>' +
-          '<div class="champ"><label for="cCarte">Le mot sur la carte</label><textarea id="cCarte" maxlength="240" placeholder="Joyeux anniversaire, maman."></textarea></div>' +
+          '<div class="champ"><label for="cCarte" id="cCarteL">Le mot sur la carte</label><textarea id="cCarte" maxlength="240" placeholder="Avec toute mon affection."></textarea></div>' +
           '<div class="champ"><label for="cPrenom">Votre prénom</label><input id="cPrenom" type="text" autocomplete="given-name"></div></div>' +
         '<div class="bon papier-t"><p class="maj">Votre demande, prête à partir</p><p class="msg" id="msg"></p><div class="cta" id="envoi"></div><small>Le message s’ouvre dans votre téléphone ou votre messagerie&nbsp;: vous le relisez, puis vous l’envoyez vous-même.</small></div>' +
       '</div></div></section>' +
@@ -571,13 +607,15 @@
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') fermerMenu(); });
 
   /* ================= le compositeur ================= */
-  var S = { fleurs: [], ton: TONS.length ? TONS[0][0] : '', taille: 'moyen', papier: 'kraft', occ: 0, mode: 'retrait' };
+  var S = { fleurs: [], ton: TONS.length ? TONS[0][0] : '', taille: 'moyen', papier: 'kraft', occ: 0, mode: 'retrait', forme: 'gerbe' };
+  var compo = $('#compo');
+  function nomEsp(f) { var x = trouver(ESPECES, f); return S.occ === 7 && f === 'rose' ? 'Roses blanches' : S.occ === 7 && f === 'renoncule' ? 'Renoncules blanches' : x[1]; }
   var bq = $('#bq'), bqPh = $('#bqPh'), imgsTon = {};
   function trouver(l, v) { for (var i = 0; i < l.length; i++) if (l[i][0] === v) return l[i]; return null; }
   function photoTon(t) {
     if (!imgsTon[t]) {
-      var g = groupe('ton-' + t), k = g[0];
-      var d = document.createElement('div'); d.innerHTML = img(k, 'Un bouquet ' + (trouver(TONS, t) || ['', ''])[3], '(max-width: 980px) 82vw, 34vw', 'eager');
+      var k = t === '#deuil' ? (tire('gerbe', 0) || tire('deuil', 1)) : t === '#mariage' ? tire('mariee', 2) : groupe('ton-' + t)[0];
+      var d = document.createElement('div'); d.innerHTML = img(k, t === '#deuil' ? 'Des fleurs blanches pour un deuil' : t === '#mariage' ? 'Un bouquet de mariée' : 'Un bouquet ' + (trouver(TONS, t) || ['', ''])[3], '(max-width: 980px) 82vw, 34vw', 'eager');
       imgsTon[t] = d.firstChild; bqPh.appendChild(imgsTon[t]);
     }
     return imgsTon[t];
@@ -586,12 +624,18 @@
   function dateJolie(v) { if (!v) return ''; var p = v.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]); return JOURS[d.getDay()].toLowerCase() + ' ' + d.getDate() + ' ' + MOIS_NOMS[d.getMonth()]; }
   function message() {
     var ton = trouver(TONS, S.ton), taille = trouver(TAILLES, S.taille), pap = trouver(PAPIERS, S.papier);
-    var noms = S.fleurs.map(function (f) { return trouver(ESPECES, f)[1].toLowerCase(); });
+    var noms = S.fleurs.map(function (f) { return nomEsp(f).toLowerCase(); });
     var avec = !noms.length ? '' : noms.length === 1 ? ', avec des ' + noms[0] : ', avec des ' + noms.slice(0, -1).join(', des ') + ' et des ' + noms[noms.length - 1];
     avec = avec.replace('des fleurs séchées', 'des fleurs séchées');
     var date = dateJolie($('#cDate').value), carte = $('#cCarte').value.trim(), prenom = $('#cPrenom').value.trim(), ou = $('#cOu').value.trim();
     var l = ['Bonjour,'];
-    if (S.occ === 6) {
+    if (S.occ === 7) {
+      var fo = trouver(FORMES, S.forme) || FORMES[0];
+      l.push('je voudrais ' + fo[2] + ' pour des obsèques' + (ton && S.ton !== 'blanc' ? ', ' + ton[3] : ', dans les blancs') + avec + '.');
+      l.push((S.mode === 'livraison' ? 'À livrer' + (ou ? ' à ' + ou : '') : 'Je passe la chercher') + (date ? ' le ' + date : '') + '.');
+      if (carte) l.push('Sur le ruban : « ' + carte + ' »');
+      l.push('Pouvez-vous me dire si c’est possible, et à quel prix ?');
+    } else if (S.occ === 6) {
       l.push('nous nous marions' + (date ? ' le ' + date : '') + ' et nous aimerions parler des fleurs avec vous' + (ton ? ', plutôt ' + ton[3] : '') + avec + '.');
       l.push('Pourriez-vous nous proposer un rendez-vous ?');
     } else {
@@ -606,26 +650,46 @@
   }
   function majCompo(enrouler) {
     var ton = trouver(TONS, S.ton), taille = trouver(TAILLES, S.taille), pap = trouver(PAPIERS, S.papier);
-    if (ton) { var im = photoTon(S.ton); Object.keys(imgsTon).forEach(function (k) { imgsTon[k].classList.toggle('on', imgsTon[k] === im); }); }
+    var deuilM = S.occ === 7, mariM = S.occ === 6;
+    if (ton || deuilM || mariM) { var im = photoTon(deuilM && tire('gerbe', 0) ? '#deuil' : mariM && S.ton === 'blanc' && tire('mariee', 2) ? '#mariage' : S.ton); Object.keys(imgsTon).forEach(function (k) { imgsTon[k].classList.toggle('on', imgsTon[k] === im); }); }
     bq.style.setProperty('--taille', taille[2]);
     if (bq.getAttribute('data-papier') !== S.papier || enrouler) {
       bq.setAttribute('data-papier', S.papier);
       if (S.papier !== 'sans') { bq.classList.remove('enroule'); void bq.offsetWidth; bq.classList.add('enroule'); }
     }
-    $('#etiqT').textContent = (ton ? ton[1] : 'Bouquet') + ', ' + taille[1].toLowerCase();
-    $('#etiqS').textContent = S.fleurs.length ? S.fleurs.map(function (f) { return trouver(ESPECES, f)[1]; }).join(', ') : 'Les fleurs du moment';
-    $('#choisies').innerHTML = S.fleurs.map(function (f) { return cadre(phEsp(f), '', '60px'); }).join('');
+    $('#etiqT').textContent = deuilM ? (trouver(FORMES, S.forme) || FORMES[0])[1] + ', ' + (ton ? ton[1] : 'Blanc').toLowerCase() : mariM ? 'Mariage, ' + (ton ? ton[1] : 'Blanc').toLowerCase() : (ton ? ton[1] : 'Bouquet') + ', ' + taille[1].toLowerCase();
+    $('#etiqS').textContent = S.fleurs.length ? S.fleurs.map(nomEsp).join(', ') : deuilM ? 'Des fleurs blanches' : 'Les fleurs du moment';
+    $('#choisies').innerHTML = S.fleurs.map(function (f) { return cadre(phEsp(f, deuilM || mariM), '', '60px'); }).join('');
     var msg = message();
     $('#msg').textContent = msg;
     var b = [];
     if (F.sms) b.push('<a class="btn" href="sms:' + e(F.sms) + '?&amp;body=' + encodeURIComponent(msg) + '">Envoyer par SMS</a>');
-    if (F.mail) b.push('<a class="btn' + (F.sms ? ' creux' : '') + '" href="mailto:' + e(F.mail) + '?subject=' + encodeURIComponent(S.occ === 6 ? 'Fleurs de mariage' : 'Demande de bouquet') + '&amp;body=' + encodeURIComponent(msg) + '">Envoyer par mail</a>');
+    if (F.mail) b.push('<a class="btn' + (F.sms ? ' creux' : '') + '" href="mailto:' + e(F.mail) + '?subject=' + encodeURIComponent(S.occ === 6 ? 'Fleurs de mariage' : S.occ === 7 ? 'Fleurs pour un deuil' : 'Demande de bouquet') + '&amp;body=' + encodeURIComponent(msg) + '">Envoyer par mail</a>');
     if (!F.sms && tel) b.push('<a class="btn' + (F.mail ? ' creux' : '') + '" ' + telLien + '>Appeler, ' + e(tel) + '</a>');
     if (!b.length) b.push('<button class="btn" type="button" id="copier">Copier la demande</button>');
     $('#envoi').innerHTML = b.join('');
     var cp = $('#copier'); if (cp) cp.addEventListener('click', function () { try { navigator.clipboard.writeText(msg); cp.textContent = 'Copiée'; } catch (x) {} });
   }
-  function choisirOcc(i) { S.occ = i; presser($('#cOcc'), i); majCompo(); }
+  function appliquerOcc() {
+    var o = OCCAS[S.occ], liste = ESP_OCC[S.occ] || ESP_OCC.def, deuilM = S.occ === 7, mariM = S.occ === 6;
+    presser($('#cOcc'), S.occ);
+    // les fleurs de l’occasion, dans son ordre ; celles qui n’en sont pas sont retirées du bouquet
+    var box = $('.especes-c');
+    liste.forEach(function (f) { var b = $('.esp[data-f="' + f + '"]', box); if (b) box.appendChild(b); });
+    $$('.esp', box).forEach(function (b) { var f = b.getAttribute('data-f'), dedans = liste.indexOf(f) >= 0; b.hidden = !dedans; $('.esp-n', b).textContent = nomEsp(f); });
+    S.fleurs = S.fleurs.filter(function (f) { return liste.indexOf(f) >= 0; });
+    $$('.esp', box).forEach(function (b) { b.setAttribute('aria-pressed', String(S.fleurs.indexOf(b.getAttribute('data-f')) >= 0)); });
+    $('#cFlSous').textContent = deuilM ? 'des fleurs blanches, le plus souvent' : mariM ? 'blanc, ivoire, poudré' : S.occ === 4 ? 'des tons tendres' : 'plusieurs, si vous voulez';
+    if (o[2] && trouver(TONS, o[2])) { S.ton = o[2]; presser($('#cTon'), S.ton); }
+    compo.classList.toggle('mode-deuil', deuilM); compo.classList.toggle('mode-mariage', mariM);
+    $('#qForme').hidden = !deuilM; $('#qTaille').hidden = deuilM || mariM; $('#qPapier').hidden = deuilM || mariM; $('#qTon').hidden = deuilM;
+    if (deuilM && S.papier !== 'sans') { S.papier = 'sans'; presser($('#cPapier'), 'sans'); }
+    $('#cCarteL').textContent = deuilM ? 'Le mot sur le ruban' : 'Le mot sur la carte';
+    $('#cCarte').placeholder = o[3] || 'Quelques mots, si vous voulez.';
+    $('#cCarte').closest('.champ').hidden = mariM;
+    $('#cOu').previousElementSibling.textContent = deuilM ? 'Livrée à (funérarium, église, commune)' : 'Livré à (commune)';
+  }
+  function choisirOcc(i) { S.occ = i; appliquerOcc(); majCompo(); }
   $$('.esp').forEach(function (b) {
     b.addEventListener('click', function () {
       var f = b.getAttribute('data-f'), k = S.fleurs.indexOf(f);
@@ -633,11 +697,12 @@
       b.setAttribute('aria-pressed', String(k < 0)); majCompo();
     });
   });
-  [['#cTon', 'ton'], ['#cTaille', 'taille'], ['#cPapier', 'papier'], ['#cOcc', 'occ'], ['#cMode', 'mode']].forEach(function (x) {
+  [['#cTon', 'ton'], ['#cTaille', 'taille'], ['#cPapier', 'papier'], ['#cOcc', 'occ'], ['#cMode', 'mode'], ['#cForme', 'forme']].forEach(function (x) {
     $(x[0]).addEventListener('click', function (ev) {
       var b = ev.target.closest('button'); if (!b) return;
       var v = b.getAttribute('data-v'); S[x[1]] = x[1] === 'occ' ? +v : v; presser($(x[0]), v);
       if (x[1] === 'mode') $('#cOuW').hidden = v !== 'livraison';
+      if (x[1] === 'occ') appliquerOcc();
       majCompo();
     });
   });

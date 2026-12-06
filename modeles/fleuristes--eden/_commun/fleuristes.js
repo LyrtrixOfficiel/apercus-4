@@ -31,7 +31,7 @@
   /* ---------------- les photos ---------------- */
   var P = F.ph || {}, PERSO = (F.photos || []).slice(), ALT = {
     boutique: 'Des fleurs devant une boutique de fleuriste', mains: 'Des mains qui composent un bouquet', bouquet: 'Un bouquet de fleurs de saison',
-    mariage: 'Des fleurs de mariage', deuil: 'Des fleurs blanches', plantes: 'Des plantes en pot', offrir: 'Un bouquet que l’on offre' };
+    mariage: 'Des fleurs de mariage', deuil: 'Des fleurs blanches', plantes: 'Des plantes en pot', offrir: 'Un bouquet que l’on offre', entreprise: 'Des fleurs dans un lieu de travail' };
   function img(k, alt, tailles, charge) {
     if (!k) return '';
     if (typeof k === 'object') return '<img src="' + e(k.f) + '.webp" srcset="' + e(k.f) + '-800.webp 800w, ' + e(k.f) + '.webp 1600w" sizes="' + (tailles || '(max-width: 900px) 100vw, 50vw') + '" alt="' + e(alt || ('Une photo de ' + (F.nom || 'la boutique'))) + '" loading="' + (charge || 'lazy') + '" decoding="async">';
@@ -106,10 +106,10 @@
     return [
       { n: 'La Saint-Valentin', d: new Date(a, 1, 14), f: ['rose', 'rouge'], t: 'Des roses rouges, bien sûr. Ou ses fleurs préférées.' },
       { n: 'La fête des grands-mères', d: dimanche(a, 2, 1), f: ['anemone', 'lilas'], t: 'Un petit bouquet de printemps, ou une plante qui dure.' },
-      { n: 'Le 1er mai', d: new Date(a, 4, 1), f: ['bouton', 'blanc'], t: 'Le brin de muguet, porte-bonheur.' },
+      { n: 'Le 1er mai', d: new Date(a, 4, 1), f: ['muguet', 'blanc'], t: 'Le brin de muguet, porte-bonheur.' },
       { n: 'La fête des mères', d: meres, f: ['pivoine', 'rose'], t: 'Le grand jour des fleuristes : on commande quelques jours avant.' },
       { n: 'La fête des pères', d: dimanche(a, 5, 3), f: ['tournesol', 'beurre'], t: 'Une plante, un bouquet champêtre, pourquoi pas.' },
-      { n: 'La Toussaint', d: new Date(a, 10, 1), f: ['dahlia', 'prune'], t: 'Les chrysanthèmes et les compositions pour fleurir les tombes.' },
+      { n: 'La Toussaint', d: new Date(a, 10, 1), f: ['chrysantheme', 'neige'], t: 'Les chrysanthèmes et les compositions pour fleurir les tombes.' },
       { n: 'Noël', d: new Date(a, 11, 25), f: ['lys', 'rouge'], t: 'Amaryllis, houx, sapin : la table et la porte en fête.' }
     ];
   }
@@ -135,8 +135,11 @@
   var THEMES = {
     roses: { e: [['rose', 5, ['framboise', 'rouge', 'rose']], ['pivoine', 3, ['rose', 'peche', 'lilas']], ['bouton', 1.2, ['framboise', 'rouge']], ['dahlia', 1.5, ['corail']]], r: [20, 37] },
     vert: { e: [['orchidee', 4, ['blanc', 'blush']], ['hortensia', 2, ['bleu', 'blanc']], ['feuille', 2, ['blanc']], ['eucalyptus', 1.5, ['blanc']], ['anemone', 2, ['blanc']]], r: [19, 35] },
-    blanc: { e: [['rose', 4, ['blanc', 'blush']], ['pivoine', 4, ['blanc', 'blush', 'peche']], ['anemone', 2, ['blanc']], ['eucalyptus', 1.3, ['blanc']], ['marguerite', 1.5, ['blanc']]], r: [20, 37] },
-    deuil: { e: [['lys', 4, ['blanc']], ['dahlia', 2.5, ['prune', 'lilas']], ['anemone', 2.5, ['lilas', 'blanc']], ['rose', 2, ['prune', 'blanc']], ['eucalyptus', 1.5, ['blanc']]], r: [19, 34], lent: 1, d: 44 },
+    blanc: { e: [['rose', 4, ['blanc', 'blush', 'ivoire']], ['pivoine', 4, ['blanc', 'blush', 'ivoire']], ['anemone', 2, ['blanc']], ['eucalyptus', 1.3, ['blanc']], ['gypsophile', 1.6, ['blanc']], ['marguerite', 1.2, ['blanc']]], r: [20, 37] },
+    // 06/12 : le deuil en blanc et feuillage seulement (lys, chrysanthèmes, roses, arums, orchidées), lent, sans pétales envolés
+    deuil: { e: [['lys', 4, ['blanc', 'neige']], ['chrysantheme', 3, ['blanc', 'neige']], ['rose', 2.5, ['blanc', 'ivoire']], ['arum', 2, ['neige']], ['orchidee', 1.4, ['blanc']], ['eucalyptus', 2, ['blanc']], ['feuille', 1.2, ['blanc']]], r: [19, 34], lent: 1, d: 44 },
+    // les mariages : blanc, ivoire, poudré, gypsophile et eucalyptus
+    mariage: { e: [['rose', 4, ['blanc', 'ivoire', 'blush']], ['pivoine', 3.5, ['blanc', 'blush', 'poudre']], ['renoncule', 2, ['blush', 'ivoire']], ['gypsophile', 2.5, ['blanc']], ['eucalyptus', 2, ['blanc']], ['anemone', 1.2, ['blanc']], ['lys', 1, ['blanc']]], r: [20, 37] },
     soleil: { e: [['tournesol', 4, ['beurre']], ['tulipe', 3, ['corail', 'rose', 'beurre']], ['marguerite', 3, ['blanc']], ['dahlia', 2, ['corail', 'peche']], ['cosmos', 2, ['rose']]], r: [20, 37] },
     marguerites: { e: [['marguerite', 6, ['blanc']], ['cosmos', 3, ['rose', 'framboise']], ['coquelicot', 2, ['rouge']], ['lupin', 1.4, ['lilas']]], r: [19, 35] },
     mixte: { e: [['coquelicot', 3, ['rouge', 'framboise']], ['dahlia', 3, ['framboise', 'prune']], ['tulipe', 2.5, ['rose', 'framboise']], ['lupin', 2, ['lilas', 'bleu']], ['anemone', 2, ['lilas', 'blanc']]], r: [19, 35] },
@@ -293,7 +296,7 @@
         '<div class="lu-rep" id="luRep" aria-live="polite"></div></div>' +
       '<div class="lu-fenetre l1" id="luFen" aria-hidden="true"><div class="lu-ciel"><i class="lu-soleil"></i></div><div class="lu-croix"></div><div class="lu-rayon"></div><div class="lu-rebord"></div><div class="lu-pot"><span class="lu-plante"></span></div></div>' +
     '</div></section>' +
-    '<section class="bloc pl-photos" data-massif="pays"><div class="bloc-l pp-g">' +
+    '<section class="bloc pl-photos" data-massif="vert"><div class="bloc-l pp-g">' +
       cadre(phPl[1], 'pilule', '', '(max-width: 900px) 70vw, 30vw') +
       '<div><p class="kicker">À la boutique</p><h2 class="monte">Plantes, orchidées, <em>balcons.</em></h2>' +
         '<ul class="liste"><li class="monte">Plantes d’intérieur<small>grandes, petites, faciles</small></li><li class="monte">Orchidées</li><li class="monte">Plantes de balcon et de terrasse</li><li class="monte">Compositions de plantes</li><li class="monte">Rempotage et conseils</li></ul>' +
@@ -316,7 +319,7 @@
         '<label class="md-champ"><span>Le jour du mariage</span><input type="date" id="mdDate"></label></div>' +
       '<div class="md-carte" id="mdCarte" aria-live="polite"><p class="md-vide">Choisissez une date&nbsp;: le compte se fait tout seul.</p></div>' +
     '</div></section>' +
-    '<section class="bloc ma-liste" data-massif="roses"><div class="bloc-l ml-g">' +
+    '<section class="bloc ma-liste" data-massif="mariage"><div class="bloc-l ml-g">' +
       '<div><p class="kicker">Ce qu’on peut fleurir</p><h2 class="monte">Du bouquet <em>à la salle.</em></h2>' +
         '<ul class="liste fleurie" id="maListe"><li class="monte">Le bouquet de la mariée<small>et celui qu’on lance</small></li><li class="monte">Boutonnières et bracelets</li><li class="monte">L’église ou la mairie</li><li class="monte">La salle et les tables</li><li class="monte">La voiture</li></ul>' +
         '<p class="monte">Délai pour réserver&nbsp;: ' + EX + '</p></div>' +
@@ -361,7 +364,7 @@
       }).join('') + '</div>' +
     '</div></section>' +
     '<section class="bloc pros" data-massif="soleil"><div class="bloc-l pr-g">' +
-      cadre(phOf[1], 'arche', '', '(max-width: 900px) 60vw, 26vw') +
+      cadre((P.entreprise || [])[0] || phOf[1], 'arche', '', '(max-width: 900px) 60vw, 26vw') +
       '<div><p class="kicker">Pour les entreprises</p><h2 class="monte">Fleuri <em>toute l’année.</em></h2>' +
         '<ul class="liste"><li class="monte">Abonnement floral<small>une composition fraîche, livrée à date fixe</small></li><li class="monte">Restaurants et hôtels</li><li class="monte">Inaugurations et événements</li><li class="monte">Cadeaux pour vos clients</li></ul>' +
         '<p class="monte">Tarifs des abonnements&nbsp;: ' + EX + '</p></div>' +
@@ -538,6 +541,15 @@
   var jPied = new E.Jardin(cvPied, { especes: MELANGE, densite: 66, haut: .97, rayon: [20, 37], fond: fond(heros), sol: fond(pied), butte: 34, graine: (F.graine || 20) + 91, pousse: 'defile', ondes: 1.5, phase: 2 });
   massifs.push({ j: jPied, sec: pied, page: '*' });
   var jardinFin = new E.Jardin($('#jardinFin'), { especes: MELANGE, densite: 84, haut: .96, rayon: [20, 40], fond: fond(pied), butte: 0, graine: 5, pousse: 'defile', papillons: 3 });
+  // 06/12 : sur les pages Deuil, Mariages et Plantes, le massif du pied et le jardin de la fin prennent les fleurs de la page
+  // (deuil : blanc et feuillage, lent, sans papillons)
+  var ESP_PAGE = { deuil: THEMES.deuil, mariages: THEMES.mariage, plantes: THEMES.vert }, espPied = MELANGE;
+  function fleursDePage(id) {
+    var th = ESP_PAGE[id], es = th ? th.e : MELANGE, dl = id === 'deuil';
+    if (es === espPied) return; espPied = es;
+    jPied.o.densite = dl ? 46 : 66; jardinFin.o.densite = dl ? 56 : 84; jardinFin.o.papillons = dl ? 0 : 3;
+    [jPied, jardinFin].forEach(function (j) { j.o.especes = es; j.o.lent = dl ? 1 : 0; j.pet = []; if (dl) j.pap = []; if (j.L) j.semer(); });
+  }
 
   /* ================= le volet Bonjour : les mots sortent du flou, le jardin germe du centre, le volet se lève ================= */
   var bjEl = $('#bonjour'), entre = false;
@@ -557,11 +569,13 @@
   /* ================= la tige qui pousse en lisant ================= */
   var tige = $('#tige'), tigeT = $('#tigeT'), tigeF = $('#tigeF'), sections = [], feuillesTige = [], tetesTige = [], secActuelle = -1, bornes = [], docH = 1;
   var TETES = [['bouton', 'rose'], ['rose', 'framboise'], ['pivoine', 'blush'], ['orchidee', 'blanc'], ['anemone', 'lilas'], ['tournesol', 'beurre'], ['marguerite', 'blanc'], ['coquelicot', 'rouge'], ['dahlia', 'corail']];
+  var TETES_PAGE = { deuil: [['lys', 'neige'], ['rose', 'blanc'], ['chrysantheme', 'blanc'], ['orchidee', 'blanc'], ['rose', 'ivoire'], ['chrysantheme', 'neige']],
+    mariages: [['rose', 'blush'], ['pivoine', 'blanc'], ['renoncule', 'ivoire'], ['rose', 'blanc'], ['pivoine', 'poudre'], ['anemone', 'blanc']] };
   function batirTige() {
     tigeF.textContent = ''; $$('.tf', tige).forEach(function (x) { x.remove(); }); feuillesTige = []; tetesTige = [];
     sections = $$('.page.active .heros, .page.active .bloc').concat([pied]);
     sections.forEach(function (s, i) {
-      var t = TETES[(i + IDS.indexOf(active)) % TETES.length], el = E.fleurEl(t[0], t[1], innerWidth < 760 ? 12 : 17); tigeF.appendChild(el); tetesTige.push(el);
+      var TT = TETES_PAGE[active] || TETES, t = TT[(i + IDS.indexOf(active)) % TT.length], el = E.fleurEl(t[0], t[1], innerWidth < 760 ? 12 : 17); tigeF.appendChild(el); tetesTige.push(el);
       if (i) { var f = document.createElement('i'); f.className = 'tf' + (i % 2 ? ' g' : ''); tige.insertBefore(f, tigeF); feuillesTige.push(f); }
     });
     secActuelle = -1; mesureTige();
@@ -630,6 +644,11 @@
 
   /* ================= bouquets : on compose ================= */
   var bqScene = $('#bqScene'), bqZone = $('#bqFleurs'), bqCompte = $('#bqCompte'), bqChoix = $('#bqChoix'), posees = [], bqTilt = 0, bqCible = 0, bqOcc = -1, bqPapier = 'kraft';
+  // 06/12 : les couleurs de chaque fleur selon l’occasion (1 : je t’aime, en rouge ; 3 : une naissance, en pastel)
+  var VAR_OCC = {
+    1: { rose: ['rouge', 'framboise'], pivoine: ['framboise', 'rouge'], tulipe: ['rouge'], anemone: ['rouge'], dahlia: ['rouge', 'framboise'], renoncule: ['rouge', 'framboise'], hortensia: ['lilas'], eucalyptus: ['blanc'] },
+    3: { rose: ['blush', 'poudre'], pivoine: ['blush', 'blanc'], tulipe: ['blush', 'blanc'], anemone: ['blanc', 'lilas'], dahlia: ['peche', 'blush'], renoncule: ['blush', 'peche'], hortensia: ['bleu', 'lilas'], eucalyptus: ['blanc'] }
+  };
   var VARIANTES = { rose: ['framboise', 'rouge', 'blush'], pivoine: ['blush', 'peche', 'blanc'], tulipe: ['beurre', 'corail', 'blush'], anemone: ['blanc', 'lilas'], dahlia: ['corail', 'beurre'], renoncule: ['peche', 'rose', 'corail'], hortensia: ['bleu', 'lilas'], eucalyptus: ['blanc'] };
   var PLACES = [[0, .2, 1.05], [-.56, .22, .98], [.56, .22, .98], [-.25, .35, .95], [.25, .35, .95], [-.74, .37, .88], [.74, .37, .88], [0, .47, .9], [-.44, .49, .86], [.44, .49, .86], [-.86, .5, .78], [.86, .5, .78]];
   function poserTige(k, depuis) {
@@ -659,7 +678,8 @@
     var b = document.createElement('button'); b.type = 'button'; b.className = 'tig'; b.appendChild(E.fleurEl(t[0], t[1], 22)); var s = document.createElement('span'); s.textContent = t[2]; b.appendChild(s);
     b.addEventListener('click', function () {
       if (posees.length >= PLACES.length) { direBouquet(true); if (bqScene.animate) bqScene.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-3deg)' }, { transform: 'rotate(3deg)' }, { transform: 'rotate(0)' }], { duration: 380 }); return; }
-      var v = VARIANTES[t[0]], k = posees.length; posees.push({ esp: t[0], teinte: v[posees.filter(function (p) { return p.esp === t[0]; }).length % v.length] });
+      var v0 = VARIANTES[t[0]], v = (VAR_OCC[bqOcc] && VAR_OCC[bqOcc][t[0]]) || v0, k = posees.length, nb = posees.filter(function (p) { return p.esp === t[0]; }).length;
+      posees.push({ esp: t[0], teinte: v[nb % v.length], t0: v0[nb % v0.length] });
       poserTige(k, b); direBouquet(posees.length >= PLACES.length); ecrire();
     });
     bqChoix.appendChild(b);
@@ -676,7 +696,13 @@
   function carteMot() { $('#bqCarte').textContent = bqMot.value.trim() || (bqOcc >= 0 ? OCCAS[bqOcc][1] : 'Pour toi'); }
   bqMot.addEventListener('input', function () { carteMot(); ecrire(); });
   $$('#bqPap button').forEach(function (b) { b.addEventListener('click', function () { bqPapier = b.dataset.p; $$('#bqPap button').forEach(function (x) { x.classList.toggle('on', x === b); }); bqScene.className = 'bq-scene pap-' + bqPapier; ecrire(); }); });
-  $$('#bqOcc button').forEach(function (b) { b.addEventListener('click', function () { var i = +b.dataset.i; bqOcc = bqOcc === i ? -1 : i; $$('#bqOcc button').forEach(function (x) { x.classList.toggle('on', +x.dataset.i === bqOcc); }); carteMot(); ecrire(); }); });
+  function recolorer() {
+    var V = VAR_OCC[bqOcc], cpt = {};
+    posees.forEach(function (p) { if (p.t0 == null) p.t0 = p.teinte; cpt[p.esp] = (cpt[p.esp] || 0) + 1; p.teinte = V && V[p.esp] ? V[p.esp][(cpt[p.esp] - 1) % V[p.esp].length] : p.t0; });
+    rebatirBouquet();
+    $$('.tig', bqChoix).forEach(function (b, i) { var t = TIGES[i], c = b.querySelector('canvas'); if (c) b.replaceChild(E.fleurEl(t[0], V && V[t[0]] ? V[t[0]][0] : t[1], 22), c); });
+  }
+  $$('#bqOcc button').forEach(function (b) { b.addEventListener('click', function () { var i = +b.dataset.i; bqOcc = bqOcc === i ? -1 : i; $$('#bqOcc button').forEach(function (x) { x.classList.toggle('on', +x.dataset.i === bqOcc); }); recolorer(); carteMot(); ecrire(); }); });
   bqScene.addEventListener('pointermove', function (ev) { var r = bqScene.getBoundingClientRect(); bqCible = ((ev.clientX - r.left) / r.width - .5) * 9; });
   bqScene.addEventListener('pointerleave', function () { bqCible = 0; });
   [['rose', 'framboise'], ['pivoine', 'blush'], ['renoncule', 'peche'], ['eucalyptus', 'blanc'], ['dahlia', 'corail']].forEach(function (t) { posees.push({ esp: t[0], teinte: t[1] }); });
@@ -725,7 +751,7 @@
 
   /* ================= mariages : l'arche fleurie, les pétales, la date ================= */
   var maArche = $('#maArche'), fleursArche = [], maP = -1;
-  var ARCHE = [['rose', 'blanc', 1.05], ['eucalyptus', 'blanc', .5], ['pivoine', 'blush', 1.15], ['anemone', 'blanc', .95], ['feuille', 'blanc', .5], ['rose', 'blush', 1.1], ['pivoine', 'blanc', 1.2], ['eucalyptus', 'blanc', .5], ['renoncule', 'peche', 1], ['marguerite', 'blanc', .9]];
+  var ARCHE = [['rose', 'blanc', 1.05], ['eucalyptus', 'blanc', .5], ['pivoine', 'blush', 1.15], ['anemone', 'blanc', .95], ['feuille', 'blanc', .5], ['rose', 'blush', 1.1], ['pivoine', 'blanc', 1.2], ['eucalyptus', 'blanc', .5], ['renoncule', 'ivoire', 1], ['gypsophile', 'blanc', .8]];
   function batirArche() {
     fleursArche.forEach(function (f) { f.el.remove(); }); fleursArche = [];
     var W = maArche.clientWidth, Hs = maArche.clientHeight; if (!W) return;
@@ -742,7 +768,7 @@
     }
     maP = -1;
   }
-  var COUL_PETALES = ['#ffffff', '#f2669c', '#d62b63', '#ffb68c', '#ffffff', '#f9c842'];
+  var COUL_PETALES = ['#ffffff', '#fde3df', '#f6d1cc', '#fbf1dc', '#ffffff', '#f4a9b3'];
   function pluie() {
     var z = $('#maPluie'), Hs = z.clientHeight, L = z.clientWidth, n = calme ? 22 : (L < 700 ? 30 : 46);
     if (!L) return;
@@ -775,7 +801,7 @@
 
   /* ================= deuil : la couronne ================= */
   var deCouronne = $('#deCouronne'), deTour = $('#deTour'), fleursCouronne = [], deP = -1;
-  var COURONNE = [['lys', 'blanc', 1.15], ['eucalyptus', 'blanc', .5], ['rose', 'blanc', 1], ['feuille', 'blanc', .55], ['anemone', 'blanc', .95], ['eucalyptus', 'blanc', .5], ['rose', 'blush', .95], ['feuille', 'blanc', .55]];
+  var COURONNE = [['lys', 'neige', 1.15], ['eucalyptus', 'blanc', .5], ['rose', 'blanc', 1], ['feuille', 'blanc', .55], ['chrysantheme', 'blanc', .95], ['eucalyptus', 'blanc', .5], ['rose', 'ivoire', .95], ['feuille', 'blanc', .55]];
   function batirCouronne() {
     deTour.textContent = ''; fleursCouronne = [];
     var W = deCouronne.clientWidth; if (!W) return;
@@ -834,6 +860,7 @@
     else CHOIX[cle] = CHOIX[cle] === v && v !== 'mariage' ? '' : v;
     $$('button', g).forEach(function (b) { b.classList.toggle('on', g.dataset.multi ? CHOIX[cle].indexOf(b.dataset.v) >= 0 : CHOIX[cle] === b.dataset.v); });
     $('#dmDate').hidden = CHOIX.quand !== 'date';
+    if (cle === 'pour' && (v === 'deuil' || v === 'mariage') && CHOIX.pour === v && !CHOIX.couleurs.length) choisir('couleurs', 'blanc');
   }
   $$('.dm-form .puces button').forEach(function (b) { b.addEventListener('click', function () { choisir(b.parentNode.dataset.cle, b.dataset.v); ecrire(); }); });
   $('#dmDate').addEventListener('change', ecrire); $('#dmNom').addEventListener('input', ecrire);
@@ -902,7 +929,7 @@
       $$('.page').forEach(function (pg) { pg.classList.toggle('active', pg.dataset.page === id); });
       $$('a[data-lien]').forEach(function (l) { if (l.dataset.lien === id) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current'); });
       document.body.className = 'sur-' + id;
-      var blocs = $$('.heros, .bloc', $('.page[data-page="' + id + '"]')); jPied.o.fond = fond(blocs[blocs.length - 1]); jPied.poser();
+      var blocs = $$('.heros, .bloc', $('.page[data-page="' + id + '"]')); jPied.o.fond = fond(blocs[blocs.length - 1]); fleursDePage(id); jPied.poser();
       document.title = (id === 'accueil' ? '' : p.nom + ' : ') + (F.titre || nom);
       enHaut(); toutBatir(); if (lenis) lenis.resize(); observer(); E.reveiller(); yVu = -1;
     };

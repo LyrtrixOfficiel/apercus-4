@@ -9,12 +9,12 @@
 @font-face { font-family: 'Hanken'; src: url(polices/hanken-var.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 
 /* ---------------- palettes : deux aplats francs, une encre, un papier ---------------- */
-:root, [data-palette=coquelicot] { --a: #ff4321; --b: #ffa3c7; --n: #1e0d0a; --p: #fff2e8; --sa: #1e0d0a; --sb: #1e0d0a; --acc: #ff4321; --acc2: #e8336f; --a2t: #fff2e8; }
-[data-palette=pomme] { --a: #a5e34c; --b: #b69bff; --n: #18142c; --p: #f6f8ec; --sa: #18142c; --sb: #18142c; --acc: #6a3ee8; --acc2: #3d8a12; --a2t: #5a2fd6; }
-[data-palette=mimosa] { --a: #ffd60a; --b: #2a3cff; --n: #0c1030; --p: #fffbe9; --sa: #0c1030; --sb: #ffffff; --acc: #2a3cff; --acc2: #2a3cff; --a2t: #2a3cff; }
-[data-palette=orange] { --a: #ff7a1a; --b: #7d1031; --n: #2a0911; --p: #fff0e1; --sa: #2a0911; --sb: #ffe9dc; --acc: #7d1031; --acc2: #d9530a; --a2t: #7d1031; }
-[data-palette=creme] { --a: #f3e6cd; --b: #e2162c; --n: #1b1414; --p: #fffaf0; --sa: #1b1414; --sb: #ffffff; --acc: #e2162c; --acc2: #e2162c; --a2t: #e2162c; }
-[data-palette=fuchsia] { --a: #ff3f9b; --b: #0d7a4a; --n: #210519; --p: #fff1f6; --sa: #210519; --sb: #ffffff; --acc: #0d7a4a; --acc2: #d81b78; --a2t: #fff1f6; }
+:root, [data-palette=coquelicot] { --a: #ff4321; --b: #ffa3c7; --n: #1e0d0a; --p: #fff2e8; --sa: #1e0d0a; --sb: #1e0d0a; --acc: #ff4321; --acc2: #e8336f; --a2t: #fff2e8; --po: #f4cfc3; }
+[data-palette=pomme] { --a: #a5e34c; --b: #b69bff; --n: #18142c; --p: #f6f8ec; --sa: #18142c; --sb: #18142c; --acc: #6a3ee8; --acc2: #3d8a12; --a2t: #5a2fd6; --po: #e4dcf7; }
+[data-palette=mimosa] { --a: #ffd60a; --b: #2a3cff; --n: #0c1030; --p: #fffbe9; --sa: #0c1030; --sb: #ffffff; --acc: #2a3cff; --acc2: #2a3cff; --a2t: #2a3cff; --po: #dfe3f7; }
+[data-palette=orange] { --a: #ff7a1a; --b: #7d1031; --n: #2a0911; --p: #fff0e1; --sa: #2a0911; --sb: #ffe9dc; --acc: #7d1031; --acc2: #d9530a; --a2t: #7d1031; --po: #f0d3c8; }
+[data-palette=creme] { --a: #f3e6cd; --b: #e2162c; --n: #1b1414; --p: #fffaf0; --sa: #1b1414; --sb: #ffffff; --acc: #e2162c; --acc2: #e2162c; --a2t: #e2162c; --po: #efd9cf; }
+[data-palette=fuchsia] { --a: #ff3f9b; --b: #0d7a4a; --n: #210519; --p: #fff1f6; --sa: #210519; --sb: #ffffff; --acc: #0d7a4a; --acc2: #d81b78; --a2t: #fff1f6; --po: #f7d3e2; }
 
 /* ---------------- polices : trois couples ---------------- */
 :root, [data-polices=archivo] { --ft: 'Archivo', 'Arial Narrow', sans-serif; --fts: 68%; --ftw: 900; --tt: uppercase; --ls: -.01em; --lh: .84; --fx: 'Archivo', system-ui, sans-serif; --fxs: 100%; }
@@ -44,6 +44,8 @@ html.bonjour-actif body { overflow: hidden; }
 .aplat-b { background: var(--b); color: var(--sb); }
 .aplat-n { background: var(--n); color: var(--p); }
 .aplat-p { background: var(--p); color: var(--n); }
+/* 06/12 : le poudré des mariages (une teinte douce par palette), pour que le blanc et l’ivoire y respirent */
+.aplat-po { background: var(--po); color: var(--n); }
 
 /* les grands titres : grotesque énorme et serrée */
 .gt, .nom, .dl-titre, .bj-b, .v-nom b, .pied-nom { font-family: var(--ft); font-stretch: var(--fts); font-weight: var(--ftw); text-transform: var(--tt); letter-spacing: var(--ls); line-height: var(--lh); }
@@ -323,6 +325,15 @@ html.bonjour-actif body { overflow: hidden; }
 .dl-l span { opacity: .75; }
 .dl-n { font-size: 15.5px !important; opacity: .7 !important; }
 .dl-fl { position: relative; height: min(80vh, 760px); }
+/* 06/12 : la gerbe blanche (immobile) et deux photos sobres */
+.dl-g > .dl-fl { align-self: start; height: min(78vh, 720px); }
+.dl-bq .fl img { filter: drop-shadow(6px 12px 0 rgba(0, 0, 0, .3)); }
+.dl2 { background: var(--n); color: var(--p); padding: 0 0 12vh; }
+.dl2-g { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3vw; align-items: end; border-top: 1px solid rgba(255, 255, 255, .25); padding-top: 8vh; }
+.dl2 .ph { aspect-ratio: 4 / 5; border-radius: 6px; background: rgba(255, 255, 255, .06); }
+.dl2 .p { opacity: .82; font-size: 17px; }
+.dl2 .rv, .dl2 .ap { transition-duration: 1.6s !important; }
+.somm-l a:hover .sobre-fl img { transform: rotate(var(--r)); }
 .calme-fl .fe { transition: opacity 2.6s ease .3s, transform 3s cubic-bezier(.2, .8, .2, 1) .3s !important; transform: translateY(40px) !important; }
 .bq.vu .calme-fl .fe, .dl-fl .calme-fl.vu .fe, .page.on .dl .calme-fl .fe { opacity: 1; transform: none !important; }
 
@@ -335,11 +346,18 @@ html.bonjour-actif body { overflow: hidden; }
 .fetes-l .n small { display: inline-block; font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; background: var(--n); color: var(--p); padding: 3px 10px; border-radius: 99px; margin: 4px 0 6px; }
 .fetes-l .n p { font-size: 17px; max-width: 30em; }
 .fete-fl { left: auto !important; right: 0; top: 50% !important; width: clamp(80px, 9vw, 160px) !important; transform: translate(0, -50%) !important; }
+/* 06/12 : une fleur sur sa tige se règle par sa hauteur, pour rester dans sa ligne */
+.prog-fl[data-fo=tige], .prog-fl[data-fo=plante], .prog-fl[data-fo=feuille] { width: calc(var(--rr) * clamp(84px, 8vw, 140px)) !important; right: 2%; }
+.fete-fl[data-fo=tige], .fete-fl[data-fo=feuille] { width: calc(var(--rr) * clamp(110px, 10.5vw, 180px)) !important; right: 3%; }
 .off-g { display: grid; grid-template-columns: 1.1fr 1fr .5fr; gap: 4vw; align-items: center; }
 .off-g > .ph:first-child { aspect-ratio: 4 / 5; max-height: 76vh; }
 .off .gt { font-size: clamp(40px, 4.8vw, 96px); margin-bottom: 22px; }
 .off .p { margin-bottom: 26px; }
 .off-p2 { align-self: end; }
+.prog-l.pour-l li { display: block; padding: 0; }
+.pour-l a { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3vw; align-items: baseline; padding: 1.8vh 16% 1.8vh 0; text-decoration: none; transition: padding .5s cubic-bezier(.3, 1.4, .5, 1); }
+.pour-l a:hover, .pour-l a:focus-visible { padding-left: 22px; }
+.aplat-b .prog-l, .aplat-b .prog-l li { border-color: currentColor; }
 
 /* ---------------- commander : la table ---------------- */
 .cmd { background: var(--p); padding: clamp(30px, 6vh, 70px) clamp(20px, 3.5vw, 70px); }
@@ -362,6 +380,12 @@ html.bonjour-actif body { overflow: hidden; }
 .lien::before { content: ''; position: absolute; left: 41%; right: 41%; top: 71%; height: 3.4%; background: var(--n); border-radius: 4px; z-index: 10; }
 .t-vide { position: absolute; left: 0; right: 0; top: 24%; text-align: center; font-weight: 700; font-size: 18px; opacity: .8; }
 .t-aide { font-size: 13.5px; opacity: .75; text-align: center; }
+.table { transition: background .6s ease, color .6s ease; }
+.table[data-occ=mariage] { background: var(--po); color: var(--n); }
+.table[data-occ=deuil] { background: var(--n); color: var(--p); }
+.table[data-occ=deuil] .t-bq .fl.neuve .fe { animation: poseDoux 1.4s ease both; }
+@keyframes poseDoux { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.r-occ { font-weight: 600; font-size: 16px; margin: -4px 0 14px; }
 .cmd-titre { font-size: clamp(60px, 9vw, 180px); margin-bottom: 18px; }
 .c-q { font-family: var(--fx); font-weight: 800; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; margin: 34px 0 14px; }
 .rayon { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
@@ -409,6 +433,7 @@ html.bonjour-actif body { overflow: hidden; }
 .voile[data-c=b] { background: var(--b); color: var(--sb); }
 .voile[data-c=n] { background: var(--n); color: var(--p); }
 .voile[data-c=p] { background: var(--p); color: var(--n); }
+.voile[data-c=po] { background: var(--po); color: var(--n); }
 .voile.monte { visibility: visible; pointer-events: auto; transform: none; transition: transform .85s cubic-bezier(.75, 0, .2, 1); }
 .voile.monte.part { transform: translateY(-102%); transition: transform .85s cubic-bezier(.75, 0, .25, 1); }
 .v-fl { position: absolute; left: 50%; top: 46%; width: min(58vh, 70vw); aspect-ratio: 1; transform: translate(-50%, -50%); }
@@ -447,6 +472,8 @@ html:not(.bonjour-actif) .bonjour { display: none; }
 .prospect.bas { background: var(--a); color: var(--sa); font-size: 15px; font-weight: 600; padding: 16px clamp(16px, 3vw, 40px); }
 
 html[data-page=deuil] .pied-bq { display: none; }
+.pied-mar, html[data-page=mariages] .pied-fl:not(.pied-mar) { display: none; }
+html[data-page=mariages] .pied-mar { display: block; }
 html[data-page=deuil] .pied h3 { color: var(--p); }
 html[data-page=deuil] .pied-g { border-color: rgba(255, 255, 255, .25); }
 
@@ -509,14 +536,19 @@ html[data-page=deuil] .pied-g { border-color: rgba(255, 255, 255, .25); }
   .tp-t { font-size: clamp(60px, 19vw, 120px); }
   .prog-l li { grid-template-columns: 1fr; padding-right: 26%; gap: 4px; }
   .prog-fl { width: 20vw !important; }
+  .pour-l a { grid-template-columns: 1fr; padding-right: 26%; gap: 4px; }
+  .dl2-g { grid-template-columns: 1fr 1fr; gap: 14px; padding-top: 6vh; }
+  .dl2 .p { grid-column: 1 / -1; }
   .mar-ph, .mots-ph { grid-template-columns: 1fr 1fr; }
   .mar-ph .m2, .mots-ph .t2 { display: none; }
   .cal { grid-template-columns: repeat(2, 1fr); }
   .dl { padding: 7vh 0 0; }
-  .dl-fl { height: 62vh; }
+  .dl-fl, .dl-g > .dl-fl { height: min(46vh, 100vw); }
   .fetes-l li { grid-template-columns: auto 1fr; padding-right: 24%; row-gap: 4px; }
   .fetes-l .n { grid-column: 1 / -1; }
   .fete-fl { width: 22vw !important; }
+  .prog-fl[data-fo=tige], .prog-fl[data-fo=plante], .prog-fl[data-fo=feuille] { width: calc(var(--rr) * 24vw) !important; }
+  .fete-fl[data-fo=tige], .fete-fl[data-fo=feuille] { width: calc(var(--rr) * 28vw) !important; }
   .off-p2 { display: none; }
   .cmd { padding: 0 0 40px; }
   .cmd-g { grid-template-columns: 1fr; gap: 0; }

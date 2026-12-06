@@ -1,6 +1,8 @@
 /* Fleuristes, DA « La maison » (05/12/2026) : la papeterie d'une maison de fleurs. Sobre, classique, toujours animé. */
-@font-face{font-family:'Cormorant Garamond';src:url(polices/cormorant-var.woff2) format('woff2');font-weight:300 700;font-display:swap}
-@font-face{font-family:'Cormorant Garamond';src:url(polices/cormorant-italique-var.woff2) format('woff2');font-weight:300 700;font-style:italic;font-display:swap}
+/* 06/12 : Cormorant remplacé par EB Garamond pour les titres : en grand, les accents de Cormorant (é, ê, î) deviennent des
+   pointes fines et raides, même avec le fichier complet de Google Fonts ; EB Garamond garde le Garamond classique, accents nets */
+@font-face{font-family:'EB Garamond';src:url(polices/garamond.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'EB Garamond';src:url(polices/garamond-italique.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:'Playfair Display';src:url(polices/playfair-var.woff2) format('woff2');font-weight:400 900;font-display:swap}
 @font-face{font-family:'Playfair Display';src:url(polices/playfair-italique-var.woff2) format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
 @font-face{font-family:'IM Fell';src:url(polices/fell-canon.woff2) format('woff2');font-weight:400;font-display:swap}
@@ -10,7 +12,7 @@
 
 /* ---------- palettes : toujours claires, une encre, un accent ---------- */
 :root{--papier:#f6f1e7;--papier2:#ece4d4;--carton:#fcf9f3;--encre:#29231e;--accent:#8a6a3c;--doux:#6b6157;--filet:rgba(41,35,30,.2);--env:#e3d6bf;--ouv:#4d7a4a;
-  --titre:'Cormorant Garamond',Georgia,serif;--texte:'Libre Caslon',Georgia,'Times New Roman',serif;--tp:500;--tsz:1.1;--tete:78px;
+  --titre:'EB Garamond',Georgia,serif;--texte:'Libre Caslon',Georgia,'Times New Roman',serif;--tp:400;--tsz:1;--tete:78px;
   --l:min(1360px,100%);--marge:clamp(20px,4.2vw,72px);--ease:cubic-bezier(.65,0,.2,1);--sort:cubic-bezier(.2,.7,.1,1)}
 [data-palette=porcelaine]{--papier:#f7f6f2;--papier2:#e9e8e2;--carton:#fdfdfb;--encre:#1c2541;--accent:#2c4c86;--doux:#5b6074;--filet:rgba(28,37,65,.2);--env:#dcdfe6}
 [data-palette=garance]{--papier:#f7f0e8;--papier2:#eee1d4;--carton:#fdf9f4;--encre:#2a1c19;--accent:#9a2e27;--doux:#6e5d57;--filet:rgba(42,28,25,.2);--env:#e7d4c4}
@@ -597,3 +599,19 @@ label.lig{margin-top:18px}
   .hero-a .h-ph.d{margin-top:24px!important}
   .coches{grid-template-columns:1fr}
 }
+/* ---------- occasions (06/12) : légendes, fleurs du souvenir, idées du compositeur ---------- */
+.ph figcaption.leg-r{left:0;right:auto;bottom:auto;top:calc(100% + 10px);white-space:normal;font-size:15px;line-height:1.3;color:var(--encre);opacity:1}
+.leg-r small{display:block;margin-top:3px;font-size:11px;color:var(--doux);font-style:italic}
+.cm-ph .ph{margin-bottom:58px}
+.cm-ph.cm-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cm-ph.cm-4 .ph:nth-child(4){margin-top:30px}
+.blancs{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--filet)}
+.blancs li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:13px 0;border-bottom:1px solid var(--filet)}
+.blancs b{font:var(--tp) calc(clamp(19px,1.5vw,23px) * var(--tsz))/1.25 var(--titre)}
+.blancs i{color:var(--doux);font-size:14px}
+.idee{margin-top:16px;padding:12px 16px;border-left:2px solid var(--accent);background:var(--carton);font-size:15px;font-style:italic}
+.idee span{display:block;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--doux);margin-bottom:4px}
+.idee[hidden]{display:none}
+@media (max-width:900px){.cm-ph.cm-4{grid-template-columns:repeat(2,minmax(0,1fr))}.cm-ph.cm-4 .ph:nth-child(2){margin-top:40px}.cm-ph.cm-4 .ph:nth-child(3){margin-top:0}.cm-ph.cm-4 .ph:nth-child(4){margin-top:40px}}
+@media (max-width:600px){.ph figcaption.leg-r{position:static;text-align:left;margin-top:8px;font-size:14px}.cm-ph .ph{margin-bottom:10px}}
+@media (max-width:600px){.souvenir .cm-ph{grid-template-columns:repeat(2,minmax(0,1fr))}.souvenir .cm-ph .ph:nth-child(3){display:none}.souvenir .cm-ph .ph:nth-child(2){margin-top:40px}}

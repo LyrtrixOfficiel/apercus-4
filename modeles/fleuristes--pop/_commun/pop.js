@@ -40,6 +40,19 @@
   // la prochaine fleur d’un genre (tige, tete, feuille, blanche), sans répétition tant qu’il en reste
   function prend(g) { var l = PAR[g] || PAR.tete || FL; if (!l.length) return null; curseur[g] = (curseur[g] || 0) + 1; return l[(curseur[g] - 1) % l.length]; }
   function parCle(k) { for (var i = 0; i < FL.length; i++) if (FL[i].k === k) return FL[i]; return null; }
+  /* 06/12 : chaque occasion a ses fleurs (champ o de fleurs.js) : deuil (blanc et feuillage), mariage (blanc, ivoire,
+     poudré), amour (roses rouges), naissance (pastel), meres, plante. fo = la forme : tige, tete, feuille, plante. */
+  function forme(f) { return f.fo || f.g; }
+  var POCC = {}, cOcc = {};
+  function prendOcc(occ, fo) {
+    var c = occ + '|' + fo, fs = (fo || '').split(',');
+    if (!POCC[c]) POCC[c] = melange(FL.filter(function (f) { return f.o && f.o.indexOf(occ) >= 0 && (!fo || fs.indexOf(forme(f)) >= 0); }));
+    var l = POCC[c];
+    if (!l.length) return prend(fs[0] || 'tete');
+    cOcc[c] = (cOcc[c] || 0) + 1;
+    return l[(cOcc[c] - 1) % l.length];
+  }
+  function fleurDe(cles) { for (var i = 0; i < cles.length; i++) { var f = parCle(cles[i]); if (f) return f; } return null; }
   function espece(mot) {
     var m = mot.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     // la rose de Noël est une hellébore : pas de rose détourée pour elle
@@ -57,15 +70,15 @@
     var w = o.w != null ? o.w : Math.round(o.h * f.r * 10) / 10;
     var wm = o.wm != null ? o.wm : (o.hm != null ? Math.round(o.hm * f.r * 10) / 10 : null);
     var st = '--x:' + o.x + ';--y:' + o.y + ';--w:' + w + (o.xm != null ? ';--xm:' + o.xm : '') + (o.ym != null ? ';--ym:' + o.ym : '') + (wm != null ? ';--wm:' + wm : '') + ';--px:' + (f.px * 100).toFixed(1) + '%;--py:' + (f.py * 100).toFixed(1) + '%;--r:' + (o.r || 0) + 'deg;--dx:' + de[0] + ';--dy:' + de[1] +
-      ';--dr:' + (o.dr != null ? o.dr : (o.de === 'g' ? -40 : o.de === 'd' ? 40 : 18)) + 'deg;--d:' + (o.d || 0) + 's' + (o.z ? ';z-index:' + o.z : '');
+      ';--dr:' + (o.dr != null ? o.dr : (o.de === 'g' ? -40 : o.de === 'd' ? 40 : 18)) + 'deg;--d:' + (o.d || 0) + 's;--rr:' + f.r + (o.z ? ';z-index:' + o.z : '');
     var src = '../_commun/fleurs/' + f.k + (o.grand ? '' : '-500') + '.webp';
-    return '<i class="fl ' + (o.cls || '') + '" style="' + st + '" data-g="' + f.g + '"><b class="fe"><img src="' + src + '" alt="' + e(o.alt == null ? f.e : o.alt) + '" width="' + Math.round(500 * Math.min(1, f.r)) + '" height="' + Math.round(500 * Math.min(1, 1 / f.r)) + '" loading="' + (o.tot ? 'eager' : 'lazy') + '" decoding="async"></b>' + (o.leg ? '<em class="leg">' + e(f.e) + '<i>' + e(f.l) + '</i></em>' : '') + '</i>';
+    return '<i class="fl ' + (o.cls || '') + '" style="' + st + '" data-g="' + f.g + '" data-fo="' + forme(f) + '"><b class="fe"><img src="' + src + '" alt="' + e(o.alt == null ? f.e : o.alt) + '" width="' + Math.round(500 * Math.min(1, f.r)) + '" height="' + Math.round(500 * Math.min(1, 1 / f.r)) + '" loading="' + (o.tot ? 'eager' : 'lazy') + '" decoding="async"></b>' + (o.leg ? '<em class="leg">' + e(f.e) + '<i>' + e(f.l) + '</i></em>' : '') + '</i>';
   }
   /* un bouquet : des places (pivots qui se rejoignent au pied) remplies par genre */
   function bouquet(places, cls, opts) {
     opts = opts || {};
     return '<div class="bq ' + (cls || '') + '"' + (opts.attr || '') + '>' + places.map(function (p, i) {
-      var f = p.f || prend(p.g);
+      var f = p.f || (p.o ? prendOcc(p.o, p.g) : prend(p.g));
       return fleur(f, { x: p.x, y: p.y, w: p.w, h: p.h, xm: p.xm, ym: p.ym, wm: p.wm, hm: p.hm, r: p.r, de: p.de, d: p.d != null ? p.d : i * .09, z: p.z, cls: p.cls, leg: opts.leg, grand: p.grand || opts.grand, tot: opts.tot });
     }).join('') + '</div>';
   }
@@ -74,7 +87,7 @@
   var P = F.ph || {}, PERSO = (F.photos || []).slice();
   function srcDe(k) { return typeof k === 'object' ? k.f : '../_commun/photos/' + k; }
   var ALT = { 'bouquet-couleur': 'Un bouquet de fleurs', fleuriste: 'Chez un fleuriste', plantes: 'Une plante en pot', mariage: 'Des fleurs de mariage',
-    offrir: 'Un bouquet que l’on offre', deuil: 'Des fleurs blanches', 'fond-couleur': 'Des fleurs sur un fond de couleur' };
+    offrir: 'Un bouquet que l’on offre', deuil: 'Des fleurs blanches', 'fond-couleur': 'Des fleurs sur un fond de couleur', entreprise: 'Des fleurs dans un lieu de travail' };
   function img(k, alt, tailles, charge) {
     if (!k) return '';
     var s = srcDe(k);
@@ -143,12 +156,12 @@
     var meres = dernierDimanche(a, 4), pent = paques(a); pent.setDate(pent.getDate() + 49);
     if (meres.getMonth() === pent.getMonth() && meres.getDate() === pent.getDate()) meres = dimanche(a, 5, 1);
     return [
-      { n: 'Saint-Valentin', d: new Date(a, 1, 14), t: 'Des roses rouges, bien sûr. Ou tout simplement ses fleurs préférées.', f: 'rose' },
+      { n: 'Saint-Valentin', d: new Date(a, 1, 14), t: 'Des roses rouges, bien sûr. Ou tout simplement ses fleurs préférées.', f: 'rose', k: ['rose-11', 'rose-8', 'rose-10'] },
       { n: 'Fête des grands-mères', d: dimanche(a, 2, 1), t: 'Un bouquet de printemps, ou une plante qui dure.', f: 'tulipe' },
-      { n: 'Premier mai', d: new Date(a, 4, 1), t: 'Le brin de muguet, qui porte bonheur.', f: '' },
-      { n: 'Fête des mères', d: meres, t: 'Le grand jour des fleuristes : on commande quelques jours avant.', f: 'pivoine' },
+      { n: 'Premier mai', d: new Date(a, 4, 1), t: 'Le brin de muguet, qui porte bonheur.', f: '', k: ['muguet-1'] },
+      { n: 'Fête des mères', d: meres, t: 'Le grand jour des fleuristes : on commande quelques jours avant.', f: 'pivoine', k: ['pivoine-1', 'pivoine-3', 'poudre-1'] },
       { n: 'Fête des pères', d: dimanche(a, 5, 3), t: 'Une plante, un bouquet champêtre, pourquoi pas.', f: 'tournesol' },
-      { n: 'Toussaint', d: new Date(a, 10, 1), t: 'Les chrysanthèmes et les compositions pour fleurir les tombes.', f: 'chrysantheme' },
+      { n: 'Toussaint', d: new Date(a, 10, 1), t: 'Les chrysanthèmes et les compositions pour fleurir les tombes.', f: '', k: ['blanche-8', 'blanche-3'], sobre: true },
       { n: 'Noël', d: new Date(a, 11, 25), t: 'Amaryllis, houx, eucalyptus : la table et la porte en fête.', f: 'eucalyptus' }
     ];
   }
@@ -175,7 +188,7 @@
     { id: 'accueil', nom: 'Accueil', c: 'a' },
     { id: 'bouquets', nom: 'Bouquets', c: 'b' },
     { id: 'plantes', nom: 'Plantes', c: 'p' },
-    { id: 'mariages', nom: 'Mariages', c: 'a' },
+    { id: 'mariages', nom: 'Mariages', c: 'po' },
     { id: 'deuil', nom: 'Deuil', c: 'n' },
     { id: 'cadeaux', nom: 'Offrir', c: 'b' },
     { id: 'commander', nom: 'Commander', c: 'a' },
@@ -257,12 +270,13 @@
       '<div class="coul-ph">' + [tire('fond-couleur', 0), tire('bouquet-couleur', 5), tire('fond-couleur', 1)].map(function (k, i) { return cadre(k, 'rv c' + i, '(max-width: 900px) 45vw, 22vw'); }).join('') +
       bouquet([{ g: 'tete', x: 36, y: 12, w: 20, r: -10, de: 'h' }, { g: 'tige', x: 96, y: 104, w: 15, r: -12, de: 'd' }], 'coul-fl') + '</div></div></section>';
 
-  var SOMM = [['bouquets', 'Bouquets', 'de saison, ronds, champêtres, sur mesure', 'tete'], ['plantes', 'Plantes', 'selon la lumière de chez vous', 'feuille'], ['mariages', 'Mariages', 'du bouquet de la mariée aux tables', 'tige'],
-    ['cadeaux', 'Offrir', 'les fêtes, les entreprises', 'tete'], ['deuil', 'Deuil', 'gerbes, couronnes, livraison', 'blanche'], ['venir', 'Venir', adr ? adr : 'l’adresse et les horaires', 'tige']];
+  var SOMM = [['bouquets', 'Bouquets', 'de saison, ronds, champêtres, sur mesure', prend('tete')], ['plantes', 'Plantes', 'selon la lumière de chez vous', prendOcc('plante', 'plante,feuille')],
+    ['mariages', 'Mariages', 'du bouquet de la mariée aux tables', prendOcc('mariage', 'tete')], ['cadeaux', 'Offrir', 'les fêtes, les entreprises', prend('tete')],
+    ['deuil', 'Deuil', 'gerbes, couronnes, livraison', fleurDe(['blanche-11', 'blanche-3'])], ['venir', 'Venir', adr ? adr : 'l’adresse et les horaires', prend('tige')]];
   var sommaire =
     '<section class="somm bloc aplat-n"><div class="l"><p class="sur ap">Dans la boutique</p>' +
       '<ul class="somm-l">' + SOMM.map(function (x, i) {
-        return '<li class="ap d' + (i % 3) + '"><a href="#' + x[0] + '"><b>' + e(x[1]) + '</b><span>' + e(x[2]) + '</span>' + fleur(prend(x[3] === 'blanche' && x[0] !== 'deuil' ? 'tete' : x[3]), { x: 0, y: 0, w: 100, r: -6, alt: '', cls: 'somm-fl' }) + '</a></li>';
+        return '<li class="ap d' + (i % 3) + '"><a href="#' + x[0] + '"><b>' + e(x[1]) + '</b><span>' + e(x[2]) + '</span>' + fleur(x[3], { x: 0, y: 0, w: 100, r: x[0] === 'deuil' ? 0 : -6, alt: '', cls: 'somm-fl' + (x[0] === 'deuil' ? ' sobre-fl' : '') }) + '</a></li>';
       }).join('') + '</ul></div></section>';
 
   var avis =
@@ -310,27 +324,29 @@
   var plPh = [sienne() || tire('plantes', 0), tire('plantes', 1), tire('plantes', 2)];
   var plantes =
     tetePage('plantes', 'Plantes', 'Des plantes vertes et fleuries, des cache-pots, et un conseil pour choisir celle qui vivra bien chez vous.',
-      [{ g: 'feuille', x: 84, y: 104, w: 26, r: -18, de: 'd' }, { g: 'feuille', x: 64, y: 108, w: 20, r: 22, de: 'b' }, { g: 'tete', x: 92, y: 30, w: 10, r: 8, de: 'h' }], 'aplat-p') +
+      [{ g: 'feuille', o: 'plante', x: 80, y: 106, w: 24, r: -16, de: 'd' }, { g: 'feuille', o: 'plante', x: 62, y: 108, w: 19, r: 22, de: 'b' },
+        { g: 'plante', f: parCle('blanche-7') || prend('feuille'), x: 93, y: 104, w: 15, r: 0, de: 'd', xm: 84, ym: 104, wm: 36 }], 'aplat-p') +
     '<section class="lum bloc" id="lum" data-lum="soleil"><div class="l lum-g"><div class="lum-t"><p class="sur ap">Chez vous, la lumière est plutôt…</p>' +
       '<div class="lum-choix" role="group" aria-label="La lumière de la pièce">' + LUM.map(function (x, i) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (i === 0) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
       LUM.map(function (x, i) { return '<div class="lum-r" data-r="' + x[0] + '"' + (i ? ' hidden' : '') + '><h2 class="gt">' + x[2] + '</h2><p class="p">' + x[3] + '</p></div>'; }).join('') +
       '</div><div class="lum-ph">' + plPh.map(function (k, i) { return '<div class="lum-p" data-r="' + LUM[i][0] + '">' + cadre(k, 'rond', '(max-width: 900px) 80vw, 34vw') + '</div>'; }).join('') + '</div></div></section>' +
     '<section class="mots bloc aplat-a"><div class="l"><p class="sur ap">À la boutique</p><p class="mots-l">' +
       ['Plantes vertes', 'Orchidées', 'Plantes fleuries', 'Plantes grasses', 'Cache-pots', 'Rempotage', 'Compositions en coupe', 'Conseils'].map(function (x, i) { return '<span class="ap d' + (i % 3) + '">' + x + '</span>'; }).join(' ') + '</p>' +
-      '<div class="mots-ph">' + [tire('plantes', 3), tire('fond-couleur', 0), tire('plantes', 3 + 1)].map(function (k, i) { return cadre(k, 'rv t' + i, '(max-width: 900px) 33vw, 22vw'); }).join('') + '</div>' +
+      '<div class="mots-ph">' + [tire('plantes', 3), tire('plantes', 5), tire('plantes', 4)].map(function (k, i) { return cadre(k, 'rv t' + i, '(max-width: 900px) 33vw, 22vw'); }).join('') + '</div>' +
     '</div></section>';
 
   /* ---------- mariages ---------- */
-  var PROG = [['Le bouquet de la mariée', 'et son petit frère, celui qu’on lance', 'tete'], ['La boutonnière', 'pour le marié, les témoins, les papas', 'tige'], ['La cérémonie', 'l’arche, l’allée, la mairie ou l’église', 'feuille'],
+  var PROG = [['Le bouquet de la mariée', 'et son petit frère, celui qu’on lance', 'tete'], ['La boutonnière', 'pour le marié, les témoins, les papas', 'tige'], ['La cérémonie', 'l’arche, l’allée, la mairie ou l’église', 'tige'],
     ['Les tables', 'centres de table, bouts de table, la table d’honneur', 'tete'], ['La voiture', 'le capot, les poignées, les rubans', 'tige'], ['Les cheveux', 'couronnes, peignes, fleurs piquées', 'tete']];
   var marPh = [sienne() || tire('mariage', 0), tire('mariage', 1), tire('mariage', 2)];
   var mariages =
     tetePage('mariages', 'Mariages', 'Le bouquet, la boutonnière, la cérémonie et les tables : on en parle ensemble, autour de vos couleurs et de la saison.',
-      [{ g: 'blanche', x: 74, y: 108, w: 18, r: -10, de: 'b' }, { g: 'tete', x: 86, y: 40, w: 14, r: 10, de: 'd' }, { g: 'tete', x: 64, y: 30, w: 11, r: -8, de: 'h' }, { g: 'feuille', x: 94, y: 106, w: 20, r: -26, de: 'd' }], 'aplat-a') +
+      [{ g: 'feuille', o: 'mariage', x: 95, y: 106, w: 17, r: -26, de: 'd' }, { g: 'tige', o: 'mariage', x: 74, y: 108, w: 16, r: -10, de: 'b' }, { g: 'tige', o: 'mariage', x: 84, y: 110, w: 14, r: 8, de: 'b' },
+        { g: 'tete', o: 'mariage', x: 88, y: 38, w: 14, r: 10, de: 'd' }, { g: 'tete', o: 'mariage', x: 66, y: 28, w: 11, r: -8, de: 'h' }], 'aplat-po') +
     '<section class="prog bloc aplat-p"><div class="l"><p class="sur ap">Ce que l’on prépare</p><ul class="prog-l">' +
-      PROG.map(function (x, i) { return '<li class="ap d' + (i % 3) + '"><b>' + x[0] + '</b><span>' + x[1] + '</span>' + fleur(prend(x[2]), { x: 0, y: 0, w: 100, r: (i % 2 ? 10 : -10), alt: '', cls: 'prog-fl' }) + '</li>'; }).join('') +
+      PROG.map(function (x, i) { return '<li class="ap d' + (i % 3) + '"><b>' + x[0] + '</b><span>' + x[1] + '</span>' + fleur(prendOcc('mariage', x[2]), { x: 0, y: 0, w: 100, r: (i % 2 ? 10 : -10), alt: '', cls: 'prog-fl' }) + '</li>'; }).join('') +
       '</ul><div class="mar-ph">' + marPh.map(function (k, i) { return cadre(k, 'rv m' + i, '(max-width: 900px) 50vw, 30vw'); }).join('') + '</div></div></section>' +
-    '<section class="date bloc aplat-b"><div class="l date-g"><div><p class="sur ap">Votre date</p><h2 class="gt lettres">Quand est le grand jour&nbsp;?</h2>' +
+    '<section class="date bloc aplat-po"><div class="l date-g"><div><p class="sur ap">Votre date</p><h2 class="gt lettres">Quand est le grand jour&nbsp;?</h2>' +
       '<label class="date-c ap"><span>La date du mariage</span><input type="date" id="dMar"></label><p class="date-r" id="dRes" aria-live="polite">Choisissez la date : on vous dit combien de temps il reste et ce qui fleurit ce mois-là.</p></div>' +
       '<ol class="cal" id="cal">' + MOIS.map(function (m, i) { return '<li data-m="' + i + '"' + (i === AUJ.getMonth() ? ' class="ici-m"' : '') + '><b>' + cap(MOIS_NOMS[i]) + '</b><span>' + m.slice(0, 3).map(function (x) { return x[0]; }).join(', ') + '</span></li>'; }).join('') + '</ol></div></section>' +
     '<section class="facon bloc aplat-p"><div class="l"><p class="facon-p ap">On se voit d’abord, <b>à la boutique ou par téléphone</b>, avec vos idées, vos photos, vos couleurs. On vous envoie ensuite <b>une proposition et un devis</b>. Et le jour venu, <b>tout est prêt à l’heure</b>, livré là où il faut.</p>' +
@@ -338,6 +354,12 @@
 
   /* ---------- deuil (sobre : un aplat sombre, une seule fleur blanche, aucun jeu) ---------- */
   var BL = parCle('blanche-3') || prend('blanche');
+  // la gerbe : feuillages, lys, rose blanche, arums, orchidée, chrysanthème blanc ; rien ne bouge, rien ne penche
+  var GERBE = [{ f: fleurDe(['eucalyptus-2', 'olivier-1']), x: 40, y: 97, h: 66, r: -32 }, { f: fleurDe(['olivier-1', 'eucalyptus-2']), x: 60, y: 97, h: 56, r: 32 },
+    { f: fleurDe(['blanche-11', 'blanche-4']), x: 47, y: 97, h: 78, r: -12 }, { f: fleurDe(['blanche-14', 'blanche-4']), x: 54, y: 97, h: 72, r: 14 },
+    { f: fleurDe(['blanche-6']), x: 57, y: 97, h: 60, r: 30 }, { f: fleurDe(['blanche-9']), x: 50, y: 98, h: 48, r: -2 },
+    { f: fleurDe(['blanche-8']), x: 38, y: 64, w: 26, r: -8 }, { f: BL, x: 52, y: 98, h: 46, r: 4 }];
+  var dlPh = [tire('deuil', 0), tire('deuil', 1)];
   var COMPOS = [['La gerbe', 'posée sur le cercueil ou à ses pieds'], ['La couronne', 'ronde et pleine, la plus traditionnelle'], ['Le coussin', 'un cœur ou un coussin de fleurs serrées'],
     ['Le dessus de cercueil', 'une composition longue et basse'], ['Le bouquet', 'pour la famille, ou à poser simplement'], ['La plante', 'qui reste, au cimetière ou à la maison']];
   var deuil =
@@ -346,26 +368,53 @@
       (tel ? '<p class="dl-tel"><a ' + telLien + '>' + e(tel) + '</a><span>appelez-nous, même pour une simple question</span></p>' : '') +
       '<ul class="dl-l">' + COMPOS.map(function (x) { return '<li><b>' + x[0] + '</b><span>' + x[1] + '</span></li>'; }).join('') + '</ul>' +
       '<p class="p dl-n">Le ruban peut porter un message : « À notre maman », « Tes amis du club », un prénom. Les fleurs sont livrées à l’heure convenue, avec la carte.</p></div>' +
-      '<div class="dl-fl">' + (BL ? fleur(BL, { x: 50, y: 96, w: 74, r: 0, de: 'b', dr: 0, grand: true, alt: BL.e, cls: 'calme-fl' }) : '') + '</div></div></section>';
+      '<div class="dl-fl">' + bouquet(GERBE.filter(function (p) { return p.f; }).map(function (p, i) { p.cls = 'calme-fl'; p.de = 'b'; p.d = .2 + i * .22; return p; }), 'dl-bq', { grand: true }) + '</div></div></section>' +
+    (dlPh.filter(Boolean).length ? '<section class="dl2"><div class="l dl2-g">' + dlPh.map(function (k, i) { return cadre(k, 'rv d' + i, '(max-width: 900px) 90vw, 34vw', 'Des fleurs blanches de deuil'); }).join('') +
+      '<p class="p ap">Des fleurs blanches, du feuillage, parfois une touche de couleur douce si elle ressemble à la personne. Dites-nous simplement ce qu’elle aimait.</p></div></section>' : '');
 
   /* ---------- offrir ---------- */
-  var offPh = [sienne() || tire('offrir', 0), tire('offrir', 1)];
+  var offPh = [sienne() || tire('entreprise', 0), tire('entreprise', 1)];
+  // chaque occasion a ses fleurs ; un lien ouvre la table avec l’occasion déjà choisie
+  var POUR = [['anniv', 'Un anniversaire', 'ses couleurs préférées, un bouquet qui lui ressemble', prend('tete')], ['amour', 'Je t’aime', 'des roses rouges, ou une seule, très belle', fleurDe(['rose-11', 'rose-8', 'rose-10'])],
+    ['naissance', 'Une naissance', 'des tons doux, poudrés, pastel', prendOcc('naissance', 'tige')], ['merci', 'Merci', 'un petit bouquet de saison, tout simple', prend('tige')],
+    ['maison', 'Pour la maison', 'une plante, un bouquet qui dure', prendOcc('plante', 'plante,feuille')]];
   var cadeaux =
     tetePage('cadeaux', 'Offrir', 'Un anniversaire, un merci, une naissance, juste comme ça. Et les jours de fête, où il vaut mieux commander un peu avant.',
       [{ g: 'tete', x: 82, y: 40, w: 15, r: 12, de: 'd' }, { g: 'tige', x: 66, y: 106, w: 13, r: 10, de: 'b' }, { g: 'tete', x: 94, y: 82, w: 12, r: -8, de: 'd' }], 'aplat-b') +
     '<section class="fetes bloc aplat-p"><div class="l"><p class="sur ap">Les prochaines fêtes à fleurs</p><ol class="fetes-l">' +
-      PROCHAINES.map(function (x, i) { var f = x.f ? espece(x.f) : null; return '<li class="ap d' + (i % 3) + '"><span class="j">' + x.d.getDate() + '</span><span class="m">' + MOIS_NOMS[x.d.getMonth()] + '</span><div class="n"><b>' + e(x.n) + '</b><small>' + dans(x.d) + '</small><p>' + e(x.t) + '</p></div>' + (f ? fleur(f, { x: 0, y: 0, w: 100, r: (i % 2 ? 10 : -10), alt: '', cls: 'fete-fl' }) : '') + '</li>'; }).join('') +
+      PROCHAINES.map(function (x, i) { var f = (x.k && fleurDe(x.k)) || (x.f ? espece(x.f) : null); return '<li class="ap d' + (i % 3) + '"><span class="j">' + x.d.getDate() + '</span><span class="m">' + MOIS_NOMS[x.d.getMonth()] + '</span><div class="n"><b>' + e(x.n) + '</b><small>' + dans(x.d) + '</small><p>' + e(x.t) + '</p></div>' + (f ? fleur(f, { x: 0, y: 0, w: 100, r: x.sobre ? 0 : (i % 2 ? 10 : -10), alt: '', cls: 'fete-fl' + (x.sobre ? ' sobre-fl' : '') }) : '') + '</li>'; }).join('') +
     '</ol></div></section>' +
+    '<section class="pour bloc aplat-b"><div class="l"><p class="sur ap">Pour chaque occasion, ses fleurs</p><ul class="prog-l pour-l">' +
+      POUR.map(function (x, i) { return '<li class="ap d' + (i % 3) + '"><a href="#commander" data-occ="' + x[0] + '"><b>' + e(x[1]) + '</b><span>' + e(x[2]) + '</span></a>' + fleur(x[3], { x: 0, y: 0, w: 100, r: (i % 2 ? 8 : -8), alt: '', cls: 'prog-fl' }) + '</li>'; }).join('') +
+    '</ul></div></section>' +
     '<section class="off bloc aplat-a"><div class="l off-g">' + cadre(offPh[0], 'rv arrondi-d', '(max-width: 900px) 90vw, 40vw') +
       '<div><h2 class="gt lettres">Pour les entreprises</h2><p class="p ap">Un bouquet chaque semaine à l’accueil, des plantes pour les bureaux, des fleurs pour un événement ou un départ. Une facture claire, et des fleurs qui changent avec la saison.</p>' +
       '<a class="btn ap" href="#commander">Nous écrire</a></div>' + cadre(offPh[1], 'rv rond off-p2', '(max-width: 900px) 50vw, 20vw') + '</div></section>';
 
   /* ---------- commander : la table où l’on pose ses fleurs ---------- */
-  var RAYON = (function () {
+  // le rayon : une fleur par espèce et par couleur ; selon l’occasion, ses fleurs d’abord (deuil et mariage : seulement elles)
+  var RAYON_TOUT = (function () {
     var vu = {}, l = [];
-    FL.forEach(function (f) { if (f.g === 'blanche' && !/^arum/.test(f.k)) return; var k = f.e + '|' + f.c; if (!vu[k]) { vu[k] = 1; l.push(f); } });
-    return l.slice(0, 18);
+    FL.forEach(function (f) { if (forme(f) === 'plante') return; var k = f.e + '|' + f.c; if (!vu[k]) { vu[k] = 1; l.push(f); } });
+    return l;
   })();
+  function rayonPour(occ) {
+    var a = { deuil: 1, mariage: 1, amour: 1, naissance: 1 }[occ] ? occ : null;
+    var siennes = a ? RAYON_TOUT.filter(function (f) { return f.o && f.o.indexOf(a) >= 0; }) : [];
+    if (a === 'deuil' || a === 'mariage') return siennes;
+    var vives = RAYON_TOUT.filter(function (f) { return f.g !== 'blanche' && siennes.indexOf(f) < 0; });
+    var blanches = RAYON_TOUT.filter(function (f) { return f.g === 'blanche' && siennes.indexOf(f) < 0; }).slice(0, 3);
+    return siennes.concat(vives.slice(0, 18 - siennes.length), blanches);
+  }
+  function rayonHtml(occ) {
+    return rayonPour(occ).map(function (f) {
+      return '<button type="button" class="r-f" data-k="' + f.k + '" aria-label="Poser : ' + e(f.e) + '"><span class="r-im"><img src="../_commun/fleurs/' + f.k + '-500.webp" alt="" loading="lazy" decoding="async"></span><span class="r-n">' + e(f.e) + '</span></button>';
+    }).join('');
+  }
+  var OCC_MOT = { deuil: 'Pour un deuil : des fleurs blanches et du feuillage, tout en douceur.', mariage: 'Pour un mariage : du blanc, de l’ivoire et du poudré.',
+    amour: 'Pour dire je t’aime : les roses rouges d’abord.', naissance: 'Pour une naissance : des tons doux et pastel d’abord.' };
+  var OCC_CARTE = { offrir: 'Avec toute mon amitié', anniv: 'Joyeux anniversaire, Maman !', amour: 'Je t’aime', merci: 'Merci pour tout !', naissance: 'Bienvenue au monde !',
+    maison: '', mariage: '', deuil: 'Avec toute notre affection' };
   var PAPIERS = [['kraft', 'Kraft', '#c9a06b', 'emballé dans du papier kraft'], ['rose', 'Papier rose', '#f2b6c8', 'emballé dans un papier rose'], ['noir', 'Papier noir', '#26201f', 'emballé dans un papier noir'],
     ['blanc', 'Papier blanc', '#f7f1e6', 'emballé dans un papier blanc'], ['sans', 'Sans papier', '', 'sans papier, simplement noué']];
   var TAILLES = [['petit', 'Petit', .8, 'un petit bouquet'], ['moyen', 'Moyen', .92, 'un bouquet moyen'], ['genereux', 'Généreux', 1.04, 'un bouquet généreux']];
@@ -378,16 +427,14 @@
         '<p class="t-vide" id="tVide">Choisissez vos fleurs à droite :<br>elles se posent ici, une à une.</p></div>' +
         '<p class="t-aide">Touchez une fleur du bouquet pour la retirer.</p></div>' +
       '<div class="cmd-c"><h1 class="gt cmd-titre lettres">Composez</h1><p class="p ap">Posez les fleurs une à une, choisissez le papier et la taille : votre demande s’écrit toute seule, et vous l’envoyez depuis votre téléphone. ' + e(nom) + ' vous répond avec le prix et la date.</p>' +
-        '<h3 class="c-q">Les fleurs</h3><div class="rayon" id="rayon">' + RAYON.map(function (f) {
-          return '<button type="button" class="r-f" data-k="' + f.k + '" aria-label="Poser : ' + e(f.e) + '"><span class="r-im"><img src="../_commun/fleurs/' + f.k + '-500.webp" alt="" loading="lazy" decoding="async"></span><span class="r-n">' + e(f.e) + '</span></button>';
-        }).join('') + '</div>' +
+        '<h3 class="c-q">L’occasion</h3><div class="puces" id="cOcc">' + OCCAS.map(function (x, i) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (i === 0) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+        '<h3 class="c-q">Les fleurs</h3><p class="r-occ" id="rOcc" hidden></p><div class="rayon" id="rayon">' + rayonHtml('offrir') + '</div>' +
         '<h3 class="c-q">Le papier</h3><div class="puces" id="cPapier">' + PAPIERS.map(function (x, i) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (i === 0) + '">' + (x[2] ? '<span class="pastille" style="background:' + x[2] + '"></span>' : '') + x[1] + '</button>'; }).join('') + '</div>' +
         '<h3 class="c-q">La taille</h3><div class="puces" id="cTaille">' + TAILLES.map(function (x, i) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (i === 1) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-        '<h3 class="c-q">L’occasion</h3><div class="puces" id="cOcc">' + OCCAS.map(function (x, i) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (i === 0) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
         '<div class="champs"><label><span>Pour quel jour</span><input type="date" id="cDate"></label>' +
           '<div class="puces" id="cMode"><button type="button" data-v="retrait" aria-pressed="true">Je passe le chercher</button><button type="button" data-v="livraison" aria-pressed="false">À livrer</button></div>' +
           '<label id="cOuW" hidden><span>Livré où</span><input type="text" id="cOu" placeholder="La commune, l’adresse"></label>' +
-          '<label class="large"><span>Le mot sur la carte</span><input type="text" id="cCarte" maxlength="140" placeholder="Joyeux anniversaire, Maman !"></label>' +
+          '<label class="large"><span>Le mot sur la carte</span><input type="text" id="cCarte" maxlength="140" placeholder="Avec toute mon amitié"></label>' +
           '<label><span>Votre prénom</span><input type="text" id="cPrenom" autocomplete="given-name"></label></div>' +
         '<div class="demande"><p class="sur">Votre demande</p><pre id="msg"></pre><div class="envoi" id="envoi"></div><p class="note">Rien ne part tout seul : le message s’ouvre dans votre téléphone ou votre messagerie, vous le relisez et vous l’envoyez.</p></div>' +
       '</div></div></section>' +
@@ -423,6 +470,8 @@
   var pied =
     '<footer class="pied"><div class="pied-bq">' + bouquet([{ g: 'feuille', x: 44, y: 100, h: 70, r: -40, de: 'g' }, { g: 'feuille', x: 56, y: 100, h: 66, r: 38, de: 'd' }, { g: 'tige', x: 47, y: 101, h: 78, r: -18 }, { g: 'tige', x: 53, y: 101, h: 78, r: 16 },
       { g: 'tige', x: 50, y: 101, h: 86, r: 0 }, { g: 'tete', x: 27, y: 50, w: 32, r: -12, de: 'g' }, { g: 'tete', x: 73, y: 48, w: 32, r: 12, de: 'd' }, { g: 'tete', x: 50, y: 32, w: 30, r: 0, de: 'h' }, { g: 'tete', x: 50, y: 60, w: 38, r: 2 }], 'pied-fl', { grand: true }) +
+      bouquet([{ g: 'feuille', o: 'mariage', x: 44, y: 100, h: 70, r: -40, de: 'g' }, { g: 'feuille', o: 'mariage', x: 56, y: 100, h: 66, r: 38, de: 'd' }, { g: 'tige', o: 'mariage', x: 47, y: 101, h: 80, r: -18 }, { g: 'tige', o: 'mariage', x: 53, y: 101, h: 80, r: 16 },
+        { g: 'tige', o: 'mariage', x: 50, y: 101, h: 88, r: 0 }, { g: 'tete', o: 'mariage', x: 28, y: 52, w: 30, r: -12, de: 'g' }, { g: 'tete', o: 'mariage', x: 72, y: 50, w: 30, r: 12, de: 'd' }, { g: 'tete', o: 'mariage', x: 50, y: 34, w: 28, r: 0, de: 'h' }, { g: 'tete', o: 'mariage', x: 50, y: 60, w: 36, r: 2 }], 'pied-fl pied-mar', { grand: true }) +
       '<p class="pied-nom' + (nom.length > 18 ? ' long' : '') + '">' + MOTS_NOM.map(function (m) { return '<span class="mot">' + e(m) + '</span>'; }).join(' ') + '</p></div>' +
       '<div class="l pied-g"><div><h3>' + e(nom) + '</h3><p>Fleuriste' + (ville ? ' ' + e(aVille) : '') + '</p>' + (adr ? '<p>' + e(adr) + (F.cp ? ', ' + e(F.cp) : '') + '</p>' : '') +
         (tel ? '<p><a ' + telLien + '>' + e(tel) + '</a></p>' : '') + (F.mail ? '<p><a href="mailto:' + e(F.mail) + '">' + e(F.mail) + '</a></p>' : '') +
@@ -528,7 +577,7 @@
 
   /* une fleur s’incline au passage de la souris ou du doigt, puis revient */
   function incliner(fl) {
-    if (!fl || fl.classList.contains('calme-fl') || fl.classList.contains('penche')) return;
+    if (!fl || fl.classList.contains('calme-fl') || fl.classList.contains('sobre-fl') || fl.classList.contains('penche')) return;
     fl.classList.add('penche');
     setTimeout(function () { fl.classList.remove('penche'); }, 1300);
   }
@@ -602,7 +651,7 @@
     if (!avecVoile || calme || enCours) { montrer(id); return; }
     enCours = true;
     var p = PAGES[IDS.indexOf(id)];
-    var f = id === 'deuil' ? BL : prend(V_FL[IDS.indexOf(id) % V_FL.length]);
+    var f = id === 'deuil' ? BL : id === 'mariages' ? prendOcc('mariage', 'tete') : id === 'plantes' ? (parCle('blanche-7') || prend('feuille')) : prend(V_FL[IDS.indexOf(id) % V_FL.length]);
     $('.v-fl', voileEl).innerHTML = f ? '<img src="../_commun/fleurs/' + f.k + '.webp" alt="">' : '';
     $('.v-nom small', voileEl).textContent = id === 'accueil' ? 'Fleuriste ' + aVille : nom;
     $('.v-nom b', voileEl).textContent = p.nom;
@@ -660,7 +709,7 @@
   }
 
   /* ================= commander : la table ================= */
-  var S = { fleurs: [], papier: 'kraft', taille: 'moyen', occ: 'offrir', mode: 'retrait' };
+  var S = { fleurs: [], papier: 'kraft', taille: 'moyen', occ: 'offrir', mode: 'retrait', touche: false, papierChoisi: false };
   var tBq = $('#tBq'), papierEl = $('#papier');
   // les places du bouquet sur la table : un éventail dont les tiges se rejoignent au lien
   function places(n) {
@@ -679,7 +728,7 @@
     $('#tScene').style.setProperty('--taille', tl);
     var html = S.fleurs.map(function (k, i) {
       var f = parCle(k), p = pl[i], rad = p.a * Math.PI / 180;
-      var tige = f.g === 'tige' || f.g === 'feuille' || f.g === 'blanche';
+      var tige = forme(f) !== 'tete';
       var R = tige ? 0 : (p.rang ? 36 : 43) + (i % 3) * 3;
       var x = 50 + Math.sin(rad) * R, y = 74 - Math.cos(rad) * R;
       var w = tige ? (f.g === 'feuille' ? 50 : 34) : (f.r > 1 ? 34 : 30);
@@ -693,14 +742,14 @@
     S.ajout = false;
     majMessage();
   }
-  function retirer(i) { S.fleurs.splice(i, 1); dessinerTable(); }
+  function retirer(i) { S.fleurs.splice(i, 1); S.touche = true; dessinerTable(); }
   if (tBq) {
     tBq.addEventListener('click', function (ev) { var fl = ev.target.closest('.fl'); if (fl) retirer(+fl.getAttribute('data-i')); });
     tBq.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { var fl = ev.target.closest('.fl'); if (fl) { ev.preventDefault(); retirer(+fl.getAttribute('data-i')); } } });
     $('#rayon').addEventListener('click', function (ev) {
       var b = ev.target.closest('.r-f'); if (!b) return;
       if (S.fleurs.length >= 15) { $('#tCompte').textContent = 'Quinze fleurs : un beau bouquet déjà !'; return; }
-      S.fleurs.push(b.getAttribute('data-k')); S.ajout = true;
+      S.fleurs.push(b.getAttribute('data-k')); S.ajout = true; S.touche = true;
       b.classList.remove('pris'); void b.offsetWidth; b.classList.add('pris');
       dessinerTable();
       if (innerWidth < 900) { var t = $('#table'); if (t.getBoundingClientRect().bottom < 60) { /* la table reste visible en haut sur le téléphone */ } }
@@ -755,12 +804,31 @@
     $('#envoi').innerHTML = b.join('');
     var cp = $('#copier'); if (cp) cp.addEventListener('click', function () { try { navigator.clipboard.writeText(msg); cp.textContent = 'Copiée'; } catch (x) {} });
   }
-  function choisirOcc(v) { S.occ = v; presser($('#cOcc'), v); majMessage(); }
+  // les trois fleurs de départ de chaque occasion
+  function departOcc(occ) {
+    var a = { deuil: 1, mariage: 1, amour: 1, naissance: 1 }[occ] ? occ : null;
+    var l = a ? [prendOcc(a, 'feuille'), prendOcc(a, 'tige'), prendOcc(a, 'tete')] : [prend('feuille'), prend('tige'), prend('tete')];
+    if (a === 'amour') l[0] = fleurDe(['eucalyptus-2', 'olivier-1']);
+    return l.filter(Boolean).map(function (f) { return f.k; });
+  }
+  function choisirOcc(v) {
+    var avant = S.occ;
+    S.occ = v; presser($('#cOcc'), v);
+    if ($('#table')) $('#table').setAttribute('data-occ', v);
+    var ry = $('#rayon'); if (ry && v !== avant) ry.innerHTML = rayonHtml(v);
+    var mo = $('#rOcc'); if (mo) { mo.textContent = OCC_MOT[v] || ''; mo.hidden = !OCC_MOT[v]; }
+    var ca = $('#cCarte'); if (ca) ca.placeholder = OCC_CARTE[v] != null ? OCC_CARTE[v] : '';
+    if (!S.papierChoisi) { S.papier = v === 'deuil' || v === 'mariage' ? 'blanc' : v === 'amour' || v === 'naissance' ? 'rose' : 'kraft'; presser($('#cPapier'), S.papier); }
+    if (tBq && !S.touche && v !== avant) { S.fleurs = departOcc(v); dessinerTable(); } else majMessage();
+  }
   [['#cPapier', 'papier'], ['#cTaille', 'taille'], ['#cOcc', 'occ'], ['#cMode', 'mode']].forEach(function (x) {
     var boite = $(x[0]); if (!boite) return;
     boite.addEventListener('click', function (ev) {
       var b = ev.target.closest('button'); if (!b) return;
-      var v = b.getAttribute('data-v'); S[x[1]] = v; presser(boite, v);
+      var v = b.getAttribute('data-v');
+      if (x[1] === 'occ') { choisirOcc(v); return; }
+      if (x[1] === 'papier') S.papierChoisi = true;
+      S[x[1]] = v; presser(boite, v);
       if (x[1] === 'mode') $('#cOuW').hidden = v !== 'livraison';
       if (x[1] === 'taille') dessinerTable(); else majMessage();
     });
@@ -768,7 +836,7 @@
   ['#cDate', '#cCarte', '#cPrenom', '#cOu'].forEach(function (s) { var el = $(s); if (el) el.addEventListener('input', majMessage); });
   if ($('#cDate')) $('#cDate').min = dMar ? dMar.min : '';
   // trois premières fleurs déjà posées, pour que la table ne soit jamais vide au premier regard
-  if (tBq) { S.fleurs = [prend('feuille'), prend('tige'), prend('tete')].filter(Boolean).map(function (f) { return f.k; }); dessinerTable(); }
+  if (tBq) { S.fleurs = departOcc('offrir'); dessinerTable(); }
 
   /* ================= le départ ================= */
   var depart = (location.hash || '').slice(1);

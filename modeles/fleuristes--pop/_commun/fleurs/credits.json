@@ -460,5 +460,148 @@
 "l": 1100,
 "h": 862,
 "r": 1.276
+},
+"blanche-6": {
+"photographe": "Andy Lee",
+"page": "https://www.pexels.com/photo/elegant-white-phalaenopsis-orchids-on-black-background-34656603/",
+"alt": "Close-up of beautiful white Phalaenopsis orchids against a dark background, highlighting their delicate petals.",
+"pexels_id": 34656603,
+"espece": "Orchidée blanche",
+"latin": "Phalaenopsis",
+"l": 752,
+"h": 1100,
+"r": 0.684
+},
+"blanche-7": {
+"photographe": "Andy Lee",
+"page": "https://www.pexels.com/photo/elegant-white-orchids-against-dark-background-34656600/",
+"alt": "A striking image of white orchids blooming in a pot, set against a dark background.",
+"pexels_id": 34656600,
+"espece": "Orchidée en pot",
+"latin": "Phalaenopsis",
+"l": 747,
+"h": 1100,
+"r": 0.679
+},
+"blanche-8": {
+"photographe": "Alexey Chudin",
+"page": "https://www.pexels.com/photo/white-florist-daisy-16119952/",
+"alt": "Beautiful close-up of white chrysanthemum flowers with green leaves against a dark background.",
+"pexels_id": 16119952,
+"espece": "Chrysanthème blanc",
+"latin": "Chrysanthemum",
+"l": 1100,
+"h": 747,
+"r": 1.473
+},
+"blanche-9": {
+"photographe": "Carolyn Shearer",
+"page": "https://www.pexels.com/photo/elegant-white-calla-lilies-with-dark-background-31724460/",
+"alt": "A striking image of white calla lilies prominently displayed against a dark background.",
+"pexels_id": 31724460,
+"espece": "Arum blanc",
+"latin": "Zantedeschia aethiopica",
+"l": 1100,
+"h": 1013,
+"r": 1.086
+},
+"blanche-10": {
+"photographe": "Mariya Muschard",
+"page": "https://www.pexels.com/photo/serene-white-tulips-against-black-background-31776690/",
+"alt": "Elegant white tulips in bloom with a striking black backdrop, showcasing their delicate beauty and natural elegance.",
+"pexels_id": 31776690,
+"espece": "Tulipe blanche",
+"latin": "Tulipa",
+"l": 748,
+"h": 1100,
+"r": 0.68
+},
+"blanche-11": {
+"photographe": "Jeffry Surianto",
+"page": "https://www.pexels.com/photo/elegant-white-lilies-on-black-background-36519815/",
+"alt": "Two white lilies elegantly portrayed on a contrasting black background.",
+"pexels_id": 36519815,
+"espece": "Lys blanc",
+"latin": "Lilium longiflorum",
+"l": 670,
+"h": 1100,
+"r": 0.609
+},
+"blanche-14": {
+"photographe": "Jeffry Surianto",
+"page": "https://www.pexels.com/photo/white-in-black-background-8936178/",
+"alt": "Close-up of a white lily flower against a black background, showcasing natural beauty.",
+"pexels_id": 8936178,
+"espece": "Lys blanc",
+"latin": "Lilium longiflorum",
+"l": 733,
+"h": 1100,
+"r": 0.666
+},
+"muguet-1": {
+"photographe": "Grimmjow_507",
+"page": "https://www.pexels.com/photo/flowers-and-blue-sky-27378367/",
+"alt": "Delicate lily of the valley flower with white bell-shaped blooms under a bright blue sky.",
+"pexels_id": 27378367,
+"espece": "Muguet",
+"latin": "Convallaria majalis",
+"l": 337,
+"h": 1100,
+"r": 0.306
+},
+"poudre-1": {
+"photographe": "Fez Brook",
+"page": "https://www.pexels.com/photo/close-up-of-a-white-peony-flower-against-black-38039807/",
+"alt": "Elegant close-up of a blooming white peony flower with soft petals, set against a black background.",
+"pexels_id": 38039807,
+"espece": "Pivoine poudrée",
+"latin": "Paeonia lactiflora",
+"l": 856,
+"h": 1100,
+"r": 0.778
+},
+"poudre-2": {
+"photographe": "Phil Mitchell",
+"page": "https://www.pexels.com/photo/rose-against-black-background-19292073/",
+"alt": "Close-up of a pale pink rose with delicate petals against a dark backdrop.",
+"pexels_id": 19292073,
+"espece": "Rose poudrée",
+"latin": "Rosa",
+"l": 971,
+"h": 882,
+"r": 1.101
+},
+"poudre-3": {
+"photographe": "Phil Mitchell",
+"page": "https://www.pexels.com/photo/close-up-of-pink-rose-19292072/",
+"alt": "Close-up of a delicate pink rose against a black background, showcasing natural beauty.",
+"pexels_id": 19292072,
+"espece": "Rose poudrée",
+"latin": "Rosa",
+"l": 801,
+"h": 957,
+"r": 0.837
+},
+"poudre-5": {
+"photographe": "Engin Akyurt",
+"page": "https://www.pexels.com/photo/pink-flower-on-black-background-15594746/",
+"alt": "Close-up of a vibrant pink ranunculus flower against a black background.",
+"pexels_id": 15594746,
+"espece": "Renoncule rose",
+"latin": "Ranunculus asiaticus",
+"l": 658,
+"h": 1100,
+"r": 0.598
+},
+"rose-11": {
+"photographe": "Amelia  Cui",
+"page": "https://www.pexels.com/photo/close-up-shot-of-a-red-rose-flower-11281417/",
+"alt": "Close-up of a vibrant red rose on a white background, representing love and romance.",
+"pexels_id": 11281417,
+"espece": "Rose rouge",
+"latin": "Rosa",
+"l": 659,
+"h": 1100,
+"r": 0.599
 }
 }

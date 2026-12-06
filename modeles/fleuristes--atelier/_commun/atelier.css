@@ -389,8 +389,8 @@ h2 em,.titre-p em,.h1 em{color:var(--accent)}
 .programme span{display:block;margin-top:8px;font:italic 400 clamp(17px,1.3vw,21px)/1.4 var(--titre-it);color:var(--doux)}
 .mosa-m{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:60px}
 .mosa-m .ph{aspect-ratio:3/4}
-.mosa-m .ph:nth-child(2){margin-top:50px}
-@media (min-width:900px){.mosa-m{grid-template-columns:repeat(4,1fr);gap:24px}.mosa-m .ph:nth-child(3){margin-top:100px}.mosa-m .ph:nth-child(4){margin-top:24px}}
+.mosa-m>:nth-child(2){margin-top:50px}
+@media (min-width:900px){.mosa-m{grid-template-columns:repeat(4,1fr);gap:24px}.mosa-m>:nth-child(3){margin-top:100px}.mosa-m>:nth-child(4){margin-top:24px}}
 .calendrier{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 22px;margin-top:40px}
 .calendrier li{display:grid;gap:6px;align-content:start;opacity:.72;transition:opacity .4s}
 .calendrier li.ici-m{opacity:1}
@@ -532,3 +532,34 @@ h2 em,.titre-p em,.h1 em{color:var(--accent)}
 /* ---------------- mode calme (?calme=1) ---------------- */
 .calme .eclo i,.calme .rv,.calme .rv img,.calme .ap,.calme .lettres .le{transition-duration:.01s!important;transition-delay:0s!important}
 .calme .petale{display:none}
+
+/* ---------------- 06/12 : chaque occasion a ses fleurs ---------------- */
+/* le deuil : l’accent de la palette se calme (un rose vif devient un gris tendre), aucun pétale, aucune couleur vive */
+.page[data-page=deuil],.compo.mode-deuil{--accent:color-mix(in srgb,var(--doux) 78%,var(--encre))}
+.blancs{display:grid;grid-template-columns:1fr 1fr;gap:30px 14px;margin-top:44px}
+.blancs li{display:grid;gap:10px;align-content:start}
+.blancs .ph{aspect-ratio:3/4}
+.blancs .t{font-size:clamp(26px,2.2vw,38px)}
+.blancs .noms{font:italic 400 17px/1.3 var(--titre-it);color:var(--doux)}
+@media (min-width:900px){.blancs{grid-template-columns:repeat(5,1fr);gap:clamp(18px,2vw,34px)}.blancs li:nth-child(even){margin-top:60px}}
+.deuil-ph{display:grid;gap:24px;margin-top:60px}
+.deuil-ph .ph{aspect-ratio:4/3}
+@media (min-width:900px){.deuil-ph{grid-template-columns:1.25fr 1fr;gap:clamp(24px,3vw,56px);align-items:end}.deuil-ph figure:nth-child(2) .ph{aspect-ratio:4/5}}
+/* cadeaux : une occasion, ses fleurs */
+.occas{display:grid;grid-template-columns:1fr 1fr;gap:34px 14px;margin-top:44px}
+.occas a{display:grid;gap:10px;align-content:start;text-decoration:none;color:inherit}
+.occas .ph{aspect-ratio:3/4}
+.occas .t{font-size:clamp(28px,2.6vw,46px);transition:color .4s}
+.occas .noms{font:italic 400 17px/1.35 var(--titre-it);color:var(--doux)}
+.occas .p{font-size:16px}
+.occas a:hover .t,.occas a:focus-visible .t{color:var(--accent)}
+@media (min-width:900px){.occas{grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.4vw,44px)}.occas li:nth-child(2){margin-top:70px}.occas li:nth-child(3){margin-top:24px}.occas li:nth-child(4){margin-top:90px}}
+@media (max-width:899px){.occas .p{display:none}}
+.ephem .ph{grid-column:1/-1;aspect-ratio:4/5;margin-bottom:14px;max-width:260px}
+@media (max-width:1099px){.ephem li{grid-template-columns:minmax(0,110px) auto minmax(0,1fr)}.ephem .ph{grid-column:1;grid-row:1/3;margin:0;width:100%}.ephem .j{grid-column:2}.ephem .n,.ephem .x{grid-column:3}}
+/* le compositeur suit l’occasion */
+.esp-ph{display:block;width:100%}
+.esp b.esp-n{font-weight:inherit}
+.esp-b,.mode-deuil .esp-c,.mode-mariage .esp-c{display:none}
+.mode-deuil .esp-b,.mode-mariage .esp-b{display:block}
+@media (max-width:640px){.ephem li{grid-template-columns:104px minmax(0,1fr);gap:6px 18px;align-items:start}.ephem .ph{grid-row:1/4}.ephem .j{grid-column:2;grid-row:1;font-size:56px}.ephem .n,.ephem .x{grid-column:2}}
