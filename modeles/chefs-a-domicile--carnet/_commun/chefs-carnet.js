@@ -5,7 +5,7 @@
    collées. Chaque page du site est une page du carnet qui se tourne ; au défilement, le croquis d'une assiette se dessine, puis la
    vraie photo apparaît dessous. Le visiteur compose son menu avec les produits du mois de sa date, et ce menu devient sa demande.
    Le réglage « mouvements réduits » du système n'est jamais lu : tout bouge toujours. ?calme=1 coupe le mouvement automatique,
-   ?sansbonjour saute l'ouverture, ?palette= ?polices= ?disp= forcent un rendu, ?mois=1..12 essaie un autre mois.
+   ?sansbonjour saute l'ouverture (?ouverture=x en fige une image), ?palette= ?polices= ?disp= forcent un rendu, ?mois=1..12 essaie un autre mois.
    Rien n'est inventé sur le professionnel : ce qu'on ignore est un emplacement « Ici, ... ». */
 (function () {
   'use strict';
@@ -528,9 +528,8 @@
     '<p class="apercu"><a href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a><span>Aperçu préparé pour <b>' + e(nom) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</span></p>' +
     '<p class="repondre">Cette maquette vous plaît ? Répondez simplement au message.</p></footer>';
   var corps = { carnet: pageCarnet, marche: pageMarche, cuisine: pageCuisine, tables: pageTables, menu: pageMenu };
-  var volet = '<div class="bonjour" id="bonjour" aria-hidden="true"><div class="bj-page"><p class="bj-mot main">' + ecrire('Bonjour' + (prenom ? ' ' + prenom : '') + ',') + '</p>' +
-    '<p class="bj-nom">' + e(nom) + '</p><p class="bj-metier">' + e(metier) + ' ' + e(aVille) + '</p></div>' +
-    '<div class="bj-couv"><div class="bj-recto"><div class="bj-etiq"><p class="main">Carnet de cuisine</p><p class="bj-e-nom">' + e(nom) + '</p></div><i class="bj-elastique"></i></div><div class="bj-verso"></div></div></div>';
+  // l'ouverture (07/12, plus de volet Bonjour) : la couverture du carnet, son élastique et son étiquette (voir plus bas)
+  var volet = H.classList.contains('ouverture') ? '<div class="ouv" id="ouv" aria-hidden="true"><div class="ouv-couv"><div class="ouv-recto"><div class="ouv-etiq"></div><i class="ouv-elastique"></i></div><div class="ouv-verso"></div></div></div>' : '';
   document.body.insertAdjacentHTML('afterbegin', volet + tete + '<main id="haut">' + PAGES.map(function (s) {
     return '<article class="page" id="p-' + s.id + '" data-id="' + s.id + '" aria-label="' + e(s.t) + '"' + (s.id === 'carnet' ? '' : ' hidden') + '>' + corps[s.id]() + '</article>';
   }).join('') + '</main>' + pied + '<div class="pli-ombre" aria-hidden="true"></div>');
@@ -800,17 +799,108 @@
   }
   if (BANDE.addEventListener) BANDE.addEventListener('change', refaireCroquis);
 
-  /* ---------------- l'ouverture : le carnet s'ouvre, « Bonjour » s'écrit, la page se tourne ---------------- */
-  var bj = $('#bonjour');
+  /* ---------------- l'ouverture (07/12 : remplace le volet Bonjour) ----------------
+     Le carnet est fermé : la couverture en toile, l'élastique, l'étiquette. Pendant le chargement, la ligne à la main de
+     l'accueil (« Le carnet de cuisine de Margaux ») s'écrit sur l'étiquette, à l'encre, de gauche à droite, et le nom
+     arrive dessous. Quand tout est prêt (polices et photo de l'accueil, 1 s au moins, 2,5 s au plus), l'élastique glisse,
+     la couverture s'ouvre comme une page qui tourne, et les deux lignes de l'étiquette vont se poser exactement à leur
+     place dans l'accueil, qui est déjà écrit dessous ; le croquis de l'assiette commence. ?ouverture=x fige une image. */
+  var OUV = $('#ouv');
   var depart = (location.hash || '').slice(1);
   montrer(corps[depart] ? depart : 'carnet');
-  if (H.classList.contains('bonjour-actif')) {
+  if (OUV && !corps[depart] && !calme) ouvrir();
+  else { if (OUV) OUV.parentNode.removeChild(OUV); H.classList.remove('ouverture'); observer(document); }
+
+  function ouvrir() {
+    var T_MIN = 1000, T_MAX = 2500, T_TR = 1500;
+    var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
-    requestAnimationFrame(function () { bj.classList.add('joue'); });
-    setTimeout(function () { bj.classList.add('fin'); }, 2650);
-    setTimeout(function () { bj.parentNode.removeChild(bj); H.classList.remove('bonjour-actif'); if (lenis) lenis.start(); }, 3700);
-    setTimeout(function () { observer(document); }, 2700);
-  } else {
-    bj.parentNode.removeChild(bj); observer(document);
+    window.scrollTo(0, 0);
+    var hr = $('#p-carnet .heros');
+    var couv = $('.ouv-couv', OUV), etiq = $('.ouv-etiq', OUV), elas = $('.ouv-elastique', OUV);
+    function borne(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    function lisse(a, b, x) { x = borne((x - a) / (b - a)); return x * x * (3 - 2 * x); }
+    function ease3(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    // les deux lignes de l'étiquette sont des doubles des vraies lignes de l'accueil
+    var VRAIS = [$('.kicker', hr), $('.h-nom', hr)].filter(Boolean), L = [], s0 = 1;
+    function poser() {
+      L.forEach(function (x) { if (x.c.parentNode) x.c.parentNode.removeChild(x.c); });
+      L = VRAIS.map(function (v) {
+        var cs = getComputedStyle(v), rg = document.createRange(); rg.selectNodeContents(v);
+        var lignes = rg.getClientRects().length, rt = rg.getBoundingClientRect(), re = v.getBoundingClientRect();
+        var une = lignes <= 1, cible = une ? rt : re;
+        var c = v.cloneNode(true);
+        c.className = v.className + ' ouv-ligne';
+        c.style.visibility = 'visible';
+        ['fontFamily', 'fontWeight', 'fontStyle', 'fontSize', 'lineHeight', 'letterSpacing', 'color', 'textAlign', 'fontVariationSettings'].forEach(function (k) { c.style[k] = cs[k]; });
+        c.style.width = (une ? Math.ceil(rt.width) + 2 : re.width) + 'px';
+        if (une) c.style.whiteSpace = 'nowrap';
+        OUV.appendChild(c);
+        v.style.visibility = 'hidden';
+        var h = c.getBoundingClientRect().height;
+        return { v: v, c: c, x: cible.left - (une ? 1 : 0), y: une ? cible.top - (h - rt.height) / 2 : re.top, w: c.getBoundingClientRect().width, h: h };
+      });
+      // l'étiquette se taille sur les deux lignes, au milieu de l'écran
+      // les lignes y sont écrites en plus grand (elles reprennent leur taille en se posant)
+      var vw = window.innerWidth, vh = window.innerHeight, pad = Math.min(44, vw * .07), gap = 10;
+      var maxW = Math.max.apply(null, L.map(function (x) { return x.w; }).concat([120]));
+      s0 = Math.max(1, Math.min(2, (vw < 760 ? vw * .64 : vw * .4) / maxW));
+      var W = Math.min(vw - 24, maxW * s0 + 2 * pad);
+      var Ht = L.reduce(function (s, x) { return s + x.h * s0; }, 0) + gap * (L.length - 1) + 2 * pad * .8;
+      var ex = (vw - W) / 2, ey = (vh - Ht) / 2 - vh * .04;
+      etiq.style.left = ex + 'px'; etiq.style.top = ey + 'px'; etiq.style.width = W + 'px'; etiq.style.height = Ht + 'px';
+      var y = ey + pad * .8;
+      L.forEach(function (x) { x.x0 = (vw - x.w * s0) / 2; x.y0 = y; y += x.h * s0 + gap; });
+    }
+    poser();
+    var revele = false;
+    function dessiner(p, k) {
+      var kk = k == null ? 0 : k;
+      // l'écriture à la main de la première ligne, puis le nom
+      if (L[0]) L[0].c.style.clipPath = 'inset(-40% ' + (100 - 100 * lisse(0, .7, p)).toFixed(2) + '% -40% -4%)';
+      if (L[1]) { var a = lisse(.5, 1, p); L[1].c.style.opacity = a.toFixed(3); }
+      // l'élastique glisse, la couverture tourne
+      elas.style.transform = 'translateX(' + (70 * ease3(lisse(0, .2, kk))).toFixed(1) + 'px)';
+      elas.style.opacity = (1 - lisse(.08, .22, kk)).toFixed(3);
+      var r = -180 * ease3(lisse(.05, .62, kk));
+      couv.style.transform = 'rotateY(' + r.toFixed(2) + 'deg)';
+      OUV.style.setProperty('--ombre', (Math.sin(Math.PI * lisse(.05, .62, kk)) * .9).toFixed(3));
+      // les lignes vont se poser à leur place
+      L.forEach(function (x, i) {
+        var uu = ease3(lisse(.12 + i * .06, .6 + i * .06, kk)), sc = s0 + (1 - s0) * uu;
+        x.c.style.transform = 'translate(' + (x.x0 + (x.x - x.x0) * uu).toFixed(2) + 'px,' + (x.y0 + (x.y - x.y0) * uu).toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')';
+      });
+      if (k != null && k > .55 && !revele) { revele = true; H.classList.remove('ouverture'); observer(document); }
+    }
+    function finir() {
+      VRAIS.forEach(function (v) { v.style.visibility = ''; });
+      if (OUV.parentNode) OUV.parentNode.removeChild(OUV);
+      H.classList.remove('ouverture');
+      if (lenis) lenis.start();
+    }
+    function attendre(max) {
+      var l = [document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : Promise.resolve()];
+      var im = hr && $('.cq-photo img, .collee img', hr);
+      if (im) { try { im.loading = 'eager'; } catch (x) {} l.push(im.decode ? im.decode().catch(function () {}) : Promise.resolve()); }
+      return Promise.race([Promise.all(l), new Promise(function (ok) { setTimeout(ok, max); })]);
+    }
+    dessiner(0, null);
+    if (fige != null) {
+      attendre(6000).then(function () {
+        poser();
+        if (fige <= 1) dessiner(fige, null);
+        else dessiner(1, Math.min(1, fige - 1));
+      });
+      return;
+    }
+    var t0 = performance.now(), pret = false, tOuv = null;
+    attendre(T_MAX).then(function () { pret = true; if (tOuv == null) poser(); });
+    requestAnimationFrame(function image(now) {
+      var t = now - t0, p = 1 - Math.pow(1 - borne(t / T_MIN), 2);
+      if (tOuv == null && ((pret && t >= T_MIN) || t >= T_MAX)) { tOuv = t; window.OUVERTURE = { debut: now }; }
+      var k = tOuv == null ? null : borne((t - tOuv) / T_TR);
+      dessiner(tOuv == null ? p : 1, k);
+      if (k === 1) finir(); else requestAnimationFrame(image);
+    });
   }
 })();

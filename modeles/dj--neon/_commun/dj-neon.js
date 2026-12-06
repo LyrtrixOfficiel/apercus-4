@@ -395,7 +395,7 @@
           return '<div class="bac bac-' + b[0] + '"><h3>' + b[1] + '</h3><form class="bac-f" data-b="' + b[0] + '"><label class="vh" for="bac-' + b[0] + '">' + b[1] + '</label><input id="bac-' + b[0] + '" type="text" maxlength="80" placeholder="' + e(b[2]) + '" autocomplete="off"><button type="submit" class="bt petit">Ajouter</button></form>' +
             '<ol class="pistes" id="pistes-' + b[0] + '"><li class="vide">La liste est vide pour l’instant.</li></ol></div>';
         }).join('') + '</div>' +
-        '<div class="ouverture"><label for="ouv">Votre ouverture de bal</label><input id="ouv" type="text" maxlength="80" placeholder="Le morceau, et où le couper" autocomplete="off"></div>' +
+        '<div class="ouv-bal"><label for="ouv">Votre ouverture de bal</label><input id="ouv" type="text" maxlength="80" placeholder="Le morceau, et où le couper" autocomplete="off"></div>' +
         '<p class="note">Ces listes rejoignent votre demande, page « Réserver ». Rien n’est envoyé sans vous.</p></div></section>';
     } else if (GENRE === 'club') {
       bloc = '<section class="bloc mixes"><div class="large"><p class="kicker">Les mixes</p><h2 class="t2">Écoutez <em>avant de booker.</em></h2><div class="mx-g">' +
@@ -494,11 +494,7 @@
     '<div class="pd-bas"><p class="pd-ap">Aperçu préparé pour ' + e(NOM) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.<br><b>Cette maquette vous plaît ? Répondez simplement au message.</b></p>' +
     '<a class="kzp" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura<small>Site imaginé par Kazura</small></span></a></div></div></footer>';
 
-  /* ================= VOLET BONJOUR et COUPE ================= */
-  var bonjour =
-    '<div class="bonjour" aria-hidden="true"><i class="bj-haut"></i><i class="bj-bas"></i>' + lasers(8, 'l-bj', GRAINE + 1) +
-    '<div class="bj-c"><p class="bj-salut">' + (F.prenom ? 'Bonjour ' + e(F.prenom) + ',' : 'Bonjour,') + '</p>' +
-    '<i class="bj-trait"></i>' + spectre(32, 'sp-bj') + '<p class="bj-nom">' + e(NOM) + '</p><p class="bj-met">' + e(METIER) + (VILLE ? ', ' + e(VILLE) : '') + '</p></div></div>';
+  /* ================= LA COUPE (l'ouverture du 07/12 remplace le volet Bonjour : voir « démarrage ») ================= */
   var coupe = '<div class="coupe" aria-hidden="true"><div class="cp-p"><i class="cp-trait"></i><p class="cp-t"><span class="neon-t" id="cp-t" data-t=""></span></p>' + spectre(24, 'sp-cp') + '</div></div>';
 
   var CONSTR = { accueil: function () { return pAccueil; }, dates: pDates, soiree: pCues, fetes: pCues, musique: pMusique, lumiere: pLumiere, reserver: pReserver };
@@ -506,7 +502,7 @@
   function typo(h) { return h.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/\b(0\d) (\d\d) (\d\d) (\d\d) (\d\d)\b/g, '$1\u00a0$2\u00a0$3\u00a0$4\u00a0$5'); }
   B.insertAdjacentHTML('afterbegin', typo(tete + '<main id="contenu">' + PAGES.map(function (p) {
     return '<div class="page" id="p-' + p[0] + '" data-page="' + p[0] + '" hidden>' + CONSTR[p[0]]() + '</div>';
-  }).join('') + '</main>' + pied + coupe + (H.classList.contains('bonjour-actif') ? bonjour : '')));
+  }).join('') + '</main>' + pied + coupe));
 
   /* ================= MÉCANIQUE ================= */
   var lenis = null;
@@ -852,17 +848,101 @@
     b.addEventListener('click', function () { var q = b.parentNode, o = !q.classList.contains('ouverte'); q.classList.toggle('ouverte', o); b.setAttribute('aria-expanded', String(o)); });
   });
 
+  /* ================= L'OUVERTURE (07/12 : remplace le volet Bonjour) =================
+     Le morceau se charge sur la platine : dans la salle encore noire, la forme d'onde de l'accueil se dessine de gauche
+     à droite, le tempo se calcule (de 000 à 124 BPM), et le nom attend, tube de néon éteint qui chauffe à peine, à sa
+     place exacte. Quand tout est prêt (polices et photo, 1 s au moins, 2,5 s au plus), c'est le drop : le néon du nom
+     claque deux fois et s'allume, les lasers partent, la tête de lecture se pose et l'onde défile, la photo monte du noir
+     et le reste de l'accueil entre. Rien ne bouge de place. ?ouverture=x fige une image (0 à 1 : chargement, 1 à 2 : drop). */
+  function ouvrir() {
+    var T_MIN = 1000, T_MAX = 2500, T_TR = 1300;
+    var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? parseFloat(m[1]) : null;
+    var hr = D.querySelector('#p-accueil .heros');
+    if (!hr) { H.classList.remove('ouverture'); return; }
+    if (lenis) lenis.stop();
+    hr.classList.add('ouv-h');
+    function q(s) { return hr.querySelector(s); }
+    function borne(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    function lisse(a, b, x) { x = borne((x - a) / (b - a)); return x * x * (3 - 2 * x); }
+    var ph = q('.h-ph'), las = q('.l-heros'), nom = q('.h-nom .neon-t'), piste = q('.h-piste'), def = q('.hp-defile'), tete = q('.hp-tete'),
+      bpm = q('.hp-bpm b'), ill = q('.illus'), tx = [q('.h-met'), q('.h-chapo'), q('.h-bts')].filter(Boolean);
+    var TOUS = [ph, las, nom, def, tete, ill].concat(tx).filter(Boolean);
+    // le néon qui claque : allumé, éteint, allumé, à moitié, allumé
+    function claque(k) {
+      if (k < 0.04) return 0;
+      if (k < 0.08) return 1;
+      if (k < 0.13) return 0.12;
+      if (k < 0.19) return 0.9;
+      if (k < 0.22) return 0.35;
+      return 1;
+    }
+    var revele = false;
+    function dessiner(p, k) {
+      var kk = k == null ? 0 : k;
+      // l'onde se dessine de gauche à droite, puis défile
+      if (def) {
+        def.style.animationPlayState = k == null ? 'paused' : '';
+        def.style.clipPath = k == null ? 'inset(0 ' + (100 - 25 * lisse(0, 1, p)).toFixed(2) + '% 0 0)' : '';
+      }
+      piste.style.setProperty('--ouv-joue', lisse(0.1, 0.4, kk).toFixed(3));
+      if (tete) tete.style.opacity = lisse(0.04, 0.2, kk).toFixed(3);
+      if (bpm) bpm.textContent = String(Math.round(BPM * lisse(0.05, 0.92, p))).padStart(3, '0');
+      // le nom : tube éteint qui chauffe, puis le néon claque
+      var L = k == null ? 0 : claque(k), pre = 0.12 + 0.2 * p;
+      nom.style.color = 'color-mix(in srgb, var(--clair) ' + Math.round(L * 100) + '%, color-mix(in srgb, var(--neon) ' + Math.round(pre * 100) + '%, #17181c))';
+      nom.style.textShadow = '0 0 1px rgba(255, 255, 255, ' + (0.9 * L).toFixed(3) + '), 0 0 10px color-mix(in srgb, var(--neon) ' + Math.round((L * 100) + (1 - L) * 22 * p) + '%, transparent), 0 0 34px color-mix(in srgb, var(--neon) ' + Math.round(L * 70) + '%, transparent)';
+      // le drop : lasers, photo, texte
+      if (las) las.style.opacity = (k == null ? 0 : (k < 0.06 ? 0 : k < 0.1 ? 0.9 : k < 0.14 ? 0.2 : lisse(0.14, 0.3, k))).toFixed(3);
+      if (ph) ph.style.opacity = lisse(0.12, 0.7, kk).toFixed(3);
+      if (ill) ill.style.opacity = lisse(0.5, 0.9, kk).toFixed(3);
+      tx.forEach(function (el, i) {
+        var a = lisse(0.28 + i * 0.1, 0.72 + i * 0.1, kk);
+        el.style.opacity = a.toFixed(3);
+        el.style.transform = 'translateY(' + ((1 - a) * 26).toFixed(1) + 'px)';
+      });
+      if (k != null && k > 0.3 && !revele) { revele = true; H.classList.remove('ouverture'); }
+    }
+    function finir() {
+      TOUS.forEach(function (el) { el.style.opacity = ''; el.style.transform = ''; el.style.color = ''; el.style.textShadow = ''; el.style.clipPath = ''; el.style.animationPlayState = ''; });
+      if (bpm) bpm.textContent = BPM;
+      piste.style.removeProperty('--ouv-joue');
+      hr.classList.remove('ouv-h');
+      H.classList.remove('ouverture');
+      if (lenis) lenis.start();
+    }
+    function attendre(max) {
+      var l = [D.fonts && D.fonts.ready ? D.fonts.ready.catch(function () {}) : Promise.resolve()];
+      var im = ph && ph.querySelector('img');
+      if (im) { try { im.loading = 'eager'; } catch (x) {} l.push(im.decode ? im.decode().catch(function () {}) : Promise.resolve()); }
+      return Promise.race([Promise.all(l), new Promise(function (ok) { setTimeout(ok, max); })]);
+    }
+    dessiner(0, null);
+    if (fige != null) {
+      attendre(6000).then(function () {
+        ajuster();
+        if (fige <= 1) dessiner(fige, null);
+        else dessiner(1, Math.min(1, fige - 1));
+      });
+      return;
+    }
+    var t0 = performance.now(), pret = false, tOuv = null;
+    attendre(T_MAX).then(function () { pret = true; ajuster(); });
+    requestAnimationFrame(function image(now) {
+      var t = now - t0, p = 1 - Math.pow(1 - borne(t / T_MIN), 2);
+      if (tOuv == null && ((pret && t >= T_MIN) || t >= T_MAX)) { tOuv = t; window.OUVERTURE = { debut: now }; }
+      var k = tOuv == null ? null : borne((t - tOuv) / T_TR);
+      dessiner(tOuv == null ? p : 1, k);
+      if (k === 1) finir(); else requestAnimationFrame(image);
+    });
+  }
+
   /* ---------- démarrage ---------- */
   composer(); lumiere();
   var depart = lireAncre() || 'accueil';
   montrer(depart);
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { ajuster(); });
-  if (H.classList.contains('bonjour-actif')) {
-    if (lenis) lenis.stop();
-    setTimeout(function () {
-      H.classList.remove('bonjour-actif'); if (lenis) lenis.start();
-      var bj = D.querySelector('.bonjour'); if (bj) bj.remove();
-    }, 3100);
+  if (H.classList.contains('ouverture')) {
+    if (depart === 'accueil' && !CALME) ouvrir(); else H.classList.remove('ouverture');
   }
   H.classList.add('pret');
 })();

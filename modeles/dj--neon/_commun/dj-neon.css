@@ -43,7 +43,7 @@ button { font: inherit; color: inherit; }
 .page[hidden] { display: none; }
 figure { margin: 0; }
 
-.titre, .t2, .h-nom, .tp-t, .ap-t, .co-t, .pd-nom, .mf-t, .an-mot, .ou-mot, .anim-mot, .jog-t, .rs-t, .bj-nom, .cp-t, .ec-t, .dm-t, .menu nav a {
+.titre, .t2, .h-nom, .tp-t, .ap-t, .co-t, .pd-nom, .mf-t, .an-mot, .ou-mot, .anim-mot, .jog-t, .rs-t, .cp-t, .ec-t, .dm-t, .menu nav a {
   font-family: var(--f-titre); font-stretch: var(--t-st); font-weight: var(--t-w); text-transform: uppercase; letter-spacing: var(--t-ls); line-height: .9;
 }
 .t2 { font-size: calc(clamp(40px, 5.2vw, 108px) * var(--k)); margin: .1em 0 .45em; }
@@ -440,9 +440,9 @@ blockquote.q-desc { border-left: 2px solid var(--neon); padding-left: 22px; box-
 .bac-oui h3 { color: var(--neon); text-shadow: 0 0 16px var(--halo); }
 .bac-non h3 { color: transparent; -webkit-text-stroke: 1.2px var(--neon2); }
 .bac-f { display: flex; gap: 8px; margin-bottom: 14px; }
-.bac-f input, .ouverture input, .voie input { flex: 1; min-width: 0; min-height: 46px; padding: 10px 12px; background: #0d0d10; color: var(--clair); border: 1px solid rgba(255, 255, 255, .14); border-bottom-color: var(--neon); border-radius: 2px; font: 500 15px/1.2 var(--f-mono); color-scheme: dark; }
-.bac-f input::placeholder, .ouverture input::placeholder, .voie input::placeholder { color: rgba(255, 255, 255, .42); }
-.bac-f input:focus, .ouverture input:focus, .voie input:focus { outline: none; box-shadow: 0 0 0 1px var(--neon), 0 0 18px -6px var(--neon); }
+.bac-f input, .ouv-bal input, .voie input { flex: 1; min-width: 0; min-height: 46px; padding: 10px 12px; background: #0d0d10; color: var(--clair); border: 1px solid rgba(255, 255, 255, .14); border-bottom-color: var(--neon); border-radius: 2px; font: 500 15px/1.2 var(--f-mono); color-scheme: dark; }
+.bac-f input::placeholder, .ouv-bal input::placeholder, .voie input::placeholder { color: rgba(255, 255, 255, .42); }
+.bac-f input:focus, .ouv-bal input:focus, .voie input:focus { outline: none; box-shadow: 0 0 0 1px var(--neon), 0 0 18px -6px var(--neon); }
 .pistes { list-style: none; margin: 0; padding: 0; font-family: var(--f-mono); }
 .pistes li { display: grid; grid-template-columns: 26px minmax(0, 1fr) 90px 34px; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid rgba(255, 255, 255, .06); font-size: 14px; animation: padArrive .3s; }
 .pistes li.vide { display: block; color: rgba(255, 255, 255, .4); font-size: 13px; }
@@ -452,8 +452,8 @@ blockquote.q-desc { border-left: 2px solid var(--neon); padding-left: 22px; box-
 .bac-non .pistes .o-b { stroke: var(--neon2); }
 .pistes button { width: 32px; height: 32px; border: 1px solid var(--fin); background: none; cursor: pointer; color: var(--doux); border-radius: 2px; }
 .pistes button:hover { color: var(--clair); border-color: var(--neon); }
-.ouverture { margin-top: 22px; display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; border: 1px solid color-mix(in srgb, var(--neon) 35%, transparent); padding: 14px 18px; background: color-mix(in srgb, var(--neon) 5%, transparent); }
-.ouverture label { font: var(--t-w) calc(clamp(22px, 1.8vw, 32px) * var(--k))/1 var(--f-titre); font-stretch: var(--t-st); text-transform: uppercase; }
+.ouv-bal { margin-top: 22px; display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; border: 1px solid color-mix(in srgb, var(--neon) 35%, transparent); padding: 14px 18px; background: color-mix(in srgb, var(--neon) 5%, transparent); }
+.ouv-bal label { font: var(--t-w) calc(clamp(22px, 1.8vw, 32px) * var(--k))/1 var(--f-titre); font-stretch: var(--t-st); text-transform: uppercase; }
 
 /* les mixes (club) */
 .mx-g { display: grid; gap: 14px; }
@@ -597,30 +597,13 @@ blockquote.q-desc { border-left: 2px solid var(--neon); padding-left: 22px; box-
 .kzp span { display: flex; flex-direction: column; font: 700 15px/1.1 var(--f-corps); letter-spacing: .1em; text-transform: uppercase; color: var(--clair); }
 .kzp small { font: 500 10.5px/1.3 var(--f-mono); letter-spacing: .06em; text-transform: none; color: var(--doux); }
 
-/* ================= VOLET BONJOUR ================= */
-html.bonjour-actif { overflow: hidden; }
-.bonjour { display: none; }
-html.bonjour-actif .bonjour { display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; pointer-events: none; }
-.bj-haut, .bj-bas { position: absolute; left: 0; right: 0; height: 50.5%; background: #000; z-index: 0; animation: .6s cubic-bezier(.7, 0, .3, 1) 2.35s forwards; }
-.bj-haut { top: 0; box-shadow: 0 1px 0 var(--neon); animation-name: bjHaut; }
-.bj-bas { bottom: 0; animation-name: bjBas; }
-@keyframes bjHaut { to { transform: translateY(-101%); } }
-@keyframes bjBas { to { transform: translateY(101%); } }
-.l-bj { z-index: 1; opacity: 0; animation: bjOn .2s ease-out 1s forwards, bjOff .4s ease-in 2.2s forwards; }
-@keyframes bjOn { to { opacity: 1; } }
-@keyframes bjOff { to { opacity: 0; } }
-.bj-c { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 var(--gout); animation: bjOff .35s ease-in 2.25s forwards; }
-.bj-salut { margin: 0 0 18px; font: 500 clamp(18px, 2.2vw, 34px)/1.2 var(--f-mono); letter-spacing: .04em; color: var(--clair); clip-path: inset(0 100% 0 0); animation: bjTape .7s steps(18) .2s forwards; }
-@keyframes bjTape { to { clip-path: inset(0 0 0 0); } }
-.bj-trait { width: min(80vw, 900px); height: 1.5px; background: var(--neon); box-shadow: 0 0 14px 1px var(--neon); transform: scaleX(0); animation: bjTrait .5s cubic-bezier(.2, .7, .2, 1) .05s forwards; }
-@keyframes bjTrait { to { transform: scaleX(1); } }
-.sp-bj { width: min(80vw, 900px); height: 70px; margin-top: -1px; opacity: 0; animation: bjOn .15s 1s forwards; }
-
-.bj-nom { margin: 18px 0 8px; font-size: calc(clamp(54px, 10vw, 210px) * var(--k)); color: var(--clair); text-shadow: 0 0 2px #fff, 0 0 18px var(--neon), 0 0 60px var(--neon); opacity: 0; transform: scale(1.3); animation: bjNom .35s cubic-bezier(.2, .9, .3, 1.2) 1s forwards; max-width: 94vw; }
-@keyframes bjNom { to { opacity: 1; transform: none; } }
-.bj-met { margin: 0; font: 600 clamp(12px, 1.1vw, 16px)/1.3 var(--f-mono); letter-spacing: .24em; text-transform: uppercase; color: var(--neon); opacity: 0; animation: bjOn .3s 1.35s forwards; }
-.bonjour::after { content: ''; position: absolute; inset: 0; z-index: 3; background: var(--clair); opacity: 0; animation: bjFlash .22s ease-out 1s; }
-@keyframes bjFlash { 0% { opacity: .35; } 100% { opacity: 0; } }
+/* ================= L'OUVERTURE (07/12 : remplace le volet Bonjour) =================
+   le morceau se charge (l'onde se dessine, le tempo se calcule), puis le drop allume le néon du nom, les lasers et la photo */
+html.ouverture { overflow: hidden; }
+.ouv-h .h-nom .bat, .ouv-h .h-nom .bat::after { animation: none; }
+.ouv-h .h-nom .bat::after { opacity: 0; }
+.ouv-h .h-piste::before { opacity: var(--ouv-joue, 1); }
+.ouv-h .hp-defile { will-change: clip-path; }
 
 /* ================= LA COUPE (changement de page) ================= */
 .coupe { position: fixed; inset: 0; z-index: 150; pointer-events: none; visibility: hidden; }
@@ -689,7 +672,7 @@ html.bonjour-actif .bonjour { display: grid; place-items: center; position: fixe
   .mur-ph.m0, .mur-ph:last-child:nth-child(even) { grid-column: span 2 !important; }
   .q-r p { padding: 0 0 20px 48px; }
   .pistes li { grid-template-columns: 22px minmax(0, 1fr) 60px 34px; }
-  .ouverture { grid-template-columns: 1fr; }
+  .ouv-bal { grid-template-columns: 1fr; }
   .faders { gap: 5px; }
   .fader { width: 44px; }
   .f-bouton { width: 38px; margin-left: -19px; }

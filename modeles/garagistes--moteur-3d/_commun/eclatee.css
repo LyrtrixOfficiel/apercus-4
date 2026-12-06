@@ -344,26 +344,26 @@ details p { margin: 0 0 18px; max-width: 40em; }
 .pd-credits, .pd-prospect { grid-column: 1 / -1; margin: 0; font: 400 12px/1.5 var(--f-mono); color: var(--gris); }
 .pd-prospect b { color: var(--encre); }
 
-/* ---------------- le Bonjour et la planche de transition ---------------- */
-.bonjour, .planche { position: fixed; inset: 0; z-index: 60; background: var(--papier); }
-.bonjour { display: none; }
-html.bonjour-actif .bonjour { display: block; }
-.bonjour.part { transform: translateY(-100%); transition: transform .95s cubic-bezier(.75,0,.2,1); }
-.bj-cadre, .pl-cadre { position: absolute; inset: clamp(10px, 1.6vw, 24px); border: 2px solid var(--encre); overflow: hidden; }
-.bj-cadre::before, .pl-cadre::before { content: ''; position: absolute; inset: 8px; border: 1px solid var(--encre); opacity: .35; pointer-events: none; }
-.bj-plan { position: absolute; right: 6vw; top: 50%; width: min(52vw, 860px); transform: translateY(-50%); }
-.bj-ev path, .bj-ev line, .bj-ev polyline, .bj-ev circle { stroke-dasharray: 1; stroke-dashoffset: 1; animation: trace 1.5s cubic-bezier(.4,0,.2,1) forwards; }
-.bj-ev .ev-c, .bj-ev .ev-v, .bj-ev .ev-r, .bj-ev .ev-j { fill-opacity: 0; animation: trace 1.5s cubic-bezier(.4,0,.2,1) forwards, rempli .6s 1.3s forwards; }
-.bj-ev .ev-cotes line { animation-delay: 1.1s; }
-.bj-ev .ev-cotes text { opacity: 0; animation: rempli .4s 1.6s forwards; }
-@keyframes trace { to { stroke-dashoffset: 0; } }
-@keyframes rempli { to { fill-opacity: 1; opacity: 1; } }
-.bj-ev .ev-v { --fo: .82; }
-.bj-salut, .bj-nom, .bj-met { position: absolute; left: 6vw; margin: 0; opacity: 0; animation: apparait .7s cubic-bezier(.2,.7,.2,1) forwards; }
-.bj-salut { top: 26vh; font: 600 15px/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--acc-txt); animation-delay: .35s; }
-.bj-nom { top: calc(26vh + 34px); max-width: 38vw; font: var(--w-titre) calc(min(5.4vw, 12vh) * var(--k-titre))/var(--lh-titre) var(--f-titre); letter-spacing: var(--ls-titre); animation-delay: .7s; }
-.bj-met { bottom: 26vh; font: 600 13px/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--gris); animation-delay: 1.1s; }
-@keyframes apparait { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+/* ---------------- l'ouverture (07/12) et la planche de transition ---------------- */
+.planche { position: fixed; inset: 0; z-index: 60; background: var(--papier); }
+.pl-cadre { position: absolute; inset: clamp(10px, 1.6vw, 24px); border: 2px solid var(--encre); overflow: hidden; }
+.pl-cadre::before { content: ''; position: absolute; inset: 8px; border: 1px solid var(--encre); opacity: .35; pointer-events: none; }
+/* la voiture tracée à l'encre pendant le chargement, à la place du dessin de repli (donc de la voiture) */
+html.ouverture, html.ouverture body { overflow: hidden; }
+html.ouverture #scene { transition: none; }
+.ouv { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: flex-end; padding: 0 4vw 4vh 0; pointer-events: none; }
+.ouv .elevation { width: min(58vw, 980px); }
+html.disp-b .ouv { justify-content: center; align-items: flex-end; padding: 0 0 13vh; }
+html.disp-b .ouv .elevation { width: min(42vw, 720px); }
+html.disp-c .ouv { justify-content: flex-start; padding: 0 0 4vh 4vw; }
+html.disp-c .ouv .elevation { width: min(50vw, 860px); }
+.ouv-ev path, .ouv-ev line, .ouv-ev polyline, .ouv-ev circle { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ouv-ev .ev-c, .ouv-ev .ev-v, .ouv-ev .ev-r, .ouv-ev .ev-j { fill-opacity: 0; }
+.ouv-ev .ev-a { stroke-dasharray: none; }
+.ouv-ev text { opacity: 0; }
+.heros .h-txt, .heros .h-carte { transition: opacity .8s cubic-bezier(.2,.7,.2,1), translate .9s cubic-bezier(.2,.7,.2,1); }
+html.ouverture .heros .h-txt, html.ouverture .heros .h-carte { opacity: 0; translate: 0 26px; }
+html.ouverture .reperes, html.ouverture .cotes { visibility: hidden; }
 .bj-cart, .pl-cart { position: absolute; right: 0; bottom: 0; left: auto; width: auto !important; max-width: min(560px, 100%); border-right: 0; border-bottom: 0; }
 .bj-cart th, .bj-cart td, .pl-cart th, .pl-cart td { border-right-width: 0; }
 .bj-cart tr:last-child th, .bj-cart tr:last-child td, .pl-cart tr:last-child th, .pl-cart tr:last-child td { border-bottom: 0; }
@@ -420,6 +420,8 @@ html.bonjour-actif .bonjour { display: block; }
   .rep span { font-size: 10.5px; left: 34px; top: -52px; }
   .rep i { width: 48px; }
   html.sans3d .repli { align-items: flex-start; justify-content: center; padding: 8svh 6vw 0; }
+  .ouv, html.disp-b .ouv, html.disp-c .ouv { align-items: flex-start; justify-content: center; padding: 8svh 6vw 0; }
+  .ouv .elevation, html.disp-b .ouv .elevation, html.disp-c .ouv .elevation { width: 100%; }
   html.sans3d .repli .elevation { width: 100%; }
 }
 @media (max-width: 1250px) and (min-width: 901px) {

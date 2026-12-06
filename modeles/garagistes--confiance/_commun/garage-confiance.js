@@ -514,9 +514,8 @@
     '<div class="pd-bas"><p class="pd-ap">Aperçu préparé pour ' + e(NOM) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.<br><b>Cette maquette vous plaît ? Répondez simplement au message.</b></p>' +
     '<a class="kzp" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura<small>Site imaginé par Kazura</small></span></a></div></div></footer>';
 
-  /* ---------- ouverture (Bonjour) et volet des changements de page ---------- */
-  var bonjour = '<div class="bonjour" id="bonjour" aria-hidden="true"><div class="bj-c"><p class="bj-salut">' + (PRENOM ? 'Bonjour ' + e(PRENOM) + ',' : 'Bonjour,') + '</p>' +
-    '<p class="bj-nom">' + nomMots() + '</p><p class="bj-metier">' + e(METIER_L) + '</p>' + barre('bj-barre', 0, true) + '</div></div>';
+  /* ---------- ouverture (07/12 : plus de volet Bonjour, voir l'ouverture en bas) et volet des changements de page ---------- */
+  var bonjour = H.classList.contains('ouverture') ? '<div class="ouv" id="ouv" aria-hidden="true"><div class="ouv-fond"></div></div>' : '';
   var voletP = '<div class="vpage" id="vpage" aria-hidden="true"><div class="vp-c"><p class="vp-num" id="vp-num">Page 1 sur 5</p><p class="vp-t" id="vp-t">Accueil</p>' + barre('vp-barre', 1, false, PAGES.map(function (p) { return p[1]; })) + '</div></div>';
 
   B.insertAdjacentHTML('afterbegin', typo(apercu + tete + '<main id="contenu">' + PAGES.map(function (p) {
@@ -849,32 +848,146 @@
   window.addEventListener('load', function () { mesurer(); surDefile(true); });
 
   /* ---------- départ ---------- */
-  montrer(lireAncre() || 'accueil');
-  var bj = D.getElementById('bonjour');
+  var depart = lireAncre() || 'accueil';
+  montrer(depart);
+  var hcFaite = false;
   function lancer() {
     H.classList.add('pret');
     var hc = D.querySelector('.hc-barre');
-    if (hc) hc.querySelectorAll('li').forEach(function (li, i) { setTimeout(function () { li.classList.add('fait'); hc.style.setProperty('--p', i / 2); }, CALME ? 0 : 900 + i * 650); });
+    if (hc && !hcFaite) hc.querySelectorAll('li').forEach(function (li, i) { setTimeout(function () { li.classList.add('fait'); hc.style.setProperty('--p', i / 2); }, CALME ? 0 : 900 + i * 650); });
     if (!CALME && sm) smT = setTimeout(smPas, 1600);
   }
-  if (H.classList.contains('bonjour-actif') && bj) {
-    ajuster(bj);
-    var bb = bj.querySelector('.barre'), lis = bb.querySelectorAll('li'), fini = false;
-    var fermer = function () {
-      if (fini) return; fini = true;
-      bj.classList.add('leve'); lancer();
-      setTimeout(function () { H.classList.remove('bonjour-actif'); bj.remove(); }, 900);
-    };
-    for (var i = 0; i < lis.length; i++) (function (li, i) {
-      setTimeout(function () { li.classList.add('fait'); bb.style.setProperty('--p', i / 4); }, 700 + i * 300);
-    })(lis[i], i);
-    setTimeout(function () { bj.classList.add('fini'); }, 700 + 4 * 300 + 120);
-    setTimeout(fermer, 2650);
-    bj.addEventListener('click', fermer);
-    D.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' || ev.key === 'Enter') fermer(); });
-    requestAnimationFrame(function () { bj.classList.add('go'); });
-  } else {
-    if (bj) bj.remove();
-    lancer();
+
+  /* ================= L'OUVERTURE (07/12 : remplace le volet Bonjour) =================
+     Le chargement est le suivi de réparation de l'accueil lui-même : la carte « Votre voiture » (ou la barre Déposée,
+     Réparée, Prête) est posée en grand au milieu d'une page blanche, et sa barre avance avec le chargement, Déposée,
+     Diagnostiquée, Validé, Réparée... jusqu'à « Prête » quand les polices et la photo d'accueil sont là (0,9 s au moins,
+     2,5 s au plus). Puis la carte rapetisse et file se poser à sa place exacte dans l'accueil pendant que le blanc s'efface
+     et que l'accueil entre : rien ne saute. Tout est calculé à partir du temps ; ?ouverture=x fige une image. */
+  var ouvEl = D.getElementById('ouv');
+  var cible = D.querySelector('#p-accueil .smini') || D.querySelector('#p-accueil .hc-barre');
+  if (ouvEl && depart === 'accueil' && cible && !CALME) ouvrir();
+  else { H.classList.remove('ouverture'); if (ouvEl) ouvEl.remove(); lancer(); }
+
+  function ouvrir() {
+    var T_MIN = 950, T_MAX = 2500, T_TR = 950;
+    var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? parseFloat(m[1]) : null;
+    if (lenis) lenis.stop();
+    var fond = ouvEl.querySelector('.ouv-fond'), carte = cible.classList.contains('smini');
+    // la cible est figée à sa place définitive (sans son entrée), mais cachée tant que sa copie vole
+    cible.style.transition = 'none'; cible.style.transform = 'none'; cible.style.opacity = '1'; cible.style.visibility = 'hidden';
+    var cl = cible.cloneNode(true);
+    cl.removeAttribute('id'); cl.querySelectorAll('[id]').forEach(function (x) { x.removeAttribute('id'); });
+    cl.classList.remove('ap', 'hors'); cl.classList.add('ouv-copie'); cl.style.visibility = 'visible';
+    ouvEl.appendChild(cl);
+    var b = carte ? cl.querySelector('.barre') : cl, lis = [].slice.call(b.querySelectorAll('li')), plein = b.querySelector('.b-plein');
+    var etat = carte ? cl.querySelector('.sm-etat span') : null, N = lis.length;
+    // le nom du garage : le vrai titre de l'accueil, copié, posé au-dessus de la carte, puis rendu à sa place
+    var hn = D.querySelector('#p-accueil .h-nom'), nc = null, MOTS = [];
+    if (hn) {
+      hn.style.transition = 'none'; hn.style.transform = 'none'; hn.style.opacity = '1'; hn.style.visibility = 'hidden';
+      nc = hn.cloneNode(true); nc.classList.add('ouv-nom'); nc.style.visibility = 'visible';
+      ouvEl.appendChild(nc); MOTS = [].slice.call(nc.querySelectorAll('.mot'));
+    }
+    var G = {};
+    function mesurer() {
+      var r = cible.getBoundingClientRect(), vw = innerWidth, vh = innerHeight, tel = vw < 700;
+      cl.style.left = r.left + 'px'; cl.style.top = r.top + 'px'; cl.style.width = r.width + 'px';
+      var but = carte ? Math.min(vw * (tel ? .9 : .5), 640) : Math.min(vw * .9, 820);
+      G.s = Math.max(1, but / r.width);
+      var hC = r.height * G.s, hN = 0, gap = tel ? 26 : 40;
+      if (nc) {
+        var rn = hn.getBoundingClientRect(), cs = getComputedStyle(hn);
+        nc.style.cssText = 'left:' + rn.left + 'px;top:' + rn.top + 'px;width:' + rn.width + 'px;font-size:' + cs.fontSize + ';text-align:' + cs.textAlign + ';visibility:visible';
+        // la largeur réelle des mots (le bloc du titre est souvent plus large que le texte, aligné à gauche)
+        var g = Infinity, d = -Infinity;
+        hn.querySelectorAll('.mot').forEach(function (m) { var q = m.getBoundingClientRect(); g = Math.min(g, q.left); d = Math.max(d, q.right); });
+        var wN = d - g;
+        G.sn = Math.min(tel ? 1.12 : 1.18, vw * .9 / wN);
+        hN = rn.height * G.sn;
+        var y0 = vh * .5 - (hN + gap + hC) / 2;
+        G.nx = vw / 2 - (g + wN / 2); G.ny = y0 + hN / 2 - (rn.top + rn.height / 2);
+        G.ox = (g + wN / 2) - rn.left; // l'agrandissement se fait autour du milieu des mots
+        nc.style.transformOrigin = G.ox + 'px 50%';
+        G.dx = vw / 2 - (r.left + r.width / 2); G.dy = y0 + hN + gap + hC / 2 - (r.top + r.height / 2);
+      } else { G.dx = vw / 2 - (r.left + r.width / 2); G.dy = vh * .5 - (r.top + r.height / 2); }
+    }
+    function borne(v, a, c) { return v < a ? a : v > c ? c : v; }
+    function ease3(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function sortie(t) { return 1 - Math.pow(1 - t, 3); }
+    var nAvant = -1;
+    // la barre à l'avancée p (0 à 1) : la piste se remplit, chaque point se coche quand elle l'atteint
+    function remplir(p) {
+      plein.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      var n = 0;
+      lis.forEach(function (li, i) { var f = p >= i / (N - 1) - .001; li.classList.toggle('fait', f); if (f) n = i + 1; });
+      if (etat && n !== nAvant) {
+        etat.textContent = n >= N ? 'Prête : on vous appelle' : ETAPES[Math.max(0, n - 1)].n;
+        etat.parentNode.classList.remove('neuf'); void etat.offsetWidth; etat.parentNode.classList.add('neuf');
+        cl.classList.toggle('fini', n >= N);
+      }
+      nAvant = n;
+    }
+    // l'avancée pendant le chargement : elle file jusqu'aux trois quarts, puis attend que tout soit prêt
+    function avance(t, pret) { var u = sortie(borne(t / T_MIN, 0, 1)); return pret ? u : Math.min(u, .76 + .14 * borne((t - T_MIN) / (T_MAX - T_MIN), 0, 1)); }
+    function dessiner(t, p, k) {
+      var a = borne(t / 260, 0, 1), s, x, y;
+      if (k == null) { s = G.s * (.94 + .06 * sortie(a)); x = G.dx; y = G.dy + 18 * (1 - sortie(a)); cl.style.opacity = sortie(a).toFixed(3); }
+      else { var v = ease3(borne(k / .82, 0, 1)); s = G.s + (1 - G.s) * v; x = G.dx * (1 - v); y = G.dy * (1 - v); cl.style.opacity = 1; }
+      cl.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + s.toFixed(4) + ')';
+      if (nc) {
+        var vn = k == null ? 0 : ease3(borne((k - .04) / .82, 0, 1)), sn = G.sn + (1 - G.sn) * vn;
+        nc.style.transform = 'translate3d(' + (G.nx * (1 - vn)).toFixed(1) + 'px,' + (G.ny * (1 - vn)).toFixed(1) + 'px,0) scale(' + sn.toFixed(4) + ')';
+        MOTS.forEach(function (mo, i) {
+          var u = sortie(borne((t - 60 - i * 90) / 420, 0, 1));
+          mo.style.opacity = u.toFixed(3); mo.style.transform = 'translateY(' + ((1 - u) * 40).toFixed(1) + '%)';
+        });
+      }
+      remplir(p);
+      fond.style.opacity = k == null ? 1 : (1 - ease3(borne((k - .2) / .6, 0, 1))).toFixed(3);
+    }
+    var lance = false;
+    function arriver() {
+      if (lance) return; lance = true;
+      // la vraie barre de l'accueil arrive dans l'état où la copie se pose : complète, « Prête »
+      if (carte) { smI = 5; var bb = cible.querySelector('.barre'); bb.querySelectorAll('li').forEach(function (li) { li.classList.add('fait'); }); bb.style.setProperty('--p', 1); D.getElementById('sm-etat').textContent = 'Prête : on vous appelle'; cible.classList.add('fini'); }
+      else { hcFaite = true; cible.querySelectorAll('li').forEach(function (li) { li.classList.add('fait'); }); cible.style.setProperty('--p', 1); }
+      H.classList.remove('ouverture');
+      lancer();
+    }
+    function finir() {
+      arriver();
+      cible.style.visibility = ''; cible.classList.add('vu');
+      if (hn) hn.style.visibility = '';
+      ouvEl.remove();
+      requestAnimationFrame(function () { cible.style.transition = ''; cible.style.transform = ''; cible.style.opacity = ''; if (hn) { hn.style.transition = ''; hn.style.transform = ''; hn.style.opacity = ''; } });
+      if (lenis) lenis.start();
+    }
+    function attendre(max) {
+      var l = [D.fonts && D.fonts.ready ? D.fonts.ready.catch(function () {}) : Promise.resolve()];
+      D.querySelectorAll('#p-accueil .heros img').forEach(function (im, i) { if (i > 2) return; try { im.loading = 'eager'; } catch (x) {} if (im.decode) l.push(im.decode().catch(function () {})); });
+      return Promise.race([Promise.all(l), new Promise(function (ok) { setTimeout(ok, max); })]);
+    }
+    mesurer();
+    dessiner(0, 0, null);
+    if (fige != null) {
+      attendre(T_MAX).then(function () {
+        ajuster(); mesurer();
+        if (fige <= 1) dessiner(Math.max(300, fige * T_MIN), fige, null);
+        else { arriver(); dessiner(T_MIN, 1, Math.min(1, fige - 1)); }
+      });
+      return;
+    }
+    var t0 = performance.now(), pret = false, tOuv = null;
+    attendre(T_MAX).then(function () { pret = true; if (tOuv == null) { ajuster(); mesurer(); } });
+    requestAnimationFrame(function image(now) {
+      var t = now - t0;
+      // on n'ouvre qu'une fois la barre arrivée à « Prête » (elle y arrive en 0,95 s si tout est prêt)
+      if (tOuv == null && ((pret && t >= T_MIN) || t >= T_MAX)) { tOuv = t; mesurer(); window.OUVERTURE = { debut: now }; }
+      var k = tOuv == null ? null : borne((t - tOuv - 180) / T_TR, 0, 1);
+      if (k != null && k > .38) arriver();
+      dessiner(t, tOuv == null ? avance(t, pret) : 1, tOuv == null || t - tOuv < 180 ? null : k);
+      if (k === 1) finir(); else requestAnimationFrame(image);
+    });
   }
 })();

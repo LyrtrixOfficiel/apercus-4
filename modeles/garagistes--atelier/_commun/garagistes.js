@@ -511,10 +511,11 @@
     '<div class="pd-bas"><p class="pd-ap">Aperçu préparé pour ' + e(NOM) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.<br><b>Cette maquette vous plaît ? Répondez simplement au message.</b></p>' +
     '<a class="kzp" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura<small>Site imaginé par Kazura</small></span></a></div></div></footer>';
 
-  /* ---------- le rideau (ouverture et changements de page) ---------- */
-  var rideau = '<div class="rideau" id="rideau" aria-hidden="true"><div class="rd-lames"></div><div class="rd-c"><p class="rd-salut">' + (F.prenom ? 'Bonjour ' + e(F.prenom) + ',' : 'Bonjour,') + '</p>' +
-    '<p class="rd-nom">' + NOM.split(/\s+/).map(function (m) { return '<span class="mot">' + e(m) + '</span>'; }).join(' ') + '</p><p class="rd-info"><span>' + e(TYPE) + '</span>' + (VILLE ? '<span>' + e(VILLE) + '</span>' : '') + '</p></div>' +
-    '<div class="rd-page"><small id="rd-num">Baie 1</small><b id="rd-t">Atelier</b></div><div class="rd-barre"><i class="rd-poignee"></i></div></div>';
+  /* ---------- le rideau des changements de page, et celui de l'ouverture (07/12 : plus de volet Bonjour) ---------- */
+  var rideau = '<div class="rideau" id="rideau" aria-hidden="true"><div class="rd-lames"></div>' +
+    '<div class="rd-page"><small id="rd-num">Baie 1</small><b id="rd-t">Atelier</b></div><div class="rd-barre"><i class="rd-poignee"></i></div></div>' +
+    (H.classList.contains('ouverture') ? '<div class="ouv" id="ouv" aria-hidden="true"><div class="ouv-lum"></div><div class="ouv-r"><div class="rd-lames"></div><div class="ouv-reflet"></div><div class="ouv-nom"></div>' +
+    '<div class="rd-barre"><i class="rd-poignee"></i></div></div></div>' : '');
 
   B.insertAdjacentHTML('afterbegin', typo(tete + '<main id="contenu">' + PAGES.map(function (p) {
     return '<div class="page" id="p-' + p[0] + '" data-page="' + p[0] + '" hidden>' + CONSTR[p[0]]() + '</div>';
@@ -828,13 +829,119 @@
   var depart = lireAncre() || 'atelier';
   if (location.hash === '#demande') history.replaceState(null, '', '#carnet');
   montrer(depart);
-  if (H.classList.contains('bonjour-actif')) {
-    if (lenis) lenis.stop();
-    rd.className = 'rideau bonjour';
-    ajuster(rd);
-    setTimeout(function () { rd.className = 'rideau bonjour monte'; }, 1750);
-    setTimeout(function () { rd.className = 'rideau'; H.classList.remove('bonjour-actif'); if (lenis) lenis.start(); }, 2900);
-  }
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { ajuster(); mesurer(); surDefile(); });
   window.addEventListener('load', function () { ajuster(); mesurer(); surDefile(); });
+
+  /* ================= L'OUVERTURE (07/12 : remplace le volet Bonjour) =================
+     Le rideau métallique de l'atelier est baissé. Le nom du garage s'y peint au pochoir, lettre à lettre, exactement
+     à l'endroit et à la taille du nom de l'accueil, pendant que le rideau se décolle du sol par à-coups (la lumière de
+     l'atelier passe dessous). Quand les polices et la photo d'accueil sont prêtes (0,9 s au moins, 2,5 s au plus), le
+     moteur l'enroule d'un trait : il découvre l'accueil, le vrai nom à la place du nom peint. Aucun écran intermédiaire.
+     Tout est calculé à partir du temps ; ?ouverture=x fige une image (0 à 1 : le chargement, 1 à 2 : la transition). */
+  var ouvEl = D.getElementById('ouv');
+  if (ouvEl && depart === 'atelier') ouvrir();
+  else { H.classList.remove('ouverture'); if (ouvEl) ouvEl.remove(); }
+
+  function ouvrir() {
+    var T_MIN = 950, T_MAX = 2500, T_TR = 900;
+    var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? parseFloat(m[1]) : null;
+    if (lenis) lenis.stop();
+    var r = ouvEl.querySelector('.ouv-r'), peint = ouvEl.querySelector('.ouv-nom'), reflet = ouvEl.querySelector('.ouv-reflet');
+    var hn = D.querySelector('#p-atelier .h-nom');
+    hn.classList.add('vu');
+    var LT = [];
+    // le nom peint : une copie du vrai titre (mêmes mots, même taille, même place), lettre par lettre
+    function peindre() {
+      ajuster(D.getElementById('p-atelier'));
+      var rc = hn.getBoundingClientRect(), cs = getComputedStyle(hn);
+      var cl = hn.cloneNode(true);
+      cl.removeAttribute('aria-label');
+      cl.className = 'tt h-nom vu ouv-peint';
+      cl.style.cssText = 'left:' + rc.left + 'px;top:' + rc.top + 'px;width:' + rc.width + 'px;font-size:' + cs.fontSize + ';line-height:' + cs.lineHeight + ';letter-spacing:' + cs.letterSpacing + ';text-align:' + cs.textAlign;
+      cl.querySelectorAll('.mot>span').forEach(function (s) {
+        s.innerHTML = s.textContent.split('').map(function (c) { return '<i>' + e(c) + '</i>'; }).join('');
+      });
+      peint.innerHTML = ''; peint.appendChild(cl);
+      LT = [].slice.call(cl.querySelectorAll('.mot i'));
+      // l'enseigne (métier, ville) peinte elle aussi au pochoir, à sa place (l'accueil la tient 26 px plus bas avant d'entrer)
+      var en = D.querySelector('#p-atelier .heros .ens');
+      ENS = null;
+      if (en) {
+        var re = en.getBoundingClientRect(), ce = en.cloneNode(true);
+        ce.className = 'ens ouv-ens';
+        ce.style.cssText = 'left:' + re.left + 'px;top:' + (re.top - 26) + 'px';
+        peint.appendChild(ce); ENS = ce;
+      }
+    }
+    var ENS = null, lum = ouvEl.querySelector('.ouv-lum');
+    function borne(v, a, b) { return v < a ? a : v > b ? b : v; }
+    function ease3(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function sortie(t) { return 1 - Math.pow(1 - t, 3); }
+    function ressort(t) { var c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
+    // le rideau se décolle par trois à-coups pendant le chargement (le moteur force), d'un peu plus de 3 % de l'écran
+    function decolle(t) {
+      var vh = innerHeight, l = 0;
+      [260, 540, 800].forEach(function (d, i) { l += vh * (i === 2 ? .016 : .011) * ressort(borne((t - d) / 190, 0, 1)); });
+      return l;
+    }
+    function dessiner(t, k) {
+      var n = LT.length || 1, pas = Math.min(60, 600 / n);
+      LT.forEach(function (l, i) {
+        var u = borne((t - 120 - i * pas) / 230, 0, 1), s = sortie(u);
+        l.style.opacity = (s * .9).toFixed(3);
+        l.style.textShadow = '0 0 ' + (0.02 + (1 - s) * .16).toFixed(3) + 'em rgba(20,22,25,' + (.15 + .5 * (1 - s)).toFixed(2) + ')';
+      });
+      if (ENS) { var ue = sortie(borne((t - 640) / 200, 0, 1)); ENS.style.opacity = (ue * .9).toFixed(3); ENS.style.transform = 'scale(' + (1.08 - .08 * ue).toFixed(4) + ')'; }
+      var lv = decolle(t), y = lv;
+      if (k != null) {
+        // le moteur enroule le rideau : il part doucement, file, puis ralentit en haut
+        var u2 = ease3(borne(k / .86, 0, 1));
+        y = lv + (innerHeight * 1.04 - lv) * u2;
+      }
+      r.style.transform = 'translate3d(0,' + (-y).toFixed(1) + 'px,0)';
+      // la lumière de l'atelier qui passe sous le rideau, sur le sol (elle s'efface quand il s'enroule)
+      lum.style.transform = 'translate3d(0,' + (-y).toFixed(1) + 'px,0)';
+      lum.style.opacity = (Math.min(1, lv / (innerHeight * .02)) * (k == null ? 1 : 1 - borne(k / .5, 0, 1))).toFixed(3);
+      // le reflet de la lumière de l'atelier glisse sur les lames quand le rideau monte
+      reflet.style.opacity = k == null ? (lv / innerHeight * 6).toFixed(3) : (.2 + .5 * Math.sin(Math.PI * borne(k, 0, 1))).toFixed(3);
+    }
+    var revele = false;
+    function reveler() {
+      if (revele) return; revele = true;
+      H.classList.remove('ouverture');
+      D.querySelectorAll('#p-atelier .heros .ap, #p-atelier .heros .tt').forEach(function (el) { el.classList.add('vu'); });
+    }
+    function finir() {
+      reveler();
+      ouvEl.remove();
+      if (lenis) lenis.start();
+      ajuster(); mesurer(); surDefile();
+    }
+    function attendre(max) {
+      var l = [D.fonts && D.fonts.ready ? D.fonts.ready.catch(function () {}) : Promise.resolve()];
+      var im = D.querySelector('#p-atelier .h-ph img');
+      if (im) { try { im.loading = 'eager'; } catch (x) {} l.push(im.decode ? im.decode().catch(function () {}) : Promise.resolve()); }
+      return Promise.race([Promise.all(l), new Promise(function (ok) { setTimeout(ok, max); })]);
+    }
+    peindre();
+    dessiner(0, null);
+    if (fige != null) {
+      attendre(T_MAX).then(function () {
+        peindre();
+        if (fige <= 1) dessiner(fige * T_MIN, null);
+        else { reveler(); dessiner(T_MIN, Math.min(1, fige - 1)); }
+      });
+      return;
+    }
+    var t0 = performance.now(), pret = false, tOuv = null;
+    attendre(T_MAX).then(function () { pret = true; if (tOuv == null) peindre(); });
+    requestAnimationFrame(function image(now) {
+      var t = now - t0;
+      if (tOuv == null && ((pret && t >= T_MIN) || t >= T_MAX)) { tOuv = t; window.OUVERTURE = { debut: now }; }
+      var k = tOuv == null ? null : borne((t - tOuv) / T_TR, 0, 1);
+      if (k != null && k > .18) reveler();
+      dessiner(tOuv == null ? t : Math.max(tOuv, T_MIN), k);
+      if (k === 1) finir(); else requestAnimationFrame(image);
+    });
+  }
 })();

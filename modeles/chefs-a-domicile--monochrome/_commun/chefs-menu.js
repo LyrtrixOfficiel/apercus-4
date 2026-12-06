@@ -7,7 +7,7 @@
    dégustation, service après service, jusqu'à « Et la cuisine est rangée ». Le visiteur choisit l'occasion, les convives,
    ses envies et ses allergies : un menu d'exemple s'imprime en grand, et la demande part par SMS ou par mail.
    Le réglage « mouvements réduits » du système n'est jamais lu : tout bouge toujours. ?calme=1 coupe le mouvement automatique,
-   ?sansbonjour saute l'ouverture, ?palette= ?polices= ?disp= forcent un rendu, ?mois=1..12 essaie un autre mois.
+   ?sansbonjour saute l'ouverture (?ouverture=x en fige une image), ?palette= ?polices= ?disp= forcent un rendu, ?mois=1..12 essaie un autre mois.
    Rien n'est inventé sur le professionnel : ce qu'on ignore est un emplacement « Ici, ... ». */
 (function () {
   'use strict';
@@ -566,9 +566,7 @@
     '<p class="repondre">Cette maquette vous plaît ? Répondez simplement au message.</p></footer>';
   var corps = { une: pageUne, soiree: pageSoiree, tables: pageTables, cuisine: pageCuisine, menu: pageMenu };
   var colonnes = '<div class="grille" aria-hidden="true">' + [0, 1, 2, 3, 4, 5].map(function (i) { return '<i style="--c:' + i + '"></i>'; }).join('') + '<div class="gr-txt"><span class="gr-n"></span><span class="gr-t"></span></div></div>';
-  var volet = '<div class="bonjour" id="bonjour" aria-hidden="true"><div class="bj-bande"><span>N° ' + NUMERO + '</span><span>' + maj1(MOIS[MOIS_JOUR]) + ' ' + auj.getFullYear() + '</span><span>' + e(ville) + '</span></div>' +
-    '<div class="bj-c">' + geant('p', 'Bonjour' + (prenom ? ' ' + prenom : '') + ',', 'bj-t') + '<i class="bj-filet"></i><p class="bj-nom">' + e(nom) + '</p><p class="bj-metier">' + e(metier) + ' ' + e(aVille) + '</p></div></div>';
-  document.body.insertAdjacentHTML('afterbegin', volet + tete + '<main id="haut">' + PAGES.map(function (s) {
+  document.body.insertAdjacentHTML('afterbegin', tete + '<main id="haut">' + PAGES.map(function (s) {
     return '<article class="page" id="p-' + s.id + '" data-id="' + s.id + '" aria-label="' + e(s.t) + '"' + (s.id === 'une' ? '' : ' hidden') + '>' + corps[s.id]() + '</article>';
   }).join('') + '</main>' + pied + colonnes);
   document.title = F.titre || document.title;
@@ -879,28 +877,87 @@
   var respire = new IntersectionObserver(function (es) { es.forEach(function (x) { x.target.classList.toggle('vit', x.isIntersecting); }); }, { threshold: 0 });
   $$('.une .ph, .sv-plat, .rg-ph, .px-ph').forEach(function (x) { respire.observe(x); });
 
-  /* ---------------- l'ouverture : « Bonjour Prénom, » se compose, puis la grille l'emporte ---------------- */
-  var bj = $('#bonjour');
+  /* ---------------- l'ouverture (07/12 : remplace le volet Bonjour) : la une s'imprime ----------------
+     Sur la page blanche de l'accueil, la une se compose comme au marbre : le filet de la bande se trace de gauche à droite
+     (c'est la barre de chargement), le numéro, le mois et la ville s'impriment un à un, le nom, puis le grand titre se
+     compose lettre après lettre, à sa vraie place. Quand tout est prêt (polices et photo, 1 s au moins, 2,5 s au plus),
+     la photo s'ouvre comme une page qui glisse, les mots, les boutons et les trois lignes du sommaire s'impriment.
+     Rien ne change de place. ?ouverture=x fige une image (0 à 1 : la composition, 1 à 2 : l'impression). */
   var depart = (location.hash || '').slice(1);
   if (depart && corps[depart] && depart !== 'une') montrer(depart); else montrer('une');
-  if (H.classList.contains('bonjour-actif')) {
+  if (H.classList.contains('ouverture') && actuelle === 'une' && !calme) ouvrir();
+  else { H.classList.remove('ouverture'); demarrer(); }
+
+  function ouvrir() {
+    var T_MIN = 1000, T_MAX = 2500, T_TR = 1250;
+    var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
-    ajuster(bj);
-    requestAnimationFrame(function () { bj.classList.add('vu'); $('.bj-t', bj).classList.add('vu'); });
-    setTimeout(function () {
-      texteGrille(actuelle);
-      $('.gr-txt', grille).style.visibility = 'hidden';
-      grille.className = 'grille'; void grille.offsetWidth; grille.classList.add('entre');
-      setTimeout(function () {
-        bj.parentNode.removeChild(bj); H.classList.remove('bonjour-actif');
-        grille.classList.add('sort');
-        demarrer();
-        if (lenis) lenis.start();
-        setTimeout(function () { grille.className = 'grille'; $('.gr-txt', grille).style.visibility = ''; }, 760);
-      }, 720);
-    }, 2250);
-  } else {
-    if (bj) bj.parentNode.removeChild(bj);
-    demarrer();
+    var hr = $('#p-une .une');
+    if (!hr) { H.classList.remove('ouverture'); demarrer(); return; }
+    function borne(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    function lisse(a, b, x) { x = borne((x - a) / (b - a)); return x * x * (3 - 2 * x); }
+    function ease3(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    var bande = $('.bande', hr), cases = bande ? $$('span', bande) : [], nomT = $('.tete-nom', hr), titre = $('.une-t', hr);
+    var LT = titre ? $$('.l', titre) : [];
+    // ce qui s'imprime ensuite, dans l'ordre de lecture ; les photos à part
+    var PH = $$('.ph', hr), PHC = PH.map(function (x) { return $('.ph-c', x); }), PHI = PH.map(function (x) { return $('img', x); });
+    var SUITE = $$('.une-desc, .une-cuisine, .boutons, .une-lignes, .etiq', hr);
+    var TOUS = [bande, nomT].concat(cases, LT, PHC, PHI, SUITE).filter(Boolean);
+    if (bande) bande.classList.add('ouv-bande');
+    function dessiner(p, k) {
+      var kk = k == null ? 0 : k;
+      if (bande) { bande.style.opacity = 1; bande.style.transform = 'none'; bande.style.setProperty('--ouv-p', lisse(0, .9, p).toFixed(4)); }
+      cases.forEach(function (c, i) { c.style.opacity = lisse(.08 + i * .16, .2 + i * .16, p).toFixed(3); });
+      if (nomT) { var a = lisse(.25, .45, p); nomT.style.opacity = a.toFixed(3); nomT.style.transform = 'translateY(' + ((1 - a) * 10).toFixed(1) + 'px)'; }
+      var n = LT.length || 1;
+      LT.forEach(function (l, i) {
+        var s = lisse(.2 + .62 * i / n, .38 + .62 * i / n, p);
+        l.style.opacity = s.toFixed(3);
+        l.style.transform = 'translate3d(0,' + ((1 - s) * .34).toFixed(3) + 'em,0)';
+      });
+      // l'impression : la photo glisse, puis le reste, ligne après ligne
+      var u = ease3(lisse(0, .85, kk));
+      PHC.forEach(function (c) { if (c) c.style.clipPath = 'inset(0 0 0 ' + ((1 - u) * 100).toFixed(2) + '%)'; });
+      PHI.forEach(function (im) { if (im) im.style.transform = 'scale(' + (1.16 - .16 * ease3(lisse(0, 1, kk))).toFixed(4) + ')'; });
+      SUITE.forEach(function (el, i) {
+        var b = lisse(.18 + i * .1, .62 + i * .1, kk);
+        el.style.opacity = b.toFixed(3);
+        el.style.transform = 'translate3d(0,' + ((1 - b) * 18).toFixed(1) + 'px,0)';
+      });
+    }
+    function finir() {
+      // les éléments prennent leur état « vu » (les mêmes valeurs), puis on rend la main au site
+      [bande, titre].concat(PH, $$('.une-desc, .une-lignes, .etiq', hr)).forEach(function (el) { if (el) el.classList.add('vu', 'ouv-sans-tr'); });
+      TOUS.forEach(function (el) { el.style.opacity = ''; el.style.transform = ''; el.style.clipPath = ''; });
+      if (bande) { bande.classList.remove('ouv-bande'); bande.style.removeProperty('--ouv-p'); }
+      void hr.offsetWidth;
+      $$('.ouv-sans-tr', hr).forEach(function (el) { el.classList.remove('ouv-sans-tr'); });
+      H.classList.remove('ouverture');
+      demarrer();
+      if (lenis) lenis.start();
+    }
+    function attendre(max) {
+      var l = [document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : Promise.resolve()];
+      PHI.forEach(function (im) { if (im) { try { im.loading = 'eager'; } catch (x) {} l.push(im.decode ? im.decode().catch(function () {}) : Promise.resolve()); } });
+      return Promise.race([Promise.all(l), new Promise(function (ok) { setTimeout(ok, max); })]);
+    }
+    dessiner(0, null);
+    if (fige != null) {
+      attendre(6000).then(function () {
+        ajuster(hr);
+        if (fige <= 1) dessiner(fige, null);
+        else dessiner(1, Math.min(1, fige - 1));
+      });
+      return;
+    }
+    var t0 = performance.now(), pret = false, tOuv = null;
+    attendre(T_MAX).then(function () { pret = true; ajuster(hr); });
+    requestAnimationFrame(function image(now) {
+      var t = now - t0, p = 1 - Math.pow(1 - borne(t / T_MIN), 2);
+      if (tOuv == null && ((pret && t >= T_MIN) || t >= T_MAX)) { tOuv = t; window.OUVERTURE = { debut: now }; }
+      var k = tOuv == null ? null : borne((t - tOuv) / T_TR);
+      dessiner(tOuv == null ? p : 1, k);
+      if (k === 1) finir(); else requestAnimationFrame(image);
+    });
   }
 })();

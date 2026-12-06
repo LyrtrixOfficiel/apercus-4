@@ -49,7 +49,7 @@ h1, h2, h3, p, ol, ul, dl, dd, figure, blockquote { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
 ::selection { background: var(--acc); color: var(--sur-acc); }
 :focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
-.bonjour-actif body { overflow: hidden; }
+html.ouverture body { overflow: hidden; }
 main { padding-top: var(--tete); }
 .page > section { padding-left: var(--g); padding-right: var(--g); }
 
@@ -126,18 +126,11 @@ main { padding-top: var(--tete); }
 .sommaire a.on span { font-family: var(--f-it); font-style: italic; font-weight: var(--it-poids); text-transform: none; }
 .som-tel { display: inline-block; margin-top: 26px; font-family: var(--f-mono); font-size: 18px; letter-spacing: .06em; }
 
-/* ---------------- l'ouverture ---------------- */
-.bonjour { position: fixed; z-index: 95; inset: 0; background: var(--papier); padding: 0 var(--g); display: flex; flex-direction: column; }
-.bj-bande { display: flex; gap: 30px; padding: 18px 0 14px; border-bottom: 2px solid var(--encre); font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
-.bj-bande span:last-child { margin-left: auto; }
-.bj-c { margin: auto 0; padding-bottom: 6vh; }
-.bj-t { font-size: min(13vw, 25vh); }
-.bj-filet { display: block; height: 6px; margin: 3vh 0 2.2vh; background: var(--acc); transform: scaleX(0); transform-origin: 0 50%; }
-.bonjour.vu .bj-filet { transform: none; transition: transform .9s var(--ease) .75s; }
-.bj-nom { font-family: var(--f-it); font-style: italic; font-weight: var(--it-poids); font-size: clamp(30px, 5.4vw, 96px); color: var(--acc); line-height: 1; opacity: 0; transform: translateY(14px); }
-.bj-metier { margin-top: 12px; font-family: var(--f-mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; opacity: 0; }
-.bonjour.vu .bj-nom { opacity: 1; transform: none; transition: opacity .7s ease 1.05s, transform .9s var(--doux) 1.05s; }
-.bonjour.vu .bj-metier { opacity: 1; transition: opacity .7s ease 1.35s; }
+/* ---------------- l'ouverture (07/12 : remplace le volet Bonjour) : la une s'imprime ----------------
+   le filet de la bande se trace (le chargement), le titre se compose, puis la photo glisse et le reste s'imprime */
+.ouv-bande { position: relative; border-bottom-color: transparent !important; }
+.ouv-bande::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--encre); transform: scaleX(var(--ouv-p, 0)); transform-origin: 0 50%; }
+.ouv-sans-tr, .ouv-sans-tr * { transition: none !important; }
 
 /* ---------------- la grille de colonnes (changement de page) ---------------- */
 .grille { position: fixed; z-index: 100; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); pointer-events: none; visibility: hidden; }
@@ -516,8 +509,6 @@ main { padding-top: var(--tete); }
   [data-polices="bodoni"] .marque { font-size: 19px; }
   .grille { grid-template-columns: repeat(4, 1fr); }
   .grille > i:nth-child(n+5) { display: none; }
-  .bj-t { font-size: 17vw; }
-  .bj-bande span:nth-child(2) { display: none; }
   .bande { gap: 4px 16px; font-size: 11px; }
   .bande-l { margin-left: 0; width: 100%; }
   .une-a, .une-b, .une-c { min-height: 0; }

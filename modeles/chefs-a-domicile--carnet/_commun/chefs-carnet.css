@@ -30,7 +30,7 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{font:400 19px/1.55 var(--texte);color:var(--encre);background:var(--papier) var(--grain);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased;min-height:100vh}
 [data-palette=chine] body{background-image:var(--grain),linear-gradient(rgba(27,26,24,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(27,26,24,.045) 1px,transparent 1px);background-size:260px 260px,30px 30px,30px 30px}
-html.bonjour-actif body{overflow:hidden}
+html.ouverture body{overflow:hidden}
 a{color:inherit}
 button,input,textarea{font:inherit;color:inherit}
 img{display:block;max-width:100%}
@@ -143,7 +143,7 @@ h1 .trace path,h2 .trace path{stroke-width:4px}
 .cq-note.g{text-align:right}
 .cq-note.b{transform:translate(-50%,-50%);text-align:center;max-width:46%;font-size:17px}
 [data-polices=garamond] .cq-note.b{font-size:14px}
-.cq-note i,.ecrit i,.bj-mot i{font-style:normal;display:inline-block;clip-path:inset(-30% 100% -30% 0)}
+.cq-note i,.ecrit i{font-style:normal;display:inline-block;clip-path:inset(-30% 100% -30% 0)}
 .cq-note i{transition:clip-path .14s linear calc(var(--d,0s) + var(--i) * .045s)}
 .croquis.vu .cq-note i,.tout-vu .cq-note i{clip-path:inset(-30% -20% -30% 0)}
 .note-photo .leg{text-align:center;margin-top:8px}
@@ -390,31 +390,20 @@ h1 .trace path,h2 .trace path{stroke-width:4px}
 .pli-ombre.go{animation:pli 1.2s ease}
 @keyframes pli{30%{opacity:1}100%{opacity:0}}
 
-/* ---------- l'ouverture : la couverture s'ouvre, « Bonjour » s'écrit ---------- */
-.bonjour{position:fixed;inset:0;z-index:100;perspective:2600px;perspective-origin:0 45%}
-.bj-page,.bj-couv{position:absolute;inset:0;transform-origin:0 50%}
-.bj-page{background:var(--papier3) var(--grain);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:transform 1s cubic-bezier(.6,.04,.28,1);backface-visibility:hidden;box-shadow:0 0 50px rgba(0,0,0,.2)}
-.bj-page::before{content:"";position:absolute;left:0;top:0;bottom:0;width:40px;background:linear-gradient(90deg,rgba(40,28,10,.16),transparent)}
-.bj-mot{font-size:clamp(54px,9vw,150px);line-height:1.1;color:var(--encre)}
-[data-polices=garamond] .bj-mot{font-size:clamp(36px,6vw,100px)}
-.bj-mot i{animation:ecrit .15s linear calc(1.05s + var(--i) * .065s) forwards;animation-play-state:paused}
-.bj-nom{font:var(--tp) clamp(28px,3.4vw,56px)/1.1 var(--titre);font-variation-settings:var(--tv);margin-top:.3em;opacity:0;transform:translateY(12px);transition:opacity .6s ease 1.95s,transform .6s ease 1.95s}
-.bj-metier{font:italic 400 clamp(18px,1.6vw,26px)/1.3 var(--texte);color:var(--crayon);margin-top:.3em;opacity:0;transition:opacity .6s ease 2.1s}
-.bj-couv{transform-style:preserve-3d;transition:transform .95s cubic-bezier(.55,.05,.3,1) .4s}
-.bj-recto,.bj-verso{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.bj-recto{background-color:var(--couv);background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 30% 30%,rgba(255,255,255,.08),transparent 60%);display:grid;place-items:center;box-shadow:inset 18px 0 30px -12px rgba(0,0,0,.45)}
-.bj-verso{background:var(--papier2) var(--grain);transform:rotateY(180deg)}
-.bj-etiq{background:var(--papier3);padding:22px 40px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.2),0 0 0 6px var(--papier3),0 0 0 8px var(--couv2);max-width:80vw}
-.bj-etiq .main{font-size:26px;color:var(--crayon)}
-[data-polices=garamond] .bj-etiq .main{font-size:18px}
-.bj-e-nom{font:var(--tp) clamp(24px,2.6vw,40px)/1.1 var(--titre);font-variation-settings:var(--tv);color:var(--encre)}
-.bj-elastique{position:absolute;top:0;bottom:0;right:11%;width:16px;background:var(--ruban);box-shadow:inset -3px 0 0 rgba(0,0,0,.2),3px 0 6px rgba(0,0,0,.3)}
-.bonjour.joue .bj-couv{transform:rotateY(-180deg)}
-.bonjour.joue .bj-mot i{animation-play-state:running}
-.bonjour.joue .bj-nom{opacity:1;transform:none}
-.bonjour.joue .bj-metier{opacity:1}
-.bonjour.fin .bj-page{transform:rotateY(-180deg)}
-.bonjour.fin .bj-couv{opacity:0;transition:opacity .2s}
+/* ---------- l'ouverture (07/12) : le carnet fermé ; l'étiquette s'écrit, l'élastique glisse, la couverture tourne ---------- */
+.ouv{position:fixed;inset:0;z-index:100;perspective:2600px;perspective-origin:0 45%;pointer-events:none}
+.ouv::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,28,10,.34),rgba(40,28,10,.08) 45%,transparent 75%);opacity:var(--ombre,0)}
+.ouv-couv{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+.ouv-recto,.ouv-verso{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ouv-recto{background-color:var(--couv);background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 30% 30%,rgba(255,255,255,.08),transparent 60%);box-shadow:inset 18px 0 30px -12px rgba(0,0,0,.45)}
+.ouv-verso{background:var(--papier2) var(--grain);transform:rotateY(180deg);box-shadow:inset -30px 0 40px -20px rgba(40,28,10,.3)}
+.ouv-etiq{position:absolute;background:var(--papier3) var(--grain);box-shadow:0 2px 0 rgba(0,0,0,.2),0 0 0 6px var(--papier3),0 0 0 8px var(--couv2)}
+.ouv-elastique{position:absolute;top:0;bottom:0;right:11%;width:16px;background:var(--ruban);box-shadow:inset -3px 0 0 rgba(0,0,0,.2),3px 0 6px rgba(0,0,0,.3)}
+.ouv .ouv-ligne{position:absolute;left:0;top:0;margin:0;z-index:5;will-change:transform;transform-origin:0 0}
+/* la page est blanche sous la couverture : les deux lignes s'y posent, puis le reste de l'accueil s'écrit */
+.heros :is(.h-metier,.h-mots,.h-cuisine,.boutons,.h-marche,.h-jour,.folio,.cq-titre){transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.heros :is(.h-mots,.h-cuisine,.h-marche){transition-delay:.12s}.heros .boutons{transition-delay:.22s}
+html.ouverture .heros :is(.h-metier,.h-mots,.h-cuisine,.boutons,.h-marche,.h-jour,.folio,.cq-titre){opacity:0;transform:translateY(14px)}
 
 /* ---------- le mode calme ---------- */
 .calme *{transition:none!important;animation:none!important}
@@ -461,7 +450,7 @@ h1 .trace path,h2 .trace path{stroke-width:4px}
   .al-mur{columns:2 140px;column-gap:16px}
   .album.beaucoup .al-mur{columns:2 140px}
   .collee figcaption{font-size:calc(var(--mk) * 14px)}
-  .bj-elastique{right:8%;width:12px}
+  .ouv-elastique{right:8%;width:12px}
   .apercu{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:420px){
@@ -548,7 +537,5 @@ h1 .trace path,h2 .trace path{stroke-width:4px}
 .hc-col .collee{margin-bottom:1.9em}
 .collee figcaption{line-height:1.1}
 @media (max-width:860px){
-  .bj-mot{font-size:44px}
-  [data-polices=garamond] .bj-mot{font-size:30px}
   .hb-photo{margin-bottom:2.2em}
 }

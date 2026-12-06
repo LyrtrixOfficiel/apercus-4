@@ -35,7 +35,7 @@
       return (2 * s3 - 3 * s2 + 1) * p1[1] + (s3 - 2 * s2 + s) * m1 + (-2 * s3 + 3 * s2) * p2[1] + (s3 - s2) * m2;
     };
   }
-  // l'élévation de côté, dessinée en SVG (le Bonjour, la scène de repli, le pied de page)
+  // l'élévation de côté, dessinée en SVG (l'ouverture, la scène de repli, le pied de page)
   function elevation(cls, cotes) {
     var T = courbe(PROFIL.toit), B = courbe(PROFIL.bas), C = courbe(PROFIL.ceinture);
     var X = function (u) { return 40 + u * 400; }, Y = function (y) { return 190 - y * 100; };
@@ -337,20 +337,17 @@
     '<p class="pd-credits">Photos d’illustration, en attendant les vôtres : Pexels' + (CREDITS.length ? ' (' + CREDITS.map(e).join(', ') + ')' : '') + '. La voiture en 3D est un modèle générique dessiné par le site, sans marque. Les repères d’entretien sont indicatifs : le carnet de chaque voiture fait foi.</p>' +
     '<p class="pd-prospect">Aperçu préparé pour ' + e(nom) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts. <b>Cette maquette vous plaît ? Répondez simplement au message.</b></p></footer>';
 
-  /* ---------- le Bonjour et la planche de transition ---------- */
-  var bonjour = '<div class="bonjour" aria-hidden="true"><div class="bj-cadre"><div class="bj-plan">' + elevation('bj-ev', true).replace(/<(path|line|polyline|circle) /g, '<$1 pathLength="1" ') + '</div>' +
-    '<p class="bj-salut">' + (prenom ? 'Bonjour ' + e(prenom) + ',' : 'Bonjour,') + '</p><p class="bj-nom">' + e(nom) + '</p><p class="bj-met">' + e(metierCourt + aVille) + '</p>' +
-    '<table class="cartouche bj-cart"><tbody><tr><th>Planche</th><td>1 sur ' + PAGES.length + '</td><th>Échelle</th><td>1 : 20</td></tr></tbody></table></div></div>';
+  /* ---------- l'ouverture (07/12 : plus de volet Bonjour) et la planche de transition ---------- */
   var planche = '<div class="planche" aria-hidden="true"><div class="pl-cadre"><p class="pl-num"></p><p class="pl-titre"></p><table class="cartouche pl-cart"><tbody><tr><th>Garage</th><td>' + e(nom) + '</td></tr><tr><th>Planche</th><td class="pl-n"></td></tr></tbody></table></div></div>';
 
   /* ---------- la scène : canvas, repères, cotes, repli ---------- */
   var reps = Object.keys(NOMS_G).map(function (k) { return '<div class="rep" data-k="' + k + '"><i></i><span>' + e(NOMS_G[k]) + '</span></div>'; }).join('');
   var cotes = '<svg class="cotes" aria-hidden="true">' + ['4 000', '2 620', '1 410'].map(function (t) { return '<g class="cote"><line/><line/><line/><text>' + t + '</text></g>'; }).join('') + '</svg>';
-  var scene = '<div class="scene-cadre" aria-hidden="true"><div id="scene"></div><div class="reperes">' + reps + '</div>' + cotes + '<div class="repli">' + elevation('rp-ev', true) + '</div></div>';
+  var scene = '<div class="scene-cadre" aria-hidden="true"><div id="scene"></div><div class="reperes">' + reps + '</div>' + cotes + '<div class="repli">' + elevation('rp-ev', true) + '</div>' + (H.classList.contains('ouverture') ? '<div class="ouv" id="ouv">' + elevation('ouv-ev', true).replace(/<(path|line|polyline|circle) /g, '<$1 pathLength="1" ') + '</div>' : '') + '</div>';
 
   var menuTel = '<nav class="menu" aria-label="Menu" hidden><div class="mn-in">' + PAGES.map(function (p, i) { return '<a href="#' + p[0] + '" data-aller="' + p[0] + '"><b class="repere">' + (i + 1) + '</b>' + e(p[1]) + '</a>'; }).join('') + (tel ? '<a class="mn-tel" href="tel:' + e(telNu) + '">' + e(tel) + '</a>' : '') + '</div></nav>';
 
-  D.body.innerHTML = bonjour + scene +
+  D.body.innerHTML = scene +
     '<header class="tete">' + bande + '<div class="barre"><a class="marque" href="#accueil" data-aller="accueil"><span class="m-nom">' + e(nom) + '</span><span class="m-met">' + e(metierCourt + aVille) + '</span></a>' +
     '<nav class="nav" aria-label="Pages">' + nav + '</nav>' + telA + '<a class="bt plein bt-rdv" href="#rdv" data-aller="rdv">Rendez-vous</a><button type="button" class="bt-menu" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></div></header>' +
     menuTel + '<p class="bande bande-tel">' + bande.replace(/^<p class="bande">|<\/p>$/g, '') + '</p>' +
@@ -598,24 +595,101 @@
     setTimeout(function () { if (!S.pret3d) S.repli('lent'); }, 14000);
   }
 
-  /* ================= départ : le Bonjour, puis la page demandée ================= */
+  /* ================= départ : l'ouverture, puis la page demandée ================= */
   var dep = (location.hash || '#accueil').slice(1).split('/');
   montrer($('#p-' + dep[0]) ? dep[0] : 'accueil');
   if (dep[1]) choisir(dep[0], dep[1]);
   W.addEventListener('load', mesurer);
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(mesurer);
   setTimeout(mesurer, 900);
-  var BJ = $('.bonjour');
-  if (H.classList.contains('bonjour-actif')) {
-    BJ.classList.add('on');
-    BJ_POSE = pose({ az: 90, el: 3, E: 0, cotes: 1, sway: 0, lit: [], tags: [], dx: mob() ? 0 : 0.18, dy: mob() ? -0.2 : 0.03 });
-    var fin = function () {
-      if (!BJ.parentNode) return;
-      BJ.classList.add('part'); H.classList.add('entree'); BJ_POSE = null; sale = true;
-      setTimeout(function () { H.classList.remove('bonjour-actif'); if (BJ.parentNode) BJ.parentNode.removeChild(BJ); }, 1000);
-    };
-    if (!/[?&]tenir/.test(Q)) setTimeout(fin, 2700);
-    BJ.addEventListener('click', fin);
-    D.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' || ev.key === 'Enter') fin(); });
-  } else BJ.parentNode.removeChild(BJ);
+  /* ================= L'OUVERTURE (07/12 : remplace le volet Bonjour) =================
+     Pendant que la scène 3D se prépare, la voiture se trace à l'encre sur le sol de l'atelier, de côté, trait par trait
+     (le sol, la caisse, les vitres, les portes, les roues, puis les cotes), à l'endroit même où elle sera. Quand la
+     première image 3D est prête (et les polices, 1 s au moins, 2,5 s au plus), le dessin s'efface dans la vraie voiture,
+     vue de côté en vue éclatée ; ses pièces se rassemblent pendant que la caméra tourne et se pose sur la vue de l'accueil,
+     et le texte de l'accueil entre. Sans 3D, le dessin devient le dessin de repli, au même endroit. ?ouverture=x fige une image. */
+  var OUV = $('#ouv');
+  if (OUV && dep[0] === 'accueil' && !dep[1] && !CALME) ouvrir();
+  else { H.classList.remove('ouverture'); if (OUV) OUV.parentNode.removeChild(OUV); }
+
+  function ouvrir() {
+    var T_MIN = 1000, T_MAX = 2500, T_TR = 1450;
+    var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? parseFloat(m[1]) : null;
+    if (lenis) lenis.stop();
+    var SC = $('#scene');
+    // les traits dans l'ordre du dessinateur : sol, caisse, vitres, ceinture et portes, roues, cotes
+    var ORD = { 'ev-sol': 0, 'ev-c': 1, 'ev-v': 2, 'ev-t': 3, 'ev-a': 4, 'ev-r': 4, 'ev-j': 4 };
+    var TR = $$('#ouv path, #ouv line, #ouv polyline, #ouv circle').map(function (el) {
+      var cl = el.getAttribute('class') || '', o = el.closest('.ev-cotes') ? 5 : (ORD[cl] != null ? ORD[cl] : 3);
+      return { el: el, o: o, plein: /ev-(c|v|r|j)$/.test(cl), v: cl === 'ev-v' };
+    });
+    var TX = $$('#ouv text');
+    var hz = ZONES.filter(function (z) { return z.el.getAttribute('data-z') === 'heros'; })[0];
+    function poseHeros() { return hz ? hz.f(0, hz.el, 0) : pose({ az: 32, el: 12 }); }
+    var CLES = ['az', 'el', 'E', 'cotes', 'z', 'dx', 'dy', 'fw', 'fh', 'ty', 'sway'];
+    // la pose de la caméra à l'avancée k de la transition : de côté et éclatée, puis la vue de l'accueil
+    function poseA(k) {
+      var b = poseHeros(), r = {}, n;
+      for (n in b) r[n] = b[n];
+      var a = { az: 90, el: 3, E: 1, cotes: 0, sway: 0 };
+      var u = lisse(0, 1, k), uE = lisse(0.05, 0.85, k);
+      CLES.forEach(function (c) { if (a[c] != null && typeof b[c] === 'number') r[c] = mel(a[c], b[c], c === 'E' ? uE : c === 'cotes' ? lisse(0.75, 1, k) : u); });
+      return r;
+    }
+    function tracer(p) {
+      TR.forEach(function (x) {
+        var d = borne((p - x.o * 0.11) / 0.42), dd = d * d * (3 - 2 * d);
+        x.el.style.strokeDashoffset = (1 - dd).toFixed(4);
+        if (x.plein) x.el.style.fillOpacity = (lisse(0.55, 1, d) * (x.v ? 0.82 : 1)).toFixed(3);
+      });
+      TX.forEach(function (x) { x.style.opacity = lisse(0.82, 1, p).toFixed(3); });
+    }
+    var revele = false;
+    function dessiner(p, k) {
+      tracer(p);
+      if (k == null) { OUV.style.opacity = 1; SC.style.opacity = 0; BJ_POSE = poseA(0); }
+      else {
+        SC.style.opacity = lisse(0, 0.22, k).toFixed(3);
+        OUV.style.opacity = (1 - lisse(0.06, 0.34, k)).toFixed(3);
+        BJ_POSE = poseA(k);
+        if (k > 0.42 && !revele) { revele = true; H.classList.remove('ouverture'); }
+      }
+      sale = true;
+    }
+    function finir() {
+      if (OUV.parentNode) OUV.parentNode.removeChild(OUV);
+      SC.style.opacity = ''; BJ_POSE = null; sale = true;
+      H.classList.remove('ouverture');
+      if (lenis) lenis.start();
+      mesurer();
+    }
+    // sans 3D (repli) : le dessin est déjà le dessin de repli, au même endroit
+    function sansScene() { return H.classList.contains('sans3d'); }
+    function attendre(max) {
+      var l = [D.fonts && D.fonts.ready ? D.fonts.ready.catch(function () {}) : Promise.resolve(), new Promise(function (ok) {
+        (function v() { if (S.pret3d || sansScene()) ok(); else setTimeout(v, 50); })();
+      })];
+      return Promise.race([Promise.all(l), new Promise(function (ok) { setTimeout(ok, max); })]);
+    }
+    dessiner(0, null);
+    if (fige != null) {
+      attendre(6000).then(function () {
+        if (fige <= 1) dessiner(fige, null);
+        else dessiner(1, Math.min(1, fige - 1));
+      });
+      return;
+    }
+    var t0 = performance.now(), pret = false, tOuv = null;
+    attendre(T_MAX).then(function () { pret = true; });
+    requestAnimationFrame(function image(now) {
+      var t = now - t0, p = 1 - Math.pow(1 - borne(t / T_MIN), 2);
+      if (tOuv == null && ((pret && t >= T_MIN) || t >= T_MAX)) {
+        if (sansScene() || !S.pret3d) { tracer(1); finir(); return; }
+        tOuv = t; W.OUVERTURE = { debut: now };
+      }
+      var k = tOuv == null ? null : borne((t - tOuv) / T_TR);
+      dessiner(tOuv == null ? p : 1, k);
+      if (k === 1) finir(); else requestAnimationFrame(image);
+    });
+  }
 })();

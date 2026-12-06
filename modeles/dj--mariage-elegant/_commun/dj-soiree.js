@@ -442,20 +442,11 @@
     pied() +
     '<div class="rideau velours" aria-hidden="true"><div class="rideau-txt"><p class="rideau-sous"></p><p class="rideau-t"></p></div></div>');
 
-  /* ---------- volet Bonjour : rideau de velours ---------- */
-  if (H.classList.contains('bonjour-actif')) {
-    B.insertAdjacentHTML('beforeend', '<div class="bonjour" aria-hidden="true"><div class="bj-rid bj-g velours"></div><div class="bj-rid bj-d velours"></div><div class="bj-rampe"></div>' +
-      '<div class="bj-txt"><p class="bj-salut">Bonjour' + (F.prenom ? ' ' + e(F.prenom) : '') + ',</p><p class="bj-nom">' + motsNom(NOM) + '</p><p class="bj-met">' + e(LIEU_LIGNE) + '</p></div></div>');
-    var bj = $('.bonjour'), finBj = false;
-    var fermer = function () {
-      if (finBj) return; finBj = true;
-      bj.classList.add('ouvre'); H.classList.add('leve');
-      setTimeout(function () { bj.remove(); H.classList.remove('bonjour-actif'); }, 1300);
-    };
-    requestAnimationFrame(function () { bj.classList.add('joue'); });
-    setTimeout(fermer, 2300);
-    bj.addEventListener('click', fermer); D.addEventListener('keydown', fermer, { once: true });
-  } else H.classList.add('leve');
+  /* ---------- l'ouverture (07/12 : plus de volet Bonjour) : le rideau de la salle, fermé ; voir plus bas ---------- */
+  if (H.classList.contains('ouverture')) {
+    B.insertAdjacentHTML('beforeend', '<div class="ouv" id="ouv" aria-hidden="true"><div class="ouv-rid ouv-g velours"><i class="ouv-gal ouv-gal-g"></i></div>' +
+      '<div class="ouv-rid ouv-d velours"><i class="ouv-gal ouv-gal-d"></i></div><div class="lambrequin velours ouv-lamb"></div><div class="ouv-rampe"></div></div>');
+  }
 
   /* ---------- défilement doux ---------- */
   var lenis = null;
@@ -550,6 +541,135 @@
   });
   window.addEventListener('popstate', function () { var r = lireAncre(); aller(r[0], r[1]); });
   (function () { var r = lireAncre(); if (r[0] !== 'invitation' || r[1]) montrer(r[0], r[1]); else { $$('[data-p="invitation"]').forEach(function (a) { a.classList.add('actif'); }); observer(); } })();
+
+  /* ================= L'OUVERTURE (07/12 : remplace le volet Bonjour) =================
+     Le rideau de velours de la salle est fermé. Pendant que la page se prépare, la rampe s'allume au pied du rideau,
+     le galon d'or se coud du milieu vers les bords, et le nom s'éclaire lettre à lettre, en or, à l'endroit exact
+     où il sera dans l'accueil. Quand tout est prêt (polices et photo de l'accueil, 0,9 s au moins, 2,5 s au plus),
+     le rideau se fronce et s'ouvre sur les côtés ; le nom pâlit jusqu'à sa vraie couleur sans bouger, et le reste de
+     l'accueil entre. En disposition b, les deux pans s'arrêtent pile sur les rideaux de la scène.
+     ?ouverture=x fige une image (0 à 1 : le chargement, 1 à 2 : l'ouverture). */
+  var OUV = $('#ouv');
+  (function () {
+    var r = lireAncre();
+    if (OUV && r[0] === 'invitation' && !r[1] && !CALME) ouvrir();
+    else { if (OUV) OUV.parentNode.removeChild(OUV); H.classList.remove('ouverture'); H.classList.add('leve'); }
+  })();
+
+  function ouvrir() {
+    var T_MIN = 900, T_MAX = 2500, T_TR = 1250;
+    var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? parseFloat(m[1]) : null;
+    H.classList.add('leve', 'ouv-faite');
+    if (lenis) lenis.stop();
+    window.scrollTo(0, 0);
+    var hr = $('.page[data-page="invitation"] .heros'), vrai = hr && $('.nom', hr);
+    var G = $('.ouv-g', OUV), Dr = $('.ouv-d', OUV), rampe = $('.ouv-rampe', OUV), galG = $('.ouv-gal-g', OUV), galD = $('.ouv-gal-d', OUV);
+    var vw = window.innerWidth, vh = window.innerHeight;
+    function borne(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    function lisse(a, b, x) { x = borne((x - a) / (b - a)); return x * x * (3 - 2 * x); }
+    function ease3(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    // les pans : en disposition b, ils finissent sur les rideaux de la scène (même largeur, même velours)
+    var scene = DISP === 'b' && hr ? $('.rid-g', hr) : null, larg = scene ? scene.getBoundingClientRect().width : 0;
+    var lamb = $('.ouv-lamb', OUV);
+    if (scene && larg > 4) {
+      var rs = scene.getBoundingClientRect();
+      [G, Dr].forEach(function (p) { p.style.width = larg + 'px'; p.style.top = rs.top + 'px'; p.style.bottom = 'auto'; p.style.height = rs.height + 'px'; });
+      lamb.style.top = hr.getBoundingClientRect().top + 'px';
+      OUV.classList.add('ouv-scene');
+    }
+    var pleine = vw * 0.505;
+    // le nom : un double du vrai, posé exactement sur lui
+    var nom = null, L = [], cs = null;
+    if (vrai) {
+      var rc = vrai.getBoundingClientRect();
+      cs = getComputedStyle(vrai);
+      nom = vrai.cloneNode(true);
+      nom.removeAttribute('id');
+      nom.className = vrai.className + ' ouv-nom';
+      ['fontFamily', 'fontWeight', 'fontSize', 'lineHeight', 'letterSpacing', 'textAlign', 'fontStyle'].forEach(function (k) { nom.style[k] = cs[k]; });
+      nom.style.left = rc.left + 'px'; nom.style.top = rc.top + 'px'; nom.style.width = rc.width + 'px';
+      OUV.appendChild(nom);
+      L = $$('.l', nom);
+      vrai.style.visibility = 'hidden';
+    }
+    var fin = cs ? cs.color : '';
+    var ombreFin = cs && cs.textShadow !== 'none' ? cs.textShadow : '';
+    var revele = false;
+    function dessiner(p, k) {
+      var n = L.length || 1;
+      // la rampe et le galon avancent avec le chargement
+      rampe.style.opacity = ((0.25 + 0.75 * lisse(0, 0.7, p)) * (k == null ? 1 : 1 - lisse(0.1, 0.6, k))).toFixed(3);
+      var gal = lisse(0, 1, p);
+      galG.style.transform = galD.style.transform = 'scaleX(' + gal.toFixed(4) + ')';
+      // les lettres s'éclairent une à une
+      L.forEach(function (l, i) {
+        var s = lisse(i / n * 0.62, i / n * 0.62 + 0.38, p);
+        l.style.opacity = s.toFixed(3);
+        l.style.transform = 'translateY(' + ((1 - s) * 0.35).toFixed(3) + 'em)';
+      });
+      if (nom) {
+        var c = k == null ? 0 : lisse(0.15, 0.85, k);
+        nom.style.color = 'color-mix(in srgb, ' + fin + ' ' + Math.round(c * 100) + '%, var(--or2))';
+        var lu = (1 - c);
+        nom.style.textShadow = (ombreFin ? ombreFin + ', ' : '') + '0 0 ' + (0.5 * lu).toFixed(3) + 'em color-mix(in srgb, var(--or) ' + Math.round(55 * lu) + '%, transparent)';
+      }
+      if (k == null) {
+        G.style.transform = Dr.style.transform = OUV.classList.contains('ouv-scene') ? 'scaleX(' + (pleine / larg).toFixed(4) + ')' : 'none';
+        return;
+      }
+      // l'ouverture : le velours se fronce vers les bords, puis s'efface sur les côtés
+      if (OUV.classList.contains('ouv-scene')) {
+        var u = ease3(k), sx = pleine / larg + (1 - pleine / larg) * u;
+        G.style.transform = Dr.style.transform = 'scaleX(' + sx.toFixed(4) + ')';
+      } else {
+        var a = lisse(0, 0.58, k), b = ease3(lisse(0.45, 1, k));
+        var sxx = 1 - 0.7 * a - 0.08 * b, tx = 102 * b;
+        G.style.transform = 'translateX(' + (-tx).toFixed(2) + '%) scaleX(' + sxx.toFixed(4) + ')';
+        Dr.style.transform = 'translateX(' + tx.toFixed(2) + '%) scaleX(' + sxx.toFixed(4) + ')';
+        lamb.style.transform = 'translateY(' + (-115 * ease3(lisse(0.35, 0.95, k))).toFixed(2) + '%)';
+      }
+      OUV.style.setProperty('--gal', (1 - lisse(0.35, 0.8, k)).toFixed(3));
+      if (k > 0.3 && !revele) { revele = true; H.classList.remove('ouverture'); }
+    }
+    function finir() {
+      if (vrai) vrai.style.visibility = '';
+      if (OUV.parentNode) OUV.parentNode.removeChild(OUV);
+      H.classList.remove('ouverture');
+      if (lenis) lenis.start();
+      relever();
+    }
+    function attendre(max) {
+      var l = [D.fonts && D.fonts.ready ? D.fonts.ready.catch(function () {}) : Promise.resolve()];
+      var im = hr && $('img', hr);
+      if (im) { try { im.loading = 'eager'; } catch (x) {} l.push(im.decode ? im.decode().catch(function () {}) : Promise.resolve()); }
+      return Promise.race([Promise.all(l), new Promise(function (ok) { setTimeout(ok, max); })]);
+    }
+    // le nom se recale si les polices arrivent après sa pose
+    function recaler() {
+      if (!nom || !vrai) return;
+      var rc = vrai.getBoundingClientRect(), c2 = getComputedStyle(vrai);
+      ['fontFamily', 'fontWeight', 'fontSize', 'lineHeight', 'letterSpacing'].forEach(function (k) { nom.style[k] = c2[k]; });
+      nom.style.left = rc.left + 'px'; nom.style.top = rc.top + 'px'; nom.style.width = rc.width + 'px';
+    }
+    dessiner(0, null);
+    if (fige != null) {
+      attendre(6000).then(function () {
+        recaler();
+        if (fige <= 1) dessiner(fige, null);
+        else dessiner(1, Math.min(1, fige - 1));
+      });
+      return;
+    }
+    var t0 = performance.now(), pret = false, tOuv = null;
+    attendre(T_MAX).then(function () { pret = true; recaler(); });
+    requestAnimationFrame(function image(now) {
+      var t = now - t0, p = 1 - Math.pow(1 - borne(t / T_MIN), 2);
+      if (tOuv == null && ((pret && t >= T_MIN) || t >= T_MAX)) { tOuv = t; window.OUVERTURE = { debut: now }; }
+      var k = tOuv == null ? null : borne((t - tOuv) / T_TR);
+      dessiner(tOuv == null ? p : 1, k);
+      if (k === 1) finir(); else requestAnimationFrame(image);
+    });
+  }
 
   /* menu du téléphone */
   var burger = $('.burger'), mt = $('#menuTel');

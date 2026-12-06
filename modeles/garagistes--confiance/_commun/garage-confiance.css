@@ -33,7 +33,7 @@
 * { margin: 0; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; background: var(--fond); }
-html.bonjour-actif, html.menu-ouvert { overflow: hidden; }
+html.ouverture, html.menu-ouvert { overflow: hidden; }
 body { font: 400 18px/1.5 var(--texte); color: var(--encre); background: var(--fond); overflow-x: hidden; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 button, input, textarea { font: inherit; color: inherit; }
@@ -549,23 +549,15 @@ html.calme *, html.calme *::before, html.calme *::after { animation-duration: 0s
 .kzp svg { width: 36px; height: 36px; }
 .kzp small { display: block; font: 500 12px/1.2 var(--texte); letter-spacing: 0; text-transform: none; color: var(--doux); }
 
-/* ---------- l'ouverture : Bonjour, la barre se remplit jusqu'à « Prête », le volet blanc se lève ---------- */
-.bonjour { position: fixed; inset: 0; z-index: 200; background: #fff; display: grid; place-items: center; padding: 24px; transition: transform .85s var(--volet); }
-.bonjour::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: var(--c); transform: scaleX(0); transform-origin: 0 50%; transition: transform 2s var(--ease) .5s; }
-.bonjour.go::after { transform: scaleX(1); }
-.bonjour.leve { transform: translateY(-100%); }
-.bj-c { width: min(980px, 100%); text-align: center; }
-.bj-c > * { opacity: 0; transform: translateY(20px); transition: opacity .6s var(--ease), transform .7s var(--ease); }
-.bonjour.go .bj-c > * { opacity: 1; transform: none; }
-.bonjour.go .bj-c > :nth-child(2) { transition-delay: .12s; } .bonjour.go .bj-c > :nth-child(3) { transition-delay: .24s; } .bonjour.go .bj-c > :nth-child(4) { transition-delay: .34s; }
-.bj-salut { font: var(--tw2) clamp(26px, 3.2vw, 52px)/1.1 var(--titre); color: var(--doux); letter-spacing: -.02em; margin-bottom: .2em; }
-.bj-nom { font: var(--tw) clamp(50px, min(8.6vw, 17vh), 170px)/.92 var(--titre); letter-spacing: var(--ls); margin-bottom: .2em; }
-.bj-metier { font: 700 clamp(18px, 1.7vw, 28px)/1.2 var(--texte); color: var(--c2); margin-bottom: clamp(28px, 6vh, 56px); }
-.bj-barre { width: min(820px, 100%); margin: 0 auto; --pt: 46px; }
-.bj-barre .b-plein { transition-duration: .3s; }
-.bj-barre li.fait .b-pt { animation: pop .35s var(--ease); }
-.bonjour.fini .bj-barre li:last-child .b-pt { transform: scale(1.22); box-shadow: 0 0 0 10px var(--t2); }
-.bonjour.fini .bj-barre li:last-child .b-et { color: var(--c2); }
+/* ---------- l'ouverture (07/12) : la carte de suivi de l'accueil, en grand, avance jusqu'à « Prête » puis file à sa place ---------- */
+.ouv { position: fixed; inset: 0; z-index: 200; pointer-events: auto; overflow: hidden; }
+.ouv-fond { position: absolute; inset: 0; background: var(--fond); }
+.ouv .ouv-copie { position: absolute; margin: 0 !important; z-index: 2; transform-origin: 50% 50%; will-change: transform; }
+.ouv .smini.ouv-copie { box-shadow: 0 30px 70px -30px rgba(18, 23, 34, .38), 0 4px 14px -6px rgba(18, 23, 34, .12); }
+.ouv-copie .b-plein { transition: none; }
+.ouv .ouv-nom { position: absolute; margin: 0; z-index: 3; will-change: transform; }
+.ouv-nom .mot { display: inline-block; }
+.ouv-copie li.fait .b-pt { animation: pop .35s var(--ease); }
 @keyframes pop { 0% { transform: scale(.7); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
 
 /* ---------- le volet des changements de page ---------- */
