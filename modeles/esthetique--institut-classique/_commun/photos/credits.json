@@ -1,0 +1,822 @@
+{
+"cabine-01": {
+"photographe": "Ivan S",
+"page": "https://www.pexels.com/photo/a-woman-having-a-facial-treatment-5659049/",
+"alt": "Aesthetician providing facial care treatment to a woman in a serene spa environment.",
+"requete": "beauty salon treatment room",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5659049
+},
+"cabine-02": {
+"photographe": "Ivan S",
+"page": "https://www.pexels.com/photo/a-dermatologist-applying-facial-mask-on-customer-s-face-5659009/",
+"alt": "A relaxing facial treatment in a bright, professional spa environment featuring a dermatologist and client.",
+"requete": "beauty salon treatment room",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5659009
+},
+"cabine-03": {
+"photographe": "HONG SON",
+"page": "https://www.pexels.com/photo/woman-lying-on-a-bed-in-spa-13899863/",
+"alt": "Woman enjoying a calming spa treatment indoors, wrapped in towels for ultimate relaxation.",
+"requete": "spa treatment room bright",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 13899863
+},
+"cabine-04": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/a-woman-doing-back-massage-7235064/",
+"alt": "Woman receiving a back massage in a spa, promoting relaxation and wellness.",
+"requete": "spa treatment room bright",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7235064
+},
+"cabine-05": {
+"photographe": "Daniel & Hannah Snipes",
+"page": "https://www.pexels.com/photo/modern-spa-treatment-room-with-minimalist-decor-34220297/",
+"alt": "Elegant spa room in Brevard, North Carolina featuring minimalist decor with soft pink tones.",
+"requete": "facial treatment bed",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 34220297
+},
+"cabine-06": {
+"photographe": "Ivan S",
+"page": "https://www.pexels.com/photo/a-woman-getting-a-face-massage-5659004/",
+"alt": "A woman enjoys a relaxing face massage at a spa, promoting well-being.",
+"requete": "facial treatment bed",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5659004
+},
+"cabine-07": {
+"photographe": "Ivan S",
+"page": "https://www.pexels.com/photo/woman-having-a-head-massage-5659016/",
+"alt": "Woman receiving a therapeutic head massage at a spa, promoting relaxation and wellness.",
+"requete": "facial treatment bed",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5659016
+},
+"cabine-08": {
+"photographe": "Ivan S",
+"page": "https://www.pexels.com/photo/woman-having-a-face-massage-5659014/",
+"alt": "A woman enjoying a relaxing face massage at a spa for therapeutic benefits.",
+"requete": "facial treatment bed",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5659014
+},
+"visage-01": {
+"photographe": "Anete Lusina",
+"page": "https://www.pexels.com/photo/female-relaxing-on-massage-in-spa-room-5240818/",
+"alt": "Adult lady lying in spa center while getting face massage from massager in spa salon",
+"requete": "facial treatment woman",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 5240818
+},
+"visage-02": {
+"photographe": "Ivan S",
+"page": "https://www.pexels.com/photo/a-person-applying-facial-mask-on-woman-s-face-5659018/",
+"alt": "Woman receiving a rejuvenating facial treatment at a spa, promoting skin care and relaxation.",
+"requete": "facial treatment woman",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5659018
+},
+"visage-03": {
+"photographe": "Gustavo Fring",
+"page": "https://www.pexels.com/photo/woman-getting-a-facial-treatment-3985329/",
+"alt": "Woman enjoying a soothing facial treatment in a serene spa setting, promoting relaxation and beauty.",
+"requete": "facial treatment woman",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 3985329
+},
+"visage-04": {
+"photographe": "Andrea Piacquadio",
+"page": "https://www.pexels.com/photo/woman-lying-with-mask-on-face-3764552/",
+"alt": "Young Asian woman on towel and with mask on face lying on covered table in light spa salon",
+"requete": "facial treatment woman",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 3764552
+},
+"visage-05": {
+"photographe": "Gustavo Fring",
+"page": "https://www.pexels.com/photo/woman-with-white-facial-mask-3985338/",
+"alt": "Close-up of a woman with eyes closed enjoying a calming facial mask application at a spa.",
+"requete": "esthetician facial mask",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 3985338
+},
+"visage-06": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/a-masseuse-doing-a-head-massage-6629556/",
+"alt": "A calming spa experience with a head massage for relaxation and wellness.",
+"requete": "facial massage spa",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6629556
+},
+"visage-07": {
+"photographe": "Ornella Delfino",
+"page": "https://www.pexels.com/photo/woman-having-a-facial-massage-8460604/",
+"alt": "Woman receiving a soothing facial massage at a spa, eyes closed, relaxing atmosphere.",
+"requete": "facial massage spa",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8460604
+},
+"visage-08": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/close-up-photo-of-a-woman-getting-a-face-massage-6628807/",
+"alt": "A calming facial massage focusing on relaxation and skincare for a refreshing experience.",
+"requete": "facial massage spa",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628807
+},
+"visage-09": {
+"photographe": "Anna Shvets",
+"page": "https://www.pexels.com/photo/crop-beautician-massaging-client-face-with-lotion-during-spa-procedures-5069493/",
+"alt": "From above of crop anonymous professional cosmetician massaging female client face with lotion during beauty session",
+"requete": "skincare treatment salon",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5069493
+},
+"mains-01": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/person-with-red-nail-polish-3997384/",
+"alt": "Professional hand treatment features a stylish red manicure at a modern nail salon.",
+"requete": "manicure salon hands",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 3997384
+},
+"mains-02": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/person-with-red-nail-polish-3997381/",
+"alt": "Close-up of red manicured nails during a salon session with nail tools.",
+"requete": "manicure salon hands",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 3997381
+},
+"mains-03": {
+"photographe": "Leeloo The First",
+"page": "https://www.pexels.com/photo/a-person-getting-a-nail-polish-4677845/",
+"alt": "Close-up of a manicurist applying nail polish during a professional manicure session.",
+"requete": "manicure salon hands",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 4677845
+},
+"mains-04": {
+"photographe": "Yan Krukau",
+"page": "https://www.pexels.com/photo/person-massaging-the-cream-her-hand-7010948/",
+"alt": "Close-up of a woman moisturizing her hands, focusing on self-care and beauty.",
+"requete": "hand massage cream",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7010948
+},
+"mains-05": {
+"photographe": "Ivan S",
+"page": "https://www.pexels.com/photo/woman-lying-on-a-massage-table-5659057/",
+"alt": "A soothing spa scene with a massage therapist attending to a client for relaxation.",
+"requete": "hand massage cream",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5659057
+},
+"mains-06": {
+"photographe": "Fall Fall",
+"page": "https://www.pexels.com/photo/woman-doing-a-treatment-at-beautician-19242407/",
+"alt": "Woman receiving a soothing facial treatment in a spa setting, promoting skincare and relaxation.",
+"requete": "hand massage cream",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 19242407
+},
+"mains-07": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/photo-of-a-woman-s-hands-6941115/",
+"alt": "Close-up of hands resting, showcasing elegant nude nails on a white fabric.",
+"requete": "nail care natural",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6941115
+},
+"mains-08": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/woman-applying-oil-to-cuticles-on-nails-7321649/",
+"alt": "Close-up of a woman applying nail oil with a dropper for manicure care on blue background.",
+"requete": "nail care natural",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7321649
+},
+"mains-09": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/person-wearing-white-bathrobe-with-black-manicured-nails-7321722/",
+"alt": "Female in a bathrobe applying serum using a green glass bottle, showcasing self-care routine.",
+"requete": "nail care natural",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7321722
+},
+"mains-10": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/person-holding-white-nail-file-5238084/",
+"alt": "Detailed view of hands filing nails with a nail polish bottle nearby, showcasing personal grooming.",
+"requete": "nail care natural",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5238084
+},
+"mains-11": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/doing-manicure-with-nail-polish-6954964/",
+"alt": "Close-up of hands during a manicure session, applying nail polish in a salon setting.",
+"requete": "nail care natural",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6954964
+},
+"mains-12": {
+"photographe": "Marcus Aurelius",
+"page": "https://www.pexels.com/photo/person-doing-a-pedicure-9789207/",
+"alt": "Close-up of a person painting toenails with a brush on a bed, capturing a relaxing pedicure moment.",
+"requete": "pedicure spa feet",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9789207
+},
+"mains-13": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/a-woman-washing-her-feet-5240710/",
+"alt": "Close-up of hands washing feet with loofah, promoting hygiene and wellness.",
+"requete": "pedicure spa feet",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5240710
+},
+"corps-01": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/a-woman-having-a-massage-6628601/",
+"alt": "A soothing massage session in a warm indoor setting promoting relaxation and self-care.",
+"requete": "back massage spa",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6628601
+},
+"corps-02": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/a-woman-having-a-massage-6628599/",
+"alt": "A soothing massage therapy session promoting relaxation and wellness in a tranquil indoor spa setting.",
+"requete": "back massage spa",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628599
+},
+"corps-03": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/close-up-of-woman-massaging-legs-in-shower-5240745/",
+"alt": "Close-up of a woman gently exfoliating her legs with a natural loofah for smooth skin.",
+"requete": "body scrub treatment",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5240745
+},
+"corps-04": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/a-tattooed-woman-getting-a-back-massage-6629613/",
+"alt": "A serene spa setting captures a relaxing back massage, enhancing wellness.",
+"requete": "massage oil back",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6629613
+},
+"corps-05": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/a-woman-having-a-massage-6629602/",
+"alt": "A serene spa massage capturing relaxation and therapy with a professional masseuse.",
+"requete": "massage oil back",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6629602
+},
+"corps-06": {
+"photographe": "Pavel Danilyuk",
+"page": "https://www.pexels.com/photo/person-relaxation-faceless-clean-6418017/",
+"alt": "Close-up of a hand applying scrub for a skincare routine on a white background.",
+"requete": "body scrub treatment",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6418017
+},
+"corps-07": {
+"photographe": "Yan Krukau",
+"page": "https://www.pexels.com/photo/woman-applying-scrub-on-her-hands-7020260/",
+"alt": "Woman indulging in a calming bath ritual with natural body care essentials in a serene setting.",
+"requete": "body scrub treatment",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7020260
+},
+"corps-08": {
+"photographe": "Vlada Karpovich",
+"page": "https://www.pexels.com/photo/brown-sugar-body-scrub-6634659/",
+"alt": "Eco-friendly brown sugar body scrub with cotton pads on terrazzo surface.",
+"requete": "body scrub treatment",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6634659
+},
+"epil-01": {
+"photographe": "Grove Brands",
+"page": "https://www.pexels.com/photo/a-person-is-using-a-purple-dye-on-a-pot-15764070/",
+"alt": "An esthetician wearing gloves stirring purple wax in a wax pot indoors.",
+"requete": "waxing salon",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 15764070
+},
+"epil-02": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/a-woman-shaving-her-legs-5240783/",
+"alt": "Close-up of woman shaving her legs with a pink razor, showcasing beauty routine.",
+"requete": "leg waxing beauty",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5240783
+},
+"epil-03": {
+"photographe": "ROCKETMANN TEAM",
+"page": "https://www.pexels.com/photo/a-person-raising-her-leg-9486632/",
+"alt": "Artistic shot of elegant bare legs on a neutral gray background.",
+"requete": "leg waxing beauty",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 9486632
+},
+"epil-04": {
+"photographe": "Alexander Mass",
+"page": "https://www.pexels.com/photo/professional-eyebrow-shaping-at-beauty-salon-29588096/",
+"alt": "A beautician shaping a young woman's eyebrows in a serene salon setting.",
+"requete": "eyebrow waxing",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 29588096
+},
+"regard-01": {
+"photographe": "Nataliya Vaitkevich",
+"page": "https://www.pexels.com/photo/a-hand-plucking-the-eyebrow-hair-of-the-client-8558247/",
+"alt": "Close-up of a woman having her eyebrows groomed with a brush and tweezers.",
+"requete": "eyebrow shaping salon",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8558247
+},
+"regard-02": {
+"photographe": "Antoni Shkraba",
+"page": "https://www.pexels.com/photo/woman-in-black-and-white-stripe-shirt-getting-her-eyebrows-done-5178051/",
+"alt": "A beauty professional applies eyebrow makeup to a young woman indoors.",
+"requete": "eyebrow shaping salon",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5178051
+},
+"regard-03": {
+"photographe": "Shiny Diamond",
+"page": "https://www.pexels.com/photo/close-up-photo-of-person-s-eye-3373715/",
+"alt": "A detailed close-up of a woman's eye with blue mascara highlighting brown eyelashes and natural skin.",
+"requete": "lash lift",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 3373715
+},
+"regard-04": {
+"photographe": "Nataliya Vaitkevich",
+"page": "https://www.pexels.com/photo/a-woman-putting-cosmetic-lashes-on-clients-eye-5128233/",
+"alt": "Close-up of a beautician applying eyelash extensions to a client at a salon.",
+"requete": "eyelash extension salon",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5128233
+},
+"produits-01": {
+"photographe": "ROMAN ODINTSOV",
+"page": "https://www.pexels.com/photo/close-up-shot-of-skincare-products-7691107/",
+"alt": "Elegant close-up of skincare products, showcasing minimalist beauty with soft focus.",
+"requete": "skincare products jars minimal",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7691107
+},
+"produits-02": {
+"photographe": "ROMAN ODINTSOV",
+"page": "https://www.pexels.com/photo/close-up-shot-of-skincare-products-7691113/",
+"alt": "Top view of skincare products and towel on a white surface, showcasing minimalism.",
+"requete": "skincare products jars minimal",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7691113
+},
+"produits-03": {
+"photographe": "Cup of  Couple",
+"page": "https://www.pexels.com/photo/top-view-of-a-brush-and-cosmetic-products-8015482/",
+"alt": "Top view of skincare cream and grooming brush on white background.",
+"requete": "skincare products jars minimal",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8015482
+},
+"produits-04": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/silky-cream-in-small-round-containers-7321509/",
+"alt": "Top view of two open containers with cream on a light background, showcasing simplicity and health care.",
+"requete": "skincare products jars minimal",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7321509
+},
+"produits-05": {
+"photographe": "ROMAN ODINTSOV",
+"page": "https://www.pexels.com/photo/close-up-shot-of-skincare-products-7691162/",
+"alt": "Elegant display of skincare products in a minimalist and natural setting.",
+"requete": "skincare products jars minimal",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7691162
+},
+"produits-06": {
+"photographe": "Cup of  Couple",
+"page": "https://www.pexels.com/photo/a-plastic-tube-bottle-leaning-on-an-empty-container-8015480/",
+"alt": "Studio shot of white plastic containers with yellow cream product on a white background.",
+"requete": "skincare products jars minimal",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 8015480
+},
+"produits-07": {
+"photographe": "SHVETS production",
+"page": "https://www.pexels.com/photo/hand-holding-a-cosmetic-cream-9774602/",
+"alt": "Minimalist image of hands holding a cosmetic jar, emphasizing skincare and beauty.",
+"requete": "cosmetic cream jar",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9774602
+},
+"produits-08": {
+"photographe": "ROMAN ODINTSOV",
+"page": "https://www.pexels.com/photo/close-up-shot-of-skincare-products-7691159/",
+"alt": "Elegant display of skincare products with a clean, minimalist aesthetic.",
+"requete": "cosmetic cream jar",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7691159
+},
+"produits-09": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/woman-opening-white-cream-container-4938325/",
+"alt": "Close-up of elegant hands holding a white cosmetic jar, ideal for beauty and skincare themes.",
+"requete": "cosmetic cream jar",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 4938325
+},
+"produits-10": {
+"photographe": "ROMAN ODINTSOV",
+"page": "https://www.pexels.com/photo/beauty-products-on-white-towel-7691114/",
+"alt": "Clean and minimalist presentation of skincare products with a towel.",
+"requete": "cosmetic cream jar",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7691114
+},
+"produits-11": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/pink-soft-tube-hand-cream-on-white-surface-4938451/",
+"alt": "Elegant beige skincare bottle positioned on a marble surface with a soft textile backdrop.",
+"requete": "skincare flatlay beige",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 4938451
+},
+"produits-12": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/set-of-beauty-products-with-artificial-branches-in-vase-4202349/",
+"alt": "Transparent perfume flask near lotions and creative white vase with decorative branches with large ribbed leaves on marble surface near beige wall",
+"requete": "skincare flatlay beige",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 4202349
+},
+"linge-01": {
+"photographe": "doTERRA International, LLC",
+"page": "https://www.pexels.com/photo/white-towels-on-glass-shelves-8852874/",
+"alt": "Neatly folded towels with essential oil and jade roller on a shelf for a relaxing spa ambiance.",
+"requete": "rolled towels spa",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8852874
+},
+"linge-02": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/stack-of-fresh-gray-towels-on-white-stool-4210376/",
+"alt": "Minimalist composition of white simple stool with clean fresh folded gray towels against beige wall in bathroom",
+"requete": "folded white towels",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 4210376
+},
+"linge-03": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/cotton-flowers-near-towel-on-brown-wooden-board-4938447/",
+"alt": "Aesthetic shot of cotton bolls with a towel on a wooden board, perfect for spa or skincare themes.",
+"requete": "towels flowers spa",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 4938447
+},
+"linge-04": {
+"photographe": "Tara Winstead",
+"page": "https://www.pexels.com/photo/a-bath-bomb-on-a-cloth-beside-candles-6683008/",
+"alt": "Minimalist flat lay of a spa setup with bath bomb, candles, and natural elements for relaxation.",
+"requete": "towels flowers spa",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6683008
+},
+"mariee-01": {
+"photographe": "Masood Aslami",
+"page": "https://www.pexels.com/photo/bride-getting-ready-with-makeup-artist-assistance-29624010/",
+"alt": "A bride receives makeup and hairstyling before her wedding ceremony, highlighting beauty preparation.",
+"requete": "bride makeup getting ready",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 29624010
+},
+"mariee-02": {
+"photographe": "Alexander Mass",
+"page": "https://www.pexels.com/photo/bridal-makeup-preparation-in-soft-lighting-32427370/",
+"alt": "A bride getting her makeup done with a brush in soft, natural lighting by a window.",
+"requete": "bride makeup getting ready",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 32427370
+},
+"mariee-03": {
+"photographe": "Alexander Mass",
+"page": "https://www.pexels.com/photo/bride-getting-ready-with-hair-stylist-31255021/",
+"alt": "A woman in a white robe having her hair styled by a professional indoors.",
+"requete": "bride makeup getting ready",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 31255021
+},
+"mariee-04": {
+"photographe": "Alexander Mass",
+"page": "https://www.pexels.com/photo/bride-getting-ready-with-makeup-artist-s-help-35538642/",
+"alt": "Bride laughing while a makeup artist applies lipstick, capturing a joyful wedding preparation moment.",
+"requete": "bride makeup getting ready",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 35538642
+},
+"mariee-05": {
+"photographe": "Alexander Mass",
+"page": "https://www.pexels.com/photo/makeup-artist-applying-lipstick-to-a-bride-35538643/",
+"alt": "Close-up of a makeup artist meticulously applying lipstick to a bride before her wedding ceremony.",
+"requete": "bridal makeup artist",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 35538643
+},
+"mariee-06": {
+"photographe": "Alexander Mass",
+"page": "https://www.pexels.com/photo/elegant-bride-getting-makeup-applied-pre-ceremony-35538641/",
+"alt": "Bride receiving professional makeup application in a stylish indoor setting.",
+"requete": "bridal makeup artist",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 35538641
+},
+"mariee-07": {
+"photographe": "Alexander Mass",
+"page": "https://www.pexels.com/photo/bride-admiring-her-wedding-dress-in-bright-room-28863326/",
+"alt": "A bride joyfully looks at her white wedding dress in a sunlit room, capturing a moment of pre-wedding excitement.",
+"requete": "wedding morning bride",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 28863326
+},
+"mariee-08": {
+"photographe": "Andrea Prochilo",
+"page": "https://www.pexels.com/photo/bridal-preparation-woman-holding-wedding-ring-34631578/",
+"alt": "Close-up of a bride holding a wedding ring before the ceremony.",
+"requete": "wedding morning bride",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 34631578
+},
+"cadeau-01": {
+"photographe": "ROMAN ODINTSOV",
+"page": "https://www.pexels.com/photo/a-person-holding-a-christmas-presents-6334621/",
+"alt": "Close-up of hands holding a wrapped Christmas gift tied with ribbon, capturing the festive mood.",
+"requete": "gift box ribbon",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6334621
+},
+"cadeau-02": {
+"photographe": "Nati",
+"page": "https://www.pexels.com/photo/christmas-gift-with-ornaments-and-velvet-ribbon-19283470/",
+"alt": "Beautifully wrapped Christmas gift with green velvet ribbon and golden ornaments on a festive background.",
+"requete": "christmas gift wrapping elegant",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 19283470
+},
+"cadeau-03": {
+"photographe": "Nicu Cobasnean",
+"page": "https://www.pexels.com/photo/close-up-of-a-christmas-gift-with-a-white-ribbon-19818301/",
+"alt": "Festive brown gift box adorned with white ribbon, pine branches, and red berries evokes holiday spirit.",
+"requete": "christmas gift wrapping elegant",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 19818301
+},
+"cadeau-04": {
+"photographe": "Max Bonda",
+"page": "https://www.pexels.com/photo/gifts-on-wooden-surface-11770411/",
+"alt": "Top view of elegantly wrapped gift boxes with ribbons on wooden floor, perfect for holiday imagery.",
+"requete": "christmas gift wrapping elegant",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 11770411
+},
+"cadeau-05": {
+"photographe": "Leeloo The First",
+"page": "https://www.pexels.com/photo/high-angle-shot-of-gifts-5802138/",
+"alt": "Elegant gift boxes wrapped in nature-themed paper with twine, perfect for any festive occasion.",
+"requete": "christmas gift wrapping elegant",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 5802138
+},
+"cadeau-06": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/glittery-boxes-on-a-white-background-5485119/",
+"alt": "Glittery gift boxes on a white background with ample copy space, perfect for celebrations.",
+"requete": "gift box ribbon",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5485119
+},
+"accueil-01": {
+"photographe": "Kampus Production",
+"page": "https://www.pexels.com/photo/a-hairdresser-handing-a-thing-to-a-client-8834107/",
+"alt": "Friendly hairdresser assisting customer with payment in a stylish salon setting.",
+"requete": "beauty salon reception",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 8834107
+},
+"accueil-02": {
+"photographe": "Tom Tillhub",
+"page": "https://www.pexels.com/photo/woman-talking-to-a-receptionist-in-a-beauty-salon-6925914/",
+"alt": "Smiling receptionist interacting with a customer in a bright and modern beauty clinic reception area.",
+"requete": "beauty salon reception",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6925914
+},
+"accueil-03": {
+"photographe": "Beyzaa",
+"page": "https://www.pexels.com/photo/vase-with-flowers-on-table-18936933/",
+"alt": "A simple indoor setting featuring red gerbera flowers in a vase on a table.",
+"requete": "flowers vase bright interior",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 18936933
+},
+"accueil-04": {
+"photographe": "Nataliya Vaitkevich",
+"page": "https://www.pexels.com/photo/flowers-in-a-glass-vase-6863534/",
+"alt": "Elegant tulip bouquet in a simple glass vase on a white table, ideal for decor.",
+"requete": "flowers vase bright interior",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6863534
+},
+"accueil-05": {
+"photographe": "Eda Güney",
+"page": "https://www.pexels.com/photo/white-flowers-in-a-glass-vase-13555393/",
+"alt": "A bouquet of white daisies arranged in a glass vase, embodying minimalistic floral beauty.",
+"requete": "flowers vase bright interior",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 13555393
+},
+"accueil-06": {
+"photographe": "Ron Lach",
+"page": "https://www.pexels.com/photo/flowers-on-windowsill-8175342/",
+"alt": "A cozy interior scene featuring a vase of yellow tulips on a windowsill, adding a touch of spring.",
+"requete": "flowers vase bright interior",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8175342
+}
+}

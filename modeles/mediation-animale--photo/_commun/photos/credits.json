@@ -1,0 +1,712 @@
+{
+"mains-01": {
+"photographe": "Barnabas Davoti",
+"page": "https://www.pexels.com/photo/low-angle-shot-of-a-person-s-hand-petting-a-golden-retriever-9291130/",
+"alt": "Close-up of a golden retriever being affectionately petted by a hand outdoors in nature.",
+"requete": "hand petting dog fur close up",
+"portrait": false,
+"l": 1600,
+"h": 1600,
+"pexels_id": 9291130
+},
+"mains-02": {
+"photographe": "Yoav Franco",
+"page": "https://www.pexels.com/photo/woman-hand-patting-white-dog-19216798/",
+"alt": "A close-up of a person petting a fluffy white dog adorned with a golden bow.",
+"requete": "hand petting dog fur close up",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 19216798
+},
+"mains-03": {
+"photographe": "Matheus Bertelli",
+"page": "https://www.pexels.com/photo/close-up-of-a-dog-sniffing-a-hand-16652408/",
+"alt": "A close-up of a dog sniffing a human hand, symbolizing trust and connection.",
+"requete": "hand petting dog fur close up",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 16652408
+},
+"mains-04": {
+"photographe": "Zen Chung",
+"page": "https://www.pexels.com/photo/unrecognizable-owner-petting-adorable-akita-while-sitting-on-floor-and-having-breakfast-5745225/",
+"alt": "Crop anonymous guy in trendy clothes sitting on floor and stroking cute purebred dog while eating appetizing croissant in sunny morning",
+"requete": "hand stroking dog head",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5745225
+},
+"mains-05": {
+"photographe": "Samson Katt",
+"page": "https://www.pexels.com/photo/crop-faceless-woman-caressing-purebred-labrador-retriever-in-light-room-5255270/",
+"alt": "Crop anonymous female touching cute loyal Labrador Retriever with white fluffy fur lying on cozy bed in light room",
+"requete": "hand stroking dog head",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5255270
+},
+"mains-06": {
+"photographe": "Ron Lach",
+"page": "https://www.pexels.com/photo/mans-hand-holdings-dogs-paw-9985946/",
+"alt": "A person's hand gently holding a corgi's paw on a wooden table surrounded by red heart shapes.",
+"requete": "hand stroking dog head",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 9985946
+},
+"mains-07": {
+"photographe": "Zen Chung",
+"page": "https://www.pexels.com/photo/anonymous-man-stroking-purebred-dog-in-room-5749136/",
+"alt": "Crop unrecognizable male in armchair petting cute Akita Inu dog on wooden floor with mouth opened",
+"requete": "hand stroking dog head",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5749136
+},
+"mains-08": {
+"photographe": "Tahir Xəlfəquliyev",
+"page": "https://www.pexels.com/photo/senior-with-pet-dog-in-elegant-room-33719301/",
+"alt": "Elderly person and dog seated indoors in a stylish room, showcasing companionship.",
+"requete": "elderly hands petting dog",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 33719301
+},
+"mains-09": {
+"photographe": "DΛVΞ GΛRCIΛ",
+"page": "https://www.pexels.com/photo/black-and-white-photo-of-a-fluffy-rabbit-37727688/",
+"alt": "A person gently holding a fluffy rabbit, captured in a black and white photograph.",
+"requete": "hands holding rabbit",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 37727688
+},
+"mains-10": {
+"photographe": "DΛVΞ GΛRCIΛ",
+"page": "https://www.pexels.com/photo/adorable-black-rabbit-held-in-hands-close-up-37727691/",
+"alt": "Close-up of a cute black rabbit being gently held, showcasing its soft fur and curious eyes.",
+"requete": "hands holding rabbit",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 37727691
+},
+"mains-11": {
+"photographe": "DΛVΞ GΛRCIΛ",
+"page": "https://www.pexels.com/photo/cozy-indoor-moment-woman-holding-fluffy-bunny-37727685/",
+"alt": "A woman gently cradles a fluffy rabbit indoors, capturing a warm and cozy moment.",
+"requete": "hands holding rabbit",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 37727685
+},
+"mains-12": {
+"photographe": "Francis Glenn Marciano",
+"page": "https://www.pexels.com/photo/white-rabbit-on-person-s-hand-10483225/",
+"alt": "Close-up of a cute white rabbit resting on a person's hand outdoors.",
+"requete": "hands holding rabbit",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 10483225
+},
+"mains-13": {
+"photographe": "Clara Vecchietti",
+"page": "https://www.pexels.com/photo/horses-kissing-against-clear-sky-19850074/",
+"alt": "A loving moment between two horses silhouetted against a clear blue sky.",
+"requete": "hand touching horse nose",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 19850074
+},
+"mains-14": {
+"photographe": "zeynep şahin",
+"page": "https://www.pexels.com/photo/close-up-of-person-petting-a-brown-horse-30804632/",
+"alt": "A person gently touches a brown horse outdoors, emphasizing connection and calmness.",
+"requete": "hand touching horse nose",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 30804632
+},
+"mains-15": {
+"photographe": "Nairod Reyes",
+"page": "https://www.pexels.com/photo/elegant-hands-embracing-a-graceful-horse-28543434/",
+"alt": "Close-up of two adults gently holding a horse's face, showcasing elegance and connection.",
+"requete": "hand touching horse nose",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 28543434
+},
+"mains-16": {
+"photographe": "ArtHouse Studio",
+"page": "https://www.pexels.com/photo/a-person-holding-a-horse-4655767/",
+"alt": "Close-up of a human hand gently touching a speckled horse in a sunlit outdoor setting.",
+"requete": "hand touching horse nose",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 4655767
+},
+"mains-17": {
+"photographe": "Matheus Bertelli",
+"page": "https://www.pexels.com/photo/close-up-of-horse-being-gentle-touched-outdoors-33870471/",
+"alt": "A hand gently caresses a horse's forehead outdoors in Natividade da Serra, Brazil.",
+"requete": "hand touching horse nose",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 33870471
+},
+"aines-01": {
+"photographe": "Ron Lach",
+"page": "https://www.pexels.com/photo/elderly-woman-reading-book-on-sofa-and-petting-curled-up-greyhound-dog-10117276/",
+"alt": "Senior woman reading on a sofa while petting her greyhound dog in a cozy living room.",
+"requete": "elderly woman with dog",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 10117276
+},
+"aines-02": {
+"photographe": "Ron Lach",
+"page": "https://www.pexels.com/photo/greyhound-dog-watching-elderly-owner-reading-book-10117271/",
+"alt": "A senior woman enjoys a book indoors with her loyal greyhound by her side.",
+"requete": "elderly woman with dog",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 10117271
+},
+"aines-03": {
+"photographe": "Ron Lach",
+"page": "https://www.pexels.com/photo/elder-lady-looking-at-her-dog-sitting-on-the-bed-10117518/",
+"alt": "A greyhound sits elegantly on a bed while a senior woman watches in a cozy room.",
+"requete": "elderly woman with dog",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 10117518
+},
+"aines-04": {
+"photographe": "Greta Hoffman",
+"page": "https://www.pexels.com/photo/dog-owners-looking-at-their-pets-7728918/",
+"alt": "Two adults outdoors with two friendly black Labradors on a wooden deck.",
+"requete": "senior man petting dog",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7728918
+},
+"aines-05": {
+"photographe": "Tomris🇹🇷",
+"page": "https://www.pexels.com/photo/woman-holding-a-white-and-ginger-cat-indoors-31595492/",
+"alt": "A woman gently holds a white and ginger cat with heterochromia in a cozy indoor setting.",
+"requete": "old woman holding cat",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 31595492
+},
+"aines-06": {
+"photographe": "Галина Ласаева",
+"page": "https://www.pexels.com/photo/woman-holding-cute-kitten-in-hands-18285756/",
+"alt": "Cute black kitten comfortably held in a woman's hands indoors, showing playful curiosity.",
+"requete": "old woman holding cat",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 18285756
+},
+"aines-07": {
+"photographe": "Barbara Olsen",
+"page": "https://www.pexels.com/photo/woman-in-white-shirt-embracing-the-brown-horse-7883433/",
+"alt": "A senior woman lovingly embraces a horse, showcasing warmth and connection in a bright outdoor setting.",
+"requete": "senior with horse",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7883433
+},
+"aines-08": {
+"photographe": "Barbara Olsen",
+"page": "https://www.pexels.com/photo/an-elderly-woman-hugging-a-horse-7883439/",
+"alt": "Elderly woman lovingly embraces horse, symbolizing deep bond and affection.",
+"requete": "senior with horse",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7883439
+},
+"aines-09": {
+"photographe": "Barbara Olsen",
+"page": "https://www.pexels.com/photo/elderly-woman-kissing-the-brown-horse-7882579/",
+"alt": "An elderly woman lovingly embraces a brown horse outdoors on a sunny day.",
+"requete": "senior with horse",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7882579
+},
+"enfants-01": {
+"photographe": "Bruna  Fossile",
+"page": "https://www.pexels.com/photo/boy-hugging-baby-dog-20147384/",
+"alt": "A child with brown hair tenderly hugs a small brown puppy outdoors, capturing a moment of affection.",
+"requete": "child hugging dog from behind",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 20147384
+},
+"enfants-02": {
+"photographe": "Yunus Tuğ",
+"page": "https://www.pexels.com/photo/crop-person-touching-bunny-on-grass-7850657/",
+"alt": "Unrecognizable crop person touching adorable bunny with gray fur on grass in selective focus",
+"requete": "child petting rabbit",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7850657
+},
+"enfants-03": {
+"photographe": "Diana ✨",
+"page": "https://www.pexels.com/photo/black-horse-2333771/",
+"alt": "A person gently touches a black horse in a stable setting, showing a moment of connection.",
+"requete": "child touching horse",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 2333771
+},
+"enfants-04": {
+"photographe": "Katya Wolf",
+"page": "https://www.pexels.com/photo/boy-sitting-on-chair-reading-book-9428651/",
+"alt": "A young boy in a hat reading a book with his dog beside him on a chair indoors.",
+"requete": "boy reading to dog",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9428651
+},
+"enfants-05": {
+"photographe": "Katya Wolf",
+"page": "https://www.pexels.com/photo/boy-sitting-on-couch-reading-book-9428656/",
+"alt": "A young boy enjoys reading a book indoors, accompanied by his fluffy white dog on a striped chair.",
+"requete": "boy reading to dog",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 9428656
+},
+"enfants-06": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/teenagers-lying-on-floor-and-reading-6256124/",
+"alt": "Two teenagers reading books on the floor while playing with dogs indoors, emphasizing leisure and companionship.",
+"requete": "boy reading to dog",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6256124
+},
+"enfants-07": {
+"photographe": "Katya Wolf",
+"page": "https://www.pexels.com/photo/woman-in-brown-shirt-holding-white-long-coated-small-dog-9428172/",
+"alt": "A young boy reads a book indoors with a cute Maltese dog resting on the bed.",
+"requete": "boy reading to dog",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 9428172
+},
+"petits-01": {
+"photographe": "Tima Miroshnichenko",
+"page": "https://www.pexels.com/photo/a-person-in-white-sweater-holding-a-white-rabbit-6845807/",
+"alt": "A cozy scene featuring a person holding a white rabbit, exuding warmth and tenderness.",
+"requete": "rabbit on lap",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6845807
+},
+"petits-02": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/selective-focus-photo-of-a-farmer-holding-a-brown-hen-7782051/",
+"alt": "A farmer in casual attire holding a hen, showcasing farm life and poultry care.",
+"requete": "hen in hands",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7782051
+},
+"petits-03": {
+"photographe": "Ramon Karolan",
+"page": "https://www.pexels.com/photo/gentle-hand-petting-a-young-black-goat-30266693/",
+"alt": "A close-up of a black goat being gently petted by a hand, showcasing tenderness.",
+"requete": "goat petting",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 30266693
+},
+"petits-04": {
+"photographe": "ERIC POUSSIN",
+"page": "https://www.pexels.com/photo/gentle-interaction-with-friendly-goat-outdoor-35265410/",
+"alt": "A friendly goat enjoys a gentle hand petting on a sunny day outdoors.",
+"requete": "goat petting",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 35265410
+},
+"petits-05": {
+"photographe": "Pedro Hypólito",
+"page": "https://www.pexels.com/photo/close-up-of-brown-hen-in-warm-lighting-38365059/",
+"alt": "A detailed close-up of a brown hen with vibrant red comb, standing outdoors.",
+"requete": "hen in hands",
+"portrait": true,
+"l": 1282,
+"h": 1600,
+"pexels_id": 38365059
+},
+"petits-06": {
+"photographe": "Suki Lee",
+"page": "https://www.pexels.com/photo/group-of-colorful-guinea-pigs-in-close-up-29862005/",
+"alt": "Close-up of adorable guinea pigs with varied colors, surrounded by feeding pellets.",
+"requete": "guinea pig in hands",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 29862005
+},
+"chiens-01": {
+"photographe": "K",
+"page": "https://www.pexels.com/photo/dog-lying-down-16563079/",
+"alt": "A calm dog resting on a textured stone tile floor, showcasing tranquility and relaxation.",
+"requete": "calm dog lying indoors",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 16563079
+},
+"chiens-02": {
+"photographe": "Wiljosan Au",
+"page": "https://www.pexels.com/photo/funny-dog-lying-on-the-floor-daydreaming-17168371/",
+"alt": "A cute dog with striking eyes lying on the floor indoors.",
+"requete": "calm dog lying indoors",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 17168371
+},
+"chiens-03": {
+"photographe": "FOX ^.ᆽ.^= ∫",
+"page": "https://www.pexels.com/photo/a-brown-short-coated-dog-lying-on-the-floor-11083924/",
+"alt": "Charming brown dog lying on a floor, basking in sunlight, indoors with blurred natural background.",
+"requete": "calm dog lying indoors",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 11083924
+},
+"chiens-04": {
+"photographe": "freemockups.org",
+"page": "https://www.pexels.com/photo/a-cute-dog-lying-on-the-pillow-14675390/",
+"alt": "A cute brown dog lies comfortably on a pillow indoors, showcasing its adorable eyes and relaxed pose.",
+"requete": "calm dog lying indoors",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 14675390
+},
+"chiens-05": {
+"photographe": "Barnabas Davoti",
+"page": "https://www.pexels.com/photo/a-golden-retriever-dog-sleeping-on-the-floor-13533739/",
+"alt": "A golden retriever dog peacefully sleeping on a wooden floor indoors.",
+"requete": "golden retriever resting",
+"portrait": false,
+"l": 1600,
+"h": 1280,
+"pexels_id": 13533739
+},
+"chiens-06": {
+"photographe": "Barnabas Davoti",
+"page": "https://www.pexels.com/photo/closeup-of-a-golden-retriever-17516942/",
+"alt": "A cute golden retriever lying down on a rock outdoors, looking calm and serene.",
+"requete": "golden retriever resting",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 17516942
+},
+"chiens-07": {
+"photographe": "Goszton",
+"page": "https://www.pexels.com/photo/golden-retriever-therapy-dog-indoors-30141729/",
+"alt": "Golden Retriever therapy dog indoors showing calm demeanor.",
+"requete": "therapy dog",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 30141729
+},
+"chiens-08": {
+"photographe": "david hou",
+"page": "https://www.pexels.com/photo/dog-28134065/",
+"alt": "A senior woman is sitting outdoors with her attentive therapy dog. The dog wears a service vest and blue bandana.",
+"requete": "therapy dog",
+"portrait": false,
+"l": 1600,
+"h": 1257,
+"pexels_id": 28134065
+},
+"chiens-09": {
+"photographe": "Provisionshots LLC",
+"page": "https://www.pexels.com/photo/elderly-woman-sitting-beside-a-dog-10923964/",
+"alt": "Elderly woman embracing her service Labrador Retriever outdoors, showcasing companionship.",
+"requete": "therapy dog",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 10923964
+},
+"chevaux-01": {
+"photographe": "Alexas Fotos",
+"page": "https://www.pexels.com/photo/a-brown-donkey-in-close-up-photography-6958294/",
+"alt": "Detailed close-up of a brown donkey's face beside a wooden fence on a farm.",
+"requete": "donkey portrait",
+"portrait": true,
+"l": 1369,
+"h": 1600,
+"pexels_id": 6958294
+},
+"chevaux-02": {
+"photographe": "Julissa Pires",
+"page": "https://www.pexels.com/photo/headshot-of-a-donkey-in-winter-6574377/",
+"alt": "Close-up of a donkey in snowy countryside, featuring a blue halter in a rural winter scene.",
+"requete": "donkey portrait",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6574377
+},
+"chevaux-03": {
+"photographe": "Barbara Olsen",
+"page": "https://www.pexels.com/photo/close-up-shot-of-a-person-brushing-a-horse-7882325/",
+"alt": "A person grooms a brown horse in a stable using a brush, showcasing care and bonding.",
+"requete": "horse grooming brush",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7882325
+},
+"chevaux-04": {
+"photographe": "Vladimir Srajber",
+"page": "https://www.pexels.com/photo/close-up-of-children-brushing-horse-14223887/",
+"alt": "Close-up of children brushing a horse with colorful grooming tools, showcasing hands-on animal care.",
+"requete": "horse grooming brush",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 14223887
+},
+"chevaux-05": {
+"photographe": "Barbara Olsen",
+"page": "https://www.pexels.com/photo/a-woman-scrubbing-the-horse-7882347/",
+"alt": "A smiling woman grooms a horse outdoors, showcasing equestrian care and bonding.",
+"requete": "horse grooming brush",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7882347
+},
+"chevaux-06": {
+"photographe": "Efrem  Efre",
+"page": "https://www.pexels.com/photo/horse-20772344/",
+"alt": "A detailed close-up photo capturing the natural beauty of a brown horse's eye and mane.",
+"requete": "horse eye close up",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 20772344
+},
+"lieux-01": {
+"photographe": "Jsme  MILA",
+"page": "https://www.pexels.com/photo/senior-sitting-in-a-wheelchair-in-a-nursing-home-16364306/",
+"alt": "A caregiver assists a senior adult in a wheelchair at a nursing home in Prague, Czech Republic.",
+"requete": "nursing home common room",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 16364306
+},
+"lieux-02": {
+"photographe": "Jsme  MILA",
+"page": "https://www.pexels.com/photo/an-elderly-woman-sitting-on-the-bed-by-the-table-and-holding-a-tv-remote-control-18429413/",
+"alt": "Senior woman in nursing home enjoying tea, TV remote in hand, in a cozy room.",
+"requete": "nursing home common room",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 18429413
+},
+"lieux-03": {
+"photographe": "Abdullah Öğük",
+"page": "https://www.pexels.com/photo/sunlit-waiting-room-with-wooden-benches-33797172/",
+"alt": "Warm sunlight filters through windows into a waiting room with wooden benches and tiled floor.",
+"requete": "hospital window light room",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 33797172
+},
+"lieux-04": {
+"photographe": "Onur",
+"page": "https://www.pexels.com/photo/cozy-interior-with-chair-and-plant-by-window-37649842/",
+"alt": "A comfortable seating area with a modern chair, lamp, and lush plant near a sunny window.",
+"requete": "sunlit room armchair",
+"portrait": true,
+"l": 1200,
+"h": 1600,
+"pexels_id": 37649842
+},
+"etab-01": {
+"photographe": "Tima Miroshnichenko",
+"page": "https://www.pexels.com/photo/black-and-white-shot-of-hands-wearing-latex-gloves-holding-the-black-dog-lying-on-a-surface-6234635/",
+"alt": "Close-up of a German Shepherd being examined by a vet in grayscale.",
+"requete": "dog visiting elderly",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6234635
+},
+"etab-02": {
+"photographe": "WRITE ONDANDELIONS",
+"page": "https://www.pexels.com/photo/senior-couple-enjoying-a-peaceful-lakeside-view-34423209/",
+"alt": "A serene moment of a senior couple by a lake, reflecting on life and natural beauty.",
+"requete": "senior woman wheelchair dog",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 34423209
+},
+"etab-03": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/dog-lying-in-a-bed-and-looking-at-the-camera-5993649/",
+"alt": "Adorable black and white dog lying comfortably on a bed with natural light.",
+"requete": "dog with patient bed",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5993649
+},
+"etab-04": {
+"photographe": "Samson Katt",
+"page": "https://www.pexels.com/photo/happy-labrador-retriever-lying-on-bed-with-eyeglasses-and-book-5255255/",
+"alt": "Full body young playful Labrador Retriever with mouth opened lying on comfortable bed with book and eyeglasses in modern bedroom",
+"requete": "dog with patient bed",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5255255
+},
+"gestes-01": {
+"photographe": "Ivan S",
+"page": "https://www.pexels.com/photo/hand-washing-with-soap-in-a-sink-4491156/",
+"alt": "Person washing hands with soap in modern bathroom, emphasizing hygiene and self-care.",
+"requete": "washing hands sink",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 4491156
+},
+"gestes-02": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/person-washing-his-hands-4114733/",
+"alt": "Close-up of hands washing with soap under a faucet for hygiene and safety.",
+"requete": "washing hands sink",
+"portrait": true,
+"l": 1200,
+"h": 1600,
+"pexels_id": 4114733
+},
+"gestes-03": {
+"photographe": "Bethany Ferr",
+"page": "https://www.pexels.com/photo/a-dog-drinking-water-5483413/",
+"alt": "A Dalmatian dog drinks from a stainless steel bowl indoors, showcasing its unique spotted fur.",
+"requete": "dog drinking water bowl",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5483413
+},
+"gestes-04": {
+"photographe": "Yaroslav Shuraev",
+"page": "https://www.pexels.com/photo/a-person-brushing-a-dog-8498547/",
+"alt": "A fluffy white dog being gently brushed on a wooden floor during grooming.",
+"requete": "brushing dog fur",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8498547
+},
+"gestes-05": {
+"photographe": "Memet Öz",
+"page": "https://www.pexels.com/photo/adorable-rabbit-munching-on-carrot-by-fence-36886757/",
+"alt": "Close-up of a rabbit eating a carrot through a wire fence, showcasing wildlife behavior.",
+"requete": "feeding rabbit carrot hand",
+"portrait": true,
+"l": 1201,
+"h": 1600,
+"pexels_id": 36886757
+},
+"gestes-06": {
+"photographe": "juliane Monari",
+"page": "https://www.pexels.com/photo/person-hand-holding-dog-paw-20195994/",
+"alt": "Close-up of a human hand gently holding a dog's paw, symbolizing friendship and bond.",
+"requete": "child hand dog paw",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 20195994
+},
+"gestes-07": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/person-petting-their-dog-on-a-couch-6345420/",
+"alt": "A relaxed Chihuahua being gently petted on a comfortable sofa, creating a warm and cozy scene.",
+"requete": "dog sleeping blanket",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6345420
+},
+"gestes-08": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/white-and-black-short-coated-dog-sleeping-5993381/",
+"alt": "A cute black and white puppy peacefully sleeping on a soft, striped blanket.",
+"requete": "dog sleeping blanket",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5993381
+},
+"gestes-09": {
+"photographe": "Anastasia  Shuraeva",
+"page": "https://www.pexels.com/photo/woman-and-man-hands-together-with-dog-paw-5482144/",
+"alt": "A close-up of human hands and a dog's paw symbolizing friendship and companionship",
+"requete": "child hand dog paw",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5482144
+}
+}

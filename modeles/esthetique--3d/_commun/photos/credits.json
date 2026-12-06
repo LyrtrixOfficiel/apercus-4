@@ -1,0 +1,462 @@
+{
+"visage-01": {
+"photographe": "Kerim Eveyik",
+"page": "https://www.pexels.com/photo/woman-during-beauty-treatment-15866041/",
+"alt": "Woman receiving a soothing facial mask application at a spa, promoting relaxation and skincare.",
+"requete": "facial treatment esthetician dark",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 15866041
+},
+"visage-02": {
+"photographe": "Denys Mikhalevych",
+"page": "https://www.pexels.com/photo/beautician-removing-clay-cosmetic-mask-from-woman-face-12115041/",
+"alt": "A relaxing skincare session with a woman receiving a facial treatment at a spa.",
+"requete": "facial treatment esthetician dark",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 12115041
+},
+"visage-03": {
+"photographe": "Ivan S",
+"page": "https://www.pexels.com/photo/a-person-applying-facial-mask-on-woman-s-face-5659018/",
+"alt": "Woman receiving a rejuvenating facial treatment at a spa, promoting skin care and relaxation.",
+"requete": "facial treatment esthetician dark",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5659018
+},
+"visage-04": {
+"photographe": "olia danilevich",
+"page": "https://www.pexels.com/photo/a-person-having-face-massage-9336034/",
+"alt": "An adult receiving a soothing green clay face mask during a spa therapy session, promoting relaxation and skincare.",
+"requete": "facial mask application spa",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 9336034
+},
+"visage-05": {
+"photographe": "Kerim Eveyik",
+"page": "https://www.pexels.com/photo/woman-with-mask-16100124/",
+"alt": "Close-up of a relaxing facial mud mask application in a spa setting.",
+"requete": "facial mask application spa",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 16100124
+},
+"visage-06": {
+"photographe": "olia danilevich",
+"page": "https://www.pexels.com/photo/a-person-with-facial-cream-while-lying-down-9336028/",
+"alt": "A woman enjoys a calming facial mask treatment in a spa setting, promoting relaxation and skincare.",
+"requete": "facial mask application spa",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 9336028
+},
+"visage-07": {
+"photographe": "olia danilevich",
+"page": "https://www.pexels.com/photo/close-up-shot-of-a-woman-having-a-face-massage-9335964/",
+"alt": "Woman receiving a calming facial massage at a wellness spa.",
+"requete": "face massage beauty salon warm light",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 9335964
+},
+"visage-08": {
+"photographe": "Ivan S",
+"page": "https://www.pexels.com/photo/woman-having-a-head-massage-5659016/",
+"alt": "Woman receiving a therapeutic head massage at a spa, promoting relaxation and wellness.",
+"requete": "face massage beauty salon warm light",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5659016
+},
+"visage-09": {
+"photographe": "Ionela Mat",
+"page": "https://www.pexels.com/photo/relaxing-facial-massage-in-spa-setting-31151817/",
+"alt": "A soothing facial massage session promoting relaxation and skincare in a spa environment.",
+"requete": "face massage beauty salon warm light",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 31151817
+},
+"corps-01": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/a-masseuse-massaging-a-woman-6629610/",
+"alt": "A soothing massage session in a tranquil spa, focusing on relaxation and wellness.",
+"requete": "back massage oil spa dim light",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6629610
+},
+"corps-02": {
+"photographe": "Nothing Ahead",
+"page": "https://www.pexels.com/photo/professional-therapeutic-massage-session-37719629/",
+"alt": "Therapist giving a professional massage to a client lying face-down indoors.",
+"requete": "back massage oil spa dim light",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 37719629
+},
+"corps-03": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/a-person-holding-a-bottle-6628696/",
+"alt": "A serene moment during an aromatherapy massage session focused on relaxation and self-care.",
+"requete": "back massage oil spa dim light",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6628696
+},
+"corps-04": {
+"photographe": "Salim Serdar Balı",
+"page": "https://www.pexels.com/photo/relaxing-spa-massage-with-aromatherapy-oils-36327500/",
+"alt": "A serene spa massage setting with a therapist applying essential oils under low light.",
+"requete": "back massage oil spa dim light",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 36327500
+},
+"corps-05": {
+"photographe": "Nothing Ahead",
+"page": "https://www.pexels.com/photo/relaxing-back-massage-therapy-session-37719647/",
+"alt": "A soothing massage therapy session focused on relaxation and wellness.",
+"requete": "back massage oil spa dim light",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 37719647
+},
+"corps-06": {
+"photographe": "Ekaterina Mitkina",
+"page": "https://www.pexels.com/photo/massage-of-naked-body-10976267/",
+"alt": "Close-up image of a soothing body massage session with exfoliating scrub.",
+"requete": "body scrub spa treatment",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 10976267
+},
+"corps-07": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/woman-washing-back-5241039/",
+"alt": "Close-up of a person's back being scrubbed with a loofah for hygiene.",
+"requete": "body scrub spa treatment",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5241039
+},
+"corps-08": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/woman-having-a-massage-with-massage-stones-6629521/",
+"alt": "A soothing hot stone massage therapy session for relaxation and wellness.",
+"requete": "hot stone massage",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6629521
+},
+"corps-09": {
+"photographe": "Tima Miroshnichenko",
+"page": "https://www.pexels.com/photo/black-stones-in-close-up-photography-6187648/",
+"alt": "Close-up of smooth black stones arranged on a soft textured fabric, perfect for spa and relaxation themes.",
+"requete": "hot stone massage",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6187648
+},
+"epil-01": {
+"photographe": "Andrea Mosti",
+"page": "https://www.pexels.com/photo/applying-cream-with-wooden-stick-18127468/",
+"alt": "Detailed close-up of a hand applying skincare cream with a wooden stick on skin.",
+"requete": "waxing legs beauty salon",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 18127468
+},
+"epil-02": {
+"photographe": "Tima Miroshnichenko",
+"page": "https://www.pexels.com/photo/person-holding-pink-and-white-textile-6763570/",
+"alt": "Close-up of a woman's hand holding a hair removal wax strip. Perfect for beauty and skincare content.",
+"requete": "waxing legs beauty salon",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6763570
+},
+"epil-03": {
+"photographe": "Tima Miroshnichenko",
+"page": "https://www.pexels.com/photo/person-with-white-and-pink-socks-6763116/",
+"alt": "Close-up of a woman using a wax strip for leg hair removal on a sofa.",
+"requete": "waxing legs beauty salon",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6763116
+},
+"epil-04": {
+"photographe": "Andrea Mosti",
+"page": "https://www.pexels.com/photo/hands-of-a-masseur-wrapping-a-leg-18127464/",
+"alt": "A person receiving a relaxing body wrap treatment as part of a spa therapy session.",
+"requete": "waxing legs beauty salon",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 18127464
+},
+"mains-01": {
+"photographe": "Leeloo The First",
+"page": "https://www.pexels.com/photo/nail-stylist-removing-cuticles-4677846/",
+"alt": "Close-up of a manicurist applying nail polish during a professional salon treatment.",
+"requete": "manicure hands close up salon",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 4677846
+},
+"mains-02": {
+"photographe": "Leeloo The First",
+"page": "https://www.pexels.com/photo/a-person-getting-a-nail-polish-4677845/",
+"alt": "Close-up of a manicurist applying nail polish during a professional manicure session.",
+"requete": "manicure hands close up salon",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 4677845
+},
+"mains-03": {
+"photographe": "Leeloo The First",
+"page": "https://www.pexels.com/photo/a-person-getting-a-nail-treatment-4677851/",
+"alt": "Close-up of a manicure procedure with an electric nail file, showcasing precision and care.",
+"requete": "manicure hands close up salon",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 4677851
+},
+"mains-04": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/person-with-red-manicure-on-white-textile-3997388/",
+"alt": "A close-up of a hand with one red painted nail, showcasing a minimalistic manicure style.",
+"requete": "manicure hands close up salon",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 3997388
+},
+"mains-05": {
+"photographe": "Andrea Mosti",
+"page": "https://www.pexels.com/photo/woman-getting-pedicure-done-17056220/",
+"alt": "Detailed view of a pedicure session with pink nail polish applied by a beautician wearing gloves.",
+"requete": "pedicure spa feet treatment",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 17056220
+},
+"mains-06": {
+"photographe": "Andrea Mosti",
+"page": "https://www.pexels.com/photo/close-up-of-woman-getting-her-pedicure-done-17056218/",
+"alt": "Close-up of a pedicure session with rubber gloves, showing tattooed feet and nail filing.",
+"requete": "pedicure spa feet treatment",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 17056218
+},
+"mains-07": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/a-woman-washing-her-feet-5240710/",
+"alt": "Close-up of hands washing feet with loofah, promoting hygiene and wellness.",
+"requete": "pedicure spa feet treatment",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5240710
+},
+"mains-08": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/topless-woman-lying-in-bed-having-a-back-massage-3998003/",
+"alt": "Enjoy a therapeutic back massage session with soothing cream application for ultimate relaxation.",
+"requete": "hand care cream massage",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 3998003
+},
+"mains-09": {
+"photographe": "Tima Miroshnichenko",
+"page": "https://www.pexels.com/photo/person-massaging-the-palm-of-a-hand-6187840/",
+"alt": "A soothing hand massage captured during a calming spa treatment session.",
+"requete": "hand care cream massage",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6187840
+},
+"regard-01": {
+"photographe": "Nataliya Vaitkevich",
+"page": "https://www.pexels.com/photo/a-hand-plucking-the-eyebrow-hair-of-the-client-8558247/",
+"alt": "Close-up of a woman having her eyebrows groomed with a brush and tweezers.",
+"requete": "eyebrow shaping beautician",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8558247
+},
+"regard-02": {
+"photographe": "Antoni Shkraba",
+"page": "https://www.pexels.com/photo/person-plucking-woman-s-eyebrow-5178009/",
+"alt": "A detailed close-up of a woman having her eyebrow shaped with tweezers, highlighting professional beauty care.",
+"requete": "eyebrow shaping beautician",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5178009
+},
+"regard-03": {
+"photographe": "Nataliya Vaitkevich",
+"page": "https://www.pexels.com/photo/a-side-view-of-a-woman-having-a-threading-procedure-8558244/",
+"alt": "Side view of a woman receiving eyebrow threading at a salon.",
+"requete": "eyebrow shaping beautician",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8558244
+},
+"regard-04": {
+"photographe": "George Milton",
+"page": "https://www.pexels.com/photo/young-black-visagiste-applying-eyeshadow-on-eyelids-of-female-customer-6954005/",
+"alt": "Crop young ethnic female makeup artist using brush while applying eyeshadow on eyelid of client with closed eyes in light beauty salon",
+"requete": "makeup artist applying makeup brush",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6954005
+},
+"regard-05": {
+"photographe": "Екатерина Мясоед",
+"page": "https://www.pexels.com/photo/close-up-of-woman-at-beautician-8554941/",
+"alt": "Detailed view of a beautician applying eyelash extensions to a woman's eyes.",
+"requete": "eyelash lift treatment",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8554941
+},
+"regard-06": {
+"photographe": "Maria Camila Castaño",
+"page": "https://www.pexels.com/photo/a-close-up-shot-of-a-person-applying-a-mascara-makeup-7712436/",
+"alt": "Detailed close-up of an eye applying mascara for makeup enhancement.",
+"requete": "eyelash lift treatment",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7712436
+},
+"regard-07": {
+"photographe": "Gabriel Puyén",
+"page": "https://www.pexels.com/photo/photo-of-a-woman-getting-her-eyebrows-plucked-6135624/",
+"alt": "Close-up of a woman receiving an eyebrow tweezing treatment at a spa, enhancing facial beauty care.",
+"requete": "eyebrow shaping beautician",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6135624
+},
+"lieu-01": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/settee-by-the-window-6628520/",
+"alt": "Tranquil massage room setup with natural light from large windows, perfect for relaxation.",
+"requete": "spa treatment room interior",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628520
+},
+"lieu-02": {
+"photographe": "aiseleer",
+"page": "https://www.pexels.com/photo/serene-spa-room-with-towel-and-greenery-36837602/",
+"alt": "Calm spa setting showcasing a neatly folded towel and indoor plant, ideal for relaxation and wellness themes.",
+"requete": "spa treatment room interior",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 36837602
+},
+"lieu-03": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/massage-table-in-the-room-6628473/",
+"alt": "Cozy massage room featuring a comfortable table and natural light. Perfect for relaxation.",
+"requete": "spa treatment room interior",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628473
+},
+"lieu-04": {
+"photographe": "Aan Amrin",
+"page": "https://www.pexels.com/photo/lighted-candles-on-white-candle-holder-1926811/",
+"alt": "Relaxing spa scene featuring flickering candles, soft towels, and fresh flowers.",
+"requete": "spa interior candles stone",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 1926811
+},
+"lieu-05": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/brown-glass-with-white-candle-8903647/",
+"alt": "Stylish brown candle set against a marble backdrop, creating a serene and elegant atmosphere.",
+"requete": "spa interior candles stone",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8903647
+},
+"lieu-06": {
+"photographe": "Tima Miroshnichenko",
+"page": "https://www.pexels.com/photo/white-candle-holder-on-wooden-surface-6186740/",
+"alt": "Serene spa setting with a lit candle, ceramic holder, and plush towels for relaxation.",
+"requete": "spa interior candles stone",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6186740
+},
+"lieu-07": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/round-mirror-on-the-table-6628482/",
+"alt": "A serene arrangement of home spa items by a window, creating a peaceful atmosphere.",
+"requete": "spa interior candles stone",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628482
+},
+"lieu-08": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/candles-in-ceramic-and-glass-jars-6724505/",
+"alt": "A serene aromatherapy arrangement with candles, glass jars, and essential oil on marble.",
+"requete": "spa interior candles stone",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6724505
+}
+}

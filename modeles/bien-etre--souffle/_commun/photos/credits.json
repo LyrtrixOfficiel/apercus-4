@@ -1,0 +1,692 @@
+{
+"mains-01": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/a-person-having-a-body-massage-6628701/",
+"alt": "Hands massaging a person's back for relaxation in a calming indoor setting.",
+"requete": "massage hands back relaxing",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628701
+},
+"mains-02": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/a-close-up-shot-of-a-masseues-massaging-a-person-s-back-6629555/",
+"alt": "Close-up of hands giving a soothing back massage in a calm setting.",
+"requete": "massage hands back relaxing",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6629555
+},
+"mains-03": {
+"photographe": "Anete Lusina",
+"page": "https://www.pexels.com/photo/crop-master-massaging-topless-client-5240643/",
+"alt": "Unrecognizable masseuse kneading muscles on back of anonymous patient lying on table in spa salon on blurred background with bokeh",
+"requete": "massage hands back relaxing",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 5240643
+},
+"mains-04": {
+"photographe": "Nothing Ahead",
+"page": "https://www.pexels.com/photo/professional-therapeutic-massage-session-37719629/",
+"alt": "Therapist giving a professional massage to a client lying face-down indoors.",
+"requete": "massage hands back relaxing",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 37719629
+},
+"mains-05": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/a-woman-having-a-massage-6628596/",
+"alt": "A soothing massage therapy session indoors, promoting relaxation and self-care.",
+"requete": "massage therapist hands shoulders",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628596
+},
+"mains-06": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/a-woman-having-a-massage-6628613/",
+"alt": "Woman receiving a relaxing shoulder massage in a tranquil spa room. Perfect for wellness and relaxation themes.",
+"requete": "massage therapist hands shoulders",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628613
+},
+"mains-07": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/a-tattooed-woman-getting-a-back-massage-6629613/",
+"alt": "A serene spa setting captures a relaxing back massage, enhancing wellness.",
+"requete": "back massage oil spa",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6629613
+},
+"pieds-01": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/a-person-having-a-foot-massage-6628705/",
+"alt": "Experience ultimate relaxation with a soothing foot massage in a calming indoor environment.",
+"requete": "reflexology foot massage",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628705
+},
+"pieds-02": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/a-person-having-a-foot-massage-6628700/",
+"alt": "Hands massaging a foot to provide relaxation and promote wellness indoors.",
+"requete": "reflexology foot massage",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628700
+},
+"pieds-03": {
+"photographe": "Yan Krukau",
+"page": "https://www.pexels.com/photo/a-client-having-a-foot-massage-5793896/",
+"alt": "Relaxing foot massage therapy in a serene spa setting promoting wellness and tranquility.",
+"requete": "reflexology foot massage",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5793896
+},
+"pieds-04": {
+"photographe": "Yan Krukau",
+"page": "https://www.pexels.com/photo/a-person-having-a-foot-massage-5793899/",
+"alt": "Close-up of a massage therapist giving a relaxing foot treatment indoors.",
+"requete": "reflexology foot massage",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5793899
+},
+"pieds-05": {
+"photographe": "Yan Krukau",
+"page": "https://www.pexels.com/photo/a-woman-i-long-sleeves-standing-beside-a-patient-lying-on-the-bed-5793903/",
+"alt": "A calming foot massage in a serene indoor spa environment with natural light.",
+"requete": "reflexology foot massage",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5793903
+},
+"pieds-06": {
+"photographe": "Yan Krukau",
+"page": "https://www.pexels.com/photo/a-massage-therapist-massaging-a-client-s-foot-5793898/",
+"alt": "Close-up of a foot massage session promoting relaxation and wellness.",
+"requete": "foot massage hands",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5793898
+},
+"galets-01": {
+"photographe": "Mohan Nannapaneni",
+"page": "https://www.pexels.com/photo/photo-of-a-stack-of-stones-13231553/",
+"alt": "Serene stone stack by the seaside, evoking tranquility and balance.",
+"requete": "zen stones balance",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 13231553
+},
+"galets-02": {
+"photographe": "Mohan Nannapaneni",
+"page": "https://www.pexels.com/photo/stack-of-gray-and-brown-stones-near-the-ocean-13231557/",
+"alt": "A serene view of balanced stones stacked by a calm waterside, capturing tranquility and harmony.",
+"requete": "zen stones balance",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 13231557
+},
+"galets-03": {
+"photographe": "Mario Spencer",
+"page": "https://www.pexels.com/photo/close-up-of-natural-pebbles-texture-36346266/",
+"alt": "Detailed close-up of natural pebbles showing texture and earthy tones.",
+"requete": "smooth pebbles",
+"portrait": false,
+"l": 1600,
+"h": 1200,
+"pexels_id": 36346266
+},
+"galets-04": {
+"photographe": "Maximilian Summakate",
+"page": "https://www.pexels.com/photo/close-up-shot-of-stack-of-stones-7134897/",
+"alt": "Peaceful stacked stones on a sunny pebble beach, symbolizing balance and tranquility.",
+"requete": "stacked stones beach",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7134897
+},
+"galets-05": {
+"photographe": "Elona Agug",
+"page": "https://www.pexels.com/photo/a-stack-of-rocks-on-the-beach-with-the-ocean-in-the-background-17721476/",
+"alt": "Balanced stones stacked on a sandy beach with a calm ocean backdrop, evoking tranquility and zen.",
+"requete": "stacked stones beach",
+"portrait": false,
+"l": 1600,
+"h": 956,
+"pexels_id": 17721476
+},
+"galets-06": {
+"photographe": "Julissa Pires",
+"page": "https://www.pexels.com/photo/stack-of-gray-stones-on-brown-sand-10112985/",
+"alt": "Stack of stones balancing on a sandy beach with a calm sky backdrop, symbolizing tranquility.",
+"requete": "stacked stones beach",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 10112985
+},
+"galets-07": {
+"photographe": "Milada Vigerova",
+"page": "https://www.pexels.com/photo/photo-of-stacked-pebbles-13032613/",
+"alt": "Artistic rock stacks on a tranquil Sardínia beach, capturing balance and serenity.",
+"requete": "stacked stones beach",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 13032613
+},
+"feuilles-01": {
+"photographe": "Michael Obstoj",
+"page": "https://www.pexels.com/photo/close-up-of-vibrant-green-leaf-with-intricate-veining-37852697/",
+"alt": "Detailed photo showcasing the intricate veining of a vibrant green leaf in natural light.",
+"requete": "green leaf close up light",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 37852697
+},
+"feuilles-02": {
+"photographe": "Shama Siddiquie",
+"page": "https://www.pexels.com/photo/close-up-of-green-mango-leaves-in-natural-light-40987892/",
+"alt": "Vibrant green mango leaves shot against a soft-focus natural background, conveying calm and nature.",
+"requete": "green leaf close up light",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 40987892
+},
+"feuilles-03": {
+"photographe": "Chris F",
+"page": "https://www.pexels.com/photo/close-up-of-green-leaf-with-sunlight-shadows-34034140/",
+"alt": "Abstract close-up of a green leaf with dramatic sunlight shadows creating a natural pattern.",
+"requete": "green leaf close up light",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 34034140
+},
+"feuilles-04": {
+"photographe": "Valentin Ilas",
+"page": "https://www.pexels.com/photo/vibrant-green-monstera-leaf-on-white-background-36881511/",
+"alt": "High-quality image of a Monstera leaf showcasing its vibrant green color and unique split design on a white background.",
+"requete": "monstera leaf",
+"portrait": true,
+"l": 1517,
+"h": 1600,
+"pexels_id": 36881511
+},
+"feuilles-05": {
+"photographe": "İbrahim Doğan",
+"page": "https://www.pexels.com/photo/green-leaves-of-monstera-plant-17867597/",
+"alt": "Captivating close-up of Monstera Deliciosa leaves, showcasing their unique split-leaf design.",
+"requete": "monstera leaf",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 17867597
+},
+"feuilles-06": {
+"photographe": "Yan Krukau",
+"page": "https://www.pexels.com/photo/close-up-shot-of-a-person-holding-herbs-and-spices-5480263/",
+"alt": "Close-up of hands holding a mix of vibrant dried herbs on a wooden surface.",
+"requete": "herbs naturopathy",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5480263
+},
+"feuilles-07": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/top-view-of-assorted-herbs-4750396/",
+"alt": "Top view of a lush, vibrant herb garden featuring basil, mint, rosemary, and more.",
+"requete": "herbs naturopathy",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 4750396
+},
+"eau-01": {
+"photographe": "Justyna Serafin",
+"page": "https://www.pexels.com/photo/wave-on-sea-shore-16837600/",
+"alt": "Vibrant aerial view of turquoise ocean waves crashing onto a sandy shore, showcasing the beauty of nature.",
+"requete": "calm sea waves aerial",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 16837600
+},
+"eau-02": {
+"photographe": "Joost van Os",
+"page": "https://www.pexels.com/photo/serene-ocean-waves-crashing-on-shoreline-31097817/",
+"alt": "Aerial view of gentle ocean waves rolling onto a pristine sandy beach.",
+"requete": "calm sea waves aerial",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 31097817
+},
+"eau-03": {
+"photographe": "Felix Schickel",
+"page": "https://www.pexels.com/photo/aerial-view-of-ocean-waves-in-vietnam-36296427/",
+"alt": "Stunning aerial view capturing the gradient of blue ocean waves along a Vietnamese coastline.",
+"requete": "calm sea waves aerial",
+"portrait": true,
+"l": 1280,
+"h": 1600,
+"pexels_id": 36296427
+},
+"eau-04": {
+"photographe": "Tim Mossholder",
+"page": "https://www.pexels.com/photo/water-foam-on-sea-shore-17229142/",
+"alt": "A close-up shot of foamy ocean waves gently washing onto a sandy beach, creating a serene coastal scene.",
+"requete": "gentle wave beach sand",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 17229142
+},
+"eau-05": {
+"photographe": "Liam Gant",
+"page": "https://www.pexels.com/photo/water-at-beach-on-seashore-26846544/",
+"alt": "A serene beach scene with soft waves gently lapping against the sandy shore.",
+"requete": "gentle wave beach sand",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 26846544
+},
+"eau-06": {
+"photographe": "Leoohigh",
+"page": "https://www.pexels.com/photo/ocean-wave-crashing-on-shore-8862260/",
+"alt": "Serene beach with rolling waves and soft sand, perfect for relaxation and nature themes.",
+"requete": "gentle wave beach sand",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8862260
+},
+"eau-07": {
+"photographe": "alleksana",
+"page": "https://www.pexels.com/photo/brown-sand-on-the-beach-6073595/",
+"alt": "Peaceful beach scene with gentle waves and sandy shore in Portugal, perfect for travel and nature themes.",
+"requete": "gentle wave beach sand",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6073595
+},
+"salle-01": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/settee-by-the-window-6628520/",
+"alt": "Tranquil massage room setup with natural light from large windows, perfect for relaxation.",
+"requete": "massage room calm",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628520
+},
+"salle-02": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/a-woman-lying-on-the-massage-table-6628587/",
+"alt": "A woman enjoys a relaxing massage indoors with calm ambiance and soft lighting.",
+"requete": "massage room calm",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628587
+},
+"salle-03": {
+"photographe": "olia danilevich",
+"page": "https://www.pexels.com/photo/a-masseuse-massaging-a-client-9335972/",
+"alt": "A serene indoor massage session promoting relaxation and well-being.",
+"requete": "massage room calm",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9335972
+},
+"salle-04": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/massage-table-in-the-room-6628473/",
+"alt": "Cozy massage room featuring a comfortable table and natural light. Perfect for relaxation.",
+"requete": "spa treatment room table",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628473
+},
+"salle-05": {
+"photographe": "aiseleer",
+"page": "https://www.pexels.com/photo/cozy-spa-room-interior-design-with-soft-lighting-36837604/",
+"alt": "Warm and inviting spa room interior with soft lighting, green walls, and elegant decor.",
+"requete": "spa treatment room table",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 36837604
+},
+"salle-06": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/a-woman-lying-on-the-massage-table-6628529/",
+"alt": "Woman enjoys a relaxing massage on a massage table in a soothing spa setting.",
+"requete": "spa treatment room table",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628529
+},
+"salle-07": {
+"photographe": "aiseleer",
+"page": "https://www.pexels.com/photo/serene-spa-room-with-towel-and-greenery-36837602/",
+"alt": "Calm spa setting showcasing a neatly folded towel and indoor plant, ideal for relaxation and wellness themes.",
+"requete": "wellness room plants linen",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 36837602
+},
+"respire-01": {
+"photographe": "Alex Nikita",
+"page": "https://www.pexels.com/photo/woman-meditating-overlooking-scenic-countryside-33720978/",
+"alt": "A woman practices meditation while seated on a hill overlooking a lush, green landscape.",
+"requete": "woman breathing relaxing nature from behind",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 33720978
+},
+"respire-02": {
+"photographe": "Cao Quốc Hưng",
+"page": "https://www.pexels.com/photo/woman-relaxing-amidst-lush-forest-scenery-39042695/",
+"alt": "A serene moment of a woman stretching on a bench, surrounded by vibrant forest greenery.",
+"requete": "woman breathing relaxing nature from behind",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 39042695
+},
+"respire-03": {
+"photographe": "Tony Smith",
+"page": "https://www.pexels.com/photo/woman-sitting-on-rock-3480792/",
+"alt": "A person sitting on a rock enjoying the scenic desert view in Joshua Tree, CA.",
+"requete": "woman breathing relaxing nature from behind",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 3480792
+},
+"respire-04": {
+"photographe": "Alejandro Muñoz",
+"page": "https://www.pexels.com/photo/woman-meditating-in-peaceful-green-landscape-41327125/",
+"alt": "Woman sitting on a log, meditating in a beautiful green landscape surrounded by trees and rolling hills.",
+"requete": "woman breathing relaxing nature from behind",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 41327125
+},
+"respire-05": {
+"photographe": "Gülşah Aydoğan",
+"page": "https://www.pexels.com/photo/back-view-of-woman-sitting-on-a-rock-by-a-body-of-water-and-meditating-20367722/",
+"alt": "A woman in red meditates by a tranquil blue lake, reflecting calm and serenity.",
+"requete": "meditation outdoors back view",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 20367722
+},
+"respire-06": {
+"photographe": "Elona Agug",
+"page": "https://www.pexels.com/photo/man-sitting-on-the-dock-near-a-lake-12177394/",
+"alt": "Man meditating on a peaceful dock by a serene lake in a lush landscape under a clear sky.",
+"requete": "meditation outdoors back view",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 12177394
+},
+"respire-07": {
+"photographe": "Piotr Arnoldes",
+"page": "https://www.pexels.com/photo/a-woman-sitting-on-the-bench-7155947/",
+"alt": "A woman sits on a bench in a field, gazing at the distant horizon under a clear sky.",
+"requete": "meditation outdoors back view",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 7155947
+},
+"the-01": {
+"photographe": "Teona Swift",
+"page": "https://www.pexels.com/photo/crop-woman-enjoying-aromatic-tea-on-couch-6874199/",
+"alt": "From above of crop anonymous female in stylish warm sweater relaxing on cozy sofa and drinking cup of aromatic herbal tea",
+"requete": "herbal tea cup hands",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6874199
+},
+"the-02": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/close-up-of-woman-hands-holding-tea-cup-5421506/",
+"alt": "Hands holding a warm cup with spices and orange slices, surrounded by autumn decorations.",
+"requete": "herbal tea cup hands",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5421506
+},
+"the-03": {
+"photographe": "Yan Krukau",
+"page": "https://www.pexels.com/photo/purple-flowers-on-brown-wooden-table-5480238/",
+"alt": "Flat lay of dried herbs and flowers with a stone mortar and pestle on a rustic wooden table.",
+"requete": "herbal tea dried flowers",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5480238
+},
+"the-04": {
+"photographe": "Feyza Daştan",
+"page": "https://www.pexels.com/photo/tea-glass-and-thin-flowers-10584523/",
+"alt": "A glass of herbal tea on a floral plate with dried flowers on a pastel green background.",
+"requete": "herbal tea dried flowers",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 10584523
+},
+"the-05": {
+"photographe": "azra melek",
+"page": "https://www.pexels.com/photo/chamomile-tea-in-glass-cup-on-open-book-40425499/",
+"alt": "Top view of chamomile tea in a transparent cup placed on an open book, highlighting relaxation.",
+"requete": "herbal tea dried flowers",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 40425499
+},
+"the-06": {
+"photographe": "hello aesthe",
+"page": "https://www.pexels.com/photo/overhead-view-of-a-coffee-with-crown-daisies-in-a-vintage-cup-23913799/",
+"alt": "Enjoy a tranquil moment with chamomile tea, daisies, and rustic charm in a cozy setting.",
+"requete": "tea cup linen calm",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 23913799
+},
+"the-07": {
+"photographe": "hello aesthe",
+"page": "https://www.pexels.com/photo/overhead-view-of-a-coffee-with-crown-daisies-in-a-vintage-cup-23913784/",
+"alt": "A rustic cup of herbal tea with daisies on a white bedspread for a cozy morning vibe.",
+"requete": "tea cup linen calm",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 23913784
+},
+"energie-01": {
+"photographe": "Sherin",
+"page": "https://www.pexels.com/photo/a-person-holding-a-crystal-11187413/",
+"alt": "Close-up of hands holding a healing quartz crystal, representing alternative therapy and energy healing.",
+"requete": "reiki hands healing",
+"portrait": true,
+"l": 899,
+"h": 1600,
+"pexels_id": 11187413
+},
+"energie-02": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/hand-holding-crystal-6633842/",
+"alt": "Close-up of a hand holding an amethyst crystal on a textured white blanket for holistic healing.",
+"requete": "reiki hands healing",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6633842
+},
+"energie-03": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/a-therapist-putting-needles-on-a-patient-s-hand-8313217/",
+"alt": "A healing acupuncture session showing careful needle application to the hand for wellness.",
+"requete": "reiki hands healing",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8313217
+},
+"energie-04": {
+"photographe": "Kevin  Malik",
+"page": "https://www.pexels.com/photo/person-holding-mineral-rocks-9032632/",
+"alt": "Woman sitting cross-legged holding various healing crystals on a granite surface.",
+"requete": "hands above body energy healing",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 9032632
+},
+"energie-05": {
+"photographe": "Kevin  Malik",
+"page": "https://www.pexels.com/photo/a-person-holding-a-gemstone-9031622/",
+"alt": "Close-up of hands gently holding a healing gemstone during meditation.",
+"requete": "hands above body energy healing",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 9031622
+},
+"energie-06": {
+"photographe": "Nataliya Vaitkevich",
+"page": "https://www.pexels.com/photo/tibetan-singing-bowl-on-white-fabric-7077856/",
+"alt": "A Tibetan singing bowl on a white fabric surrounded by pink petals and branch, creating a serene atmosphere.",
+"requete": "singing bowl",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7077856
+},
+"energie-07": {
+"photographe": "Cup of  Couple",
+"page": "https://www.pexels.com/photo/a-person-holding-a-mallet-and-a-singing-bowl-6962426/",
+"alt": "Hands holding a Tibetan singing bowl and mallet, evoking serenity.",
+"requete": "singing bowl",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6962426
+},
+"nature-01": {
+"photographe": "Kamil Szerlag",
+"page": "https://www.pexels.com/photo/bright-sunbeams-illuminating-tree-trunks-in-woods-at-sunrise-4413489/",
+"alt": "Low angle scenic view of growing green trees on shabby terrain illuminated by glowing sun rays in morning",
+"requete": "forest light morning",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 4413489
+},
+"nature-02": {
+"photographe": "Tanita Lupa",
+"page": "https://www.pexels.com/photo/serene-sunlit-forest-in-springtime-38450033/",
+"alt": "A tranquil forest landscape with sunlight illuminating lush greenery on a spring morning.",
+"requete": "forest light morning",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 38450033
+},
+"nature-03": {
+"photographe": "Léo Gilmant",
+"page": "https://www.pexels.com/photo/sunset-through-trees-in-maulde-france-37451527/",
+"alt": "Idyllic view of sunset casting shadows through trees in Maulde, Hauts-de-France.",
+"requete": "meadow golden light france",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 37451527
+},
+"nature-04": {
+"photographe": "Mathias Sogorski",
+"page": "https://www.pexels.com/photo/sunrise-over-lavender-fields-in-provence-33322341/",
+"alt": "Beautiful sunrise across lavender fields in Provence, capturing nature's tranquility.",
+"requete": "meadow golden light france",
+"portrait": false,
+"l": 1600,
+"h": 900,
+"pexels_id": 33322341
+},
+"nature-05": {
+"photographe": "syd.trgt",
+"page": "https://www.pexels.com/photo/golden-grass-meadow-in-sunset-light-40701698/",
+"alt": "Sunlit grass meadow glowing at sunset, creating a warm, golden scene.",
+"requete": "meadow golden light france",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 40701698
+},
+"nature-06": {
+"photographe": "Volker Meyer",
+"page": "https://www.pexels.com/photo/a-field-of-lavenders-in-bloom-8669165/",
+"alt": "Vibrant lavender fields at sunset in Krnica, Croatia, showcasing natural beauty and tranquility.",
+"requete": "lavender field",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8669165
+},
+"nature-07": {
+"photographe": "Volker Meyer",
+"page": "https://www.pexels.com/photo/a-field-of-lavenders-in-bloom-8669163/",
+"alt": "Vast lavender fields near Krnica, Croatia, captured at dusk with vibrant purple hues and lush greenery.",
+"requete": "lavender field",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8669163
+}
+}

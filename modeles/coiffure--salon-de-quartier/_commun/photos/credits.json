@@ -1,0 +1,522 @@
+{
+"vitrine-01": {
+"photographe": "Max Vakhtbovych",
+"page": "https://www.pexels.com/photo/brown-leather-couch-on-marble-floor-7750107/",
+"alt": "Stylish modern salon interior featuring brown leather seating, marble flooring, and decorative lighting.",
+"requete": "bright hair salon interior daylight",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 7750107
+},
+"vitrine-02": {
+"photographe": "Max Vakhtbovych",
+"page": "https://www.pexels.com/photo/beauty-salon-interior-design-7750091/",
+"alt": "Spacious and modern beauty salon interior with stylish decor and lighting.",
+"requete": "hair salon large window sunlight",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 7750091
+},
+"vitrine-03": {
+"photographe": "Max Vakhtbovych",
+"page": "https://www.pexels.com/photo/wide-shot-of-a-hair-salon-7750130/",
+"alt": "Stylish salon interior featuring leather seating and artistic hanging lights.",
+"requete": "cozy hair salon interior plants",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 7750130
+},
+"vitrine-04": {
+"photographe": "Max Vakhtbovych",
+"page": "https://www.pexels.com/photo/photo-of-a-black-chair-near-a-mirror-with-a-ring-light-7750122/",
+"alt": "Elegant salon interior featuring a stylish setup with a ring light and mirror.",
+"requete": "cozy hair salon interior plants",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 7750122
+},
+"vitrine-05": {
+"photographe": "Max Vakhtbovych",
+"page": "https://www.pexels.com/photo/photo-of-a-black-chair-and-a-mirror-with-a-ring-light-7750144/",
+"alt": "A stylish salon workstation featuring a ring light mirror and sleek black chair.",
+"requete": "hair salon interior pastel",
+"portrait": true,
+"l": 1131,
+"h": 1600,
+"pexels_id": 7750144
+},
+"vitrine-06": {
+"photographe": "adri ana 🌿",
+"page": "https://www.pexels.com/photo/decorative-plants-by-window-23632363/",
+"alt": "Bright sunlight illuminating indoor tropical plants against large windows.",
+"requete": "hair salon large window sunlight",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 23632363
+},
+"vitrine-07": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/white-table-lamp-on-white-round-side-table-7755144/",
+"alt": "Modern salon waiting area featuring stylish armchairs and a decorative side table with a lamp.",
+"requete": "hair salon interior pastel",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7755144
+},
+"vitrine-08": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/interior-of-a-beauty-salon-7755155/",
+"alt": "Cozy salon interior with armchairs and colorful hanging decorations.",
+"requete": "hair salon interior pastel",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7755155
+},
+"vitrine-09": {
+"photographe": "Antoni Shkraba",
+"page": "https://www.pexels.com/photo/man-at-hairdresser-6599032/",
+"alt": "A hairdresser styles a man's hair in a well-lit salon with a mirror reflection.",
+"requete": "cozy hair salon interior plants",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6599032
+},
+"vitrine-10": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/a-woman-in-white-long-sleeve-shirt-7755210/",
+"alt": "Stylish hair salon interior with a client receiving a haircut from a professional hairstylist.",
+"requete": "bright hair salon interior daylight",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7755210
+},
+"vitrine-11": {
+"photographe": "Alina Skazka",
+"page": "https://www.pexels.com/photo/a-pair-of-scissors-and-a-long-blonde-hair-on-a-pink-background-18614268/",
+"alt": "Close-up of scissors with blonde hair on a pastel pink surface.",
+"requete": "hair salon interior pastel",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 18614268
+},
+"fauteuil-01": {
+"photographe": "Kampus Production",
+"page": "https://www.pexels.com/photo/woman-cutting-the-hair-of-an-elderly-woman-8834071/",
+"alt": "A hairdresser skillfully cuts an elderly woman's hair in a modern salon with mirrors and a comfortable barber chair.",
+"requete": "round mirror salon chair",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 8834071
+},
+"fauteuil-02": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/a-woman-getting-a-hair-spa-7755680/",
+"alt": "Woman enjoying a hair treatment in a well-lit beauty salon, capturing a moment of relaxation and pampering.",
+"requete": "round mirror salon chair",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7755680
+},
+"fauteuil-03": {
+"photographe": "Jonathan Cooper",
+"page": "https://www.pexels.com/photo/a-chair-in-a-barbershop-12685937/",
+"alt": "Classic red barber chair in a retro-style barbershop interior with mirrors.",
+"requete": "vintage barber chair bright",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 12685937
+},
+"details-01": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/stack-of-colored-towels-7755656/",
+"alt": "Neatly rolled towels in vibrant colors arranged on shelves of a blue bookcase creating a striking visual display.",
+"requete": "folded towels hair salon",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7755656
+},
+"details-02": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/hairdresser-tools-on-the-table-7755512/",
+"alt": "A selection of hair styling tools arranged on a pink towel in a salon setting, ready for use.",
+"requete": "folded towels hair salon",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7755512
+},
+"details-03": {
+"photographe": "ROMAN ODINTSOV",
+"page": "https://www.pexels.com/photo/white-towels-on-white-table-7691101/",
+"alt": "Neatly folded clean white towels stacked on a surface, perfect for home or spa use.",
+"requete": "folded towels hair salon",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7691101
+},
+"details-04": {
+"photographe": "Kampus Production",
+"page": "https://www.pexels.com/photo/scissors-and-comb-laid-on-blue-towel-8834030/",
+"alt": "Close-up of hairdressing scissors on a towel in a salon setting, showcasing precision tools.",
+"requete": "folded towels hair salon",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 8834030
+},
+"details-05": {
+"photographe": "Nataliya Vaitkevich",
+"page": "https://www.pexels.com/photo/assorted-cosmetic-products-near-black-bowl-8467957/",
+"alt": "A collection of haircare bottles on a white counter with styling tools.",
+"requete": "hair products bottles shelf salon",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8467957
+},
+"details-06": {
+"photographe": "Element5 Digital",
+"page": "https://www.pexels.com/photo/grey-hair-blower-near-pink-hair-combs-and-scrunchies-973402/",
+"alt": "Flatlay of hairstyling tools including a hairdryer, brush, comb, and scrunchies on white fur.",
+"requete": "hair dryer and brush salon",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 973402
+},
+"cheveux-01": {
+"photographe": "daria",
+"page": "https://www.pexels.com/photo/elegant-long-wavy-hair-in-natural-light-38714663/",
+"alt": "Back view of a woman with long wavy hair cascading down, illuminated by natural light.",
+"requete": "shiny hair back view",
+"portrait": true,
+"l": 1200,
+"h": 1600,
+"pexels_id": 38714663
+},
+"cheveux-02": {
+"photographe": "Fernanda Neitzel",
+"page": "https://www.pexels.com/photo/long-wavy-blonde-hair-against-neutral-background-34606770/",
+"alt": "Model with flowing wavy blonde hair showcasing hairstyle in studio setting.",
+"requete": "shiny hair back view",
+"portrait": true,
+"l": 1200,
+"h": 1600,
+"pexels_id": 34606770
+},
+"cheveux-03": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/woman-with-curly-hair-7440128/",
+"alt": "Back view of long blonde hair being combed into smooth curls with a red comb.",
+"requete": "shiny hair back view",
+"portrait": true,
+"l": 919,
+"h": 1600,
+"pexels_id": 7440128
+},
+"cheveux-04": {
+"photographe": "Engin Akyurt",
+"page": "https://www.pexels.com/photo/photo-of-hairstyle-3065207/",
+"alt": "Close-up of elegant blonde curls showcasing detailed hairstyle design.",
+"requete": "curly hair back view",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 3065207
+},
+"cheveux-05": {
+"photographe": "John Diez",
+"page": "https://www.pexels.com/photo/anonymous-black-man-in-studio-7389001/",
+"alt": "Back view of unrecognizable African American male with black Afro hairstyle in white t shirt standing on pink background in light studio",
+"requete": "curly hair back view",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7389001
+},
+"cheveux-06": {
+"photographe": "Bruno Abdiel",
+"page": "https://www.pexels.com/photo/a-woman-standing-in-a-wheat-field-in-sunlight-14412247/",
+"alt": "A woman with long wavy hair stands in a wheat field at sunset, embracing nature.",
+"requete": "woman long hair back view sunlight",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 14412247
+},
+"coupe-01": {
+"photographe": "Nadezhda Moryak",
+"page": "https://www.pexels.com/photo/a-blonde-haired-woman-having-a-haircut-6502174/",
+"alt": "Blond woman receiving a professional haircut in a modern salon, showcasing precise scissor work.",
+"requete": "hairdresser cutting hair back view",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6502174
+},
+"coupe-02": {
+"photographe": "Kampus Production",
+"page": "https://www.pexels.com/photo/person-cutting-hair-with-scissors-8834072/",
+"alt": "A hairstylist skillfully cutting a woman's hair with scissors and comb indoors.",
+"requete": "hairdresser cutting hair back view",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 8834072
+},
+"coupe-03": {
+"photographe": "Jari Lobo",
+"page": "https://www.pexels.com/photo/close-up-of-person-with-short-hair-getting-a-haircut-15659494/",
+"alt": "Close-up of a stylist cutting dark, wet hair in a salon setting, showcasing the precision and technique of hairstyling.",
+"requete": "hairdresser cutting hair back view",
+"portrait": false,
+"l": 1600,
+"h": 1041,
+"pexels_id": 15659494
+},
+"coupe-04": {
+"photographe": "Kampus Production",
+"page": "https://www.pexels.com/photo/an-elderly-woman-having-her-hair-wash-8834067/",
+"alt": "Close-up of senior woman getting hair washed with foam at salon sink, enjoying the pampering session.",
+"requete": "hair washing salon sink",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 8834067
+},
+"coupe-05": {
+"photographe": "Daniil Kondrashin",
+"page": "https://www.pexels.com/photo/close-up-of-curling-woman-hair-on-round-brush-14615064/",
+"alt": "Detailed view of hairstylist curling hair in salon using a round brush and hairdryer.",
+"requete": "blow dry hair salon brush",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 14615064
+},
+"coupe-06": {
+"photographe": "Beyzanur K.",
+"page": "https://www.pexels.com/photo/close-up-of-red-hair-being-cut-and-styled-28994396/",
+"alt": "Close-up of red hair being trimmed with scissors and comb on green background.",
+"requete": "hairdresser cutting hair back view",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 28994396
+},
+"homme-01": {
+"photographe": "Engin Akyurt",
+"page": "https://www.pexels.com/photo/person-using-hair-razor-on-man-s-hair-3356174/",
+"alt": "Elderly man getting hair trimmed by barber indoors using clipper and comb.",
+"requete": "barber haircut back of head",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 3356174
+},
+"homme-02": {
+"photographe": "Alexander Mass",
+"page": "https://www.pexels.com/photo/barber-trimming-hair-with-clipper-and-comb-33461079/",
+"alt": "Close-up of a barber using clippers and comb to trim a client's hair at a salon.",
+"requete": "barber haircut back of head",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 33461079
+},
+"homme-03": {
+"photographe": "Oleskandra Biliak",
+"page": "https://www.pexels.com/photo/a-hairdresser-cutting-mans-hair-23349899/",
+"alt": "Back view of a man receiving a professional haircut with a comb and clipper.",
+"requete": "barber haircut back of head",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 23349899
+},
+"homme-04": {
+"photographe": "Brian Silva",
+"page": "https://www.pexels.com/photo/close-up-of-haircut-in-a-barber-shop-setting-39559305/",
+"alt": "Barber styling a client's hair with precision in a cozy, modern salon.",
+"requete": "barber haircut back of head",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 39559305
+},
+"homme-05": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/man-in-white-and-black-stripe-shirt-holding-black-pen-3998429/",
+"alt": "A side view of a barber trimming a bearded man's hair in a barber shop.",
+"requete": "barber trimming beard",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 3998429
+},
+"enfant-01": {
+"photographe": "Ron Lach",
+"page": "https://www.pexels.com/photo/girls-in-yellow-dress-with-braided-hair-8205932/",
+"alt": "Two young girls with braided hair enjoy indoor playtime, wearing yellow dresses.",
+"requete": "little girl hair braid back",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8205932
+},
+"enfant-02": {
+"photographe": "Dilara Doğar",
+"page": "https://www.pexels.com/photo/small-girl-with-braids-tied-with-a-yellow-bow-sitting-on-a-blanket-in-the-yard-18511341/",
+"alt": "Young girl with wavy hair and yellow bow sitting on a blanket outdoors.",
+"requete": "little girl hair braid back",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 18511341
+},
+"enfant-03": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/a-person-holding-a-girls-hair-5894873/",
+"alt": "A close-up of a child's braided hair being styled by an adult's hand.",
+"requete": "little girl hair braid back",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5894873
+},
+"enfant-04": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/boy-at-barbershop-7697660/",
+"alt": "Barber showing a phone to a child seated on a barber chair in a well-lit salon.",
+"requete": "child haircut salon",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7697660
+},
+"enfant-05": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/little-boy-sitting-on-black-leather-chair-7697357/",
+"alt": "A young boy receives a haircut in a barber shop with bright natural lighting, showcasing modern grooming.",
+"requete": "child haircut salon",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7697357
+},
+"couleur-01": {
+"photographe": "Casa Rio Beauty Salon",
+"page": "https://www.pexels.com/photo/blonde-wavy-hair-in-dubai-salon-setting-41062003/",
+"alt": "Close-up of wavy blonde hair cascading down. Captured in a Dubai salon.",
+"requete": "balayage hair salon",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 41062003
+},
+"couleur-02": {
+"photographe": "Nataliya Vaitkevich",
+"page": "https://www.pexels.com/photo/black-hair-coloring-supplies-on-white-surface-8468139/",
+"alt": "Black hairdressing tools arranged on a white background, ideal for salon and styling themes.",
+"requete": "hair dye bowl brush",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8468139
+},
+"couleur-03": {
+"photographe": "Nataliya Vaitkevich",
+"page": "https://www.pexels.com/photo/black-comb-on-the-table-8468142/",
+"alt": "Top view of hair coloring tools and hair strands on a white background.",
+"requete": "hair coloring brush foil",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8468142
+},
+"couleur-04": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/a-client-looking-at-a-hair-color-chart-7755511/",
+"alt": "Woman selecting hair color samples in a salon, showcasing shades of brown and blonde.",
+"requete": "hair color swatches",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7755511
+},
+"couleur-05": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/red-and-black-handled-fork-in-stainless-steel-bucket-3993134/",
+"alt": "Vibrant brushes and tools in a metal pot at a salon vividly captured.",
+"requete": "hair coloring brush foil",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 3993134
+},
+"domicile-01": {
+"photographe": "Antoni Shkraba",
+"page": "https://www.pexels.com/photo/woman-doing-hairstyle-for-man-in-retro-interior-6599029/",
+"alt": "A woman is cutting a man's hair in a warm, vintage-inspired indoor setting with plants and wooden furniture.",
+"requete": "haircut at home",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6599029
+},
+"domicile-02": {
+"photographe": "Rene Terp",
+"page": "https://www.pexels.com/photo/cute-child-looking-at-woman-hairstyling-13965214/",
+"alt": "A woman styling her child's hair with a curling iron, creating a warm family bonding moment.",
+"requete": "hairdresser at home",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 13965214
+},
+"domicile-03": {
+"photographe": "Nataliya Vaitkevich",
+"page": "https://www.pexels.com/photo/woman-in-black-and-white-floral-long-sleeve-shirt-holding-black-framed-eyeglasses-8468039/",
+"alt": "Close-up of scissors cutting long hair indoors, highlighting hairstyling process.",
+"requete": "haircut at home",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8468039
+},
+"domicile-04": {
+"photographe": "Nataliya Vaitkevich",
+"page": "https://www.pexels.com/photo/hair-being-cut-with-a-pair-of-scissors-8468163/",
+"alt": "Scissors cutting a lock of brown hair on a white background, symbolizing hair styling or cutting.",
+"requete": "haircut at home",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8468163
+},
+"domicile-05": {
+"photographe": "Alina Skazka",
+"page": "https://www.pexels.com/photo/a-hand-holding-a-pair-of-scissors-and-a-comb-18614264/",
+"alt": "Aesthetic arrangement of hairdressing tools on a pink background for salon style inspiration.",
+"requete": "hairdresser at home",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 18614264
+}
+}

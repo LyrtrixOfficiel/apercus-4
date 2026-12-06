@@ -1,0 +1,732 @@
+{
+"atelier-01": {
+"photographe": "Renee Razumov",
+"page": "https://www.pexels.com/photo/modern-car-repair-shop-interior-with-vehicle-33814736/",
+"alt": "Well-lit garage with a car on a hydraulic lift ready for repair.",
+"requete": "clean bright auto repair shop",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 33814736
+},
+"atelier-02": {
+"photographe": "Renee Razumov",
+"page": "https://www.pexels.com/photo/car-repair-and-maintenance-workshop-interior-33814734/",
+"alt": "Interior of an automotive repair shop with cars undergoing maintenance and servicing.",
+"requete": "clean bright auto repair shop",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 33814734
+},
+"atelier-03": {
+"photographe": "Dextar Studio ™",
+"page": "https://www.pexels.com/photo/mechanic-working-on-luxury-car-in-modern-garage-36281956/",
+"alt": "Mechanic inspecting a luxury car inside a well-equipped garage. Vehicle maintenance setting.",
+"requete": "clean bright auto repair shop",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 36281956
+},
+"atelier-04": {
+"photographe": "Renee Razumov",
+"page": "https://www.pexels.com/photo/spacious-modern-car-wash-interior-with-vehicles-33814686/",
+"alt": "Bright, spacious car wash interior featuring multiple vehicles, showcasing clean and modern automotive environment.",
+"requete": "clean bright auto repair shop",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 33814686
+},
+"atelier-05": {
+"photographe": "Artem Podrez",
+"page": "https://www.pexels.com/photo/white-car-hanging-on-a-car-lift-8986033/",
+"alt": "A white car suspended on a lift in an automotive repair shop, showcasing maintenance work.",
+"requete": "clean bright auto repair shop",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8986033
+},
+"atelier-06": {
+"photographe": "Artem Podrez",
+"page": "https://www.pexels.com/photo/white-car-in-a-garage-for-check-up-8986138/",
+"alt": "A white SUV is elevated on a lift inside an auto repair shop for maintenance.",
+"requete": "clean bright auto repair shop",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8986138
+},
+"atelier-07": {
+"photographe": "Artem Podrez",
+"page": "https://www.pexels.com/photo/a-serviceman-in-blue-coverall-standing-under-a-vehicle-and-fixing-it-8986105/",
+"alt": "Mechanic in blue coverall inspecting car in auto repair shop. Professional vehicle maintenance in progress.",
+"requete": "modern car service center interior",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8986105
+},
+"atelier-08": {
+"photographe": "Artem Podrez",
+"page": "https://www.pexels.com/photo/man-holding-a-car-hood-8985928/",
+"alt": "Mechanic checking under hood in auto repair shop for car maintenance.",
+"requete": "modern car service center interior",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8985928
+},
+"atelier-09": {
+"photographe": "Renee Razumov",
+"page": "https://www.pexels.com/photo/modern-car-repair-garage-interior-view-33814732/",
+"alt": "Interior view of a modern car repair garage with vehicle on lift and equipment.",
+"requete": "car workshop bright interior",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 33814732
+},
+"pont-01": {
+"photographe": "Artem Podrez",
+"page": "https://www.pexels.com/photo/man-in-blue-coverall-inspecting-a-white-car-8986145/",
+"alt": "Mechanic inspecting a lifted SUV in a modern auto repair garage.",
+"requete": "car on lift garage",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8986145
+},
+"pont-02": {
+"photographe": "Usman AbdulrasheedGambo",
+"page": "https://www.pexels.com/photo/mechanic-inspecting-car-undercarriage-in-workshop-40300577/",
+"alt": "Mechanic works under a car in a professional automotive garage.",
+"requete": "mechanic under car lift",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 40300577
+},
+"pont-03": {
+"photographe": "Artem Podrez",
+"page": "https://www.pexels.com/photo/a-man-in-blue-suit-checking-a-car-8986148/",
+"alt": "Mechanic inspecting a raised car in an auto workshop for maintenance and repair services.",
+"requete": "mechanic under car lift",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8986148
+},
+"pont-04": {
+"photographe": "Artem Podrez",
+"page": "https://www.pexels.com/photo/white-car-for-maintenance-check-up-8986130/",
+"alt": "A car is elevated on a lift in a modern automotive repair shop, showcasing tools and equipment.",
+"requete": "car lifted in service station",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8986130
+},
+"capot-01": {
+"photographe": "Ron Lach",
+"page": "https://www.pexels.com/photo/man-in-white-and-black-stripe-dress-shirt-sitting-on-car-9518255/",
+"alt": "A father instructs his teenage son on how to change a car tire outdoors.",
+"requete": "car mechanic talking with client",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9518255
+},
+"capot-02": {
+"photographe": "Sergey  Meshkov",
+"page": "https://www.pexels.com/photo/open-hood-of-a-car-8478228/",
+"alt": "Mechanic inspecting car engine bay and battery during routine maintenance.",
+"requete": "mechanic and customer open hood",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8478228
+},
+"capot-03": {
+"photographe": "Sergey  Meshkov",
+"page": "https://www.pexels.com/photo/man-in-black-crew-neck-t-shirt-fixing-a-car-8478259/",
+"alt": "Auto mechanic performs engine maintenance on a car. Focus on hands and engine components.",
+"requete": "car mechanic talking with client",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8478259
+},
+"capot-04": {
+"photographe": "Gustavo Fring",
+"page": "https://www.pexels.com/photo/a-man-looking-under-the-hood-of-a-car-4895417/",
+"alt": "Man and woman examining car engine in dealership service area, focused on vehicle maintenance and functionality.",
+"requete": "mechanic explaining to customer car",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 4895417
+},
+"capot-05": {
+"photographe": "Gustavo Fring",
+"page": "https://www.pexels.com/photo/man-checking-the-engine-of-a-car-4895415/",
+"alt": "A man in a blue shirt examines a car's engine in a modern vehicle showroom.",
+"requete": "mechanic explaining to customer car",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 4895415
+},
+"capot-06": {
+"photographe": "Gustavo Fring",
+"page": "https://www.pexels.com/photo/man-in-long-sleeves-looking-at-the-engine-bay-4895402/",
+"alt": "Young man examines car engine in a modern showroom, wearing a blue shirt.",
+"requete": "mechanic explaining to customer car",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 4895402
+},
+"cles-01": {
+"photographe": "Thirdman",
+"page": "https://www.pexels.com/photo/a-person-handing-out-a-key-8482859/",
+"alt": "Close-up of hands exchanging car keys, symbolizing a business transaction.",
+"requete": "car keys handed over",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8482859
+},
+"cles-02": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/person-handling-keys-in-office-10375958/",
+"alt": "Business interaction with a yellow key passing between professionals in an office setting.",
+"requete": "mechanic giving car keys to customer",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 10375958
+},
+"cles-03": {
+"photographe": "Antoni Shkraba",
+"page": "https://www.pexels.com/photo/photo-of-a-woman-getting-a-car-key-7144201/",
+"alt": "A woman in a car receives keys from a salesperson, symbolizing a new vehicle purchase.",
+"requete": "car keys handed over",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7144201
+},
+"cles-04": {
+"photographe": "Pavel Danilyuk",
+"page": "https://www.pexels.com/photo/person-handing-the-key-of-the-with-silver-pendant-7937691/",
+"alt": "Close-up of a real estate agent handing over a house key to a client inside a new home.",
+"requete": "car keys handed over",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 7937691
+},
+"depart-01": {
+"photographe": "Adrián Alves",
+"page": "https://www.pexels.com/photo/a-car-travelling-on-a-road-14400049/",
+"alt": "A car travels on a solitary rural road surrounded by greenery at sunset.",
+"requete": "car driving countryside road",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 14400049
+},
+"depart-02": {
+"photographe": "Sadettin Dogan",
+"page": "https://www.pexels.com/photo/road-on-hill-in-forest-in-countryside-19350526/",
+"alt": "A peaceful drive through the lush Swiss countryside on a winding road, surrounded by green hills and forests.",
+"requete": "car driving countryside road",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 19350526
+},
+"depart-03": {
+"photographe": "BREAKS OUT",
+"page": "https://www.pexels.com/photo/scenic-countryside-road-with-red-car-at-sunset-30891585/",
+"alt": "A vibrant red car travels along a peaceful countryside road surrounded by lush greenery under a dramatic sky.",
+"requete": "car driving countryside road",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 30891585
+},
+"depart-04": {
+"photographe": "Luke Miller",
+"page": "https://www.pexels.com/photo/car-on-rainy-countryside-road-in-autumn-29052827/",
+"alt": "A vehicle navigates a winding wet road amidst fall foliage, exuding a serene and adventurous mood.",
+"requete": "car driving countryside road",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 29052827
+},
+"depart-05": {
+"photographe": "João Emanuel",
+"page": "https://www.pexels.com/photo/vintage-car-in-ivy-covered-garage-37703762/",
+"alt": "A classic car parked in an ivy-covered garage with a cobblestone driveway, exuding a retro charm.",
+"requete": "car leaving garage",
+"portrait": true,
+"l": 1200,
+"h": 1600,
+"pexels_id": 37703762
+},
+"depart-06": {
+"photographe": "Hkn clk",
+"page": "https://www.pexels.com/photo/rustic-road-adventure-with-off-road-vehicle-40252768/",
+"alt": "Vintage 4x4 driving on a serene countryside road with lush greenery.",
+"requete": "car driving countryside road",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 40252768
+},
+"vidange-01": {
+"photographe": "Sergey  Meshkov",
+"page": "https://www.pexels.com/photo/mechanic-fixing-a-car-8478233/",
+"alt": "Close-up of a mechanic working on a car engine in a workshop setting.",
+"requete": "oil change car",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8478233
+},
+"vidange-02": {
+"photographe": "Jose Ricardo Barraza Morachis",
+"page": "https://www.pexels.com/photo/a-man-checking-the-white-car-4116169/",
+"alt": "Two mechanics inspecting a white car on a lift inside a garage workshop.",
+"requete": "oil change car",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 4116169
+},
+"vidange-03": {
+"photographe": "Erik Mclean",
+"page": "https://www.pexels.com/photo/routine-car-maintenance-check-with-dipstick-41253518/",
+"alt": "A person checks the oil level of a car engine using a dipstick in a garage setup.",
+"requete": "oil change car",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 41253518
+},
+"vidange-04": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/a-person-holding-a-glass-bottle-5737246/",
+"alt": "A focused image showing olive oil being poured from a bottle into a pan during cooking.",
+"requete": "engine oil pouring",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5737246
+},
+"vidange-05": {
+"photographe": "Gustavo Fring",
+"page": "https://www.pexels.com/photo/person-holding-a-yellow-dipstick-4895412/",
+"alt": "Hand checking oil dipstick in a car engine bay for maintenance and diagnostics.",
+"requete": "engine oil pouring",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 4895412
+},
+"vidange-06": {
+"photographe": "Erik Mclean",
+"page": "https://www.pexels.com/photo/car-maintenance-checking-engine-oil-level-in-garage-41253526/",
+"alt": "Mechanic checking engine oil level with dipstick for routine car maintenance in a garage.",
+"requete": "engine oil pouring",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 41253526
+},
+"freins-01": {
+"photographe": "Tuesday Temptation",
+"page": "https://www.pexels.com/photo/red-brake-caliper-of-a-automobile-833320/",
+"alt": "Detailed photo of a red automotive brake caliper and disc brake in focus.",
+"requete": "brake disc caliper car",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 833320
+},
+"freins-02": {
+"photographe": "Sandeep Singh",
+"page": "https://www.pexels.com/photo/car-without-wheel-8651900/",
+"alt": "Close-up of a rusty car brake system highlighting repair needs and  maintenance.",
+"requete": "brake pads replacement",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8651900
+},
+"pneus-01": {
+"photographe": "Artem Podrez",
+"page": "https://www.pexels.com/photo/a-person-in-blue-jumpsuit-holding-the-car-tire-8986175/",
+"alt": "A mechanic tightens bolts on a car wheel in a professional garage setting.",
+"requete": "tire change mechanic",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8986175
+},
+"pneus-02": {
+"photographe": "Erik Mclean",
+"page": "https://www.pexels.com/photo/mechanic-adjusting-wheel-with-socket-wrench-41253544/",
+"alt": "Close-up of a mechanic changing a tire using a socket wrench, wearing gloves for safety.",
+"requete": "tire change mechanic",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 41253544
+},
+"pneus-03": {
+"photographe": "Erik Mclean",
+"page": "https://www.pexels.com/photo/man-tightening-lug-nuts-on-car-tire-41253565/",
+"alt": "Person performing DIY tire change on vehicle in driveway, tightening lug nuts for winter prep.",
+"requete": "tire change mechanic",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 41253565
+},
+"pneus-04": {
+"photographe": "Erik Mclean",
+"page": "https://www.pexels.com/photo/man-changing-car-tire-in-driveway-41253561/",
+"alt": "Close-up of a man changing a car tire in a driveway using a wrench.",
+"requete": "tire change mechanic",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 41253561
+},
+"pneus-05": {
+"photographe": "Mattia Linari",
+"page": "https://www.pexels.com/photo/mechanic-working-on-car-tire-in-workshop-31097241/",
+"alt": "Mechanic adjusting car tire on lift in an indoor workshop setting.",
+"requete": "tire fitting machine",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 31097241
+},
+"diagnostic-01": {
+"photographe": "Jose Ricardo Barraza Morachis",
+"page": "https://www.pexels.com/photo/close-up-of-mechanic-with-tablet-4116198/",
+"alt": "A mechanic uses a diagnostic tablet inside a car for vehicle analysis.",
+"requete": "car diagnostic tablet",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 4116198
+},
+"diagnostic-02": {
+"photographe": "Jose Ricardo Barraza Morachis",
+"page": "https://www.pexels.com/photo/black-and-orange-power-tool-4116191/",
+"alt": "Close-up of car diagnostics tool on engine in a garage setting.",
+"requete": "car diagnostic tablet",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 4116191
+},
+"diagnostic-03": {
+"photographe": "Daniel Andraski",
+"page": "https://www.pexels.com/photo/close-up-of-mechanic-working-on-car-13065689/",
+"alt": "Close-up view of a mechanic diagnosing a Volkswagen engine with specialized equipment.",
+"requete": "car diagnostic tablet",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 13065689
+},
+"diagnostic-04": {
+"photographe": "Abdulvahap Demir",
+"page": "https://www.pexels.com/photo/close-up-on-cars-dashboard-12456842/",
+"alt": "Detailed view of a car dashboard featuring tachometer, odometer, and various indicators.",
+"requete": "obd scanner car",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 12456842
+},
+"diagnostic-05": {
+"photographe": "Abdulvahap Demir",
+"page": "https://www.pexels.com/photo/car-dashboard-meter-12443295/",
+"alt": "Detailed image of a car RPM gauge, showcasing vehicle control elements.",
+"requete": "obd scanner car",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 12443295
+},
+"diagnostic-06": {
+"photographe": "Sergey  Meshkov",
+"page": "https://www.pexels.com/photo/man-in-black-crew-neck-t-shirt-fixing-a-car-8478235/",
+"alt": "Mechanic working on a car engine with hood open, showcasing automotive repair skills.",
+"requete": "mechanic laptop car diagnostics",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8478235
+},
+"clim-01": {
+"photographe": "Asm Arif",
+"page": "https://www.pexels.com/photo/close-up-of-air-conditioning-in-car-7540410/",
+"alt": "Detailed view of a car air vent system, showcasing interior design and texture.",
+"requete": "car air conditioning service",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7540410
+},
+"clim-02": {
+"photographe": "Abdulvahap Demir",
+"page": "https://www.pexels.com/photo/air-conditioning-switch-in-car-10985560/",
+"alt": "Vertical close-up shot of a car air conditioning control dial, highlighting the dashboard interface.",
+"requete": "car air conditioning service",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 10985560
+},
+"clim-03": {
+"photographe": "UMA media",
+"page": "https://www.pexels.com/photo/person-adjusting-car-climate-control-settings-30684554/",
+"alt": "Close-up of a person adjusting a car's air conditioning system inside a vehicle cabin.",
+"requete": "car air conditioning service",
+"portrait": false,
+"l": 1600,
+"h": 1204,
+"pexels_id": 30684554
+},
+"clim-04": {
+"photographe": "Diana ✨",
+"page": "https://www.pexels.com/photo/interior-of-modern-car-with-air-vent-and-srs-airbag-28905698/",
+"alt": "Close-up of a car interior featuring an air vent and SRS airbag text on the dashboard.",
+"requete": "car air conditioning service",
+"portrait": false,
+"l": 1600,
+"h": 1065,
+"pexels_id": 28905698
+},
+"batterie-01": {
+"photographe": "Sergey  Meshkov",
+"page": "https://www.pexels.com/photo/person-fixing-a-car-8478206/",
+"alt": "Mechanic performing maintenance on a car engine outdoors during the day.",
+"requete": "car battery check",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8478206
+},
+"batterie-02": {
+"photographe": "Sergey  Meshkov",
+"page": "https://www.pexels.com/photo/man-repairing-a-car-8478216/",
+"alt": "Mechanic in overalls fixing a car engine, focusing on maintenance and repair outdoors.",
+"requete": "jump start car battery",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8478216
+},
+"batterie-03": {
+"photographe": "Ayyeee Ayyeee",
+"page": "https://www.pexels.com/photo/close-up-of-car-battery-in-engine-bay-37177070/",
+"alt": "Detailed view of an orange car battery inside a vehicle's engine bay, highlighting its features.",
+"requete": "car battery check",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 37177070
+},
+"tableau-01": {
+"photographe": "Erik Mclean",
+"page": "https://www.pexels.com/photo/speedometer-and-screen-in-car-16195433/",
+"alt": "Detailed view of a car dashboard featuring speedometer and digital display showing 0 km/h.",
+"requete": "car dashboard instrument cluster",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 16195433
+},
+"tableau-02": {
+"photographe": "Mike Bird",
+"page": "https://www.pexels.com/photo/a-close-up-shot-of-a-speedometer-7290409/",
+"alt": "Close-up view of a car speedometer showing speed in MPH and odometer reading 10343 miles.",
+"requete": "car dashboard instrument cluster",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7290409
+},
+"moteur-01": {
+"photographe": "Sergey  Meshkov",
+"page": "https://www.pexels.com/photo/man-in-black-crew-neck-t-shirt-fixing-a-car-8478234/",
+"alt": "A mechanic in blue overalls works on a car engine outdoors, showcasing vehicle maintenance skills.",
+"requete": "mechanic working on engine",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8478234
+},
+"moteur-02": {
+"photographe": "Sergey  Meshkov",
+"page": "https://www.pexels.com/photo/person-holding-car-wiper-8478201/",
+"alt": "Close-up of hands working on car engine. Detailed view of automotive repair.",
+"requete": "clean car engine bay",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8478201
+},
+"moteur-03": {
+"photographe": "Anna Shvets",
+"page": "https://www.pexels.com/photo/person-in-black-jacket-working-on-the-engine-of-the-car-4315575/",
+"alt": "Close-up of a mechanic's hands working on a car engine, showcasing repair work.",
+"requete": "mechanic hands engine",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 4315575
+},
+"devis-01": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/person-holding-a-pen-9064799/",
+"alt": "A person writes on a document using a clipboard indoors.",
+"requete": "mechanic clipboard checklist",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9064799
+},
+"devis-02": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/person-holding-a-black-pen-writing-on-a-white-paper-5756660/",
+"alt": "A person in blue shirt writes with a pen on a clipboard indoors, showcasing focus and productivity.",
+"requete": "mechanic clipboard checklist",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5756660
+},
+"devis-03": {
+"photographe": "Thirdman",
+"page": "https://www.pexels.com/photo/a-contract-on-a-clipboard-8470801/",
+"alt": "Person holding a filled contract on a clipboard with a pen against a white background.",
+"requete": "car service checklist clipboard",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8470801
+},
+"geometrie-01": {
+"photographe": "Engin Akyurt",
+"page": "https://www.pexels.com/photo/car-wheel-on-pavement-18383583/",
+"alt": "Detailed view of a car tire on urban pavement, showcasing tread and wheel design.",
+"requete": "wheel alignment machine",
+"portrait": false,
+"l": 1600,
+"h": 1200,
+"pexels_id": 18383583
+},
+"geometrie-02": {
+"photographe": "Pedro H.  Novais",
+"page": "https://www.pexels.com/photo/close-up-of-car-wheel-and-tire-in-garage-38901700/",
+"alt": "Detailed view of a car wheel and tire, showcasing the rim design in a garage.",
+"requete": "wheel alignment machine",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 38901700
+},
+"carrosserie-01": {
+"photographe": "Erik Mclean",
+"page": "https://www.pexels.com/photo/hvlp-spray-gun-and-tools-in-workshop-41253508/",
+"alt": "Close-up of an HVLP spray gun and assorted tools organized on a pegboard in a workshop.",
+"requete": "car body repair",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 41253508
+},
+"carrosserie-02": {
+"photographe": "Dextar Studio ™",
+"page": "https://www.pexels.com/photo/close-up-of-man-painting-car-details-14615263/",
+"alt": "Close-up of car parts being spray-painted in an automotive workshop.",
+"requete": "car body repair",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 14615263
+},
+"carrosserie-03": {
+"photographe": "Melih Can",
+"page": "https://www.pexels.com/photo/auto-body-repair-in-garage-with-tools-35149611/",
+"alt": "Close-up of vehicle dent repair in a garage using specialized tools under bright lighting.",
+"requete": "car body repair",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 35149611
+},
+"carrosserie-04": {
+"photographe": "Melih Can",
+"page": "https://www.pexels.com/photo/auto-detailing-with-power-polisher-in-workshop-35149468/",
+"alt": "Close-up of a man using a power polisher on a car in a workshop setting for auto detailing.",
+"requete": "car body repair",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 35149468
+},
+"parebrise-01": {
+"photographe": "Sergey  Meshkov",
+"page": "https://www.pexels.com/photo/person-wiping-windshield-using-yellow-towel-8478224/",
+"alt": "A mechanic wipes the windshield of a car, focusing on engine and windshield maintenance.",
+"requete": "windshield replacement",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8478224
+},
+"parebrise-02": {
+"photographe": "Nati",
+"page": "https://www.pexels.com/photo/autumnal-leaves-on-a-windshield-of-a-car-19214220/",
+"alt": "Close-up of autumn leaves on a car windshield with wipers.",
+"requete": "windshield replacement",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 19214220
+},
+"parebrise-03": {
+"photographe": "Atlantic Ambience",
+"page": "https://www.pexels.com/photo/a-fallen-leaves-on-the-car-13865547/",
+"alt": "Close-up of wet car windshield with fall leaves, creating a moody autumn scene.",
+"requete": "windshield replacement",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 13865547
+},
+"parebrise-04": {
+"photographe": "Tima Miroshnichenko",
+"page": "https://www.pexels.com/photo/a-close-up-shot-of-a-wet-windshield-6872159/",
+"alt": "Detailed focus on a car windshield with raindrops, highlighting texture and refraction.",
+"requete": "windshield replacement",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6872159
+}
+}

@@ -1,0 +1,932 @@
+{
+"matiere-01": {
+"photographe": "Engin Akyurt",
+"page": "https://www.pexels.com/photo/close-up-of-weathered-wooden-texture-37098388/",
+"alt": "Detailed macro of aged, weathered wooden texture with intricate grain patterns.",
+"requete": "wood grain texture close up",
+"portrait": false,
+"l": 1600,
+"h": 1200,
+"pexels_id": 37098388
+},
+"matiere-02": {
+"photographe": "Alfo Medeiros",
+"page": "https://www.pexels.com/photo/abstract-wood-texture-with-curved-grain-pattern-29539571/",
+"alt": "Abstract close-up of wood texture with curved grain, perfect for backgrounds.",
+"requete": "wood grain texture close up",
+"portrait": false,
+"l": 1600,
+"h": 1065,
+"pexels_id": 29539571
+},
+"matiere-03": {
+"photographe": "Emirhan  Çelik",
+"page": "https://www.pexels.com/photo/rustic-window-with-climbing-plant-and-yellow-flowers-31875536/",
+"alt": "Aged wall with a barred window surrounded by lush green foliage and vibrant yellow flowers.",
+"requete": "stone wall texture old house",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 31875536
+},
+"matiere-04": {
+"photographe": "Jan van der Wolf",
+"page": "https://www.pexels.com/photo/textured-white-wall-surface-background-33991011/",
+"alt": "Detailed close-up of a textured white plaster wall showcasing its intricate surface patterns.",
+"requete": "lime plaster wall texture",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 33991011
+},
+"matiere-05": {
+"photographe": "Nati",
+"page": "https://www.pexels.com/photo/detailed-textured-cracked-wall-surface-36251228/",
+"alt": "Close-up of a weathered and cracked wall with texture and detail.",
+"requete": "lime plaster wall texture",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 36251228
+},
+"matiere-06": {
+"photographe": "Qing Luo",
+"page": "https://www.pexels.com/photo/close-up-of-wooden-floor-with-shadow-pattern-29618523/",
+"alt": "Detailed view of wooden floor planks with a dramatic shadow, showing natural texture.",
+"requete": "oak floor boards sunlight",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 29618523
+},
+"matiere-07": {
+"photographe": "Askara Svarga",
+"page": "https://www.pexels.com/photo/wooden-background-with-old-wood-texture-28101612/",
+"alt": "Close-up of rustic wooden planks showing natural grains and knots, perfect for backgrounds.",
+"requete": "oak floor boards sunlight",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 28101612
+},
+"matiere-08": {
+"photographe": "Engin Akyurt",
+"page": "https://www.pexels.com/photo/brown-wooden-floor-5378408/",
+"alt": "Detailed close-up view of aged, rustic wooden planks showing natural texture and grain.",
+"requete": "oak floor boards sunlight",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5378408
+},
+"matiere-09": {
+"photographe": "Antoni Shkraba",
+"page": "https://www.pexels.com/photo/close-up-photo-of-gray-cloth-6843273/",
+"alt": "A detailed close-up of crumpled linen fabric showcasing its intricate texture and soft material.",
+"requete": "linen fabric texture natural",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6843273
+},
+"matiere-10": {
+"photographe": "Arturo A",
+"page": "https://www.pexels.com/photo/a-shadow-of-a-person-on-a-tiled-floor-15378469/",
+"alt": "Artistic play of light on a terracotta tile floor in a minimalist indoor setting.",
+"requete": "terracotta floor tiles old",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 15378469
+},
+"lumiere-01": {
+"photographe": "Elle Hughes",
+"page": "https://www.pexels.com/photo/white-wall-with-sunlight-and-shadow-5764081/",
+"alt": "Full frame background of concrete white wall with shadows and rays of sun",
+"requete": "sunlight shadow on white wall",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5764081
+},
+"lumiere-02": {
+"photographe": "Tito Zzzz",
+"page": "https://www.pexels.com/photo/shadow-of-a-window-on-a-wall-19498795/",
+"alt": "A black and white image showcasing a minimalist shadow of a window on a wall.",
+"requete": "sunlight shadow on white wall",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 19498795
+},
+"lumiere-03": {
+"photographe": "Anna Shvets",
+"page": "https://www.pexels.com/photo/cube-stool-in-white-studio-in-sunlight-4971990/",
+"alt": "Simple white cube stool placed against wall in light studio on sunny day",
+"requete": "sunlight shadow on white wall",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 4971990
+},
+"lumiere-04": {
+"photographe": "Faruk Tokluoğlu",
+"page": "https://www.pexels.com/photo/tall-windows-and-wooden-floor-of-old-tenement-12036098/",
+"alt": "A dimly lit empty room with wooden floors and large windows casting soft light.",
+"requete": "window light empty room",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 12036098
+},
+"lumiere-05": {
+"photographe": "Burak Bahadır  Büyükkılınç",
+"page": "https://www.pexels.com/photo/bright-sunlight-streaming-through-tall-window-33974423/",
+"alt": "Sunlight casts geometric patterns through a tall window in a dimly lit room.",
+"requete": "window light empty room",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 33974423
+},
+"lumiere-06": {
+"photographe": "Fernanda W. Corso",
+"page": "https://www.pexels.com/photo/shadow-patterns-on-floor-in-turim-italy-32031483/",
+"alt": "Intriguing shadow patterns cast by a window grille on a floor in Turim, Italy.",
+"requete": "light through window on floor",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 32031483
+},
+"lumiere-07": {
+"photographe": "Mikhail Nilov",
+"page": "https://www.pexels.com/photo/photo-of-a-chair-near-a-houseplant-in-a-room-7682244/",
+"alt": "Modern minimalist room with chair, indoor plant, and dramatic window shadows.",
+"requete": "light through window on floor",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7682244
+},
+"lumiere-08": {
+"photographe": "Alejandro Guerrero",
+"page": "https://www.pexels.com/photo/a-black-metal-framed-glass-window-4444414/",
+"alt": "Sunlit interior room with arched windows in Guadalajara, Mexico, casting intricate shadows.",
+"requete": "light through window on floor",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 4444414
+},
+"lumiere-09": {
+"photographe": "Luk Sauvage",
+"page": "https://www.pexels.com/photo/cozy-minimalist-interior-with-natural-light-36962663/",
+"alt": "Two armchairs and a table in a serene, sunlit minimalist room with two large windows.",
+"requete": "light through window on floor",
+"portrait": true,
+"l": 1200,
+"h": 1600,
+"pexels_id": 36962663
+},
+"lumiere-10": {
+"photographe": "zeynepshoots",
+"page": "https://www.pexels.com/photo/sunlit-window-casting-shadows-on-wall-34684072/",
+"alt": "Sunlit window casting intricate geometric shadows on an interior wall.",
+"requete": "shadow of window frame on wall",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 34684072
+},
+"lumiere-11": {
+"photographe": "Letícia Alvares",
+"page": "https://www.pexels.com/photo/sunlight-casting-shadows-on-interior-wall-37323048/",
+"alt": "Soft sunlight casts geometric shadows on an interior wall beside a window.",
+"requete": "shadow of window frame on wall",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 37323048
+},
+"outil-01": {
+"photographe": "Steppe Walker",
+"page": "https://www.pexels.com/photo/close-up-of-a-compass-on-wooden-surface-outdoors-37270880/",
+"alt": "A compass resting on a wooden table in an outdoor forest setting, symbolizing navigation and exploration.",
+"requete": "compass on table",
+"portrait": false,
+"l": 1600,
+"h": 1039,
+"pexels_id": 37270880
+},
+"outil-02": {
+"photographe": "Steppe Walker",
+"page": "https://www.pexels.com/photo/vintage-compass-on-rustic-wooden-surface-37270795/",
+"alt": "Close-up of a vintage compass on a rustic wooden surface, illustrating exploration and navigation themes.",
+"requete": "compass on table",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 37270795
+},
+"outil-03": {
+"photographe": "Ron Lach",
+"page": "https://www.pexels.com/photo/person-making-architectural-drawing-with-divider-9617881/",
+"alt": "Close-up of an architect's hand using a compass on a blueprint, showcasing detailed architectural work in progress.",
+"requete": "compass on table",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 9617881
+},
+"outil-04": {
+"photographe": "Jahra Tasfia Reza",
+"page": "https://www.pexels.com/photo/vintage-wooden-table-with-measuring-tape-39081597/",
+"alt": "Close-up of a vintage wooden table with a rolled measuring tape, bathed in warm light.",
+"requete": "measuring tape wood",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 39081597
+},
+"outil-05": {
+"photographe": "Anete Lusina",
+"page": "https://www.pexels.com/photo/pen-with-ruler-and-eyeglasses-placed-on-house-plan-4792480/",
+"alt": "From above of ruler with pencil and glasses placed on paper sheet of house plan for construction",
+"requete": "architect drawing plan pencil",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 4792480
+},
+"outil-06": {
+"photographe": "Thirdman",
+"page": "https://www.pexels.com/photo/a-person-holding-a-yellow-leveling-tool-against-the-wall-8470042/",
+"alt": "A close-up of a hand using a yellow level tool against a white wall to ensure vertical alignment.",
+"requete": "spirit level tool",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8470042
+},
+"outil-07": {
+"photographe": "SHVETS production",
+"page": "https://www.pexels.com/photo/person-holding-a-floor-plan-9052461/",
+"alt": "Hands on a detailed architectural floor plan paper, showcasing home design layout.",
+"requete": "hand drawing floor plan",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9052461
+},
+"outil-08": {
+"photographe": "SHVETS production",
+"page": "https://www.pexels.com/photo/close-up-photo-of-person-drawing-lines-on-paper-with-ruler-and-pen-9052535/",
+"alt": "Hands sketching architectural plans with precision using ruler and pen on paper.",
+"requete": "hand drawing floor plan",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9052535
+},
+"outil-09": {
+"photographe": "Anete Lusina",
+"page": "https://www.pexels.com/photo/architecture-plan-on-wooden-surface-4792483/",
+"alt": "Architecture scheme of floor on paper placed on wooden surface near pen and ruler in room during renovation work in building",
+"requete": "hand drawing floor plan",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 4792483
+},
+"outil-10": {
+"photographe": "Tima Miroshnichenko",
+"page": "https://www.pexels.com/photo/black-magnifying-glass-beside-yellow-pencil-6615076/",
+"alt": "A magnifying glass and pencil on a hand-drawn architectural sketch pad, suggesting scrutiny and planning.",
+"requete": "hand drawing floor plan",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6615076
+},
+"outil-11": {
+"photographe": "Thirdman",
+"page": "https://www.pexels.com/photo/finger-pointing-the-floor-plan-8470847/",
+"alt": "A detailed examination of construction blueprints under dramatic lighting.",
+"requete": "hand drawing floor plan",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8470847
+},
+"outil-12": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/crop-faceless-person-doing-notes-during-work-at-office-4195411/",
+"alt": "From above of crop anonymous male manager writing in notepad with stylish pen while working at table using laptop",
+"requete": "notebook pen on wooden table",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 4195411
+},
+"outil-13": {
+"photographe": "Pixabay",
+"page": "https://www.pexels.com/photo/coffee-on-saucer-beside-the-notebook-414551/",
+"alt": "A calming scene of a latte with art in a blue cup beside a notebook and pen on a wooden table.",
+"requete": "notebook pen on wooden table",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 414551
+},
+"outil-14": {
+"photographe": "Letícia Alvares",
+"page": "https://www.pexels.com/photo/open-notebook-on-wooden-table-for-writing-inspiration-37323042/",
+"alt": "An open notebook and pen on a wooden table, perfect for creativity and journaling.",
+"requete": "notebook pen on wooden table",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 37323042
+},
+"piece-01": {
+"photographe": "Max Vakhtbovych",
+"page": "https://www.pexels.com/photo/black-and-white-table-lamp-on-brown-wooden-table-beside-bed-7749046/",
+"alt": "Inviting minimalist bedroom interior with a cozy atmosphere, featuring a soft bed and elegant side lamp.",
+"requete": "minimal bedroom interior",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7749046
+},
+"piece-02": {
+"photographe": "Cup of  Couple",
+"page": "https://www.pexels.com/photo/ceramic-vase-on-brown-wooden-table-beside-the-bed-6962851/",
+"alt": "A minimalist Japandi style bedroom with neutral tones and simple decor.",
+"requete": "minimal bedroom interior",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6962851
+},
+"piece-03": {
+"photographe": "SANDRA REI",
+"page": "https://www.pexels.com/photo/a-white-bed-in-the-bedroom-6817183/",
+"alt": "Minimalist bedroom with pastel accents and modern decor elements.",
+"requete": "minimal bedroom interior",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6817183
+},
+"piece-04": {
+"photographe": "Brunxs",
+"page": "https://www.pexels.com/photo/bright-minimalist-bedroom-with-natural-light-31086264/",
+"alt": "Simple and elegant minimalist bedroom with natural light from a window.",
+"requete": "minimal bedroom interior",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 31086264
+},
+"piece-05": {
+"photographe": "Max Vakhtbovych",
+"page": "https://www.pexels.com/photo/kids-bedroom-interior-design-8089165/",
+"alt": "Bright and cozy children's bedroom featuring twin beds and minimalist decor.",
+"requete": "children bedroom interior simple",
+"portrait": false,
+"l": 1600,
+"h": 1082,
+"pexels_id": 8089165
+},
+"piece-06": {
+"photographe": "Max Vakhtbovych",
+"page": "https://www.pexels.com/photo/modern-bedroom-with-bunk-bed-7031873/",
+"alt": "Bunk bed with bear toy placed near shelves with flowerpots in modern bedroom with bright sunlight and wardrobe with door",
+"requete": "children bedroom interior simple",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 7031873
+},
+"piece-07": {
+"photographe": "Curtis Adams",
+"page": "https://www.pexels.com/photo/cozy-children-s-room-with-loft-bed-and-bookshelf-36777939/",
+"alt": "Bright children's room with a loft bed, playful decor, and filled bookshelf for a fun retreat.",
+"requete": "children bedroom interior simple",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 36777939
+},
+"piece-08": {
+"photographe": "Nadin Sh",
+"page": "https://www.pexels.com/photo/cozy-brick-walled-living-room-with-large-window-33537442/",
+"alt": "Sunlit room with brick walls, sofa, and desk by large window, showcasing a peaceful setting.",
+"requete": "living room interior natural light",
+"portrait": true,
+"l": 1201,
+"h": 1600,
+"pexels_id": 33537442
+},
+"piece-09": {
+"photographe": "Stanislav Kondratiev",
+"page": "https://www.pexels.com/photo/interior-of-a-living-room-7836571/",
+"alt": "Bright and modern living room featuring monstera plants and cozy decor.",
+"requete": "living room interior natural light",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7836571
+},
+"piece-10": {
+"photographe": "Beyza Kılıçdere",
+"page": "https://www.pexels.com/photo/modern-minimalist-living-room-interior-design-28905874/",
+"alt": "A cozy and elegant living room with a white sofa, houseplant, and light curtains.",
+"requete": "living room interior natural light",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 28905874
+},
+"piece-11": {
+"photographe": "Beyza Kılıçdere",
+"page": "https://www.pexels.com/photo/elegant-modern-living-room-with-natural-light-29012624/",
+"alt": "A modern living room with plush seating and tall windows letting in natural light.",
+"requete": "living room interior natural light",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 29012624
+},
+"piece-12": {
+"photographe": "Faruk Tokluoğlu",
+"page": "https://www.pexels.com/photo/photo-of-floor-to-ceiling-window-8123129/",
+"alt": "Dimly lit rustic hallway featuring a large floor to ceiling window with an open door.",
+"requete": "hallway entrance old house",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8123129
+},
+"piece-13": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/a-room-with-white-wooden-door-5743149/",
+"alt": "A rustic interior with a white wooden door slightly ajar revealing a vintage sink inside.",
+"requete": "hallway entrance old house",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5743149
+},
+"piece-14": {
+"photographe": "Faruk Tokluoğlu",
+"page": "https://www.pexels.com/photo/hallway-of-a-apartment-8123019/",
+"alt": "A dimly lit hallway in an apartment with wooden doors and a rustic feel.",
+"requete": "hallway entrance old house",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8123019
+},
+"piece-15": {
+"photographe": "Max Vakhtbovych",
+"page": "https://www.pexels.com/photo/corridor-at-entrance-of-modern-apartment-7019012/",
+"alt": "Interior of empty hallway with white doors and black wardrobe under luminous lamp on ceiling",
+"requete": "hallway entrance old house",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 7019012
+},
+"piece-16": {
+"photographe": "Arturo A",
+"page": "https://www.pexels.com/photo/empty-stairs-and-windows-below-18531529/",
+"alt": "High angle view of a vintage staircase with wooden handrail in Mérida, Venezuela.",
+"requete": "staircase wooden old house",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 18531529
+},
+"piece-17": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/brown-wooden-spiral-staircase-with-brown-wooden-railings-7520752/",
+"alt": "A classic wooden spiral staircase showcases intricate craftsmanship indoors.",
+"requete": "staircase wooden old house",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7520752
+},
+"piece-18": {
+"photographe": "Clay Elliot",
+"page": "https://www.pexels.com/photo/a-beautiful-kitchen-area-at-home-5524068/",
+"alt": "Bright and spacious kitchen with white cabinetry and sleek appliances.",
+"requete": "kitchen old farmhouse",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5524068
+},
+"piece-19": {
+"photographe": "Olena Bohovyk",
+"page": "https://www.pexels.com/photo/a-room-with-wooden-shelves-and-bags-hanging-from-them-28052360/",
+"alt": "A rustic kitchen interior featuring hanging burlap sacks and wooden shelves with dried corn.",
+"requete": "kitchen old farmhouse",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 28052360
+},
+"maison-01": {
+"photographe": "Majkel Berger",
+"page": "https://www.pexels.com/photo/historic-abandoned-french-house-in-rural-france-33099394/",
+"alt": "Black and white photo of an abandoned old French house in rural France, evoking historical charm.",
+"requete": "old stone house france",
+"portrait": false,
+"l": 1600,
+"h": 1076,
+"pexels_id": 33099394
+},
+"maison-02": {
+"photographe": "Bas Linders",
+"page": "https://www.pexels.com/photo/charming-stone-house-in-nouvelle-aquitaine-33453260/",
+"alt": "A picturesque rustic stone house in Nouvelle-Aquitaine, France showcasing classic French architecture.",
+"requete": "old stone house france",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 33453260
+},
+"maison-03": {
+"photographe": "Majkel Berger",
+"page": "https://www.pexels.com/photo/charming-french-country-house-in-indre-31130501/",
+"alt": "Picturesque stone house with rustic charm in Indre, France.",
+"requete": "old stone house france",
+"portrait": false,
+"l": 1600,
+"h": 1075,
+"pexels_id": 31130501
+},
+"maison-04": {
+"photographe": "Majkel Berger",
+"page": "https://www.pexels.com/photo/charming-countryside-cottage-in-rural-france-30145964/",
+"alt": "Picturesque rustic cottage with red shutters and ivy-covered walls in rural France.",
+"requete": "old stone house france",
+"portrait": false,
+"l": 1600,
+"h": 1060,
+"pexels_id": 30145964
+},
+"maison-05": {
+"photographe": "Alisa Skripina",
+"page": "https://www.pexels.com/photo/charming-french-village-street-in-autumn-35518182/",
+"alt": "Quaint street in a French village with stone houses under overcast skies, capturing serene rural life.",
+"requete": "old stone house france",
+"portrait": true,
+"l": 1200,
+"h": 1600,
+"pexels_id": 35518182
+},
+"maison-06": {
+"photographe": "Jan van der Wolf",
+"page": "https://www.pexels.com/photo/facade-of-house-14786096/",
+"alt": "A quaint facade featuring symmetrical windows and hydrangeas, capturing rustic charm.",
+"requete": "old stone house france",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 14786096
+},
+"maison-07": {
+"photographe": "Francesco Ungaro",
+"page": "https://www.pexels.com/photo/major-home-renovation-15798781/",
+"alt": "A partially renovated room with exposed brick walls and construction materials on site.",
+"requete": "house renovation interior",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 15798781
+},
+"maison-08": {
+"photographe": "Josh (PleaseLinkToOurWebsite)",
+"page": "https://www.pexels.com/photo/bright-empty-room-with-large-windows-in-akron-home-41329536/",
+"alt": "Spacious empty room with hardwood floors and large windows in an Akron, Ohio home.",
+"requete": "house renovation interior",
+"portrait": false,
+"l": 1600,
+"h": 1066,
+"pexels_id": 41329536
+},
+"maison-09": {
+"photographe": "Anastasia  Shuraeva",
+"page": "https://www.pexels.com/photo/backview-of-couple-sitting-together-with-their-pet-dog-5481511/",
+"alt": "A couple with their dog resting in a partially renovated room, planning the renovation.",
+"requete": "house renovation interior",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5481511
+},
+"maison-10": {
+"photographe": "Ryan  Stephens",
+"page": "https://www.pexels.com/photo/residential-home-construction-in-texas-33405084/",
+"alt": "Interior view of a residential home under construction in The Colony, Texas.",
+"requete": "house under construction wood frame",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 33405084
+},
+"maison-11": {
+"photographe": "Robert So",
+"page": "https://www.pexels.com/photo/abandoned-house-renovation-under-construction-33954649/",
+"alt": "Image of an old house under renovation with new wooden frame structure.",
+"requete": "house under construction wood frame",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 33954649
+},
+"maison-12": {
+"photographe": "Ryan  Stephens",
+"page": "https://www.pexels.com/photo/wooden-house-framing-under-construction-in-texas-33404353/",
+"alt": "Wooden house framing under construction in Fort Worth, TX during a cloudy day.",
+"requete": "house under construction wood frame",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 33404353
+},
+"maison-13": {
+"photographe": "Onur Burak Akın",
+"page": "https://www.pexels.com/photo/wooden-chairs-and-table-by-vintage-stone-house-wall-19145512/",
+"alt": "Charming stone house facade with wooden furniture, exuding a vintage rustic charm.",
+"requete": "village house facade",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 19145512
+},
+"maison-14": {
+"photographe": "Doğan Alpaslan  Demir",
+"page": "https://www.pexels.com/photo/charming-blue-shutters-on-stone-house-in-foca-38113482/",
+"alt": "Rustic stone house with vibrant blue shutters under a clear sky in Foça, Türkiye.",
+"requete": "village house facade",
+"portrait": false,
+"l": 1600,
+"h": 1163,
+"pexels_id": 38113482
+},
+"terrain-01": {
+"photographe": "Francesco Ungaro",
+"page": "https://www.pexels.com/photo/aerial-shot-of-agricultural-field-9046498/",
+"alt": "Aerial shot of a vast agricultural field showcasing green crops against a brown earth backdrop.",
+"requete": "land plot countryside field",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9046498
+},
+"terrain-02": {
+"photographe": "Vietnam  Hidden Light",
+"page": "https://www.pexels.com/photo/aerial-view-of-rice-terraces-in-ha-giang-vietnam-31135975/",
+"alt": "An aerial shot showcasing the intricate rice terraces in Hà Giang, Vietnam.",
+"requete": "land plot countryside field",
+"portrait": false,
+"l": 1600,
+"h": 1200,
+"pexels_id": 31135975
+},
+"terrain-03": {
+"photographe": "Sergej  *****",
+"page": "https://www.pexels.com/photo/wide-view-of-autumn-countryside-landscape-34753145/",
+"alt": "A serene autumn countryside scene with a dirt path and fields under a bright blue sky.",
+"requete": "land plot countryside field",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 34753145
+},
+"terrain-04": {
+"photographe": "Ollie Craig",
+"page": "https://www.pexels.com/photo/aerial-footage-of-people-on-a-backyard-8076030/",
+"alt": "Drone shot of backyard gathering in England, showcasing garden and people.",
+"requete": "garden aerial view house",
+"portrait": false,
+"l": 1600,
+"h": 1200,
+"pexels_id": 8076030
+},
+"terrain-05": {
+"photographe": "Karolina",
+"page": "https://www.pexels.com/photo/serene-hilly-landscape-with-trees-at-daytime-28382907/",
+"alt": "A peaceful countryside view showcasing rolling hills with trees during daytime.",
+"requete": "trees hill countryside",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 28382907
+},
+"terrain-06": {
+"photographe": "Ron Lach",
+"page": "https://www.pexels.com/photo/empty-grass-hill-10211887/",
+"alt": "Peaceful summer landscape with lush green meadow, gentle hills, and surrounding trees under a blue sky.",
+"requete": "trees hill countryside",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 10211887
+},
+"terrain-07": {
+"photographe": "Mehmet Yavuz",
+"page": "https://www.pexels.com/photo/fields-on-hillside-in-countryside-22483580/",
+"alt": "Gently sloping farmland with two solitary trees against a vibrant blue sky and scattered clouds.",
+"requete": "trees hill countryside",
+"portrait": true,
+"l": 1064,
+"h": 1600,
+"pexels_id": 22483580
+},
+"terrain-08": {
+"photographe": "Vitor Diniz",
+"page": "https://www.pexels.com/photo/lush-landscape-in-pernambuco-brazil-38214280/",
+"alt": "Scenic view of verdant rolling hills and trees in Pernambuco's countryside in Brazil.",
+"requete": "trees hill countryside",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 38214280
+},
+"terrain-09": {
+"photographe": "Cody King",
+"page": "https://www.pexels.com/photo/clouds-over-a-grassy-lakeshore-20709022/",
+"alt": "Serene view of a lush lakeshore path under a dramatic cloudy sky, reflecting nature's calm beauty.",
+"requete": "stream in meadow",
+"portrait": true,
+"l": 1143,
+"h": 1600,
+"pexels_id": 20709022
+},
+"terrain-10": {
+"photographe": "Davide Comunian",
+"page": "https://www.pexels.com/photo/idyllic-brook-in-green-countryside-setting-33406283/",
+"alt": "Serene brook flowing through lush green countryside landscape on a tranquil day.",
+"requete": "stream in meadow",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 33406283
+},
+"terrain-11": {
+"photographe": "Tim Mossholder",
+"page": "https://www.pexels.com/photo/grayscale-photo-of-trees-on-the-field-11292939/",
+"alt": "A stunning almond orchard in Arvin, California, showcasing beautiful blossom-laden trees.",
+"requete": "orchard trees",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 11292939
+},
+"terrain-12": {
+"photographe": "Morlaiim",
+"page": "https://www.pexels.com/photo/lush-orchard-with-blooming-trees-in-spring-37837537/",
+"alt": "Serene orchard scene featuring rows of blooming fruit trees during spring.",
+"requete": "orchard trees",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 37837537
+},
+"pro-01": {
+"photographe": "Ayyeee Ayyeee",
+"page": "https://www.pexels.com/photo/cozy-modern-cafe-interior-with-rustic-charm-35159869/",
+"alt": "Quiet modern café interior with rustic decor, showcasing festive wreath and warm lighting.",
+"requete": "small shop interior empty",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 35159869
+},
+"pro-02": {
+"photographe": "Amar  Preciado",
+"page": "https://www.pexels.com/photo/empty-cafe-interior-14110982/",
+"alt": "A stylish and minimalistic café interior featuring a wooden counter, black stools, and hanging lamps.",
+"requete": "small shop interior empty",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 14110982
+},
+"pro-03": {
+"photographe": "Hikmet",
+"page": "https://www.pexels.com/photo/a-green-plant-in-the-middle-of-a-wooden-table-14654951/",
+"alt": "A minimalist workspace featuring a wooden table, potted plant, and a white chair by the window.",
+"requete": "small office interior wood",
+"portrait": true,
+"l": 901,
+"h": 1600,
+"pexels_id": 14654951
+},
+"pro-04": {
+"photographe": "Gülşah Aydoğan",
+"page": "https://www.pexels.com/photo/table-and-chair-by-wall-and-window-18447740/",
+"alt": "Simple wooden chair and round table in a minimalist setting.",
+"requete": "small office interior wood",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 18447740
+},
+"pro-05": {
+"photographe": "Leticia  Curvelo",
+"page": "https://www.pexels.com/photo/cozy-minimalist-home-office-with-wooden-desk-28668434/",
+"alt": "A minimalist home office featuring a wooden desk, chair, and wall art, creating a cozy atmosphere.",
+"requete": "small office interior wood",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 28668434
+},
+"pro-06": {
+"photographe": "Volker Morr",
+"page": "https://www.pexels.com/photo/vintage-office-with-antique-desk-and-equipment-33351133/",
+"alt": "A cozy vintage office featuring a wooden desk with antique equipment and large window.",
+"requete": "small office interior wood",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 33351133
+},
+"pro-07": {
+"photographe": "Max Vakhtbovych",
+"page": "https://www.pexels.com/photo/modern-office-interior-with-table-7511748/",
+"alt": "Wooden table with green plants placed in light conference room with empty shelves and motivational inscription on wall in office building",
+"requete": "small office interior wood",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 7511748
+},
+"pro-08": {
+"photographe": "Andrea Piacquadio",
+"page": "https://www.pexels.com/photo/bearded-male-worker-using-tablet-while-standing-near-window-in-workshop-3823190/",
+"alt": "Adult bearded mechanic in casual wear standing near window in workshop and browsing digital tablet",
+"requete": "workshop interior light",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 3823190
+},
+"pro-09": {
+"photographe": "Max Vakhtbovych",
+"page": "https://www.pexels.com/photo/photo-of-the-sofa-7546594/",
+"alt": "Bright apartment interior featuring a modern sofa and large window.",
+"requete": "practice room interior calm",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 7546594
+},
+"ecoute-01": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/crop-anonymous-employer-making-notes-during-work-on-laptop-4195500/",
+"alt": "From above of crop unrecognizable man writing out information in spiral notebook while working on business plan on laptop",
+"requete": "hands writing notes table",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 4195500
+},
+"ecoute-02": {
+"photographe": "Kampus Production",
+"page": "https://www.pexels.com/photo/close-up-photo-of-person-writing-on-a-paper-7490482/",
+"alt": "Person writing on paper with a cup of tea on a wooden table, creating a cozy work atmosphere.",
+"requete": "hands writing notes table",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 7490482
+},
+"ecoute-03": {
+"photographe": "Barbara Olsen",
+"page": "https://www.pexels.com/photo/person-writing-on-a-sticky-note-7870035/",
+"alt": "Person writing in a journal, focusing on hand holding pen with notepad on a wooden table.",
+"requete": "hands writing notes table",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7870035
+},
+"ecoute-04": {
+"photographe": "Esra Afşar",
+"page": "https://www.pexels.com/photo/a-close-up-shot-of-a-person-writing-on-a-notebook-14411108/",
+"alt": "Detailed shot of hands taking notes with a pen in a notebook at a stylish table setting.",
+"requete": "hands writing notes table",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 14411108
+}
+}

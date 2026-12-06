@@ -1,0 +1,932 @@
+{
+"rappel-01": {
+"photographe": "Hrushik Perumalla",
+"page": "https://www.pexels.com/photo/golden-retriever-enjoying-a-walk-in-the-park-32003918/",
+"alt": "Active Golden Retriever running happily in a sunny park with green grass.",
+"requete": "happy dog running park",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 32003918
+},
+"rappel-02": {
+"photographe": "Brixiv",
+"page": "https://www.pexels.com/photo/dog-running-with-ball-18714453/",
+"alt": "Joyful dog running across the field with a ball, vibrant outdoor action scene.",
+"requete": "happy dog running park",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 18714453
+},
+"rappel-03": {
+"photographe": "Matheus Bertelli",
+"page": "https://www.pexels.com/photo/happy-dog-running-7163703/",
+"alt": "Joyful dog running in a sunny outdoor setting, showcasing happiness and energy.",
+"requete": "dog running towards camera grass",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7163703
+},
+"rappel-04": {
+"photographe": "Michal Petráš",
+"page": "https://www.pexels.com/photo/active-border-collie-running-in-snowy-field-36331017/",
+"alt": "Energetic Border Collie joyfully dashing through a sunlit snowy landscape, showcasing its playful nature.",
+"requete": "dog running field sunlight",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 36331017
+},
+"rappel-05": {
+"photographe": "Abril Ulfe",
+"page": "https://www.pexels.com/photo/happy-dog-running-in-a-sunny-park-33713075/",
+"alt": "Playful dog runs on green grass in a sunny park, full of energy and joy.",
+"requete": "dog sprinting meadow",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 33713075
+},
+"rappel-06": {
+"photographe": "K",
+"page": "https://www.pexels.com/photo/white-dog-on-grass-19201717/",
+"alt": "A happy golden retriever enjoying a walk in a sunny rural setting in autumn.",
+"requete": "dog running towards camera grass",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 19201717
+},
+"rappel-07": {
+"photographe": "Michal Petráš",
+"page": "https://www.pexels.com/photo/playful-border-collie-running-outdoors-in-slovakia-32355795/",
+"alt": "A happy Border Collie joyfully running on a grassy field in Poprad, Slovakia.",
+"requete": "dog running towards camera grass",
+"portrait": true,
+"l": 1065,
+"h": 1600,
+"pexels_id": 32355795
+},
+"rappel-08": {
+"photographe": "Magda Ehlers",
+"page": "https://www.pexels.com/photo/energetic-dog-playing-in-a-green-field-36700404/",
+"alt": "Border Collie leaping in a field with a frisbee, early morning scene.",
+"requete": "dog running field sunlight",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 36700404
+},
+"rappel-09": {
+"photographe": "Michal Petráš",
+"page": "https://www.pexels.com/photo/energetic-border-collie-running-outdoors-33302403/",
+"alt": "Joyful Border Collie dog running on green grass, full of energy and happiness.",
+"requete": "dog sprinting meadow",
+"portrait": true,
+"l": 1065,
+"h": 1600,
+"pexels_id": 33302403
+},
+"rappel-10": {
+"photographe": "Elina Volkova",
+"page": "https://www.pexels.com/photo/border-collie-running-in-springtime-park-32054567/",
+"alt": "A joyful Border Collie running through a lush spring park with vibrant yellow flowers.",
+"requete": "dog running field sunlight",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 32054567
+},
+"rappel-11": {
+"photographe": "K",
+"page": "https://www.pexels.com/photo/dogs-playing-outside-in-sunlight-19201710/",
+"alt": "A joyful golden retriever playing outside in the sun, captured in a playful and vibrant scene.",
+"requete": "dog running field sunlight",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 19201710
+},
+"rappel-12": {
+"photographe": "Leonardo Merlo",
+"page": "https://www.pexels.com/photo/happy-pitbull-playing-fetch-with-tennis-ball-31841783/",
+"alt": "A lively pitbull running on grass holding a tennis ball under warm sunlight.",
+"requete": "dog running field sunlight",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 31841783
+},
+"regard-01": {
+"photographe": "Moisés  Fonseca",
+"page": "https://www.pexels.com/photo/adorable-dog-on-a-walk-in-ciudad-de-mexico-33834379/",
+"alt": "A cute dog with a leash looks up joyfully during a sunny day walk in Ciudad de México.",
+"requete": "dog looking up at owner",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 33834379
+},
+"regard-02": {
+"photographe": "Ion Ceban  @ionelceban",
+"page": "https://www.pexels.com/photo/photo-of-woman-touching-a-dog-2638485/",
+"alt": "A woman interacts with a Dalmatian dog on an autumn pathway by a lake.",
+"requete": "dog looking at woman",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 2638485
+},
+"regard-03": {
+"photographe": "Yaroslav Shuraev",
+"page": "https://www.pexels.com/photo/a-woman-holding-a-white-dog-in-the-forest-8968163/",
+"alt": "A woman kneels beside a white dog in a serene forest, capturing a moment of companionship.",
+"requete": "dog looking at woman",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8968163
+},
+"regard-04": {
+"photographe": "Jordan Heinz",
+"page": "https://www.pexels.com/photo/man-enjoying-time-with-cairn-terrier-in-park-38212603/",
+"alt": "Happy man lying on grass with his Cairn Terrier dog in a sunny park.",
+"requete": "dog owner bond park",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 38212603
+},
+"regard-05": {
+"photographe": "Kimy Moto",
+"page": "https://www.pexels.com/photo/woman-walking-dog-in-sunny-outdoor-setting-36665262/",
+"alt": "Young woman with sunglasses walking her dog on a sunny day outdoors.",
+"requete": "dog owner bond park",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 36665262
+},
+"regard-06": {
+"photographe": "Valeria Boltneva",
+"page": "https://www.pexels.com/photo/close-up-of-a-dog-on-the-leash-14107896/",
+"alt": "Adorable Italian Greyhound on leash sitting amidst vibrant autumn leaves outdoors.",
+"requete": "dog eye contact owner outdoors",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 14107896
+},
+"regard-07": {
+"photographe": "FurtherMore Studio",
+"page": "https://www.pexels.com/photo/funny-jack-russel-terrier-19934700/",
+"alt": "Close-up image of a Jack Russell Terrier dog looking surprised outdoors with a leash.",
+"requete": "dog eye contact owner outdoors",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 19934700
+},
+"regard-08": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/black-short-coat-large-dog-standing-beside-man-in-black-and-white-striped-long-sleeve-shirt-5705552/",
+"alt": "A woman in casual clothing trains her Weimaraner dog outside in an autumn park.",
+"requete": "dog looking at woman",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5705552
+},
+"friandise-01": {
+"photographe": "Liudmyla Shalimova",
+"page": "https://www.pexels.com/photo/close-up-photo-of-person-feeding-a-dog-14140089/",
+"alt": "Close-up of a woman giving a treat to a dog outdoors on a sunny day.",
+"requete": "hand giving dog treat",
+"portrait": false,
+"l": 1600,
+"h": 1064,
+"pexels_id": 14140089
+},
+"friandise-02": {
+"photographe": "Denis Liendo ✅",
+"page": "https://www.pexels.com/photo/close-up-photo-of-a-dog-12910849/",
+"alt": "Close-up of a Polish Lowland Sheepdog eagerly awaiting a treat in a vibrant green field.",
+"requete": "dog training treat reward",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 12910849
+},
+"friandise-03": {
+"photographe": "Valeria Boltneva",
+"page": "https://www.pexels.com/photo/whippet-dog-sitting-on-a-footpath-with-autumn-leaves-14107886/",
+"alt": "Cute whippet puppy being fed treat by human hand in autumn park",
+"requete": "hand giving dog treat",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 14107886
+},
+"friandise-04": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/dog-licking-a-mans-hand-5364962/",
+"alt": "A man feeds a Border Collie dog outdoors in a rural setting.",
+"requete": "feeding dog treat outdoors",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5364962
+},
+"friandise-05": {
+"photographe": "Haberdoedas Photography",
+"page": "https://www.pexels.com/photo/leashed-alaskan-malamute-receiving-treat-outdoors-33385823/",
+"alt": "An Alaskan Malamute dog on a leash receives a treat from a child in an outdoor setting.",
+"requete": "hand giving dog treat",
+"portrait": false,
+"l": 1600,
+"h": 1200,
+"pexels_id": 33385823
+},
+"friandise-06": {
+"photographe": "Barnabas Davoti",
+"page": "https://www.pexels.com/photo/golden-retriever-training-by-a-lake-in-oslo-33456398/",
+"alt": "A golden retriever practicing obedience training by a serene lake in Oslo.",
+"requete": "dog training treat reward",
+"portrait": true,
+"l": 1129,
+"h": 1600,
+"pexels_id": 33456398
+},
+"friandise-07": {
+"photographe": "Valeria Boltneva",
+"page": "https://www.pexels.com/photo/unrecognizable-owner-feeding-cute-corgi-in-garden-8198650/",
+"alt": "From above of crop faceless caring female owner feeding adorable Welsh Corgi dog while standing in park on summer day",
+"requete": "feeding dog treat outdoors",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8198650
+},
+"laisse-01": {
+"photographe": "Zen Chung",
+"page": "https://www.pexels.com/photo/black-man-with-dog-on-pathway-5748616/",
+"alt": "Crop bearded African American male owner walking with obedient Akita Inu on leash on paved street along residential building in city",
+"requete": "walking dog on leash city street",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5748616
+},
+"laisse-02": {
+"photographe": "Samson Katt",
+"page": "https://www.pexels.com/photo/unrecognizable-woman-with-takeaway-coffee-strolling-on-street-with-adorable-dog-5257634/",
+"alt": "High angle of crop anonymous female in casual outfit drinking takeaway coffee while walking on paved street with obedient cute dog",
+"requete": "woman walking dog sidewalk",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5257634
+},
+"laisse-03": {
+"photographe": "Samson Katt",
+"page": "https://www.pexels.com/photo/faceless-woman-walking-with-dog-on-leash-5256734/",
+"alt": "Side view of African American female in casual outfit strolling with obedient puppy on paved street",
+"requete": "woman walking dog sidewalk",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5256734
+},
+"laisse-04": {
+"photographe": "Zen Chung",
+"page": "https://www.pexels.com/photo/black-man-walking-with-fluffy-dog-on-pedestrian-crosswalk-5748674/",
+"alt": "Back view of anonymous African American male promenading with obedient dog on pedestrian cross of asphalt road on street",
+"requete": "man walking dog town",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5748674
+},
+"laisse-05": {
+"photographe": "Zen Chung",
+"page": "https://www.pexels.com/photo/crop-man-walking-purebred-dog-on-urban-walkway-5745274/",
+"alt": "Crop anonymous male owner in casual apparel strolling with West Siberian Laika on leash between grid fence and street bench",
+"requete": "man walking dog town",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5745274
+},
+"laisse-06": {
+"photographe": "Samson Katt",
+"page": "https://www.pexels.com/photo/calm-black-woman-walking-with-dog-on-street-5257637/",
+"alt": "African American female with curly hair in casual clothes walking with small dog on street in residential district in city in daytime",
+"requete": "woman walking dog sidewalk",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5257637
+},
+"laisse-07": {
+"photographe": "Frederick Adegoke Snr.",
+"page": "https://www.pexels.com/photo/urban-stroll-with-dog-on-modern-city-street-37161301/",
+"alt": "Woman walking her dog on a city sidewalk, capturing urban lifestyle and leisure.",
+"requete": "woman walking dog sidewalk",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 37161301
+},
+"chiot-01": {
+"photographe": "Brixiv",
+"page": "https://www.pexels.com/photo/brown-dog-on-green-grass-field-8151294/",
+"alt": "A playful puppy with a yellow collar enjoying a sunny day in a lush green field.",
+"requete": "puppy exploring grass",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8151294
+},
+"chiot-02": {
+"photographe": "Brixiv",
+"page": "https://www.pexels.com/photo/puppy-lying-on-green-grass-8169586/",
+"alt": "Cute brown puppy with a yellow collar lying on sunlit green grass during the day.",
+"requete": "puppy exploring grass",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8169586
+},
+"chiot-03": {
+"photographe": "Brixiv",
+"page": "https://www.pexels.com/photo/a-cute-dog-walking-on-green-grass-field-8146401/",
+"alt": "Cute German Shorthaired Pointer puppy wearing a yellow collar, sniffing the grass outdoors.",
+"requete": "puppy exploring grass",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8146401
+},
+"chiot-04": {
+"photographe": "Anil  Sharma",
+"page": "https://www.pexels.com/photo/adorable-puppy-walking-in-sunny-field-39759383/",
+"alt": "A cute puppy explores a sunlit green field, embodying playfulness and innocence.",
+"requete": "puppy exploring grass",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 39759383
+},
+"chiot-05": {
+"photographe": "Olavi Anttila",
+"page": "https://www.pexels.com/photo/cavapoo-playing-with-ball-in-sunny-field-29296768/",
+"alt": "Cavapoo dog joyfully playing with ball in a green field on a sunny day.",
+"requete": "puppy outdoors sunlight",
+"portrait": false,
+"l": 1600,
+"h": 1200,
+"pexels_id": 29296768
+},
+"chiot-06": {
+"photographe": "ignacio andres yañez grandon",
+"page": "https://www.pexels.com/photo/a-golden-retriever-puppy-walking-10361796/",
+"alt": "Cute golden retriever puppy walking outdoors on a sunny day.",
+"requete": "puppy first walk",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 10361796
+},
+"chiot-07": {
+"photographe": "JacLou- DL",
+"page": "https://www.pexels.com/photo/adorable-puppy-sniffing-a-purple-flower-in-garden-37662145/",
+"alt": "Cute fluffy puppy explores green garden, sniffing a bright purple flower, capturing the essence of spring playfulness.",
+"requete": "puppy exploring grass",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 37662145
+},
+"chiot-08": {
+"photographe": "Artem Makarov",
+"page": "https://www.pexels.com/photo/brown-and-white-puppy-walking-on-the-grass-13151145/",
+"alt": "Cute puppy exploring the grass in a close-up outdoor shot.",
+"requete": "puppy first walk",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 13151145
+},
+"chiot-09": {
+"photographe": "分 参",
+"page": "https://www.pexels.com/photo/adorable-puppy-in-sunlit-outdoor-setting-41377014/",
+"alt": "Close-up of a cute puppy standing outside under bright sunlight, looking curious.",
+"requete": "puppy outdoors sunlight",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 41377014
+},
+"chiot-10": {
+"photographe": "JacLou- DL",
+"page": "https://www.pexels.com/photo/puppy-playing-in-vibrant-spring-meadow-37662134/",
+"alt": "Adorable puppy chewing on grass in a lush, flower-filled meadow.",
+"requete": "puppy exploring grass",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 37662134
+},
+"chiot-11": {
+"photographe": "Sebastian Coman Travel",
+"page": "https://www.pexels.com/photo/photo-of-two-schnauzer-playing-on-grass-3609287/",
+"alt": "Two Schnauzer dogs joyfully playing on a grassy lawn in London.",
+"requete": "puppy playing garden",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 3609287
+},
+"calme-01": {
+"photographe": "Valeria Boltneva",
+"page": "https://www.pexels.com/photo/dog-lying-down-on-windowsill-14202096/",
+"alt": "A peaceful Shiba Inu dog gazes out the window, showcasing its serene nature indoors.",
+"requete": "dog resting home window",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 14202096
+},
+"calme-02": {
+"photographe": "Alina Vilchenko",
+"page": "https://www.pexels.com/photo/short-coated-fawn-dog-near-flower-pots-2351322/",
+"alt": "Cute Chihuahua dog relaxing in the sun indoors near a window.",
+"requete": "dog resting home window",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 2351322
+},
+"calme-03": {
+"photographe": "Andreas Ebner",
+"page": "https://www.pexels.com/photo/relaxed-dog-lounging-on-comfortable-sofa-indoors-40108335/",
+"alt": "A calm dog resting on a beige sofa in a cozy indoor setting, exuding comfort and relaxation.",
+"requete": "relaxed dog sofa",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 40108335
+},
+"calme-04": {
+"photographe": "Bethany Ferr",
+"page": "https://www.pexels.com/photo/man-touching-a-dalmatian-dog-on-sofa-and-smiling-5482608/",
+"alt": "An Asian man joyfully interacting with his Dalmatian dog on a sofa indoors.",
+"requete": "relaxed dog sofa",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5482608
+},
+"calme-05": {
+"photographe": "Mathias Reding",
+"page": "https://www.pexels.com/photo/dog-lying-down-on-couch-16385403/",
+"alt": "A serene terrier dog rests comfortably on a red blanket, perfect for cozy home decor.",
+"requete": "dog lying calm living room sunlight",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 16385403
+},
+"calme-06": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/white-dog-lying-on-pillows-5993634/",
+"alt": "A small black and white dog comfortably resting on a sofa with patterned cushions indoors.",
+"requete": "dog lying calm living room sunlight",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5993634
+},
+"calme-07": {
+"photographe": "siddhartha chikkavarapu",
+"page": "https://www.pexels.com/photo/small-dog-sunbathing-on-windowsill-in-autumn-light-30505171/",
+"alt": "A small black and white dog basks in autumn sunlight on a windowsill, framed by fall foliage.",
+"requete": "dog resting home window",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 30505171
+},
+"calme-08": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/dogs-lying-on-pillows-on-couch-at-home-5942759/",
+"alt": "Two adorable dogs relaxing on pillows on a cozy leather sofa indoors.",
+"requete": "relaxed dog sofa",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5942759
+},
+"peur-01": {
+"photographe": "Barbara Reis",
+"page": "https://www.pexels.com/photo/young-woman-with-a-dog-in-a-park-16614829/",
+"alt": "A woman in a park kneels beside her loyal black dog, showcasing companionship and serenity.",
+"requete": "woman kneeling with dog",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 16614829
+},
+"peur-02": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/portrait-of-a-woman-petting-her-dog-on-the-beach-5080827/",
+"alt": "A woman caressing a Labrador Retriever on a sunny beach day.",
+"requete": "woman kneeling with dog",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5080827
+},
+"peur-03": {
+"photographe": "Anton Kudryashov",
+"page": "https://www.pexels.com/photo/a-woman-looking-her-dog-11577957/",
+"alt": "A woman and her Belgian Malinois share a moment in an autumn forest.",
+"requete": "person crouching petting dog outdoors",
+"portrait": false,
+"l": 1600,
+"h": 1064,
+"pexels_id": 11577957
+},
+"peur-04": {
+"photographe": "Giuseppe  Di Maria",
+"page": "https://www.pexels.com/photo/dog-held-by-its-owner-16313194/",
+"alt": "A woman in a field kneels beside her pet dog, enjoying a sunny day outdoors.",
+"requete": "person crouching petting dog outdoors",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 16313194
+},
+"peur-05": {
+"photographe": "Michał Robak",
+"page": "https://www.pexels.com/photo/portrait-of-a-pretty-brunette-crouching-with-a-dog-on-a-lakeshore-19283211/",
+"alt": "Young woman crouching by lake with dog in Brzegi, smiling warmly.",
+"requete": "person crouching petting dog outdoors",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 19283211
+},
+"peur-06": {
+"photographe": "Jorge Zaldívar Marroquín",
+"page": "https://www.pexels.com/photo/smiling-woman-crouching-by-husky-on-grass-19490050/",
+"alt": "A woman crouches next to her happy Husky in a vibrant green park under a clear sky.",
+"requete": "person crouching petting dog outdoors",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 19490050
+},
+"peur-07": {
+"photographe": "Elina Volkova",
+"page": "https://www.pexels.com/photo/woman-with-dog-in-autumn-park-16191742/",
+"alt": "A woman kneeling in a park embraces her dog amidst fallen autumn leaves.",
+"requete": "woman kneeling with dog",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 16191742
+},
+"chiens-01": {
+"photographe": "Ar kay",
+"page": "https://www.pexels.com/photo/labrador-retrievers-meeting-in-sunny-park-31815128/",
+"alt": "Two labrador retrievers, yellow and chocolate, greet on a sunny park day.",
+"requete": "two dogs meeting park",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 31815128
+},
+"chiens-02": {
+"photographe": "Barnabas Davoti",
+"page": "https://www.pexels.com/photo/photo-of-dogs-on-leash-8842160/",
+"alt": "Golden retriever puppy and Spanish water dog face-off on a walk.",
+"requete": "two dogs meeting park",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 8842160
+},
+"chiens-03": {
+"photographe": "Barnabas Davoti",
+"page": "https://www.pexels.com/photo/two-dogs-facing-each-other-9305832/",
+"alt": "Golden Retriever and Terrier meeting on a path outside, showcasing dog interaction.",
+"requete": "two dogs meeting park",
+"portrait": false,
+"l": 1600,
+"h": 1364,
+"pexels_id": 9305832
+},
+"chiens-04": {
+"photographe": "Leonardo Merlo",
+"page": "https://www.pexels.com/photo/american-pit-bull-terrier-standing-over-a-border-collie-lying-on-the-grass-18834955/",
+"alt": "A playful scene of a standing and lying dog enjoying a sunny day in the park.",
+"requete": "two dogs meeting park",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 18834955
+},
+"chiens-05": {
+"photographe": "Brixiv",
+"page": "https://www.pexels.com/photo/photo-of-dogs-on-grass-10353739/",
+"alt": "A Border Collie and a German Shorthaired Pointer standing on a grassy field in autumn.",
+"requete": "two dogs meeting park",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 10353739
+},
+"chiens-06": {
+"photographe": "Mohan Nannapaneni",
+"page": "https://www.pexels.com/photo/golden-retriever-dogs-on-green-grass-field-13696874/",
+"alt": "Two happy Golden Retrievers playing on lush grass at a park in Southborough, MA.",
+"requete": "two dogs meeting park",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 13696874
+},
+"chiens-07": {
+"photographe": "Andreas Schnabl",
+"page": "https://www.pexels.com/photo/two-dogs-walking-together-in-a-park-29093130/",
+"alt": "Two dogs enjoying a walk in a lush green park, surrounded by nature.",
+"requete": "dogs playing together grass",
+"portrait": false,
+"l": 1600,
+"h": 1165,
+"pexels_id": 29093130
+},
+"chiens-08": {
+"photographe": "Ar kay",
+"page": "https://www.pexels.com/photo/labrador-retrievers-playing-on-green-grass-lawn-31815130/",
+"alt": "Two Labrador Retrievers, one yellow and one chocolate, playing on a bright green grass field.",
+"requete": "dogs playing together grass",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 31815130
+},
+"chiens-09": {
+"photographe": "Flo Dnd",
+"page": "https://www.pexels.com/photo/dogs-running-together-12951462/",
+"alt": "Three dogs, including a beagle, playfully running on an outdoor country road.",
+"requete": "dogs playing together grass",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 12951462
+},
+"cours-01": {
+"photographe": "CX LEE",
+"page": "https://www.pexels.com/photo/woman-training-dogs-in-a-sunny-park-36111130/",
+"alt": "Woman interacting with a group of dogs in a park, showcasing training and companionship.",
+"requete": "dog training class outdoors",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 36111130
+},
+"cours-02": {
+"photographe": "Gundula Vogel",
+"page": "https://www.pexels.com/photo/jack-russell-terriers-awaiting-treat-outdoors-28965630/",
+"alt": "Two Jack Russell Terriers look eagerly at a hand holding a treat during outdoor training.",
+"requete": "dog training class outdoors",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 28965630
+},
+"cours-03": {
+"photographe": "CX LEE",
+"page": "https://www.pexels.com/photo/group-of-dogs-attentively-watching-trainer-outdoors-36111125/",
+"alt": "Four attentive dogs gather around a trainer in a sunny outdoor setting.",
+"requete": "dog training class outdoors",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 36111125
+},
+"assis-01": {
+"photographe": "Anton Kudryashov",
+"page": "https://www.pexels.com/photo/a-woman-training-a-dog-13918163/",
+"alt": "A woman instructs a German Shepherd during an outdoor training session on grass.",
+"requete": "dog sit command outdoors",
+"portrait": true,
+"l": 1064,
+"h": 1600,
+"pexels_id": 13918163
+},
+"assis-02": {
+"photographe": "Valeria Boltneva",
+"page": "https://www.pexels.com/photo/person-talking-to-dog-outdoors-13168600/",
+"alt": "A Siberian Husky sits attentively on sandy ground, responding to a human's training gesture.",
+"requete": "dog sit command outdoors",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 13168600
+},
+"assis-03": {
+"photographe": "adrian vieriu",
+"page": "https://www.pexels.com/photo/a-dog-sitting-on-the-grass-field-11654754/",
+"alt": "Charming Miniature Pinscher dog sitting on a lush green lawn, looking alert.",
+"requete": "dog sitting grass looking up",
+"portrait": false,
+"l": 1600,
+"h": 1065,
+"pexels_id": 11654754
+},
+"assis-04": {
+"photographe": "Wijs (Wise)",
+"page": "https://www.pexels.com/photo/photo-of-a-dog-on-a-lead-sitting-by-a-tree-18034873/",
+"alt": "Adorable Staffordshire Bull Terrier puppy sitting by a tree in a serene forest setting.",
+"requete": "dog waiting sitting park",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 18034873
+},
+"assis-05": {
+"photographe": "Олександр К",
+"page": "https://www.pexels.com/photo/a-small-brown-and-white-puppy-sitting-in-the-grass-27960888/",
+"alt": "Cute puppy sitting outdoors on green grass looking at the camera with playful eyes.",
+"requete": "dog sitting grass looking up",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 27960888
+},
+"lire-01": {
+"photographe": "Brixiv",
+"page": "https://www.pexels.com/photo/australian-shepherd-on-grass-20829920/",
+"alt": "An Australian Shepherd dog standing in a grassy field on a sunny day, enjoying the outdoors.",
+"requete": "dog standing side view grass",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 20829920
+},
+"lire-02": {
+"photographe": "Hrushik Perumalla",
+"page": "https://www.pexels.com/photo/brown-and-white-dog-standing-outdoors-in-park-32003921/",
+"alt": "A brown and white dog stands alert in a lush green park setting, surrounded by trees.",
+"requete": "dog standing side view grass",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 32003921
+},
+"jeu-01": {
+"photographe": "Ar kay",
+"page": "https://www.pexels.com/photo/golden-retriever-playing-with-large-stick-outdoors-34151322/",
+"alt": "A playful Labrador Retriever carrying a large stick in a sunny park, showcasing its energy and playfulness.",
+"requete": "dog playing with owner park",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 34151322
+},
+"jeu-02": {
+"photographe": "Michal Petráš",
+"page": "https://www.pexels.com/photo/active-border-collie-jumping-to-catch-ball-outdoors-32741788/",
+"alt": "Energetic Border Collie leaping to catch an orange ball in a scenic outdoor setting in Poprad, Slovakia.",
+"requete": "dog jumping catch ball",
+"portrait": true,
+"l": 1065,
+"h": 1600,
+"pexels_id": 32741788
+},
+"jeu-03": {
+"photographe": "Veronika Andrews",
+"page": "https://www.pexels.com/photo/playful-chinese-crested-dog-jumping-outdoors-33063680/",
+"alt": "Chinese Crested dog energetically jumps to catch a ball in a grassy field.",
+"requete": "dog jumping catch ball",
+"portrait": false,
+"l": 1600,
+"h": 1404,
+"pexels_id": 33063680
+},
+"jeu-04": {
+"photographe": "Michał Robak",
+"page": "https://www.pexels.com/photo/woman-playing-with-dog-in-autumn-field-29756767/",
+"alt": "A woman enjoys an autumn day playing with her jumping dog in a field.",
+"requete": "woman playing with dog field",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 29756767
+},
+"jeu-05": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/short-coated-dog-beside-a-woman-4750240/",
+"alt": "Young woman outdoors sitting with her Weimaraner dog. The dog is holding a stick and they appear joyful and relaxed in the sun.",
+"requete": "woman playing with dog field",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 4750240
+},
+"jeu-06": {
+"photographe": "Aysun Kahraman Öktem",
+"page": "https://www.pexels.com/photo/woman-crouching-on-path-with-dogs-5938164/",
+"alt": "Woman interacting with dogs on a forest path during a walk.",
+"requete": "woman playing with dog field",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5938164
+},
+"jeu-07": {
+"photographe": "Michal Petráš",
+"page": "https://www.pexels.com/photo/border-collie-leaping-in-poprad-field-32192748/",
+"alt": "Energetic Border Collie plays in a scenic field with mountains in the background.",
+"requete": "woman playing with dog field",
+"portrait": true,
+"l": 1065,
+"h": 1600,
+"pexels_id": 32192748
+},
+"jeu-08": {
+"photographe": "Tony Zohari",
+"page": "https://www.pexels.com/photo/golden-retriever-playing-in-english-meadow-38432570/",
+"alt": "Golden Retriever carries a stick in a lush English meadow with a horse grazing nearby.",
+"requete": "woman playing with dog field",
+"portrait": true,
+"l": 1194,
+"h": 1600,
+"pexels_id": 38432570
+},
+"jeu-09": {
+"photographe": "Leonardo Merlo",
+"page": "https://www.pexels.com/photo/dog-with-stick-on-sea-shore-17631305/",
+"alt": "A dog enjoys a sunny day at the beach, happily fetching a stick by the shoreline.",
+"requete": "dog fetching stick beach",
+"portrait": false,
+"l": 1600,
+"h": 876,
+"pexels_id": 17631305
+},
+"proprio-01": {
+"photographe": "Harry Tucker",
+"page": "https://www.pexels.com/photo/young-woman-with-puggle-dog-in-park-at-sunset-30229704/",
+"alt": "Woman playing with puggle dog outdoors at sunset in Yarraville, Australia.",
+"requete": "person crouching petting dog outdoors",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 30229704
+},
+"proprio-02": {
+"photographe": "ธันยกร ไกรสร",
+"page": "https://www.pexels.com/photo/calm-woman-hugging-dog-sitting-on-grass-4339843/",
+"alt": "Side view of smiling woman embracing dog with tongue out while sitting on green lawn",
+"requete": "shy dog owner gentle",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 4339843
+},
+"proprio-03": {
+"photographe": "Yaroslav Shuraev",
+"page": "https://www.pexels.com/photo/pretty-woman-training-a-dog-9632390/",
+"alt": "Energetic moment of a woman playing with her husky in a vibrant green park.",
+"requete": "dog playing with owner park",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 9632390
+},
+"proprio-04": {
+"photographe": "Yaroslav Shuraev",
+"page": "https://www.pexels.com/photo/woman-playing-with-her-siberian-husky-dog-9632105/",
+"alt": "A tattooed woman enjoys playtime with her Siberian Husky in a sunny park setting.",
+"requete": "dog playing with owner park",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9632105
+},
+"proprio-05": {
+"photographe": "freestocks.org",
+"page": "https://www.pexels.com/photo/a-woman-sitting-with-her-pets-8491281/",
+"alt": "A woman enjoys a sunny day in the park with two French Bulldogs, creating a serene outdoor scene.",
+"requete": "dog training class outdoors",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8491281
+}
+}

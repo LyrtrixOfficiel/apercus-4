@@ -1,0 +1,522 @@
+{
+ "mains-01": {
+  "photographe": "kaboompics",
+  "page": "https://www.pexels.com/photo/cream-on-hand-7321544/",
+  "alt": "A close-up view of hands applying moisturizing cream on skin on a white background.",
+  "requete": "manicured hands close up white background",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 7321544
+ },
+ "mains-02": {
+  "photographe": "Umay Karataş",
+  "page": "https://www.pexels.com/photo/woman-hand-on-book-page-14715891/",
+  "alt": "Close-up of a red-manicured hand turning a book page. Elegant simplicity.",
+  "requete": "manicured hands close up white background",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 14715891
+ },
+ "mains-03": {
+  "photographe": "kaboompics",
+  "page": "https://www.pexels.com/photo/woman-applying-nail-polish-on-her-fingernails-7321731/",
+  "alt": "Top view of a woman painting her nails with dark polish, wearing a cozy robe.",
+  "requete": "manicured hands close up white background",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 7321731
+ },
+ "mains-04": {
+  "photographe": "RDNE Stock project",
+  "page": "https://www.pexels.com/photo/close-up-shot-of-woman-s-hands-in-pink-background-8182312/",
+  "alt": "Close-up of a woman's hands with a minimalist ring set against a pink background, capturing elegance and simplicity.",
+  "requete": "manicured hands close up white background",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 8182312
+ },
+ "mains-05": {
+  "photographe": "Andrea Mosti",
+  "page": "https://www.pexels.com/photo/close-up-of-womans-hands-with-red-nails-17010956/",
+  "alt": "Elegant hands with red nails and tattoos in a minimalist vertical composition.",
+  "requete": "manicured hands close up white background",
+  "portrait": true,
+  "l": 1280,
+  "h": 1600,
+  "pexels_id": 17010956
+ },
+ "mains-06": {
+  "photographe": "kaboompics",
+  "page": "https://www.pexels.com/photo/close-up-photo-of-person-applying-cream-on-skin-7321558/",
+  "alt": "A woman applying moisturizer to her arm, showcasing skincare routine.",
+  "requete": "manicured hands close up white background",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 7321558
+ },
+ "mains-07": {
+  "photographe": "Andrea Mosti",
+  "page": "https://www.pexels.com/photo/fingers-decorated-with-red-acrylic-nails-17010955/",
+  "alt": "Close-up of elegantly manicured red acrylic nails illuminated by soft light.",
+  "requete": "red nails hand close up",
+  "portrait": true,
+  "l": 1280,
+  "h": 1600,
+  "pexels_id": 17010955
+ },
+ "mains-08": {
+  "photographe": "Andrea Mosti",
+  "page": "https://www.pexels.com/photo/a-hand-with-red-painted-nails-17010954/",
+  "alt": "Close-up of a woman's hand with a stylish red manicure, elegantly posed against a light background.",
+  "requete": "red nails hand close up",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 17010954
+ },
+ "mains-09": {
+  "photographe": "Yan Krukau",
+  "page": "https://www.pexels.com/photo/photo-of-a-person-with-nail-polish-touching-her-arm-7020090/",
+  "alt": "Close-up of elegant hands with dark manicured nails on a neutral background.",
+  "requete": "elegant hand nail polish minimal",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 7020090
+ },
+ "mains-10": {
+  "photographe": "Umay Karataş",
+  "page": "https://www.pexels.com/photo/woman-hand-and-thin-flowers-14715675/",
+  "alt": "A woman's hand with a ring and dark manicure gracefully holds a delicate flower.",
+  "requete": "elegant hand nail polish minimal",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 14715675
+ },
+ "mains-11": {
+  "photographe": "Önder  Ceneviz",
+  "page": "https://www.pexels.com/photo/manicure-and-rings-on-woman-hands-18706407/",
+  "alt": "A close-up photo showcasing elegant manicured hands adorned with rings and a bracelet.",
+  "requete": "elegant hand nail polish minimal",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 18706407
+ },
+ "mains-12": {
+  "photographe": "Yan Krukau",
+  "page": "https://www.pexels.com/photo/close-up-photo-of-woman-s-hands-7020085/",
+  "alt": "Close-up of elegant female hands with a neutral background, showcasing beauty and finesse.",
+  "requete": "elegant hand nail polish minimal",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 7020085
+ },
+ "mains-13": {
+  "photographe": "Vera Emilie",
+  "page": "https://www.pexels.com/photo/close-up-of-raised-hands-of-a-woman-against-a-white-background-20805380/",
+  "alt": "A minimalist close-up of female hands gracefully posed against a neutral background.",
+  "requete": "woman hands manicure neutral background",
+  "portrait": true,
+  "l": 1065,
+  "h": 1600,
+  "pexels_id": 20805380
+ },
+ "mains-14": {
+  "photographe": "Umay Karataş",
+  "page": "https://www.pexels.com/photo/woman-hand-over-thin-flowers-14715674/",
+  "alt": "A close-up of a woman's hand with red nails next to delicate white flowers on a white surface.",
+  "requete": "woman hands manicure neutral background",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 14715674
+ },
+ "pose-01": {
+  "photographe": "cottonbro studio",
+  "page": "https://www.pexels.com/photo/person-with-red-manicure-3997397/",
+  "alt": "Close-up of a professional manicure with red nail polish in a beauty salon.",
+  "requete": "manicurist applying nail polish close up",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 3997397
+ },
+ "pose-02": {
+  "photographe": "Gabriel Puyén",
+  "page": "https://www.pexels.com/photo/a-person-applying-nail-polish-on-a-fingernail-6135696/",
+  "alt": "Close-up of a nail technician applying red nail polish during a professional manicure session.",
+  "requete": "nail technician painting nails",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 6135696
+ },
+ "pose-03": {
+  "photographe": "kaboompics",
+  "page": "https://www.pexels.com/photo/a-person-applying-nail-polish-on-a-person-s-finger-nails-6954960/",
+  "alt": "Top view of a professional manicure session showing nail polish application on nails with cosmetic tools.",
+  "requete": "nail technician painting nails",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 6954960
+ },
+ "pose-04": {
+  "photographe": "cottonbro studio",
+  "page": "https://www.pexels.com/photo/person-with-red-nail-polish-3997381/",
+  "alt": "Close-up of red manicured nails during a salon session with nail tools.",
+  "requete": "gel manicure",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 3997381
+ },
+ "pose-05": {
+  "photographe": "cottonbro studio",
+  "page": "https://www.pexels.com/photo/person-with-red-manicure-on-white-textile-3997388/",
+  "alt": "A close-up of a hand with one red painted nail, showcasing a minimalistic manicure style.",
+  "requete": "gel manicure",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 3997388
+ },
+ "pose-06": {
+  "photographe": "cottonbro studio",
+  "page": "https://www.pexels.com/photo/person-with-red-nail-polish-3997386/",
+  "alt": "Close-up of elegant red nail polish on hands in a salon setting, showcasing modern manicure art.",
+  "requete": "gel manicure",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 3997386
+ },
+ "pose-07": {
+  "photographe": "kaboompics",
+  "page": "https://www.pexels.com/photo/doing-manicure-with-nail-polish-6954964/",
+  "alt": "Close-up of hands during a manicure session, applying nail polish in a salon setting.",
+  "requete": "manicure brush nail close up",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 6954964
+ },
+ "pose-08": {
+  "photographe": "Andrea Mosti",
+  "page": "https://www.pexels.com/photo/woman-getting-a-manicure-16041438/",
+  "alt": "Close-up of a professional manicure with nail polish application in bright lighting.",
+  "requete": "manicure brush nail close up",
+  "portrait": true,
+  "l": 1280,
+  "h": 1600,
+  "pexels_id": 16041438
+ },
+ "art-01": {
+  "photographe": "Salim Da",
+  "page": "https://www.pexels.com/photo/stylish-leopard-print-and-black-nail-art-34835304/",
+  "alt": "Close-up of a hand showcasing leopard print and black nail art, stylish and trendy.",
+  "requete": "nail art close up",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 34835304
+ },
+ "art-02": {
+  "photographe": "aksinfo7 universe",
+  "page": "https://www.pexels.com/photo/close-up-of-hands-with-mom-and-dad-nail-art-37888903/",
+  "alt": "Detailed shot of hands featuring light blue nails with 'Mom' and 'Dad' written, showcasing personalized nail art.",
+  "requete": "nail art close up",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 37888903
+ },
+ "art-03": {
+  "photographe": "Salim Da",
+  "page": "https://www.pexels.com/photo/elegant-hand-with-red-manicure-and-stylish-nails-34871563/",
+  "alt": "Close-up of a hand with red manicure and artistic nail design against a blue background.",
+  "requete": "nail art close up",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 34871563
+ },
+ "art-04": {
+  "photographe": "Kerim Eveyik",
+  "page": "https://www.pexels.com/photo/manicure-process-precision-hand-care-in-istanbul-37033378/",
+  "alt": "Close-up of a professional manicure process with cuticle trimming in Istanbul.",
+  "requete": "nail art close up",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 37033378
+ },
+ "art-05": {
+  "photographe": "Salim Da",
+  "page": "https://www.pexels.com/photo/elegant-hand-with-french-manicure-and-jewelry-34997574/",
+  "alt": "Close-up of a hand with French manicure and gold rings on blue background.",
+  "requete": "french manicure close up",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 34997574
+ },
+ "art-06": {
+  "photographe": "Browne And Dixon Photography",
+  "page": "https://www.pexels.com/photo/close-up-of-the-bride-holding-her-hand-on-the-grooms-chest-20091873/",
+  "alt": "A close-up of a bride's hand elegantly displaying a wedding ring on her special day.",
+  "requete": "french manicure close up",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 20091873
+ },
+ "art-07": {
+  "photographe": "Dulce Panebra",
+  "page": "https://www.pexels.com/photo/elegant-hand-with-french-manicure-and-gold-ring-39919261/",
+  "alt": "Hand displaying French manicure and gold ring, close-up, neutral tone clothing.",
+  "requete": "french manicure close up",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 39919261
+ },
+ "art-08": {
+  "photographe": "Vie Studio",
+  "page": "https://www.pexels.com/photo/beautiful-hand-with-silver-ring-6168216/",
+  "alt": "Close-up of a manicured hand wearing a silver ring and a cozy sweater, perfect for winter fashion themes.",
+  "requete": "minimalist nail art",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 6168216
+ },
+ "art-09": {
+  "photographe": "Катерина Неклюдова",
+  "page": "https://www.pexels.com/photo/close-up-of-woman-hands-16038952/",
+  "alt": "Sepia-toned close-up of a woman's hands adorned with rings and a wristwatch, showcasing elegance.",
+  "requete": "minimalist nail art",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 16038952
+ },
+ "art-10": {
+  "photographe": "Valeriia Miller",
+  "page": "https://www.pexels.com/photo/close-up-photo-of-a-person-s-fingernails-with-black-manicure-8259423/",
+  "alt": "Close-up of a hand with black manicured nails and a silver ring against a green leaf background.",
+  "requete": "minimalist nail art",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 8259423
+ },
+ "art-11": {
+  "photographe": "Umay Karataş",
+  "page": "https://www.pexels.com/photo/woman-hand-holding-book-page-14715893/",
+  "alt": "Aesthetic close-up of a woman's hand with red nails flipping a book page indoors.",
+  "requete": "minimalist nail art",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 14715893
+ },
+ "art-12": {
+  "photographe": "Ssümçiğ",
+  "page": "https://www.pexels.com/photo/close-up-of-stylish-manicure-with-colorful-nails-38283820/",
+  "alt": "Elegant hands showcasing a vibrant multicolored manicure with unique designs.",
+  "requete": "chrome nails close up",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 38283820
+ },
+ "art-13": {
+  "photographe": "honggyu kim",
+  "page": "https://www.pexels.com/photo/close-up-of-woman-manicure-18730147/",
+  "alt": "Close-up of women's hands showcasing artistic black and white nail art with ornate embellishments.",
+  "requete": "chrome nails close up",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 18730147
+ },
+ "soin-01": {
+  "photographe": "Анастасия Войтко",
+  "page": "https://www.pexels.com/photo/female-feet-with-flowers-in-background-13059141/",
+  "alt": "Feet with red pedicure among chamomile flowers in Belarus, symbolizing relaxation and nature.",
+  "requete": "pedicure feet",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 13059141
+ },
+ "soin-02": {
+  "photographe": "KoolShooters",
+  "page": "https://www.pexels.com/photo/person-s-toenails-with-blue-nail-polish-8945996/",
+  "alt": "Relaxed image of feet featuring stylish blue nail polish, perfect for beauty and lifestyle themes.",
+  "requete": "pedicure feet",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 8945996
+ },
+ "soin-03": {
+  "photographe": "Zulfugar Karimov",
+  "page": "https://www.pexels.com/photo/relaxed-feet-with-red-nail-polish-over-water-32863988/",
+  "alt": "Close-up of feet with red nail polish relaxed by water on a sunny day.",
+  "requete": "pedicure feet",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 32863988
+ },
+ "soin-04": {
+  "photographe": "kaboompics",
+  "page": "https://www.pexels.com/photo/close-up-of-woman-spreading-cream-on-the-back-of-her-hand-7321657/",
+  "alt": "Close-up of a woman applying hand cream for moisturizing.",
+  "requete": "hand cream hands",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 7321657
+ },
+ "soin-05": {
+  "photographe": "Thirdman",
+  "page": "https://www.pexels.com/photo/close-up-photo-of-hands-with-lotion-7219915/",
+  "alt": "Hands applying moisturizing cream for healthy skin care treatment.",
+  "requete": "hand cream hands",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 7219915
+ },
+ "soin-06": {
+  "photographe": "kaboompics",
+  "page": "https://www.pexels.com/photo/hand-applying-cream-to-forearm-7321545/",
+  "alt": "Close-up of a woman applying moisturizing cream on her forearm for skincare routine.",
+  "requete": "hand cream hands",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 7321545
+ },
+ "soin-07": {
+  "photographe": "kaboompics",
+  "page": "https://www.pexels.com/photo/woman-applying-oil-to-cuticles-on-nails-7321649/",
+  "alt": "Close-up of a woman applying nail oil with a dropper for manicure care on blue background.",
+  "requete": "cuticle care manicure",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 7321649
+ },
+ "soin-08": {
+  "photographe": "kaboompics",
+  "page": "https://www.pexels.com/photo/close-up-of-hands-7321712/",
+  "alt": "Close-up of hands applying essential oil with green bottle, focusing on nail care.",
+  "requete": "cuticle care manicure",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 7321712
+ },
+ "soin-09": {
+  "photographe": "kaboompics",
+  "page": "https://www.pexels.com/photo/person-holding-white-nail-file-5238084/",
+  "alt": "Detailed view of hands filing nails with a nail polish bottle nearby, showcasing personal grooming.",
+  "requete": "nail file manicure",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 5238084
+ },
+ "salon-01": {
+  "photographe": "Gabriel Puyén",
+  "page": "https://www.pexels.com/photo/empty-pedicure-salon-with-comfortable-armchairs-6135674/",
+  "alt": "A stylish pedicure salon setup featuring comfortable armchairs and pedicure chairs with basins.",
+  "requete": "nail salon interior minimal",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 6135674
+ },
+ "salon-02": {
+  "photographe": "RDNE Stock project",
+  "page": "https://www.pexels.com/photo/green-plant-on-the-table-7755452/",
+  "alt": "Modern nail salon setting featuring a white planter with green leaves and a nail polish bottle on a countertop.",
+  "requete": "nail salon interior minimal",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 7755452
+ },
+ "salon-03": {
+  "photographe": "Max Vakhtbovych",
+  "page": "https://www.pexels.com/photo/panoramic-view-of-luxury-beauty-salon-13068379/",
+  "alt": "Sleek and elegant nail salon interior featuring modern black and white decor, stylish furniture, and bright lighting.",
+  "requete": "nail salon interior minimal",
+  "portrait": false,
+  "l": 1600,
+  "h": 1072,
+  "pexels_id": 13068379
+ },
+ "salon-04": {
+  "photographe": "Max Vakhtbovych",
+  "page": "https://www.pexels.com/photo/massive-black-chest-of-drawers-in-luxury-cosmetics-centre-13068371/",
+  "alt": "Sleek and luxurious salon interior featuring modern cosmetics display and elegant lighting.",
+  "requete": "nail salon interior minimal",
+  "portrait": false,
+  "l": 1600,
+  "h": 1200,
+  "pexels_id": 13068371
+ },
+ "salon-05": {
+  "photographe": "Max Vakhtbovych",
+  "page": "https://www.pexels.com/photo/manicure-stations-and-comfortable-seat-in-beauty-treatment-room-13068380/",
+  "alt": "Sleek modern nail salon interior with stylish design and treatment station.",
+  "requete": "nail salon interior minimal",
+  "portrait": false,
+  "l": 1600,
+  "h": 1191,
+  "pexels_id": 13068380
+ },
+ "salon-06": {
+  "photographe": "Ivan S",
+  "page": "https://www.pexels.com/photo/pregnant-woman-in-beige-hoodie-sitting-7990094/",
+  "alt": "Pregnant woman with afro hair sitting at a nail salon, looking at her manicured nails.",
+  "requete": "manicure table salon",
+  "portrait": false,
+  "l": 1600,
+  "h": 1068,
+  "pexels_id": 7990094
+ },
+ "salon-07": {
+  "photographe": "cottonbro studio",
+  "page": "https://www.pexels.com/photo/white-and-red-clothes-hanger-3997349/",
+  "alt": "A vibrant display of nail polish swatches hanging in a beauty salon, showcasing diverse color options for manicure trends.",
+  "requete": "nail polish bottles shelf",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 3997349
+ },
+ "macro-07": {
+  "photographe": "Andrea Mosti",
+  "page": "https://www.pexels.com/photo/fingers-decorated-with-red-acrylic-nails-17010955/",
+  "alt": "Close-up of red acrylic nails (recadrée)",
+  "requete": "red nails hand close up",
+  "portrait": true,
+  "l": 819,
+  "h": 1120,
+  "pexels_id": 17010955
+ }
+}

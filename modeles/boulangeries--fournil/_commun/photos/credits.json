@@ -1,0 +1,1132 @@
+{
+"petrir-01": {
+"photographe": "Skyler Ewing",
+"page": "https://www.pexels.com/photo/person-holding-white-dough-in-close-up-photography-10009354/",
+"alt": "A baker's hands kneading fresh dough on a floured surface for bread making.",
+"requete": "baker kneading dough hands",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 10009354
+},
+"petrir-02": {
+"photographe": "Skyler Ewing",
+"page": "https://www.pexels.com/photo/person-holding-a-dough-10009357/",
+"alt": "Hands kneading dough on a floured surface, capturing artisan bread making.",
+"requete": "baker kneading dough hands",
+"portrait": false,
+"l": 1600,
+"h": 1280,
+"pexels_id": 10009357
+},
+"petrir-03": {
+"photographe": "ricardo rojas",
+"page": "https://www.pexels.com/photo/close-up-of-person-hand-kneading-a-dough-5403020/",
+"alt": "Hands kneading dough with flour dusting in the air, capturing the art of baking.",
+"requete": "baker kneading dough hands",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 5403020
+},
+"petrir-04": {
+"photographe": "ROMAN ODINTSOV",
+"page": "https://www.pexels.com/photo/person-kneading-white-dough-on-brown-wooden-table-5947602/",
+"alt": "Close-up of hands kneading dough on a wooden surface with flour and a rolling pin.",
+"requete": "baker kneading dough hands",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5947602
+},
+"petrir-05": {
+"photographe": "Mikhail Nilov",
+"page": "https://www.pexels.com/photo/making-the-dough-8093358/",
+"alt": "Hands wearing gloves forming dough on a flour-dusted table.",
+"requete": "kneading bread dough flour table",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8093358
+},
+"petrir-06": {
+"photographe": "Anhelina Vasylyk",
+"page": "https://www.pexels.com/photo/artisan-baker-kneading-dough-on-wooden-table-33593117/",
+"alt": "Close-up of hands kneading dough in a warm, rustic setting, emphasizing traditional baking techniques.",
+"requete": "hands dough flour wooden table",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 33593117
+},
+"petrir-07": {
+"photographe": "Patricio Nahuelhual",
+"page": "https://www.pexels.com/photo/top-view-of-making-bread-10791770/",
+"alt": "Close-up of hands kneading dough on a floured wooden board, capturing the essence of homemade baking.",
+"requete": "hands dough flour wooden table",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 10791770
+},
+"farine-01": {
+"photographe": "Onur Kaya",
+"page": "https://www.pexels.com/photo/dramatic-flour-dusting-in-dark-kitchen-setting-36244833/",
+"alt": "A hand dusting flour over dough, illuminated dramatically in a dark kitchen environment.",
+"requete": "flour dust hands",
+"portrait": true,
+"l": 1280,
+"h": 1600,
+"pexels_id": 36244833
+},
+"farine-02": {
+"photographe": "Tiago Fagundes Soares",
+"page": "https://www.pexels.com/photo/close-up-of-hand-sifting-flour-into-bowl-37152335/",
+"alt": "A hand sifts flour into a bowl, showcasing the texture and process of baking.",
+"requete": "flour dust hands",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 37152335
+},
+"farine-03": {
+"photographe": "Mikhail Nilov",
+"page": "https://www.pexels.com/photo/a-man-with-a-black-apron-shaking-flour-from-hands-8093105/",
+"alt": "Close-up of a chef's hands in gloves dusting flour in an indoor kitchen scene.",
+"requete": "flour dust hands",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8093105
+},
+"farine-04": {
+"photographe": "Travel with  Lenses",
+"page": "https://www.pexels.com/photo/freshly-baked-rustic-artisan-loaf-bread-30862328/",
+"alt": "A rustic artisanal bread loaf on a dark background sprinkled with flour.",
+"requete": "flour cloud dark",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 30862328
+},
+"faconner-01": {
+"photographe": "Travel with  Lenses",
+"page": "https://www.pexels.com/photo/artisan-bakery-bread-preparation-in-berlin-30918892/",
+"alt": "A baker in Berlin shaping artisanal bread loaves on a baking tray at an artisan bakery.",
+"requete": "shaping bread dough",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 30918892
+},
+"faconner-02": {
+"photographe": "Travel with  Lenses",
+"page": "https://www.pexels.com/photo/artisan-bread-making-process-in-berlin-bakery-30918894/",
+"alt": "Hands crafting artisan bread loaves, showcasing traditional baking techniques in a Berlin bakery.",
+"requete": "shaping bread dough",
+"portrait": false,
+"l": 1600,
+"h": 1066,
+"pexels_id": 30918894
+},
+"faconner-03": {
+"photographe": "Jahra Tasfia Reza",
+"page": "https://www.pexels.com/photo/homemade-dough-rounds-on-floured-wooden-surface-38478658/",
+"alt": "Seven small dough rounds resting on a floured wooden board, ready for baking.",
+"requete": "shaping bread dough",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 38478658
+},
+"faconner-04": {
+"photographe": "Ilo Frey",
+"page": "https://www.pexels.com/photo/freshly-baked-crisp-french-baguettes-up-close-38597841/",
+"alt": "Close-up shot of multiple freshly baked crispy French baguettes in a bakery.",
+"requete": "baguette dough shaping baker",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 38597841
+},
+"faconner-05": {
+"photographe": "Feyza Daştan",
+"page": "https://www.pexels.com/photo/rustic-artisan-bread-with-decorative-scoring-41065289/",
+"alt": "A beautifully scored loaf of artisan bread on parchment, ready for baking.",
+"requete": "bread proofing basket banneton",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 41065289
+},
+"faconner-06": {
+"photographe": "Anthony Rahayel",
+"page": "https://www.pexels.com/photo/fresh-bread-dough-rising-in-oven-30350363/",
+"alt": "Close-up of rising bread dough in a warm oven, showcasing baking process.",
+"requete": "bread proofing basket banneton",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 30350363
+},
+"faconner-07": {
+"photographe": "Christina & Peter",
+"page": "https://www.pexels.com/photo/artisan-rye-bread-with-sliced-loaf-in-basket-30675203/",
+"alt": "Close-up of artisan rye bread and sliced loaf in a basket on a rustic wooden table.",
+"requete": "bread proofing basket banneton",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 30675203
+},
+"faconner-08": {
+"photographe": "Jahra Tasfia Reza",
+"page": "https://www.pexels.com/photo/close-up-of-raw-dough-balls-on-floured-surface-38478657/",
+"alt": "Three raw dough balls on a floured wooden surface, ready for baking.",
+"requete": "dough balls proofing",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 38478657
+},
+"grigne-01": {
+"photographe": "G N",
+"page": "https://www.pexels.com/photo/close-up-of-hand-on-bread-15577266/",
+"alt": "A detailed view of hands scoring bread dough for baking, showcasing artisanal bread preparation.",
+"requete": "scoring bread dough",
+"portrait": false,
+"l": 1600,
+"h": 1120,
+"pexels_id": 15577266
+},
+"grigne-02": {
+"photographe": "Cats Coming",
+"page": "https://www.pexels.com/photo/close-up-of-bread-dough-and-rolling-pin-6594902/",
+"alt": "Detailed image of raw bread dough prepared for baking with a marble rolling pin.",
+"requete": "unbaked baguettes",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6594902
+},
+"grigne-03": {
+"photographe": "Manish Jain",
+"page": "https://www.pexels.com/photo/freshly-baked-artisan-baguettes-in-berlin-bakery-30926138/",
+"alt": "Close-up of freshly baked artisan baguettes from a Berlin bakery, showcasing their golden crust.",
+"requete": "unbaked baguettes",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 30926138
+},
+"grigne-04": {
+"photographe": "Manish Jain",
+"page": "https://www.pexels.com/photo/classic-artisan-baguettes-in-a-basket-30846578/",
+"alt": "Freshly baked artisan baguettes beautifully arranged in a basket.",
+"requete": "unbaked baguettes",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 30846578
+},
+"grigne-05": {
+"photographe": "N G",
+"page": "https://www.pexels.com/photo/homemade-croissant-dough-ready-for-baking-39227253/",
+"alt": "Unbaked croissant dough on parchment paper, perfect for homemade baking.",
+"requete": "unbaked baguettes",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 39227253
+},
+"four-01": {
+"photographe": "Yasin Onuş",
+"page": "https://www.pexels.com/photo/rustic-bakery-oven-with-freshly-baked-bread-36444998/",
+"alt": "Baker using traditional oven for fresh bread preparation in a rustic setting.",
+"requete": "baker bread oven peel",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 36444998
+},
+"four-02": {
+"photographe": "Yasin Onuş",
+"page": "https://www.pexels.com/photo/artisan-bread-baking-in-traditional-oven-36445002/",
+"alt": "Baker tending to loaves in a traditional brick oven captures the essence of artisanal baking.",
+"requete": "baker bread oven peel",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 36445002
+},
+"four-03": {
+"photographe": "Yasin Onuş",
+"page": "https://www.pexels.com/photo/traditional-baker-using-wood-fired-oven-for-bread-36445548/",
+"alt": "A baker placing loaves in a rustic wood-fired oven, showcasing artisanal bread-making.",
+"requete": "baker bread oven peel",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 36445548
+},
+"four-04": {
+"photographe": "Iulian Sandu",
+"page": "https://www.pexels.com/photo/fresh-homemade-bread-28164993/",
+"alt": "Close-up of freshly baked baguettes in an oven showcasing artisanal bakery techniques.",
+"requete": "baguettes out of oven",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 28164993
+},
+"four-05": {
+"photographe": "Manish Jain",
+"page": "https://www.pexels.com/photo/close-up-of-freshly-baked-artisan-baguettes-30846580/",
+"alt": "Detailed texture of golden crusted artisan baguettes fresh from the oven.",
+"requete": "baguettes out of oven",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 30846580
+},
+"four-06": {
+"photographe": "Douglas Schneiders",
+"page": "https://www.pexels.com/photo/freshly-baked-baguettes-in-rustic-bakery-display-37673945/",
+"alt": "A collection of fresh baguettes stacked in a bakery display, evoking a rustic and artisanal feel.",
+"requete": "baguettes out of oven",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 37673945
+},
+"four-07": {
+"photographe": "Yasin Onuş",
+"page": "https://www.pexels.com/photo/artisanal-bread-and-pastries-baking-in-oven-36445141/",
+"alt": "Close-up view of freshly baked bread and pastries in an artisan bakery's oven.",
+"requete": "bakery oven bread baking",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 36445141
+},
+"four-08": {
+"photographe": "ready made",
+"page": "https://www.pexels.com/photo/person-holding-tray-with-fresh-croissants-3850319/",
+"alt": "Golden croissant dough lined up on a baking tray, ready for the oven.",
+"requete": "bakery oven bread baking",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 3850319
+},
+"four-09": {
+"photographe": "Yasin Onuş",
+"page": "https://www.pexels.com/photo/traditional-bread-baking-in-wood-fired-oven-37290111/",
+"alt": "Freshly baked flatbreads in a rustic wood-fired oven with vibrant flames.",
+"requete": "bread in oven",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 37290111
+},
+"four-10": {
+"photographe": "Yasin Onuş",
+"page": "https://www.pexels.com/photo/traditional-bread-baking-in-stone-oven-37290133/",
+"alt": "Close-up of artisanal bread baking in a rustic stone oven with glowing embers.",
+"requete": "bread in oven",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 37290133
+},
+"four-11": {
+"photographe": "Anthony Rahayel",
+"page": "https://www.pexels.com/photo/freshly-baked-artisan-sourdough-bread-30350359/",
+"alt": "Close-up of golden crusted sourdough bread fresh from the oven.",
+"requete": "bread in oven",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 30350359
+},
+"croute-01": {
+"photographe": "Tomasz",
+"page": "https://www.pexels.com/photo/close-up-of-artisan-bread-crust-texture-39174410/",
+"alt": "Detailed macro shot of artisanal bread crust showing texture and brown color.",
+"requete": "bread crust close up",
+"portrait": false,
+"l": 1600,
+"h": 1065,
+"pexels_id": 39174410
+},
+"croute-02": {
+"photographe": "Anh Nguyen",
+"page": "https://www.pexels.com/photo/artisan-bread-on-wooden-cutting-board-30767962/",
+"alt": "Close-up of various types of artisan bread on a wooden cutting board showcasing rustic textures.",
+"requete": "bread crust close up",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 30767962
+},
+"croute-03": {
+"photographe": "Amine Kübranur Çakıroğlu",
+"page": "https://www.pexels.com/photo/close-up-of-crispy-bread-crust-texture-38594564/",
+"alt": "Detailed macro shot capturing the crispy texture of freshly baked bread crust.",
+"requete": "bread crust close up",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 38594564
+},
+"croute-04": {
+"photographe": "Skyler Ewing",
+"page": "https://www.pexels.com/photo/close-up-of-bread-9482666/",
+"alt": "Close-up of a freshly baked artisan sourdough bread resting on a floured surface.",
+"requete": "bread crust close up",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 9482666
+},
+"croute-05": {
+"photographe": "Jana Ohajdova",
+"page": "https://www.pexels.com/photo/close-up-of-rustic-sourdough-bread-slice-33988128/",
+"alt": "Freshly baked rustic sourdough bread slice showing detailed texture and crust.",
+"requete": "sourdough crust macro",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 33988128
+},
+"croute-06": {
+"photographe": "Damir K",
+"page": "https://www.pexels.com/photo/texture-of-handmade-rustic-bread-22941632/",
+"alt": "Detailed shot of artisan bread crust highlighting texture and baking artistry.",
+"requete": "sourdough crust macro",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 22941632
+},
+"croute-07": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/macro-shot-of-a-bread-with-holes-6660181/",
+"alt": "Detailed close-up of sliced artisan bread showing texture and crust.",
+"requete": "bread crumb texture",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6660181
+},
+"baguettes-01": {
+"photographe": "Inna Rabotyagina",
+"page": "https://www.pexels.com/photo/fresh-baguettes-bread-in-wicker-basket-on-table-near-bakery-9180199/",
+"alt": "Freshly baked delicious baguettes placed in wicker basket on table near bakery in daytime",
+"requete": "baguettes basket",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 9180199
+},
+"baguettes-02": {
+"photographe": "Anna Danilina",
+"page": "https://www.pexels.com/photo/artisanal-baguettes-in-rustic-bakery-setting-30509573/",
+"alt": "Freshly baked baguettes displayed in a rustic basket by a bakery window.",
+"requete": "baguettes basket",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 30509573
+},
+"baguettes-03": {
+"photographe": "Ron Lach",
+"page": "https://www.pexels.com/photo/bottle-of-wine-and-baguettes-in-picnic-basket-hanging-on-bike-handlebar-10220134/",
+"alt": "A picnic basket with baguettes and wine bottle attached to a bicycle, perfect for outdoor leisure.",
+"requete": "baguettes basket",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 10220134
+},
+"baguettes-04": {
+"photographe": "Tom Fisk",
+"page": "https://www.pexels.com/photo/artisan-bread-display-in-bali-bakery-34819157/",
+"alt": "An assortment of artisan bread beautifully arranged on wooden shelves in a Bali bakery.",
+"requete": "baguette bread rack",
+"portrait": false,
+"l": 1600,
+"h": 1466,
+"pexels_id": 34819157
+},
+"baguettes-05": {
+"photographe": "Gustavo Fring",
+"page": "https://www.pexels.com/photo/arms-holding-baguettes-7447278/",
+"alt": "A baker arranges freshly baked baguettes on a rack, wearing gloves for hygiene.",
+"requete": "baguette bread rack",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7447278
+},
+"baguettes-06": {
+"photographe": "Valeria Boltneva",
+"page": "https://www.pexels.com/photo/artisan-bakery-interior-with-freshly-baked-bread-29380155/",
+"alt": "A display of freshly baked bread and pastries in a cozy artisan bakery interior.",
+"requete": "baguette bread rack",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 29380155
+},
+"pains-01": {
+"photographe": "Skyler Ewing",
+"page": "https://www.pexels.com/photo/bread-on-wooden-table-with-brown-fabric-9482663/",
+"alt": "Close-up of a delicious artisan bread loaf dusted with flour on a wooden surface, conveying a warm, rustic feel.",
+"requete": "country bread loaf rustic",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9482663
+},
+"pains-02": {
+"photographe": "Skyler Ewing",
+"page": "https://www.pexels.com/photo/brown-bread-on-a-wooden-surface-10011797/",
+"alt": "Close-up of a freshly baked artisanal sourdough bread on a wooden surface with a linen cloth.",
+"requete": "country bread loaf rustic",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 10011797
+},
+"pains-03": {
+"photographe": "Burak Baban",
+"page": "https://www.pexels.com/photo/fresh-german-bread-in-berlin-bakery-30935145/",
+"alt": "Artisan German bread loaf in a bakery setting, highlighting fresh and traditional baking.",
+"requete": "rye bread loaf",
+"portrait": false,
+"l": 1600,
+"h": 1280,
+"pexels_id": 30935145
+},
+"pains-04": {
+"photographe": "Burak Baban",
+"page": "https://www.pexels.com/photo/artisan-rye-bread-display-in-berlin-studio-30969791/",
+"alt": "Close-up view of freshly baked rye bread loaves on a wooden board, showcasing traditional German craftsmanship.",
+"requete": "rye bread loaf",
+"portrait": false,
+"l": 1600,
+"h": 1280,
+"pexels_id": 30969791
+},
+"pains-05": {
+"photographe": "Christina & Peter",
+"page": "https://www.pexels.com/photo/rustic-whole-wheat-bread-on-wooden-board-30675188/",
+"alt": "Freshly baked rustic whole wheat bread loaf with slices on a wooden board.",
+"requete": "rye bread loaf",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 30675188
+},
+"pains-06": {
+"photographe": "Enes Türkoğlu",
+"page": "https://www.pexels.com/photo/freshly-baked-bread-on-display-in-bakery-40951619/",
+"alt": "Close-up of a variety of freshly baked bread on shelves in a Swedish bakery.",
+"requete": "bread loaves bakery shelf",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 40951619
+},
+"pains-07": {
+"photographe": "Indo",
+"page": "https://www.pexels.com/photo/shelves-of-bread-in-the-supermarket-17153168/",
+"alt": "A variety of fresh breads displayed on illuminated shelves in a bakery, showcasing artisanal baking.",
+"requete": "bread loaves bakery shelf",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 17153168
+},
+"pains-08": {
+"photographe": "Charles Chen",
+"page": "https://www.pexels.com/photo/sliced-whole-wheat-bread-on-wooden-board-33866861/",
+"alt": "Artistic shot of sliced whole wheat bread on a round wooden board with wheat stalks.",
+"requete": "whole grain bread loaf",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 33866861
+},
+"pains-09": {
+"photographe": "Jana Ohajdova",
+"page": "https://www.pexels.com/photo/close-up-of-artisan-multigrain-bread-loaf-33988124/",
+"alt": "Delicious artisan multigrain loaf topped with pumpkin and sunflower seeds.",
+"requete": "whole grain bread loaf",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 33988124
+},
+"pains-10": {
+"photographe": "Evgeniy Alekseyev",
+"page": "https://www.pexels.com/photo/brown-breads-and-wheat-grass-7333161/",
+"alt": "Close-up view of artisan breads with wheat in a basket for a rustic food presentation.",
+"requete": "rye bread loaf",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7333161
+},
+"viennoiseries-01": {
+"photographe": "Amine Kübranur Çakıroğlu",
+"page": "https://www.pexels.com/photo/freshly-baked-croissants-on-baking-tray-38594753/",
+"alt": "Golden, flaky croissants cooling on a baking tray, perfect for breakfast or brunch settings.",
+"requete": "croissants",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 38594753
+},
+"viennoiseries-02": {
+"photographe": "ready made",
+"page": "https://www.pexels.com/photo/two-brown-bread-3850374/",
+"alt": "Two freshly baked croissants on a reflective dark surface with dramatic lighting.",
+"requete": "croissants",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 3850374
+},
+"viennoiseries-03": {
+"photographe": "Manish Jain",
+"page": "https://www.pexels.com/photo/freshly-baked-artisan-croissants-in-berlin-bakery-30853716/",
+"alt": "Golden, flaky artisan croissants lined up in a Berlin bakery, perfect morning pastries.",
+"requete": "croissants",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 30853716
+},
+"viennoiseries-04": {
+"photographe": "Rebecca Strada",
+"page": "https://www.pexels.com/photo/delicious-chocolate-filled-croissant-close-up-40431663/",
+"alt": "Close-up of flaky, buttery croissant with rich chocolate filling.",
+"requete": "croissant close up layers",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 40431663
+},
+"viennoiseries-05": {
+"photographe": "Tuyền Nguyễn",
+"page": "https://www.pexels.com/photo/close-up-of-bread-15738015/",
+"alt": "Detailed close-up of a freshly baked croissant slice, highlighting its flaky texture and layers.",
+"requete": "croissant close up layers",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 15738015
+},
+"viennoiseries-06": {
+"photographe": "Amine Kübranur Çakıroğlu",
+"page": "https://www.pexels.com/photo/golden-croissants-fresh-from-the-oven-38935410/",
+"alt": "Close-up of freshly baked golden croissants showcasing detailed flaky layers.",
+"requete": "croissant close up layers",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 38935410
+},
+"viennoiseries-07": {
+"photographe": "Nano Erdozain",
+"page": "https://www.pexels.com/photo/close-up-of-unbaked-croissants-on-dark-surface-37923924/",
+"alt": "Fresh unbaked croissants ready for the oven. Perfect for a bakery setting.",
+"requete": "croissant close up layers",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 37923924
+},
+"viennoiseries-08": {
+"photographe": "Swarup Sarkar",
+"page": "https://www.pexels.com/photo/delicious-pain-au-chocolat-on-elegant-plate-32268778/",
+"alt": "Close-up of a fresh pain au chocolat on a stylish plate. Perfect detail and crispy texture.",
+"requete": "pain au chocolat",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 32268778
+},
+"viennoiseries-09": {
+"photographe": "Skyler Ewing",
+"page": "https://www.pexels.com/photo/three-brown-bread-on-ceramic-plate-8909323/",
+"alt": "Three flaky chocolate croissants displayed on a pastel plate, perfect for breakfast.",
+"requete": "pain au chocolat",
+"portrait": false,
+"l": 1600,
+"h": 1280,
+"pexels_id": 8909323
+},
+"viennoiseries-10": {
+"photographe": "Manish Jain",
+"page": "https://www.pexels.com/photo/freshly-baked-croissants-in-a-berlin-bakery-30853710/",
+"alt": "Close-up of artisanal croissants in a Berlin bakery. Perfect for breakfast and pastry lovers.",
+"requete": "pain au chocolat",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 30853710
+},
+"viennoiseries-11": {
+"photographe": "ready made",
+"page": "https://www.pexels.com/photo/croissants-on-a-tray-3850398/",
+"alt": "Freshly baked croissants in an oven, showcasing their golden texture and delicious appeal.",
+"requete": "croissants tray bakery",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 3850398
+},
+"patisserie-01": {
+"photographe": "Change C.C",
+"page": "https://www.pexels.com/photo/gourmet-eclairs-on-elegant-display-30700726/",
+"alt": "Delicious eclairs with white icing and meringue on golden trays, stylishly presented.",
+"requete": "eclair pastry",
+"portrait": false,
+"l": 1600,
+"h": 969,
+"pexels_id": 30700726
+},
+"patisserie-02": {
+"photographe": "Change C.C",
+"page": "https://www.pexels.com/photo/delicious-red-iced-eclairs-with-cream-toppings-30700724/",
+"alt": "Two gourmet red glazed eclairs with cream toppings on a dark background.",
+"requete": "eclair pastry",
+"portrait": false,
+"l": 1600,
+"h": 983,
+"pexels_id": 30700724
+},
+"patisserie-03": {
+"photographe": "Viktoriia Kondratiuk",
+"page": "https://www.pexels.com/photo/chocolate-covered-pretzels-on-a-grill-with-almonds-18330356/",
+"alt": "Delicious chocolate eclairs topped with almond flakes, perfect for dessert lovers.",
+"requete": "eclair pastry",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 18330356
+},
+"patisserie-04": {
+"photographe": "KübraAydın",
+"page": "https://www.pexels.com/photo/tart-with-mascarpone-and-berries-10990660/",
+"alt": "Tantalizing berry tart topped with creamy mascarpone and fresh fruits, perfect for dessert.",
+"requete": "fruit tart pastry",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 10990660
+},
+"patisserie-05": {
+"photographe": "Arthur Goulart",
+"page": "https://www.pexels.com/photo/close-up-shot-of-berries-12081755/",
+"alt": "A close-up of a luscious chocolate tart topped with fresh strawberries and blueberries.",
+"requete": "fruit tart pastry",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 12081755
+},
+"patisserie-06": {
+"photographe": "Nano Erdozain",
+"page": "https://www.pexels.com/photo/delicious-strawberry-tart-close-up-with-glaze-32590842/",
+"alt": "A close-up of a glazed strawberry tart, showcasing fresh strawberries and vibrant colors.",
+"requete": "strawberry tart",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 32590842
+},
+"patisserie-07": {
+"photographe": "Amine Kübranur Çakıroğlu",
+"page": "https://www.pexels.com/photo/exquisite-mille-feuille-pastry-with-fresh-berries-38587326/",
+"alt": "Delightful mille-feuille dessert topped with fresh strawberries and blackberries, perfect for high-end dining.",
+"requete": "mille feuille pastry",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 38587326
+},
+"patisserie-08": {
+"photographe": "Kadir Avşar",
+"page": "https://www.pexels.com/photo/a-piece-of-cake-with-strawberries-on-top-24869033/",
+"alt": "A delectable strawberry mille-feuille dessert garnished with fresh mint, served on a white plate.",
+"requete": "mille feuille pastry",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 24869033
+},
+"patisserie-09": {
+"photographe": "Geraud pfeiffer",
+"page": "https://www.pexels.com/photo/tart-with-meringue-on-plate-on-table-near-chair-6607420/",
+"alt": "Top view of delicious pie with meringue on plate placed on round white table near chair on wooden floor in light place",
+"requete": "lemon meringue tart",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6607420
+},
+"patisserie-10": {
+"photographe": "DΛVΞ GΛRCIΛ",
+"page": "https://www.pexels.com/photo/delicious-lemon-meringue-tart-on-rustic-table-39073425/",
+"alt": "Top view of a creamy lemon meringue tart on a rustic wooden table, highlighting its intricate design.",
+"requete": "lemon meringue tart",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 39073425
+},
+"patisserie-11": {
+"photographe": "Valeria Boltneva",
+"page": "https://www.pexels.com/photo/a-display-case-with-various-desserts-on-it-27304325/",
+"alt": "Elegant patisserie with a luxurious selection of gourmet desserts on display under warm lighting.",
+"requete": "french pastry display",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 27304325
+},
+"patisserie-12": {
+"photographe": "Valeria Boltneva",
+"page": "https://www.pexels.com/photo/eclair-with-powdered-sugar-8625943/",
+"alt": "Close-up of two mouthwatering eclairs topped with powdered sugar on a striped cloth.",
+"requete": "eclair pastry",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8625943
+},
+"gateaux-01": {
+"photographe": "Felicity Tai",
+"page": "https://www.pexels.com/photo/hand-over-cake-with-fruit-7966511/",
+"alt": "Close-up of a fresh fruit-topped cake being finished with a hand adding berries.",
+"requete": "strawberry cake fraisier",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7966511
+},
+"gateaux-02": {
+"photographe": "Fernando Oliveira",
+"page": "https://www.pexels.com/photo/cake-with-strawberries-and-ribbon-14780916/",
+"alt": "Delicious charlotte cake adorned with fresh strawberries and festive decor, perfect for Christmas celebrations.",
+"requete": "strawberry cake fraisier",
+"portrait": false,
+"l": 1600,
+"h": 1064,
+"pexels_id": 14780916
+},
+"gateaux-03": {
+"photographe": "Eiliv Aceron",
+"page": "https://www.pexels.com/photo/strawberry-cake-on-cake-stand-10311446/",
+"alt": "Delightful strawberry butter cake displayed on a cake stand, perfect for gourmet indulgence.",
+"requete": "strawberry cake fraisier",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 10311446
+},
+"gateaux-04": {
+"photographe": "Fatih Güney",
+"page": "https://www.pexels.com/photo/cakes-and-cookies-in-a-pastry-shop-17869890/",
+"alt": "Delicious selection of gourmet cakes and pastries in an Ankara pastry shop, beautifully displayed.",
+"requete": "chocolate entremet cake",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 17869890
+},
+"gateaux-05": {
+"photographe": "Anete Lusina",
+"page": "https://www.pexels.com/photo/hands-of-a-woman-decorating-a-cake-18613261/",
+"alt": "Close-up of hands decorating a chocolate cake with fresh strawberries and raspberries.",
+"requete": "chocolate entremet cake",
+"portrait": true,
+"l": 1065,
+"h": 1600,
+"pexels_id": 18613261
+},
+"gateaux-06": {
+"photographe": "Елена Селищева",
+"page": "https://www.pexels.com/photo/slices-of-chocolate-mousse-cake-in-close-up-photography-8601851/",
+"alt": "Indulgent chocolate mousse cake slices topped with whipped cream and nuts.",
+"requete": "chocolate entremet cake",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8601851
+},
+"gateaux-07": {
+"photographe": "Daniel & Hannah Snipes",
+"page": "https://www.pexels.com/photo/elegant-fruit-and-flower-topped-cake-29851874/",
+"alt": "White layered cake elegantly decorated with fresh fruits and flowers.",
+"requete": "birthday cake bakery elegant",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 29851874
+},
+"vitrine-01": {
+"photographe": "Miguel González",
+"page": "https://www.pexels.com/photo/pastries-on-trays-in-cafe-12329780/",
+"alt": "A delicious assortment of pastries and donuts showcased in a bakery window display.",
+"requete": "bakery display window",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 12329780
+},
+"vitrine-02": {
+"photographe": "Mathias Reding",
+"page": "https://www.pexels.com/photo/cake-under-cover-behind-window-15113031/",
+"alt": "A slice of cake on a white plate, under a glass dome, seen through a cafe window.",
+"requete": "bakery display window",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 15113031
+},
+"vitrine-03": {
+"photographe": "Mâide Arslan",
+"page": "https://www.pexels.com/photo/cakes-in-a-bakery-19652500/",
+"alt": "Luxurious chocolate cakes and desserts beautifully displayed in a Zurich bakery window.",
+"requete": "bakery display window",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 19652500
+},
+"vitrine-04": {
+"photographe": "Doğuş Subaşılar",
+"page": "https://www.pexels.com/photo/croissants-in-a-bakery-19474624/",
+"alt": "Delicious croissants and pastries displayed in a cozy bakery setting, perfect for food lovers.",
+"requete": "bakery counter pastries",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 19474624
+},
+"vitrine-05": {
+"photographe": "Furkan Tumer",
+"page": "https://www.pexels.com/photo/a-variety-of-breads-and-pastries-on-a-glass-display-counter-7405059/",
+"alt": "A variety of freshly baked pastries and breads in a glass display case at a bakery.",
+"requete": "bakery counter pastries",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7405059
+},
+"vitrine-06": {
+"photographe": "Valeria Boltneva",
+"page": "https://www.pexels.com/photo/assorted-pastries-on-display-in-artisan-bakery-29380144/",
+"alt": "Selection of artisanal pastries displayed behind glass at a bakery counter.",
+"requete": "bakery counter pastries",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 29380144
+},
+"vitrine-07": {
+"photographe": "Valeria Boltneva",
+"page": "https://www.pexels.com/photo/sweet-buns-on-display-19859270/",
+"alt": "Enticing variety of pastries in a bakery display, perfect for a sweet treat.",
+"requete": "bakery counter pastries",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 19859270
+},
+"vitrine-08": {
+"photographe": "Valeria Boltneva",
+"page": "https://www.pexels.com/photo/a-display-case-filled-with-pastries-and-other-food-27304305/",
+"alt": "A selection of fresh croissants and pastries in a bakery display case.",
+"requete": "bakery counter pastries",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 27304305
+},
+"vitrine-09": {
+"photographe": "Anhelina Vasylyk",
+"page": "https://www.pexels.com/photo/elegant-pastry-display-in-a-gourmet-bakery-34073612/",
+"alt": "A wide variety of elegant pastries and cakes displayed in a gourmet bakery counter.",
+"requete": "bakery counter pastries",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 34073612
+},
+"saison-01": {
+"photographe": "Erick Ortega",
+"page": "https://www.pexels.com/photo/rosca-de-reyes-on-tray-in-lerma-mexico-36943900/",
+"alt": "Close-up of a traditional Rosca de Reyes bread with candied fruit in Lerma, Mexico.",
+"requete": "king cake frangipane",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 36943900
+},
+"saison-02": {
+"photographe": "bynamnamnam",
+"page": "https://www.pexels.com/photo/chocolate-swiss-roll-cake-with-festive-decoration-34802108/",
+"alt": "Delicious chocolate Swiss roll cake with holiday decor. Perfect for festive celebrations.",
+"requete": "yule log cake",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 34802108
+},
+"saison-03": {
+"photographe": "Ilaria M",
+"page": "https://www.pexels.com/photo/a-loaf-of-bread-7884507/",
+"alt": "A top view of freshly baked homemade brioche bread on a marble countertop.",
+"requete": "brioche",
+"portrait": true,
+"l": 1064,
+"h": 1600,
+"pexels_id": 7884507
+},
+"saison-04": {
+"photographe": "Anhelina Vasylyk",
+"page": "https://www.pexels.com/photo/golden-homemade-pull-apart-bread-loaf-33658030/",
+"alt": "Freshly baked pull-apart bread loaf with a golden crust on rustic paper.",
+"requete": "brioche",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 33658030
+},
+"saison-05": {
+"photographe": "Annie  Japaud",
+"page": "https://www.pexels.com/photo/brown-pastry-on-white-ceramic-plate-7495210/",
+"alt": "Close-up of an apple tart and coffee in a cozy Galway cafe. Perfect for dessert lovers.",
+"requete": "apple tart",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7495210
+},
+"saison-06": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/loaf-of-bread-on-brown-wooden-chopping-board-8963974/",
+"alt": "Delicious homemade loaf on a wooden board with scattered ingredients, perfect for baking enthusiasts.",
+"requete": "gingerbread loaf",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8963974
+},
+"matin-01": {
+"photographe": "furkanfdemir",
+"page": "https://www.pexels.com/photo/anonymous-worker-packing-bread-while-assembling-order-7020283/",
+"alt": "Crop male worker wrapping loaf into paper on cutting board while assembling order",
+"requete": "bread paper bag",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7020283
+},
+"matin-02": {
+"photographe": "SHVETS production",
+"page": "https://www.pexels.com/photo/paper-boat-beside-baguettes-and-a-bag-with-apple-on-a-wooden-surface-8929614/",
+"alt": "A scenic still life arrangement featuring baguettes, a green apple, and a paper boat on a wooden surface.",
+"requete": "bread paper bag",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8929614
+},
+"matin-03": {
+"photographe": "Natalia Olivera",
+"page": "https://www.pexels.com/photo/freshly-baked-rolls-in-rustic-setting-30666797/",
+"alt": "Close-up of freshly baked rolls in a paper bag surrounded by herbs on a woven mat.",
+"requete": "bread paper bag",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 30666797
+},
+"matin-04": {
+"photographe": "Silvio Pelegrin",
+"page": "https://www.pexels.com/photo/crispy-artisan-bread-in-paper-bag-on-white-30888595/",
+"alt": "Fresh artisanal breads peeking out of a brown paper bag on white backdrop.",
+"requete": "bread paper bag",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 30888595
+},
+"matin-05": {
+"photographe": "Mindaugas Skrupskelis",
+"page": "https://www.pexels.com/photo/bread-on-ceramic-plate-near-cup-of-coffee-11551934/",
+"alt": "Delicious croissant with a mug of coffee on a wooden tray, perfect for breakfast.",
+"requete": "croissant coffee morning",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 11551934
+},
+"matin-06": {
+"photographe": "Earth Photart",
+"page": "https://www.pexels.com/photo/outdoor-coffee-table-with-croissants-in-milan-38734714/",
+"alt": "Relaxing outdoor café scene with croissants and espresso in Milan, Italy.",
+"requete": "croissant coffee morning",
+"portrait": true,
+"l": 1200,
+"h": 1600,
+"pexels_id": 38734714
+},
+"matin-07": {
+"photographe": "Sarah Khan",
+"page": "https://www.pexels.com/photo/baker-sitting-near-oven-5475050/",
+"alt": "Elderly man baking bread in a traditional Moroccan oven. Captures the essence of artisanal baking.",
+"requete": "baker morning bakery",
+"portrait": true,
+"l": 1110,
+"h": 1600,
+"pexels_id": 5475050
+},
+"galette-01": {
+"photographe": "Valeria Boltneva",
+"page": "https://www.pexels.com/photo/delicious-sweet-rolls-19859269/",
+"alt": "Close-up view of various golden pastries with icing, displayed in rows.",
+"requete": "pithivier",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 19859269
+},
+"galette-02": {
+"photographe": "Valeria Boltneva",
+"page": "https://www.pexels.com/photo/cream-puffs-topped-with-almonds-16402093/",
+"alt": "Delicious cream puffs topped with powdered sugar and almond slices.",
+"requete": "puff pastry almond pie",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 16402093
+},
+"galette-03": {
+"photographe": "Valeria Boltneva",
+"page": "https://www.pexels.com/photo/a-pastry-with-almonds-on-top-is-on-a-plate-27304368/",
+"alt": "Delicious almond croissant drizzled with icing, perfect for breakfast or a sweet treat.",
+"requete": "puff pastry almond pie",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 27304368
+}
+}

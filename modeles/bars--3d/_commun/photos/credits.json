@@ -1,0 +1,535 @@
+{
+ "comptoir-01": {
+  "photographe": "Amine",
+  "page": "https://www.pexels.com/photo/man-behind-a-bar-counter-16025801/",
+  "alt": "A barista prepares coffee in a modern café, showcasing an inviting and stylish interior.",
+  "requete": "bar counter daylight",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 16025801
+ },
+ "comptoir-02": {
+  "photographe": "Mohammed-Ali  Hamadache",
+  "page": "https://www.pexels.com/photo/cozy-cafe-interior-with-modern-decor-38292581/",
+  "alt": "Charming cafe interior featuring a modern bar setup with hanging lights and glassware.",
+  "requete": "zinc bar counter cafe paris",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 38292581
+ },
+ "comptoir-03": {
+  "photographe": "Max Vakhtbovych",
+  "page": "https://www.pexels.com/photo/a-small-liquor-bar-beside-the-stairs-7598362/",
+  "alt": "Elegant modern bar with glass walls, liquor shelves, and stylish seating in natural light.",
+  "requete": "empty bar counter sunlight window",
+  "portrait": false,
+  "l": 1600,
+  "h": 1068,
+  "pexels_id": 7598362
+ },
+ "comptoir-04": {
+  "photographe": "Gül Işık",
+  "page": "https://www.pexels.com/photo/interior-design-of-cafe-15860802/",
+  "alt": "A modern, sunlit café in Arnavutköy, Istanbul featuring sleek furniture and minimalist design.",
+  "requete": "empty bar counter sunlight window",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 15860802
+ },
+ "comptoir-05": {
+  "photographe": "Raphael Loquellano",
+  "page": "https://www.pexels.com/photo/brown-wooden-table-with-chairs-9595445/",
+  "alt": "A well-lit coffee shop interior showcasing a modern design with bar seating and window view.",
+  "requete": "empty bar counter sunlight window",
+  "portrait": true,
+  "l": 1280,
+  "h": 1600,
+  "pexels_id": 9595445
+ },
+ "terrasse-01": {
+  "photographe": "Josh Withers",
+  "page": "https://www.pexels.com/photo/french-street-cafe-16773422/",
+  "alt": "A cozy Parisian café with vibrant floral decorations on a bustling city street.",
+  "requete": "cafe terrace sunset france",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 16773422
+ },
+ "terrasse-02": {
+  "photographe": "Harriet B.",
+  "page": "https://www.pexels.com/photo/a-woman-sitting-at-a-table-in-a-cafe-15652571/",
+  "alt": "Elegant Parisian terrace with wicker chairs and striped awning. Ideal for travel and lifestyle imagery.",
+  "requete": "cafe terrace sunset france",
+  "portrait": true,
+  "l": 1068,
+  "h": 1600,
+  "pexels_id": 15652571
+ },
+ "terrasse-03": {
+  "photographe": "Laura Musikanski",
+  "page": "https://www.pexels.com/photo/round-tables-and-wooden-chairs-arranged-beside-a-wall-6020231/",
+  "alt": "Elegant Parisian outdoor cafe scene with woven chairs and tables on a busy street.",
+  "requete": "cafe terrace sunset france",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 6020231
+ },
+ "terrasse-04": {
+  "photographe": "Adrien Olichon",
+  "page": "https://www.pexels.com/photo/people-sitting-in-street-cafe-4806008/",
+  "alt": "People sitting on chairs at tables on terrace of cafeteria with marquise on sunny sunny street with cars in city",
+  "requete": "cafe terrace sunset france",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 4806008
+ },
+ "terrasse-05": {
+  "photographe": "pipop kunachon",
+  "page": "https://www.pexels.com/photo/chairs-and-tables-in-a-restaurant-18675116/",
+  "alt": "Chic outdoor patio seating with colorful chairs and tables, reflecting a modern design aesthetic.",
+  "requete": "bistro terrace tables evening",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 18675116
+ },
+ "terrasse-06": {
+  "photographe": "Helena Jankovičová Kováčová",
+  "page": "https://www.pexels.com/photo/charming-outdoor-cafe-seating-in-sunlit-alley-31188278/",
+  "alt": "A lively outdoor cafe scene with people enjoying sunny weather in a European alley.",
+  "requete": "people terrace cafe golden hour",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 31188278
+ },
+ "cocktails-01": {
+  "photographe": "🇻🇳🇻🇳Nguyễn Tiến Thịnh 🇻🇳🇻🇳",
+  "page": "https://www.pexels.com/photo/refreshing-summer-cocktails-on-wooden-table-39218044/",
+  "alt": "Two refreshing cocktails on a sunlit wooden table, perfect for summer relaxation.",
+  "requete": "cocktail glass sunlight table",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 39218044
+ },
+ "cocktails-02": {
+  "photographe": "Amar  Preciado",
+  "page": "https://www.pexels.com/photo/cold-drink-on-table-in-cafe-17653583/",
+  "alt": "A tall glass of iced cocktail with red syrup on a wooden table creates a refreshing atmosphere.",
+  "requete": "cocktail glass sunlight table",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 17653583
+ },
+ "cocktails-03": {
+  "photographe": "Sóc Năng Động",
+  "page": "https://www.pexels.com/photo/refreshing-guava-cocktail-with-ice-and-fruit-garnish-33281925/",
+  "alt": "A vibrant guava cocktail served with ice and fresh guava slices in sunlight.",
+  "requete": "cocktail glass sunlight table",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 33281925
+ },
+ "cocktails-04": {
+  "photographe": "Nati",
+  "page": "https://www.pexels.com/photo/lavender-themed-outdoor-summer-refreshment-setup-32677317/",
+  "alt": "A vibrant summer scene featuring a cocktail and chips beside blooming lavender.",
+  "requete": "cocktail glass sunlight table",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 32677317
+ },
+ "cocktails-05": {
+  "photographe": "Olena Bohovyk",
+  "page": "https://www.pexels.com/photo/glasses-of-cocktail-drinks-on-white-table-3743529/",
+  "alt": "Three citrus cocktails garnished with rosemary on an outdoor table in Kyiv.",
+  "requete": "cocktail glass sunlight table",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 3743529
+ },
+ "cocktails-06": {
+  "photographe": "kaboompics",
+  "page": "https://www.pexels.com/photo/glass-of-alcohol-cocktail-on-white-surface-4021879/",
+  "alt": "From above faceted glass of cold fresh drink on white plain background in sunlight",
+  "requete": "lemon cocktail garnish closeup",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 4021879
+ },
+ "cocktails-07": {
+  "photographe": "kaboompics",
+  "page": "https://www.pexels.com/photo/glass-of-fresh-drink-on-white-background-4021983/",
+  "alt": "Flat lay of glass of refreshing cold drink made of mint and lemon placed on white background",
+  "requete": "lemon cocktail garnish closeup",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 4021983
+ },
+ "cocktails-08": {
+  "photographe": "Petra Nesti",
+  "page": "https://www.pexels.com/photo/refreshing-aperitifs-at-sardinian-cafe-terrace-38811451/",
+  "alt": "Enjoying vibrant aperitifs and appetizers on a sunny Sardinian terrace.",
+  "requete": "cocktail glass sunlight table",
+  "portrait": true,
+  "l": 1200,
+  "h": 1600,
+  "pexels_id": 38811451
+ },
+ "vins-01": {
+  "photographe": "Cup of  Couple",
+  "page": "https://www.pexels.com/photo/wine-glasses-with-red-wine-8473218/",
+  "alt": "Elegant glasses of red wine on a sunlit table with grapes create a warm, inviting atmosphere.",
+  "requete": "glass of red wine sunlight",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 8473218
+ },
+ "vins-02": {
+  "photographe": "Liliāna Legzdiņa",
+  "page": "https://www.pexels.com/photo/glass-with-red-wine-on-windowsill-15775041/",
+  "alt": "A single glass of red wine elegantly placed on a sunlit windowsill, capturing warmth and tranquility.",
+  "requete": "glass of red wine sunlight",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 15775041
+ },
+ "vins-03": {
+  "photographe": "Bade Saba",
+  "page": "https://www.pexels.com/photo/clear-wine-glass-with-red-wine-14465764/",
+  "alt": "Close-up of a red wine glass on a rustic wood surface with natural lighting.",
+  "requete": "glass of red wine sunlight",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 14465764
+ },
+ "vins-04": {
+  "photographe": "Studio Naae",
+  "page": "https://www.pexels.com/photo/elegant-wine-glasses-on-urban-terrace-table-34726151/",
+  "alt": "Two glasses of white wine on a table outside a cafe. Perfect setting for relaxation.",
+  "requete": "wine bar daylight glasses",
+  "portrait": true,
+  "l": 1200,
+  "h": 1600,
+  "pexels_id": 34726151
+ },
+ "vins-05": {
+  "photographe": "Margarita",
+  "page": "https://www.pexels.com/photo/person-holding-a-glass-of-white-wine-20547161/",
+  "alt": "Close-up of a hand holding a wineglass with white wine in a sunlit room with plants.",
+  "requete": "wine tasting table sunlight",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 20547161
+ },
+ "vins-06": {
+  "photographe": "Nadin Sh",
+  "page": "https://www.pexels.com/photo/red-wine-in-glass-on-table-18078964/",
+  "alt": "Elevated view of red and white wine glasses casting shadows on a table.",
+  "requete": "glass of red wine sunlight",
+  "portrait": true,
+  "l": 1200,
+  "h": 1600,
+  "pexels_id": 18078964
+ },
+ "bieres-01": {
+  "photographe": "Amar  Preciado",
+  "page": "https://www.pexels.com/photo/drink-with-straw-in-glass-on-table-17653575/",
+  "alt": "A glass of beer with a straw casting reflections on a wooden table in warm sunlight.",
+  "requete": "beer glass sunlight table",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 17653575
+ },
+ "bieres-02": {
+  "photographe": "Engin Akyurt",
+  "page": "https://www.pexels.com/photo/close-up-photo-of-beer-mug-11188309/",
+  "alt": "Close-up of beer mug on wooden table with blurred outdoor background.",
+  "requete": "beer glass sunlight table",
+  "portrait": false,
+  "l": 1600,
+  "h": 1200,
+  "pexels_id": 11188309
+ },
+ "bieres-03": {
+  "photographe": "Ricardo M M",
+  "page": "https://www.pexels.com/photo/glass-of-beer-on-outdoor-cafe-table-in-madrid-36245804/",
+  "alt": "Refreshing beer with olives on a marble table in a Madrid café.",
+  "requete": "beer glass sunlight table",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 36245804
+ },
+ "bieres-04": {
+  "photographe": "Engin Akyurt",
+  "page": "https://www.pexels.com/photo/man-holding-a-glass-of-beer-11188312/",
+  "alt": "A person in a black jacket holding a clear glass of beer outdoors on a sunny day.",
+  "requete": "beer glass sunlight table",
+  "portrait": false,
+  "l": 1600,
+  "h": 1200,
+  "pexels_id": 11188312
+ },
+ "bieres-05": {
+  "photographe": "Engin Akyurt",
+  "page": "https://www.pexels.com/photo/beer-filled-mug-on-table-1552630/",
+  "alt": "A refreshing cold beer in a clear glass mug set outdoors on a sunny day.",
+  "requete": "pint of beer pub window",
+  "portrait": false,
+  "l": 1600,
+  "h": 1068,
+  "pexels_id": 1552630
+ },
+ "bieres-06": {
+  "photographe": "Donovan Kelly",
+  "page": "https://www.pexels.com/photo/a-wooden-tray-with-several-beers-on-it-27623559/",
+  "alt": "A vibrant beer flight displayed on a rustic wood table outdoors during a sunny day.",
+  "requete": "beer glass sunlight table",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 27623559
+ },
+ "cafe-01": {
+  "photographe": "Amar  Preciado",
+  "page": "https://www.pexels.com/photo/person-holding-white-ceramic-cup-with-saucer-14110994/",
+  "alt": "A barista places a latte and croissant on a counter, creating a warm cafe atmosphere.",
+  "requete": "coffee cup zinc counter",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 14110994
+ },
+ "cafe-02": {
+  "photographe": "Muhammed Şahin",
+  "page": "https://www.pexels.com/photo/cozy-cafe-setting-with-steaming-coffee-36450986/",
+  "alt": "Warm and inviting cafe scene with steaming coffee cups on wooden trays.",
+  "requete": "espresso cup bar counter",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 36450986
+ },
+ "cafe-03": {
+  "photographe": "Nur",
+  "page": "https://www.pexels.com/photo/cozy-coffee-shop-interior-with-latte-art-36038129/",
+  "alt": "A latte with heart-shaped art on a table in a modern coffee shop setting.",
+  "requete": "coffee cup zinc counter",
+  "portrait": true,
+  "l": 1200,
+  "h": 1600,
+  "pexels_id": 36038129
+ },
+ "cafe-04": {
+  "photographe": "Şeydanur Yıldız",
+  "page": "https://www.pexels.com/photo/cozy-coffee-shop-with-steaming-cappuccino-36203333/",
+  "alt": "Warm cappuccino on countertop in urban cafe with blurred background.",
+  "requete": "coffee cup zinc counter",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 36203333
+ },
+ "cafe-05": {
+  "photographe": "🇻🇳🇻🇳 Việt Anh Nguyễn 🇻🇳🇻🇳",
+  "page": "https://www.pexels.com/photo/croissant-and-iced-coffee-on-a-cafe-counter-32355725/",
+  "alt": "Delicious croissant with creamy dip and iced coffee set on a cafe counter.",
+  "requete": "cafe bar morning croissant counter",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 32355725
+ },
+ "salle-01": {
+  "photographe": "Valeria Boltneva",
+  "page": "https://www.pexels.com/photo/interior-of-an-empty-cafe-20505442/",
+  "alt": "A stylish and contemporary cafe interior with wooden tables and seating in a cozy atmosphere.",
+  "requete": "cozy bar interior daylight",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 20505442
+ },
+ "salle-02": {
+  "photographe": "Cup of Honey Lemon",
+  "page": "https://www.pexels.com/photo/cozy-cafe-interior-with-large-windows-39651170/",
+  "alt": "Cozy cafe interior with large windows and natural light, creating a warm and inviting atmosphere.",
+  "requete": "bistro interior window light",
+  "portrait": true,
+  "l": 1200,
+  "h": 1600,
+  "pexels_id": 39651170
+ },
+ "salle-03": {
+  "photographe": "Alp Yıldızlar",
+  "page": "https://www.pexels.com/photo/modern-cafe-interior-14994661/",
+  "alt": "Inviting café interior featuring modern design, natural light, and stylish seating arrangement.",
+  "requete": "bistro interior window light",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 14994661
+ },
+ "salle-04": {
+  "photographe": "hissetmehurriyeti",
+  "page": "https://www.pexels.com/photo/brown-wooden-chair-and-golden-table-14866319/",
+  "alt": "Elegant indoor café setting featuring a vintage wooden chair, marble table, and lush greenery.",
+  "requete": "bistro interior window light",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 14866319
+ },
+ "salle-05": {
+  "photographe": "Valeria Boltneva",
+  "page": "https://www.pexels.com/photo/openwork-lampshade-above-cafe-table-18330006/",
+  "alt": "A modern café with geometric light fixtures and sunlit tables, creating a cozy atmosphere.",
+  "requete": "bistro interior window light",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 18330006
+ },
+ "salle-06": {
+  "photographe": "Ketut Subiyanto",
+  "page": "https://www.pexels.com/photo/a-group-of-people-catching-up-while-having-drinks-5054609/",
+  "alt": "Friends enjoying drinks and conversation at a rooftop during the day.",
+  "requete": "people chatting bar daytime",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 5054609
+ },
+ "salle-07": {
+  "photographe": "Ketut Subiyanto",
+  "page": "https://www.pexels.com/photo/people-sitting-at-the-bar-5055261/",
+  "alt": "Friends enjoying drinks and conversations in a stylish urban bar setting.",
+  "requete": "people chatting bar daytime",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 5055261
+ },
+ "grignoter-01": {
+  "photographe": "Antoni Shkraba",
+  "page": "https://www.pexels.com/photo/close-up-photo-of-fresh-olives-5589038/",
+  "alt": "A close-up view of fresh green olives in a ceramic bowl on marble surface.",
+  "requete": "olives bowl aperitif table",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 5589038
+ },
+ "grignoter-02": {
+  "photographe": "Diana ✨",
+  "page": "https://www.pexels.com/photo/olives-in-white-bowl-on-table-with-sunlight-33312365/",
+  "alt": "A white bowl of green olives on a table with a glass in blurry sunlight.",
+  "requete": "olives bowl aperitif table",
+  "portrait": false,
+  "l": 1600,
+  "h": 1065,
+  "pexels_id": 33312365
+ },
+ "grignoter-03": {
+  "photographe": "Matias Mango",
+  "page": "https://www.pexels.com/photo/dinner-served-on-a-terrace-in-sunlight-20351629/",
+  "alt": "A stylish dining table with gourmet dishes and a cocktail in the warm evening sunlight, perfect for a chic meal.",
+  "requete": "olives bowl aperitif table",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 20351629
+ },
+ "grignoter-04": {
+  "photographe": "Gül Işık",
+  "page": "https://www.pexels.com/photo/small-bowls-with-toppings-served-on-plate-with-bowl-of-salad-10084458/",
+  "alt": "A trio of sauces with olives and a vibrant vegetable salad on a wooden table.",
+  "requete": "olives bowl aperitif table",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 10084458
+ },
+ "grignoter-05": {
+  "photographe": "Alexy Almond",
+  "page": "https://www.pexels.com/photo/photo-of-cheese-on-wooden-tray-3758132/",
+  "alt": "A gourmet cheese platter featuring assorted cheeses, olives, and fresh tomatoes, ideal for dining and food photography.",
+  "requete": "cheese board aperitif",
+  "portrait": true,
+  "l": 1068,
+  "h": 1600,
+  "pexels_id": 3758132
+ },
+ "grignoter-06": {
+  "photographe": "Dzenina Lukac",
+  "page": "https://www.pexels.com/photo/bowl-of-french-fries-1583891/",
+  "alt": "A tempting bowl of golden french fries, perfect for any meal or snack.",
+  "requete": "fries bowl bar table",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 1583891
+ },
+ "grignoter-07": {
+  "photographe": "kaboompics",
+  "page": "https://www.pexels.com/photo/bread-with-cheese-and-vegetables-on-the-wooden-surface-6660309/",
+  "alt": "Tastefully arranged charcuterie platter with cheese, fresh vegetables, and almonds.",
+  "requete": "tapas plate sunlight",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 6660309
+ },
+ "terrasse-07": {
+  "photographe": "Adrien Olichon",
+  "page": "https://www.pexels.com/photo/people-sitting-in-street-cafe-4806008/",
+  "alt": "Tables et chaises cannées bleues en terrasse, sous un store, au soleil",
+  "requete": "cafe terrace sunset france",
+  "portrait": true,
+  "l": 576,
+  "h": 656,
+  "pexels_id": 4806008,
+  "recadree_de": "terrasse-04"
+ },
+ "terrasse-08": {
+  "photographe": "Harriet B.",
+  "page": "https://www.pexels.com/photo/a-woman-sitting-at-a-table-in-a-cafe-15652571/",
+  "alt": "Chaises en rotin et guéridons sur une terrasse de café",
+  "requete": "cafe terrace sunset france",
+  "portrait": false,
+  "l": 1068,
+  "h": 800,
+  "pexels_id": 15652571,
+  "recadree_de": "terrasse-02"
+ },
+ "salle-08": {
+  "photographe": "Cup of Honey Lemon",
+  "page": "https://www.pexels.com/photo/cozy-cafe-interior-with-large-windows-39651170/",
+  "alt": "Cozy cafe interior with large windows and natural light, creating a warm and inviting atmosphere.",
+  "requete": "bistro interior window light",
+  "portrait": true,
+  "l": 1032,
+  "h": 1552,
+  "pexels_id": 39651170,
+  "recadree_de": "salle-02"
+ }
+}

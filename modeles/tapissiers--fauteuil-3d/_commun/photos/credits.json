@@ -1,0 +1,592 @@
+{
+"atelier-01": {
+"photographe": "KATRIN  BOLOVTSOVA",
+"page": "https://www.pexels.com/photo/dried-flowers-on-old-desk-5393439/",
+"alt": "Vintage desk with dried flowers, art supplies, and rustic decor in a creative studio setting.",
+"requete": "furniture restoration workshop",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5393439
+},
+"atelier-02": {
+"photographe": "Ivan S",
+"page": "https://www.pexels.com/photo/black-and-brown-wooden-handle-4491883/",
+"alt": "Collection of vintage carpentry tools arranged on a round wooden table.",
+"requete": "furniture restoration workshop",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 4491883
+},
+"atelier-03": {
+"photographe": "Bem Partington",
+"page": "https://www.pexels.com/photo/storage-of-carpets-20531149/",
+"alt": "A vibrant display of diverse fabric rolls stacked on shop shelves indoors.",
+"requete": "upholstery workshop",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 20531149
+},
+"atelier-04": {
+"photographe": "Anna Shvets",
+"page": "https://www.pexels.com/photo/crop-tailor-measuring-piece-of-fabric-in-workshop-5830633/",
+"alt": "Crop anonymous male designer standing at table with ruler and measuring piece of cloth during work in atelier",
+"requete": "upholsterer workshop",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5830633
+},
+"mains-01": {
+"photographe": "Baraa Obied",
+"page": "https://www.pexels.com/photo/hands-weaving-traditional-textile-in-syria-36639339/",
+"alt": "Close-up of hands weaving intricate traditional textile, showcasing cultural craftsmanship in Syria.",
+"requete": "upholsterer hands",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 36639339
+},
+"mains-02": {
+"photographe": "Umar Aliyu",
+"page": "https://www.pexels.com/photo/elderly-artisan-sewing-traditional-fabric-detail-40785834/",
+"alt": "Close-up of an elderly artisan sewing vibrant traditional fabric in Katsina, Nigeria.",
+"requete": "upholsterer hands",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 40785834
+},
+"mains-03": {
+"photographe": "Anna Shvets",
+"page": "https://www.pexels.com/photo/close-up-of-woman-hands-sewing-fabric-5830694/",
+"alt": "Close-up of hands using a sewing machine to stitch black fabric, showcasing craftsmanship.",
+"requete": "upholsterer hands",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5830694
+},
+"mains-04": {
+"photographe": "apertur 2.8",
+"page": "https://www.pexels.com/photo/close-up-of-hands-crafting-handmade-fabric-35731454/",
+"alt": "Detailed close-up of hands skillfully crafting a textured handmade fabric with intricate embroidery.",
+"requete": "hands sewing fabric craft",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 35731454
+},
+"mains-05": {
+"photographe": "Jahra Tasfia Reza",
+"page": "https://www.pexels.com/photo/close-up-of-sewing-machine-needle-in-action-33706427/",
+"alt": "Detailed view of a sewing machine needle stitching fabric, showcasing precision craftsmanship.",
+"requete": "hands sewing fabric craft",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 33706427
+},
+"mains-06": {
+"photographe": "Berna",
+"page": "https://www.pexels.com/photo/folded-fabrics-and-scissors-on-a-table-35009339/",
+"alt": "Image of stacked fabrics in various colors with scissors on a table, perfect for craft and sewing themes.",
+"requete": "upholstery hands fabric",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 35009339
+},
+"carcasse-02": {
+"photographe": "Rahib Yaqubov",
+"page": "https://www.pexels.com/photo/restaurant-in-provence-style-16899822/",
+"alt": "A cozy dining setup with a blue chair, vintage table, and ornate wall art, exuding Provençal charm.",
+"requete": "stripped chair frame",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 16899822
+},
+"carcasse-03": {
+"photographe": "Yusra  Mizgin Günay",
+"page": "https://www.pexels.com/photo/close-up-of-ornamented-chair-15948887/",
+"alt": "A green upholstered wooden chair with intricate carvings on an outdoor wooden deck.",
+"requete": "antique chair restoration",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 15948887
+},
+"carcasse-04": {
+"photographe": "Reggie Pankova",
+"page": "https://www.pexels.com/photo/brown-wooden-chair-near-white-cabinet-11154793/",
+"alt": "Beautiful vintage wooden chair set against an ornate white cabinet, exuding classic elegance and charm.",
+"requete": "antique chair restoration",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 11154793
+},
+"ressorts-01": {
+"photographe": "Amel Uzunovic",
+"page": "https://www.pexels.com/photo/close-up-of-a-natural-twine-ball-on-neutral-background-36332114/",
+"alt": "Detailed image of a jute twine ball, showcasing texture and fibers.",
+"requete": "jute webbing chair",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 36332114
+},
+"ressorts-02": {
+"photographe": "Keegan Checks",
+"page": "https://www.pexels.com/photo/close-up-of-handcrafted-wicker-chair-detail-39836705/",
+"alt": "Intricate wicker craftsmanship showcased in a close-up of a chair's woven pattern.",
+"requete": "jute webbing chair",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 39836705
+},
+"tissus-01": {
+"photographe": "Théo Cold",
+"page": "https://www.pexels.com/photo/neatly-rolled-green-fabric-on-display-stand-34005900/",
+"alt": "Three rolled green fabrics neatly displayed on a black stand indoors, with a blurred background.",
+"requete": "fabric rolls",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 34005900
+},
+"tissus-02": {
+"photographe": "Sydney Sang",
+"page": "https://www.pexels.com/photo/assorted-fabric-rolls-on-wooden-floor-29396285/",
+"alt": "Colorful fabric rolls laid out on a wooden floor, showcasing texture and patterns.",
+"requete": "fabric rolls",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 29396285
+},
+"tissus-03": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/woman-choosing-from-fabric-swatches-6580010/",
+"alt": "Close-up of hands examining various textured fabric swatches in a book.",
+"requete": "fabric swatches",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6580010
+},
+"tissus-04": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/different-textures-of-fabrics-6580549/",
+"alt": "Assorted fabric and textile samples with color swatches for design inspiration.",
+"requete": "fabric swatches",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6580549
+},
+"tissus-05": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/woman-picking-paint-color-and-fabric-from-samples-4968580/",
+"alt": "Interior designer holds textile samples for a renovation project, showcasing a modern and creative workspace.",
+"requete": "fabric swatches",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 4968580
+},
+"tissus-06": {
+"photographe": "Magda Ehlers",
+"page": "https://www.pexels.com/photo/layered-textile-display-with-various-patterns-32655894/",
+"alt": "An assortment of layered fabrics showcasing diverse textures and neutral colors, ideal for textile inspiration.",
+"requete": "textile samples interior",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 32655894
+},
+"tissus-07": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/hand-holding-thread-and-fabric-samples-4968584/",
+"alt": "Hands holding fabric and thread samples for interior design inspiration.",
+"requete": "textile samples interior",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 4968584
+},
+"fauteuil-01": {
+"photographe": "Valeria Nikitina",
+"page": "https://www.pexels.com/photo/photograph-of-an-armchair-with-wheels-14100420/",
+"alt": "Elegant yellow armchair with wheels against a minimalist white wall, perfect for interiors.",
+"requete": "mustard armchair",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 14100420
+},
+"fauteuil-02": {
+"photographe": "hello aesthe",
+"page": "https://www.pexels.com/photo/armchairs-near-mirror-15707785/",
+"alt": "Two vintage armchairs and a large ornate mirror in an elegant room interior.",
+"requete": "vintage armchair interior",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 15707785
+},
+"fauteuil-03": {
+"photographe": "Ayşegül  Aytören",
+"page": "https://www.pexels.com/photo/vintage-lounge-area-with-velvet-chairs-39367047/",
+"alt": "Cozy vintage lounge area featuring elegant velvet chairs and rustic decor.",
+"requete": "velvet armchair interior",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 39367047
+},
+"fauteuil-04": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/photo-of-a-blue-and-brown-armchair-8860197/",
+"alt": "An ornate vintage armchair sits in a stylish, beautifully decorated interior room, exuding class.",
+"requete": "vintage armchair interior",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8860197
+},
+"fauteuil-05": {
+"photographe": "Max Vakhtbovych",
+"page": "https://www.pexels.com/photo/interior-of-room-with-retro-furniture-6186506/",
+"alt": "Vintage interior with gray armchair placed near white table on dark floor near wall",
+"requete": "bergere armchair",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 6186506
+},
+"fauteuil-06": {
+"photographe": "Max Vakhtbovych",
+"page": "https://www.pexels.com/photo/part-of-stylish-room-with-new-furniture-6198655/",
+"alt": "Interior of modern living room with comfortable armchair under lamp and bedside table near wide window",
+"requete": "armchair living room",
+"portrait": true,
+"l": 1138,
+"h": 1600,
+"pexels_id": 6198655
+},
+"canape-01": {
+"photographe": "Vladyslav Dukhin",
+"page": "https://www.pexels.com/photo/cozy-sunlit-living-room-with-green-velvet-sofa-30520758/",
+"alt": "A serene living room featuring a sunlit green velvet sofa and modern minimal decor.",
+"requete": "velvet sofa living room",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 30520758
+},
+"canape-03": {
+"photographe": "Rauf Allahverdiyev",
+"page": "https://www.pexels.com/photo/sofa-on-parquet-in-spacious-room-18701384/",
+"alt": "Spacious living room in Baku, featuring a vintage sofa, elegant mirror, and wooden parquet flooring.",
+"requete": "vintage sofa interior",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 18701384
+},
+"canape-04": {
+"photographe": "Sueda Dilli",
+"page": "https://www.pexels.com/photo/elegant-vintage-sofa-in-bright-sunlit-room-30992355/",
+"alt": "Vintage sofa set against a sunlit window with decorative plants, exuding classic elegance.",
+"requete": "vintage sofa interior",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 30992355
+},
+"canape-05": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/pinned-brass-buttons-in-an-armchair-6246254/",
+"alt": "Close-up of a luxurious brown suede armchair with decorative stud detail, perfect for interiors.",
+"requete": "chesterfield sofa",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6246254
+},
+"style-01": {
+"photographe": "Oğuzhan Karataş",
+"page": "https://www.pexels.com/photo/yildiz-sarayi-27775790/",
+"alt": "Luxurious interior featuring an ornate chair, rich curtains, and elegant decor in an Istanbul palace.",
+"requete": "louis xvi chair",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 27775790
+},
+"style-02": {
+"photographe": "Oğuzhan Karataş",
+"page": "https://www.pexels.com/photo/yildiz-sarayi-27862550/",
+"alt": "A refined antique armchair with intricate design, set in a luxurious interior in Istanbul, Turkey.",
+"requete": "louis xvi chair",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 27862550
+},
+"style-03": {
+"photographe": "HONG SON",
+"page": "https://www.pexels.com/photo/elegant-floral-vanity-corner-in-modern-home-34574588/",
+"alt": "Chic and elegant vanity setup with floral chair and mirror in a modern home interior.",
+"requete": "louis xvi chair",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 34574588
+},
+"style-04": {
+"photographe": "Burak Evlivan",
+"page": "https://www.pexels.com/photo/close-up-of-a-wooden-sofa-chair-11272700/",
+"alt": "Close-up view of a vintage wooden armchair with a floral pattern, showcasing intricate woodwork.",
+"requete": "antique french chair",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 11272700
+},
+"rideaux-01": {
+"photographe": "Nelia Lupa",
+"page": "https://www.pexels.com/photo/elegant-vintage-candelabra-in-classic-interior-39362593/",
+"alt": "Vintage candelabra by elegant draped curtains in a classic interior, creating an upscale and timeless ambiance.",
+"requete": "heavy drapes interior",
+"portrait": true,
+"l": 1200,
+"h": 1600,
+"pexels_id": 39362593
+},
+"rideaux-02": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/white-and-brown-window-curtain-7114134/",
+"alt": "Warm sunlight streams through textured curtains, creating a calm indoor ambiance.",
+"requete": "linen curtains window",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7114134
+},
+"rideaux-03": {
+"photographe": "Taryn Elliott",
+"page": "https://www.pexels.com/photo/red-framed-glass-window-with-white-curtains-5835536/",
+"alt": "Soft-light interior showing serene landscape through framed window.",
+"requete": "linen curtains window",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5835536
+},
+"tetedelit-01": {
+"photographe": "Max Vakhtbovych",
+"page": "https://www.pexels.com/photo/interior-of-the-bedroom-6920600/",
+"alt": "A sleek bedroom design featuring a gray upholstered bed and elegant lighting, perfect for modern interiors.",
+"requete": "upholstered headboard",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 6920600
+},
+"tetedelit-02": {
+"photographe": "Max Vakhtbovych",
+"page": "https://www.pexels.com/photo/contemporary-bedroom-interior-with-bed-under-empty-panel-at-home-6987721/",
+"alt": "Mattress on bed with upholstery between lamps on bedside tables under air conditioning in house",
+"requete": "tufted headboard",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 6987721
+},
+"cuir-01": {
+"photographe": "🇻🇳🇻🇳 Việt Anh Nguyễn 🇻🇳🇻🇳",
+"page": "https://www.pexels.com/photo/cozy-rustic-lounge-with-leather-armchairs-33285679/",
+"alt": "Inviting rustic lounge setup with leather armchairs and a wooden lamp for a warm ambiance.",
+"requete": "leather armchair",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 33285679
+},
+"cuir-02": {
+"photographe": "Özge  Taşkıran",
+"page": "https://www.pexels.com/photo/brown-wooden-framed-padded-armchair-12692673/",
+"alt": "Vintage leather armchair in a classic, elegant interior setting, showcasing intricate woodwork.",
+"requete": "leather armchair",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 12692673
+},
+"cuir-03": {
+"photographe": "Boys in Bristol Photography",
+"page": "https://www.pexels.com/photo/close-up-of-a-leather-couch-12905114/",
+"alt": "Close-up of tufted brown leather upholstery showcasing a vintage texture.",
+"requete": "leather sofa vintage",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 12905114
+},
+"coussins-01": {
+"photographe": "Sami Raad",
+"page": "https://www.pexels.com/photo/cozy-sofa-with-neutral-colored-throw-pillows-37023127/",
+"alt": "Comfortable sofa with neutral tones of brown and beige throw pillows for a warm living room setting.",
+"requete": "throw pillows sofa",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 37023127
+},
+"coussins-02": {
+"photographe": "Charlotte May",
+"page": "https://www.pexels.com/photo/cozy-sofa-in-living-room-5825526/",
+"alt": "From above of blue soft couch with yellow cushions placed near window and white brick wall in light modern apartment",
+"requete": "velvet cushions",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5825526
+},
+"avant-01": {
+"photographe": "Oktay Köseoğlu",
+"page": "https://www.pexels.com/photo/a-chair-with-a-red-flower-on-it-sitting-in-the-woods-28358803/",
+"alt": "A solitary vintage armchair with red flowers sits in a rustic outdoor field, evoking nostalgia and abandonment.",
+"requete": "abandoned armchair",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 28358803
+},
+"avant-02": {
+"photographe": "Engin Akyurt",
+"page": "https://www.pexels.com/photo/weathered-vintage-sofa-in-a-decline-39686916/",
+"alt": "An outdoor view of a severely worn vintage sofa against a textured wall.",
+"requete": "old worn armchair",
+"portrait": false,
+"l": 1600,
+"h": 1200,
+"pexels_id": 39686916
+},
+"outils-01": {
+"photographe": "Miguel Á. Padriñán",
+"page": "https://www.pexels.com/photo/bronze-pills-on-black-background-3882465/",
+"alt": "A creative flatlay of pills arranged on a black background, depicting a conceptual art piece.",
+"requete": "nailhead trim",
+"portrait": false,
+"l": 1600,
+"h": 1064,
+"pexels_id": 3882465
+},
+"outils-02": {
+"photographe": "Emre Gokceoglu",
+"page": "https://www.pexels.com/photo/pile-of-gold-colored-nails-on-white-surface-33997587/",
+"alt": "A pile of gold-colored nails on a white table with embroidery frame nearby.",
+"requete": "nailhead trim",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 33997587
+},
+"outils-03": {
+"photographe": "Pavel Danilyuk",
+"page": "https://www.pexels.com/photo/assorted-of-sewing-threads-6461528/",
+"alt": "Various sewing threads, pins, and scissors arranged flatly. Ideal for crafting and DIY themes.",
+"requete": "sewing scissors thread craft",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 6461528
+},
+"outils-04": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/an-edger-1-on-a-wooden-table-beside-discarded-trimmings-6654026/",
+"alt": "Close-up of a woodworking tool with spiral shavings on a wooden surface, showcasing craftsmanship.",
+"requete": "nailhead trim",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6654026
+},
+"dessous-01": {
+"photographe": "Júlio Riccó",
+"page": "https://www.pexels.com/photo/close-up-of-a-woven-jute-fabric-18372327/",
+"alt": "Detailed close-up of natural woven jute fabric pattern, showcasing intricate design.",
+"requete": "burlap fabric",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 18372327
+},
+"refection-01": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/man-carrying-an-armchair-7464224/",
+"alt": "African American man carrying armchair in a bright, empty room, symbolizing moving day.",
+"requete": "reupholstering chair",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7464224
+},
+"refection-02": {
+"photographe": "Miriam Alonso",
+"page": "https://www.pexels.com/photo/a-person-holding-white-yarn-7585289/",
+"alt": "A hand resting on a soft orange couch holding a skein of white yarn indoors.",
+"requete": "reupholstery",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7585289
+},
+"refection-03": {
+"photographe": "HONG SON",
+"page": "https://www.pexels.com/photo/artisan-crafting-traditional-drum-by-hand-32357215/",
+"alt": "Close-up of hands crafting a traditional drum with sticks and tools.",
+"requete": "chair repair workshop",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 32357215
+},
+"refection-04": {
+"photographe": "Sóc Năng Động",
+"page": "https://www.pexels.com/photo/close-up-of-hands-assembling-wooden-furniture-31755424/",
+"alt": "Hands assembling a wooden stool, highlighting craftsmanship and DIY spirit.",
+"requete": "furniture restorer",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 31755424
+},
+"refection-05": {
+"photographe": "Tima Miroshnichenko",
+"page": "https://www.pexels.com/photo/hammer-and-chisels-with-craft-paper-on-wooden-chair-6714343/",
+"alt": "Overhead view of woodworking tools and blueprints on a rustic wooden chair, highlighting craft and design.",
+"requete": "chair repair workshop",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6714343
+},
+"refection-06": {
+"photographe": "Maeve Nguyen",
+"page": "https://www.pexels.com/photo/armchair-and-a-potted-plant-on-a-table-15992211/",
+"alt": "A cozy vintage armchair next to a wooden table with a potted plant in a minimalist room.",
+"requete": "reupholstering chair",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 15992211
+}
+}

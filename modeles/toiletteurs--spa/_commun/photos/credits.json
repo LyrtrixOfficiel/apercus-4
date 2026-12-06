@@ -1,0 +1,712 @@
+{
+"bain-01": {
+"photographe": "Adrian Frentescu",
+"page": "https://www.pexels.com/photo/yorkshire-terrier-in-bath-6222967/",
+"alt": "A cute Yorkshire Terrier puppy standing in a bathtub, looking curious and fluffy.",
+"requete": "dog bath foam",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6222967
+},
+"bain-02": {
+"photographe": "Solé  Gomez",
+"page": "https://www.pexels.com/photo/adorable-wet-dog-enjoying-bath-time-in-tub-39166819/",
+"alt": "Cute wet dog in bathtub during grooming session, looking curious.",
+"requete": "dog bath foam",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 39166819
+},
+"bain-03": {
+"photographe": "Elina Volkova",
+"page": "https://www.pexels.com/photo/brown-and-white-border-collie-in-a-bathtub-8343341/",
+"alt": "Cute border collie dog sitting in bathroom bathtub ready for bath time.",
+"requete": "dog bath foam",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8343341
+},
+"bain-04": {
+"photographe": "Sora Shimazaki",
+"page": "https://www.pexels.com/photo/crop-woman-with-foam-in-hands-5938352/",
+"alt": "Crop anonymous female with bubbling foam in hands over bathtub while washing in bathroom",
+"requete": "dog bath foam",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5938352
+},
+"bain-05": {
+"photographe": "Pet foto",
+"page": "https://www.pexels.com/photo/cute-white-cat-in-pet-bath-with-foam-17802933/",
+"alt": "A white cat wrapped in a towel relaxes in a bubble bath with visible bubbles creating a cute spa moment.",
+"requete": "dog bubble bath",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 17802933
+},
+"bain-06": {
+"photographe": "Makiko Fujimoto",
+"page": "https://www.pexels.com/photo/close-up-photo-of-a-dog-13062569/",
+"alt": "Close-up of a joyful Shiba Inu dog taking a bath with its tongue out. Perfect pet care moment.",
+"requete": "dog shower grooming",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 13062569
+},
+"serviette-01": {
+"photographe": "Tima Miroshnichenko",
+"page": "https://www.pexels.com/photo/brown-and-white-long-coated-small-dog-6131153/",
+"alt": "Cute Yorkshire Terrier puppy being dried with a towel indoors, showcasing its playful and gentle nature.",
+"requete": "dog wrapped in towel",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6131153
+},
+"serviette-02": {
+"photographe": "Fausto Ferreira",
+"page": "https://www.pexels.com/photo/cozy-black-dog-wrapped-in-a-soft-blanket-36027824/",
+"alt": "A black dog comfortably resting wrapped in a fluffy gray blanket indoors.",
+"requete": "dog wrapped in towel",
+"portrait": false,
+"l": 1600,
+"h": 1200,
+"pexels_id": 36027824
+},
+"serviette-03": {
+"photographe": "Pet foto",
+"page": "https://www.pexels.com/photo/cute-cat-sleeping-in-pet-bath-17802936/",
+"alt": "A charming white cat peacefully relaxing in a makeshift spa with a towel wrapped around its head.",
+"requete": "cat towel",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 17802936
+},
+"serviette-04": {
+"photographe": "ROMAN ODINTSOV",
+"page": "https://www.pexels.com/photo/white-towels-on-white-table-7691101/",
+"alt": "Neatly folded clean white towels stacked on a surface, perfect for home or spa use.",
+"requete": "dog towel after bath",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7691101
+},
+"serviette-05": {
+"photographe": "Engin Akyurt",
+"page": "https://www.pexels.com/photo/rolled-gray-towel-in-closeup-photo-2672634/",
+"alt": "Close-up of a soft beige cotton towel rolled neatly on a striped fabric surface. Perfect for home decor or textile themes.",
+"requete": "cat towel",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 2672634
+},
+"serviette-06": {
+"photographe": "Anna Bondarenko",
+"page": "https://www.pexels.com/photo/photo-of-a-brown-poodle-sitting-on-a-dog-bed-9191500/",
+"alt": "Cute poodle puppy sitting on a colorful quilted cushion in a studio setting.",
+"requete": "puppy towel",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9191500
+},
+"sechage-01": {
+"photographe": "Goochie Poochie Grooming",
+"page": "https://www.pexels.com/photo/blow-drying-a-dog-19145873/",
+"alt": "A poodle dog being expertly groomed with a blow dryer during a professional grooming session.",
+"requete": "dog blow dry grooming",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 19145873
+},
+"sechage-02": {
+"photographe": "Dmitry Ovsyannikov",
+"page": "https://www.pexels.com/photo/preparing-an-australian-shepherd-for-a-dog-show-23427669/",
+"alt": "A well-groomed Australian Shepherd dog with a hair dryer indoors.",
+"requete": "dog blow dry grooming",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 23427669
+},
+"sechage-03": {
+"photographe": "Yaroslav Shuraev",
+"page": "https://www.pexels.com/photo/a-dog-sitting-on-the-chair-8498853/",
+"alt": "Two dogs on chairs indoors, one getting groomed, creating a cozy pet-friendly atmosphere.",
+"requete": "dog blow dry grooming",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8498853
+},
+"sechage-04": {
+"photographe": "Goochie Poochie Grooming",
+"page": "https://www.pexels.com/photo/groomer-brushing-a-dog-19145879/",
+"alt": "A Cocker Spaniel dog being groomed indoors by a professional groomer.",
+"requete": "dog blow dry grooming",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 19145879
+},
+"brossage-01": {
+"photographe": "Yaroslav Shuraev",
+"page": "https://www.pexels.com/photo/a-person-brushing-the-dog-s-fur-8498543/",
+"alt": "A cozy indoor scene of a person grooming a large fluffy dog using a brush.",
+"requete": "brushing dog fur",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8498543
+},
+"brossage-02": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/orange-tabby-cat-on-brown-wooden-chair-6865163/",
+"alt": "A ginger cat enjoys being brushed on a comfortable upholstered armchair indoors.",
+"requete": "cat brushing",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6865163
+},
+"brossage-03": {
+"photographe": "Yaroslav Shuraev",
+"page": "https://www.pexels.com/photo/tattooed-person-combing-the-dog-9632122/",
+"alt": "A tattooed hand grooming a happy Siberian Husky dog with a pink brush.",
+"requete": "brushing dog fur",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9632122
+},
+"brossage-04": {
+"photographe": "Nataliya Vaitkevich",
+"page": "https://www.pexels.com/photo/black-comb-on-white-surface-8468152/",
+"alt": "Close-up image of a sleek black comb isolated on a white background.",
+"requete": "comb dog hair",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8468152
+},
+"coupe-01": {
+"photographe": "Tima Miroshnichenko",
+"page": "https://www.pexels.com/photo/person-grooming-hair-of-yorkshire-terrier-6131569/",
+"alt": "Close-up of a Yorkshire Terrier being trimmed by a groomer with scissors, highlighting meticulous care.",
+"requete": "dog grooming scissors",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6131569
+},
+"coupe-02": {
+"photographe": "Artem  Korsakov",
+"page": "https://www.pexels.com/photo/woman-cutting-dogs-hair-12283472/",
+"alt": "Adorable white puppy gets a haircut during a grooming session. Perfect pet salon image.",
+"requete": "dog grooming scissors",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 12283472
+},
+"coupe-03": {
+"photographe": "Goochie Poochie Grooming",
+"page": "https://www.pexels.com/photo/dog-groomer-trimming-dogs-nails-19145872/",
+"alt": "A close-up view of pet grooming focusing on a dog's paw being trimmed with special scissors, highlighting care and precision.",
+"requete": "dog grooming scissors",
+"portrait": false,
+"l": 1600,
+"h": 899,
+"pexels_id": 19145872
+},
+"coupe-04": {
+"photographe": "Nataliya Vaitkevich",
+"page": "https://www.pexels.com/photo/black-handled-scissors-beside-stainless-steel-scissors-8468129/",
+"alt": "A collection of essential hairdressing tools including scissors and combs on a white surface.",
+"requete": "dog grooming scissors",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8468129
+},
+"coupe-05": {
+"photographe": "Goochie Poochie Grooming",
+"page": "https://www.pexels.com/photo/dog-getting-professional-haircut-19145876/",
+"alt": "A Shih Tzu dog receives a professional grooming session with a focus on haircut and care.",
+"requete": "dog haircut salon",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 19145876
+},
+"pelage-01": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/close-up-od-white-dog-paw-5420748/",
+"alt": "A cute close-up of a white dog's paw resting on a soft beige blanket, capturing texture.",
+"requete": "dog fur close up",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5420748
+},
+"pelage-02": {
+"photographe": "Amit Rai",
+"page": "https://www.pexels.com/photo/golden-retriever-in-close-up-photography-11647573/",
+"alt": "A serene close-up portrait of a golden retriever dog outdoors.",
+"requete": "golden retriever fur close",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 11647573
+},
+"pelage-03": {
+"photographe": "Magda Ehlers",
+"page": "https://www.pexels.com/photo/close-up-of-a-brown-and-white-border-collie-32135650/",
+"alt": "Profile view of a Border Collie, capturing its alert expression and vibrant coat.",
+"requete": "shiny dog coat",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 32135650
+},
+"pelage-04": {
+"photographe": "Pixabay",
+"page": "https://www.pexels.com/photo/short-fur-gray-and-brown-cat-lying-on-white-textile-236648/",
+"alt": "Adorable calico cat in close-up view, showcasing its striking golden eyes and soft fur.",
+"requete": "cat fur close up",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 236648
+},
+"pelage-05": {
+"photographe": "Deklanşör",
+"page": "https://www.pexels.com/photo/cute-cat-with-whiskers-in-close-up-view-17588995/",
+"alt": "Adorable close-up side profile of a fluffy kitten, highlighting its whiskers and soft fur.",
+"requete": "cat fur close up",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 17588995
+},
+"pelage-06": {
+"photographe": "Karl  Byron",
+"page": "https://www.pexels.com/photo/close-up-of-wet-fluffy-dog-head-profile-29471785/",
+"alt": "A detailed close-up of a wet fluffy dog's head, eyes closed, shows texture and warmth.",
+"requete": "poodle curls close up",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 29471785
+},
+"pelage-07": {
+"photographe": "Duy Nod",
+"page": "https://www.pexels.com/photo/samoyed-puppy-looking-back-19774830/",
+"alt": "Charming Samoyed dog with fluffy white coat looking back, perfect for pet photography needs.",
+"requete": "samoyed fur",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 19774830
+},
+"portrait-01": {
+"photographe": "Alina Skazka",
+"page": "https://www.pexels.com/photo/portrait-of-corgi-14730837/",
+"alt": "Charming portrait of a happy Corgi dog in a studio setting.",
+"requete": "clean white dog portrait",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 14730837
+},
+"portrait-02": {
+"photographe": "Jessika Arraes",
+"page": "https://www.pexels.com/photo/close-up-of-white-dog-head-16539151/",
+"alt": "Charming close-up of a white Siberian Husky with its tongue out, perfect for pet enthusiasts.",
+"requete": "clean white dog portrait",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 16539151
+},
+"portrait-03": {
+"photographe": "Ramon Karolan",
+"page": "https://www.pexels.com/photo/close-up-portrait-of-a-labrador-retriever-dog-32588777/",
+"alt": "Adorable Labrador Retriever looking affectionately outdoors in Almanya.",
+"requete": "clean white dog portrait",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 32588777
+},
+"portrait-04": {
+"photographe": "Harriet B.",
+"page": "https://www.pexels.com/photo/adorable-pomeranian-dog-15096715/",
+"alt": "Charming Pomeranian dog sits adorably on a white background, showcasing its fluffy fur.",
+"requete": "fluffy dog white background",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 15096715
+},
+"portrait-05": {
+"photographe": "Clarissa   Roley",
+"page": "https://www.pexels.com/photo/white-puppy-in-snow-20028679/",
+"alt": "A cute fluffy puppy stands against a soft white snowy background, perfect for winter themes.",
+"requete": "fluffy dog white background",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 20028679
+},
+"portrait-06": {
+"photographe": "Christopher Welsch Leveroni",
+"page": "https://www.pexels.com/photo/adorable-cocker-spaniel-lying-on-white-background-35608429/",
+"alt": "Cute golden Cocker Spaniel resting on a plain white backdrop, showcasing its curly fur and calm demeanor.",
+"requete": "fluffy dog white background",
+"portrait": false,
+"l": 1600,
+"h": 1065,
+"pexels_id": 35608429
+},
+"portrait-07": {
+"photographe": "Anna Bondarenko",
+"page": "https://www.pexels.com/photo/adorable-bichon-frise-11380206/",
+"alt": "A cute Bichon Frise dog lying on a colorful rug indoors, looking playful.",
+"requete": "bichon frise portrait",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 11380206
+},
+"portrait-08": {
+"photographe": "Erwin Bosman",
+"page": "https://www.pexels.com/photo/adorable-yorkshire-terrier-puppy-portrait-32476517/",
+"alt": "Cute Yorkshire Terrier puppy portrait with a top knot, isolated in a studio setting.",
+"requete": "groomed dog portrait",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 32476517
+},
+"chat-01": {
+"photographe": "Camilo Ospina",
+"page": "https://www.pexels.com/photo/portrait-of-a-white-and-brown-cat-18688874/",
+"alt": "Close-up side profile of a white and brown cat against a white background, ideal for pet lovers.",
+"requete": "fluffy cat white background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 18688874
+},
+"chat-02": {
+"photographe": "Amber Janssens",
+"page": "https://www.pexels.com/photo/furry-cat-looking-at-camera-while-lying-on-blanket-6897077/",
+"alt": "Cute fluffy cat with white and gray fur lying on soft blanket in bright room while looking at camera",
+"requete": "fluffy cat white background",
+"portrait": true,
+"l": 1064,
+"h": 1600,
+"pexels_id": 6897077
+},
+"chat-03": {
+"photographe": "Mehmet Çağlar",
+"page": "https://www.pexels.com/photo/upset-furry-cat-19859294/",
+"alt": "Close-up of a fluffy white and gray cat with green eyes, sitting in sunlight.",
+"requete": "fluffy cat white background",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 19859294
+},
+"chat-04": {
+"photographe": "Omar Ramadan",
+"page": "https://www.pexels.com/photo/cute-white-cat-on-white-floor-7179452/",
+"alt": "Attentive furry white domestic cat with blue eyes on soft floor at home",
+"requete": "fluffy cat white background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7179452
+},
+"chat-05": {
+"photographe": "Engin Akyurt",
+"page": "https://www.pexels.com/photo/close-up-of-a-white-cat-14840603/",
+"alt": "A close-up vertical shot of a fluffy white Persian cat with striking green eyes.",
+"requete": "persian cat portrait",
+"portrait": true,
+"l": 1200,
+"h": 1600,
+"pexels_id": 14840603
+},
+"chat-06": {
+"photographe": "Ion Ceban  @ionelceban",
+"page": "https://www.pexels.com/photo/close-up-photo-of-cat-3623368/",
+"alt": "Close-up of a fluffy domestic cat lying down on a wooden floor, looking relaxed and comfortable.",
+"requete": "cat relaxing white",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 3623368
+},
+"chat-07": {
+"photographe": "Aleksandra Pękala",
+"page": "https://www.pexels.com/photo/orange-tabby-cat-in-close-up-photography-14064874/",
+"alt": "Close-up of a ginger tabby cat lying indoors looking curiously at the camera.",
+"requete": "maine coon portrait",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 14064874
+},
+"court-01": {
+"photographe": "Karl  Byron",
+"page": "https://www.pexels.com/photo/close-up-portrait-of-a-labrador-retriever-outdoors-29355602/",
+"alt": "Detailed side view of a Labrador Retriever with a focused expression, outdoors.",
+"requete": "labrador portrait light",
+"portrait": false,
+"l": 1600,
+"h": 1200,
+"pexels_id": 29355602
+},
+"court-02": {
+"photographe": "Mazin Omron",
+"page": "https://www.pexels.com/photo/cute-french-bulldog-puppy-in-studio-setting-33163402/",
+"alt": "Adorable French Bulldog puppy posing in a minimalist studio background.",
+"requete": "french bulldog portrait light",
+"portrait": true,
+"l": 1205,
+"h": 1600,
+"pexels_id": 33163402
+},
+"court-03": {
+"photographe": "Diogo Miranda",
+"page": "https://www.pexels.com/photo/beagle-on-a-beach-26202791/",
+"alt": "Close-up portrait of a beagle dog with a collar against a beach background.",
+"requete": "jack russell portrait",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 26202791
+},
+"long-01": {
+"photographe": "Erwin Bosman",
+"page": "https://www.pexels.com/photo/adorable-yorkshire-terrier-puppy-in-studio-portrait-32476519/",
+"alt": "Charming Yorkshire Terrier puppy with top knot hair against a white background in a studio setting.",
+"requete": "yorkshire terrier groomed",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 32476519
+},
+"long-02": {
+"photographe": "Erwin Bosman",
+"page": "https://www.pexels.com/photo/close-up-portrait-of-a-senior-chihuahua-resting-38783979/",
+"alt": "A long-haired senior chihuahua with blind eyes rests peacefully indoors, showcasing its calm demeanor.",
+"requete": "long hair dog",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 38783979
+},
+"frise-01": {
+"photographe": "Quionie Gaban",
+"page": "https://www.pexels.com/photo/a-goldendoodle-on-a-stool-12174275/",
+"alt": "Adorable Goldendoodle puppy sitting on a stool, showcasing its fluffy fur.",
+"requete": "poodle portrait",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 12174275
+},
+"frise-02": {
+"photographe": "Hoài  Nam",
+"page": "https://www.pexels.com/photo/a-white-dog-26179864/",
+"alt": "A cute Bichon Frise dog with curly white fur and tongue out, sitting on a person's shoulder indoors.",
+"requete": "bichon frise fluffy",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 26179864
+},
+"frise-03": {
+"photographe": "Skyler Ewing",
+"page": "https://www.pexels.com/photo/adorable-poodle-lying-on-floor-6779692/",
+"alt": "Muzzle of cute calm fluffy poodle with golden fur lying on carpet in light room on blurred background at home",
+"requete": "poodle portrait",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6779692
+},
+"double-01": {
+"photographe": "Juan García",
+"page": "https://www.pexels.com/photo/close-up-shot-of-a-samoyed-dog-lying-down-on-a-snow-covered-ground-8889354/",
+"alt": "A fluffy Samoyed dog lying in a snow-covered landscape during winter.",
+"requete": "samoyed portrait",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8889354
+},
+"detente-01": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/dog-on-bed-5420821/",
+"alt": "A calm small dog sleeping soundly on a soft bed, showcasing relaxation.",
+"requete": "dog sleeping white bed",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5420821
+},
+"detente-02": {
+"photographe": "Lisa Fotios",
+"page": "https://www.pexels.com/photo/short-coated-white-dog-on-fabric-sofa-1375722/",
+"alt": "A peaceful Jack Russell Terrier sleeps on a cushioned chair indoors.",
+"requete": "dog sleeping white bed",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 1375722
+},
+"detente-03": {
+"photographe": "Mister Mister",
+"page": "https://www.pexels.com/photo/white-short-haired-chihuahua-lying-on-white-cushion-3433368/",
+"alt": "Charming chihuahua relaxing on a cozy fluffy cushion in soft natural light.",
+"requete": "dog sleeping white bed",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 3433368
+},
+"detente-04": {
+"photographe": "Samson Katt",
+"page": "https://www.pexels.com/photo/funny-fluffy-puppy-on-sheet-of-bed-5255614/",
+"alt": "From above of playful cute puppy lying on bed with crumpled white sheet",
+"requete": "dog lying white sheets",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5255614
+},
+"detente-05": {
+"photographe": "KATRIN  BOLOVTSOVA",
+"page": "https://www.pexels.com/photo/a-dog-lying-in-bed-5264086/",
+"alt": "Adorable corgi dog lying on a cozy bed indoors, showcasing playful demeanour and fluffy ears.",
+"requete": "dog lying white sheets",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5264086
+},
+"detente-06": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/white-and-black-short-coated-dog-sleeping-5993381/",
+"alt": "A cute black and white puppy peacefully sleeping on a soft, striped blanket.",
+"requete": "relaxed puppy blanket",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5993381
+},
+"detente-07": {
+"photographe": "Natalie Bond",
+"page": "https://www.pexels.com/photo/an-orange-cat-between-white-bedding-16587658/",
+"alt": "A cute orange kitten snuggled under white bedding, creating a cozy scene.",
+"requete": "dog lying white sheets",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 16587658
+},
+"mousse-01": {
+"photographe": "Eva Bronzini",
+"page": "https://www.pexels.com/photo/close-up-of-foam-7630254/",
+"alt": "Abstract close-up of delicate foam bubbles with a soft and airy texture.",
+"requete": "soap foam texture",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7630254
+},
+"mousse-02": {
+"photographe": "Jason Deines",
+"page": "https://www.pexels.com/photo/large-raindrops-on-window-6258547/",
+"alt": "Close-up of transparent bubbles on a pastel gradient backdrop, creating an abstract pattern.",
+"requete": "bubbles water macro",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6258547
+},
+"salon-01": {
+"photographe": "Goochie Poochie Grooming",
+"page": "https://www.pexels.com/photo/a-dog-in-a-pet-salon-19145874/",
+"alt": "A poodle sits patiently in a pet salon, ready for grooming. Indoor shot with grooming tools around.",
+"requete": "dog grooming salon",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 19145874
+},
+"salon-02": {
+"photographe": "Goochie Poochie Grooming",
+"page": "https://www.pexels.com/photo/groomer-washing-dog-19145895/",
+"alt": "A dog groomer is bathing a small dog in a professional grooming salon, showcasing pet care.",
+"requete": "dog grooming salon",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 19145895
+},
+"salon-03": {
+"photographe": "Dmitry Ovsyannikov",
+"page": "https://www.pexels.com/photo/king-charles-spaniel-sleeping-on-a-table-during-a-dog-show-23427657/",
+"alt": "A cute Cavalier King Charles Spaniel sleeping on a blue table during a dog show.",
+"requete": "pet grooming table",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 23427657
+},
+"dur-01": {
+"photographe": "Sebastian Coman Travel",
+"page": "https://www.pexels.com/photo/photo-of-schnauzer-3655387/",
+"alt": "Smiling Schnauzer dog laying on a soft rug, showcasing happiness indoors.",
+"requete": "schnauzer portrait",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 3655387
+},
+"dur-02": {
+"photographe": "Edyttka Stawiarska",
+"page": "https://www.pexels.com/photo/side-profile-of-a-schnauzer-dog-in-black-and-white-29126619/",
+"alt": "Artistic black and white portrait of a Schnauzer dog, showcasing its textured fur and attentive expression.",
+"requete": "schnauzer portrait",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 29126619
+},
+"dur-03": {
+"photographe": "Alan han",
+"page": "https://www.pexels.com/photo/adorable-west-highland-white-terrier-indoors-31163319/",
+"alt": "Westie dog lying on a wooden floor, charming and fluffy.",
+"requete": "west highland terrier portrait",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 31163319
+}
+}
