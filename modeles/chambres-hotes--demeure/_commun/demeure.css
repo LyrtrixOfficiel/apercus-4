@@ -457,45 +457,31 @@ legend + * { clear: both; }
 .kz svg { width: 22px; height: 22px; }
 .pd-msg { margin-top: 30px; padding: 0 var(--marge); font-family: 'Work Sans', Arial, sans-serif; font-size: .88rem; opacity: .75; }
 
-/* ============ la serpente : Bonjour et changements de page ============ */
+/* ============ la serpente : changements de page ============ */
 .serpente { position: fixed; inset: 0; z-index: 80; display: none; background: rgba(var(--rgb-fond), .86); backdrop-filter: blur(9px) saturate(.85); -webkit-backdrop-filter: blur(9px) saturate(.85);
   transform: translate3d(0, 0, 0); transform-origin: 50% 0; }
 .serpente::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .014) 0 1px, transparent 1px 5px), radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, .35), transparent 70%); pointer-events: none; }
 .serpente::after { content: ''; position: absolute; left: 0; right: 0; bottom: -46px; height: 46px; background: linear-gradient(rgba(0, 0, 0, .14), transparent); pointer-events: none; }
 .serpente.actif { display: block; }
-.serpente.bonjour { background: rgba(var(--rgb-fond), .8); backdrop-filter: blur(6px) saturate(.8); -webkit-backdrop-filter: blur(6px) saturate(.8); }
 .serpente.haut { transform: translate3d(0, -104%, 0); }
 .serpente.pose { transform: none; transition: transform .62s var(--ease); }
 .serpente.leve { transform: perspective(1600px) rotateX(9deg) translate3d(0, -106%, 0); transition: transform 1.15s cubic-bezier(.72, 0, .22, 1); }
-.bonjour-actif body { overflow: hidden; }
 .sp-cadre { position: absolute; inset: 18px; width: calc(100% - 36px); height: calc(100% - 36px); overflow: visible; pointer-events: none; }
 .sp-cadre.sp-in { inset: 25px; width: calc(100% - 50px); height: calc(100% - 50px); }
 .sp-cadre path { fill: none; stroke: var(--encre); vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .sp-o { stroke-width: 1.3; opacity: .55; }
 .sp-i { stroke-width: .7; opacity: .4; }
-.serpente.bonjour .sp-cadre path { stroke-dashoffset: 1; }
-.serpente.bonjour.trace .sp-cadre path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.5s var(--ease); }
-.serpente.bonjour.trace .sp-i { transition-delay: .2s; }
 .sp-mots { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px; }
 .sp-chiffre { width: 70px; height: 88px; margin-bottom: 26px; }
 .sp-chiffre ellipse { stroke-dasharray: 1; stroke-dashoffset: 0; }
-.serpente.bonjour .sp-chiffre ellipse { stroke-dashoffset: 1; }
-.serpente.bonjour.trace .sp-chiffre ellipse { stroke-dashoffset: 0; transition: stroke-dashoffset 1.3s var(--ease) .15s; }
-.serpente.bonjour .sp-chiffre .c-t, .serpente.bonjour .sp-chiffre .c-l { opacity: 0; }
-.serpente.bonjour.trace .sp-chiffre .c-t, .serpente.bonjour.trace .sp-chiffre .c-l { opacity: 1; transition: opacity .9s .8s; }
 .sp-1 { font-family: var(--f-it); font-style: italic; font-size: clamp(1.6rem, 2.6vw, 2.4rem); color: var(--accent); min-height: 1em; }
 .sp-2 { font-family: var(--f-titre); font-weight: var(--t-poids); letter-spacing: var(--t-esp); font-size: clamp(2.4rem, 6vw, 6rem); line-height: 1.05; margin-top: 8px; max-width: 16ch; text-wrap: balance; }
 .sp-filet { width: 110px; height: 1px; background: var(--filet-fort); margin: 26px 0 18px; }
 .sp-3 { color: var(--encre2); }
 .serpente.mots .sp-1, .serpente.mots .sp-2, .serpente.mots .sp-3, .serpente.mots .sp-filet, .serpente.mots .sp-chiffre { opacity: 0; transform: translate3d(0, 10px, 0); }
 .serpente.mots.pose .sp-1, .serpente.mots.pose .sp-2, .serpente.mots.pose .sp-3, .serpente.mots.pose .sp-filet, .serpente.mots.pose .sp-chiffre { opacity: 1; transform: none; transition: opacity .6s .15s, transform .8s var(--doux) .15s; }
-.serpente.bonjour.mots.pose .sp-1 { transition-delay: .45s; }
-.serpente.bonjour.mots.pose .sp-2 { transition-delay: .7s; }
-.serpente.bonjour.mots.pose .sp-filet { transition-delay: .95s; }
-.serpente.bonjour.mots.pose .sp-3 { transition-delay: 1.1s; }
-.serpente.bonjour.mots.pose:not(.trace) .sp-1, .serpente.bonjour.mots.pose:not(.trace) .sp-2, .serpente.bonjour.mots.pose:not(.trace) .sp-3, .serpente.bonjour.mots.pose:not(.trace) .sp-filet { opacity: 0; }
-.serpente:not(.bonjour) .sp-1 { font-size: clamp(1rem, 1.4vw, 1.3rem); font-family: var(--f-cap); font-style: normal; text-transform: uppercase; letter-spacing: var(--cap-esp); }
-.serpente:not(.bonjour) .sp-cadre path { stroke-dashoffset: 0; }
+.serpente .sp-1 { font-size: clamp(1rem, 1.4vw, 1.3rem); font-family: var(--f-cap); font-style: normal; text-transform: uppercase; letter-spacing: var(--cap-esp); }
+.serpente .sp-cadre path { stroke-dashoffset: 0; }
 
 /* ============ visionneuse ============ */
 .vis { position: fixed; inset: 0; z-index: 90; background: rgba(var(--rgb-fond), .97); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .35s; }
@@ -672,3 +658,33 @@ legend + * { clear: both; }
   .sp-2 { font-size: clamp(2.4rem, 12vw, 3.6rem); }
   .nt { letter-spacing: .26em; gap: 12px; }
 }
+
+/* ============ l'ouverture (07/12) : un filet d'encre trace le cadre du nom, puis le cadre s'ouvre en passe-partout ============
+   0 à 1 s : sur le papier, le double filet part du milieu du haut et descend des deux côtés jusqu'au milieu du bas pendant que le
+   nom se compose (lettres qui se resserrent) ; au signal, le cadre s'élargit jusqu'aux marges de l'écran, le papier s'efface,
+   le frontispice se compose dessous (ses photos, son nom), puis le cadre s'éteint. */
+.ov { position: fixed; inset: 0; z-index: 120; pointer-events: none; }
+html.ouverture body { overflow: hidden; }
+.ov-papier { position: absolute; inset: 0; background: var(--fond); }
+.ov-papier::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, .45), transparent 70%); }
+.ov-cadre { position: absolute; left: 30%; top: 40%; width: 40%; height: 20%; transition: left 1.15s cubic-bezier(.7, 0, .2, 1), top 1.15s cubic-bezier(.7, 0, .2, 1), width 1.15s cubic-bezier(.7, 0, .2, 1), height 1.15s cubic-bezier(.7, 0, .2, 1), opacity .5s ease; }
+.ov-c { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ov-c.ov-in { inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); }
+.ov-c path { fill: none; stroke: var(--encre); vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ov-o { stroke-width: 1.4; }
+.ov-i { stroke-width: .7; opacity: .55; }
+html.ov-trace .ov-o { stroke-dashoffset: 0; transition: stroke-dashoffset .95s cubic-bezier(.6, 0, .25, 1); }
+html.ov-trace .ov-i { stroke-dashoffset: 0; transition: stroke-dashoffset .95s cubic-bezier(.6, 0, .25, 1) .12s; }
+.ov-mots { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: 84vw; text-align: center; color: var(--encre); }
+.ov-nom { margin: 0; font-family: var(--f-titre); font-weight: var(--t-poids); line-height: var(--t-haut); font-size: clamp(2.3rem, 5.2vw, 5.6rem); letter-spacing: var(--t-esp); text-wrap: balance; }
+.ov-m { display: inline-block; white-space: nowrap; opacity: 0; letter-spacing: .32em; filter: blur(2px); transition: opacity .7s ease, letter-spacing 1s cubic-bezier(.2, .7, .2, 1), filter .7s ease; transition-delay: calc(.12s + var(--i) * .07s); }
+html.ov-trace .ov-m { opacity: 1; letter-spacing: var(--t-esp); filter: none; }
+.ov-sous { margin: 14px 0 0; font-family: var(--f-cap); font-weight: var(--cap-poids); letter-spacing: var(--cap-esp); text-transform: uppercase; font-size: var(--cap-t); color: var(--encre2); opacity: 0; transition: opacity .7s ease .45s; }
+html.ov-trace .ov-sous { opacity: 1; }
+/* l'ouverture du passe-partout */
+html.ov-part .ov-mots { opacity: 0; transform: translate(-50%, -50%) scale(.97); transition: opacity .35s ease, transform .6s ease; }
+html.ov-part .ov-papier { opacity: 0; transition: opacity .7s ease .3s; }
+html.ov-part .ov-cadre { opacity: 0; transition-property: left, top, width, height, opacity; transition-delay: 0s, 0s, 0s, 0s, 1.05s; }
+html.ouverture .tete, html.ouverture .bande { opacity: 0; }
+.bande { transition: opacity .7s ease .55s; }
+.tete { transition: box-shadow .4s, opacity .7s ease .5s; }

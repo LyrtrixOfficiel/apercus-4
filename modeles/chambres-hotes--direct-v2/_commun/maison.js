@@ -84,7 +84,6 @@
   if (/[?&]heure=(\w+)/.test(Q)) MOMENT = Q.match(/[?&]heure=(\w+)/)[1];
   H.setAttribute('data-moment', MOMENT);
   var CE = { matin: 'Ce matin', jour: 'Aujourd’hui', soir: 'Ce soir', nuit: 'Cette nuit' }[MOMENT] || 'Aujourd’hui';
-  var SALUT = MOMENT === 'soir' || MOMENT === 'nuit' ? 'Bonsoir' : 'Bonjour';
   var SAISON = (function () { var m = new Date().getMonth(); return m < 2 || m === 11 ? 'Hiver' : m < 5 ? 'Printemps' : m < 8 ? 'Été' : 'Automne'; })();
   var ANNEE = new Date().getFullYear();
 
@@ -225,7 +224,7 @@
       fig(cote, { c: 'edito-ph', tailles: '(max-width: 760px) 100vw, 30vw', idx: REPORTAGE.indexOf(cote) >= 0 ? REPORTAGE.indexOf(cote) : null }) +
     '</section>';
 
-    /* la vue, en plein cadre : les volets se sont ouverts au Bonjour, on ne les rouvre pas (retour du 06/12) */
+    /* la vue, en plein cadre : pas de volets à rouvrir dans le site (retour du 06/12) */
     var vue = (MOMENT === 'soir' || MOMENT === 'nuit') && SOIR ? SOIR : (PAYSAGE[0] || COUV);
     var mot = { matin: 'Le matin se lève sur', jour: 'Le jour sur', soir: 'Le soir tombe sur', nuit: 'La nuit sur' }[MOMENT] || 'Le jour sur';
     h += '<section class="vue plx" aria-label="La vue">' +
@@ -513,7 +512,7 @@
       '<div class="vp-int">' +
         '<button type="button" class="vp-fermer" aria-label="Fermer le calcul">Revenir au site <span aria-hidden="true">×</span></button>' +
         '<div class="vp-g">' +
-          '<p class="vp-bj">' + e(SALUT + (PRENOM ? ' ' + PRENOM : '')) + ',</p>' +
+          '<p class="vp-bj">' + e(PRENOM ? 'Pour ' + PRENOM : 'Le calcul') + '</p>' +
           '<h2>Sur votre site, une réservation ne paie <em>aucune commission</em>.</h2>' +
           '<p>Les plateformes vous font connaître, et c’est utile. Mais sur chaque nuit réservée chez elles, elles gardent une part. Votre site, lui, ne prend rien : il accueille ceux qui vous cherchent par votre nom, ceux qui reviennent, ceux à qui l’on vous a recommandé.</p>' +
           '<p class="vp-q">Faites le calcul avec vos chiffres.</p>' +
@@ -562,7 +561,19 @@
       '<section class="page" id="p-autour" data-page="autour" hidden>' + pageAutour() + '</section>' +
       '<section class="page" id="p-pratique" data-page="pratique" hidden>' + pagePratique() + '</section>' +
       '<section class="page" id="p-reserver" data-page="reserver" hidden>' + pageReserver() + '</section>' +
-    '</main>' + pied() + volets + vis;
+    '</main>' + pied() + volets + vis + ouvertureHtml();
+  /* l'ouverture (07/12) : la une du magazine. Le nom se compose en caractères sur le papier, lettre après lettre dans le désordre
+     d'une composition ; puis un coup de cutter le tranche net à mi-hauteur, les deux moitiés de la page s'écartent et découvrent
+     la couverture, sa photo en plein cadre. */
+  function ouvertureHtml() {
+    var n = 0, lettres = String(TITRE).replace(/\s+/g, ' ');
+    var total = lettres.replace(/ /g, '').length || 1;
+    var nom = lettres.split(' ').map(function (m) {
+      return '<span class="ouv-mot">' + Array.prototype.map.call(m, function (c) { var i = n++; return '<span style="animation-delay:' + Math.round(((i * 7 + 3) % total) / total * 520) + 'ms">' + e(c) + '</span>'; }).join('') + '</span>';
+    }).join(' ');
+    var dedans = '<div class="ouv-in"><p class="ouv-num">' + e(SAISON + ' ' + ANNEE) + '</p><p class="ouv-nom">' + nom + '</p><p class="ouv-lieu">' + e(cap(GENRE) + ' à ' + M.ville) + '</p></div>';
+    return '<div class="ouv" aria-hidden="true"><div class="ouv-m ouv-haut">' + dedans + '</div><div class="ouv-m ouv-bas">' + dedans + '</div><i class="ouv-coupe"></i></div>';
+  }
   if (SANSBANDE) H.classList.add('sansbande');
   rendreReportages(true);
   D.title = M.titre || (NOM + ', ' + GENRE + ' à ' + M.ville);
@@ -602,7 +613,7 @@
     });
   }
 
-  /* ---------- volets : Bonjour et changements de page ---------- */
+  /* ---------- volets : changements de page ---------- */
   var VO = $('.volets'), P1 = $('.vl-p1'), P2 = $('.vl-p2');
   function fermerVolets(t1, t2, fin) {
     P1.textContent = t1 || ''; P2.textContent = t2 || '';
@@ -860,22 +871,42 @@
     compter($('.c-gain', VP), total * dir, euros);
   }
 
-  /* ---------- départ : le Bonjour, puis la page demandée ---------- */
+  /* ---------- départ : l'ouverture (la une tranchée), puis la page demandée ---------- */
   var depart = (location.hash || '#accueil').slice(1);
   montrer($('#p-' + depart) ? depart : 'accueil');
   function lancer() { ajuster(); mesurer(); }
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(lancer); else setTimeout(lancer, 300);
   setTimeout(lancer, 900);
-  if (H.classList.contains('bonjour-actif')) {
-    P1.textContent = SALUT + (PRENOM ? ' ' + PRENOM : '') + ',';
-    P2.innerHTML = 'voici le site de <b>' + e(NOM) + '</b><span>' + e(cap(GENRE) + ' à ' + M.ville) + '</span>';
-    VO.classList.add('actif', 'ferme', 'bonjour');
-    setTimeout(function () { VO.classList.add('lumiere'); }, 250);
-    if (!/[?&]tenir/.test(Q)) setTimeout(function () {   /* ?tenir garde le Bonjour fermé, pour le regarder */
-      ouvrirVolets(function () { VO.classList.remove('bonjour', 'lumiere'); H.classList.remove('bonjour-actif'); });
-      H.classList.add('entree');
-    }, 1950);
+  var OUV = $('.ouv');
+  var LENT = +((/[?&]lent=([\d.]+)/.exec(Q) || [])[1]) || 1;
+  VO.classList.add('ouverts');
+  if (H.classList.contains('ouv-cours') && depart === 'accueil') {
+    if (lenis) lenis.stop();
+    if (LENT > 1 && D.getAnimations) (function ralentir() { D.getAnimations().forEach(function (a) { if (a.playbackRate !== 1 / LENT) a.playbackRate = 1 / LENT; }); if (OUV.isConnected) requestAnimationFrame(ralentir); })();
+    // le nom tient dans la largeur, mot par mot
+    var ajusterNom = function () {
+      $$('.ouv-nom', OUV).forEach(function (nom) {
+        nom.style.fontSize = '';
+        var dispo = innerWidth * 0.9, large = Math.max.apply(null, $$('.ouv-mot', nom).map(function (m) { return m.offsetWidth; }));
+        if (large > dispo) nom.style.fontSize = (parseFloat(getComputedStyle(nom).fontSize) * dispo / large) + 'px';
+      });
+    };
+    ajusterNom(); if (D.fonts && D.fonts.ready) D.fonts.ready.then(ajusterNom);
+    var img = $('.couv-p1 img'), photoPrete = !img, policesPretes = !D.fonts, t0 = performance.now(), ouvert = false;
+    if (img) { var fini = function () { photoPrete = true; }; if (img.complete) (img.decode ? img.decode().then(fini, fini) : fini()); else { img.addEventListener('load', function () { img.decode ? img.decode().then(fini, fini) : fini(); }); img.addEventListener('error', fini); } }
+    if (D.fonts) D.fonts.ready.then(function () { policesPretes = true; });
+    var ouvrir = function () {
+      if (ouvert) return; ouvert = true;
+      H.classList.add('ouv-part');
+      setTimeout(function () { H.classList.remove('ouv-cours'); H.classList.add('entree'); }, 300 * LENT);
+      setTimeout(function () { H.classList.remove('ouv-part'); OUV.parentNode.removeChild(OUV); if (lenis) lenis.start(); }, 1500 * LENT);
+    };
+    W.ouvrirUne = ouvrir;
+    if (!/[?&]tenir/.test(Q)) (function guette() {   /* ?tenir garde la une composée, W.ouvrirUne() la tranche */
+      var t = performance.now() - t0;
+      if ((t > 850 * LENT && photoPrete && policesPretes) || t > 2500 * LENT) ouvrir(); else setTimeout(guette, 50);
+    })();
   } else {
-    VO.classList.add('ouverts'); H.classList.add('entree');
+    H.classList.remove('ouv-cours'); OUV.parentNode.removeChild(OUV); H.classList.add('entree');
   }
 })();

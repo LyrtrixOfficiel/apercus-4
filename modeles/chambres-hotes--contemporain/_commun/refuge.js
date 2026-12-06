@@ -1,6 +1,6 @@
 /* Chambres d'hôtes et gîtes, « Le refuge » (contemporain minimal, photo plein écran), 05/12/2026.
    Toute la maquette est écrite ici à partir de window.FICHE (voir _outils/generer.py).
-   Le fil : la fente panoramique. Au Bonjour, une fente de lumière s'ouvre et devient la photo ; d'une page à l'autre,
+   Le fil : la fente panoramique. À l'ouverture, un trait se tire, s'écarte en fente sur la photo puis s'ouvre en plein cadre ; d'une page à l'autre,
    l'image se referme en fente puis se rouvre ; chaque photo arrive par la fente et se recadre lentement.
    Toujours animé : ne lit jamais prefers-reduced-motion. ?calme=1 coupe le mouvement, ?fixe=1 fige la parallaxe (captures). */
 (function () {
@@ -334,8 +334,7 @@
     '<p class="credits mono">Photos' + (PROP.length && F.photos_credit ? ' de la maison : ' + e(F.photos_credit) + '. Autres photos' : '') + ' : ' + e(credits) + ' (Pexels)' + (credits ? ', photos d’illustration à remplacer par les vôtres.' : '.') + ' Distances : données publiques du tourisme.</p>' +
     '<div class="pied-kz"><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a><p>Cette maquette vous plaît ? Répondez simplement au message.</p></div></footer>';
 
-  var corps = '<div id="bonjour" aria-hidden="true"><p class="bj-salut">' + (hote ? 'Bonjour ' + e(hote) + ',' : 'Bonjour,') + '</p><div class="bj-ligne"></div>' +
-    '<div class="bj-fente">' + img(P.heros, '', '', true) + '</div><div class="bj-bas"><p class="bj-nom">' + e(titre) + '</p><p class="mono bj-sous">' + e(lieuCourt) + '</p></div></div>' +
+  var corps = '<div class="ov" aria-hidden="true"><i class="ov-t ov-h"></i><i class="ov-t ov-b"></i><p class="mono ov-g">' + e(titre) + '</p><p class="mono ov-d">' + e(gps || lieuCourt) + '</p></div>' +
     '<header class="tete"><div class="apercu"><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura">' + SCEAU + '<span>Kazura</span></a><p>Aperçu préparé pour <b>' + e(F.nom) + '</b>. <span class="ap-long">Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</span></p></div>' +
     '<div class="barre"><a class="marque" href="#accueil"><b>' + e(titre) + '</b><span class="mono">' + e(F.generique ? genre : lieuCourt) + '</span></a><nav class="nav" aria-label="Pages">' + nav + '</nav>' +
     '<a class="bt plein bt-res" href="#reserver">Réserver</a><button class="bt-menu" type="button" aria-expanded="false" aria-controls="menu-tel">Menu</button></div></header>' +
@@ -627,22 +626,65 @@
     cal(); ecrire();
   }
 
-  /* ================= le Bonjour ================= */
-  var bj = $('#bonjour');
+  /* ================= l'ouverture (07/12) =================
+     Un trait d'un pixel se tire au milieu de la photo d'accueil pendant que la page se prépare (polices, photo décodée ;
+     0,9 s au moins, 2,5 s au plus). Puis le trait se dédouble et s'écarte : une fente panoramique s'ouvre sur la photo,
+     elle s'ouvre en plein cadre et la photo se recadre ; c'est déjà l'accueil, le nom monte dessous. ?tenir garde le trait,
+     window.ouvrirRefuge() ouvre ; ?lent=6 ralentit tout six fois (captures). */
+  var OV = $('.ov');
   var depart = (location.hash || '').slice(1);
   montrer($('#p-' + depart) ? depart : 'accueil');
-  if (H.classList.contains('bonjour-actif') && !calme) {
+  var LENT = +((/[?&]lent=([\d.]+)/.exec(Q) || [])[1]) || 1;
+  var hImg = $('#p-accueil .h-img'), hPar = hImg && $('.h-par', hImg), hPhoto = hImg && $('img', hImg);
+  if (H.classList.contains('ouverture') && !calme && courante === 'accueil' && hImg) {
     if (lenis) lenis.stop();
-    var tenir = /[?&]tenir/.test(Q);
-    setTimeout(function () { bj.classList.add('b1'); }, 120);
-    setTimeout(function () { bj.classList.add('b2'); }, 750);
-    setTimeout(function () { bj.classList.add('b3'); }, 1250);
-    if (!tenir) {
-      setTimeout(function () { bj.classList.add('b4'); }, 2250);
-      setTimeout(function () { bj.classList.add('b5'); H.classList.remove('bonjour-actif'); H.classList.add('apres-bonjour'); if (lenis) lenis.start(); }, 2950);
-      setTimeout(function () { bj.remove(); }, 3700);
+    if (LENT > 1 && document.getAnimations) (function ralentir() { document.getAnimations().forEach(function (a) { if (a.playbackRate !== 1 / LENT) a.playbackRate = 1 / LENT; }); if (OV.isConnected) requestAnimationFrame(ralentir); })();
+    var ouvert = false, cote = 12, haut = 0;
+    var poser = function () {
+      var r = hImg.getBoundingClientRect();
+      cote = r.width < 700 ? 7 : 12;
+      haut = Math.round(Math.min(r.height * 0.09, r.width * 0.1));
+      OV.style.left = (r.left + r.width * cote / 100) + 'px'; OV.style.width = (r.width * (1 - cote / 50)) + 'px';
+      OV.style.top = Math.round(r.top + r.height / 2) + 'px';
+      OV.style.setProperty('--fh', haut + 'px'); OV.style.setProperty('--hh', Math.round(r.height / 2) + 'px');
+      if (!ouvert) hImg.style.clipPath = 'inset(50% ' + cote + '% 50% ' + cote + '%)';
+    };
+    poser();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { H.classList.add('ov-charge'); }); });
+    var t0 = performance.now(), photoPrete = !hPhoto, policesPretes = !document.fonts;
+    if (hPhoto) {
+      hPhoto.loading = 'eager';
+      var fini = function () { photoPrete = true; };
+      if (hPhoto.complete) (hPhoto.decode ? hPhoto.decode().then(fini, fini) : fini());
+      else { hPhoto.addEventListener('load', function () { hPhoto.decode ? hPhoto.decode().then(fini, fini) : fini(); }); hPhoto.addEventListener('error', fini); }
     }
-  } else { bj.remove(); H.classList.remove('bonjour-actif'); H.classList.add('apres-bonjour'); }
+    if (document.fonts) document.fonts.ready.then(function () { policesPretes = true; });
+    var ouvrir = function () {
+      if (ouvert) return; ouvert = true;
+      poser();
+      H.classList.add('ov-fin');                                   // le trait finit de se tirer
+      setTimeout(function () {                                     // il se dédouble : la fente panoramique
+        H.classList.add('ov-fente');
+        hImg.style.clipPath = 'inset(calc(50% - ' + haut + 'px) ' + cote + '% calc(50% - ' + haut + 'px) ' + cote + '%)';
+      }, 170 * LENT);
+      setTimeout(function () {                                     // la fente s'ouvre en plein cadre : c'est l'accueil
+        H.classList.add('ov-plein');
+        hImg.style.clipPath = 'inset(0% 0% 0% 0%)';
+      }, 640 * LENT);
+      setTimeout(function () { H.classList.add('apres-ouverture'); }, 900 * LENT);
+      setTimeout(function () {
+        H.classList.remove('ouverture', 'ov-charge', 'ov-fin', 'ov-fente', 'ov-plein');
+        hImg.style.clipPath = ''; OV.parentNode.removeChild(OV);
+        if (lenis) lenis.start();
+      }, 1700 * LENT);
+    };
+    window.ouvrirRefuge = ouvrir;
+    addEventListener('resize', function () { if (!ouvert) poser(); });
+    if (!/[?&]tenir/.test(Q)) (function guette() {
+      var t = performance.now() - t0;
+      if ((t > 900 * LENT && photoPrete && policesPretes) || t > 2500 * LENT) ouvrir(); else setTimeout(guette, 50);
+    })();
+  } else { OV.parentNode.removeChild(OV); H.classList.remove('ouverture'); H.classList.add('apres-ouverture'); }
 
   var tRes;
   ajuster();

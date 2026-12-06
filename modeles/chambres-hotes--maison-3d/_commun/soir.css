@@ -81,7 +81,7 @@ html.barre .tete { padding-top: 11px; padding-bottom: 11px; }
 .horloge { position: fixed; z-index: 20; right: 22px; bottom: 20px; display: flex; align-items: baseline; gap: 10px; padding: 9px 18px 10px; border-radius: 40px; background: rgba(10, 12, 24, .62); color: #f6efe4; pointer-events: none; transition: opacity .4s; }
 .hz-h { font: 400 23px/1 var(--titre); font-variant-numeric: tabular-nums; }
 .hz-m { font-size: 12.5px; letter-spacing: .04em; opacity: .85; }
-html.calc-ouvert .horloge, html.menu-ouvert .horloge, html.bonjour-actif .horloge { opacity: 0; }
+html.calc-ouvert .horloge, html.menu-ouvert .horloge, html.ouverture .horloge { opacity: 0; }
 html.barre .hz-m { display: none; }
 .m-d { padding-right: max(5vw, 150px); }
 
@@ -139,7 +139,7 @@ html:not(.nuit)[data-palette="lune"] .lettrine::first-letter { color: #456; }
 .titre { font-size: min(7.4vw, 16vh, 150px); line-height: .94; max-width: 16ch; text-shadow: 0 2px 30px rgba(0, 0, 0, .35); }
 .titre .mot { display: inline-block; white-space: nowrap; }
 html.js:not(.calme) .titre .mot { opacity: 0; transform: translateY(.35em); transition: opacity 1.1s ease, transform 1.3s cubic-bezier(.2, .7, .2, 1); }
-html.entree .titre .mot, html:not(.bonjour-actif) .hero.vu .titre .mot { opacity: 1; transform: none; }
+html.entree .titre .mot, html:not(.ouverture) .hero.vu .titre .mot { opacity: 1; transform: none; }
 .titre .mot:nth-child(2) { transition-delay: .08s !important; } .titre .mot:nth-child(3) { transition-delay: .16s !important; } .titre .mot:nth-child(4) { transition-delay: .24s !important; } .titre .mot:nth-child(5) { transition-delay: .32s !important; }
 .soir-reel { margin: 22px 0 6px; font: 400 clamp(19px, 1.6vw, 26px)/1.3 var(--italique); font-style: italic; }
 .soir-reel b { font-weight: 400; color: #ffd39a; }
@@ -310,19 +310,36 @@ html.nuit .resume { background: var(--encre2); }
 .pa-n { margin: 14px 0 0; font-size: 14px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; }
 .passage.on .pa-h { transform: none; }
 
-/* ---------------- le Bonjour ---------------- */
-.bonjour { position: fixed; inset: 0; z-index: 100; overflow: hidden; display: none; transition: opacity 1.05s ease; }
-.bonjour.on { display: block; }
-.bonjour.part { opacity: 0; }
-.bj-ciel { position: absolute; inset: 0; background: linear-gradient(#060b24 0%, #18225a 52%, #5c4777 80%, #b37c7c 100%); }
-@keyframes allume { 0% { fill: #1d2440; } 35% { fill: #ffd9a8; } 100% { fill: #ffb565; filter: drop-shadow(0 0 3px rgba(255, 170, 80, .9)); } }
-.bj-mots { position: absolute; left: 0; right: 0; top: calc(var(--bande) + 26vh); text-align: center; color: #fff; padding: 0 16px; }
-.bj-mots p { margin: 0; opacity: 0; transform: translateY(16px); }
-.bonjour.on .bj-mots p { animation: monte 1s cubic-bezier(.2, .7, .2, 1) forwards; }
-.bj-1 { font: italic 400 clamp(28px, 3.6vw, 54px)/1.1 var(--italique); color: #ffcf9a; animation-delay: .5s !important; }
-.bj-2 { font: 400 clamp(40px, 6.4vw, 108px)/1 var(--titre); margin-top: 10px !important; animation-delay: .9s !important; text-wrap: balance; }
-.bj-3 { font-size: 13px; letter-spacing: .26em; text-transform: uppercase; margin-top: 18px !important; animation-delay: 1.25s !important; opacity: .8; }
-@keyframes monte { to { opacity: 1; transform: none; } }
+/* ---------------- l'ouverture (07/12) : le ciel, le nom, puis la caméra qui descend se poser sur la maison ---------------- */
+.ouv { position: fixed; inset: 0; z-index: 100; overflow: hidden; pointer-events: none; }
+html:not(.ouverture):not(.ouv-part) .ouv { display: none; }
+.ouv-ciel { position: absolute; inset: 0; background: linear-gradient(180deg, #3f6fae 0%, #6d93c6 38%, #a9bdd6 72%, #d6d8d6 100%); transition: opacity .7s ease .15s; }
+.ouv-ciel::after { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 70% at 30% 110%, rgba(255, 226, 190, .55), rgba(255, 226, 190, 0) 60%); }
+.ouv-mots { position: absolute; left: 0; right: 0; top: 50%; padding: 0 6vw; text-align: center; color: #fff; transform: translateY(-50%); }
+.ouv-nom { margin: 0; font: 400 clamp(46px, 8.4vw, 150px)/.98 var(--titre); letter-spacing: -0.01em; text-wrap: balance; text-shadow: 0 2px 30px rgba(0, 0, 0, .25); }
+.ouv-m { display: inline-block; overflow: hidden; padding: .04em .02em .12em; margin: -.04em 0 -.12em; vertical-align: top; white-space: nowrap; transform-origin: 0 0;
+  transition: transform 1.25s cubic-bezier(.62, 0, .22, 1), color 1s ease .2s, opacity .3s ease; }
+.ouv-m > span { display: inline-block; transform: translateY(135%); animation: ouvLettre .7s cubic-bezier(.2, .8, .2, 1) forwards; animation-delay: calc(var(--l) * (440ms / var(--n, 12))); }
+.ouv-genre { margin: 18px 0 0; font: 700 clamp(12px, .9vw, 15px)/1.3 var(--texte); letter-spacing: .32em; text-transform: uppercase; opacity: 0; animation: ouvFondu .8s ease .45s forwards; text-shadow: 0 1px 14px rgba(0, 0, 0, .2); }
+@keyframes ouvLettre { to { transform: none; } }
+@keyframes ouvFondu { to { opacity: .9; } }
+/* la sortie : le ciel peint s'efface sur le vrai ciel pendant que la caméra descend ; chaque mot du nom vole à sa place dans le titre */
+html.ouv-part .ouv-ciel { opacity: 0; }
+html.ouv-part .ouv-genre { opacity: 0; transform: translateY(-30px); transition: opacity .4s ease, transform .8s ease; animation: none; }
+html.pose .ouv-m { opacity: 0; }
+html.vol .hero .titre .mot { opacity: 0 !important; transition: none !important; }
+html.vol .hero .titre .mot, html.pose .hero .titre .mot { transform: none !important; }
+html.pose .hero .titre .mot { transition: opacity .3s ease !important; }
+html.ouverture .scene canvas { transition: none; }
+html.ouverture .tete, html.ouverture .bande, html.ouverture main, html.ouverture .horloge { opacity: 0; }
+html.entree .tete, html.entree .bande { animation: ouvFondu2 .9s ease both; }
+html.entree main { animation: ouvFondu2 .6s ease both; }
+@keyframes ouvFondu2 { from { opacity: 0; } to { opacity: 1; } }
+.hero { transition: opacity 1s ease, transform 1.3s cubic-bezier(.2, .7, .2, 1); }
+html.ouverture .hero { opacity: 0; transform: translateY(46px); }
+/* sans 3D : la photo de la façade descend du ciel de la même façon */
+html.ouverture .rp-ph { transform: translateY(-9%) scale(1.14); opacity: 0; }
+.rp-ph { transition: filter 1.2s, transform 1.6s cubic-bezier(.62, 0, .3, 1), opacity .8s ease; }
 
 /* ---------------- la visionneuse ---------------- */
 .vis { position: fixed; inset: 0; z-index: 70; background: rgba(6, 7, 14, .94); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .3s; }

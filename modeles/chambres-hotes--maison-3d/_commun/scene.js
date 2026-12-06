@@ -1001,7 +1001,11 @@ function demarrer() {
   document.addEventListener('visibilitychange', () => { dernier = performance.now(); });
   if ('IntersectionObserver' in window) new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(hote);
 
-  const tmp = new THREE.Vector3(), cTmp = new THREE.Color();
+  const tmp = new THREE.Vector3(), cTmp = new THREE.Color(), vise = new THREE.Vector3(), recul = new THREE.Vector3();
+  // l'ouverture (07/12) : tant que la page charge, la caméra regarde le ciel au-dessus de la maison ; au signal (S.introGo),
+  // elle recule, puis descend en grue et se pose sur la vue de l'accueil (1,5 s). Pas d'ouverture en mode calme.
+  let intro = html.classList.contains('ouverture') && !CALME, introT0 = -1;
+  const DUREE_INTRO = 1500;
   function image(now) {
     requestAnimationFrame(image);
     if (document.hidden || !visible || S.pause) { dernier = now; return; }
@@ -1021,9 +1025,21 @@ function demarrer() {
     const portrait = camera.aspect < 1;
     tmp.copy(cam.p);
     if (portrait) tmp.sub(cam.v).multiplyScalar(1.28).add(cam.v);
-    tmp.y = Math.max(tmp.y, 0) + hauteur(tmp.x, tmp.z);
+    // en portrait, la caméra reste au-dessus des nappes de brume (sinon, accueil « c » au téléphone : on voyait le dessous de la brume, gris)
+    tmp.y = Math.max(tmp.y, portrait ? 2.4 : 0) + hauteur(tmp.x, tmp.z);
+    vise.set(cam.v.x, cam.v.y + (portrait ? -0.6 : 0), cam.v.z);
+    if (intro) {
+      if (S.introGo && introT0 < 0) introT0 = now;
+      const t = introT0 < 0 ? 0 : borne((now - introT0) / (DUREE_INTRO * (S.lent || 1)));
+      const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const r = 1 - e;
+      recul.copy(tmp).sub(vise); recul.y = 0; recul.normalize();
+      tmp.addScaledVector(recul, 7 * r); tmp.y += 4.5 * r;
+      vise.y += 62 * r * r * (3 - 2 * r);
+      if (t >= 1) intro = false;
+    }
     camera.position.copy(tmp);
-    camera.lookAt(cam.v.x, cam.v.y + (portrait ? -0.6 : 0), cam.v.z);
+    camera.lookAt(vise);
     const asp = Math.max(camera.aspect, portrait ? 0.62 : 1.2);
     camera.fov = 2 * Math.atan(Math.tan(cam.f * Math.PI / 360) * 1.6 / asp * cam.champ) * 180 / Math.PI;
     if (camera.aspect > 2.1) camera.fov *= 0.96;

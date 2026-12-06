@@ -432,7 +432,7 @@
     var prix = M.prix || (CH ? 85 : 110);
     return '<div id="volet-proprio" class="vp" role="dialog" aria-modal="true" aria-label="Ce que votre site vous rapporte" hidden><div class="vp-int">' +
       '<button type="button" class="vp-fermer">Revenir au site ×</button>' +
-      '<div class="vp-g"><p class="vp-bj">Bonjour' + (PRENOM ? ' ' + e(PRENOM) : '') + ',</p>' +
+      '<div class="vp-g"><p class="vp-bj">' + (PRENOM ? 'Pour ' + e(PRENOM) : 'Le calcul') + '</p>' +
         '<h2>Sur votre site, une réservation ne paie <em>aucune commission</em>.</h2>' +
         '<p>Les plateformes vous font connaître, et c’est utile. Mais sur chaque nuit réservée chez elles, elles gardent une part. Votre site, lui, ne prend rien : il accueille ceux qui vous cherchent par votre nom, ceux qui reviennent, ceux à qui l’on vous a recommandé.</p>' +
         '<p class="vp-q">Faites le calcul avec vos chiffres.</p></div>' +
@@ -459,7 +459,7 @@
   var menu = '<div class="menu-tel" id="menu-tel" role="dialog" aria-label="Pages">' + PAGES.map(function (p, i) {
     return '<a href="#' + p.id + '" data-aller="' + p.id + '" style="transition-delay:' + (0.05 * i + 0.05) + 's"><span class="titre">' + e(p.nom) + '</span><small>' + e(p.sous) + '</small></a>';
   }).join('') + lienPage('reserver', 'Réserver en direct ' + FLECHE, 'bt plein') + '</div>';
-  var ouverture = '<div class="ouv" aria-hidden="true"><p class="salut">Bonjour' + (PRENOM ? ' ' + e(PRENOM) : '') + ',</p></div>';
+  var ouverture = '<div class="ouv" aria-hidden="true"><div class="ouv-lum"><div class="ouv-vif"><div class="ouv-halo"></div><div class="ouv-coeur"></div></div></div></div>';
   var rideau = '<div class="rideau" aria-hidden="true"><div><p class="etiq"></p><p class="titre g2"></p></div></div>';
   var vis = '<div class="vis" role="dialog" aria-label="Photos"><img alt=""><button type="button" class="v-f" aria-label="Fermer">' + CROIX + '</button><button type="button" class="v-p" aria-label="Photo précédente">' + GAUCHE + '</button><button type="button" class="v-s" aria-label="Photo suivante">' + DROITE + '</button><p class="v-n"></p></div>';
 
@@ -739,25 +739,39 @@
   }
   if (/[?&]calcul/.test(Q)) setTimeout(ouvrirVP, 50);
 
-  /* ---------- départ : l'ouverture (4 s), puis la page demandée ----------
-     Le noir, « Bonjour <prénom>, », la maison s'éclaire en plein écran, son nom se pose, puis l'en-tête et la barre
-     de réservation arrivent : l'ouverture devient l'accueil, sans coupure. */
+  /* ---------- départ : l'ouverture, puis la page demandée ----------
+     Dans le noir, une lumière chaude s'allume au centre de la photo d'accueil et grandit le temps du chargement (polices et photo
+     prêtes : au moins 0,9 s, au plus 2,5 s) ; puis elle s'étend et devient l'éclairage de la maison, et l'accueil se compose.
+     ?sansbonjour la saute, ?tenir la garde allumée, ?lent=6 la ralentit (captures). */
   var depart = (location.hash || '#accueil').slice(1);
   afficher($('#p-' + depart) ? depart : 'accueil');
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(ajuster);
   setTimeout(ajuster, 700);
-  if (H.classList.contains('bonjour-actif')) {
+  var OUV = $('.ouv');
+  var LENT = +((/[?&]lent=([\d.]+)/.exec(Q) || [])[1]) || 1;
+  if (H.classList.contains('ouverture') && depart === 'accueil') {
     if (lenis) lenis.stop();
-    var etape = function (c, t) { setTimeout(function () { H.classList.add(c); }, t); };
-    /* ?etape=2 : l'ouverture s'arrête à cette étape (pour les captures) */
-    var arret = +((Q.match(/[?&]etape=(\d)/) || [])[1] || 0);
-    if (arret) { for (var k = 1; k <= arret; k++) H.classList.add('o' + k); }
-    else etape('o1', 120);
-    if (!/[?&]tenir/.test(Q) && !arret) {
-      etape('o2', 950);
-      etape('o3', 1750);
-      etape('o4', 2750);
-      setTimeout(function () { H.classList.remove('bonjour-actif', 'o1', 'o2', 'o3', 'o4'); if (lenis) lenis.start(); }, 4100);
-    }
-  }
+    if (LENT > 1 && D.getAnimations) (function ralentir() { D.getAnimations().forEach(function (a) { if (a.playbackRate !== 1 / LENT) a.playbackRate = 1 / LENT; }); if (OUV.isConnected) requestAnimationFrame(ralentir); })();
+    // la lumière s'allume au centre de la photo d'accueil (en haut au téléphone, où la photo s'arrête avant le texte)
+    var fond = $('.heros .fond'), rf = fond.getBoundingClientRect();
+    var lx = Math.round(rf.left + rf.width / 2) + 'px', ly = Math.round(rf.top + rf.height * 0.46) + 'px';
+    [OUV, fond].forEach(function (el) { el.style.setProperty('--lx', lx); el.style.setProperty('--ly', ly); });
+    fond.style.setProperty('--lx', Math.round(rf.width / 2) + 'px'); fond.style.setProperty('--ly', Math.round(rf.height * 0.46) + 'px');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { H.classList.add('ouv-charge'); }); });
+    var img = $('img', fond), photoPrete = !img, policesPretes = !D.fonts, t0 = performance.now(), ouvert = false;
+    if (img) { var fini = function () { photoPrete = true; }; if (img.complete) (img.decode ? img.decode().then(fini, fini) : fini()); else { img.addEventListener('load', function () { img.decode ? img.decode().then(fini, fini) : fini(); }); img.addEventListener('error', fini); } }
+    if (D.fonts) D.fonts.ready.then(function () { policesPretes = true; });
+    var ouvrir = function () {
+      if (ouvert) return; ouvert = true;
+      H.classList.add('ouv-part', 'ouv-tard');
+      setTimeout(function () { H.classList.remove('ouverture', 'ouv-charge'); }, 380 * LENT);
+      setTimeout(function () { H.classList.remove('ouv-tard'); }, 900 * LENT);
+      setTimeout(function () { H.classList.remove('ouv-part'); OUV.remove(); if (lenis) lenis.start(); }, 1800 * LENT);
+    };
+    W.ouvrirVeillee = ouvrir;
+    if (!/[?&]tenir/.test(Q)) (function guette() {
+      var t = performance.now() - t0;
+      if ((t > 900 * LENT && photoPrete && policesPretes) || t > 2500 * LENT) ouvrir(); else setTimeout(guette, 50);
+    })();
+  } else { H.classList.remove('ouverture'); OUV.remove(); }
 })();

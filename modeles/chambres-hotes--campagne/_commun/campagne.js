@@ -3,8 +3,9 @@
    plein cadre avec le nom en très grand et la barre de réservation, un sommaire, des chapitres qui s'ouvrent sur une
    grande photo (les chambres, la table, autour, bon à savoir, réserver). Aucune illustration dessinée : de vraies photos,
    un seul traitement chaud et un peu de grain, de grandes capitales à empattement.
-   Ouverture (4,1 s) : « Bonjour Anne, », trois vraies photos dans un cadre (la chambre, la table), puis la maison qui
-   s'ouvre en plein écran avec son nom. D'une page à l'autre, un rideau couleur de la maison porte le chapitre.
+   Ouverture (07/12, 1 à 2,5 s) : le livre fermé, toilé de la couleur de la maison, son nom doré à chaud sur le plat ;
+   la couverture s'ouvre et la première page, la photo de la maison, grandit jusqu'à devenir l'accueil.
+   D'une page à l'autre, un rideau couleur de la maison porte le chapitre.
    Toute la maquette est écrite ici à partir de window.MAISON (écrit par _outils/generer.py).
    Script classique, sans module : la page s'ouvre aussi depuis le disque (file://).
    Le réglage « mouvements réduits » du système n'est jamais lu : ?calme=1 donne la version calme. */
@@ -86,8 +87,6 @@
     return out;
   })();
 
-  var HEURE = new Date().getHours();
-  var SALUT = HEURE >= 18 || HEURE < 5 ? 'Bonsoir' : 'Bonjour';
 
   /* ---------- les photos ---------- */
   var PROPRES = (M.photos || []).map(function (p, i) {
@@ -595,7 +594,7 @@
       '<div class="vp-int">' +
         '<button type="button" class="vp-fermer" aria-label="Fermer le calcul">Revenir au site <span aria-hidden="true">×</span></button>' +
         '<div class="vp-g">' +
-          '<p class="vp-bj">' + e(SALUT + (PRENOM ? ' ' + PRENOM : '')) + ',</p>' +
+          '<p class="vp-bj">' + e(PRENOM ? 'Pour ' + PRENOM : 'Le calcul') + '</p>' +
           '<h2>Sur votre site, une réservation ne paie <em>aucune commission</em>.</h2>' +
           '<p>Les plateformes vous font connaître, et c’est utile. Mais sur chaque nuit réservée chez elles, elles gardent une part. Votre site, lui, ne prend rien : il accueille ceux qui vous cherchent par votre nom, ceux qui reviennent, ceux à qui l’on vous a recommandé.</p>' +
           '<p class="vp-q">Faites le calcul avec vos chiffres.</p>' +
@@ -643,17 +642,12 @@
   var vis = '<div class="vis" role="dialog" aria-modal="true" aria-label="Photos" hidden><figure class="vis-ph"><img alt=""><figcaption class="vis-n"></figcaption></figure>' +
     '<button type="button" class="vis-f" aria-label="Fermer">×</button><button type="button" class="vis-p" aria-label="Photo précédente">‹</button><button type="button" class="vis-s" aria-label="Photo suivante">›</button></div>';
 
-  /* l'ouverture : trois vraies photos dans un cadre, puis la maison en plein écran */
-  var O1 = prendre([COUV], NP >= 3 ? SANS_COUV : [], ILLUS_CH), O2 = prendre([COUV, O1], CH ? MATIN : TABLE.concat(INTER), DETAILS);
-  var ouverture = '<div class="ouv" aria-hidden="true">' +
-    '<p class="ouv-bj">' + e('Bonjour' + (PRENOM ? ' ' + PRENOM : '') + ',') + '</p>' +
-    '<div class="ouv-ph o1">' + img(O1, '(max-width: 760px) 70vw, 30vw', '', true) + '</div>' +
-    '<div class="ouv-ph o2">' + img(O2, '(max-width: 760px) 70vw, 30vw', '', true) + '</div>' +
-    '<div class="ouv-ph o3">' + imgCouv('100vw', '') + '</div>' +
-    '<p class="ouv-mot m1"><span>' + (CH ? 'La chambre.' : 'La maison.') + '</span></p>' +
-    '<p class="ouv-mot m2"><span>' + (CH ? 'La table.' : 'Le jardin.') + '</span></p>' +
-    '<div class="ouv-nom"><p class="on-t">' + titreMots(TITRE) + '</p><p class="on-s">' + e(GENREC + ' à ' + M.ville) + '</p></div>' +
-  '</div>';
+  /* l'ouverture : le livre fermé, toilé de la couleur de la maison, le nom doré sur le plat ; la couverture s'ouvre sur
+     la première page (la vraie photo de la couverture du site, découpée à la taille de la page) qui grandit jusqu'à l'accueil */
+  var ouverture = '<div class="ov" aria-hidden="true"><div class="ov-livre"><div class="ov-couv">' +
+    '<div class="ov-recto"><div class="ov-plat"><p class="ov-nom">' + String(TITRE).split(/\s+/).map(function (m, i) { return '<span style="--i:' + i + '">' + e(m) + '</span>'; }).join(' ') + '</p>' +
+    '<i class="ov-filet"></i><p class="ov-sous">' + e(GENREC + ' à ' + M.ville) + '</p></div></div>' +
+    '<div class="ov-verso"></div></div></div></div>';
 
   D.body.innerHTML = (SANSBANDE ? '' : bande() + voletProprio()) + tete + menuTel +
     '<main id="site">' + PAGES.map(function (p, i) {
@@ -1068,18 +1062,71 @@
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(lancer); else setTimeout(lancer, 300);
   setTimeout(lancer, 900);
   W.addEventListener('resize', (function () { var t; return function () { clearTimeout(t); t = setTimeout(function () { ajuster(); justifier(); dessinerCal(); H.classList.toggle('haut-sombre', sombre(courante)); }, 150); }; })());
-  var OUV = $('.ouv');
-  if (H.classList.contains('bonjour-actif')) {
-    /* 0 : Bonjour ; 0,25 s : la chambre ; 1,3 s : la table ; 2,25 s : la maison, qui s'ouvre en plein écran avec son nom ; 3,7 s à 4,3 s : on entre */
-    OUV.classList.add('actif');
-    var pas = [[60, 'e0'], [250, 'e1'], [1300, 'e2'], [2250, 'e3'], [2650, 'e4']];
-    if (/[?&]tenir=(\d)/.test(Q)) pas = pas.slice(0, +Q.match(/[?&]tenir=(\d)/)[1]);
-    pas.forEach(function (p) { setTimeout(function () { OUV.classList.add(p[1]); }, p[0]); });
-    if (!/[?&]tenir/.test(Q)) {
-      setTimeout(function () { entrer(); OUV.classList.add('fin'); }, 3700);
-      setTimeout(function () { OUV.className = 'ouv'; H.classList.remove('bonjour-actif'); }, 4300);
+  var OV = $('.ov'), UPH = $('#p-accueil .une-ph');
+  var LENT = +((/[?&]lent=([\d.]+)/.exec(Q) || [])[1]) || 1;
+  if (H.classList.contains('ouverture') && courante === 'accueil' && UPH) {
+    if (lenis) lenis.stop();
+    if (LENT > 1 && D.getAnimations) (function ralentir() { D.getAnimations().forEach(function (a) { if (a.playbackRate !== 1 / LENT) a.playbackRate = 1 / LENT; }); if (OV.isConnected) requestAnimationFrame(ralentir); })();
+    var LIV = $('.ov-livre', OV), NOMO = $('.ov-nom', OV), ouvert = false, L = 0, Hl = 0, x0 = 0, y0 = 0;
+    // la page découpée dans la photo de la couverture du site
+    var page = function (dx) {
+      var r = UPH.getBoundingClientRect();
+      var z = function (v) { return Math.max(0, Math.round(v)) + 'px'; };
+      UPH.style.clipPath = 'inset(' + z(y0 - r.top) + ' ' + z(r.right - x0 - L - dx) + ' ' + z(r.bottom - y0 - Hl) + ' ' + z(x0 + dx - r.left) + ')';
+    };
+    var poser = function () {
+      var r = UPH.getBoundingClientRect(), vh = innerHeight, bande = r.top > 0 && r.top < 60 ? r.top : 0;
+      var vis = { l: Math.max(0, r.left), t: Math.max(bande, r.top), r: Math.min(innerWidth, r.right), b: Math.min(vh, r.bottom) };
+      Hl = Math.min((vis.b - vis.t) * 0.56, 470); L = Hl * 0.75;
+      var lmax = (vis.r - vis.l) * 0.44; if (L > lmax) { L = lmax; Hl = L / 0.75; }
+      L = Math.round(L); Hl = Math.round(Hl);
+      // le livre au milieu de l'écran ; une fois ouvert, sa page de droite doit tomber dans la photo (accueil b : photo à droite)
+      var cx = Math.max(0, Math.min(innerWidth, r.right)) - Math.max(0, r.left) < innerWidth * 0.9 ? innerWidth / 2 : (vis.l + vis.r) / 2;
+      x0 = Math.round(cx - L / 2);
+      x0 = Math.max(Math.round(vis.l - L / 2 + 12), Math.min(Math.round(vis.r - 1.5 * L - 12), x0));
+      y0 = Math.round((Math.max(bande, 0) + vh) / 2 - Hl / 2); y0 = Math.max(vis.t + 8, Math.min(vis.b - Hl - 8, y0));
+      LIV.style.left = x0 + 'px'; LIV.style.top = y0 + 'px'; LIV.style.width = L + 'px'; LIV.style.height = Hl + 'px';
+      OV.style.setProperty('--dx', Math.round(L / 2) + 'px');
+      // le nom tient sur le plat, mot par mot
+      var t = L * 0.2; NOMO.style.fontSize = t + 'px';
+      var mots = $$('span', NOMO), garde = 0;
+      while (t > 12 && garde++ < 40 && (NOMO.offsetHeight > Hl * 0.46 || mots.some(function (m) { return m.offsetWidth > L * 0.78; }))) { t *= 0.93; NOMO.style.fontSize = t + 'px'; }
+      if (!ouvert) page(0);
+    };
+    poser(); if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { if (!ouvert) poser(); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { H.classList.add('ov-charge'); }); });
+    var t0 = performance.now(), photoPrete = false, policesPretes = !D.fonts, pimg = $('img', UPH);
+    if (!pimg) photoPrete = true;
+    else {
+      pimg.loading = 'eager';
+      var fini = function () { photoPrete = true; };
+      if (pimg.complete) (pimg.decode ? pimg.decode().then(fini, fini) : fini());
+      else { pimg.addEventListener('load', function () { pimg.decode ? pimg.decode().then(fini, fini) : fini(); }); pimg.addEventListener('error', fini); }
     }
+    if (D.fonts) D.fonts.ready.then(function () { policesPretes = true; });
+    var ouvrir = function () {
+      if (ouvert) return; ouvert = true;
+      H.classList.add('ov-part');                       // la couverture tourne sur son dos, le livre se recentre sur la double page
+      page(Math.round(L / 2));
+      setTimeout(function () {                          // la première page grandit jusqu'à l'accueil
+        H.classList.add('ov-plein');
+        UPH.style.clipPath = 'inset(0px 0px 0px 0px)';
+      }, 640 * LENT);
+      setTimeout(entrer, 900 * LENT);
+      setTimeout(function () {
+        H.classList.remove('ouverture', 'ov-charge', 'ov-part', 'ov-plein');
+        UPH.style.clipPath = ''; OV.parentNode.removeChild(OV);
+        if (lenis) lenis.start();
+      }, 1800 * LENT);
+    };
+    W.ouvrirLivre = ouvrir;
+    W.addEventListener('resize', function () { if (!ouvert) poser(); });
+    if (!/[?&]tenir/.test(Q)) (function guette() {   /* ?tenir garde le livre fermé, W.ouvrirLivre() l'ouvre */
+      var t = performance.now() - t0;
+      if ((t > 1000 * LENT && photoPrete && policesPretes) || t > 2500 * LENT) ouvrir(); else setTimeout(guette, 50);
+    })();
   } else {
+    H.classList.remove('ouverture'); OV.parentNode.removeChild(OV);
     entrer();
   }
 })();

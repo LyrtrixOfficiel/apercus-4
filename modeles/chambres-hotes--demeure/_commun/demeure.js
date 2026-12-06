@@ -1,6 +1,6 @@
 /* Chambres d'hôtes et gîtes, DA « La demeure » (Kazura, 05/12/2026). Sobre et classique.
    Le site est le livret d'une maison de famille de grande tenue, composé comme un beau livre :
-   la serpente (le papier de soie qui protège les gravures) se soulève au Bonjour, d'une page à l'autre et sur chaque photo ;
+   un filet d'encre trace le cadre du nom à l'ouverture ; la serpente (le papier de soie) se soulève d'une page à l'autre et sur chaque photo ;
    le nom de la maison, composé en capitales espacées, signe l'en-tête, la page de garde, le menu et la lettre ;
    tout est composé sur un axe, à la française.
    Toute la page est écrite ici à partir de window.MAISON (écrit par _outils/generer.py).
@@ -106,7 +106,6 @@
   function chiffre() { return ''; }
 
   var MAINTENANT = new Date();
-  var SALUT = 'Bonjour';
   var ANNEE = MAINTENANT.getFullYear();
 
   /* ---------- les photos ---------- */
@@ -469,7 +468,7 @@
     return '<div id="volet-proprio" class="vp" role="dialog" aria-modal="true" aria-label="Ce que votre site vous rapporte" hidden><div class="vp-int">' +
         '<button type="button" class="vp-fermer" aria-label="Fermer le calcul">Revenir au site <span aria-hidden="true">×</span></button>' +
         '<div class="vp-g">' + chiffre('vp-chiffre') +
-          '<p class="vp-bj">' + e(SALUT + (PRENOM ? ' ' + PRENOM : '')) + ',</p>' +
+          '<p class="vp-bj">' + e(PRENOM ? 'Pour ' + PRENOM : 'Le calcul') + '</p>' +
           '<h2>Sur votre site, une réservation ne paie <em>aucune commission</em>.</h2>' +
           '<p>Les plateformes vous font connaître, et c’est utile. Mais sur chaque nuit réservée chez elles, elles gardent une part. Votre site, lui, ne prend rien : il accueille ceux qui vous cherchent par votre nom, ceux qui reviennent, ceux à qui l’on vous a recommandé.</p>' +
           '<p class="vp-q">Faites le calcul avec vos chiffres.</p>' +
@@ -505,7 +504,7 @@
   var menuTel = '<div id="menu-tel" class="menu-tel" hidden><nav aria-label="Menu">' + nomType('mt-nt') +
     PAGES.map(function (p, i) { return '<a href="#' + p.id + '" data-aller="' + p.id + '" style="--i:' + i + '">' + e(p.nom) + '</a>'; }).join('') +
     (TEL ? '<a class="mt-tel" href="tel:' + TEL + '" style="--i:5">' + e(TELTXT) + '</a>' : '') + '</nav></div>';
-  /* la serpente : le papier de soie du Bonjour et des changements de page */
+  /* la serpente : le papier de soie des changements de page */
   var serpente = '<div class="serpente" aria-hidden="true"><svg class="sp-cadre" viewBox="0 0 100 100" preserveAspectRatio="none">' +
       '<path class="sp-o" d="M50 .5H.5v99H50M50 .5h49.5v99H50" pathLength="1"/></svg>' +
       '<svg class="sp-cadre sp-in" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="sp-i" d="M50 .5H.5v99H50M50 .5h49.5v99H50" pathLength="1"/></svg>' +
@@ -520,7 +519,18 @@
       '<section class="page" id="p-environs" data-page="environs" hidden>' + pageEnvirons() + '</section>' +
       '<section class="page" id="p-infos" data-page="infos" hidden>' + pageInfos() + '</section>' +
       '<section class="page" id="p-reserver" data-page="reserver" hidden>' + pageReserver() + '</section>' +
-    '</main>' + pied() + serpente + vis;
+    '</main>' + pied() + serpente + vis + ouvertureHtml();
+  /* l'ouverture (07/12) : sur le papier, un filet d'encre double trace le cadre du nom, à la manière d'un cartouche de page de
+     titre, pendant que le nom se compose dedans ; puis le cadre s'élargit jusqu'aux marges de l'écran comme un passe-partout,
+     le papier s'efface et le frontispice de la maison se compose dessous. */
+  function ouvertureHtml() {
+    var cadre = '<svg class="ov-c" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="ov-o" d="M50 .5H.5v99H50M50 .5h49.5v99H50" pathLength="1"/></svg>' +
+      '<svg class="ov-c ov-in" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="ov-i" d="M50 .5H.5v99H50M50 .5h49.5v99H50" pathLength="1"/></svg>';
+    var i = 0;
+    var nom = String(TITRE).split(' ').map(function (m) { return '<span class="ov-m" style="--i:' + (i++) + '">' + e(m) + '</span>'; }).join(' ');
+    return '<div class="ov" aria-hidden="true"><div class="ov-papier"></div><div class="ov-cadre">' + cadre + '</div>' +
+      '<div class="ov-mots"><p class="ov-nom">' + nom + '</p><p class="ov-sous">' + e(cap(GENRE) + ' à ' + M.ville) + '</p></div></div>';
+  }
   if (SANSBANDE) H.classList.add('sansbande');
   D.title = M.titre || (NOM + ', ' + GENRE + ' à ' + M.ville);
 
@@ -536,7 +546,7 @@
     ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('vu'); vigie.unobserve(en.target); } });
   }, { rootMargin: '0px 0px -7% 0px', threshold: 0.06 }) : null;
   function guetter(racine) {
-    if (vigie && H.classList.contains('bonjour-actif') && !H.classList.contains('entree')) { setTimeout(function () { guetter(racine); }, 2300); return; }
+    if (vigie && H.classList.contains('ouverture') && !H.classList.contains('entree')) { setTimeout(function () { guetter(racine); }, 2300); return; }
     $$('.rv, .rv-mots, .ouv, .f-nom, .cartouche, .f-centre, .f-tete, .f-pied', racine).forEach(function (el) { if (vigie) vigie.observe(el); else el.classList.add('vu'); });
   }
 
@@ -565,14 +575,14 @@
   var SP = $('.serpente'), S1 = $('.sp-1'), S2 = $('.sp-2'), S3 = $('.sp-3');
   function poserSerpente(t1, t2, t3, fin) {
     S1.textContent = t1 || ''; S2.textContent = t2 || ''; S3.textContent = t3 || '';
-    SP.classList.remove('leve', 'bonjour', 'trace'); SP.classList.add('actif', 'haut');
+    SP.classList.remove('leve', 'trace'); SP.classList.add('actif', 'haut');
     void SP.offsetWidth;
     SP.classList.remove('haut'); SP.classList.add('pose');
     setTimeout(fin, CALME ? 10 : 640);
   }
   function leverSerpente(apres) {
     SP.classList.add('leve');
-    setTimeout(function () { SP.classList.remove('actif', 'pose', 'leve', 'bonjour', 'trace', 'mots'); if (apres) apres(); }, CALME ? 10 : 1150);
+    setTimeout(function () { SP.classList.remove('actif', 'pose', 'leve', 'trace', 'mots'); if (apres) apres(); }, CALME ? 10 : 1150);
   }
 
   /* ---------- pages ---------- */
@@ -881,22 +891,52 @@
     compter($('.c-gain', VP), total * dir, euros);
   }
 
-  /* ---------- départ : le Bonjour sur la serpente, puis on la soulève ---------- */
+  /* ---------- départ : l'ouverture (le cadre du nom tracé à l'encre), puis la page demandée ---------- */
   var depart = (location.hash || '#accueil').slice(1);
   montrer($('#p-' + depart) ? depart : 'accueil');
   function lancer() { ajuster(); mesurer(); }
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(lancer); else setTimeout(lancer, 300);
   setTimeout(lancer, 900);
-  if (H.classList.contains('bonjour-actif')) {
-    S1.textContent = SALUT + (PRENOM ? ' ' + PRENOM : '') + ',';
-    S2.textContent = NOM;
-    S3.textContent = cap(GENRE) + ' à ' + M.ville;
-    SP.classList.add('actif', 'pose', 'bonjour', 'mots');
-    $$('.front .ph').forEach(function (f) { f.classList.add('vu'); });   /* la gravure est déjà là, sous la serpente : on la devine au travers */
-    requestAnimationFrame(function () { requestAnimationFrame(function () { SP.classList.add('trace'); }); });
-    if (!/[?&]tenir/.test(Q)) setTimeout(function () {   /* ?tenir garde le Bonjour, pour le regarder */
-      H.classList.add('entree');
-      leverSerpente(function () { H.classList.remove('bonjour-actif'); });
-    }, 2500);
+  var OUV = $('.ov');
+  var LENT = +((/[?&]lent=([\d.]+)/.exec(Q) || [])[1]) || 1;
+  if (H.classList.contains('ouverture') && depart === 'accueil') {
+    if (lenis) lenis.stop();
+    if (LENT > 1 && D.getAnimations) (function ralentir() { D.getAnimations().forEach(function (a) { if (a.playbackRate !== 1 / LENT) a.playbackRate = 1 / LENT; }); if (OUV.isConnected) requestAnimationFrame(ralentir); })();
+    var CAD = $('.ov-cadre', OUV), MOTS = $('.ov-mots', OUV), NOMO = $('.ov-nom', OUV);
+    // le cadre se pose autour du nom (le nom tient dans la largeur, mot par mot)
+    var poser = function () {
+      NOMO.style.fontSize = '';
+      var dispo = innerWidth * 0.78, large = Math.max.apply(null, $$('.ov-m', NOMO).map(function (m) { return m.offsetWidth; }));
+      if (large > dispo) NOMO.style.fontSize = (parseFloat(getComputedStyle(NOMO).fontSize) * dispo / large) + 'px';
+      var r = MOTS.getBoundingClientRect(), px = Math.max(22, Math.min(64, innerWidth * 0.045)), py = Math.max(22, Math.min(52, innerHeight * 0.05));
+      CAD.style.left = Math.round(r.left - px) + 'px'; CAD.style.top = Math.round(r.top - py) + 'px';
+      CAD.style.width = Math.round(r.width + 2 * px) + 'px'; CAD.style.height = Math.round(r.height + 2 * py) + 'px';
+    };
+    poser(); if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { if (!ouvert) poser(); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { H.classList.add('ov-trace'); }); });
+    var imgs = $$('#p-accueil .front img').slice(0, 3), restent = imgs.length, policesPretes = !D.fonts, t0 = performance.now(), ouvert = false;
+    imgs.forEach(function (img) {
+      var fini = function () { restent--; };
+      if (img.complete) (img.decode ? img.decode().then(fini, fini) : fini());
+      else { img.addEventListener('load', function () { img.decode ? img.decode().then(fini, fini) : fini(); }); img.addEventListener('error', fini); }
+      img.loading = 'eager';
+    });
+    if (D.fonts) D.fonts.ready.then(function () { policesPretes = true; });
+    var ouvrir = function () {
+      if (ouvert) return; ouvert = true;
+      // le cadre s'élargit jusqu'aux marges de l'écran, comme un passe-partout
+      var m = innerWidth < 700 ? 10 : 18;
+      CAD.style.left = m + 'px'; CAD.style.top = m + 'px'; CAD.style.width = (innerWidth - 2 * m) + 'px'; CAD.style.height = (innerHeight - 2 * m) + 'px';
+      H.classList.add('ov-part');
+      setTimeout(function () { H.classList.add('entree'); H.classList.remove('ouverture'); guetter($('#p-accueil')); }, 320 * LENT);
+      setTimeout(function () { H.classList.remove('ov-part', 'ov-trace'); OUV.parentNode.removeChild(OUV); if (lenis) lenis.start(); }, 1700 * LENT);
+    };
+    W.ouvrirDemeure = ouvrir;
+    if (!/[?&]tenir/.test(Q)) (function guette() {   /* ?tenir garde le cadre et le nom, W.ouvrirDemeure() ouvre */
+      var t = performance.now() - t0;
+      if ((t > 1000 * LENT && restent <= 0 && policesPretes) || t > 2500 * LENT) ouvrir(); else setTimeout(guette, 50);
+    })();
+  } else {
+    H.classList.remove('ouverture'); OUV.parentNode.removeChild(OUV); H.classList.add('entree');
   }
 })();

@@ -105,9 +105,9 @@ html.disp-b[data-page=accueil] .tete:not(.pose) .menu a.ici { background: var(--
 .sentinelle { position: absolute; top: 0; height: 24px; width: 1px; pointer-events: none; }
 main { position: relative; }
 
-/* ---------- les volets : Bonjour et changements de page ---------- */
+/* ---------- les volets : changements de page ---------- */
 .volets { position: fixed; z-index: 90; inset: 0; perspective: 1900px; perspective-origin: 50% 45%; visibility: hidden; pointer-events: none; }
-.volets.actif, html.bonjour-actif .volets { visibility: visible; pointer-events: auto; }
+.volets.actif { visibility: visible; pointer-events: auto; }
 .vl, .mt-g, .mt-d { background:
     linear-gradient(90deg, rgba(0, 0, 0, .16), rgba(0, 0, 0, 0) 9%, rgba(0, 0, 0, 0) 91%, rgba(0, 0, 0, .2)),
     repeating-linear-gradient(180deg, rgba(255, 255, 255, .13) 0 3px, rgba(255, 255, 255, 0) 3px 19px, rgba(0, 0, 0, .25) 19px 25px, rgba(0, 0, 0, 0) 25px 29px),
@@ -117,35 +117,20 @@ main { position: relative; }
 .vl { position: absolute; top: 0; bottom: 0; width: 50.4%; backface-visibility: visible; transition: transform .62s cubic-bezier(.55, 0, .35, 1); will-change: transform; }
 .vl-g { left: 0; transform-origin: 0 50%; transform: rotateY(92deg); }
 .vl-d { right: 0; transform-origin: 100% 50%; transform: rotateY(-92deg); }
-.volets.ferme .vl, html.bonjour-actif .volets:not(.ouvre) .vl { transform: none; }
+.volets.ferme .vl { transform: none; }
 .volets.ouvre .vl { transition: transform 1.05s cubic-bezier(.45, 0, .2, 1); }
 .volets.ouverts .vl { visibility: hidden; }
-html[data-moment=nuit] .volets.bonjour .vl { filter: brightness(.68); }
-html[data-moment=soir] .volets.bonjour .vl { filter: brightness(.85); }
 .rai { position: absolute; left: 50%; top: 0; bottom: 0; width: 5px; margin-left: -2.5px; background: var(--lumiere); box-shadow: 0 0 22px 6px var(--lumiere), 0 0 90px 30px color-mix(in srgb, var(--lumiere) 45%, transparent); opacity: 0; transform: scaleY(.15); transition: opacity .9s, transform 1.4s var(--doux-ease); }
 .volets.lumiere .rai { opacity: 1; transform: none; }
 .volets.ouvre .rai { opacity: 0; transition: opacity .3s; }
 .rai { z-index: 1; }
 .vl-mots { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--sur-volet); padding: 0 6vw; opacity: 0; transition: opacity .35s .2s; }
 [data-palette=nuit] .vl-mots { color: #1a140b; }
-.volets.ferme .vl-mots, html.bonjour-actif .volets:not(.ouvre) .vl-mots { opacity: 1; }
+.volets.ferme .vl-mots { opacity: 1; }
 .volets.ouvre .vl-mots { opacity: 0; transition: opacity .25s; }
 .vl-p1 { font-family: var(--f-texte); font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; margin: 0 0 .6em; }
 .vl-p2 { font-family: var(--f-titre); font-weight: var(--t-poids); font-size: clamp(44px, min(9vw, 17vh), 170px); line-height: var(--t-lh); letter-spacing: var(--t-ls); margin: 0; }
-.volets.bonjour .vl-p1 { font-family: var(--f-titre); font-style: italic; font-weight: var(--t-ital); text-transform: none; letter-spacing: var(--t-ls); font-size: clamp(46px, min(8.5vw, 15vh), 150px); line-height: 1; margin: 0 0 .35em; }
-.volets.bonjour .vl-p2 { font-family: var(--f-texte); font-size: clamp(16px, 1.3vw, 21px); font-weight: 400; line-height: 1.45; letter-spacing: .01em; }
-.volets.bonjour .vl-p2 b { display: block; font-family: var(--f-titre); font-weight: var(--t-poids); font-size: clamp(30px, min(4vw, 8vh), 70px); line-height: 1.05; letter-spacing: var(--t-ls); margin: .2em 0 .25em; }
-.volets.bonjour .vl-p2 span { display: block; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; opacity: .8; }
-.volets.bonjour .vl-mots p { animation: monte .7s var(--doux-ease) both; }
-.volets.bonjour .vl-p2 { animation-delay: .2s !important; }
 @keyframes monte { from { opacity: 0; transform: translate3d(0, 24px, 0); } to { opacity: 1; transform: none; } }
-/* au Bonjour, les mots se lisent franchement sur n'importe quels volets : clair sur un voile sombre net, plus gras */
-.volets.bonjour .vl-mots { color: #FFF7EA !important; text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
-.volets.bonjour .vl-mots::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(980px, 94vw); height: min(460px, 62vh); transform: translate(-50%, -50%); border-radius: 18px; background: rgba(14, 12, 10, .58); }
-.volets.bonjour .vl-p2 b { font-weight: calc(var(--t-poids) + 150); font-size: clamp(36px, min(5vw, 9vh), 76px); }
-[data-polices=instrument] .volets.bonjour .vl-p2 b { font-weight: 400; font-size: clamp(42px, min(5.6vw, 10vh), 86px); }
-.volets.bonjour .vl-p2 { font-size: clamp(17px, 1.3vw, 21px); font-weight: 500; }
-.volets.bonjour .vl-p2 span { opacity: .92; }
 
 /* ---------- ACCUEIL : la couverture ---------- */
 .couv { position: relative; min-height: 100svh; overflow: hidden; }
@@ -223,7 +208,7 @@ section { position: relative; }
 .edito-ph { aspect-ratio: 4 / 5; margin-top: 2vh; }
 .edito .a-ecrire { display: inline; font-size: 1.15em; }
 
-/* la vue en plein cadre : les volets se sont ouverts au Bonjour, on ne les rouvre pas dans le site (06/12) */
+/* la vue en plein cadre : pas de volets à rouvrir dans le site (06/12) */
 .vue { position: relative; height: 92vh; height: 92svh; min-height: 420px; overflow: hidden; background: var(--pied); }
 .vue-ph { position: absolute; inset: -6% 0; margin: 0; }
 .vue-ph img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); will-change: transform; }
@@ -639,3 +624,35 @@ html.disp-a[data-page=accueil] .tete:not(.pose), html.disp-b[data-page=accueil] 
   html[data-page=accueil] .tete:not(.pose) { text-shadow: 0 1px 8px rgba(0, 0, 0, .55); }
 }
 @media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) { .disp-b .couv::before { right: 0; } }
+
+/* ---------- l'ouverture (07/12) : la une composée, tranchée net, qui découvre la couverture ----------
+   Le nom se compose sur le papier, lettre après lettre dans le désordre d'une composition (0,5 s) ; au signal, un trait de la
+   couleur des volets le tranche à mi-hauteur, les deux moitiés de la page s'écartent (haut et bas) et la couverture apparaît
+   dessous, sa photo en léger recul, ses mots qui montent. */
+.ouv { position: fixed; inset: 0; z-index: 120; pointer-events: none; overflow: hidden; }
+.ouv-m { position: absolute; inset: 0; background: var(--papier); display: flex; align-items: center; justify-content: center; will-change: transform; }
+.ouv-haut { clip-path: inset(0 0 50% 0); }
+.ouv-bas { clip-path: inset(50% 0 0 0); }
+.ouv-in { text-align: center; padding: 0 5vw; color: var(--encre); }
+.ouv-num, .ouv-lieu { margin: 0; font-family: var(--f-texte); font-size: clamp(11px, .85vw, 14px); font-weight: 600; letter-spacing: .28em; text-transform: uppercase; font-stretch: 112%; opacity: 0; animation: ouvFondu .7s ease .25s forwards; }
+.ouv-num { color: var(--volet); margin-bottom: clamp(14px, 2.4vh, 28px); }
+.ouv-lieu { color: var(--doux); margin-top: clamp(16px, 2.8vh, 32px); animation-delay: .45s; }
+.ouv-nom { margin: 0; font-family: var(--f-titre); font-weight: var(--t-poids); line-height: var(--t-lh); letter-spacing: var(--t-ls); font-size: clamp(56px, min(19vw, 22vh), 210px); text-wrap: balance; }
+.ouv-mot { display: inline-block; white-space: nowrap; }
+.ouv-mot > span { display: inline-block; opacity: 0; animation: ouvLettre .38s ease-out forwards; }
+@keyframes ouvLettre { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: none; } }
+@keyframes ouvFondu { to { opacity: 1; } }
+.ouv-coupe { position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: var(--volet); transform: scaleX(0); transform-origin: 0 50%; }
+html.ouv-part .ouv-coupe { transform: scaleX(1); opacity: 0; transition: transform .3s cubic-bezier(.7, 0, .2, 1), opacity .25s ease .42s; }
+html.ouv-part .ouv-haut { transform: translateY(-52%); transition: transform 1s cubic-bezier(.76, 0, .2, 1) .28s; }
+html.ouv-part .ouv-bas { transform: translateY(52%); transition: transform 1s cubic-bezier(.76, 0, .2, 1) .28s; }
+/* dessous : la couverture attend, puis se compose */
+html.ouv-cours body { overflow: hidden; }
+html.ouv-cours .tete, html.ouv-cours .bande { opacity: 0; }
+.bande { transition: opacity .7s ease .5s; }
+.tete { transition: background .45s, color .45s, box-shadow .45s, transform .45s, opacity .7s ease .45s; }
+html.ouv-cours .couv-mots > * { opacity: 0; transform: translateY(26px); }
+.couv-mots > * { transition: opacity .8s ease, transform 1.1s var(--doux-ease); }
+.couv-mots > :nth-child(2) { transition-delay: .06s; } .couv-mots > :nth-child(3) { transition-delay: .12s; } .couv-mots > :nth-child(4) { transition-delay: .2s; }
+.couv-mots > :nth-child(5) { transition-delay: .28s; } .couv-mots > :nth-child(6) { transition-delay: .34s; } .couv-mots > :nth-child(7) { transition-delay: .4s; }
+html.calme .ouv { display: none; }

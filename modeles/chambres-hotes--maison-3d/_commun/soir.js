@@ -1,7 +1,7 @@
 /* La maison du soir : chambres d'hôtes et gîtes en direct, DA 3D (famille chambres-hotes--maison-3d, 04/12/2026).
    Écrit toute la page à partir de window.MAISON, tient le récit (window.SOIR : pose, heure, chambres allumées) et charge
    la scène 3D (scene.js, module ES : il faut que la page soit servie en http). Sans WebGL, la photo de la façade prend le relais (aucun dessin).
-   Réglages : ?sansbonjour, ?tenir (garde le Bonjour), ?calme=1 (aucun mouvement), ?calcul (volet du propriétaire),
+   Réglages : ?sansbonjour (saute l'ouverture), ?tenir (garde l'ouverture sur le ciel), ?calme=1 (aucun mouvement), ?calcul (volet du propriétaire),
    ?sansbande, ?sans3d (force la photo de repli), ?fixe=1 (captures : apparitions faites d'emblée). */
 (function () {
   'use strict';
@@ -300,7 +300,6 @@
     { k: 'holidu', n: 'Chambres-hotes.fr, Gites.fr', t: 20, d: 'environ 20 à 23 % au total selon l’offre (Holidu)', re: /^(www\.)?(chambres-hotes\.fr|gites\.fr|cybevasion\.fr)$/ }
   ];
   var VUES = PLATS.filter(function (p) { return (M.plateformes || []).some(function (d) { return p.re.test(String(d).toLowerCase()); }); }).map(function (p) { return p.k; });
-  var SALUT = new Date().getHours() >= 18 || new Date().getHours() < 5 ? 'Bonsoir' : 'Bonjour';
   function bande() {
     return '<div class="bande" role="region" aria-label="Aperçu pour le propriétaire">' +
       '<a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura">' + SCEAU + '<span>Kazura</span></a>' +
@@ -312,7 +311,7 @@
     var prix = M.prix || (CH ? 85 : 110);
     return '<div id="volet-proprio" class="vp" role="dialog" aria-modal="true" aria-label="Ce que vous gardez en réservant en direct" hidden><div class="vp-int">' +
       '<button type="button" class="vp-fermer" aria-label="Fermer le calcul">Revenir au site <span aria-hidden="true">×</span></button>' +
-      '<div class="vp-g"><p class="vp-bj">' + e(SALUT + (PRENOM ? ' ' + PRENOM : '')) + ',</p>' +
+      '<div class="vp-g"><p class="vp-bj">' + e(PRENOM ? 'Pour ' + PRENOM : 'Le calcul') + '</p>' +
         '<h2>Sur votre site, une nuit réservée ne paie <em>aucune commission</em>.</h2>' +
         '<p>Les plateformes vous font connaître, et c’est utile. Mais sur chaque nuit réservée chez elles, elles gardent une part. Votre site, lui, ne prend rien : il accueille ceux qui vous cherchent par votre nom, ceux qui reviennent, ceux à qui l’on vous a recommandé.</p>' +
         '<div class="vp-nuits"><p class="vp-gros"><span class="c-com">0 €</span></p><p>gardés chaque année par les plateformes, soit l’équivalent de <b class="c-eq">0 nuit</b> offerte.</p></div>' +
@@ -343,8 +342,12 @@
     PAGES.map(function (p, i) { return '<a href="#' + p.id + '" data-aller="' + p.id + '" style="--i:' + i + '"><small>' + hm(heureDe(p.h)).replace(/ h 00$/, ' h') + '</small>' + e(p.nom) + '</a>'; }).join('') +
     (TEL ? '<a class="mt-tel" href="tel:' + e(TEL) + '" style="--i:6">' + e(TELTXT) + '</a>' : '') + '</nav></div>';
   var horloge = '<div class="horloge" aria-hidden="true"><b class="hz-h">' + hm(heureDe(0)) + '</b><span class="hz-m">' + momentDe(0) + ' ' + e(aVille) + '</span></div>';
-  var bonjour = '<div class="bonjour" aria-hidden="true"><div class="bj-ciel"></div>' +
-    '<div class="bj-mots"><p class="bj-1">' + e((PRENOM ? 'Bonjour ' + PRENOM : 'Bonjour') + ',') + '</p><p class="bj-2">' + e(NOM) + '</p><p class="bj-3">' + e(cap(GENRE) + ' ' + aVille) + '</p></div></div>';
+  // l'ouverture (07/12) : le ciel au-dessus de la maison, le nom qui s'y compose lettre à lettre ; puis la caméra descend du ciel et se pose sur l'accueil
+  var lettres = 0;
+  var ouv = '<div class="ouv" aria-hidden="true"><div class="ouv-ciel"></div><div class="ouv-mots"><p class="ouv-nom">' +
+    String(GEN ? VILLE : NOM).split(' ').map(function (m) {
+      return '<span class="ouv-m">' + Array.prototype.map.call(m, function (c) { return '<span style="--l:' + (lettres++) + '">' + e(c) + '</span>'; }).join('') + '</span>';
+    }).join(' ') + '</p><p class="ouv-genre">' + e(GEN ? cap(GENRE) : cap(GENRE) + ' ' + aVille) + '</p></div></div>';
   var passage = '<div class="passage" aria-hidden="true"><p class="pa-h"></p><p class="pa-n"></p></div>';
   var vis = '<div class="vis" role="dialog" aria-modal="true" aria-label="Photos" hidden><figure class="vis-ph"><img alt=""></figure>' +
     '<button type="button" class="vis-f" aria-label="Fermer">×</button><button type="button" class="vis-p" aria-label="Photo précédente">‹</button><button type="button" class="vis-s" aria-label="Photo suivante">›</button><p class="vis-n"></p></div>';
@@ -356,7 +359,8 @@
     '<main id="site">' + PAGES.map(function (p) {
       var c = { accueil: pageAccueil, chambres: pageChambres, table: pageTable, autour: pageAutour, pratique: pagePratique, reserver: pageReserver }[p.id]();
       return '<section class="page" id="p-' + p.id + '" data-page="' + p.id + '"' + (p.id === 'accueil' ? '' : ' hidden') + ' aria-label="' + e(p.nom) + '">' + c + '</section>';
-    }).join('') + '</main>' + pied() + passage + vis + bonjour;
+    }).join('') + '</main>' + pied() + passage + vis + ouv;
+  var OUV = $('.ouv'); if (OUV) OUV.style.setProperty('--n', Math.max(lettres, 1));
   if (SANSBANDE) H.classList.add('sansbande');
   D.title = M.titre || (NOM + ', ' + GENRE + ' ' + aVille);
 
@@ -700,7 +704,7 @@
     setTimeout(function () { if (!S.pret3d && !H.classList.contains('sans3d')) S.repli('lent'); }, 12000);
   }
 
-  /* ============ départ : le Bonjour, puis la page demandée ============ */
+  /* ============ départ : l'ouverture, puis la page demandée ============ */
   var depart = (location.hash || '#accueil').slice(1);
   montrer($('#p-' + depart) ? depart : 'accueil');
   if (/[?&]calcul/.test(Q)) setTimeout(ouvrirCalc, 300);
@@ -709,12 +713,50 @@
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(lancer);
   setTimeout(lancer, 700); setTimeout(lancer, 2000);
   W.addEventListener('load', lancer);
-  var BJ = $('.bonjour');
-  if (H.classList.contains('bonjour-actif')) {
-    BJ.classList.add('on');
-    if (!/[?&]tenir/.test(Q)) setTimeout(function () {
-      BJ.classList.add('part'); H.classList.add('entree');
-      setTimeout(function () { H.classList.remove('bonjour-actif'); BJ.remove(); }, 1100);
-    }, 2500);
-  } else BJ.remove();
+  // l'ouverture : au moins 0,8 s, le temps que la scène donne sa première image (ou la photo de repli) ; au plus 2,5 s
+  var ouvert = false, t0Ouv = performance.now();
+  // ?lent=5 : l'ouverture au ralenti (captures image par image seulement)
+  var LENT = +((/[?&]lent=([\d.]+)/.exec(Q) || [])[1]) || 1; S.lent = LENT;
+  if (LENT > 1 && D.getAnimations) (function ralentir() { D.getAnimations().forEach(function (a) { if (a.playbackRate !== 1 / LENT) a.playbackRate = 1 / LENT; }); if (D.querySelector('.ouv')) requestAnimationFrame(ralentir); })();
+  // le nom tient sur une ligne par mot, même long, même au téléphone
+  function ajusterNom() {
+    var nom = OUV && $('.ouv-nom', OUV); if (!nom) return;
+    nom.style.fontSize = '';
+    var dispo = innerWidth * 0.88, large = Math.max.apply(null, $$('.ouv-m', nom).map(function (m) { return m.offsetWidth; }));
+    if (large > dispo) nom.style.fontSize = (parseFloat(getComputedStyle(nom).fontSize) * dispo / large) + 'px';
+  }
+  ajusterNom(); if (D.fonts && D.fonts.ready) D.fonts.ready.then(ajusterNom);
+  function ouvrir() {
+    if (ouvert) return; ouvert = true;
+    S.introGo = true; H.classList.add('ouv-part');
+    // chaque mot du nom vole jusqu'à sa place dans le titre de l'accueil (mesurée là où il sera une fois posé), puis le titre prend le relais
+    var mots = OUV ? $$('.ouv-m', OUV) : [], cibles = $$('.hero .titre .mot');
+    if (mots.length && mots.length === cibles.length) {
+      var hero = $('.hero'); hero.style.transition = 'none';
+      H.classList.add('vol'); H.classList.remove('ouverture');
+      var fsA = parseFloat(getComputedStyle(mots[0]).fontSize), fsB = parseFloat(getComputedStyle(cibles[0]).fontSize), k = fsB / fsA;
+      var coul = getComputedStyle(cibles[0]).color;
+      var rb = cibles.map(function (c) { return c.getBoundingClientRect(); });
+      H.classList.add('ouverture'); void hero.offsetWidth; hero.style.transition = '';
+      mots.forEach(function (m, i) {
+        var a = m.getBoundingClientRect(), b = rb[i];
+        m.style.transform = 'translate(' + (b.left - a.left - 0.02 * fsB).toFixed(1) + 'px,' + (b.top - a.top - 0.06 * fsB).toFixed(1) + 'px) scale(' + k.toFixed(4) + ')';
+        m.style.color = coul; m.style.transitionDelay = (i * 45) + 'ms';
+      });
+    }
+    setTimeout(function () { H.classList.remove('ouverture'); H.classList.add('entree'); }, 480 * LENT);
+    setTimeout(function () { H.classList.remove('vol'); H.classList.add('pose'); }, (1300 + Math.max(0, mots.length - 1) * 45) * LENT);
+    setTimeout(function () { if (OUV) OUV.remove(); H.classList.remove('ouv-part'); }, 1750 * LENT);
+  }
+  S.ouvrir = ouvrir;
+  if (H.classList.contains('ouverture')) {
+    var repliPret = false, im = $('.rp-ph');
+    if (im) { if (im.complete) repliPret = true; else { im.onload = im.onerror = function () { repliPret = true; }; } }
+    (function guette() {
+      if (ouvert || /[?&]tenir/.test(Q)) return;
+      var t = performance.now() - t0Ouv;
+      var pret = S.pret3d || (H.classList.contains('sans3d') && repliPret);
+      if ((t > 1000 * LENT && pret) || t > 2500 * LENT) ouvrir(); else setTimeout(guette, 50);
+    })();
+  } else { if (OUV) OUV.remove(); S.introGo = true; }
 })();

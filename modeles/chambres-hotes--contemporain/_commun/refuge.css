@@ -24,7 +24,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 body { margin: 0; font-family: var(--t); font-weight: 400; font-size: 17px; line-height: 1.6; color: var(--encre); background: var(--fond); overflow-x: clip; -webkit-font-smoothing: antialiased; }
-html.bonjour-actif body, html.menu-ouvert body { overflow: hidden; }
+html.ouverture body, html.menu-ouvert body { overflow: hidden; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -117,12 +117,12 @@ h2 { font-size: clamp(30px, 3.3vw, 62px); font-weight: var(--tw); letter-spacing
 .h-nom.t3 { font-size: min(5.6vw, 12.5vh); letter-spacing: -.035em; }
 .h-nom.t4 { font-size: min(4.3vw, 10vh); letter-spacing: -.03em; }
 .mot { display: inline-block; white-space: nowrap; opacity: 0; transform: translate3d(0, .35em, 0); clip-path: inset(0 0 100% 0); }
-.apres-bonjour .mot { animation: monte 1.4s var(--doux) both; animation-delay: calc(.15s + var(--i) * .11s); }
+.apres-ouverture .mot { animation: monte 1.4s var(--doux) both; animation-delay: calc(.15s + var(--i) * .11s); }
 @keyframes monte { to { opacity: 1; transform: none; clip-path: inset(-10% 0 -20% 0); } }
 .h-phrase { font-size: clamp(16px, 1.15vw, 20px); max-width: 32em; line-height: 1.5; margin-bottom: 26px; }
 .h-bts { display: flex; flex-wrap: wrap; gap: 12px; }
 .heros .rv { transition-delay: .6s; }
-html:not(.apres-bonjour) .heros .rv { opacity: 0 !important; transform: translate3d(0, 24px, 0) !important; }
+html:not(.apres-ouverture) .heros .rv { opacity: 0 !important; transform: translate3d(0, 24px, 0) !important; }
 .heros-a .bt.ligne, .p-tete-plein .bt.ligne { color: #fff; }
 .heros-a .bt.ligne:hover { background: #fff; color: var(--encre); border-color: #fff; }
 
@@ -137,7 +137,7 @@ html:not(.apres-bonjour) .heros .rv { opacity: 0 !important; transform: translat
 .ca-l b { font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ca-projet b { font-weight: 500; font-size: 15px; }
 .ca-heros { position: absolute; z-index: 2; right: var(--g); bottom: clamp(30px, 7vh, 72px); width: 330px; border-color: rgba(255, 255, 255, .55); background: rgba(12, 12, 11, .14); opacity: 0; transition: opacity 1.4s ease 1.2s; }
-.apres-bonjour .ca-heros { opacity: 1; }
+.apres-ouverture .ca-heros { opacity: 1; }
 
 /* accueil b : la fente panoramique sous le nom */
 .heros-b { display: grid; grid-template-rows: auto 1fr; padding-top: var(--tete); background: var(--fond); color: var(--encre); }
@@ -419,25 +419,31 @@ html:not(.apres-bonjour) .heros .rv { opacity: 0 !important; transform: translat
 .pied-kz { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .18); font-size: 14px; }
 .pied-kz .kz svg { width: 24px; height: 24px; }
 
-/* ---------- Bonjour : une fente de lumière qui devient la photo ---------- */
-#bonjour { position: fixed; inset: 0; z-index: 100; background: var(--fond); color: var(--encre); transition: opacity .7s ease; }
-html:not(.bonjour-actif) #bonjour:not(.b4) { display: none; }
-.bj-salut { position: absolute; left: 0; right: 0; bottom: calc(59% + 2.6vh); text-align: center; font-size: clamp(34px, 4.4vw, 84px); font-weight: var(--tl); letter-spacing: -.035em; line-height: 1; opacity: 0; transform: translate3d(0, 18px, 0); transition: opacity .9s ease, transform 1.1s var(--doux); }
-.b1 .bj-salut { opacity: 1; transform: none; }
-.bj-ligne { position: absolute; left: 12%; right: 12%; top: 50%; height: 1px; background: var(--encre); transform: scaleX(0); transition: transform .6s var(--ease), opacity .3s; }
-.b2 .bj-ligne { transform: scaleX(1); }
-.b3 .bj-ligne { opacity: 0; }
-.bj-fente { position: absolute; inset: 0; clip-path: inset(50% 12% 50% 12%); transition: clip-path 1s var(--ease); }
-.bj-fente img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); }
-.b3 .bj-fente { clip-path: inset(41% 12% 41% 12%); }
-.b4 .bj-fente { clip-path: inset(0 0 0 0); transition-duration: .8s; }
-.b3 .bj-salut { transform: none; }
-.bj-bas { position: absolute; left: 12%; right: 12%; top: calc(59% + 2.2vh); display: flex; justify-content: space-between; align-items: baseline; gap: 20px; opacity: 0; transform: translate3d(0, 12px, 0); transition: opacity .8s ease .25s, transform 1s var(--doux) .25s; }
-.b3 .bj-bas { opacity: 1; transform: none; }
-.bj-nom { font-size: clamp(20px, 2vw, 36px); font-weight: 400; letter-spacing: -.01em; }
-.bj-sous { color: var(--encre2); }
-.b4 .bj-salut, .b4 .bj-bas { opacity: 0; transition-delay: 0s; transition-duration: .35s; }
-.b5 { opacity: 0; pointer-events: none; }
+/* ---------- l'ouverture (07/12) : un trait, une fente panoramique, la photo en plein cadre ----------
+   ov-charge : le trait se tire depuis le centre ; ov-fin : il finit ; ov-fente : il se dédouble et s'écarte, la photo
+   apparaît dans la fente ; ov-plein : la fente s'ouvre jusqu'aux bords, la photo se recadre, la tête revient. */
+.ov { position: fixed; z-index: 60; height: 0; pointer-events: none; color: var(--encre); }
+html:not(.ouverture) .ov { display: none; }
+html.ouverture:not(.ov-plein) .tete { opacity: 0; }
+.tete { transition: opacity .8s ease .15s; }
+html.ouverture .heros .h-img { transition: clip-path .5s cubic-bezier(.7, 0, .25, 1); }
+html.ov-plein .heros .h-img { transition: clip-path 1s cubic-bezier(.76, 0, .18, 1); }
+html.ouverture .heros .h-par { scale: 1.14; }
+html.ov-plein .heros .h-par { scale: 1; }
+.heros .h-par { transition: scale 1.7s cubic-bezier(.2, .7, .1, 1); }
+.ov-t { position: absolute; left: 0; right: 0; top: 0; height: 1px; margin-top: -.5px; background: currentColor; transform: scaleX(0); transition: transform 1.1s cubic-bezier(.3, .6, .2, 1), translate .5s cubic-bezier(.7, 0, .25, 1), opacity .3s ease; }
+html.ov-charge .ov-t { transform: scaleX(.84); }
+html.ov-fin .ov-t { transform: scaleX(1); transition-duration: .17s, .5s, .3s; transition-timing-function: ease-out, cubic-bezier(.7, 0, .25, 1), ease; }
+html.ov-fente .ov-h { translate: 0 calc(-1 * var(--fh)); }
+html.ov-fente .ov-b { translate: 0 var(--fh); }
+html.ov-plein .ov-h { translate: 0 calc(-1 * var(--hh)); opacity: 0; transition: translate 1s cubic-bezier(.76, 0, .18, 1), opacity .5s ease .25s; }
+html.ov-plein .ov-b { translate: 0 var(--hh); opacity: 0; transition: translate 1s cubic-bezier(.76, 0, .18, 1), opacity .5s ease .25s; }
+.ov-g, .ov-d { position: absolute; bottom: 12px; margin: 0; color: var(--encre2); white-space: nowrap; opacity: 0; transform: translate3d(0, 6px, 0); transition: opacity .6s ease .35s, transform .8s var(--doux) .35s; }
+.ov-g { left: 0; color: var(--encre); }
+.ov-d { right: 0; }
+html.ov-charge .ov-g, html.ov-charge .ov-d { opacity: 1; transform: none; }
+html.ov-fente .ov-g, html.ov-fente .ov-d { opacity: 0; transform: translate3d(0, -6px, 0); transition: opacity .25s ease, transform .4s ease; }
+@media (max-width: 700px) { .ov-d { display: none; } .ov-g { left: 50%; transform: translate3d(-50%, 6px, 0); } html.ov-charge .ov-g { transform: translate3d(-50%, 0, 0); } }
 
 /* ---------- transition de page par la fente ---------- */
 #fente { position: fixed; inset: 0; z-index: 90; background: var(--fond); opacity: 0; pointer-events: none; transition: opacity .32s ease; }
