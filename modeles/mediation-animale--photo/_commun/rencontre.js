@@ -707,14 +707,23 @@
         nm.style.filter = 'blur(' + ((1 - sortie(n)) * 10 + s * 22).toFixed(1) + 'px)';
         nm.style.transform = 'translate(-50%,-50%) scale(' + (1.04 - .04 * sortie(n) + .06 * s).toFixed(4) + ')';
         /* le texte de l'accueil se pose */
-        if (carte && avecCarte) { var kc = sortie(seg(q, .42, .9)); carte.style.opacity = kc; carte.style.transform = 'translateY(' + (30 * (1 - kc)).toFixed(1) + 'px)'; }
-        textes.forEach(function (x, i) { var k = sortie(seg(q, .48 + i * .07, .9 + i * .03)); x.style.opacity = k; x.style.transform = 'translateY(' + (22 * (1 - k)).toFixed(1) + 'px)'; });
+        if (carte && avecCarte && innerWidth < 760) {
+          /* au téléphone, la carte du texte est déjà là pendant le chargement, floue comme la photo, et se met au point avec elle */
+          var fc = doux(seg(q, .1, .72));
+          carte.style.opacity = sortie(seg(p, 0, .35)).toFixed(3);
+          carte.style.filter = fc < 1 ? 'blur(' + (12 * (1 - fc)).toFixed(1) + 'px)' : '';
+          textes.forEach(function (x) { x.style.opacity = 1; });
+        } else {
+          if (carte && avecCarte) { var kc = sortie(seg(q, .42, .9)); carte.style.opacity = kc; carte.style.transform = 'translateY(' + (30 * (1 - kc)).toFixed(1) + 'px)'; }
+          textes.forEach(function (x, i) { var k = sortie(seg(q, .48 + i * .07, .9 + i * .03)); x.style.opacity = k; x.style.transform = 'translateY(' + (22 * (1 - k)).toFixed(1) + 'px)'; });
+        }
         haut.forEach(function (x) { if (x) x.style.opacity = q > 0 ? sortie(seg(q, .5, 1)) : 0; });
       },
       fin: function () {
         nm.remove();
         figs.forEach(function (fg) { fg.__pret = 1; mettreAuPoint(fg); });
         cadres.forEach(function (c) { c.style.filter = ''; });
+        if (carte) carte.style.filter = '';
         nets.concat(textes, haut, carte ? [carte] : []).forEach(function (x) { if (x) { x.style.opacity = ''; x.style.transform = ''; } });
         requestAnimationFrame(function () { nets.concat(textes, carte ? [carte] : []).forEach(function (x) { if (x) x.style.transition = ''; }); });
         H.classList.remove('chargement');

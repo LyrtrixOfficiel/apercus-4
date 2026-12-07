@@ -528,10 +528,18 @@
   window.addEventListener('resize', function () { clearTimeout(mesureT); mesureT = setTimeout(function () { mesurer(); ajusterNom(); }, 160); });
 
   /* l'en-tête passe en clair une fois le premier plan dépassé (seuil lu une fois) */
-  var eTete = $('#tete'), teteClaire = false;
+  var eTete = $('#tete'), teteClaire = false, yAvant = 0, teteCachee = false;
+  function hauteurApercu() { var a = $('.apercu.haut'); if (a) document.documentElement.style.setProperty('--ap-h', a.offsetHeight + 'px'); }
+  hauteurApercu();
+  window.addEventListener('resize', hauteurApercu);
   function surDefil(y) {
     var s = y > vh * 0.72;
     if (s !== teteClaire) { teteClaire = s; eTete.classList.toggle('clair', s); }
+    /* il s'efface quand on descend (il ne couvre plus les titres), revient dès qu'on remonte */
+    var c = s && y > yAvant + 4 && y > vh;
+    if (y < yAvant - 4 || !s) c = false; else if (Math.abs(y - yAvant) <= 4) c = teteCachee;
+    if (c !== teteCachee) { teteCachee = c; eTete.classList.toggle('cachee', c); }
+    yAvant = y;
   }
 
   /* ---------------- les pages et leur passage (un recadrage sur la photo de la page suivante) ---------------- */

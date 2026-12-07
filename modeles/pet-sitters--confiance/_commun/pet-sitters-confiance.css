@@ -517,6 +517,7 @@ html.chargement { overflow: hidden; }
 .mini-carnet.ouv-carte { position: fixed !important; z-index: 150; margin: 0 !important; right: auto !important; bottom: auto !important; max-width: none !important; transform-origin: 50% 50%; pointer-events: none; display: grid !important; }
 .ouv-carte .ok { transform: scale(0); }
 .ouv-carte .h { font-variant-numeric: tabular-nums; }
+.ouv-carte b, .ouv-carte span { white-space: nowrap; }
 
 /* Hors écran : on met en pause */
 .hors * { animation-play-state: paused !important; }

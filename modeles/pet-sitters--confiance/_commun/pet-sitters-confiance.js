@@ -596,14 +596,17 @@
       attendre: [document.fonts ? document.fonts.ready : 0].concat(imgs.map(function (i) { return i && i.decode ? i.decode() : 0; })),
       rendu: function (p, q) {
         var W = innerWidth, Hh = innerHeight, r = carte.getBoundingClientRect(), vis = r.width > 0;
-        if (vis) { nc.style.left = r.left + 'px'; nc.style.top = r.top + 'px'; nc.style.width = r.width + 'px'; }
+        if (vis) { nc.style.left = r.left + 'px'; nc.style.top = r.top + 'px'; }
         else { nc.style.left = Math.round((W - nc.offsetWidth) / 2) + 'px'; nc.style.top = Math.round((Hh - nc.offsetHeight) / 2) + 'px'; }
         var w = nc.offsetWidth, h = nc.offsetHeight, x0 = parseFloat(nc.style.left), y0 = parseFloat(nc.style.top);
-        var s0 = Math.min(W < 700 ? 1.3 : 1.7, (W * .86) / w), m = vis ? doux(seg(q, .05, .62)) : 0;
+        /* au téléphone, la note tient sur une ligne et prend presque toute la largeur */
+        var s0 = W < 700 ? Math.min(1.8, (W * .92) / w) : Math.min(1.7, (W * .86) / w), m = vis ? doux(seg(q, .05, .58)) : 0;
         var dx = (W / 2 - (x0 + w / 2)) * (1 - m), dy = (Hh / 2 - (y0 + h / 2)) * (1 - m), s = s0 + (1 - s0) * m;
         var arrive = sortie(seg(p, 0, .3));
         nc.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + (dy + 26 * (1 - arrive)).toFixed(1) + 'px,0) scale(' + s.toFixed(4) + ')';
-        nc.style.opacity = arrive * (vis ? 1 : 1 - seg(q, .3, .6));
+        nc.style.opacity = arrive * (vis ? 1 - seg(q, .6, .72) : 1 - seg(q, .3, .6));
+        /* arrivée : la vraie note prend le relais en fondu (au téléphone elle passe parfois sur deux lignes) */
+        if (vis) { carte.style.visibility = q > .58 ? '' : 'hidden'; carte.style.opacity = q > .58 ? seg(q, .58, .7).toFixed(3) : ''; }
         /* l'heure du passage tourne, puis la coche */
         var mn = Math.round(41 * doux(seg(p, .1, .96)));
         heure.textContent = '18 h ' + (mn < 10 ? '0' : '') + mn;
@@ -621,7 +624,7 @@
         haut.forEach(function (x) { x.style.opacity = q > 0 ? sortie(seg(q, .5, 1)) : 0; });
       },
       fin: function () {
-        nc.remove(); carte.style.visibility = '';
+        nc.remove(); carte.style.visibility = ''; carte.style.opacity = '';
         photos.forEach(function (ph) { ph.classList.add('vu'); });
         photos.concat(imgs, textes, motsT, haut, boite ? [boite] : []).forEach(function (x) { if (x) { x.style.opacity = ''; x.style.transform = ''; x.style.clipPath = ''; } });
         requestAnimationFrame(function () { photos.concat(imgs, textes, motsT, figs, boite ? [boite] : []).forEach(function (x) { if (x) x.style.transition = ''; }); });

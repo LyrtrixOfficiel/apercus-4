@@ -332,7 +332,12 @@
     svg.setAttribute('viewBox', '0 0 ' + pr.width + ' ' + page.scrollHeight);
     var pts = $$('.ph.ancre', page).filter(function (ph) { return ph.offsetParent && !ph.closest('.vue-cas:not(.la)'); }).map(function (ph) { return centre(ph, pr); });
     var fin = $('.fil-fin', page);
-    if (fin) { var rf = fin.getBoundingClientRect(); pts.push({ x: rf.left - pr.left + rf.width / 2, y: rf.top - pr.top + rf.height / 2, fin: 1 }); }
+    if (fin) {
+      var rf = fin.getBoundingClientRect();
+      /* au téléphone, le fil n'entre pas dans le bouton (il traversait son texte) : il vient de la marge et s'arrête sur son bord droit */
+      if (pr.width < 760) pts.push({ x: Math.min(rf.right - pr.left + 3, pr.width - 7), y: rf.top - pr.top + rf.height / 2, fin: 1, bord: 1 });
+      else pts.push({ x: rf.left - pr.left + rf.width / 2, y: rf.top - pr.top + rf.height / 2, fin: 1 });
+    }
     pts.sort(function (a, b) { return a.y - b.y; });
     /* le fil part du titre (la fin du dernier mot) et va jusqu'à la main de la première photo */
     var dep = null, t1 = $('.heros-titre .l2 .m:last-child, .entete h1 .m:last-child', page);
@@ -343,6 +348,12 @@
     function f(v) { return v.toFixed(1); }
     function versMarge(a, b) {
       var y1 = a.bas != null ? Math.min(a.bas - 20, a.y + 150) : a.y + 60, y2 = b.haut != null ? Math.max(b.haut + 20, b.y - 150) : b.y - 60;
+      if (b.bord) {
+        /* arrivée de côté, à l'horizontale, sur le bord du bouton */
+        y2 = Math.max(y1, b.y - 70);
+        return ' C' + f(a.x) + ' ' + f(a.y + 50) + ' ' + f(gx) + ' ' + f(y1 - 50) + ' ' + f(gx) + ' ' + f(y1) + ' L' + f(gx) + ' ' + f(y2) +
+          ' C' + f(gx) + ' ' + f(b.y - 10) + ' ' + f(Math.min(gx, b.x + 40)) + ' ' + f(b.y) + ' ' + f(b.x) + ' ' + f(b.y);
+      }
       if (y2 - y1 < 80) return ' C' + f(a.x) + ' ' + f(a.y + 60) + ' ' + f(b.x) + ' ' + f(b.y - 60) + ' ' + f(b.x) + ' ' + f(b.y);
       return ' C' + f(a.x) + ' ' + f(a.y + 50) + ' ' + f(gx) + ' ' + f(y1 - 50) + ' ' + f(gx) + ' ' + f(y1) + ' L' + f(gx) + ' ' + f(y2) +
         ' C' + f(gx) + ' ' + f(y2 + 50) + ' ' + f(b.x) + ' ' + f(b.y - 50) + ' ' + f(b.x) + ' ' + f(b.y);
@@ -573,8 +584,8 @@
     })(t0);
   }
   /* le contour d'une boîte aux coins arrondis (rayons elliptiques de la feuille de style), en partant du milieu du bas */
-  function contour(el) {
-    var r = el.getBoundingClientRect(), cs = getComputedStyle(el), w = r.width, h = r.height;
+  function contour(el, rr) {
+    var r = rr || el.getBoundingClientRect(), cs = getComputedStyle(el), w = r.width, h = r.height;
     function rayon(v) {
       var t = String(v).split(' '), a = t[0], b = t[1] || t[0];
       function px(s, ref) { return /%$/.test(s) ? parseFloat(s) / 100 * ref : parseFloat(s) || 0; }
@@ -584,12 +595,6 @@
     var f = Math.min(1, w / (tl[0] + tr[0] || 1), w / (bl[0] + br[0] || 1), h / (tl[1] + bl[1] || 1), h / (tr[1] + br[1] || 1));
     [tl, tr, br, bl].forEach(function (c) { c[0] *= f; c[1] *= f; });
     var x = r.left, y = r.top, n = function (v) { return v.toFixed(1); };
-    /* photo coupée par le bas de l'écran : un contour ouvert, du bas gauche au bas droit, tracé depuis le milieu du haut */
-    if (y + h > innerHeight + 4) {
-      var yb = Math.max(y + tl[1], innerHeight + 4);
-      return 'O' + 'M' + n(x) + ' ' + n(yb) + ' L' + n(x) + ' ' + n(y + tl[1]) + ' A' + n(tl[0]) + ' ' + n(tl[1]) + ' 0 0 1 ' + n(x + tl[0]) + ' ' + n(y) +
-        ' L' + n(x + w - tr[0]) + ' ' + n(y) + ' A' + n(tr[0]) + ' ' + n(tr[1]) + ' 0 0 1 ' + n(x + w) + ' ' + n(y + tr[1]) + ' L' + n(x + w) + ' ' + n(yb);
-    }
     return 'M' + n(x + w / 2) + ' ' + n(y + h) +
       ' L' + n(x + bl[0]) + ' ' + n(y + h) + ' A' + n(bl[0]) + ' ' + n(bl[1]) + ' 0 0 1 ' + n(x) + ' ' + n(y + h - bl[1]) +
       ' L' + n(x) + ' ' + n(y + tl[1]) + ' A' + n(tl[0]) + ' ' + n(tl[1]) + ' 0 0 1 ' + n(x + tl[0]) + ' ' + n(y) +
@@ -613,35 +618,47 @@
     });
     imgs.concat(mots, montes).forEach(function (x) { if (x) x.style.transition = 'none'; });
     phs.forEach(function (x) { x.classList.add('ouv-tient'); });
+    var hTitre = $('.heros-titre', zone);
+    /* au téléphone : la photo posée d'abord en grand dans le cadre du fil, avant de rejoindre sa place */
+    var pose = document.createElement('div'), poseImg = document.createElement('img'), poseDe = -1;
+    pose.className = 'ouv-pose'; pose.setAttribute('aria-hidden', 'true'); poseImg.alt = ''; pose.appendChild(poseImg);
+    document.body.appendChild(pose);
     ouvrir({
       duree: 1100, tr: 1150,
       attendre: [document.fonts ? document.fonts.ready : 0].concat(imgs.map(function (i) { return i && i.decode ? i.decode() : 0; })),
       rendu: function (p, q) {
         svg.setAttribute('viewBox', '0 0 ' + innerWidth + ' ' + innerHeight); svg.setAttribute('width', innerWidth); svg.setAttribute('height', innerHeight);
+        var grandFait = false;
         phs.forEach(function (ph, i) {
-          var o = brins[i], d = contour(ph);
-          var ouvert = d.charAt(0) === 'O'; if (ouvert) d = d.slice(1);
+          /* au téléphone, la photo est coupée par le bas : le fil dessine sa forme à la taille de l'écran, puis le cadre
+             se resserre sur la vraie photo, qui s'y pose. Une seule photo prend l'écran, les autres attendent. */
+          var o = brins[i], r1 = ph.getBoundingClientRect(), grand = r1.bottom > innerHeight + 4, rr = null, cache = false;
+          if (grand && !grandFait) {
+            grandFait = true;
+            var mm = doux(seg(q, .22, .66)), m0 = 14, t0 = hTitre ? Math.max(m0, hTitre.getBoundingClientRect().bottom + 22) : m0, h0 = innerHeight - m0 - t0;
+            rr = { left: m0 + (r1.left - m0) * mm, top: t0 + (r1.top - t0) * mm, width: (innerWidth - 2 * m0) + (r1.width - innerWidth + 2 * m0) * mm, height: h0 + (r1.height - h0) * mm };
+            if (poseDe !== i) { poseDe = i; poseImg.src = imgs[i] ? (imgs[i].currentSrc || imgs[i].src) : ''; var ci = imgs[i] && getComputedStyle(imgs[i]); if (ci) poseImg.style.objectPosition = ci.objectPosition; pose.style.borderRadius = getComputedStyle(ph).borderRadius; }
+            var kp = sortie(seg(q, 0, .2));
+            pose.style.left = rr.left + 'px'; pose.style.top = rr.top + 'px'; pose.style.width = rr.width + 'px'; pose.style.height = rr.height + 'px';
+            pose.style.opacity = (kp * (1 - seg(q, .66, .74))).toFixed(3);
+            poseImg.style.transform = 'scale(' + (1.06 - .06 * kp).toFixed(4) + ')';
+          } else if (grand) cache = true;
+          var d = contour(ph, rr);
           if (d !== o.d) { o.d = d; o.a.setAttribute('d', d); o.b.setAttribute('d', d); o.L = o.a.getTotalLength(); }
-          var L = o.L, s = L / 2 * doux(seg(p, i * .12, 1)), A, B;
-          if (ouvert) {
-            /* les deux brins partent du milieu du haut et descendent par les côtés */
-            o.a.style.strokeDasharray = '0 ' + (L / 2 - s).toFixed(1) + ' ' + (2 * s).toFixed(1) + ' ' + L.toFixed(1);
-            o.b.style.strokeDasharray = '0 ' + L.toFixed(1);
-            A = o.a.getPointAtLength(Math.max(0, L / 2 - s)); B = o.a.getPointAtLength(Math.min(L, L / 2 + s));
-          } else {
-            o.a.style.strokeDasharray = s.toFixed(1) + ' ' + L.toFixed(1);
-            o.b.style.strokeDasharray = '0 ' + (L - s).toFixed(1) + ' ' + s.toFixed(1) + ' ' + L.toFixed(1);
-            A = o.a.getPointAtLength(s); B = o.a.getPointAtLength(Math.max(0, L - s));
-          }
+          var L = o.L, s = cache ? 0 : L / 2 * doux(seg(p, i * .12, 1)), A, B;
+          o.a.style.strokeDasharray = s.toFixed(1) + ' ' + L.toFixed(1);
+          o.b.style.strokeDasharray = '0 ' + (L - s).toFixed(1) + ' ' + s.toFixed(1) + ' ' + L.toFixed(1);
+          A = o.a.getPointAtLength(s); B = o.a.getPointAtLength(Math.max(0, L - s));
           o.pa.setAttribute('cx', A.x.toFixed(1)); o.pa.setAttribute('cy', A.y.toFixed(1));
           o.pb.setAttribute('cx', B.x.toFixed(1)); o.pb.setAttribute('cy', B.y.toFixed(1));
-          var vis = s > 1 ? 1 : 0, fond = 1 - seg(q, .25, .7);
+          var vis = s > 1 ? 1 : 0, fond = rr ? 1 - seg(q, .55, .9) : 1 - seg(q, .25, .7);
           o.a.style.opacity = o.b.style.opacity = fond; o.pa.style.opacity = o.pb.style.opacity = vis * (1 - seg(q, 0, .3)) * (s < L / 2 - 2 ? 1 : 1 - seg(q, 0, .15));
           /* la photo se pose dans le cadre, l'ombre glisse dessous */
-          var k = sortie(seg(q, .02 + i * .08, .62 + i * .08));
-          if (imgs[i]) { imgs[i].style.opacity = k; imgs[i].style.clipPath = 'inset(' + (6 * (1 - k)).toFixed(2) + '% round ' + (40 * (1 - k)).toFixed(1) + 'px)'; }
+          var k = rr ? (q >= .66 ? 1 : 0) : sortie(seg(q, .02 + i * .08, .62 + i * .08));
+          if (imgs[i]) { imgs[i].style.opacity = k; imgs[i].style.clipPath = rr ? '' : 'inset(' + (6 * (1 - k)).toFixed(2) + '% round ' + (40 * (1 - k)).toFixed(1) + 'px)'; }
           ph.style.setProperty('--og', sortie(seg(q, .25 + i * .08, .9)).toFixed(3));
         });
+        if (!grandFait) pose.style.opacity = 0;
         /* le titre et le reste de l'accueil arrivent */
         /* le titre est là dès le chargement, mot après mot, pendant que le fil dessine les photos */
         mots.forEach(function (m, i) { var k = sortie(seg(p, .04 + i * .07, .42 + i * .07)); m.style.opacity = k; m.style.transform = 'translateY(' + (0.35 * (1 - k)).toFixed(3) + 'em)'; });
@@ -649,7 +666,7 @@
         haut.forEach(function (x) { x.style.opacity = q > 0 ? sortie(seg(q, .45, 1)) : 0; });
       },
       fin: function () {
-        svg.remove();
+        svg.remove(); pose.remove();
         phs.forEach(function (x) { x.classList.add('vu', 'deja'); x.classList.remove('ouv-tient'); x.style.removeProperty('--og'); });
         montes.forEach(function (x) { x.classList.add('vu'); });
         imgs.concat(mots, montes, haut).forEach(function (x) { if (x) { x.style.opacity = ''; x.style.transform = ''; x.style.clipPath = ''; } });

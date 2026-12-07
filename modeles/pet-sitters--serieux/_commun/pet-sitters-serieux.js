@@ -762,10 +762,16 @@
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { mesurer(); });
   window.addEventListener('load', function () { mesurer(); if (lenis) lenis.resize(); });
 
-  /* l'ouverture : le titre d'un film, puis la première image sort du noir
-     Sur le noir de l'accueil, le nom de l'activité est déjà à sa place, éteint. Pendant le chargement (polices et première
-     photo vraiment prêtes), ses mots s'allument l'un après l'autre, comme un titre de générique : c'est la jauge. Puis la
-     première image sort du noir derrière lui, avec son voile, et le reste de l'accueil se pose. Pas d'écran à part.
+  /* la vraie hauteur de la ligne du prospect : l'accueil tient pile dans l'écran sous elle (boutons jamais coupés) */
+  function hauteurProspect() { var pr = $('.prospect'); if (pr) H.style.setProperty('--pr-h', pr.offsetHeight + 'px'); }
+  hauteurProspect();
+  window.addEventListener('resize', hauteurProspect);
+
+  /* l'ouverture : un titre de générique sur la première image
+     Le nom de l'activité, en très grand au milieu de l'écran, s'allume mot après mot : c'est la jauge (polices et première
+     photo réellement attendues). Derrière lui, la première image se devine déjà dans le noir, et une lumière la balaie une
+     fois. Puis le grand titre recule et s'efface, l'image s'éclaire en entier, et le vrai titre se pose à sa place avec le
+     reste de l'accueil (en disposition b, le cartouche clair monte d'un trait, sans passer par le gris).
      p : chargement, q : transition. ?gel=0.4 fige une image (1.5 : la transition à moitié), pour les captures. */
   function borneO(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function seg(x, a, b) { return borneO((x - a) / (b - a)); }
@@ -789,8 +795,17 @@
     if (!H.classList.contains('chargement') || courante !== 'accueil' || !heros) { H.classList.remove('chargement'); return; }
     if (lenis) lenis.stop();
     var titre = $('.heros-texte .t1', heros), mots = $$('.mot', titre), metier = $('.heros-texte .metier', heros);
-    var plan = $('.plan.actif', heros), imP = plan && $('img', plan), voile = $('.voile', heros), boite = H.classList.contains('disp-b') ? $('.heros-texte', heros) : null;
+    var plan = $('.plan.actif', heros), imP = plan && $('img', plan), voile = $('.voile', heros), montage = $('.montage', heros);
+    var boite = H.classList.contains('disp-b') ? $('.heros-texte', heros) : null;
     var suite = $$('.heros-texte .devise, .heros-texte .boutons, .heros-texte .gages, .heros-bas .devise, .heros-bas .boutons, .sous-titre, .illu', heros), haut = [tete, $('.prospect')];
+    /* le grand titre du générique, posé au-dessus de tout */
+    var gt = D.createElement('p'); gt.className = 'ouv-titre'; gt.setAttribute('aria-hidden', 'true');
+    gt.innerHTML = F.nom.split(' ').map(function (m) { return '<span>' + e(m) + '</span>'; }).join(' ');
+    D.body.appendChild(gt);
+    var gmots = $$('span', gt);
+    /* la lumière qui balaie l'image */
+    var lum = D.createElement('div'); lum.className = 'ouv-lumiere'; lum.setAttribute('aria-hidden', 'true');
+    if (montage) montage.appendChild(lum);
     titre.classList.add('vu');
     var tous = mots.concat(suite, haut, [metier, plan, voile, boite]).filter(Boolean);
     tous.forEach(function (x) { x.style.transition = 'none'; });
@@ -798,30 +813,39 @@
       duree: 1200, tr: 1500,
       attendre: [D.fonts ? D.fonts.ready : 0, imP && imP.decode ? imP.decode() : 0],
       rendu: function (p, q) {
-        /* les mots du nom s'allument un à un : c'est la jauge */
-        var n = mots.length;
-        mots.forEach(function (m, i) {
-          var k = sortie(seg(p, .06 + .86 * i / n, .06 + .86 * (i + 1) / n));
-          m.style.opacity = (.13 + .87 * k).toFixed(3);
-          m.style.filter = k < 1 ? 'blur(' + (5 * (1 - k)).toFixed(2) + 'px)' : '';
-          m.style.transform = 'translate3d(0,' + (.2 * (1 - k)).toFixed(3) + 'em,0)';
+        /* les mots du grand titre s'allument un à un : c'est la jauge ; puis il recule et s'efface */
+        var n = gmots.length;
+        gmots.forEach(function (m, i) {
+          var k = sortie(seg(p, .04 + .86 * i / n, .04 + .86 * (i + 1) / n));
+          m.style.opacity = (.1 + .9 * k).toFixed(3);
+          m.style.filter = k < 1 ? 'blur(' + (6 * (1 - k)).toFixed(2) + 'px)' : '';
         });
-        if (metier) metier.style.opacity = (.85 * sortie(seg(p, 0, .25))).toFixed(3);
-        /* la première image sort du noir */
-        var f = doux(seg(q, 0, .7));
-        if (plan) { plan.style.opacity = f.toFixed(3); plan.style.filter = f < 1 ? 'brightness(' + (.35 + .65 * f).toFixed(3) + ')' : ''; }
-        if (voile) voile.style.opacity = sortie(seg(q, 0, .5)).toFixed(3);
-        /* disp-b : le cartouche clair se pose sous le titre */
-        if (boite) {
-          var kb = doux(seg(q, .3, .8));
-          boite.style.backgroundColor = 'color-mix(in srgb, var(--fond) ' + (100 * kb).toFixed(1) + '%, transparent)';
-          boite.style.color = 'color-mix(in srgb, var(--encre) ' + (100 * kb).toFixed(1) + '%, #fff)';
-        }
-        suite.forEach(function (x, i) { var k = sortie(seg(q, .45 + i * .06, .9 + i * .02)); x.style.opacity = k.toFixed(3); x.style.transform = (x.classList.contains('sous-titre') && !x.closest('.disp-a, .disp-b, .disp-c') ? 'translateX(-50%) ' : '') + 'translate3d(0,' + (18 * (1 - k)).toFixed(1) + 'px,0)'; });
+        var r = doux(seg(q, 0, .5));
+        gt.style.opacity = (1 - r).toFixed(3);
+        gt.style.transform = 'translate(-50%,-50%) scale(' + (1 + .03 * sortie(p) - .12 * r).toFixed(4) + ')';
+        if (q > 0) gt.style.filter = 'blur(' + (10 * r).toFixed(1) + 'px)';
+        /* l'image se devine dès le début, la lumière la balaie, puis elle s'éclaire en entier */
+        var f = doux(seg(q, .05, .7)), dev = .5 * sortie(seg(p, 0, .5));
+        if (plan) { plan.style.opacity = (dev + (1 - dev) * f).toFixed(3); plan.style.filter = f < 1 ? 'brightness(' + (.55 + .45 * f).toFixed(3) + ')' : ''; }
+        lum.style.backgroundPosition = (115 - 130 * doux(seg(p, .05, 1))).toFixed(1) + '% 0';
+        lum.style.opacity = (1 - seg(q, 0, .5)).toFixed(3);
+        if (voile) voile.style.opacity = sortie(seg(q, .1, .6)).toFixed(3);
+        /* le vrai titre se pose à sa place */
+        mots.forEach(function (m, i) {
+          var k = sortie(seg(q, .3 + i * .05, .75 + i * .05));
+          m.style.opacity = k.toFixed(3);
+          m.style.filter = k < 1 ? 'blur(' + (6 * (1 - k)).toFixed(2) + 'px)' : '';
+          m.style.transform = 'translate3d(0,' + (.3 * (1 - k)).toFixed(3) + 'em,0)';
+        });
+        if (metier) metier.style.opacity = (.85 * sortie(seg(q, .25, .7))).toFixed(3);
+        /* disposition b : le cartouche clair monte d'un trait */
+        if (boite) boite.style.clipPath = 'inset(' + (100 * (1 - doux(seg(q, .15, .6)))).toFixed(2) + '% 0 0 0)';
+        suite.forEach(function (x, i) { var k = sortie(seg(q, .45 + i * .06, .9 + i * .02)); x.style.opacity = k.toFixed(3); x.style.transform = 'translate3d(0,' + (18 * (1 - k)).toFixed(1) + 'px,0)'; });
         haut.forEach(function (x) { if (x) x.style.opacity = q > 0 ? sortie(seg(q, .5, 1)).toFixed(3) : 0; });
       },
       fin: function () {
-        tous.forEach(function (x) { x.style.opacity = ''; x.style.transform = ''; x.style.filter = ''; x.style.backgroundColor = ''; x.style.color = ''; });
+        gt.remove(); lum.remove();
+        tous.forEach(function (x) { x.style.opacity = ''; x.style.transform = ''; x.style.filter = ''; x.style.clipPath = ''; });
         requestAnimationFrame(function () { tous.forEach(function (x) { x.style.transition = ''; }); });
         H.classList.remove('chargement');
         if (lenis) lenis.start();

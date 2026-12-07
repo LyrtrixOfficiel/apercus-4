@@ -148,6 +148,11 @@ p { margin: 0 0 1em; }
 /* ---------- l'ouverture : le nom s'allume mot à mot, puis la première image sort du noir ---------- */
 html.chargement { overflow: hidden; }
 html.chargement body { background: var(--nuit); }
+.ouv-titre { position: fixed; z-index: 120; left: 50%; top: 50%; width: min(92vw, 1500px); margin: 0; transform: translate(-50%, -50%); text-align: center; pointer-events: none; color: #fff;
+  font-family: var(--f-titre); font-weight: var(--p-titre); letter-spacing: var(--sp-titre); font-size: clamp(3.6rem, min(15vw, 24vh), 15rem); line-height: .95; text-wrap: balance; text-shadow: 0 4px 60px rgba(0, 0, 0, .45); }
+.ouv-titre span { display: inline-block; opacity: .1; }
+.ouv-lumiere { position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(105deg, rgba(255, 244, 228, 0) 38%, rgba(255, 244, 228, .16) 46%, rgba(255, 244, 228, .34) 50%, rgba(255, 244, 228, .16) 54%, rgba(255, 244, 228, 0) 62%) no-repeat; background-size: 260% 100%; background-position: 115% 0; }
 
 /* ---------- le fondu de changement de page : un carton de chapitre ---------- */
 .fondu { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: var(--nuit); color: var(--sur-nuit); opacity: 0; visibility: hidden; transition: opacity 0.55s ease, visibility 0s 0.55s; pointer-events: none; }
@@ -169,7 +174,7 @@ html.chargement body { background: var(--nuit); }
 .nuitee { background: var(--nuit); color: var(--sur-nuit); }
 
 /* ---------- l'ouverture (accueil) ---------- */
-.heros { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: var(--nuit); color: #fff; }
+.heros { position: relative; height: calc(100vh - var(--pr-h, 36px)); height: calc(100svh - var(--pr-h, 36px)); min-height: 560px; overflow: hidden; background: var(--nuit); color: #fff; }
 .montage { position: absolute; inset: 0; }
 .montage .plan { position: absolute; inset: 0; opacity: 0; transition: opacity 2.4s ease; overflow: hidden; }
 .montage .plan.actif { opacity: 1; }
