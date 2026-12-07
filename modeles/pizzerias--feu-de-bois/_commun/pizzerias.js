@@ -576,19 +576,31 @@
   }
   if (lenis) lenis.on('scroll', function (l) { surDefile(l.scroll); }); else window.addEventListener('scroll', function () { surDefile(); }, { passive: true });
 
-  /* ---------- la pizza sur la pelle : tourne seule, se tourne du doigt ---------- */
+  /* ---------- la pizza sur la pelle : tourne seule, se tourne du doigt ----------
+     Au doigt, seul le geste de côté tourne la pizza : la pelle est en touch-action: pan-y, le navigateur garde le geste
+     vertical pour faire défiler la page (et annonce pointercancel, qui lâche la pizza sans l'élancer). */
   $$('.pelle').forEach(function (p) {
-    var r = $('.pelle-rond', p), ang = 0, vit = CALME ? 0 : 9, prise = false, dern = 0, dA = 0, tDern = 0, visible = true;
+    var r = $('.pelle-rond', p), ang = 0, vit = CALME ? 0 : 9, prise = false, dern = 0, dA = 0, tDern = 0, visible = true, x0 = 0, y0 = 0, tranche = true;
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(p);
     function centre() { var b = r.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }
     function angle(ev) { var c = centre(); return Math.atan2(ev.clientY - c[1], ev.clientX - c[0]) * 180 / Math.PI; }
-    r.addEventListener('pointerdown', function (ev) { prise = true; dern = angle(ev); tDern = performance.now(); dA = 0; r.setPointerCapture(ev.pointerId); p.classList.add('prise'); });
+    r.addEventListener('pointerdown', function (ev) {
+      prise = true; dern = angle(ev); tDern = performance.now(); dA = 0; x0 = ev.clientX; y0 = ev.clientY;
+      // au doigt, on attend de voir le geste : de côté il tourne la pizza, de haut en bas il laisse défiler la page
+      tranche = ev.pointerType !== 'touch'; if (tranche) { r.setPointerCapture(ev.pointerId); p.classList.add('prise'); }
+    });
     r.addEventListener('pointermove', function (ev) {
       if (!prise) return;
+      if (!tranche) {
+        var mx = Math.abs(ev.clientX - x0), my = Math.abs(ev.clientY - y0);
+        if (mx < 8 && my < 8) { dern = angle(ev); tDern = performance.now(); return; }
+        if (my >= mx) { prise = false; return; }
+        tranche = true; try { r.setPointerCapture(ev.pointerId); } catch (x) {} p.classList.add('prise');
+      }
       var x = angle(ev), d = x - dern; if (d > 180) d -= 360; if (d < -180) d += 360;
       var t = performance.now(); ang += d; dA = d / Math.max(8, t - tDern) * 1000; dern = x; tDern = t;
     });
-    function lacher() { if (!prise) return; prise = false; p.classList.remove('prise'); vit = Math.max(-720, Math.min(720, dA)) || vit; }
+    function lacher(ev) { if (!prise) return; prise = false; p.classList.remove('prise'); if (tranche && ev.type !== 'pointercancel') vit = Math.max(-720, Math.min(720, dA)) || vit; }
     r.addEventListener('pointerup', lacher); r.addEventListener('pointercancel', lacher);
     r.addEventListener('keydown', function (ev) { if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); vit += ev.key === 'ArrowRight' ? 120 : -120; } });
     var t0 = performance.now();
@@ -717,25 +729,31 @@
      les changements de page) s'ouvre depuis la braise sur l'accueil, la photo sort du four, le titre et l'en-tête arrivent.
      Dès la première image, la braise rougeoie déjà sur le feu de la photo (jamais un écran noir). Dans la bouche qui s'ouvre,
      le feu de la photo se dissout dans l'accueil (jamais un aplat crème quand l'accueil est clair).
-     Il attend les polices et la photo d'accueil (0,8 s au moins, 2,5 s au plus).
+     Il attend les polices et la photo d'accueil, mais tout est fini 2,35 s après l'arrivée sur la page (2,1 s après le script si celui-ci arrive tard) : l'horloge
+     suit le temps réel (0,2 s de retard au plus), une image lente au premier affichage ne rallonge donc pas l'ouverture.
+     Pendant le chargement, rien ne se repeint à chaque image : le feu flou a deux masques fixes (fondus l'un dans
+     l'autre), la braise grandit par transformation.
      OUVERTURE.fige(ms) arrête l'horloge et dessine cet instant (captures image par image, ?image=ms). */
   window.OUVERTURE = (function () {
     if (!H.classList.contains('ouverture')) return null;
     var hero = $('.page:not([hidden]) .heros');
     if (!hero) { H.classList.remove('ouverture'); return null; }
-    var TL = 1400, TT = 1000, MAX = 2500;
+    var TL = 1250, TT = 900, MAX = 2350;
     var vrai = $('.h-ph .ph-i', hero), fourPh = $('.h-four-ph', hero), url = '';
     if (vrai) url = vrai.currentSrc || vrai.src;
     else if (fourPh) { var mu = (fourPh.getAttribute('style') || '').match(/url\(([^)]+)\)/); if (mu) url = mu[1].replace(/["']/g, ''); }
     var ov = D.createElement('div'); ov.className = 'ouv'; ov.setAttribute('aria-hidden', 'true');
-    ov.innerHTML = '<div class="ouv-fond"></div><i class="ouv-braise"></i><canvas class="ouv-et"></canvas>' +
+    ov.innerHTML = '<div class="ouv-fond"></div><div class="ouv-fond"></div><i class="ouv-braise"></i><canvas class="ouv-et"></canvas>' +
       '<div class="ouv-c"><p class="ouv-l">Le four chauffe</p><p class="ouv-deg"><b id="ouv-n">20</b><span>°C</span></p></div>';
     // le feu vu par la bouche : sous le noir du four (qui, lui, s'ouvre), il se dissout dans l'accueil
     var dedans = D.createElement('div'); dedans.className = 'ouv-dedans'; dedans.setAttribute('aria-hidden', 'true');
     B.appendChild(dedans); B.appendChild(ov);
-    var fond = $('.ouv-fond', ov), braise = $('.ouv-braise', ov), cv = $('.ouv-et', ov), cc = $('.ouv-c', ov), num = $('#ouv-n', ov), ctx = cv.getContext('2d');
-    var im = new Image(); if (url) { im.src = url; fond.style.backgroundImage = dedans.style.backgroundImage = 'url(' + url + ')'; }
-    var pret = false, fin = false, ouvert = false, fige = false, t = 0, dernier = null, debut = performance.now();
+    var fonds = $$('.ouv-fond', ov), fond = fonds[0], fond2 = fonds[1], braise = $('.ouv-braise', ov), cv = $('.ouv-et', ov), cc = $('.ouv-c', ov), num = $('#ouv-n', ov), ctx = cv.getContext('2d');
+    var im = new Image(); if (url) { im.src = url; fond.style.backgroundImage = fond2.style.backgroundImage = dedans.style.backgroundImage = 'url(' + url + ')'; }
+    var cle = '';
+    var pret = false, fin = false, ouvert = false, fige = false, t = 0, dernier = null,
+      // l'horloge part du clic qui a ouvert la page (0,25 s avant le script au plus) : fini 2,35 s après ce clic
+      debut = Math.max(0, performance.now() - 250);
     var dans = function (a, b, x) { return Math.min(1, Math.max(0, (x - a) / (b - a))); };
     var doux = function (x) { return 1 - Math.pow(1 - x, 3); };
     var ease = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
@@ -751,14 +769,22 @@
       var vw = innerWidth, vh = innerHeight, cx = vw / 2, cy = vh * .58, p = dans(0, TL, t), m = Math.min(vw, vh);
       // la braise : elle prend, respire, chauffe
       var vit = .5 + .5 * Math.sin(t / 130) * Math.sin(t / 57 + 1), chaleur = doux(dans(60, TL * .9, t));
-      var rB = m * (.09 + .15 * chaleur) * (1 + .06 * vit);
-      braise.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;width:' + (rB * 2).toFixed(1) + 'px;height:' + (rB * 2).toFixed(1) + 'px;opacity:' + Math.min(1, (.55 + .45 * dans(0, 260, t)) * (.75 + .25 * vit)).toFixed(3);
-      // le feu de la photo rougit autour de la braise
-      var rF = m * (.46 + .41 * chaleur);
-      var masque = 'radial-gradient(circle ' + rF.toFixed(0) + 'px at ' + cx + 'px ' + cy + 'px, #000 0, rgba(0,0,0,.55) 45%, transparent 100%)';
-      fond.style.webkitMaskImage = masque; fond.style.maskImage = masque;
-      fond.style.opacity = imOk ? (.36 + .26 * chaleur).toFixed(3) : '0';
-      fond.style.transform = 'scale(' + (1.14 - .06 * chaleur).toFixed(4) + ')';
+      var rB = m * (.09 + .15 * chaleur) * (1 + .06 * vit), rBM = m * .26;
+      // tailles et masques posés une fois par taille d'écran : ensuite, seulement transformations et opacités
+      if (cle !== vw + 'x' + vh) {
+        cle = vw + 'x' + vh;
+        braise.style.left = cx + 'px'; braise.style.top = cy + 'px'; braise.style.width = braise.style.height = (rBM * 2).toFixed(0) + 'px';
+        [[fond, .46], [fond2, .87]].forEach(function (f) {
+          var masque = 'radial-gradient(circle ' + (m * f[1]).toFixed(0) + 'px at ' + (cx + vw * .03).toFixed(0) + 'px ' + (cy + vh * .03).toFixed(0) + 'px, #000 0, rgba(0,0,0,.55) 45%, transparent 100%)';
+          f[0].style.webkitMaskImage = masque; f[0].style.maskImage = masque;
+        });
+      }
+      braise.style.transform = 'translate(-50%, -50%) scale(' + (rB / rBM).toFixed(4) + ')';
+      braise.style.opacity = Math.min(1, (.55 + .45 * dans(0, 260, t)) * (.75 + .25 * vit)).toFixed(3);
+      // le feu de la photo rougit autour de la braise (le grand masque prend le relais du petit)
+      fond.style.opacity = imOk ? '.36' : '0';
+      fond2.style.opacity = imOk ? (.42 * chaleur).toFixed(3) : '0';
+      fond.style.transform = fond2.style.transform = 'scale(' + (1.14 - .06 * chaleur).toFixed(4) + ')';
       // le thermomètre
       num.textContent = Math.round(20 + 430 * doux(dans(80, TL * .94, t)));
       // la bouche s'ouvre depuis la braise
@@ -792,10 +818,11 @@
     }
     function tic(now) {
       if (fin || fige) return;
-      // les premières images de l'accueil c sont lourdes (photos décodées) : l'horloge ne perd pas plus de 0,2 s par image
-      var dt = dernier == null ? 0 : Math.min(200, now - dernier); dernier = now;
-      // le four tient à 430 °C tant que la photo et les polices ne sont pas prêtes (2,5 s au plus)
-      if (!pret && now - debut < MAX - TT && t + dt > TL * .95) t = TL * .95; else t += dt;
+      var dt = dernier == null ? 0 : Math.min(200, now - dernier), reel = now - debut; dernier = now;
+      // le four tient à 430 °C tant que la photo et les polices ne sont pas prêtes
+      if (!pret && reel < MAX - TT - 100 && t + dt > TL * .95) t = TL * .95; else t += dt;
+      // jamais plus de 0,2 s de retard sur le temps réel : fini MAX ms après le script, quoi qu'il arrive
+      t = Math.max(t, reel - (MAX - TL - TT));
       if (t >= TL) ouvrir();
       if (t >= TL + TT) { finir(); return; }
       dessine(t);

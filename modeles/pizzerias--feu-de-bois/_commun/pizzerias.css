@@ -171,7 +171,7 @@ h1, h2, h3, p { margin: 0; }
 .pelle-note { font-size: 14px; opacity: .75; text-align: center; max-width: 34ch; margin-top: 16px; }
 
 /* la pelle : un vrai bois découpé en pelle, la pizza tourne dessus */
-.pelle { position: relative; width: min(100%, 560px); aspect-ratio: 1 / 1.2; touch-action: none; }
+.pelle { position: relative; width: min(100%, 560px); aspect-ratio: 1 / 1.2; touch-action: pan-y; }
 .pelle-bois { position: absolute; inset: 0; background-size: cover; background-position: center;
   -webkit-mask-image: radial-gradient(circle closest-side at 50% 50%, #000 0 88%, transparent 88.6%), linear-gradient(#000, #000); -webkit-mask-size: 100% 84%, 14% 30%; -webkit-mask-position: 0 0, 50% 100%; -webkit-mask-repeat: no-repeat;
   mask-image: radial-gradient(circle closest-side at 50% 50%, #000 0 88%, transparent 88.6%), linear-gradient(#000, #000); mask-size: 100% 84%, 14% 30%; mask-position: 0 0, 50% 100%; mask-repeat: no-repeat;
@@ -491,9 +491,9 @@ html.ouverture body { overflow: hidden; }
   background: radial-gradient(ellipse calc(var(--o) * 92vmax + 1px) calc(var(--o) * 78vmax + 1px) at 50% 58%, rgba(255, 214, 150, .95) 94%, rgba(255, 120, 30, .8) 100%, rgba(150, 40, 8, .3) 115%, transparent 140%); }
 /* le feu vu par la bouche qui s'ouvre (sous le noir du four), qui se dissout dans l'accueil */
 .ouv-dedans { position: fixed; inset: -3%; z-index: 99; pointer-events: none; opacity: 0; background: #2a0e05 center / cover no-repeat;
-  filter: blur(6px) saturate(1.3) brightness(.9); }
-.ouv-fond { position: absolute; inset: -3%; background-size: cover; background-position: center; filter: blur(4px) saturate(1.25) brightness(.85); opacity: 0; }
-.ouv-braise { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); mix-blend-mode: screen;
+  filter: blur(6px) saturate(1.3) brightness(.9); will-change: transform, opacity; }
+.ouv-fond { position: absolute; inset: -3%; background-size: cover; background-position: center; filter: blur(4px) saturate(1.25) brightness(.85); opacity: 0; will-change: transform, opacity; }
+.ouv-braise { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); mix-blend-mode: screen; will-change: transform, opacity;
   background: radial-gradient(circle, #fff1cf 0, #ffc46e 9%, #ff8a2a 22%, rgba(255, 90, 20, .55) 42%, rgba(160, 30, 6, .25) 62%, transparent 72%); }
 .ouv-et { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ouv-c { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); text-align: center; white-space: nowrap; pointer-events: none; }
