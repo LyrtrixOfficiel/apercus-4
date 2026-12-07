@@ -6,7 +6,7 @@
    6 secondes ; couleurs, lumière et passages de page suivent ce souffle. Les quatre pages sont les quatre temps d'une
    séance : Arriver, Se poser, Relâcher, Revenir. Le jeu : une minute de respiration guidée, puis la demande de rendez-vous.
    Le réglage « mouvements réduits » n'est JAMAIS lu : tout bouge toujours. ?calme=1 coupe le mouvement, ?sansbonjour saute
-   le volet, ?date=AAAA-MM-JJ essaie une autre saison. Rien n'est inventé sur le praticien : ce qu'on ignore est un
+   l'ouverture, ?date=AAAA-MM-JJ essaie une autre saison. Rien n'est inventé sur le praticien : ce qu'on ignore est un
    emplacement « Ici, ... ». */
 (function () {
   'use strict';
@@ -204,7 +204,7 @@
   /* le galet de respiration : « inspirez » puis « soufflez », synchronisé sur l'horloge */
   function indice(cls, avecPrenom) {
     return '<p class="indice ' + (cls || '') + '" aria-live="off"><span class="in-forme respire" data-amp="2.2">' + svgForme('in-f') + '</span>' +
-      '<span class="in-mots">' + (avecPrenom ? '<span class="in-avant">' + (qui ? 'Bonjour ' + e(qui) + ', ' : 'Bonjour, ') + '</span>' : '') +
+      '<span class="in-mots">' +
       '<span class="in-mot" data-cue>inspirez…</span></span><span class="in-barre"><i></i></span></p>';
   }
 
@@ -400,12 +400,9 @@
   /* ================= la page entière ================= */
   var NAV = PAGES.map(function (p) { return '<a href="#' + p.id + '" data-lien="' + p.id + '"><b>' + e(p.mot) + '</b><small>' + e(p.quoi) + '</small></a>'; }).join('');
   var plus = T.pages;
-  var bonjour = '<div class="bonjour" id="bonjour" aria-hidden="true"><div class="bj-fond"></div><div class="bj-forme" id="bj-forme">' + svgForme('bj-f', true) + '</div>' +
-    '<div class="bj-mots"><p class="bj1">' + (qui ? 'Bonjour <span>' + e(qui) + ',</span>' : 'Bonjour,') + '</p><p class="bj2"><span class="bj-in">inspirez…</span><span class="bj-out">et soufflez.</span></p>' +
-    '<p class="bj3">' + e(nom) + '<small>' + e(metierVille) + '</small></p></div></div>';
   var pages = [['arriver', pArriver], ['se-poser', pSePoser], ['relacher', pRelacher], ['revenir', pRevenir]];
   var listeCredits = Object.keys(credits).sort();
-  document.body.innerHTML = fr(CLIPS + '<a class="evitement" href="#contenu">Aller au contenu</a>' + bonjour +
+  document.body.innerHTML = fr(CLIPS + '<a class="evitement" href="#contenu">Aller au contenu</a>' +
     '<p class="apercu haut"><span>Aperçu préparé pour ' + e(nom) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</span>' + KZ('kz') + '</p>' +
     '<header class="tete" id="tete"><a class="t-nom" href="#arriver"><span class="t-forme respire" data-amp="2">' + svgForme('t-f') + '</span><span>' + e(nom) + '</span></a>' +
     '<nav class="nav" aria-label="Pages">' + NAV + '</nav>' +
@@ -683,33 +680,196 @@
   var cp = $('#de-copier');
   if (cp) cp.addEventListener('click', function () { try { navigator.clipboard.writeText(message()); cp.textContent = 'Copié !'; } catch (x) { cp.textContent = 'Sélectionnez le texte'; } });
 
-  /* ---------------- le volet Bonjour : la forme inspire, puis souffle et devient la forme de l'accueil ---------------- */
-  var bj = $('#bonjour');
-  function ouvrir() {
+  /* ---------------- l'ouverture (07/12, remplace le volet Bonjour) : une inspiration ----------------
+     Le chargement est une inspiration : au milieu de la page, la forme de l'accueil (la photo dans son galet, sa feuille ou
+     sa vague) se gonfle lentement, le nom monte mot à mot et le petit galet « inspirez… » se remplit au rythme du
+     chargement (sa barre est la barre de progression). Quand les polices et la photo sont prêtes (1,4 s au moins, 2,5 s
+     au plus), on souffle : la forme se pose à sa place exacte dans l'accueil, le nom et le galet glissent à la leur, la
+     page apparaît autour, et l'horloge du site repart sur ce souffle (« soufflez… »). Rien ne saute.
+     ?ouverture=x fige le chargement (0 à 1, pour les captures) ; window.OUVERTURE.debut marque le départ de la transition. */
+  function e3(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function e4(t) { return t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; }
+  function sortie(t) { return 1 - Math.pow(1 - t, 3); }
+  function sinus(t) { return .5 - .5 * Math.cos(Math.PI * t); }
+  function chargerPolices(els) {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    return Promise.all(els.filter(Boolean).map(function (el) {
+      var c = getComputedStyle(el);
+      return document.fonts.load(c.fontStyle + ' ' + c.fontWeight + ' 40px ' + c.fontFamily, el.textContent || 'a').catch(function () {});
+    })).then(function () { return document.fonts.ready; });
+  }
+  function attendre(imgs, max, els) {
+    var l = [chargerPolices(els || [])];
+    imgs.forEach(function (im) {
+      try { im.loading = 'eager'; } catch (x) {}
+      l.push(im.decode ? im.decode().catch(function () {}) : new Promise(function (ok) { if (im.complete) ok(); else { im.onload = im.onerror = ok; } }));
+    });
+    return Promise.race([Promise.all(l), new Promise(function (ok) { setTimeout(ok, max); })]);
+  }
+  function echelle(el) { var m = /matrix\(([^,]+),/.exec(getComputedStyle(el).transform || ''); return m ? parseFloat(m[1]) || 1 : 1; }
+  /* la page ouverte : les mots du titre montent, ce qui est à l'écran apparaît */
+  function ouvert() {
     if (H.classList.contains('ouvert')) return;
     H.classList.add('ouvert');
     observer();
-    if (!bj || !H.classList.contains('bonjour-actif')) return;
-    var f = $('#bj-forme'), cibleF = $('.h-pf .pf-souffle');
-    bj.classList.add('souffle');
-    if (f.animate && cibleF) {
-      var r = cibleF.getBoundingClientRect(), r0 = f.getBoundingClientRect();
-      var dx = (r.left + r.width / 2) - (r0.left + r0.width / 2), dy = (r.top + r.height / 2) - (r0.top + r0.height / 2), k = r.width / r0.width;
-      f.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')' }], { duration: 1150, easing: 'cubic-bezier(.55,0,.25,1)', fill: 'forwards' });
+  }
+  function inspiration() {
+    var T_MIN = 1400, T_MAX = 2500, T_TR = 1250;
+    var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? Math.min(1, parseFloat(m[1])) : null;
+    if (lenis) lenis.stop();
+    var h1 = $('#h-nom'), fig = $('.h-pf'), pfS = fig && $('.pf-souffle', fig), pfF2 = pfS && $('.pf-f2', pfS), ind = $('.page.active .h-indice');
+    var ouv = document.createElement('div');
+    ouv.className = 'ouv'; ouv.id = 'ouv'; ouv.setAttribute('aria-hidden', 'true');
+    ouv.innerHTML = '<div class="ouv-fond"></div><div class="ouv-forme">' + (pfS ? pfS.innerHTML : '') + '</div><div class="ouv-txt"><p class="ouv-nom"></p></div>';
+    document.body.appendChild(ouv);
+    var fond = $('.ouv-fond', ouv), txt = $('.ouv-txt', ouv), nomEl = $('.ouv-nom', ouv), vol = $('.ouv-forme', ouv), volF2 = $('.pf-f2', vol);
+    if (!pfS) vol.style.display = 'none';
+    var indV = null, indMot = null, indBarre = null, indForme = null;
+    if (ind) {
+      indV = ind.cloneNode(true); indV.classList.remove('monte', 'vu', 'ph-in', 'ph-out'); indV.classList.add('ouv-ind'); indV.removeAttribute('aria-live');
+      indMot = $('.in-mot', indV); if (indMot) { indMot.removeAttribute('data-cue'); indMot.textContent = 'inspirez…'; }
+      indBarre = $('.in-barre i', indV); indForme = $('.in-forme', indV);
+      txt.appendChild(indV);
     }
-    setTimeout(function () { bj.classList.add('fini'); H.classList.remove('bonjour-actif'); if (lenis) lenis.start(); }, 1250);
+    var imgs = $$('img', fig || document.createElement('i')).concat($$('img', vol));
+    var mots = [], boites = [], A = [], B = [], IA = null, IB = null, D = null, C = null, posee = true;
+    var pretes = false, aff = 0, construit = false, dessus = false, cote = '';
+    function construire() {
+      if (construit) return; construit = true;
+      try { ajuster(); } catch (x) {}
+      var cs = getComputedStyle(h1);
+      ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'lineHeight', 'letterSpacing', 'fontVariationSettings'].forEach(function (k) { nomEl.style[k] = cs[k]; });
+      var lignes = [], haut = null;
+      $$('.hw', h1).forEach(function (c) { var r = c.getBoundingClientRect(); if (haut === null || Math.abs(r.top - haut) > 4) { lignes.push([]); haut = r.top; } lignes[lignes.length - 1].push(c); });
+      nomEl.innerHTML = lignes.map(function (l) { return '<span class="ln">' + l.map(function (c) { return '<span class="hw"><span>' + c.firstElementChild.innerHTML + '</span></span>'; }).join(' ') + '</span>'; }).join('');
+      boites = $$('.hw', nomEl); mots = $$('.hw > span', nomEl);
+      var rb = h1.getBoundingClientRect(), rc = fig ? fig.getBoundingClientRect() : rb;
+      dessus = rb.top + rb.height / 2 < rc.top + rc.height / 2;
+      cote = !!fig && innerWidth > 900 && (rb.right <= rc.left + 30 || rb.left >= rc.right - 30) ? (rb.left < rc.left ? 'g' : 'd') : '';
+      txt.classList.toggle('centre', !cote);
+      placer();
+    }
+    // la composition : la forme et le nom côte à côte (ordinateur) ou l'un sur l'autre (téléphone), comme dans l'accueil
+    function placer() {
+      var vw = innerWidth, vh = innerHeight;
+      var tw = construit ? txt.offsetWidth : 0, th = construit ? txt.offsetHeight : 140;
+      var w = cote ? Math.min(vh * .56, vw * .32, 540) : Math.min(vw * .66, vh - th - 110, 360);
+      w = Math.max(140, Math.round(w));
+      if (cote) {
+        var gx = Math.round(Math.max(40, vw * .045)), x0 = Math.round((vw - (tw + gx + w)) / 2);
+        D = { x: cote === 'g' ? x0 + tw + gx : x0, y: Math.round((vh - w) / 2), w: w };
+        txt.style.left = (cote === 'g' ? x0 : x0 + w + gx) + 'px'; txt.style.top = Math.round((vh - th) / 2) + 'px';
+      } else {
+        var g = Math.round(Math.max(18, vh * .03)), y0 = Math.round((vh - (w + g + th)) / 2);
+        D = { x: Math.round((vw - w) / 2), y: dessus ? y0 + th + g : y0, w: w };
+        txt.style.left = Math.round(Math.max(12, (vw - tw) / 2)) + 'px'; txt.style.top = (dessus ? y0 : y0 + w + g) + 'px';
+      }
+    }
+    function poser(x, y, w, s) { vol.style.left = x.toFixed(1) + 'px'; vol.style.top = y.toFixed(1) + 'px'; vol.style.width = vol.style.height = w.toFixed(1) + 'px'; vol.style.transform = 'scale(' + s.toFixed(4) + ')'; }
+    // une image du chargement (p de 0 à 1) : une seule inspiration
+    function charge(p) {
+      var c = pretes ? p : Math.min(p, .86);
+      aff = fige != null ? c : aff + (c - aff) * .12;
+      var insp = sinus(borne(aff, 0, 1));
+      poser(D.x, D.y, D.w, .58 + .42 * insp);
+      vol.style.opacity = sortie(borne(p / .3, 0, 1)).toFixed(3);
+      if (volF2) volF2.style.opacity = (.5 + .5 * insp).toFixed(3);
+      if (!construit) return;
+      txt.style.opacity = 1;
+      var n = mots.length;
+      mots.forEach(function (sp, i) { var u = sortie(borne((p - .18 - i / Math.max(1, n) * .3) / .5, 0, 1)); sp.style.transform = 'translate3d(0,' + (130 * (1 - u)).toFixed(2) + '%,0)'; });
+      if (indV) {
+        var ui = sortie(borne((p - .1) / .4, 0, 1));
+        indV.style.opacity = ui.toFixed(3); indV.style.transform = 'translate3d(0,' + (16 * (1 - ui)).toFixed(1) + 'px,0)';
+        if (indBarre) indBarre.style.transform = 'scaleX(' + insp.toFixed(4) + ')';
+        if (indForme) indForme.style.transform = 'scale(' + (.86 + .18 * insp).toFixed(4) + ')';
+      }
+    }
+    var anciens = [];
+    function sans(el) { if (el) { anciens.push([el, el.style.transition]); el.style.transition = 'none'; } }
+    function cibleVivante() { // le cadre de la forme de l'accueil, avec son souffle du moment
+      var r = fig.getBoundingClientRect(), s = echelle(pfS), w = r.width * s;
+      return { x: r.left + r.width / 2 - w / 2, y: r.top + r.height / 2 - w / 2, w: w };
+    }
+    function revelerAutour() {
+      $$('.hw > span', h1).forEach(sans);
+      if (fig) { sans(fig); fig.classList.add('vu'); fig.style.visibility = 'hidden'; }
+      if (ind) { sans(ind); ind.classList.add('vu'); ind.style.visibility = 'hidden'; }
+      // l'horloge du site : on souffle maintenant
+      T0 = maintenant() - INS; caler(); cue();
+      ouvert();
+    }
+    function mesurerTransition() {
+      mots.forEach(function (sp) { sp.style.transform = 'none'; });
+      A = boites.map(function (b) { return b.getBoundingClientRect(); });
+      B = $$('.hw', h1).map(function (b) { return b.getBoundingClientRect(); });
+      if (indV) {
+        indV.style.opacity = 1; indV.style.transform = 'none';
+        if (indMot) indMot.textContent = 'soufflez…';
+        if (indBarre) indBarre.style.transform = 'scaleX(1)';
+        IA = indV.getBoundingClientRect(); IB = ind.getBoundingClientRect();
+      }
+      vol.style.opacity = 1;
+      if (fig) { var r = fig.getBoundingClientRect(); posee = r.width > 0 && r.top < innerHeight - 90; }
+    }
+    function transition(k) {
+      boites.forEach(function (b, i) {
+        var u = e4(borne((k - .04 - i * .03) / .8, 0, 1));
+        b.style.transform = 'translate3d(' + ((B[i].left - A[i].left) * u).toFixed(2) + 'px,' + ((B[i].top - A[i].top) * u).toFixed(2) + 'px,0)';
+      });
+      if (indV) {
+        var ui = e4(borne((k - .1) / .8, 0, 1));
+        indV.style.transform = 'translate3d(' + ((IB.left - IA.left) * ui).toFixed(2) + 'px,' + ((IB.top - IA.top) * ui).toFixed(2) + 'px,0)';
+        if (indForme) indForme.style.transform = 'scale(' + (1.04 - .04 * ui).toFixed(4) + ')';
+      }
+      if (fig) {
+        var u = e4(borne(k / .92, 0, 1));
+        if (posee) {
+          C = cibleVivante();
+          poser(D.x + (C.x - D.x) * u, D.y + (C.y - D.y) * u, D.w + (C.w - D.w) * u, 1);
+          if (volF2 && pfF2) volF2.style.opacity = getComputedStyle(pfF2).opacity;
+        } else { vol.style.transform = 'translate3d(0,' + ((innerHeight - D.y + 30) * u).toFixed(1) + 'px,0)'; }
+      }
+      fond.style.opacity = (1 - e3(borne((k - .22) / .6, 0, 1))).toFixed(3);
+    }
+    function finir() {
+      if (fig) fig.style.visibility = '';
+      if (ind) ind.style.visibility = '';
+      H.classList.remove('ouverture'); ouv.parentNode.removeChild(ouv);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { anciens.forEach(function (x) { x[0].style.transition = x[1]; }); }); });
+      if (lenis) { lenis.start(); lenis.resize(); }
+    }
+    var ELS = [h1, indMot];
+    chargerPolices(ELS).then(construire);
+    setTimeout(construire, 900);
+    placer(); charge(0);
+    attendre(imgs, T_MAX, ELS).then(function () { pretes = true; });
+    if (fige != null) {
+      attendre(imgs, T_MAX, ELS).then(function () { setTimeout(function () { construire(); placer(); pretes = true; charge(fige); }, 150); });
+      return;
+    }
+    var t0 = performance.now(), tOuv = null;
+    (function image(now) {
+      var t = now - t0;
+      if (tOuv == null) {
+        charge(borne(t / T_MIN, 0, 1));
+        if ((pretes && t >= T_MIN && construit && aff > .97) || t >= T_MAX) {
+          construire(); revelerAutour(); mesurerTransition(); tOuv = now; window.OUVERTURE = { debut: tOuv };
+        }
+        requestAnimationFrame(image); return;
+      }
+      var k = borne((now - tOuv) / T_TR, 0, 1);
+      transition(k);
+      if (k < 1) requestAnimationFrame(image); else finir();
+    })(t0);
+    window.addEventListener('resize', function () { if (H.classList.contains('ouverture') && tOuv == null) placer(); });
   }
   var c0 = cible(lireHash());
   montrerPage(c0[0]);
   if (c0[1]) setTimeout(function () { var a = document.getElementById(c0[1]); if (a) { if (lenis) lenis.scrollTo(a, { offset: -90, immediate: true }); else a.scrollIntoView(); } }, 200);
-  if (H.classList.contains('bonjour-actif') && !calme) {
-    if (lenis) lenis.stop();
-    T0 = maintenant() + 250; caler(); /* le site inspire en même temps que le volet */
-    var pret = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    pret.then(function () { ajuster(); bj.classList.add('joue'); setTimeout(ouvrir, 1850); });
-    setTimeout(ouvrir, 4000);
-    bj.addEventListener('pointerdown', ouvrir);
-  } else { H.classList.remove('bonjour-actif'); requestAnimationFrame(function () { requestAnimationFrame(ouvrir); }); }
+  if (H.classList.contains('bonjour-actif')) { H.classList.remove('bonjour-actif'); H.classList.add('ouverture'); } // pages générées avant le 07/12
+  if (H.classList.contains('ouverture') && !calme && active === 'arriver' && !c0[1] && $('#h-nom')) inspiration();
+  else { H.classList.remove('ouverture'); requestAnimationFrame(function () { requestAnimationFrame(ouvert); }); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ajuster(); if (lenis) lenis.resize(); });
 
   /* ---------------- une seule boucle : Lenis, les mots du souffle, la minute ---------------- */

@@ -274,20 +274,16 @@ html[data-pierre="albatre"] .apercu { background: rgba(42, 32, 28, .08); }
 .pied-bas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; border-top: 1px solid var(--ligne); padding-top: 26px; margin-top: 30px; }
 .pied-q { margin: 0; font-size: 15px; }
 
-/* ---------- l'ouverture : la lumière se lève sur la pierre ---------- */
-.bonjour { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; pointer-events: none; }
-.bj-fond { position: absolute; inset: 0; background: var(--fond); transition: opacity 1.4s ease; }
-.bj-t { position: relative; text-align: center; padding: 0 6vw; transition: opacity .7s ease, transform .9s cubic-bezier(.5, 0, .2, 1); }
-.bj-b { font: italic 400 clamp(20px, 2vw, 30px)/1.2 "Cormorant Garamond", serif; color: var(--doux); margin: 0 0 12px; opacity: 0; transform: translateY(10px); transition: opacity .8s ease .1s, transform 1s ease .1s; }
-.bj-n { font: var(--tp) clamp(44px, min(8vw, 17vh), 170px)/1 var(--titre); letter-spacing: var(--ls); margin: 0; }
-.bj-n span { display: inline-block; opacity: 0; transform: translateY(.35em); filter: blur(6px); transition: opacity .9s ease, transform 1.1s cubic-bezier(.2, .7, .1, 1), filter .9s ease; transition-delay: calc(.35s + var(--i) * 45ms); }
-.bj-m { font: 400 12px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin: 18px 0 0; opacity: 0; transition: opacity 1s ease 1s; }
-.bj-1 .bj-b, .bj-1 .bj-m { opacity: 1; transform: none; }
-.bj-1 .bj-n span { opacity: 1; transform: none; filter: none; }
-.bj-2 .bj-fond { opacity: 0; }
-.bj-2 .bj-t { text-shadow: 0 2px 30px rgba(var(--f), .9); }
-.bj-3 .bj-t { opacity: 0; transform: translateY(-24px); }
-html.bonjour-actif main, html.bonjour-actif .tete { opacity: 0; }
+/* ---------- l'ouverture (07/12, remplace le volet Bonjour) : la lumière passe sur le nom, puis se lève sur la pierre ----------
+   Pendant le chargement, seuls le métier et le nom de l'accueil sont là, à leur place exacte, sur le fond du site ; la
+   lumière qui passe sur les lettres est un masque posé par matiere.js. Le reste attend la transition. */
+html.ouverture body { overflow: hidden; }
+html.ouverture .tete, html.ouverture .scene, html.ouverture .mot-fond, html.ouverture .accueil .acc-c { opacity: 0 !important; }
+html.ouverture .accueil .acc-p, html.ouverture .accueil .acc-b, html.ouverture .accueil .etat, html.ouverture .accueil .indice { opacity: 0 !important; transform: translateY(22px) !important; }
+html.ouverture .accueil .nom .m > span, html.ouverture .accueil .quoi { transition: none !important; }
+html.ouverture .accueil .repli .ph-i { clip-path: inset(100% 0 0 0) !important; transition: none !important; }
+html.ouverture .accueil .repli figcaption { visibility: hidden; }
+html.ouverture .accueil .repli .ph-i img { transform: scale(1.14) !important; transition: none !important; }
 main, .tete { transition: opacity 1s ease; }
 
 /* ---------- sans scène 3D : de vraies photos à la place ---------- */

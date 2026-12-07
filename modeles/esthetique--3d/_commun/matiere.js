@@ -353,15 +353,15 @@
     '<div class="pied-bas"><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Site imaginé par Kazura</span></a><p class="pied-q">Cette maquette vous plaît ? Répondez simplement au message.</p></div>' +
     '</div></footer>';
 
-  /* ---------- l'ouverture ---------- */
-  var bonjour = H.classList.contains('bonjour-actif') ? '<div class="bonjour" id="bonjour" aria-hidden="true"><div class="bj-fond"></div><div class="bj-t"><p class="bj-b">' + (prenom ? 'Bonjour ' + e(prenom) + ',' : 'Bonjour,') + '</p>' +
-    '<p class="bj-n">' + e(nom).split('').map(function (c, i) { return '<span style="--i:' + i + '">' + (c === ' ' ? '&nbsp;' : c) + '</span>'; }).join('') + '</p><p class="bj-m">' + e(ouQui) + '</p></div></div>' : '';
+  /* ---------- l'ouverture (07/12 : plus de volet Bonjour, voir « l'ouverture » plus bas) ---------- */
+  if (H.classList.contains('bonjour-actif')) { H.classList.remove('bonjour-actif'); H.classList.add('ouverture'); } // pages générées avant le 07/12
+  var OUV = H.classList.contains('ouverture') && !CALME;
 
-  document.body.insertAdjacentHTML('afterbegin', bonjour + tete + fond + '<main id="haut">' + accueil + fams.map(partie).join('') + lieu + cadeau + rdv + '</main>' + pied);
+  document.body.insertAdjacentHTML('afterbegin', tete + fond + '<main id="haut">' + accueil + fams.map(partie).join('') + lieu + cadeau + rdv + '</main>' + pied);
 
   /* ================= la scène 3D (ou son repli) ================= */
   var MAT = window.MATIERE = {
-    p: 0, parties: PARTIES, pierre: pierre, dispo: dispo, calme: CALME, visible: true, bonjour: H.classList.contains('bonjour-actif'),
+    p: 0, parties: PARTIES, pierre: pierre, dispo: dispo, calme: CALME, visible: true, ouverture: OUV,
     accent: TE.accent, poudre: TE.poudre, nuances: TE.nuances, papier: TE.papier, ruban: TE.ruban,
     carte: { nom: nom }, carteV: 0, allumes: [], scenePleine: false,
     policeTitre: getComputedStyle(H).getPropertyValue('--titre-canvas').trim() || 'serif', policeCorps: '"Instrument Sans", sans-serif', policeMono: '"IBM Plex Mono", monospace'
@@ -501,15 +501,99 @@
     $$('[data-ajout="' + k + '"]').forEach(function (x) { x.classList.toggle('pris', ev.target.checked); x.textContent = ev.target.checked ? 'Ajouté au rendez-vous' : (x.closest('.tab') ? 'Ajouter' : 'Ajouter au rendez-vous'); });
   });
 
-  /* ================= l'ouverture : la lumière se lève sur la pierre ================= */
-  var bj = $('#bonjour');
-  if (bj) {
-    lenis && lenis.stop();
-    H.classList.add('bj-0'); MAT.bjT0 = performance.now();
-    setTimeout(function () { H.classList.add('bj-1'); }, 60);       // « Bonjour, » puis le nom
-    setTimeout(function () { H.classList.add('bj-2'); }, 1250);     // le fond s'efface : la lumière se lève
-    setTimeout(function () { H.classList.add('bj-3'); }, 2550);     // le texte s'en va
-    setTimeout(function () { bj.remove(); H.classList.remove('bonjour-actif', 'bj-0', 'bj-1', 'bj-2', 'bj-3'); lenis && lenis.start(); MAT.bonjour = false; mesurer(); }, 3300);
+  /* ================= l'ouverture (07/12, remplace le volet Bonjour) : la lumière passe sur le nom, puis se lève sur la pierre =================
+     Pendant le chargement, dans la pénombre du site, le métier puis le nom montent à leur place exacte de l'accueil, et une
+     lumière rasante passe sur les lettres au rythme du chargement (elle s'arrête avant la fin tant que les polices et la
+     première image 3D ne sont pas prêtes : 1,2 s au moins, 2,5 s au plus). Puis la lumière se lève sur la pierre : la scène
+     apparaît, la caméra glisse jusqu'à sa prise de l'accueil, l'en-tête et le reste de l'accueil montent autour du nom, qui
+     ne bouge pas. ?ouverture=x fige le chargement (0 à 1, pour les captures) ; window.OUVERTURE.debut marque le départ de la
+     transition. */
+  function borneO(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function sortieO(t) { return 1 - Math.pow(1 - t, 3); }
+  function ouvrir() {
+    var T_MIN = 1200, T_MAX = 2500, T_TR = 1500;
+    var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? Math.min(1, parseFloat(m[1])) : null;
+    var h1 = $('.accueil .nom'), quoi = $('.accueil .quoi');
+    var mots = $$('.m > span', h1), boites = $$('.m', h1);
+    var autour = [['.tete', 250], ['.accueil .acc-p', 120], ['.accueil .acc-b', 220], ['.accueil .etat', 320], ['.accueil .acc-c', 260], ['.accueil .indice', 700], ['.accueil .repli', 0]];
+    if (lenis) lenis.stop();
+    var polices = false, aff = 0, tOuv = null;
+    function fontes() {
+      if (!document.fonts || !document.fonts.load) return Promise.resolve();
+      return Promise.all([h1, quoi].filter(Boolean).map(function (el) {
+        var c = getComputedStyle(el);
+        return document.fonts.load(c.fontStyle + ' ' + c.fontWeight + ' 40px ' + c.fontFamily, el.textContent || 'a').catch(function () {});
+      })).then(function () { return document.fonts.ready; });
+    }
+    var photo = null;
+    function scenePrete() {
+      if (H.classList.contains('scene-prete')) return true;
+      if (!H.classList.contains('sans3d')) return false;
+      if (!photo) { // sans scène : on attend la photo qui la remplace
+        var im = $('.accueil .repli img');
+        photo = im ? (im.loading = 'eager', im.decode ? im.decode() : Promise.resolve()).then(function () { photo.ok = true; }, function () { photo.ok = true; }) : { ok: true };
+      }
+      return !!photo.ok;
+    }
+    Promise.race([fontes(), new Promise(function (ok) { setTimeout(ok, T_MAX); })]).then(function () { polices = true; });
+    // une image du chargement : p (le temps, de 0 à 1) fait monter les mots, la lumière suit le chargement
+    function charge(p, pret) {
+      var c = pret ? 1 : Math.min(p, .86);
+      aff = fige != null ? fige : aff + (c - aff) * .1;
+      if (quoi) {
+        var uq = sortieO(borneO(p / .4, 0, 1));
+        quoi.style.opacity = uq.toFixed(3); quoi.style.transform = 'translate3d(0,' + (14 * (1 - uq)).toFixed(1) + 'px,0)';
+      }
+      var n = mots.length;
+      mots.forEach(function (sp, i) { var u = sortieO(borneO((p - .08 - i / Math.max(1, n) * .3) / .55, 0, 1)); sp.style.transform = 'translate3d(0,' + (130 * (1 - u)).toFixed(2) + '%,0)'; });
+      lumiere();
+    }
+    // la lumière rasante : un bord doux qui passe de gauche à droite sur les lettres (mesuré sur les mots, pas sur la boîte)
+    // (un masque par mot, posé sur sa fenêtre : le masque du titre entier couperait les jambages qui en dépassent)
+    function lumiere() {
+      var g = 1e9, d = -1e9, qs = boites.map(function (b) { var q = b.getBoundingClientRect(); if (q.left < g) g = q.left; if (q.right > d) d = q.right; return q; });
+      var w = Math.max(1, d - g), doux = Math.max(70, w * .32), a = g - doux + (w + doux * 2) * aff;
+      boites.forEach(function (b, i) {
+        var x = a - qs[i].left, mk = 'linear-gradient(90deg, #000 ' + (x - doux).toFixed(1) + 'px, rgba(0,0,0,.12) ' + x.toFixed(1) + 'px)';
+        b.style.webkitMaskImage = mk; b.style.maskImage = mk;
+      });
+    }
+    function sansLumiere() { boites.forEach(function (b) { b.style.webkitMaskImage = ''; b.style.maskImage = ''; }); }
+    function revelerAutour() {
+      mots.forEach(function (sp) { sp.style.transform = 'none'; });
+      if (quoi) { quoi.style.opacity = 1; quoi.style.transform = 'none'; }
+      autour.forEach(function (x) { $$(x[0]).forEach(function (el) { el.style.transitionDelay = x[1] + 'ms'; }); });
+      // la lumière se lève sur la pierre, la caméra glisse jusqu'à l'accueil (matiere3d.js)
+      MAT.lumT0 = performance.now(); MAT.ouverture = false;
+      H.classList.remove('ouverture');
+      h1.classList.add('vu'); if (quoi) quoi.classList.add('vu');
+      requestAnimationFrame(function () {
+        mots.forEach(function (sp) { sp.style.transform = ''; });
+        if (quoi) { quoi.style.opacity = ''; quoi.style.transform = ''; }
+      });
+    }
+    function finir() {
+      if (lenis) { lenis.start(); lenis.resize && lenis.resize(); }
+      mesurer();
+      setTimeout(function () { autour.forEach(function (x) { $$(x[0]).forEach(function (el) { el.style.transitionDelay = ''; }); }); }, 1400);
+    }
+    charge(0, false);
+    if (fige != null) { fontes().then(function () { setTimeout(function () { charge(fige, true); }, 120); }); return; }
+    var t0 = performance.now();
+    (function image(now) {
+      var t = now - t0;
+      if (tOuv == null) {
+        var pret = polices && scenePrete();
+        charge(borneO(t / T_MIN, 0, 1), pret);
+        if ((pret && t >= T_MIN && aff > .97) || t >= T_MAX) { revelerAutour(); tOuv = now; window.OUVERTURE = { debut: tOuv }; }
+        requestAnimationFrame(image); return;
+      }
+      if (aff < 1) { aff += (1 - aff) * .2; if (aff > .995) { aff = 1; sansLumiere(); } else lumiere(); }
+      if (now - tOuv < T_TR || aff < 1) requestAnimationFrame(image); else finir();
+    })(t0);
   }
-  if (location.hash && document.getElementById(location.hash.slice(1))) setTimeout(function () { aller(location.hash.slice(1)); }, bj ? 3350 : 200);
+  var hashO = location.hash && document.getElementById(location.hash.slice(1));
+  if (OUV && !hashO && $('.accueil .nom')) ouvrir();
+  else { H.classList.remove('ouverture'); MAT.ouverture = false; }
+  if (hashO) setTimeout(function () { aller(location.hash.slice(1)); }, 200);
 })();

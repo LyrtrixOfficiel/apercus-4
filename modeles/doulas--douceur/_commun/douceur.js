@@ -314,11 +314,6 @@
     '<div class="menu" id="menu" aria-hidden="true"><div class="menu-h"><span class="marque"><b>' + e(nom) + '</b></span><button type="button" class="b-menu" id="b-fermer" style="display:inline-flex;align-items:center">Fermer</button></div>' +
     '<nav aria-label="Pages">' + PAGES.map(function (p, n) { return '<a href="#' + p[0] + '" data-lien="' + p[0] + '">' + p[1] + '</a>'; }).join('') + '</nav>' +
     '<div class="menu-b">' + (telLien ? '<a class="bt" href="' + telLien + '">' + telFr(tel) + '</a>' : '') + '<a class="kz" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span style="display:inline">Kazura</span></a></div></div>';
-  var salut = prenom ? 'Bonjour ' + prenom + ',' : 'Bonjour,';
-  var li = 0;
-  var bonjour = '<div id="bonjour" role="dialog" aria-label="Bienvenue"><div class="bj"><div class="bj-ph">' + img(typeof ph('hero') === 'string' && disp === 'b' ? P.colle : ph('hero'), '(max-width: 700px) 46vw, 20vw', true) + '</div><div class="bj-txt">' +
-    '<p class="bj-salut">' + salut.split(' ').map(function (w) { return '<span class="w">' + w.split('').map(function (c) { return '<span class="l" style="--i:' + (li++) + '">' + e(c) + '</span>'; }).join('') + '</span>'; }).join(' ') + '</p>' +
-    '<i class="bj-f"></i><span class="bj-voici">voici le site de</span><span class="bj-nom">' + e(nom) + '</span><span class="main bj-main">' + e(metierMin) + (ville ? ' ' + e(aVille) : '') + '</span></div></div></div>';
   var feuille = '<div id="feuille" aria-hidden="true"><span class="main f-s" id="f-s"></span><span class="f-t" id="f-t"></span><i class="f-f"></i></div>';
   var noms = (F.credits || []).join(', ');
   var pied = '<footer class="pied"><div class="large"><div class="pied-h"><div><p class="serif">' + nb('À bientôt, <em>peut-être.</em>') + '</p></div><div><p>' + e(nom) + ', ' + e(metierMin) + (ville ? ' ' + e(aVille) : '') + '. Une présence pendant la grossesse, autour de la naissance et dans les premières semaines.</p>' +
@@ -334,7 +329,7 @@
     '<a class="kzp" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span><b>Kazura</b>créateur de sites</span></a></div></div></footer>';
 
   var corps = [accueil, grossesse, naissance, semaines, contact];
-  document.body.insertAdjacentHTML('beforeend', bonjour + feuille + tete + '<main id="contenu">' + ids.map(function (id, n) {
+  document.body.insertAdjacentHTML('beforeend', feuille + tete + '<main id="contenu">' + ids.map(function (id, n) {
     return '<div class="pg" id="' + id + '" data-page="' + id + '">' + nb(corps[n]) + '</div>';
   }).join('') + '</main>' + pied);
 
@@ -613,26 +608,174 @@
     b.addEventListener('click', function () { var q = b.parentNode, on = !q.classList.contains('on'); q.classList.toggle('on', on); b.setAttribute('aria-expanded', String(on)); setTimeout(remesurer, 950); });
   });
 
-  /* ---------- ouverture ---------- */
-  var depart = location.hash || '#accueil';
-  aller(depart, false);
-  if (vigie && H.classList.contains('bonjour-actif')) {
-    /* le volet couvre la page : les apparitions de l'accueil attendent qu'il se lève */
-    vigie.disconnect();
+  /* ---------- l'ouverture (07/12, remplace le volet Bonjour) : le jour qui se lève dans l'arche ----------
+     Le chargement : sur le papier, l'arche de l'accueil respire lentement (une inspiration) et la photo de l'accueil y monte
+     du bas vers le haut, comme le jour qui se lève (un disque qui monte du bas de l'arche) ; le nom monte mot à mot et la petite phrase manuscrite s'écrit dessous.
+     Quand les polices et la photo sont prêtes (1,3 s au moins, 2,5 s au plus), l'arche devient la photo de l'accueil à sa
+     place exacte (arche, ou grand panneau dans la disposition b), le nom et la phrase glissent à leur place et la page
+     apparaît autour, sur une expiration : rien ne saute. Si la photo est hors de l'écran (téléphone), l'arche y descend.
+     ?ouverture=x fige le chargement (0 à 1, pour les captures) ; window.OUVERTURE.debut marque le départ de la transition. */
+  function borne(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function e3(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function e4(t) { return t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; }
+  function sortie(t) { return 1 - Math.pow(1 - t, 3); }
+  function polices(els) {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    return Promise.all(els.filter(Boolean).map(function (el) {
+      var c = getComputedStyle(el);
+      return document.fonts.load(c.fontStyle + ' ' + c.fontWeight + ' 40px ' + c.fontFamily, el.textContent || 'a').catch(function () {});
+    })).then(function () { return document.fonts.ready; });
   }
-  var bj = $('#bonjour');
-  if (H.classList.contains('bonjour-actif')) {
+  function attendre(imgs, max, els) {
+    var l = [polices(els || [])];
+    imgs.forEach(function (im) {
+      try { im.loading = 'eager'; } catch (x) {}
+      l.push(im.decode ? im.decode().catch(function () {}) : new Promise(function (ok) { if (im.complete) ok(); else { im.onload = im.onerror = ok; } }));
+    });
+    return Promise.race([Promise.all(l), new Promise(function (ok) { setTimeout(ok, max); })]);
+  }
+  function ouvrir() {
+    var T_MIN = 1300, T_MAX = 2500, T_TR = 1250;
+    var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? Math.min(1, parseFloat(m[1])) : null;
     if (lenis) lenis.stop();
-    var fini = false;
-    var lever = function () {
-      if (fini) return; fini = true;
-      bj.classList.add('part');
-      if (vigie) observer($('.pg.active'));
-      setTimeout(function () { H.classList.remove('bonjour-actif'); if (lenis) lenis.start(); remesurer(); }, 1300);
-    };
-    requestAnimationFrame(function () { requestAnimationFrame(function () { bj.classList.add('go'); }); });
-    setTimeout(lever, 3300);
-    bj.addEventListener('click', lever);
-    document.addEventListener('keydown', function k(ev) { if (ev.key === 'Escape' || ev.key === 'Enter') { lever(); document.removeEventListener('keydown', k); } });
+    var heros = $('#accueil .heros'), h1 = $('.h-nom', heros), hMain = $('.h-main', heros);
+    var cible = $('.ph.respire', heros), cibleImg = cible && $('img', cible);
+    var ouv = document.createElement('div');
+    ouv.className = 'ouv'; ouv.id = 'ouv'; ouv.setAttribute('aria-hidden', 'true');
+    ouv.innerHTML = '<div class="ouv-fond"></div><div class="ouv-ph"><img alt=""></div><div class="ouv-txt"><p class="ouv-nom"></p>' + (hMain ? '<span class="main ouv-main">' + hMain.innerHTML + '</span>' : '') + '</div>';
+    document.body.appendChild(ouv);
+    var fond = $('.ouv-fond', ouv), txt = $('.ouv-txt', ouv), nomEl = $('.ouv-nom', ouv), mainEl = $('.ouv-main', ouv), vol = $('.ouv-ph', ouv), volImg = $('img', vol);
+    if (cibleImg) { volImg.src = cibleImg.currentSrc || cibleImg.getAttribute('src'); volImg.style.objectPosition = getComputedStyle(cibleImg).objectPosition; }
+    else vol.style.display = 'none';
+    var mots = [], boites = [], A = [], B = [], MA = null, MB = null, D = null, C = null, CI = null, CR = null, posee = true;
+    var pret = false, aff = 0, construit = false, dessus = false, cote = '';
+    function construire() {
+      if (construit) return; construit = true;
+      var cs = getComputedStyle(h1);
+      ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'lineHeight', 'fontStretch'].forEach(function (k) { nomEl.style[k] = cs[k]; }); nomEl.style.letterSpacing = cs.letterSpacing; nomEl.style.fontVariationSettings = cs.fontVariationSettings;
+      var lignes = [], haut = null;
+      $$('.m', h1).forEach(function (c) { var r = c.getBoundingClientRect(); if (haut === null || Math.abs(r.top - haut) > 4) { lignes.push([]); haut = r.top; } lignes[lignes.length - 1].push(c); });
+      nomEl.innerHTML = lignes.map(function (l) { return '<span class="ln">' + l.map(function (c) { return '<span class="m"><span>' + c.firstElementChild.innerHTML + '</span></span>'; }).join(' ') + '</span>'; }).join('');
+      boites = $$('.m', nomEl); mots = $$('.m > span', nomEl);
+      var rb = h1.getBoundingClientRect(), rc = cible && cible.getBoundingClientRect();
+      dessus = !!rc && rb.top + rb.height / 2 < rc.top + rc.height / 2;
+      cote = !!rc && innerWidth > 900 && (rb.right <= rc.left + 30 || rb.left >= rc.right - 30) ? (rb.left < rc.left ? 'g' : 'd') : '';
+      txt.classList.toggle('a-gauche', !!cote);
+      placer();
+    }
+    // la composition : l'arche et le texte, l'un au-dessus de l'autre (téléphone) ou côte à côte (ordinateur)
+    function placer() {
+      var vw = innerWidth, vh = innerHeight;
+      var tw = construit ? txt.offsetWidth : 0, th = construit ? txt.offsetHeight : 120;
+      var w = Math.round(Math.min(vw * (cote ? .2 : .44), vh * .3, 300)), h = Math.round(w * 1.37);
+      if (cote) {
+        var gx = Math.round(Math.max(48, vw * .05)), x0 = Math.round((vw - (tw + gx + w)) / 2);
+        D = { x: cote === 'g' ? x0 + tw + gx : x0, y: Math.round((vh - h) / 2), w: w, h: h };
+        txt.style.left = (cote === 'g' ? x0 : x0 + w + gx) + 'px'; txt.style.top = Math.round((vh - th) / 2) + 'px';
+      } else {
+        var g = Math.round(Math.max(22, vh * .035)), haut = Math.round((vh - (h + g + th)) / 2);
+        D = { x: Math.round((vw - w) / 2), y: dessus ? haut + th + g : haut, w: w, h: h };
+        txt.style.left = Math.round((vw - tw) / 2) + 'px'; txt.style.top = (dessus ? haut : haut + h + g) + 'px';
+      }
+    }
+    function boite(el, b) { el.style.left = b.x.toFixed(1) + 'px'; el.style.top = b.y.toFixed(1) + 'px'; el.style.width = b.w.toFixed(1) + 'px'; el.style.height = b.h.toFixed(1) + 'px'; }
+    function rayons(el, r) { el.style.borderRadius = r.map(function (v) { return v.toFixed(1) + 'px'; }).join(' '); }
+    // une image du chargement (p de 0 à 1)
+    function charge(p) {
+      var c = pret ? p : Math.min(p, .86);
+      aff = fige != null ? c : aff + (c - aff) * .12;
+      boite(vol, D); rayons(vol, [D.w / 2, D.w / 2, 3, 3]);
+      var lever = e3(borne(aff, 0, 1));
+      vol.style.clipPath = 'circle(' + (D.h * 1.5 * lever).toFixed(1) + 'px at 50% 100%)'; // le jour se lève : un disque monte du bas de l'arche
+      vol.style.transform = 'scale(' + (.94 + .06 * sortie(borne(p, 0, 1))).toFixed(4) + ')';
+      volImg.style.transform = 'scale(' + (1.16 - .1 * lever).toFixed(4) + ')';
+      if (!construit) return;
+      txt.style.opacity = 1;
+      var n = mots.length;
+      mots.forEach(function (sp, i) { var u = sortie(borne((p - .12 - i / Math.max(1, n) * .3) / .5, 0, 1)); sp.style.transform = 'translate3d(0,' + (135 * (1 - u)).toFixed(2) + '%,0)'; });
+      if (mainEl) { var wv = e3(borne((p - .42) / .5, 0, 1)); mainEl.style.clipPath = 'inset(-20% ' + (100 * (1 - wv)).toFixed(2) + '% -20% -4%)'; }
+    }
+    function revelerAutour() {
+      $$('.m > span', h1).forEach(function (x) { x.style.transition = 'none'; }); h1.classList.add('vu');
+      if (hMain) { hMain.style.transition = 'none'; hMain.classList.add('vu'); hMain.style.visibility = 'hidden'; }
+      if (cible) { [cible, $('.pi', cible), cibleImg].forEach(function (x) { x.style.transition = 'none'; }); cible.classList.add('vu'); cible.style.visibility = 'hidden'; }
+      observer($('.pg.active')); observer($('.pied'));
+    }
+    function mesurerTransition() {
+      mots.forEach(function (sp) { sp.style.transform = 'none'; });
+      A = boites.map(function (b) { return b.getBoundingClientRect(); });
+      B = $$('.m', h1).map(function (b) { return b.getBoundingClientRect(); });
+      if (mainEl) { mainEl.style.clipPath = 'none'; mainEl.style.transform = getComputedStyle(hMain).transform; MA = mainEl.getBoundingClientRect(); MB = hMain.getBoundingClientRect(); }
+      if (cible) {
+        var r = cible.getBoundingClientRect(), ri = cibleImg.getBoundingClientRect(), cs = getComputedStyle(cible);
+        C = { x: r.left, y: r.top, w: r.width, h: r.height };
+        CI = { x: ri.left - r.left, y: ri.top - r.top, w: ri.width, h: ri.height };
+        CR = ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomRightRadius', 'borderBottomLeftRadius'].map(function (k) { return Math.min(parseFloat(cs[k]) || 0, r.width / 2, r.height / 2); });
+        posee = r.width > 0 && r.top < innerHeight - 90;
+      }
+      vol.style.clipPath = 'none'; vol.style.transform = 'none';
+    }
+    function transition(k) {
+      boites.forEach(function (b, i) {
+        var u = e4(borne((k - .05 - i * .015) / .8, 0, 1));
+        b.style.transform = 'translate3d(' + ((B[i].left - A[i].left) * u).toFixed(2) + 'px,' + ((B[i].top - A[i].top) * u).toFixed(2) + 'px,0)';
+      });
+      if (mainEl) { var um = e4(borne((k - .1) / .8, 0, 1)); mainEl.style.translate = ((MB.left - MA.left) * um).toFixed(2) + 'px ' + ((MB.top - MA.top) * um).toFixed(2) + 'px'; }
+      if (cible) {
+        var u = e4(borne(k / .9, 0, 1));
+        if (posee) {
+          boite(vol, { x: D.x + (C.x - D.x) * u, y: D.y + (C.y - D.y) * u, w: D.w + (C.w - D.w) * u, h: D.h + (C.h - D.h) * u });
+          var R0 = [D.w / 2, D.w / 2, 3, 3]; rayons(vol, R0.map(function (v, i) { return v + (CR[i] - v) * u; }));
+          var s0 = Math.max(D.w / CI.w, D.h / CI.h) * 1.06, I0 = { x: (D.w - CI.w * s0) / 2, y: (D.h - CI.h * s0) / 2, w: CI.w * s0, h: CI.h * s0 };
+          volImg.style.transform = 'none';
+          boite(volImg, { x: I0.x + (CI.x - I0.x) * u, y: I0.y + (CI.y - I0.y) * u, w: I0.w + (CI.w - I0.w) * u, h: I0.h + (CI.h - I0.h) * u });
+        } else vol.style.transform = 'translate3d(0,' + ((innerHeight - D.y + 30) * u).toFixed(1) + 'px,0)';
+      }
+      fond.style.opacity = (1 - e3(borne((k - .25) / .6, 0, 1))).toFixed(3);
+    }
+    function finir() {
+      if (cible) cible.style.visibility = '';
+      if (hMain) hMain.style.visibility = '';
+      H.classList.remove('ouverture'); ouv.parentNode.removeChild(ouv);
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        $$('.m > span', h1).forEach(function (x) { x.style.transition = ''; });
+        if (hMain) hMain.style.transition = '';
+        if (cible) [cible, $('.pi', cible), cibleImg].forEach(function (x) { x.style.transition = ''; });
+      }); });
+      if (lenis) lenis.start();
+      remesurer();
+    }
+    var ELS = [h1, hMain];
+    polices(ELS).then(construire);
+    setTimeout(construire, 900);
+    placer(); charge(0);
+    attendre(cibleImg ? [cibleImg, volImg] : [], T_MAX, ELS).then(function () { pret = true; });
+    if (fige != null) {
+      attendre(cibleImg ? [cibleImg, volImg] : [], T_MAX, ELS).then(function () { setTimeout(function () { construire(); placer(); pret = true; charge(fige); }, 150); });
+      return;
+    }
+    var t0 = performance.now(), tOuv = null;
+    (function image(now) {
+      var t = now - t0;
+      if (tOuv == null) {
+        charge(borne(t / T_MIN, 0, 1));
+        if ((pret && t >= T_MIN && construit && aff > .97) || t >= T_MAX) {
+          construire(); revelerAutour(); mesurerTransition(); tOuv = now; window.OUVERTURE = { debut: tOuv };
+        }
+        requestAnimationFrame(image); return;
+      }
+      var k = borne((now - tOuv) / T_TR, 0, 1);
+      transition(k);
+      if (k < 1) requestAnimationFrame(image); else finir();
+    })(t0);
+    window.addEventListener('resize', function () { if (H.classList.contains('ouverture') && tOuv == null) placer(); });
   }
+
+  var depart = location.hash || '#accueil';
+  if (H.classList.contains('bonjour-actif')) { H.classList.remove('bonjour-actif'); H.classList.add('ouverture'); } // pages générées avant le 07/12
+  aller(depart, false);
+  if (H.classList.contains('ouverture') && !calme && pageActive === 'accueil' && depart === '#accueil' && $('#accueil .heros .h-nom')) {
+    if (vigie) vigie.disconnect(); // l'accueil attend la fin du chargement pour apparaître
+    ouvrir();
+  } else H.classList.remove('ouverture');
 })();

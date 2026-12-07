@@ -370,14 +370,9 @@
   /* ================= la page entière ================= */
   var CONTENUS = { accueil: pAccueil, ecriture: pEcriture, jour: pJour, ceremonies: pCeremonies, contact: pContact };
   var nav = PAGES.map(function (p) { return '<a href="#' + p[0] + '" data-page-lien="' + p[0] + '">' + p[1] + '</a>'; }).join('');
-  var bonjour = '<div class="bonjour" id="bonjour" aria-hidden="true"><div class="env">' +
-    '<i class="env-dos"></i><div class="bj-carte"><p class="bj-1"><span class="encre">Bonjour' + (prenom ? ' ' + e(prenom) : '') + ',</span></p>' +
-    '<p class="bj-2">' + e(nom) + '</p><p class="bj-3">' + e(metier) + (ville ? ' ' + e(aVille) : '') + '</p></div>' +
-    '<i class="env-poche"></i><i class="env-rabat"></i><i class="bj-ruban rg"></i><i class="bj-ruban rd"></i></div></div>';
-
   /* typographie française : espace insécable avant ? ! : ; » et après « */
   function insecables(h) { return h.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« '); }
-  document.body.innerHTML = insecables('<a class="evite" href="#contenu">Aller au contenu</a>' + bonjour +
+  document.body.innerHTML = insecables('<a class="evite" href="#contenu">Aller au contenu</a>' +
     '<p class="prepare"><a href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '</a><span>Aperçu préparé pour <b>' + e(nom) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</span></p>' +
     '<header class="tete" id="tete"><a class="marque" href="#accueil" data-page-lien="accueil"><b>' + e(nom) + '</b><small>' + e(metier) + '</small></a>' +
     '<nav class="nav" aria-label="Pages">' + nav + '</nav>' +
@@ -638,19 +633,189 @@
   carte.addEventListener('submit', function (ev) { ev.preventDefault(); });
   remplir();
 
-  /* ---------------- le départ : le faire-part, puis la première page ---------------- */
+  /* ---------------- l'ouverture (07/12, remplace le faire-part Bonjour) : le carton se compose ----------------
+     Le chargement : sur le papier, un carton de faire-part (la grande photo de l'accueil, bordée d'un filet fin) ; le vélin
+     qui la couvre se soulève à mesure que la page se prépare et la photo devient nette, le geste de toutes les photos du
+     site. À côté (ou au-dessus au téléphone), le nom puis le titre de l'accueil montent mot à mot, déjà composés comme dans
+     la page. Quand les polices et la photo sont prêtes (1,3 s au moins, 2,5 s au plus), le carton s'agrandit jusqu'au cadre
+     exact de la grande photo, le titre glisse à sa place et la page apparaît autour : rien ne saute.
+     ?ouverture=x fige le chargement (0 à 1, pour les captures) ; window.OUVERTURE.debut marque le départ de la transition. */
+  function borne(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function e3(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function e4(t) { return t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; }
+  function sortie(t) { return 1 - Math.pow(1 - t, 3); }
+  function polices(els) {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    return Promise.all(els.filter(Boolean).map(function (el) {
+      var c = getComputedStyle(el);
+      return document.fonts.load(c.fontStyle + ' ' + c.fontWeight + ' 40px ' + c.fontFamily, el.textContent || 'a').catch(function () {});
+    })).then(function () { return document.fonts.ready; });
+  }
+  function attendre(imgs, max, els) {
+    var l = [polices(els || [])];
+    imgs.forEach(function (im) {
+      try { im.loading = 'eager'; } catch (x) {}
+      l.push(im.decode ? im.decode().catch(function () {}) : new Promise(function (ok) { if (im.complete) ok(); else { im.onload = im.onerror = ok; } }));
+    });
+    return Promise.race([Promise.all(l), new Promise(function (ok) { setTimeout(ok, max); })]);
+  }
+  function ouvrir() {
+    var T_MIN = 1300, T_MAX = 2500, T_TR = 1200;
+    var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? Math.min(1, parseFloat(m[1])) : null;
+    if (lenis) lenis.stop();
+    var heros = $('.page.active .heros'), h1 = $('.h-titre', heros), lab = $('.h-lab', heros);
+    var cible = $('.h-grande', heros), cibleImg = cible && $('img', cible);
+    var ouv = document.createElement('div');
+    ouv.className = 'ouv'; ouv.id = 'ouv'; ouv.setAttribute('aria-hidden', 'true');
+    ouv.innerHTML = '<div class="ouv-fond"></div><div class="ouv-ph"><img alt=""><i class="ouv-velin"></i><i class="ouv-filet"></i></div><div class="ouv-txt"><p class="lab ouv-lab">' + (lab ? lab.innerHTML : '') + '</p><p class="ouv-nom"></p></div>';
+    document.body.appendChild(ouv);
+    var fond = $('.ouv-fond', ouv), txt = $('.ouv-txt', ouv), nomEl = $('.ouv-nom', ouv), labEl = $('.ouv-lab', ouv);
+    var vol = $('.ouv-ph', ouv), volImg = $('img', vol), velin = $('.ouv-velin', ouv), filet = $('.ouv-filet', ouv);
+    if (cibleImg) { volImg.src = cibleImg.currentSrc || cibleImg.getAttribute('src'); volImg.style.objectPosition = getComputedStyle(cibleImg).objectPosition; }
+    else vol.style.display = 'none';
+    var mots = [], boites = [], A = [], B = [], LA = null, LB = null, D = null, C = null, CI = null, CR = null, posee = true;
+    var pretes = false, aff = 0, construit = false, dessus = false, cote = '';
+    function construire() {
+      if (construit) return; construit = true;
+      var cs = getComputedStyle(h1);
+      ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'lineHeight', 'fontStretch', 'letterSpacing', 'fontVariationSettings'].forEach(function (k) { nomEl.style[k] = cs[k]; });
+      // le titre recomposé tel qu'il est dans la page : mêmes lignes, même retrait de chaque ligne, même écart avec le nom
+      var rh = h1.getBoundingClientRect(), lignes = [], haut = null;
+      $$('.mot', h1).forEach(function (c) { var r = c.getBoundingClientRect(); if (haut === null || Math.abs(r.top - haut) > 4) { lignes.push([]); haut = r.top; } lignes[lignes.length - 1].push(c); });
+      var cm = getComputedStyle($('.mot', h1)), pad = cm.paddingTop + ' ' + cm.paddingRight + ' ' + cm.paddingBottom + ' ' + cm.paddingLeft, mar = cm.marginTop + ' ' + cm.marginRight + ' ' + cm.marginBottom + ' ' + cm.marginLeft;
+      nomEl.innerHTML = lignes.map(function (l) {
+        return '<span class="ln" style="padding-left:' + (l[0].getBoundingClientRect().left - rh.left - (parseFloat(cm.marginLeft) || 0)).toFixed(1) + 'px">' + l.map(function (c) {
+          var it = !!c.closest('em'), mot = '<span class="m" style="padding:' + pad + ';margin:' + mar + '"><span>' + c.firstElementChild.innerHTML + '</span></span>';
+          return it ? '<em>' + mot + '</em>' : mot;
+        }).join(' ') + '</span>';
+      }).join('');
+      boites = $$('.m', nomEl); mots = $$('.m > span', nomEl);
+      if (lab) { var rl = lab.getBoundingClientRect(); labEl.style.marginBottom = Math.max(0, rh.top - rl.bottom).toFixed(1) + 'px'; labEl.style.paddingLeft = Math.max(0, rl.left - rh.left).toFixed(1) + 'px'; }
+      var rc = cible && cible.getBoundingClientRect();
+      dessus = !!rc && rh.top + rh.height / 2 < rc.top + rc.height / 2;
+      cote = !!rc && innerWidth > 900 && (rh.right <= rc.left + 30 || rh.left >= rc.right - 30) ? (rh.left < rc.left ? 'g' : 'd') : '';
+      placer();
+    }
+    // la composition : le carton et le texte, l'un sous l'autre (téléphone) ou côte à côte (ordinateur)
+    function placer() {
+      var vw = innerWidth, vh = innerHeight;
+      var tw = construit ? txt.offsetWidth : 0, th = construit ? txt.offsetHeight : 120;
+      var h, w;
+      if (cote) { h = Math.round(Math.min(vh * .56, 560)); w = Math.round(h * .75); }
+      else { w = Math.round(Math.min(vw * .6, 300)); h = Math.round(Math.min(w * 1.33, vh - th - 140)); w = Math.round(Math.min(w, h * .8)); }
+      if (cote) {
+        var gx = Math.round(Math.max(56, vw * .06)), x0 = Math.round((vw - (tw + gx + w)) / 2);
+        D = { x: cote === 'g' ? x0 + tw + gx : x0, y: Math.round((vh - h) / 2), w: w, h: h };
+        txt.style.left = (cote === 'g' ? x0 : x0 + w + gx) + 'px'; txt.style.top = Math.round((vh - th) / 2) + 'px';
+      } else {
+        var g = Math.round(Math.max(26, vh * .04)), y0 = Math.round((vh - (h + g + th)) / 2);
+        D = { x: Math.round((vw - w) / 2), y: dessus ? y0 + th + g : y0, w: w, h: h };
+        txt.style.left = Math.round(Math.max(16, (vw - tw) / 2)) + 'px'; txt.style.top = (dessus ? y0 : y0 + h + g) + 'px';
+      }
+    }
+    function boite(el, b) { el.style.left = b.x.toFixed(1) + 'px'; el.style.top = b.y.toFixed(1) + 'px'; el.style.width = b.w.toFixed(1) + 'px'; el.style.height = b.h.toFixed(1) + 'px'; }
+    // une image du chargement (p de 0 à 1)
+    function charge(p) {
+      var c = pretes ? p : Math.min(p, .86);
+      aff = fige != null ? c : aff + (c - aff) * .12;
+      boite(vol, D);
+      var a = sortie(borne(p / .3, 0, 1));
+      vol.style.opacity = a.toFixed(3);
+      vol.style.transform = 'translate3d(0,' + (24 * (1 - a)).toFixed(1) + 'px,0)';
+      var lv = e3(borne((aff - .12) / .82, 0, 1));
+      velin.style.transform = 'translate3d(0,' + (-118 * lv).toFixed(2) + '%,0)';
+      volImg.style.filter = 'blur(' + (7 * (1 - lv)).toFixed(2) + 'px) saturate(' + (.82 + .18 * lv).toFixed(3) + ')';
+      volImg.style.transform = 'scale(' + (1.1 - .06 * lv).toFixed(4) + ')';
+      if (!construit) return;
+      txt.style.opacity = 1;
+      var la = sortie(borne((p - .04) / .4, 0, 1));
+      labEl.style.opacity = la.toFixed(3); labEl.style.transform = 'translate3d(0,' + (14 * (1 - la)).toFixed(1) + 'px,0)';
+      var n = mots.length;
+      mots.forEach(function (sp, i) { var u = sortie(borne((p - .2 - i / Math.max(1, n) * .34) / .46, 0, 1)); sp.style.transform = 'translate3d(0,' + (118 * (1 - u)).toFixed(2) + '%,0)'; });
+    }
+    var anciens = [];
+    function sansTransition(el) { if (el) { anciens.push([el, el.style.transition]); el.style.transition = 'none'; } }
+    function revelerAutour() {
+      $$('.mi', h1).forEach(sansTransition); sansTransition(lab);
+      if (cible) { sansTransition(cibleImg); cible.classList.add('ouv-net'); cible.style.visibility = 'hidden'; }
+      if (lab) lab.style.visibility = 'hidden';
+      pret(); // la page apparaît : le reste de l'accueil arrive avec ses propres délais
+    }
+    function mesurerTransition() {
+      mots.forEach(function (sp) { sp.style.transform = 'none'; });
+      labEl.style.opacity = 1; labEl.style.transform = 'none';
+      A = boites.map(function (b) { return b.getBoundingClientRect(); });
+      B = $$('.mot', h1).map(function (b) { return b.getBoundingClientRect(); });
+      if (lab) { LA = labEl.getBoundingClientRect(); LB = lab.getBoundingClientRect(); }
+      if (cible) {
+        var r = cible.getBoundingClientRect(), ri = cibleImg.getBoundingClientRect();
+        C = { x: r.left, y: r.top, w: r.width, h: r.height };
+        CI = { x: ri.left - r.left, y: ri.top - r.top, w: ri.width, h: ri.height };
+        posee = r.width > 0 && r.top < innerHeight - 90;
+      }
+      vol.style.opacity = 1; vol.style.transform = 'none'; velin.style.display = 'none'; volImg.style.filter = 'none';
+    }
+    function transition(k) {
+      boites.forEach(function (b, i) {
+        var u = e4(borne((k - .04 - i * .018) / .8, 0, 1));
+        b.style.transform = 'translate3d(' + ((B[i].left - A[i].left) * u).toFixed(2) + 'px,' + ((B[i].top - A[i].top) * u).toFixed(2) + 'px,0)';
+      });
+      if (lab) { var ul = e4(borne(k / .8, 0, 1)); labEl.style.transform = 'translate3d(' + ((LB.left - LA.left) * ul).toFixed(2) + 'px,' + ((LB.top - LA.top) * ul).toFixed(2) + 'px,0)'; }
+      filet.style.opacity = (1 - borne(k / .35, 0, 1)).toFixed(3);
+      if (cible) {
+        var u = e4(borne(k / .9, 0, 1));
+        if (posee) {
+          boite(vol, { x: D.x + (C.x - D.x) * u, y: D.y + (C.y - D.y) * u, w: D.w + (C.w - D.w) * u, h: D.h + (C.h - D.h) * u });
+          var s0 = Math.max(D.w / CI.w, D.h / CI.h) * 1.04, I0 = { x: (D.w - CI.w * s0) / 2, y: (D.h - CI.h * s0) / 2, w: CI.w * s0, h: CI.h * s0 };
+          volImg.style.transform = 'none';
+          boite(volImg, { x: I0.x + (CI.x - I0.x) * u, y: I0.y + (CI.y - I0.y) * u, w: I0.w + (CI.w - I0.w) * u, h: I0.h + (CI.h - I0.h) * u });
+        } else vol.style.transform = 'translate3d(0,' + ((innerHeight - D.y + 30) * u).toFixed(1) + 'px,0)';
+      }
+      fond.style.opacity = (1 - e3(borne((k - .22) / .6, 0, 1))).toFixed(3);
+    }
+    function finir() {
+      if (cible) cible.style.visibility = '';
+      if (lab) lab.style.visibility = '';
+      H.classList.remove('ouverture'); ouv.parentNode.removeChild(ouv);
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        anciens.forEach(function (x) { x[0].style.transition = x[1]; });
+        if (cible) cible.classList.remove('ouv-net');
+      }); });
+      if (lenis) lenis.start();
+      mesurer();
+    }
+    var ELS = [h1, lab];
+    polices(ELS).then(construire);
+    setTimeout(construire, 900);
+    placer(); charge(0);
+    attendre(cibleImg ? [cibleImg, volImg] : [], T_MAX, ELS).then(function () { pretes = true; });
+    if (fige != null) {
+      attendre(cibleImg ? [cibleImg, volImg] : [], T_MAX, ELS).then(function () { setTimeout(function () { construire(); placer(); pretes = true; charge(fige); }, 150); });
+      return;
+    }
+    var t0 = performance.now(), tOuv = null;
+    (function image(now) {
+      var t = now - t0;
+      if (tOuv == null) {
+        charge(borne(t / T_MIN, 0, 1));
+        if ((pretes && t >= T_MIN && construit && aff > .97) || t >= T_MAX) {
+          construire(); revelerAutour(); mesurerTransition(); tOuv = now; window.OUVERTURE = { debut: tOuv };
+        }
+        requestAnimationFrame(image); return;
+      }
+      var k = borne((now - tOuv) / T_TR, 0, 1);
+      transition(k);
+      if (k < 1) requestAnimationFrame(image); else finir();
+    })(t0);
+    window.addEventListener('resize', function () { if (H.classList.contains('ouverture') && tOuv == null) placer(); });
+  }
+
   var depart = (location.hash || '').slice(1);
   activer(ids.indexOf(depart) >= 0 ? depart : 'accueil');
-  var bj = $('#bonjour');
   function pret() { H.classList.add('pret'); mesurer(); }
-  if (H.classList.contains('bonjour-actif') && bj) {
-    if (lenis) lenis.stop();
-    setTimeout(function () { bj.classList.add('part'); H.classList.remove('bonjour-actif'); if (lenis) lenis.start(); pret(); }, 2950);
-    setTimeout(function () { if (bj.parentNode) bj.parentNode.removeChild(bj); }, 4200);
-  } else {
-    if (bj) bj.parentNode.removeChild(bj);
-    requestAnimationFrame(pret);
-  }
+  if (H.classList.contains('bonjour-actif')) { H.classList.remove('bonjour-actif'); H.classList.add('ouverture'); } // pages générées avant le 07/12
+  if (H.classList.contains('ouverture') && !calme && pageActive === 'accueil' && $('.page.active .heros .h-titre')) ouvrir();
+  else { H.classList.remove('ouverture'); requestAnimationFrame(pret); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(remesurer);
   window.addEventListener('load', remesurer);
 })();

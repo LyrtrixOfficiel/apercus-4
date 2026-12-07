@@ -517,31 +517,25 @@ input:focus, textarea:focus, select:focus { outline: none; box-shadow: inset 0 0
 .voile.entre .vt { opacity: 1; filter: none; }
 .voile.sort .vt { opacity: 0; filter: blur(8px); transition: opacity .45s ease, filter .45s ease; }
 
-/* ================= ouverture : la goutte de sérum ================= */
-.bonjour { position: fixed; inset: 0; z-index: 100; }
-.bonjour.part { pointer-events: none; }
-.bonjour-actif body { overflow: hidden; }
-.bj-fond { position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 46%, rgba(var(--lueur), .55), transparent 70%), var(--fond2);
-  -webkit-mask: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 90px)); mask: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 90px)); }
-.bonjour.part .bj-fond { --r: 150vmax; transition: --r 1s cubic-bezier(.6, 0, .3, 1); }
-.bj-goutte { position: absolute; left: 50%; top: 50%; width: 34px; height: 48px; margin: -48px 0 0 -17px; transform: translateY(-62vh) scaleY(1.25); opacity: 0; }
-.bj-goutte svg { width: 100%; height: 100%; display: block; overflow: visible; }
-.bonjour.go .bj-goutte { opacity: 1; transform: translateY(0) scaleY(1); transition: transform .62s cubic-bezier(.55, 0, 1, .45), opacity .2s; }
-.bonjour.pose .bj-goutte { opacity: 0; transform: translateY(10px) scale(1.6, .3); transition: transform .3s cubic-bezier(.2, .7, .2, 1), opacity .3s ease .05s; }
-.bj-nappe { position: absolute; left: 50%; top: 50%; width: min(82vmin, 680px); aspect-ratio: 1; transform: translate(-50%, -50%) scale(0); border-radius: 50%;
-  background: radial-gradient(circle closest-side at 50% 50%, rgba(var(--lueur), .5) 0 50%, color-mix(in srgb, var(--goutte) 34%, transparent) 76%, color-mix(in srgb, var(--goutte) 75%, transparent) 93%, rgba(var(--lueur), .9) 96.5%, transparent 100%);
-  box-shadow: 0 30px 60px -30px rgba(var(--ombre), .25); }
-.bonjour.pose .bj-nappe { transform: translate(-50%, -50%) scale(1); transition: transform 1.25s cubic-bezier(.12, .8, .22, 1); animation: onde 2.4s ease-in-out .3s infinite alternate; }
-@keyframes onde { 0% { border-radius: 50%; } 50% { border-radius: 49% 51% 50% 50% / 51% 49% 51% 49%; } 100% { border-radius: 51% 49% 49% 51% / 49% 51% 50% 50%; } }
-.bonjour.part .bj-nappe { transform: translate(-50%, -50%) scale(3.2); opacity: 0; transition: transform 1.1s cubic-bezier(.6, 0, .3, 1), opacity .9s ease .1s; }
-.bj-txt { position: absolute; left: 50%; top: 50%; width: min(86vw, 900px); transform: translate(-50%, -50%); text-align: center; color: var(--encre); }
-.bj-b, .bj-n, .bj-m { opacity: 0; filter: blur(8px); transform: translateY(10px); transition: opacity .6s ease, filter .75s ease, transform 1s cubic-bezier(.2, .7, .2, 1); }
-.bj-b { font: italic var(--tw2) clamp(22px, 2.6vw, 38px)/1.2 var(--titre-i); color: var(--doux); }
-[data-polices=nu] .bj-b { font-style: normal; }
-.bj-n { margin: 12px 0 16px; font-size: clamp(40px, min(6.4vw, 12vh), 112px); line-height: 1; transition-delay: .12s; }
-.bj-m { transition-delay: .24s; }
-.bonjour.texte .bj-b, .bonjour.texte .bj-n, .bonjour.texte .bj-m { opacity: 1; filter: none; transform: none; }
-.bonjour.part .bj-txt > * { opacity: 0; filter: blur(10px); transform: scale(1.04); transition: opacity .6s ease, filter .6s ease, transform .9s ease; transition-delay: 0s; }
+/* ================= ouverture (07/12, remplace le volet Bonjour) : la goutte de sérum =================
+   Une goutte se forme au milieu de la page : elle grossit, son bord respire, et la photo de l'accueil s'y éclaircit comme
+   une crème qui pénètre (le flou se résorbe). Puis elle s'étale jusqu'au cadre de la photo de l'accueil et le nom se pose
+   dans le titre. */
+.ouv { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
+html.ouverture .ouv { pointer-events: auto; }
+.ouv-fond { position: absolute; inset: 0; background: var(--fond); }
+.ouv-ph { position: absolute; left: 0; top: 0; overflow: hidden; background: var(--fond2); border-radius: 50%; box-shadow: 0 40px 80px -40px rgba(var(--ombre), .45); }
+.ouv-ph img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
+.ouv-lait { position: absolute; inset: 0; background: var(--fond); }
+.ouv-lustre { position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(closest-side at 50% 50%, transparent 82%, rgba(var(--lueur), .38) 95%, rgba(var(--lueur), .7) 99%, transparent 100%),
+    radial-gradient(28% 18% at 32% 22%, rgba(255, 255, 255, .55), transparent 70%); }
+.ouv-nom { position: absolute; left: 0; top: 0; margin: 0; color: var(--encre); white-space: nowrap; }
+.ouv-nom .ln { display: block; text-align: center; }
+.ouv-nom .m > span { will-change: transform, filter, opacity; }
+.ph.ouv-net::after, .ph.ouv-net .lum { transition: none !important; opacity: 0 !important; }
+html.ouverture body { overflow: hidden; }
+html.ouverture .heros .nom { visibility: hidden; }
 
 /* ================= calme (?calme=1) ================= */
 .calme *, .calme *::before, .calme *::after { transition-duration: .01s !important; animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-delay: 0s !important; }

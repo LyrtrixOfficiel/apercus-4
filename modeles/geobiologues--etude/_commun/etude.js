@@ -3,7 +3,7 @@
    s'ouvre aussi depuis le disque. L'idée : le site est un dossier d'étude d'architecte, une revue en noir et blanc. Plans en
    traits fins dessinés ici en SVG, annotations au crayon, très grandes lettres, chapitres numérotés. On change de page en
    posant un calque sur le plan. Le réglage « mouvements réduits » du système n'est jamais lu : tout bouge toujours.
-   ?calme=1 coupe le mouvement, ?sansbonjour saute le volet. Rien n'est inventé sur le professionnel : ce qu'on ignore est
+   ?calme=1 coupe le mouvement, ?sansbonjour saute l'ouverture. Rien n'est inventé sur le professionnel : ce qu'on ignore est
    un emplacement « Ici, ... ». Aucune promesse de santé : ces pratiques sont dites traditionnelles, une ligne en bas. */
 (function () {
   'use strict';
@@ -496,13 +496,10 @@
   var htmlPages = { etude: pageEtude(), deroule: pageDeroule(), pieces: pagePieces(), terrain: pageTerrain(), 'compte-rendu': pageCR(), projet: pageProjet() };
   var nav = PAGES.map(function (p) { return '<li><a href="#' + p[0] + '" data-page="' + p[0] + '"><span class="no">' + p[2] + '</span>' + p[1] + '</a></li>'; }).join('');
   var croix = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0V40M0 20H40" /><circle cx="20" cy="20" r="9"/></svg>';
-  var bonjour = '<div class="bonjour" id="bonjour" aria-hidden="true"><div class="bj-plan">' + planMaison({ cls: 'bj', petit: true }) + '</div>' +
-    '<div class="bj-txt"><p class="bj-salut"><span class="m"><span>Bonjour' + (prenom ? '&nbsp;' + e(prenom) : '') + ',</span></span></p><p class="bj-nom"><span class="m"><span>' + e(nom) + '</span></span></p><p class="bj-metier">' + e(metier) + (ville ? ', ' + e(ville) : '') + '</p></div>' +
-    '<dl class="bj-cartouche"><dt>Dossier</dt><dd>L’étude</dd><dt>Date</dt><dd>' + dateTxt + '</dd><dt>Planche</dt><dd>00</dd></dl></div>';
   var credits = (F.credits || []).join(', ');
   var proposees = [FS && !GEO ? 'Le feng shui expliqué' : GEO && !FS ? 'La géobiologie expliquée' : 'Géobiologie et feng shui, expliqués', 'Vos tarifs', 'Avant de construire', 'Commerces et bureaux', 'Carnet d’études', 'Ateliers et conférences', 'Ils m’ont ouvert leur porte'];
   document.body.insertAdjacentHTML('afterbegin',
-    '<a class="evite" href="#contenu">Aller au contenu</a>' + bonjour +
+    '<a class="evite" href="#contenu">Aller au contenu</a>' +
     '<div class="apercu"><p>Aperçu préparé pour <b>' + e(nom) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p>' + KZ + '</div>' +
     '<header class="tete"><a class="masthead" href="#etude" data-page="etude"><span class="mh-nom">' + e(nom) + '</span><span class="mh-sous">' + e(metier) + (ville ? ' · ' + e(ville) : '') + '</span></a>' +
     '<nav class="nav" aria-label="Pages"><ol>' + nav + '</ol></nav><a class="bt plein bt-tete" href="#projet">Votre projet</a><button class="bt-menu" type="button" id="bt-menu" aria-expanded="false" aria-controls="sommaire">Sommaire</button></header>' +
@@ -782,26 +779,186 @@
     else { var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (x) { } ta.remove(); }
   });
 
-  /* ---------- le départ : le volet Bonjour, puis la première page ---------- */
+  /* ---------- l'ouverture (07/12, remplace le volet Bonjour) : le relevé ----------
+     Le chargement : sur la planche vide, le plan de l'accueil se trace au trait, mur après mur, au rythme du chargement
+     (le tracé est la barre de progression : il s'arrête si la page n'est pas prête), puis les noms des pièces, les cotes et
+     les notes au crayon. Le grand mot de l'accueil monte de sa ligne, le nom de l'étude se pose. Quand les polices et la
+     photo sont prêtes (1,3 s au moins, 2,5 s au plus), le plan rejoint sa place exacte dans l'accueil (ou le calque posé
+     sur la photo), le grand mot et le nom glissent à la leur et la page apparaît autour : rien ne saute.
+     Le html porte la classe « chargement » (et non « ouverture », déjà prise par les têtes de chapitre de ce site).
+     ?ouverture=x fige le chargement (0 à 1, pour les captures) ; window.OUVERTURE.debut marque le départ de la transition. */
+  function e3(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function e4(t) { return t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; }
+  function sortie(t) { return 1 - Math.pow(1 - t, 3); }
+  function polices(els) {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    return Promise.all(els.filter(Boolean).map(function (el) {
+      var c = getComputedStyle(el);
+      return document.fonts.load(c.fontStyle + ' ' + c.fontWeight + ' 40px ' + c.fontFamily, el.textContent || 'a').catch(function () {});
+    })).then(function () { return document.fonts.ready; });
+  }
+  function attendre(imgs, max, els) {
+    var l = [polices(els || [])];
+    imgs.forEach(function (im) {
+      try { im.loading = 'eager'; } catch (x) {}
+      l.push(im.decode ? im.decode().catch(function () {}) : new Promise(function (ok) { if (im.complete) ok(); else { im.onload = im.onerror = ok; } }));
+    });
+    return Promise.race([Promise.all(l), new Promise(function (ok) { setTimeout(ok, max); })]);
+  }
+  function ouvrir() {
+    var T_MIN = 1400, T_MAX = 2500, T_TR = 1200;
+    var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? Math.min(1, parseFloat(m[1])) : null;
+    if (lenis) lenis.stop();
+    var une = $('.page.active .une'), geant = $('.geant', une), nomR = $('.nom-revue', une);
+    // la cible : le plan de l'accueil, ou en disposition b le calque posé sur la photo
+    var cible = $('.calque-pose', une) || $('.plan-une .plan', une), plan = cible.classList.contains('plan') ? cible : $('.plan', cible);
+    var imgs = $$('img', une);
+    var ouv = document.createElement('div');
+    ouv.className = 'ouv'; ouv.id = 'ouv'; ouv.setAttribute('aria-hidden', 'true');
+    ouv.innerHTML = '<div class="ouv-fond"></div><div class="ouv-txt"></div>';
+    document.body.appendChild(ouv);
+    var fond = $('.ouv-fond', ouv), txt = $('.ouv-txt', ouv);
+    var vol = cible.cloneNode(true); vol.removeAttribute('id'); vol.classList.remove('trace', 'trace-auto'); vol.classList.add('ouv-vol');
+    $$('[id]', vol).forEach(function (x) { x.removeAttribute('id'); });
+    ouv.insertBefore(vol, txt);
+    var vPlan = vol.classList.contains('plan') ? vol : $('.plan', vol); vPlan.classList.remove('trace', 'trace-auto');
+    var traits = $$('.tr', vPlan), ecrits = $$('.noms, .cotes text, .nord text, .alt, .nord .plein', vPlan), notes = $$('.notes', vPlan), leg = $('.calque-leg', vol);
+    var gV = null, nV = null, lignes = [], A = [], B = [], NA = null, NB = null, D = null, C = null, ratio = .75, posee = true;
+    var pretes = false, aff = 0, construit = false, dessus = false, cote = '', nomDessus = false;
+    function construire() {
+      if (construit) return; construit = true;
+      try { ajuster(); } catch (x) {}
+      gV = geant.cloneNode(true); gV.classList.remove('ajuste'); gV.classList.add('ouv-geant'); gV.removeAttribute('data-max');
+      gV.style.width = Math.ceil(geant.getBoundingClientRect().width + 2) + 'px'; gV.style.margin = '0';
+      lignes = $$('.ligne > span', gV);
+      var rg = geant.getBoundingClientRect();
+      if (nomR) {
+        nV = nomR.cloneNode(true); nV.classList.add('ouv-nomr'); nV.style.margin = '0';
+        var rn = nomR.getBoundingClientRect();
+        nomDessus = rn.top < rg.top;
+        var ecart = nomDessus ? rg.top - rn.bottom : rn.top - rg.bottom;
+        nV.style[nomDessus ? 'marginBottom' : 'marginTop'] = Math.max(8, Math.min(60, ecart)).toFixed(1) + 'px';
+        if (nomDessus) { txt.appendChild(nV); txt.appendChild(gV); } else { txt.appendChild(gV); txt.appendChild(nV); }
+      } else txt.appendChild(gV);
+      var rc = cible.getBoundingClientRect();
+      var tc = taille(cible); ratio = tc.h / Math.max(1, tc.w);
+      dessus = rg.top + rg.height / 2 < rc.top + rc.height / 2;
+      cote = innerWidth > 1000 && (rg.right <= rc.left + 30 || rg.left >= rc.right - 30) ? (rg.left < rc.left ? 'g' : 'd') : '';
+      placer();
+    }
+    // la composition : le plan et le grand mot, côte à côte sur ordinateur, l'un sous l'autre au téléphone
+    function placer() {
+      var vw = innerWidth, vh = innerHeight;
+      var tw = construit ? txt.offsetWidth : 0, th = construit ? txt.offsetHeight : 160;
+      var w;
+      if (cote) w = Math.min(vw * .4, vw - tw - 140, vh * .66 / ratio);
+      else w = Math.min(vw - 40, 560, (vh - th - 90) / ratio);
+      w = Math.max(160, Math.round(w)); var h = w * ratio;
+      if (cote) {
+        var gx = Math.round(Math.max(48, vw * .05)), x0 = Math.round((vw - (tw + gx + w)) / 2);
+        D = { x: cote === 'g' ? x0 + tw + gx : x0, y: Math.round((vh - h) / 2), w: w };
+        txt.style.left = (cote === 'g' ? x0 : x0 + w + gx) + 'px'; txt.style.top = Math.round((vh - th) / 2) + 'px';
+      } else {
+        var g = Math.round(Math.max(22, vh * .035)), y0 = Math.round((vh - (h + g + th)) / 2);
+        D = { x: Math.round((vw - w) / 2), y: dessus ? y0 + th + g : y0, w: w };
+        txt.style.left = Math.round(Math.max(16, (vw - tw) / 2)) + 'px'; txt.style.top = (dessus ? y0 : y0 + h + g) + 'px';
+      }
+      poser(D);
+    }
+    // taille de mise en page (un élément tourné garde sa largeur propre ; un SVG n'a pas d'offsetWidth)
+    function taille(el) { if (el.offsetWidth != null) return { w: el.offsetWidth, h: el.offsetHeight }; var r = el.getBoundingClientRect(); return { w: r.width, h: r.height }; }
+    function poser(b) { vol.style.left = b.x.toFixed(1) + 'px'; vol.style.top = b.y.toFixed(1) + 'px'; vol.style.width = b.w.toFixed(1) + 'px'; }
+    // une image du chargement (p de 0 à 1)
+    function charge(p) {
+      var c = pretes ? p : Math.min(p, .86);
+      aff = fige != null ? c : aff + (c - aff) * .12;
+      var n = traits.length;
+      traits.forEach(function (t, i) { var u = e3(borne((aff - .03 - i / Math.max(1, n) * .5) / .36, 0, 1)); t.style.strokeDashoffset = (1 - u).toFixed(4); });
+      var a = borne((aff - .55) / .25, 0, 1); ecrits.forEach(function (x) { x.style.opacity = a.toFixed(3); });
+      var an = borne((aff - .74) / .2, 0, 1); notes.forEach(function (x) { x.style.opacity = an.toFixed(3); });
+      if (leg) leg.style.opacity = an.toFixed(3);
+      if (vol !== vPlan) { var ap = sortie(borne(p / .25, 0, 1)); vol.style.opacity = ap.toFixed(3); }
+      if (!construit) return;
+      txt.style.opacity = 1;
+      lignes.forEach(function (sp, i) { var u = sortie(borne((p - .22 - i * .1) / .5, 0, 1)); sp.style.transform = 'translate3d(0,' + (140 * (1 - u)).toFixed(2) + '%,0)'; });
+      if (nV) { var un = sortie(borne((p - .5) / .4, 0, 1)); nV.style.opacity = un.toFixed(3); nV.style.transform = 'translate3d(0,' + (12 * (1 - un)).toFixed(1) + 'px,0)'; }
+    }
+    var garder = [];
+    function net(el) { if (el) { el.classList.add('ouv-net'); garder.push(el); } }
+    function revelerAutour() {
+      net(geant); net(cible); if (plan !== cible) net(plan);
+      plan.classList.add('trace');
+      cible.style.visibility = 'hidden'; if (nomR) nomR.style.visibility = 'hidden';
+      tracerUne(); // la page apparaît : la photo se découvre, le reste arrive avec ses propres délais
+    }
+    function mesurerTransition() {
+      lignes.forEach(function (sp) { sp.style.transform = 'none'; });
+      traits.forEach(function (t) { t.style.strokeDashoffset = '0'; }); ecrits.concat(notes).forEach(function (x) { x.style.opacity = 1; }); if (leg) leg.style.opacity = 1;
+      if (nV) { nV.style.opacity = 1; nV.style.transform = 'none'; NA = nV.getBoundingClientRect(); NB = nomR.getBoundingClientRect(); }
+      vol.style.opacity = 1;
+      A = $$('.ligne', gV).map(function (b) { return b.getBoundingClientRect(); });
+      B = $$('.ligne', geant).map(function (b) { return b.getBoundingClientRect(); });
+      var r = cible.getBoundingClientRect(), tc = taille(cible), w = tc.w, h = tc.h;
+      C = { x: r.left + r.width / 2 - w / 2, y: r.top + r.height / 2 - h / 2, w: w };
+      D.h = taille(vol).h;
+      posee = r.width > 0 && r.top < innerHeight - 90;
+    }
+    function transition(k) {
+      var lg = $$('.ligne', gV);
+      lg.forEach(function (b, i) {
+        var u = e4(borne((k - .04 - i * .05) / .8, 0, 1));
+        b.style.transform = 'translate3d(' + ((B[i].left - A[i].left) * u).toFixed(2) + 'px,' + ((B[i].top - A[i].top) * u).toFixed(2) + 'px,0)';
+      });
+      if (nV) { var un = e4(borne((k - .08) / .8, 0, 1)); nV.style.transform = 'translate3d(' + ((NB.left - NA.left) * un).toFixed(2) + 'px,' + ((NB.top - NA.top) * un).toFixed(2) + 'px,0)'; }
+      var u = e4(borne(k / .9, 0, 1));
+      if (posee) poser({ x: D.x + (C.x - D.x) * u, y: D.y + (C.y - D.y) * u, w: D.w + (C.w - D.w) * u });
+      else vol.style.transform = (vol === vPlan ? '' : 'rotate(-2.2deg) ') + 'translate3d(0,' + ((innerHeight - D.y + 40) * u).toFixed(1) + 'px,0)';
+      fond.style.opacity = (1 - e3(borne((k - .22) / .6, 0, 1))).toFixed(3);
+    }
+    function finir() {
+      cible.style.visibility = ''; if (nomR) nomR.style.visibility = '';
+      H.classList.remove('chargement'); ouv.parentNode.removeChild(ouv);
+      // le grand mot reste posé (sans rejouer sa montée) jusqu'au premier changement de page
+      var pg = une.closest('.page');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { garder.forEach(function (el) { if (el !== geant) el.classList.remove('ouv-net'); }); }); });
+      if (window.MutationObserver && pg) { var mo = new MutationObserver(function () { if (!pg.classList.contains('active')) { geant.classList.remove('ouv-net'); mo.disconnect(); } }); mo.observe(pg, { attributes: true, attributeFilter: ['class'] }); }
+      if (lenis) lenis.start();
+      mesurer();
+      if (cibleDepart) allerA(cibleDepart);
+    }
+    var ELS = [geant, nomR];
+    polices(ELS).then(construire);
+    setTimeout(construire, 900);
+    placer(); charge(0);
+    attendre(imgs, T_MAX, ELS).then(function () { pretes = true; });
+    if (fige != null) {
+      attendre(imgs, T_MAX, ELS).then(function () { setTimeout(function () { construire(); placer(); pretes = true; charge(fige); }, 150); });
+      return;
+    }
+    var t0 = performance.now(), tOuv = null;
+    (function image(now) {
+      var t = now - t0;
+      if (tOuv == null) {
+        charge(borne(t / T_MIN, 0, 1));
+        if ((pretes && t >= T_MIN && construit && aff > .97) || t >= T_MAX) {
+          construire(); revelerAutour(); mesurerTransition(); tOuv = now; window.OUVERTURE = { debut: tOuv };
+        }
+        requestAnimationFrame(image); return;
+      }
+      var k = borne((now - tOuv) / T_TR, 0, 1);
+      transition(k);
+      if (k < 1) requestAnimationFrame(image); else finir();
+    })(t0);
+    window.addEventListener('resize', function () { if (H.classList.contains('chargement') && tOuv == null) placer(); });
+  }
+
   montrer(pageDe(location.hash).page);
   var cibleDepart = pageDe(location.hash).cible;
   function tracerUne() { $$('.page.active .trace-auto').forEach(function (s) { s.classList.add('trace'); }); $$('.page.active .vu-auto').forEach(function (s) { s.classList.add('vu'); }); }
-  var bj = $('#bonjour');
-  if (H.classList.contains('bonjour-actif')) {
-    if (lenis) lenis.stop();
-    requestAnimationFrame(function () { requestAnimationFrame(function () { bj.classList.add('joue'); }); });
-    var fini = false;
-    var finir = function () {
-      if (fini) return; fini = true;
-      bj.classList.add('leve');
-      setTimeout(tracerUne, 250);
-      setTimeout(function () { H.classList.remove('bonjour-actif'); bj.remove(); if (lenis) lenis.start(); if (cibleDepart) allerA(cibleDepart); }, 900);
-    };
-    setTimeout(finir, 2900);
-    bj.addEventListener('click', finir);
-    document.addEventListener('keydown', function k() { finir(); document.removeEventListener('keydown', k); });
-  } else {
-    bj.remove();
+  if (H.classList.contains('bonjour-actif') || H.classList.contains('ouverture')) { H.classList.remove('bonjour-actif', 'ouverture'); H.classList.add('chargement'); } // pages générées avant le 07/12
+  if (H.classList.contains('chargement') && !calme && pageActive === 'etude' && !cibleDepart && $('.page.active .une .geant') && $('.page.active .une .plan')) ouvrir();
+  else {
+    H.classList.remove('chargement');
     tracerUne();
     if (cibleDepart) setTimeout(function () { allerA(cibleDepart); }, 80);
   }

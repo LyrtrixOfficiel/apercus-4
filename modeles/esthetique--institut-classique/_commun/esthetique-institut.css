@@ -504,30 +504,24 @@ a:hover .fl { transform: translateX(5px); }
 .inter.entre .inter-t { opacity: 1; transform: none; transition-delay: .38s; }
 .inter.sort .inter-p, .inter.sort .inter-t { opacity: 0; transform: translateY(-20px); transition-duration: .4s; }
 
-/* ---------------- le volet Bonjour : la couverture qui s'ouvre ---------------- */
-.bonjour { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
-html.bonjour-actif .bonjour { pointer-events: auto; }
-.bj-v { position: absolute; top: 0; bottom: 0; width: 50.2%; background: var(--papier); transition: transform 1.15s var(--ease2); }
-.bj-g { left: 0; box-shadow: inset -1px 0 0 color-mix(in srgb, var(--laiton) 40%, transparent); }
-.bj-d { right: 0; }
-.bonjour.ouvre .bj-g { transform: translate3d(-101%, 0, 0); }
-.bonjour.ouvre .bj-d { transform: translate3d(101%, 0, 0); }
-.bj-cadre { position: absolute; inset: clamp(14px, 2.4vw, 30px); transition: opacity .4s; }
-.bj-cadre i { position: absolute; background: var(--laiton); transition: transform .62s var(--ease2); }
-.bj-cadre i:nth-child(1) { left: 0; right: 0; top: 0; height: 1px; transform: scaleX(0); transform-origin: 0 50%; }
-.bj-cadre i:nth-child(2) { top: 0; bottom: 0; right: 0; width: 1px; transform: scaleY(0); transform-origin: 50% 0; transition-delay: .3s; }
-.bj-cadre i:nth-child(3) { left: 0; right: 0; bottom: 0; height: 1px; transform: scaleX(0); transform-origin: 100% 50%; transition-delay: .6s; }
-.bj-cadre i:nth-child(4) { top: 0; bottom: 0; left: 0; width: 1px; transform: scaleY(0); transform-origin: 50% 100%; transition-delay: .9s; }
-.bonjour.go .bj-cadre i { transform: none; }
-.bj-txt { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 30px; transition: opacity .35s; }
-.bj-txt > * { opacity: 0; transform: translateY(16px); transition: opacity .8s, transform 1s var(--ease); }
-.bj-mono { --ms: 80px; margin-bottom: 26px; transition-delay: 0s; }
-.bj-b { font-family: var(--fi); font-style: italic; font-size: clamp(24px, 2.4vw, 36px); color: var(--encre2); margin: 0 0 6px; transition-delay: .28s !important; }
-.bj-nom { font-size: clamp(46px, 6.4vw, 120px); margin: 0 0 18px; transition-delay: .5s !important; }
-.bj-m { margin: 0; transition-delay: .72s !important; }
-.bonjour.texte .bj-txt > * { opacity: 1; transform: none; }
-.bonjour.part .bj-txt, .bonjour.part .bj-cadre { opacity: 0; }
-html.bonjour-actif body { overflow: hidden; }
+/* ---------------- l'ouverture (07/12, remplace le volet Bonjour) : le nom de la maison se compose, le filet de laiton
+   sert de chargement, puis les mots vont se poser dans le titre de l'accueil et le filet devient le petit trait du surtitre ---------------- */
+.ouv { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
+html.ouverture .ouv { pointer-events: auto; }
+.ouv-fond { position: absolute; inset: 0; background: var(--fond); }
+.ouv.prof .ouv-fond { background: var(--profond); }
+.ouv-nom { position: absolute; left: 0; top: 0; margin: 0; color: var(--encre); white-space: nowrap; }
+.ouv.prof .ouv-nom { color: var(--sur); }
+.ouv-nom .ln { display: block; text-align: center; }
+.ouv-nom .m { display: inline-block; overflow: hidden; vertical-align: top; white-space: nowrap; padding: 0 .07em .1em 0; margin: 0 -.07em -.1em 0; }
+.ouv-nom .m > span { display: inline-block; will-change: transform; }
+.ouv-fil { position: absolute; left: 0; top: 0; width: 1px; height: 1px; background: var(--laiton); transform-origin: 0 50%; }
+.ouv-nom .lt { display: inline-block; }
+.ouv-ph { position: absolute; left: 0; top: 0; overflow: hidden; background: var(--voile); }
+.ouv.prof .ouv-ph { background: var(--profond2); }
+.ouv-ph img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
+html.ouverture body { overflow: hidden; }
+html.ouverture .heros .nom { visibility: hidden; }
 
 /* ---------------- tablette et téléphone ---------------- */
 @media (max-width: 1240px) {

@@ -725,7 +725,7 @@ function chutesTick(dt) {
 }
 
 /* ---------- la boucle ---------- */
-let horloge = 0, dernier = performance.now(), lumiere = M.bonjour ? 0 : 1, debutLumiere = -1, premier = true;
+let horloge = 0, dernier = performance.now(), lumiere = M.ouverture ? 0 : 1, debutLumiere = -1, premier = true;
 const mesures = [];
 function rendre() {
   requestAnimationFrame(rendre);
@@ -735,15 +735,24 @@ function rendre() {
   const calme = M.calme;
   // la lumière se lève (ouverture)
   if (debutLumiere < 0) debutLumiere = horloge;
-  lumiere = M.bjT0 ? lisse(0.95, 2.75, (now - M.bjT0) / 1000) : 1; // suit l'horloge de l'ouverture, pas la première image
+  // tant que l'ouverture charge, la pierre reste dans le noir ; puis la lumière se lève (sur son horloge, pas sur la première image)
+  const tOuv = M.ouverture ? 0 : (M.lumT0 ? (now - M.lumT0) / 1000 : 9);
+  lumiere = (CLAIR ? 0.3 : 0) + (CLAIR ? 0.7 : 1) * lisse(0.05, 1.6, tOuv);
   renderer.toneMappingExposure = 0.0001 + P.expo * lumiere;
   // la caméra suit la prise voulue, amortie
   const w = voulue();
-  if (!cam.init) { cam.c.copy(w.c); cam.v.copy(w.v); cam.f = w.f; cam.dx = w.dx; cam.dy = w.dy; cam.init = true; if (M.bonjour) cam.c.add(tmp.set(-1.2, 0.9, 1.6)); }
+  if (!cam.init) { cam.c.copy(w.c); cam.v.copy(w.v); cam.f = w.f; cam.dx = w.dx; cam.dy = w.dy; cam.init = true; }
   const k = calme ? 9 : 3.2;
-  cam.c.x = amortir(cam.c.x, w.c.x, k, dt); cam.c.y = amortir(cam.c.y, w.c.y, k, dt); cam.c.z = amortir(cam.c.z, w.c.z, k, dt);
-  cam.v.x = amortir(cam.v.x, w.v.x, k * 1.1, dt); cam.v.y = amortir(cam.v.y, w.v.y, k * 1.1, dt); cam.v.z = amortir(cam.v.z, w.v.z, k * 1.1, dt);
-  cam.f = amortir(cam.f, w.f, k, dt); cam.dx = amortir(cam.dx, w.dx, k, dt); cam.dy = amortir(cam.dy, w.dy, k, dt);
+  // l'ouverture : la caméra attend en retrait, puis glisse jusqu'à la prise de l'accueil (lente au départ, posée à l'arrivée)
+  const gOuv = sat(tOuv / 1.9);
+  if (gOuv < 1) {
+    const u = 1 - (gOuv < 0.5 ? 4 * gOuv * gOuv * gOuv : 1 - Math.pow(-2 * gOuv + 2, 3) / 2);
+    cam.c.copy(w.c).add(tmp.set(-1.2 * u, 0.9 * u, 1.6 * u)); cam.v.copy(w.v); cam.f = w.f; cam.dx = w.dx; cam.dy = w.dy;
+  } else {
+    cam.c.x = amortir(cam.c.x, w.c.x, k, dt); cam.c.y = amortir(cam.c.y, w.c.y, k, dt); cam.c.z = amortir(cam.c.z, w.c.z, k, dt);
+    cam.v.x = amortir(cam.v.x, w.v.x, k * 1.1, dt); cam.v.y = amortir(cam.v.y, w.v.y, k * 1.1, dt); cam.v.z = amortir(cam.v.z, w.v.z, k * 1.1, dt);
+    cam.f = amortir(cam.f, w.f, k, dt); cam.dx = amortir(cam.dx, w.dx, k, dt); cam.dy = amortir(cam.dy, w.dy, k, dt);
+  }
   // un souffle très lent de la caméra (jamais lié à la souris)
   const souffle = calme ? 0 : 1;
   camera.position.set(cam.c.x + Math.sin(horloge * 0.13) * 0.05 * souffle, cam.c.y + Math.sin(horloge * 0.17) * 0.03 * souffle, cam.c.z);
