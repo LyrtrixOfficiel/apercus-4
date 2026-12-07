@@ -1,7 +1,6 @@
 /* Famille « Pizzerias », DA « La trattoria » (pizzerias--trattoria, 04/12/2026). Sobre et classique.
    Papier crème, une encre profonde par palette, une didone italienne, une écriture discrète, des filets fins.
    Ne lit jamais prefers-reduced-motion : html.calme (?calme=1) coupe le mouvement, html.fixe (?fixe=1) montre tout. */
-@property --r{syntax:'<length>';inherits:false;initial-value:0px}
 @property --trou{syntax:'<length>';inherits:false;initial-value:0px}
 @font-face{font-family:'Bodoni T';src:url(polices/bodoni-moda.woff2) format('woff2');font-weight:400 900;font-display:swap}
 @font-face{font-family:'Bodoni T';font-style:italic;src:url(polices/bodoni-moda-italique.woff2) format('woff2');font-weight:400 900;font-display:swap}
@@ -151,12 +150,6 @@ h1,h2,h3{font-family:var(--titre);font-weight:var(--tw);line-height:1;letter-spa
 .sur span{transition:opacity .8s .25s}
 .js .page .mn:not(.vu)>.mn-e{clip-path:inset(-30% 100% -30% -5%)}
 .mn-e{display:inline-block;clip-path:inset(-30% -8% -30% -5%);transition:clip-path 1.3s .35s cubic-bezier(.45,.1,.3,1)}
-/* le volet Bonjour en cours : l'accueil attend qu'il s'ouvre */
-.bonjour-actif .heros .nom .m>span{transition-delay:calc(2.45s + var(--i,0)*90ms)}
-.bonjour-actif .heros .monte,.bonjour-actif .heros .etat{transition-delay:2.75s}
-.bonjour-actif .heros .ph .ph-c,.bonjour-actif .heros .ph .ph-i{transition-delay:2.3s}
-.bonjour-actif .heros .sur span,.bonjour-actif .heros .sur .filet{transition-delay:2.4s}
-.bonjour-actif .heros .mn-e{transition-delay:3.1s}
 
 /* ---------- l'accueil ---------- */
 .heros{position:relative}
@@ -181,7 +174,6 @@ h1,h2,h3{font-family:var(--titre);font-weight:var(--tw);line-height:1;letter-spa
 .h-b .nom{margin-bottom:12px}
 .double{display:block;height:5px;border-top:1px solid var(--encre);border-bottom:1px solid var(--encre);transform-origin:0 50%;transition:transform 1.4s .2s cubic-bezier(.2,.75,.15,1)}
 .js .page .double:not(.vu){transform:scaleX(0)}
-.bonjour-actif .double{transition-delay:2.5s}
 .h-bas{display:grid;gap:40px;margin-top:30px}
 .h-trois{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-bottom:30px}
 .h-trois .ph{aspect-ratio:3/4}
@@ -196,9 +188,10 @@ h1,h2,h3{font-family:var(--titre);font-weight:var(--tw);line-height:1;letter-spa
 /* c : la terrasse en grand, un carton posé dessus */
 .h-c{min-height:calc(100svh - 104px);display:flex;align-items:flex-end;padding:30px clamp(18px,5vw,92px) clamp(30px,6vh,70px)}
 .h-c>.ph{position:absolute;inset:0}
+/* c : la photo dépasse parfois le bas de l'écran ; l'étiquette se met en haut à droite pour rester entière */
+@media (min-width:641px){.h-c>.ph .illus{top:12px;bottom:auto}}
 .h-c>.ph .ph-c::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(20,14,8,.35))}
 .h-carton{position:relative;z-index:2;width:min(100%,640px);background:var(--papier);padding:10px;box-shadow:0 30px 60px -30px rgba(20,14,8,.5);animation:pose 1.2s .3s cubic-bezier(.2,.75,.15,1) backwards}
-.bonjour-actif .h-carton{animation-delay:2.5s}
 @keyframes pose{from{opacity:0;transform:translateY(40px)}}
 .h-cadre{border:1px solid var(--encre);outline:1px solid var(--encre);outline-offset:-6px;padding:clamp(24px,3.4vw,44px)}
 .h-c .h-mot{font-size:17.5px}
@@ -506,21 +499,57 @@ h1,h2,h3{font-family:var(--titre);font-weight:var(--tw);line-height:1;letter-spa
 .kzp small{font:400 12px/1.3 var(--texte);letter-spacing:.02em;text-transform:none;opacity:.7}
 .pd-fin{font:italic var(--iw) 19px/1.3 var(--ital)}
 
-/* ---------- le volet Bonjour : le pâton s'ouvre sur le site ---------- */
-.bonjour{position:fixed;inset:0;z-index:100;display:grid;place-items:center;--r:0px;-webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));mask:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px))}
-.bj-trou{position:absolute;inset:0;background:var(--papier)}
-.bj-txt{position:relative;display:grid;justify-items:center;text-align:center;padding:20px;transition:opacity .5s,transform .9s cubic-bezier(.6,0,.4,1)}
-.bj-rond{position:absolute;left:50%;top:50%;width:min(92vmin,560px);aspect-ratio:1;margin:calc(min(92vmin,560px) / -2) 0 0 calc(min(92vmin,560px) / -2);border-radius:50%;background:var(--papier2);box-shadow:inset 0 0 0 1px var(--filet);animation:paton 1.3s cubic-bezier(.2,.75,.15,1) backwards}
-@keyframes paton{from{transform:scale(.06) scaleX(.8);border-radius:50%}}
-.bj-b{position:relative;font-family:var(--main);font-size:calc(34px * var(--mk));color:var(--acc);clip-path:inset(-30% 100% -30% -5%);animation:ecrit 1s .45s cubic-bezier(.45,.1,.3,1) forwards;transform:rotate(-3deg)}
-@keyframes ecrit{to{clip-path:inset(-30% -8% -30% -5%)}}
-.bj-nom{position:relative;font:var(--tw) clamp(44px,min(8vw,12vh),110px)/1 var(--titre);letter-spacing:-.02em;margin:18px 0 16px;max-width:min(90vw,1000px)}
-.bj-nom span{display:inline-block;white-space:nowrap;animation:bjMot 1s calc(1.05s + var(--i)*110ms) cubic-bezier(.2,.75,.15,1) backwards}
-@keyframes bjMot{from{opacity:0;transform:translateY(36px)}}
-.bj-m{position:relative;font:500 13px/1.3 var(--texte);letter-spacing:var(--capsl);text-transform:uppercase;color:var(--doux);animation:bjMot .9s 1.6s backwards}
-.bonjour.ouvre{--r:150vmax;transition:--r 1.15s cubic-bezier(.65,0,.25,1)}
-.bonjour.ouvre .bj-txt{opacity:0;transform:scale(1.06)}
-.bj-joue body{overflow:hidden}
+/* ---------------- Ouverture : le nom se compose sur la carte, puis il prend sa place et la pâte s'étire ----------------
+   html.ouverture : la feuille de papier du chargement (l'accueil est dessous, caché) ; html.ouvre : le nom, le filet et la
+   signature glissent à leur place, la feuille s'efface, les photos s'étirent depuis un petit pâton rond. */
+html.ouverture body { overflow: hidden; }
+.ouv { position: fixed; inset: 0; z-index: 100; background: var(--papier); cursor: pointer; }
+html.ouvre .ouv { background: transparent; pointer-events: none; transition: background-color .3s ease; }
+.ouv-nom, .ouv-sur, .ouv-sig { position: fixed; left: 0; top: 0; margin: 0; pointer-events: none; }
+.ouv-nom { transform-origin: 0 0; white-space: nowrap; width: max-content; }
+.ouv-nom .m > span { transition: none !important; transform: translateY(108%); }
+.ouv-sur { white-space: nowrap; width: max-content; }
+.ouv-sur .filet { transform: scaleX(0); transition: none !important; }
+.ouv-sur span { opacity: 0; transition: none !important; }
+.ouv-sig { width: max-content; margin: 0; transform-origin: 0 0; }
+.ouv-sig .mn-e { transition: none !important; clip-path: inset(-30% 100% -30% -5%); }
+.ouv-regle { position: fixed; left: 0; top: 0; height: 5px; border-top: 1px solid var(--encre); border-bottom: 1px solid var(--encre); transform-origin: 0 50%; transform: scaleX(0); }
+/* l'en-tête et le bandeau d'aperçu attendent, puis descendent */
+html.ouverture .apercu, html.ouverture .tete { opacity: 0; }
+html.ouverture .tete { transform: translateY(-100%); }
+html.ouvre .apercu, html.ouvre .tete { transition: opacity .6s ease .5s, transform .9s cubic-bezier(.2, .75, .15, 1) .5s; }
+/* ce que les copies remplacent : à sa place finale, invisible jusqu'à la fin */
+html.ouverture .heros .nom, html.ouvre .heros .nom, html.ouverture .heros .sur, html.ouvre .heros .sur,
+html.ouverture .heros .h-signe, html.ouvre .heros .h-signe, html.ouverture .heros .double, html.ouvre .heros .double { visibility: hidden; }
+html.ouverture .heros .nom .m > span, html.ouvre .heros .nom .m > span, html.ouverture .heros .sur .filet, html.ouvre .heros .sur .filet,
+html.ouverture .heros .double, html.ouvre .heros .double { transform: none !important; transition: none !important; }
+html.ouverture .heros .sur span, html.ouvre .heros .sur span { opacity: 1 !important; transition: none !important; }
+html.ouverture .heros .h-signe .mn-e, html.ouvre .heros .h-signe .mn-e { clip-path: inset(-30% -8% -30% -5%) !important; transition: none !important; }
+/* le reste de l'accueil attend sous la feuille, puis arrive */
+html.ouverture .heros .monte, html.ouverture .heros .etat, html.ouverture .heros .cta { opacity: 0 !important; transform: translateY(22px) !important; transition: none !important; }
+html.ouvre .heros .monte, html.ouvre .heros .etat { transition-delay: .55s; }
+html.ouvre .heros .cta { transition: opacity .9s .7s, transform 1s .7s cubic-bezier(.2, .75, .15, 1); }
+html.ouverture .heros .mn-e { clip-path: inset(-30% 100% -30% -5%) !important; transition: none !important; }
+html.ouvre .heros .mn-e { transition-delay: .9s; }
+html.ouverture .heros .h-carton { animation: none !important; opacity: 0; }
+/* les photos : un petit pâton rond qui s'étire jusqu'à son cadre */
+html.ouverture .heros .ph .ph-c { clip-path: inset(47% 48% round 50%) !important; transition: none !important; }
+html.ouverture .heros .ph .ph-i { transform: scale(1.3) !important; transition: none !important; }
+html.ouvre .heros .ph .ph-c, html.ouvre .heros .ph .ph-i { transition-delay: .08s; }
+html.ouvre .heros .h-trois .ph:nth-child(2) .ph-c, html.ouvre .heros .h-trois .ph:nth-child(2) .ph-i { transition-delay: .2s; }
+html.ouvre .heros .h-trois .ph:nth-child(3) .ph-c, html.ouvre .heros .h-trois .ph:nth-child(3) .ph-i { transition-delay: .32s; }
+.ouv-piste { transform: none; opacity: 0; }
+/* c : la feuille (avec les deux filets du carton) se resserre jusqu'au carton, la terrasse se découvre autour */
+.ouv-cadre, .ouv-feuille { box-shadow: inset 0 0 0 10px var(--papier), inset 0 0 0 11px var(--encre), inset 0 0 0 16px var(--papier), inset 0 0 0 17px var(--encre); }
+.ouv-feuille { position: absolute; z-index: 1; display: block; background: var(--papier); pointer-events: none;
+  box-shadow: inset 0 0 0 10px var(--papier), inset 0 0 0 11px var(--encre), inset 0 0 0 16px var(--papier), inset 0 0 0 17px var(--encre), 0 30px 60px -30px rgba(20, 14, 8, var(--om, 0)); }
+html.ouvre .ouv.ouv-cadre { transition: none; box-shadow: none; }
+html.ouvre .heros .h-carton { animation: none !important; background: transparent; box-shadow: none; }
+html.ouvre .heros .h-cadre { border-color: transparent; outline-color: transparent; }
+html.ouv-c.ouvre .heros > .ph .ph-c { clip-path: inset(0 round 0) !important; transition: none !important; }
+html.ouv-c.ouvre .heros > .ph .ph-i { transition-delay: 0s; }
+html.ouverture .heros .illus, html.ouvre .heros .illus { opacity: 0; }
+.heros .illus { transition: opacity .5s; }
 
 /* ---------- le pâton des changements de page ---------- */
 .paton{position:fixed;inset:0;z-index:90;pointer-events:none;visibility:hidden;--trou:0px;-webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--trou),#000 calc(var(--trou) + 1px));mask:radial-gradient(circle at 50% 50%,transparent var(--trou),#000 calc(var(--trou) + 1px))}
@@ -568,4 +597,3 @@ h1,h2,h3{font-family:var(--titre);font-weight:var(--tw);line-height:1;letter-spa
   .tete.a-cmd .bt-cmd .nb{font-size:12px}
   .tete-d{gap:8px}
 }
-@media (max-width:640px){.bj-m{max-width:78vw;letter-spacing:.12em}.bj-nom{font-size:clamp(40px,11vw,60px)}}

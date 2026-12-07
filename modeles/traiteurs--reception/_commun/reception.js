@@ -321,17 +321,11 @@
   var contenu = [pageAccueil(), pageReceptions(), pageCarte(), pageSoiree(), pageMaison(), pageDevis()];
   var autres = ['vos menus de mariage', 'vos plateaux repas', 'vos menus de fêtes', 'vos salles partenaires', 'la galerie de vos réceptions', 'vos avis clients'];
   var credits = F.credits || [];
-  var bonjour = (prenom ? 'Bonjour ' + prenom + ',' : 'Bonjour,');
   var abs = function (u) { try { return new URL(u, location.href).href; } catch (x) { return u; } };
   var LIN = abs(D + 'photos/lin-02.webp');
   var reflet = photo('h1') || photo('g1') || { s: '' };
 
   document.body.innerHTML =
-    '<div id="bonjour" class="bonjour" aria-hidden="true" style="--reflet:url(' + abs(reflet.s) + ')"><div class="bj-in">' +
-      '<p class="bj-salut">' + e(bonjour) + '</p>' +
-      '<div class="bj-table"><div class="bj-lueur"></div><div class="bj-assiette"><span class="porcelaine">' + (photo('bj') ? '<img src="' + photo('bj').s + '" alt="">' : '') + '</span></div>' + cloche() + '</div>' +
-      '<p class="bj-nom">' + e(nom) + '</p><p class="bj-met">' + e(metier) + (ville ? ' à ' + e(ville) : '') + '</p>' +
-      '<button class="bj-passer" type="button">Passer</button></div></div>' +
     '<p class="apercu">' + SCEAU + '<span>Aperçu préparé pour <b>' + e(nom) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</span></p>' +
     '<header class="tete" id="tete"><a class="marque" href="#accueil"><span class="marque-n">' + e(nom) + '</span><span class="marque-m">' + e(metier) + (ville ? ', ' + e(ville) : '') + '</span></a>' +
       '<nav class="nav" aria-label="Pages">' + nav + '</nav>' +
@@ -518,29 +512,150 @@
   });
   majDevis();
 
-  /* ================= l'ouverture : la cloche se soulève ================= */
-  var bj = $('#bonjour');
+  /* ---------------- Ouverture : la cloche se soulève, l'assiette se pose à sa place dans l'accueil ----------------
+     html.ouverture (posée par la page) : sur le fond du site, la première assiette de l'accueil (sa vraie photo, sa
+     porcelaine au filet d'or) attend sous une cloche d'argent, vue de côté sur la table ; une lueur dorée monte et un filet
+     d'or se trace pendant le chargement. Puis la cloche se soulève et s'en va (le geste de « Soulevez les cloches »),
+     l'assiette se redresse et se pose exactement à sa place ; le texte de l'accueil monte, les autres photos sont servies,
+     l'en-tête arrive. Il attend les polices et la photo de l'assiette (0,8 s au moins, 2,5 s au plus).
+     OUVERTURE.fige(ms) arrête l'horloge et dessine cet instant (captures image par image, ?image=ms).
+     Au téléphone, si la place de l'assiette est sous l'écran, elle se pose en bas de l'écran, sur la table de l'accueil,
+     et n'y descend qu'au défilement (épingle). Rien ne part vers le bas de l'écran. */
+  // Épingle (ouverture au téléphone) : si la place d'un élément de l'accueil est sous l'écran, il se pose en bas de l'écran,
+  // dans son cadre (un peu réduit s'il n'y tient pas entier), et ne rejoint sa place, à sa taille, qu'au fil du défilement
+  // (animation liée au défilement, sans saccade ; à défaut, au fil des évènements de défilement). Rendu si la largeur change.
+  function epingle(el, cadre) {
+    var dy = 0, k = 1, D = 1, lache = false, larg = innerWidth;
+    var defil = window.CSS && CSS.supports && CSS.supports('animation-timeline', 'scroll()');
+    function poser(y, s) {
+      el.style.translate = y ? '0 ' + y.toFixed(1) + 'px' : '';
+      el.style.scale = s < 1 ? s.toFixed(4) : '';
+      el.style.transformOrigin = s < 1 ? '50% 0' : '';
+    }
+    function suivre() { var f = Math.min(1, (window.scrollY || 0) / D); poser(dy * (1 - f), k + (1 - k) * f); }
+    function taille() {
+      if (Math.abs(innerWidth - larg) < 3) return;
+      dy = 0; k = 1; el.classList.remove('epingle'); poser(0, 1);
+      removeEventListener('scroll', suivre); removeEventListener('resize', taille);
+    }
+    return {
+      caler: function () {
+        if (!el || lache) return;
+        var vh = innerHeight, m = Math.max(14, vh * .025), r = el.getBoundingClientRect(), h = r.height / k, nat = r.top - dy;
+        var haut = cadre ? cadre.getBoundingClientRect().top + 10 : 0, y = 0, s = 1;
+        if (nat + h > vh - m) {
+          s = Math.max(.5, Math.min(1, (vh - m - haut) / h));
+          y = Math.min(0, Math.max(haut, vh - m - h * s) - nat);
+          if (!y) s = 1;
+        }
+        // la distance de défilement sur laquelle il rejoint sa place : jusqu'à ce que sa place soit entière à l'écran
+        D = Math.max(1, -y, nat + h - (vh - m));
+        if (Math.abs(y - dy) < .5 && Math.abs(s - k) < .002) return;
+        dy = y; k = s; poser(dy, k);
+      },
+      lacher: function () {
+        if (!el || lache) return; lache = true;
+        if (!dy) return;
+        if (defil) {
+          el.style.setProperty('--epi-dy', dy.toFixed(1) + 'px'); el.style.setProperty('--epi-s', k.toFixed(4));
+          el.style.setProperty('--epi-d', D.toFixed(1) + 'px'); el.classList.add('epingle');
+        } else addEventListener('scroll', suivre, { passive: true });
+        addEventListener('resize', taille);
+      }
+    };
+  }
   var depart = (location.hash || '').slice(1);
   if (!$('#p-' + depart)) depart = 'accueil';
-  function lancer() {
-    if (depart !== 'accueil') montrer(depart); else { montrer('accueil'); }
-  }
-  if (H.classList.contains('bonjour-actif')) {
+  if (depart !== 'accueil') H.classList.remove('ouverture');
+  montrer(depart);
+  window.OUVERTURE = (function () {
+    if (!H.classList.contains('ouverture')) return null;
+    var hero = $('#p-accueil .hero'), cible = hero && $('.hero-table .assiette:not(.petite)', hero), cPh = cible && $('.ph', cible), cImg = cible && $('img', cible);
+    if (!cImg) { H.classList.remove('ouverture'); return null; }
+    cible.classList.add('ouv-cible');
+    var epi = epingle(cible.closest('.hero-assiettes') || cible, $('.hero-table', hero));
+    var TL = 1300, TT = 1100, MAX = 2500;
+    var ov = document.createElement('div'); ov.className = 'ouv'; ov.setAttribute('aria-hidden', 'true');
+    ov.innerHTML = '<div class="ouv-lueur"></div><div class="ouv-assiette"><span class="porcelaine"><img src="' + cImg.getAttribute('src') + '" alt=""></span></div>' +
+      '<div class="ouv-table">' + cloche() + '</div><i class="ouv-filet"></i>';
+    document.body.appendChild(ov);
+    var ecl = $$('.cl-eclat', ov), plat = $('.ouv-assiette', ov), table = $('.ouv-table', ov), cl = $('.cloche', ov), lueur = $('.ouv-lueur', ov), filet = $('.ouv-filet', ov);
+    var pret = false, fin = false, ouvert = false, fige = false, t = 0, dernier = null, debut = performance.now();
+    var dans = function (a, b, x) { return Math.min(1, Math.max(0, (x - a) / (b - a))); };
+    var doux = function (x) { return 1 - Math.pow(1 - x, 3); };
+    var ease = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    var lerp = function (a, b, x) { return a + (b - a) * x; };
+    cImg.loading = 'eager';
+    var attentes = [document.fonts && document.fonts.ready ? document.fonts.ready : null, cImg.decode ? cImg.decode().catch(function () {}) : null];
+    Promise.all(attentes).then(function () { pret = true; });
+    function dessine(t) {
+      epi.caler();
+      var vw = innerWidth, vh = innerHeight;
+      // la table du chargement : la même géométrie que les stations « Soulevez les cloches » (assiette couchée, cloche posée)
+      var Wt = Math.min(vw * .78, vh * .62, 430), Ht = Wt * .625, tl = (vw - Wt) / 2, tb = vh * .5 + Ht * .42;
+      var a = .3 + .7 * doux(dans(0, 380, t));
+      table.style.width = Wt.toFixed(1) + 'px'; table.style.height = Ht.toFixed(1) + 'px';
+      // la cloche : posée, un petit frémissement à la fin du chargement, puis elle se soulève et s'en va
+      var lv = dans(TL - 140, TL + TT * .62, t), fr = Math.sin(dans(TL * .78, TL, t) * Math.PI);
+      var cx = 24 * doux(lv) * (lv > 0 ? 1 : 0), cyv = -3 * fr - 150 * Math.pow(lv, 1.6), rot = -1 * fr + 16 * Math.pow(lv, 1.4);
+      table.style.transform = 'translate(' + tl.toFixed(1) + 'px,' + (tb - Ht + 14 * (1 - a)).toFixed(1) + 'px)';
+      table.style.opacity = a.toFixed(3);
+      cl.style.transform = 'translate3d(' + cx.toFixed(2) + '%,' + cyv.toFixed(2) + '%,0) rotate(' + rot.toFixed(2) + 'deg)';
+      cl.style.opacity = (1 - dans(TL + TT * .25, TL + TT * .6, t)).toFixed(3);
+      // un reflet de lumière glisse sur l'argent pendant le chargement
+      var g = ease(dans(60, TL * .9, t));
+      ecl[0].style.left = lerp(4, 70, g).toFixed(2) + '%'; ecl[1].style.left = lerp(30, 88, g).toFixed(2) + '%';
+      // l'assiette : couchée sur la table, puis elle se redresse et se pose sur la sienne
+      var o = ease(dans(TL + TT * .1, TL + TT * .9, t)), R = cPh.getBoundingClientRect();
+      var s0 = Wt * .82, x0 = tl + Wt * .09, y0 = tb + Ht * .31 - s0 + 14 * (1 - a);
+      var L = lerp(x0, R.left, o), T = lerp(y0, R.top, o), S = lerp(s0, R.width, o);
+      plat.style.width = plat.style.height = S.toFixed(1) + 'px';
+      plat.style.transform = 'translate(' + L.toFixed(1) + 'px,' + T.toFixed(1) + 'px) perspective(800px) rotateX(' + (67 * (1 - o)).toFixed(2) + 'deg)';
+      // l'assiette reste cachée sous la cloche jusqu'à ce qu'elle se soulève
+      plat.style.opacity = dans(TL - 140, TL, t).toFixed(3);
+      // la lueur dorée sous la cloche, et le filet d'or qui se trace avec le chargement
+      lueur.style.transform = 'translate(' + (vw / 2).toFixed(1) + 'px,' + (tb - Ht * .4).toFixed(1) + 'px) translate(-50%,-50%)';
+      lueur.style.width = (Wt * 1.7).toFixed(1) + 'px'; lueur.style.height = (Ht * 1.5).toFixed(1) + 'px';
+      lueur.style.opacity = (dans(150, TL * .8, t) * (1 - dans(TL + TT * .3, TL + TT * .8, t))).toFixed(3);
+      var fw = Wt * .5;
+      filet.style.width = fw.toFixed(1) + 'px';
+      filet.style.transform = 'translate(' + ((vw - fw) / 2).toFixed(1) + 'px,' + (tb + Ht * .36).toFixed(1) + 'px) scaleX(' + doux(dans(120, TL * .93, t)).toFixed(3) + ')';
+      filet.style.opacity = (1 - dans(TL, TL + 260, t)).toFixed(3);
+    }
+    function ouvrir() { if (ouvert) return; ouvert = true; H.classList.remove('ouverture'); H.classList.add('ouvre', 'servir'); }
+    function finir() {
+      if (fin) return; fin = true;
+      H.classList.remove('ouverture', 'ouvre');
+      cible.classList.remove('ouv-cible');
+      if (ov.parentNode) ov.parentNode.removeChild(ov);
+      epi.lacher();
+      if (lenis) { lenis.resize(); lenis.start(); }
+    }
+    function tic(now) {
+      if (fin || fige) return;
+      var dt = dernier == null ? 0 : Math.min(64, now - dernier); dernier = now;
+      // la cloche reste posée tant que la photo et les polices ne sont pas prêtes (2,5 s au plus)
+      if (!pret && now - debut < MAX - TT && t + dt > TL * .76) t = TL * .76; else t += dt;
+      if (t >= TL) ouvrir();
+      if (t >= TL + TT) { finir(); return; }
+      dessine(t);
+      requestAnimationFrame(tic);
+    }
+    function figer(ms) {
+      fige = true; pret = true; t = ms;
+      if (t >= TL) {
+        ouvrir(); getComputedStyle(document.body).opacity;
+        (document.getAnimations ? document.getAnimations() : []).forEach(function (a) { try { a.pause(); a.currentTime = Math.min(t - TL, 5000); } catch (x) {} });
+      }
+      dessine(Math.min(t, TL + TT - 1));
+      return t;
+    }
     if (lenis) lenis.stop();
-    var fini = false;
-    var finir = function () {
-      if (fini) return; fini = true;
-      bj.classList.add('leve');
-      H.classList.add('servir');
-      lancer();
-      setTimeout(function () { bj.remove(); H.classList.remove('bonjour-actif'); if (lenis) lenis.start(); }, 950);
-    };
-    requestAnimationFrame(function () { bj.classList.add('joue'); });
-    setTimeout(finir, 2700);
-    $('.bj-passer', bj).addEventListener('click', finir);
-  } else {
-    bj.remove();
-    H.classList.add('servir');
-    lancer();
-  }
+    ov.addEventListener('click', function () { if (t < TL) t = TL; });
+    var mImg = location.search.match(/[?&]image=(\d+)/);
+    dessine(0);
+    if (mImg) setTimeout(function () { figer(+mImg[1]); }, 0); else requestAnimationFrame(tic);
+    return { fige: figer, TL: TL, TT: TT };
+  })();
+  if (!window.OUVERTURE) H.classList.add('servir');
 })();

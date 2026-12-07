@@ -59,7 +59,6 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.55; color: var(--lait); background: var(--nuit); overflow-x: hidden; }
-html.bonjour-actif body { overflow: hidden; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
@@ -160,7 +159,6 @@ h1.tm { font-size: clamp(42px, 5.4vw, 108px); }
 .nom { font-family: var(--serif); font-weight: var(--tw); font-variation-settings: var(--tv); letter-spacing: var(--tls); line-height: .95; margin: 0 0 .25em; }
 .js .nom .m { opacity: 0; transform: translateY(.3em); transition: opacity 1s var(--ease), transform 1.2s var(--ease); transition-delay: calc(var(--i) * 90ms + 150ms); }
 .js .page:not([hidden]) .nom .m { opacity: 1; transform: none; }
-html.bonjour-actif .page .nom .m { opacity: 0 !important; transform: translateY(.3em) !important; }
 .h-met { font-size: 14px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
 .h-dit { font-size: clamp(17px, 1.3vw, 21px); max-width: 34em; opacity: .9; }
 
@@ -507,35 +505,37 @@ input[type="date"], .cm-txt input { font: inherit; font-size: 17px; padding: 12p
 @keyframes voileF { 0% { opacity: 0; transform: translate3d(0, 5%, 0) scale(1.12); } 30% { opacity: 1; } 70% { opacity: .9; } 100% { opacity: 0; transform: translate3d(0, -5%, 0) scale(1.02); } }
 @keyframes voileT { 0%, 25% { opacity: 0; transform: translateY(-30%); } 40%, 55% { opacity: 1; transform: translateY(-50%); } 75%, 100% { opacity: 0; transform: translateY(-62%); } }
 
-/* ---------------- Bonjour : l'horloge, le four, le rideau ---------------- */
-.bonjour { position: fixed; inset: 0; z-index: 100; background: var(--nuit); color: var(--lait); display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer;
-  transition: transform .85s cubic-bezier(.7, 0, .2, 1); }
-.bonjour.leve { transform: translate3d(0, -101%, 0); }
-.bj-four { position: absolute; inset: 0; opacity: 0; transform: scale(1.1); }
-.bj-four img { width: 100%; height: 100%; object-fit: cover; }
-.bj-four::after { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 50%, color-mix(in srgb, var(--nuit) 62%, transparent), color-mix(in srgb, var(--nuit) 30%, transparent)); }
-.bj-lueur { position: absolute; left: 50%; bottom: -30%; width: 120vmax; height: 90vmax; transform: translateX(-50%); background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 70%, #ff7a1a), transparent); mix-blend-mode: screen; opacity: 0; z-index: 1; }
-.bonjour.va .bj-four { animation: allume 2s ease-out forwards; }
-.bonjour.va .bj-lueur { animation: lueur 2.1s ease-out forwards; }
-@keyframes allume { 0% { opacity: 0; transform: scale(1.1); } 30% { opacity: .35; } 100% { opacity: 1; transform: scale(1); } }
-@keyframes lueur { 0% { opacity: 0; } 60% { opacity: .7; } 100% { opacity: .55; } }
-.bj-c { position: relative; z-index: 4; text-align: center; padding: 0 20px; }
-.bj-h { font-family: var(--serif); font-weight: var(--tw); font-variation-settings: var(--tv); font-size: min(19vw, 30vh); line-height: .9; margin: 0 0 3vh; font-variant-numeric: tabular-nums; color: var(--accent); text-shadow: 0 0 50px color-mix(in srgb, var(--accent) 40%, transparent); }
-.bj-hh { font-size: .5em; }
-.bj-s, .bj-n, .bj-me { opacity: 0; transform: translateY(16px); }
-.bj-s { font-family: var(--serif-i); font-style: italic; font-size: clamp(24px, 3vw, 42px); margin: 0 0 4px; }
-.bj-n { font-family: var(--serif); font-weight: var(--tw); font-variation-settings: var(--tv); font-size: clamp(38px, 6vw, 96px); line-height: 1; margin: 0 0 10px; }
-.bj-me { font-size: 14px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; margin: 0; }
-.bonjour.va .bj-s { animation: bjMonte .8s .3s var(--ease) forwards; }
-.bonjour.va .bj-n { animation: bjMonte .9s .6s var(--ease) forwards; }
-.bonjour.va .bj-me { animation: bjMonte .9s .95s var(--ease) forwards; }
-@keyframes bjMonte { to { opacity: 1; transform: none; } }
-.bj-rideau { position: absolute; inset: 0; z-index: 3; opacity: 0; transition: opacity .45s ease;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .06), transparent 30%, rgba(0, 0, 0, .25)),
-    repeating-linear-gradient(180deg, color-mix(in srgb, var(--four) 86%, var(--lait)) 0 36px, color-mix(in srgb, var(--four) 93%, var(--lait)) 36px 52px, color-mix(in srgb, var(--nuit) 92%, #000) 52px 56px); }
-.bj-rideau::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: linear-gradient(180deg, var(--accent), var(--accent-f)); }
-.bonjour.ouvre .bj-rideau { opacity: .97; }
-.bonjour.ouvre .bj-s, .bonjour.ouvre .bj-me { transition: opacity .3s; opacity: .0; }
+/* ---------------- Ouverture : la nuit passe dans un cadre, l'heure court de 3 h à 7 h, puis la photo d'accueil va à sa place ----------------
+   html.ouverture : le chargement (le site est dessous, éteint) ; html.ouvre : la photo va à sa place, l'accueil arrive. */
+html.ouverture body { overflow: hidden; }
+.ouv { position: fixed; inset: 0; z-index: 100; cursor: pointer; }
+.ouv-cadre, .ouv-vol { position: fixed; overflow: hidden; border-radius: 4px; background: var(--four); box-shadow: 0 30px 70px rgba(0, 0, 0, .5); }
+.ouv-vol { z-index: 1; opacity: 0; box-shadow: none; pointer-events: none; }
+.ouv-im, .ouv-vol img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ouv-im { opacity: 0; }
+.ouv-h { position: fixed; margin: 0; white-space: nowrap; font-family: var(--serif); font-weight: var(--tw); font-variation-settings: var(--tv); letter-spacing: var(--tls);
+  font-size: clamp(26px, 2.6vw, 40px); line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+html.ouverture .apercu, html.ouverture .tete { opacity: 0; }
+html.ouverture .tete { transform: translateY(-14px); }
+html.ouvre .apercu, html.ouvre .tete { transition: opacity .8s ease .45s, transform 1s var(--ease) .45s; }
+html.ouverture .heros .monte, html.ouverture .heros .statut, html.ouverture .heros .h-act, html.ouverture .heros .h-illu, html.ouverture .heros .hc-bandeau {
+  opacity: 0 !important; transform: translateY(26px) !important; transition: none !important; }
+html.ouvre .heros .statut, html.ouvre .heros .h-act, html.ouvre .heros .h-illu, html.ouvre .heros .hc-bandeau { transition: opacity .9s var(--ease) .5s, transform 1.1s var(--ease) .5s; }
+html.ouvre .heros .monte { transition-delay: .35s; }
+html.ouverture .heros .nom .m { opacity: 0 !important; transform: translateY(.3em) !important; transition: none !important; }
+html.ouvre .heros .nom .m { transition-delay: calc(var(--i) * 80ms + 280ms); }
+html.ouverture .heros .ph img, html.ouvre .heros .ph img { transition: none !important; transform: none !important; filter: none !important; }
+html.ouverture .hc-v:not(:first-child) { opacity: 0; transform: translateY(30px); }
+html.ouvre .hc-v { transition: opacity .8s ease calc(.3s + var(--i) * 90ms), transform 1s var(--ease) calc(.3s + var(--i) * 90ms); }
+/* le voile sombre de la photo d'accueil (le même que sous les textes) monte pendant le voyage */
+.ouv-vol::after { content: ''; position: absolute; inset: 0; opacity: var(--g, 0); pointer-events: none; }
+.ha > .ouv-vol::after { background: linear-gradient(90deg, color-mix(in srgb, var(--nuit) 88%, transparent) 0%, color-mix(in srgb, var(--nuit) 55%, transparent) 42%, transparent 72%),
+  linear-gradient(0deg, color-mix(in srgb, var(--nuit) 80%, transparent) 0%, transparent 45%), linear-gradient(180deg, color-mix(in srgb, var(--nuit) 70%, transparent) 0%, transparent 22%); }
+.hb > .ouv-vol::after { background: linear-gradient(90deg, var(--nuit) 0%, transparent 18%); }
+@media (max-width: 899px) {
+  .ha > .ouv-vol::after { background: linear-gradient(0deg, color-mix(in srgb, var(--nuit) 92%, transparent) 0%, color-mix(in srgb, var(--nuit) 55%, transparent) 55%, color-mix(in srgb, var(--nuit) 60%, transparent) 100%); }
+  .hb > .ouv-vol::after { background: linear-gradient(180deg, var(--nuit) 0%, transparent 25%); }
+}
 
 /* ---------------- mode calme (?calme=1) : rien ne bouge ---------------- */
 .calme *, .calme *::before, .calme *::after { animation: none !important; transition: none !important; }

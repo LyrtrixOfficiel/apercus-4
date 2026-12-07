@@ -5,7 +5,8 @@
    compose une commande dont le ticket s'imprime, puis part par SMS ou appel depuis le téléphone du visiteur.
    Trois types (FICHE.type) : pizzeria (salle et à emporter), emporter (à emporter, livraison), camion.
    Script classique (sans module) : la page s'ouvre aussi depuis le disque en file://. Ne lit jamais
-   prefers-reduced-motion : tout bouge toujours, sauf avec ?calme=1 (classe calme sur html). */
+   prefers-reduced-motion : tout bouge toujours, sauf avec ?calme=1 (classe calme sur html).
+   ?sansbonjour saute le chargement, ?image=N le fige à N ms (captures image par image). */
 (function () {
   'use strict';
   var F = window.FICHE || {};
@@ -434,11 +435,7 @@
     '<div class="pd-bas"><p class="pd-ap">Aperçu préparé pour ' + e(NOM) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.<br><b>Cette maquette vous plaît ? Répondez simplement au message.</b></p>' +
     '<a class="kzp" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura<small>Site imaginé par Kazura</small></span></a></div></div></footer>';
 
-  /* ---------- volet Bonjour et bouche du four (changements de page) ---------- */
-  var bonjour = H.classList.contains('bonjour-actif')
-    ? '<div class="bonjour" id="bonjour" aria-hidden="true"><div class="bj-fond" style="background-image:url(' + src(PH.braise || 'braise-01') + '-800.webp)"></div><i class="bj-braise"></i>' +
-      '<div class="bj-txt"><p class="bj-b">Bonjour' + (PRENOM ? ' ' + e(PRENOM) : '') + ',</p><p class="bj-nom">' + e(NOM) + '</p><p class="bj-m">' + e(METIER) + (VILLE ? ', ' + e(VILLE) : '') + '</p></div></div>'
-    : '';
+  /* ---------- bouche du four (changements de page) ---------- */
   var iris = '<div class="iris" id="iris" aria-hidden="true"><p class="iris-t" id="iris-t"></p></div>';
   var defs = '<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="air" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
     '<feTurbulence type="fractalNoise" baseFrequency="0.006 0.05" numOctaves="2" seed="4" result="b"><animate attributeName="baseFrequency" dur="5s" values="0.006 0.05;0.008 0.065;0.006 0.05" repeatCount="indefinite"/></feTurbulence>' +
@@ -448,7 +445,7 @@
   function typo(h) { return h.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ').replace(/\b(0\d) (\d\d) (\d\d) (\d\d) (\d\d)\b/g, '$1 $2 $3 $4 $5').replace(/(\d) (h|€|°C|personnes)/g, '$1 $2'); }
   B.insertAdjacentHTML('afterbegin', typo(defs + tete + '<main id="contenu">' + PAGES.map(function (p) {
     return '<div class="page p-' + p[0] + '" data-page="' + p[0] + '" hidden>' + CONSTR[p[0]]() + '</div>';
-  }).join('') + '</main>' + pied + iris + bonjour));
+  }).join('') + '</main>' + pied + iris));
 
   /* ---------- défilement doux ---------- */
   var lenis = null;
@@ -712,15 +709,112 @@
     }, { threshold: .5 }).observe(compte);
   }
 
-  /* ---------- départ : volet Bonjour, puis la page de l'ancre ---------- */
+  /* ---------- départ : la page de l'ancre, puis l'ouverture ---------- */
   montrer(lireAncre() || 'four');
-  var bj = $('#bonjour');
-  if (bj) {
-    var finir = function () { if (!bj) return; H.classList.remove('bonjour-actif'); bj.remove(); bj = null; };
-    bj.addEventListener('click', function () { bj.classList.add('sort'); setTimeout(finir, 500); });
-    requestAnimationFrame(function () { bj.classList.add('joue'); });
-    setTimeout(function () { if (bj) bj.classList.add('ouvre'); }, 1900);
-    setTimeout(finir, 3250);
-  }
+  /* ---------------- Ouverture : la braise prend, le four monte en température, puis la bouche du four s'ouvre sur l'accueil ----------------
+     html.ouverture (posée par la page) : le noir du four ; une braise s'allume au milieu, des étincelles montent, le feu de
+     la photo d'accueil rougit autour d'elle et le four monte de 20 à 450 °C. Puis la bouche du four (la même ellipse que
+     les changements de page) s'ouvre depuis la braise sur l'accueil, la photo sort du four, le titre et l'en-tête arrivent.
+     Dès la première image, la braise rougeoie déjà sur le feu de la photo (jamais un écran noir). Dans la bouche qui s'ouvre,
+     le feu de la photo se dissout dans l'accueil (jamais un aplat crème quand l'accueil est clair).
+     Il attend les polices et la photo d'accueil (0,8 s au moins, 2,5 s au plus).
+     OUVERTURE.fige(ms) arrête l'horloge et dessine cet instant (captures image par image, ?image=ms). */
+  window.OUVERTURE = (function () {
+    if (!H.classList.contains('ouverture')) return null;
+    var hero = $('.page:not([hidden]) .heros');
+    if (!hero) { H.classList.remove('ouverture'); return null; }
+    var TL = 1400, TT = 1000, MAX = 2500;
+    var vrai = $('.h-ph .ph-i', hero), fourPh = $('.h-four-ph', hero), url = '';
+    if (vrai) url = vrai.currentSrc || vrai.src;
+    else if (fourPh) { var mu = (fourPh.getAttribute('style') || '').match(/url\(([^)]+)\)/); if (mu) url = mu[1].replace(/["']/g, ''); }
+    var ov = D.createElement('div'); ov.className = 'ouv'; ov.setAttribute('aria-hidden', 'true');
+    ov.innerHTML = '<div class="ouv-fond"></div><i class="ouv-braise"></i><canvas class="ouv-et"></canvas>' +
+      '<div class="ouv-c"><p class="ouv-l">Le four chauffe</p><p class="ouv-deg"><b id="ouv-n">20</b><span>°C</span></p></div>';
+    // le feu vu par la bouche : sous le noir du four (qui, lui, s'ouvre), il se dissout dans l'accueil
+    var dedans = D.createElement('div'); dedans.className = 'ouv-dedans'; dedans.setAttribute('aria-hidden', 'true');
+    B.appendChild(dedans); B.appendChild(ov);
+    var fond = $('.ouv-fond', ov), braise = $('.ouv-braise', ov), cv = $('.ouv-et', ov), cc = $('.ouv-c', ov), num = $('#ouv-n', ov), ctx = cv.getContext('2d');
+    var im = new Image(); if (url) { im.src = url; fond.style.backgroundImage = dedans.style.backgroundImage = 'url(' + url + ')'; }
+    var pret = false, fin = false, ouvert = false, fige = false, t = 0, dernier = null, debut = performance.now();
+    var dans = function (a, b, x) { return Math.min(1, Math.max(0, (x - a) / (b - a))); };
+    var doux = function (x) { return 1 - Math.pow(1 - x, 3); };
+    var ease = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    // les étincelles : toujours les mêmes (graine fixe), pour que chaque instant se redessine pareil
+    var graine = 7, hasard = function () { graine = (graine * 16807) % 2147483647; return (graine - 1) / 2147483646; };
+    var ET = []; for (var k = 0; k < 34; k++) ET.push({ n: hasard() * TL * 1.5, x: hasard() - .5, v: .45 + hasard() * .7, o: hasard() * 6.28, r: .8 + hasard() * 1.8, d: 700 + hasard() * 700 });
+    var attentes = [D.fonts && D.fonts.ready ? D.fonts.ready : null, url && im.decode ? im.decode().catch(function () {}) : null];
+    // le feu flou n'est peint qu'une fois sa photo décodée (sinon le décodage bloquerait la première image)
+    var imOk = false;
+    if (url && im.decode) im.decode().then(function () { imOk = true; }, function () {}); else imOk = !!url;
+    Promise.all(attentes).then(function () { pret = true; });
+    function dessine(t) {
+      var vw = innerWidth, vh = innerHeight, cx = vw / 2, cy = vh * .58, p = dans(0, TL, t), m = Math.min(vw, vh);
+      // la braise : elle prend, respire, chauffe
+      var vit = .5 + .5 * Math.sin(t / 130) * Math.sin(t / 57 + 1), chaleur = doux(dans(60, TL * .9, t));
+      var rB = m * (.09 + .15 * chaleur) * (1 + .06 * vit);
+      braise.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;width:' + (rB * 2).toFixed(1) + 'px;height:' + (rB * 2).toFixed(1) + 'px;opacity:' + Math.min(1, (.55 + .45 * dans(0, 260, t)) * (.75 + .25 * vit)).toFixed(3);
+      // le feu de la photo rougit autour de la braise
+      var rF = m * (.46 + .41 * chaleur);
+      var masque = 'radial-gradient(circle ' + rF.toFixed(0) + 'px at ' + cx + 'px ' + cy + 'px, #000 0, rgba(0,0,0,.55) 45%, transparent 100%)';
+      fond.style.webkitMaskImage = masque; fond.style.maskImage = masque;
+      fond.style.opacity = imOk ? (.36 + .26 * chaleur).toFixed(3) : '0';
+      fond.style.transform = 'scale(' + (1.14 - .06 * chaleur).toFixed(4) + ')';
+      // le thermomètre
+      num.textContent = Math.round(20 + 430 * doux(dans(80, TL * .94, t)));
+      // la bouche s'ouvre depuis la braise
+      var o = ease(dans(TL, TL + TT * .86, t));
+      ov.style.setProperty('--o', (o * 1.25).toFixed(4));
+      cc.style.opacity = ((.6 + .4 * dans(0, 220, t)) * (1 - dans(TL, TL + TT * .3, t))).toFixed(3);
+      dedans.style.opacity = (t < TL || !imOk ? 0 : 1 - dans(TL + TT * .2, TL + TT * .85, t)).toFixed(3);
+      dedans.style.transform = 'scale(' + (1.08 - .08 * o).toFixed(4) + ')';
+      cc.style.transform = 'translate(-50%, -50%) scale(' + (1 + .25 * o).toFixed(4) + ')';
+      // les étincelles
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (cv.width !== Math.round(vw * dpr)) { cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, vw, vh);
+      ctx.globalCompositeOperation = 'lighter';
+      ET.forEach(function (s) {
+        var a = (t - s.n) / s.d; if (a <= 0 || a >= 1 || s.n < 120) return;
+        var x = cx + s.x * rB * 1.3 + Math.sin(s.o + a * 5) * 14 * a, y = cy - rB * .2 - a * s.v * m * .55;
+        var al = Math.sin(a * Math.PI) * (1 - dans(TL, TL + TT * .4, t));
+        var g = ctx.createRadialGradient(x, y, 0, x, y, s.r * 5);
+        g.addColorStop(0, 'rgba(255,236,190,' + al.toFixed(3) + ')'); g.addColorStop(.25, 'rgba(255,150,50,' + (al * .8).toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,90,20,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, s.r * 5, 0, 6.29); ctx.fill();
+      });
+    }
+    function ouvrir() { if (ouvert) return; ouvert = true; H.classList.remove('ouverture'); H.classList.add('ouvre'); $$('.ph, .tm', hero).forEach(function (x) { x.classList.add('vu'); }); }
+    function finir() {
+      if (fin) return; fin = true;
+      H.classList.remove('ouverture', 'ouvre');
+      if (ov.parentNode) ov.parentNode.removeChild(ov);
+      if (dedans.parentNode) dedans.parentNode.removeChild(dedans);
+      ajuster(); if (lenis) { lenis.resize(); lenis.start(); }
+    }
+    function tic(now) {
+      if (fin || fige) return;
+      // les premières images de l'accueil c sont lourdes (photos décodées) : l'horloge ne perd pas plus de 0,2 s par image
+      var dt = dernier == null ? 0 : Math.min(200, now - dernier); dernier = now;
+      // le four tient à 430 °C tant que la photo et les polices ne sont pas prêtes (2,5 s au plus)
+      if (!pret && now - debut < MAX - TT && t + dt > TL * .95) t = TL * .95; else t += dt;
+      if (t >= TL) ouvrir();
+      if (t >= TL + TT) { finir(); return; }
+      dessine(t);
+      requestAnimationFrame(tic);
+    }
+    function figer(ms) {
+      fige = true; pret = true; t = ms;
+      if (t >= TL) {
+        ouvrir(); getComputedStyle(B).opacity;
+        (D.getAnimations ? D.getAnimations() : []).forEach(function (a) { try { a.pause(); a.currentTime = Math.min(t - TL, 5000); } catch (x) {} });
+      }
+      dessine(Math.min(t, TL + TT - 1));
+      return t;
+    }
+    if (lenis) lenis.stop();
+    ov.addEventListener('click', function () { if (t < TL) t = TL; });
+    var mImg = location.search.match(/[?&]image=(\d+)/);
+    if (mImg) setTimeout(function () { figer(+mImg[1]); }, 0); else { dessine(0); requestAnimationFrame(tic); }
+    return { fige: figer, TL: TL, TT: TT };
+  })();
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { ajuster(); });
 })();

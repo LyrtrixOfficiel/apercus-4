@@ -59,7 +59,7 @@ h1.tm { font-size: clamp(48px, 7vw, 128px); }
 .vide-l { font-style: italic; color: var(--doux); }
 
 /* ---------- matières : faïence, marbre, réglette lumineuse, vitre ---------- */
-.faience, .ha-mur, .rayon, .hb-vit, .passage .ps-mur, .bonjour .bj-mur {
+.faience, .ha-mur, .rayon, .hb-vit, .passage .ps-mur {
   background-color: var(--rc, var(--carreau));
   background-image: linear-gradient(90deg, rgba(255,255,255,.78) 0 3px, transparent 3px), linear-gradient(rgba(255,255,255,.78) 0 3px, transparent 3px),
     radial-gradient(110% 90% at 26% 20%, rgba(255,255,255,.5), rgba(255,255,255,0) 58%);
@@ -471,33 +471,42 @@ input[type=range] { width: 100%; accent-color: var(--vif); height: 34px; cursor:
 @keyframes ps-entre { from { transform: translateX(100%); } to { transform: translateX(0); } }
 @keyframes ps-sort { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 
-/* ---------- Bonjour : la vitrine s'allume ---------- */
-.bonjour { position: fixed; inset: 0; z-index: 100; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; --rc: var(--r1); --tc: 84px; }
-.bonjour .bj-mur { position: absolute; inset: 0; }
-.bonjour .reglette { opacity: 0; }
-.bj-nuit { position: absolute; inset: 0; background: #1c1a2a; opacity: .86; z-index: 2; }
-.bj-c { position: relative; z-index: 4; text-align: center; padding: 0 6vw; }
-.bj-s { font-family: var(--texte); font-weight: 800; font-size: clamp(20px, 2.2vw, 32px); margin: 0 0 6px; opacity: 0; transform: translateY(16px); }
-.bj-n { font-family: var(--titre); font-weight: var(--tg); font-size: clamp(48px, 9vw, 160px); line-height: .92; margin: 0 0 12px; letter-spacing: var(--serre); opacity: 0; transform: translateY(30px) scale(.96); }
-.bj-me { display: inline-block; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; font-size: clamp(12px, 1.2vw, 16px); background: var(--vif); color: var(--sur-vif); padding: 8px 16px; border-radius: 10px; opacity: 0; }
-.bj-et { position: relative; z-index: 3; display: flex; align-items: flex-end; justify-content: center; gap: 4vw; margin-top: 4vh; padding: 0 6vw 18px; }
-.bj-et::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: linear-gradient(180deg, rgba(255,255,255,.97) 0 3px, rgba(255,255,255,.62) 4px, rgba(214,232,238,.7)); box-shadow: 0 14px 18px -10px rgba(40,20,10,.22); }
-.bj-p { position: relative; z-index: 1; height: calc(min(24vh, 220px) * var(--t) + 30px); display: flex; align-items: flex-end; opacity: 0; transform: translateY(-120px) rotate(-12deg); }
-.bj-p img { height: 100%; width: auto; filter: drop-shadow(0 14px 10px rgba(60,30,10,.25)); }
-.bonjour.go .reglette { animation: allume .7s .2s steps(1) forwards, lueur .5s .9s forwards; }
-.bonjour.go .bj-nuit { animation: jour .7s .5s ease-out forwards; }
-.bonjour.go .bj-p { animation: pose .8s cubic-bezier(.3,1.35,.5,1) forwards; animation-delay: calc(.75s + var(--i) * .14s); }
-.bonjour.go .bj-s { animation: monte .6s .95s cubic-bezier(.2,.8,.2,1) forwards; }
-.bonjour.go .bj-n { animation: monte .8s 1.15s cubic-bezier(.2,.9,.25,1.2) forwards; }
-.bonjour.go .bj-me { animation: monte .6s 1.45s cubic-bezier(.2,.8,.2,1) forwards; }
-.bonjour.part { animation: glisse .8s cubic-bezier(.7,0,.25,1) forwards; }
-@keyframes allume { 0% { opacity: 1; } 18% { opacity: .2; } 30% { opacity: 1; } 42% { opacity: .35; } 55% { opacity: 1; } 100% { opacity: 1; } }
-@keyframes lueur { to { opacity: 1; } }
-@keyframes jour { to { opacity: 0; } }
-@keyframes pose { to { opacity: 1; transform: none; } }
-@keyframes monte { to { opacity: 1; transform: none; } }
-@keyframes glisse { to { transform: translateX(-100%); } }
-html.bonjour-actif body { overflow: hidden; }
+/* ---------------- Ouverture : la vitrine s'allume, les produits tombent sur l'étagère, puis le mur de faïence devient l'accueil ----------------
+   html.ouverture : le chargement (le site est dessous, déjà en place) ; html.ouvre : le mur se resserre, les produits gagnent leur place. */
+html.ouverture body { overflow: hidden; }
+.ouv { position: fixed; inset: 0; z-index: 100; cursor: pointer; overflow: hidden; }
+.ouv-mur { position: absolute; inset: 0; }
+.ouv-mur { background-color: var(--rc);
+  background-image: linear-gradient(90deg, rgba(255,255,255,.78) 0 3px, transparent 3px), linear-gradient(rgba(255,255,255,.78) 0 3px, transparent 3px),
+    radial-gradient(110% 90% at 26% 20%, rgba(255,255,255,.5), rgba(255,255,255,0) 58%);
+  background-size: var(--tc) var(--tc); }
+.ouv-nuit { position: absolute; inset: 0; background: #2a1c24; opacity: .5; }
+.ouv .ouv-reg { right: auto; }
+.ouv-et { position: absolute; height: 16px; background: linear-gradient(180deg, rgba(255,255,255,.97) 0 3px, rgba(255,255,255,.62) 4px, rgba(214,232,238,.7));
+  box-shadow: 0 14px 18px -10px rgba(40,20,10,.22); }
+.ouv-p { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 50% 100%; filter: drop-shadow(0 12px 10px rgba(60,30,10,.2)); will-change: transform; }
+.ouv-om { position: absolute; height: 18px; background: radial-gradient(closest-side, rgba(60,30,10,.3), rgba(60,30,10,0)); }
+html.ouverture .apercu, html.ouverture .tete { opacity: 0; }
+html.ouverture .tete { transform: translateY(-100%); }
+html.ouvre .apercu, html.ouvre .tete { transition: opacity .6s ease .3s, transform .8s cubic-bezier(.2,.8,.2,1) .3s; }
+html.ouverture .heros .monte, html.ouverture .heros .nom .m { opacity: 0 !important; transform: translateY(26px) !important; transition: none !important; }
+html.ouvre .heros .monte { transition-delay: .5s; }
+html.ouvre .heros .h-desc { transition-delay: .58s; }
+html.ouvre .heros .h-bts { transition-delay: .66s; }
+html.ouvre .heros .nom .m { transition-delay: calc(.36s + var(--i) * 80ms); }
+html.ouverture .heros .pastille { opacity: 0; }
+html.ouvre .heros .pastille { transition: opacity .6s .62s; }
+html.ouverture .heros .prod, html.ouvre .heros .prod { opacity: 1 !important; transform: none !important; transition: none !important; }
+html.ouverture .heros .prod-o, html.ouvre .heros .prod-o, html.ouverture .heros .hc-prod, html.ouvre .heros .hc-prod { visibility: hidden; }
+html.ouverture .heros .etiq { opacity: 0; }
+html.ouvre .heros .etiq { transition: opacity .5s .7s; }
+html.ouverture .hc-cyl, html.ouverture .ha-comptoir .marbre { opacity: 0; }
+html.ouvre .hc-cyl, html.ouvre .ha-comptoir .marbre { transition: opacity .6s .25s; }
+html.ouvre.ouv-a .heros .monte { transition-delay: .62s; }
+html.ouvre.ouv-a .heros .nom .m { transition-delay: calc(.42s + var(--i) * 80ms); }
+/* l'épingle du téléphone : posé en bas de l'écran, il rejoint sa place au fil du défilement */
+.epingle { animation: epingle linear both; animation-timeline: scroll(root); animation-range: 0px var(--epi-d); }
+@keyframes epingle { from { translate: 0 var(--epi-dy); scale: var(--epi-s); } to { translate: 0 0; scale: 1; } }
 
 /* ---------- calme ---------- */
 .calme *, .calme *::before, .calme *::after { animation: none !important; transition: none !important; }

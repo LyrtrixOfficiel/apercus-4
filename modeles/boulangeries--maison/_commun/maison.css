@@ -40,16 +40,15 @@ a { color: inherit; }
 button, input, textarea, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--or); outline-offset: 3px; }
 h1, h2, h3, p { margin: 0; }
-html.bonjour-actif body { overflow: hidden; }
 
 /* ---------------- les lettres dorées ---------------- */
-.or, .dore .m, .md-nom .m, .lb-nom .m, .fa-nom .m, .bj-nom {
+.or, .dore .m, .md-nom .m, .lb-nom .m, .fa-nom .m {
   background: linear-gradient(104deg, var(--or-f) 0%, var(--or-c) 20%, var(--or) 38%, #f8e9b8 49%, var(--or) 60%, var(--or-c) 80%, var(--or-f) 100%);
   background-size: 260% 100%; background-position: 8% 0;
   -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
   filter: drop-shadow(.03em .05em 0 rgba(0, 0, 0, .42));
 }
-.brille .m, .or.brille, .bj-nom { animation: brille 9s 2s ease-in-out infinite; }
+.brille .m, .or.brille { animation: brille 9s 2s ease-in-out infinite; }
 @keyframes brille { 0%, 70% { background-position: 8% 0; } 86% { background-position: 92% 0; } 100% { background-position: 92% 0; } }
 
 /* ---------------- textes ---------------- */
@@ -151,40 +150,35 @@ figcaption small { font-size: 11.5px; font-style: normal; letter-spacing: .06em;
 .soie-tr.pose .st-cachet { transform: none; opacity: 1; }
 .soie-tr.sort .st-cachet { transform: scale(.85); opacity: 0; transition-duration: .25s; }
 
-/* ---------------- le volet Bonjour ---------------- */
-.bonjour { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; perspective: 1400px; cursor: pointer; }
-.bonjour-actif .bonjour { display: grid; }
-.bj-moitie { position: absolute; left: 0; right: 0; height: 50.2%; background: var(--farine); z-index: 0; transition: transform .7s cubic-bezier(.7, 0, .25, 1); }
-.bj-moitie.haut { top: 0; } .bj-moitie.bas { bottom: 0; }
-.bj-mot { position: relative; z-index: 2; position: absolute; top: calc(50% - min(18vh, 150px) - 62px); left: 0; right: 0; text-align: center; font-family: var(--f-it); font-style: italic; font-size: clamp(24px, 3vw, 36px); color: var(--peint);
-  opacity: 0; transform: translateY(10px); transition: opacity .6s, transform .8s var(--dur); }
-.bj-paquet { position: relative; z-index: 2; width: min(740px, 88vw); height: clamp(200px, 36vh, 300px); transform-style: preserve-3d; transition: transform .7s var(--dur), opacity .5s; }
-.bj-carte { position: absolute; inset: 0; background: var(--peint); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 18px;
-  box-shadow: inset 0 0 0 9px var(--peint), inset 0 0 0 10.5px var(--or), inset 0 0 0 15px var(--peint), inset 0 0 0 16px var(--or-f), 0 18px 50px rgba(30, 20, 10, .2); text-align: center; }
-.bj-k, .bj-v { font-family: var(--f-en); font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: rgba(245, 239, 226, .8); }
-.bj-nom { font-family: var(--f-en); font-weight: var(--en-w); text-transform: uppercase; letter-spacing: var(--en-ls); font-size: clamp(28px, 5vw, 64px); line-height: 1.05; animation-delay: 1.4s; animation-duration: 3s; }
-.bj-pan { position: absolute; inset: -2px; backface-visibility: visible;
-  background: linear-gradient(112deg, transparent 22%, rgba(120, 100, 70, .05) 22.4%, rgba(255, 255, 255, .55) 23.2%, transparent 27%), linear-gradient(64deg, transparent 47%, rgba(255, 255, 255, .7) 47.4%, rgba(120, 100, 70, .045) 48.4%, transparent 53%), linear-gradient(156deg, transparent 61%, rgba(120, 100, 70, .045) 61.3%, transparent 66%), linear-gradient(28deg, transparent 74%, rgba(255, 255, 255, .6) 74.3%, rgba(120, 100, 70, .04) 75%, transparent 79%), linear-gradient(97deg, transparent 8%, rgba(120, 100, 70, .035) 8.3%, transparent 12%), radial-gradient(120% 90% at 40% 30%, #fffefb, #efe9dc);
-  transition: transform .9s cubic-bezier(.6, 0, .25, 1); filter: drop-shadow(0 2px 3px rgba(80, 60, 30, .16)); }
-.bj-pan.p1 { clip-path: polygon(0 0, 100% 0, 50% 62%); transform-origin: 50% 0; transition-delay: .32s; z-index: 3; }
-.bj-pan.p2 { clip-path: polygon(0 100%, 100% 100%, 50% 38%); transform-origin: 50% 100%; transition-delay: .32s; z-index: 3; }
-.bj-pan.p3 { clip-path: polygon(0 0, 56% 50%, 0 100%); transform-origin: 0 50%; z-index: 2; }
-.bj-pan.p4 { clip-path: polygon(100% 0, 44% 50%, 100% 100%); transform-origin: 100% 50%; z-index: 2; }
-.bj-cachet { position: absolute; left: 50%; top: 50%; z-index: 5; width: 78px; height: 78px; margin: -39px 0 0 -39px; border-radius: 50%; display: grid; place-items: center;
-  background: radial-gradient(circle at 35% 30%, var(--or-c), var(--or) 55%, var(--or-f)); color: var(--peint2); font-family: var(--f-en); font-weight: 700; font-size: 24px; letter-spacing: .04em;
-  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .25), inset 0 0 0 6px var(--or-f), 0 4px 10px rgba(60, 40, 10, .3); transform: scale(0); transition: transform .5s cubic-bezier(.3, 1.5, .5, 1), opacity .4s; }
-.bonjour.t1 .bj-mot { opacity: 1; transform: none; }
-.bonjour.t1 .bj-cachet { transform: none; }
-.bonjour.t2 .bj-cachet { transform: scale(.6); opacity: 0; transition-delay: 0s; }
-.bonjour.t2 .p1 { transform: rotateX(178deg); }
-.bonjour.t2 .p2 { transform: rotateX(-178deg); }
-.bonjour.t2 .p3 { transform: rotateY(-178deg); }
-.bonjour.t2 .p4 { transform: rotateY(178deg); }
-.bonjour.t3 .bj-pan { opacity: 0; transition: transform .9s, opacity .5s; }
-.bonjour.fin .bj-moitie.haut { transform: translateY(-100%); }
-.bonjour.fin .bj-moitie.bas { transform: translateY(100%); }
-.bonjour.fin .bj-paquet { transform: translateY(-14px) scale(.96); opacity: 0; }
-.bonjour.fin .bj-mot { opacity: 0; transition-duration: .3s; }
+/* ---------------- Ouverture : les lettres dorées se posent sur le panneau peint, puis le panneau devient l'enseigne ----------------
+   html.ouverture : le chargement (le site est dessous) ; html.ouvre : le panneau se resserre sur l'enseigne, l'accueil arrive. */
+html.ouverture { background: var(--peint); }
+html.ouverture body { overflow: hidden; }
+.ouv { position: fixed; inset: 0; z-index: 100; cursor: pointer; }
+.ouv-pan { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; background: var(--peint);
+  box-shadow: inset 0 0 0 16px var(--peint), inset 0 0 0 17.5px var(--or), inset 0 0 0 25px var(--peint), inset 0 0 0 26px var(--or-f); }
+.ouv-nom { position: fixed; left: 0; top: 0; margin: 0; transform-origin: 0 0; pointer-events: none; }
+.ouv-nom .m { background: none !important; filter: none !important; animation: none !important; }
+.ouv-nom .l { position: relative; opacity: 0;
+  background-image: linear-gradient(104deg, var(--or-f) 0%, var(--or-c) 20%, var(--or) 38%, #f8e9b8 49%, var(--or) 60%, var(--or-c) 80%, var(--or-f) 100%);
+  background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+html.ouverture .apercu, html.ouverture .tete { opacity: 0; }
+html.ouverture .tete { transform: translateY(-100%); }
+html.ouvre .apercu, html.ouvre .tete { transition: opacity .6s ease .35s, transform .8s var(--dur) .35s; }
+html.ouverture .heros .rv:not(.medaillon) { opacity: 0 !important; transform: translateY(18px) !important; transition: none !important; }
+html.ouvre .heros .rv:not(.medaillon) { transition-delay: .45s; }
+html.ouverture .heros .medaillon, html.ouvre .heros .medaillon { opacity: 1 !important; transform: none !important; transition: none !important; }
+/* pas de papier de soie à l'ouverture : les photos de l'accueil apparaissent en fondu sous l'enseigne */
+html.ouverture .heros .soie, html.ouvre .heros .soie { display: none !important; }
+html.ouverture .heros .ph-in { opacity: 0; transform: scale(1.035) !important; transition: none !important; }
+html.ouvre .heros .ph-in { transition: opacity .7s ease .22s, transform 1.6s var(--dur) .22s; }
+/* un seul nom à la fois : le vrai titre attend sous la copie jusqu'à la dernière image */
+html.ouverture .heros h1, html.ouvre .heros h1 { visibility: hidden; }
+/* le panneau n'est jamais vide : ses filets et son losange d'or au centre, que le nom vient remplacer */
+.ouv-pan::before, .ouv-pan::after { content: ''; position: absolute; left: 50%; top: 50%; opacity: var(--orn, 1); pointer-events: none; }
+.ouv-pan::before { width: min(52vw, 360px); height: 1px; margin-left: max(-26vw, -180px); background: linear-gradient(90deg, transparent, var(--or) 18%, var(--or) calc(50% - 14px), transparent calc(50% - 14px), transparent calc(50% + 14px), var(--or) calc(50% + 14px), var(--or) 82%, transparent); animation: ouv-filet .7s cubic-bezier(.2, .8, .2, 1) both; }
+.ouv-pan::after { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; background: linear-gradient(135deg, var(--or-c), var(--or-f)); transform: rotate(45deg); }
+@keyframes ouv-filet { from { transform: scaleX(.4); } to { transform: none; } }
 
 /* ---------------- pages ---------------- */
 .page { display: none; }

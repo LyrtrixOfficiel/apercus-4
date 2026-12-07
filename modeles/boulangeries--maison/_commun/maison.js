@@ -4,10 +4,12 @@
    une devanture peinte (une couleur profonde par palette) sur un fond blanc farine, avec des lettres de devanture dorées,
    des filets et des cartouches, de grandes photos réelles. Le fil : la journée de la boutique (la première fournée, la vitrine
    du matin, le midi si la fiche le dit, le goûter, les commandes du week-end et des fêtes).
-   Le geste : le papier de soie qui se déplie (volet Bonjour, changements de page, photos qui se découvrent, menu).
+   Le geste : le papier de soie qui se déplie (changements de page, photos qui se découvrent, menu) ; à l'ouverture,
+   les lettres dorées se posent sur le panneau peint, qui devient l'enseigne de l'accueil.
    Moments à toucher : l'horloge de la boutique (on tourne l'aiguille, la journée suit), « Commander pour dimanche »
    (le paquet noué se remplit, jours fermés barrés, bûches et galettes selon la date), le miroir doré des pains.
-   Réglages d'adresse : ?sansbonjour (pas de volet), ?calme=1 (rien ne bouge), ?fixe=1 (captures),
+   Réglages d'adresse : ?sansbonjour (pas de chargement), ?calme=1 (rien ne bouge), ?fixe=1 (captures),
+   ?image=N (le chargement figé à N ms, pour les captures image par image),
    ?date=AAAA-MM-JJ et ?heure=HH:MM (vérifier la saison et les horaires un autre jour). */
 (function () {
   'use strict';
@@ -516,11 +518,7 @@
   var CONTENU = { accueil: pAccueil(), pain: pPain(), vitrine: pVitrine(), commander: pCommander(), boutique: pBoutique() };
   var credits = (F.credits || []).join(', ');
   var nav = PAGES.map(function (p) { return '<a href="#' + p[0] + '" data-p="' + p[0] + '"' + (p[0] === 'accueil' ? ' aria-current="page"' : '') + '>' + p[1] + '</a>'; }).join('');
-  var bonjour = (PRENOM ? 'Bonjour ' + e(PRENOM) + ',' : 'Bonjour,');
   B.insertAdjacentHTML('afterbegin',
-    '<div class="bonjour" id="bonjour" aria-hidden="true"><div class="bj-mot">' + bonjour + '</div><div class="bj-paquet"><div class="bj-carte"><span class="bj-k">' + e(METIER_COURT) + '</span><span class="bj-nom">' + e(NOM) + '</span><span class="bj-v">' + e(VILLE) + '</span></div>' +
-    '<span class="bj-pan p1"></span><span class="bj-pan p2"></span><span class="bj-pan p3"></span><span class="bj-pan p4"></span><span class="bj-cachet">' + e(INITIALES) + '</span></div>' +
-    '<span class="bj-moitie haut"></span><span class="bj-moitie bas"></span></div>' +
     '<p class="apercu">Aperçu préparé pour <b>' + e(NOM) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p>' +
     '<header class="tete" id="tete"><a class="t-nom" href="#accueil" data-p="accueil"><span class="or">' + e(NOM) + '</span><small>' + e(LIGNE_METIER) + '</small></a>' +
     '<nav class="t-nav" aria-label="Pages">' + nav + '</nav>' +
@@ -767,18 +765,128 @@
     message();
   }
 
-  /* ---------------- le volet Bonjour ---------------- */
-  var bj = $('#bonjour');
-  /* l'accueil se découvre tout de suite, sans attendre le défilement */
+  /* ---------------- Ouverture : les lettres dorées se posent sur le panneau peint, puis le panneau devient l'enseigne ----------------
+     html.ouverture (posée par la page) : tout l'écran est le panneau de la devanture (sa couleur, ses deux filets d'or) ;
+     le nom s'y pose lettre à lettre, à la feuille d'or (chaque lettre arrive avec un éclat, puis un reflet passe sur tout le
+     nom). Puis le panneau se resserre jusqu'à l'enseigne de l'accueil (le bandeau, le médaillon ou le lambrequin selon la
+     disposition) et le nom se pose exactement sur le sien (la copie reste seule jusqu'au bout, le vrai nom prend le relais
+     à la dernière image : jamais deux noms à la fois) ; le reste de l'accueil arrive, les photos apparaissent en fondu
+     (sans papier de soie). Dès la première image, le panneau porte ses filets et son losange d'or, que le nom remplace. Il attend les polices et la photo d'accueil (0,8 s au moins, 2,5 s au plus).
+     OUVERTURE.fige(ms) arrête l'horloge et dessine cet instant (captures image par image, ?image=ms). */
   function heroVu() { $$('.page.active .heros .rv, .page.active .heros .ph').forEach(function (x) { x.classList.add('vu'); }); }
-  function finBonjour() { heroVu(); if (!bj) return; H.classList.remove('bonjour-actif'); bj.parentNode && bj.parentNode.removeChild(bj); bj = null; mesurer(); }
-  if (H.classList.contains('bonjour-actif') && bj) {
+  heroVu();
+  window.OUVERTURE = (function () {
+    if (!H.classList.contains('ouverture')) return null;
+    var hero = $('.page.active .heros'), nom = hero && $('h1', hero), plaque = hero && ($('.bandeau', hero) || $('.medaillon', hero) || $('.lambrequin', hero));
+    var heroImg = hero && $('.ph img', hero);
+    if (!nom || !plaque) { H.classList.remove('ouverture'); return null; }
+    var TL = 1250, TT = 950, MAX = 2500;
+    var ov = D.createElement('div'); ov.className = 'ouv'; ov.setAttribute('aria-hidden', 'true');
+    var pan = D.createElement('div'); pan.className = 'ouv-pan'; ov.appendChild(pan);
+    // le nom : une copie du titre de l'accueil, en plus grand, découpée en lettres
+    var copie = nom.cloneNode(true); copie.removeAttribute('id'); copie.className = nom.className + ' ouv-nom';
+    $$('.m', copie).forEach(function (m) {
+      m.innerHTML = m.textContent.split('').map(function (c) { return '<span class="l">' + e(c) + '</span>'; }).join('');
+    });
+    ov.appendChild(copie); B.appendChild(ov);
+    var lettres = $$('.l', copie), N = lettres.length;
+    var rond = getComputedStyle(plaque).borderTopLeftRadius.indexOf('%') > 0 || plaque.classList.contains('medaillon');
+    var pret = false, fin = false, ouvert = false, fige = false, t = 0, dernier = null, debut = performance.now(), K = 1, G = null;
+    var dans = function (a, b, x) { return Math.min(1, Math.max(0, (x - a) / (b - a))); };
+    var doux = function (x) { return 1 - Math.pow(1 - x, 3); };
+    var ease = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    var lerp = function (a, b, x) { return a + (b - a) * x; };
+    // mise en place : la copie a la taille du titre multipliée par K (mêmes coupures de ligne), centrée à l'écran
+    function poser() {
+      var r = nom.getBoundingClientRect(), cs = getComputedStyle(nom), vw = innerWidth, vh = innerHeight;
+      K = Math.max(1, Math.min(vw < 700 ? 2 : 2.2, vw * .86 / r.width, vh * .42 / r.height));
+      // les mêmes lignes que le titre de l'accueil (les lettres séparées perdent un peu de crénage : on coupe à la main)
+      var mots = $$('.m', nom), mc = $$('.m', copie);
+      $$('br', copie).forEach(function (b) { b.parentNode.removeChild(b); });
+      mots.forEach(function (m, i) { if (i && m.offsetTop > mots[i - 1].offsetTop + 2) mc[i].parentNode.insertBefore(D.createElement('br'), mc[i]); });
+      copie.style.cssText = 'white-space:nowrap;width:' + (r.width * K * 1.1 + 10) + 'px;font-size:' + (parseFloat(cs.fontSize) * K) + 'px;text-align:' + cs.textAlign + ';letter-spacing:' + (parseFloat(cs.letterSpacing) * K || 0) + 'px';
+      // l'or court d'une lettre à l'autre comme sur le mot entier
+      $$('.m', copie).forEach(function (m) {
+        var W = m.getBoundingClientRect().width, x0 = m.getBoundingClientRect().left;
+        $$('.l', m).forEach(function (l) {
+          var ox = l.getBoundingClientRect().left - x0;
+          l.style.backgroundSize = (W * 2.6).toFixed(1) + 'px 100%';
+          l.style.backgroundPosition = (-.128 * W - ox).toFixed(1) + 'px 0';
+        });
+      });
+      var rc = copie.getBoundingClientRect(); G = { r: r, w: rc.width, h: rc.height };
+    }
+    var attentes = [D.fonts && D.fonts.ready ? D.fonts.ready : null, heroImg && heroImg.decode ? heroImg.decode().catch(function () {}) : null];
+    Promise.all(attentes).then(function () { pret = true; poser(); });
+    function dessine(t) {
+      if (!G) poser();
+      var vw = innerWidth, vh = innerHeight;
+      // les lettres se posent une à une, avec un éclat d'or
+      var a0 = 80, a1 = TL * .78, du = 380, pas = N > 1 ? (a1 - a0 - du) / (N - 1) : 0;
+      lettres.forEach(function (l, j) {
+        var x = dans(a0 + j * pas, a0 + j * pas + du, t), d = doux(x);
+        // le reflet qui passe sur tout le nom, à la fin du chargement
+        var re = Math.max(0, 1 - Math.abs((t - (TL * .8 + j * (TL * .2 / Math.max(1, N)))) / 140));
+        l.style.opacity = Math.min(1, x * 2.2).toFixed(3);
+        l.style.top = (-.22 * (1 - d)).toFixed(3) + 'em';
+        l.style.filter = 'brightness(' + (1 + .9 * (1 - d) * (x > 0 ? 1 : 0) + .55 * re).toFixed(3) + ') drop-shadow(.03em .05em 0 rgba(0,0,0,.42))';
+      });
+      // le panneau : plein écran, puis il se resserre jusqu'à l'enseigne
+      var P = plaque.getBoundingClientRect(), o = ease(dans(TL, TL + TT * .8, t)), x2 = dans(TL + TT * .76, TL + TT * .94, t);
+      pan.style.left = lerp(0, P.left, o).toFixed(1) + 'px'; pan.style.top = lerp(0, P.top, o).toFixed(1) + 'px';
+      pan.style.width = lerp(vw, P.width, o).toFixed(1) + 'px'; pan.style.height = lerp(vh, P.height, o).toFixed(1) + 'px';
+      pan.style.borderRadius = rond ? lerp(0, 50, o).toFixed(2) + '%' : '0';
+      pan.style.opacity = (1 - x2).toFixed(3);
+      pan.style.setProperty('--orn', (1 - dans(60, 420, t)).toFixed(3));
+      // le nom : du centre de l'écran à sa place sur l'enseigne
+      // centre sur centre : du milieu de l'écran au milieu du titre de l'accueil
+      var R = nom.getBoundingClientRect(), s = lerp(1, 1 / K, o);
+      var mx = lerp(vw / 2, R.left + R.width / 2, o), my = lerp(vh / 2, R.top + R.height / 2, o);
+      var tx = mx - G.w * s / 2, ty = my - G.h * s / 2;
+      copie.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+      // calage fin : chaque mot de la copie arrive exactement sur le sien (les lettres séparées perdent un peu de crénage,
+      // et l'interligne de la copie n'est pas tout à fait celui du titre)
+      var mcs = $$('.m', copie), mrs = $$('.m', nom);
+      mcs.forEach(function (m) { m.style.transform = ''; });
+      if (o > 0) mcs.forEach(function (m, i) {
+        if (!mrs[i]) return;
+        var a = m.getBoundingClientRect(), b = mrs[i].getBoundingClientRect();
+        m.style.transform = 'translate(' + ((b.left - a.left) * o / s).toFixed(2) + 'px,' + ((b.top - a.top) * o / s).toFixed(2) + 'px)';
+      });
+    }
+    function ouvrir() { if (ouvert) return; ouvert = true; H.classList.remove('ouverture'); H.classList.add('ouvre'); }
+    function finir() {
+      if (fin) return; fin = true;
+      H.classList.remove('ouverture', 'ouvre');
+      if (ov.parentNode) ov.parentNode.removeChild(ov);
+      mesurer(); if (lenis) { lenis.resize(); lenis.start(); }
+    }
+    function tic(now) {
+      if (fin || fige) return;
+      var dt = dernier == null ? 0 : Math.min(64, now - dernier); dernier = now;
+      // les lettres attendent leurs polices ; le chargement tient sur le nom posé tant que tout n'est pas prêt (2,5 s au plus)
+      if (!pret && now - debut < 900) dt = 0;
+      else if (!pret && now - debut < MAX - TT && t + dt > TL * .96) t = TL * .96; else t += dt;
+      if (t >= TL) ouvrir();
+      if (t >= TL + TT) { finir(); return; }
+      if (pret || now - debut >= 900) dessine(t);
+      requestAnimationFrame(tic);
+    }
+    function figer(ms) {
+      fige = true; pret = true; t = ms; poser();
+      if (t >= TL) {
+        ouvrir(); getComputedStyle(B).opacity;
+        (D.getAnimations ? D.getAnimations() : []).forEach(function (a) { try { a.pause(); a.currentTime = Math.min(t - TL, 5000); } catch (x) {} });
+      }
+      dessine(Math.min(t, TL + TT - 1));
+      return t;
+    }
     if (lenis) lenis.stop();
-    bj.addEventListener('click', function () { bj.classList.add('fin'); setTimeout(function () { if (lenis) lenis.start(); finBonjour(); }, 500); });
-    setTimeout(function () { if (bj) bj.classList.add('t1'); }, 60);
-    setTimeout(function () { if (bj) bj.classList.add('t2'); }, 700);
-    setTimeout(function () { if (bj) bj.classList.add('t3'); }, 1500);
-    setTimeout(function () { if (bj) bj.classList.add('fin'); }, 2450);
-    setTimeout(function () { if (lenis) lenis.start(); finBonjour(); }, 3150);
-  } else finBonjour();
+    ov.addEventListener('click', function () { if (t < TL) t = TL; });
+    var mImg = Q.match(/[?&]image=(\d+)/);
+    lettres.forEach(function (l) { l.style.opacity = 0; });
+    if (mImg) setTimeout(function () { figer(+mImg[1]); }, 0); else requestAnimationFrame(tic);
+    return { fige: figer, TL: TL, TT: TT };
+  })();
+  if (!window.OUVERTURE && lenis) lenis.start();
 })();

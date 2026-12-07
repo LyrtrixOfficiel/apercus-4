@@ -3,10 +3,11 @@
    L'idée : une boulangerie pâtisserie de centre-ville, lumineuse et gourmande. Le site est une longue vitrine éclairée
    qu'on parcourt de côté au défilement, rayon par rayon ; chaque produit (vraie photo détourée) est posé sur son étagère
    de verre avec son étiquette, il se soulève au survol, et « Mettre de côté » l'ajoute à la réservation pour demain.
-   Ce qui bouge : la vitrine qui s'allume (Bonjour), la vitrine qui glisse d'un rayon à l'autre entre deux pages,
+   Ce qui bouge : la vitrine qui s'allume (ouverture : les produits tombent sur l'étagère, le mur devient l'accueil), la vitrine qui glisse d'un rayon à l'autre entre deux pages,
    la longue vitrine qui défile de côté, les produits qui se soulèvent, la pancarte Ouvert / Fermé qui se retourne,
    le présentoir des pains qui tourne, les baguettes qui s'empilent, le plateau de la réservation qui se remplit.
-   Réglages d'adresse : ?sansbonjour (pas de volet), ?calme=1 (rien ne bouge), ?fixe=1 (captures),
+   Réglages d'adresse : ?sansbonjour (pas de chargement), ?calme=1 (rien ne bouge), ?fixe=1 (captures),
+   ?image=N (le chargement figé à N ms, pour les captures image par image),
    ?date=AAAA-MM-JJ et ?heure=HH:MM (vérifier la saison et les horaires un autre jour). */
 (function () {
   'use strict';
@@ -441,18 +442,12 @@
     '<div class="pd-bas"><p class="pd-ap">Aperçu préparé pour ' + e(NOM) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.<br><b>Cette maquette vous plaît ? Répondez simplement au message.</b></p>' +
     '<a class="kzp" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura<small>Site imaginé par Kazura</small></span></a></div></div></footer>';
   var passage = '<div class="passage" id="passage" aria-hidden="true"><span class="ps-mur"></span><span class="ps-et"><small>Rayon</small><b id="ps-t"></b></span></div>';
-  var salut = PRENOM ? 'Bonjour ' + e(PRENOM) + ',' : 'Bonjour,';
-  var trio = [L_VIENN[0], L_PATIS[0], L_PAINS[0]];
-  var bonjour = H.classList.contains('bonjour-actif') ?
-    '<div class="bonjour" id="bonjour" aria-hidden="true"><span class="bj-mur"></span><span class="reglette"></span><span class="bj-nuit"></span>' +
-    '<div class="bj-c"><p class="bj-s">' + salut + '</p><p class="bj-n">' + e(NOM) + '</p><p class="bj-me">' + e(METIER_V) + '</p></div>' +
-    '<div class="bj-et">' + trio.map(function (x, i) { return '<span class="bj-p" style="--i:' + i + ';--t:' + x.t + '">' + produit(x, '', true) + '</span>'; }).join('') + '</div></div>' : '';
 
   var CONSTR = { vitrine: pVitrine, pain: pPain, douceurs: pDouceurs, reserver: pReserver, boutique: pBoutique };
   function typo(h) { return h.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ').replace(/(\d) (h|€|parts|jours)\b/g, '$1 $2').replace(/(\d\d) (\d\d) (\d\d) (\d\d) (\d\d)/g, '$1 $2 $3 $4 $5'); }
   B.insertAdjacentHTML('afterbegin', typo(tete + '<main id="contenu">' + PAGES.map(function (p) {
     return '<div class="page p-' + p[0] + '" data-page="' + p[0] + '" hidden>' + CONSTR[p[0]]() + '</div>';
-  }).join('') + '</main>' + pied + passage + bonjour));
+  }).join('') + '</main>' + pied + passage));
 
   /* ---------------- défilement doux ---------------- */
   var lenis = null;
@@ -794,13 +789,192 @@
 
   /* ---------------- départ ---------------- */
   montrer(lireAncre() || 'vitrine');
-  var bj = $('#bonjour');
-  if (bj) {
-    var fin = function () { if (!bj.parentNode) return; bj.classList.add('part'); setTimeout(function () { if (bj.parentNode) bj.parentNode.removeChild(bj); H.classList.remove('bonjour-actif'); }, 800); };
-    requestAnimationFrame(function () { bj.classList.add('go'); });
-    setTimeout(fin, 2700);
-    bj.addEventListener('click', fin);
+  /* ---------------- Ouverture : la vitrine s'allume, les produits tombent sur l'étagère, puis le mur de faïence devient l'accueil ----------------
+     html.ouverture (posée par la page) : tout l'écran est le mur de faïence de l'accueil, la boutique encore éteinte ; la
+     réglette clignote et s'allume, puis les produits de l'accueil tombent un à un sur une étagère de verre (vraies photos
+     détourées). Ensuite le mur se resserre jusqu'à sa place dans l'accueil (le mur du comptoir, la vitrine ou l'arche selon
+     la disposition) et chaque produit glisse jusqu'à la sienne ; l'en-tête et les textes arrivent autour. Il attend les
+     polices et les photos des produits (0,8 s au moins, 2,5 s au plus).
+     OUVERTURE.fige(ms) arrête l'horloge et dessine cet instant (captures image par image, ?image=ms).
+     Au téléphone, la vitrine est sous le texte : si la place des produits est sous l'écran, ils se rangent en bas de
+     l'écran, dans la partie visible de la vitrine, et n'y descendent qu'au défilement (épingle). Rien ne part vers le bas. */
+  // Épingle (ouverture au téléphone) : si la place d'un élément de l'accueil est sous l'écran, il se pose en bas de l'écran,
+  // dans son cadre (un peu réduit s'il n'y tient pas entier), et ne rejoint sa place, à sa taille, qu'au fil du défilement
+  // (animation liée au défilement, sans saccade ; à défaut, au fil des évènements de défilement). Rendu si la largeur change.
+  function epingle(el, cadre) {
+    var dy = 0, k = 1, D = 1, lache = false, larg = innerWidth;
+    var defil = window.CSS && CSS.supports && CSS.supports('animation-timeline', 'scroll()');
+    function poser(y, s) {
+      el.style.translate = y ? '0 ' + y.toFixed(1) + 'px' : '';
+      el.style.scale = s < 1 ? s.toFixed(4) : '';
+      el.style.transformOrigin = s < 1 ? '50% 0' : '';
+    }
+    function suivre() { var f = Math.min(1, (window.scrollY || 0) / D); poser(dy * (1 - f), k + (1 - k) * f); }
+    function taille() {
+      if (Math.abs(innerWidth - larg) < 3) return;
+      dy = 0; k = 1; el.classList.remove('epingle'); poser(0, 1);
+      removeEventListener('scroll', suivre); removeEventListener('resize', taille);
+    }
+    return {
+      caler: function () {
+        if (!el || lache) return;
+        var vh = innerHeight, m = Math.max(14, vh * .025), r = el.getBoundingClientRect(), h = r.height / k, nat = r.top - dy;
+        var haut = cadre ? cadre.getBoundingClientRect().top + 10 : 0, y = 0, s = 1;
+        if (nat + h > vh - m) {
+          s = Math.max(.5, Math.min(1, (vh - m - haut) / h));
+          y = Math.min(0, Math.max(haut, vh - m - h * s) - nat);
+          if (!y) s = 1;
+        }
+        // la distance de défilement sur laquelle il rejoint sa place : jusqu'à ce que sa place soit entière à l'écran
+        D = Math.max(1, -y, nat + h - (vh - m));
+        if (Math.abs(y - dy) < .5 && Math.abs(s - k) < .002) return;
+        dy = y; k = s; poser(dy, k);
+      },
+      lacher: function () {
+        if (!el || lache) return; lache = true;
+        if (!dy) return;
+        if (defil) {
+          el.style.setProperty('--epi-dy', dy.toFixed(1) + 'px'); el.style.setProperty('--epi-s', k.toFixed(4));
+          el.style.setProperty('--epi-d', D.toFixed(1) + 'px'); el.classList.add('epingle');
+        } else addEventListener('scroll', suivre, { passive: true });
+        addEventListener('resize', taille);
+      }
+    };
   }
+  window.OUVERTURE = (function () {
+    if (!H.classList.contains('ouverture')) return null;
+    var hero = $('.page:not([hidden]) .heros');
+    if (!hero) { H.classList.remove('ouverture'); return null; }
+    var disp = hero.classList.contains('hb') ? 'b' : hero.classList.contains('hc') ? 'c' : 'a';
+    H.classList.add('ouv-' + disp);
+    var mur = disp === 'b' ? $('.hb-vit', hero) : disp === 'c' ? $('.hc-arche', hero) : $('.ha-mur', hero);
+    var vrais = $$(disp === 'c' ? '.hc-i' : '.prod-i', hero).filter(function (i) { return i.tagName === 'IMG'; });
+    // sur l'étagère du chargement : les trois premiers (la rangée du haut de la vitrine) ; les autres tombent ensuite à leur place
+    var lot = disp === 'b' ? vrais.filter(function (i) { return !i.closest('.bas'); }) : vrais.slice(0, 3);
+    // ce qui est épinglé au téléphone : la rangée du haut de la vitrine, le produit de l'arche, les produits du comptoir
+    var epi = disp === 'b' ? epingle($('.hb-et:not(.bas)', hero), mur) : disp === 'c' ? epingle($('.hc-prod', hero), mur) : epingle($('.ha-prods', hero), $('.h-photo', hero) || mur);
+    var TL = 1300, TT = 1000, MAX = 2500;
+    var ov = D.createElement('div'); ov.className = 'ouv'; ov.setAttribute('aria-hidden', 'true');
+    var fond = D.createElement('div'); fond.className = 'ouv-mur';
+    var nuit = D.createElement('div'); nuit.className = 'ouv-nuit';
+    var reg = D.createElement('span'); reg.className = 'reglette ouv-reg';
+    var et = D.createElement('span'); et.className = 'ouv-et';
+    fond.style.setProperty('--rc', getComputedStyle(mur).backgroundColor);
+    ov.appendChild(fond); ov.appendChild(nuit); ov.appendChild(et);
+    var P = vrais.map(function (v) {
+      var im = D.createElement('img'); im.className = 'ouv-p'; im.alt = ''; im.draggable = false; im.src = v.currentSrc || v.src;
+      var om = D.createElement('i'); om.className = 'ouv-om';
+      ov.appendChild(om); ov.appendChild(im);
+      return { v: v, im: im, om: om, lot: lot.indexOf(v), r: parseFloat(v.style.getPropertyValue('--r')) || 1 };
+    });
+    ov.appendChild(reg); B.appendChild(ov);
+    var pret = false, fin = false, ouvert = false, fige = false, t = 0, dernier = null, debut = performance.now(), G = null;
+    var dans = function (a, b, x) { return Math.min(1, Math.max(0, (x - a) / (b - a))); };
+    var ease = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    var lerp = function (a, b, x) { return a + (b - a) * x; };
+    // la boîte réelle d'une photo détourée posée en « contain », calée en bas
+    function boite(v, r) {
+      var R = v.getBoundingClientRect(), w = R.width, h = R.height;
+      if (w / h > r) w = h * r; else h = w / r;
+      return { l: R.left + (R.width - w) / 2, t: R.bottom - h, w: w, h: h };
+    }
+    // l'étagère du chargement : les produits du lot côte à côte, à la même échelle que dans l'accueil
+    function poser() {
+      var vw = innerWidth, vh = innerHeight, tel = vw < 700;
+      var lp = P.filter(function (p) { return p.lot >= 0; }).sort(function (a, b) { return a.lot - b.lot; });
+      var hs = lp.map(function (p) { return boite(p.v, p.r).h; }), hmax = Math.max.apply(null, hs.concat([1]));
+      var base = lp.length === 1 ? Math.min(vh * .4, tel ? 300 : 380) : Math.min(vh * (tel ? .24 : .34), 300), gap = Math.max(18, vw * .035);
+      var ws = lp.map(function (p, i) { return hs[i] / hmax * base * p.r; }), tot = ws.reduce(function (a, b) { return a + b; }, 0) + gap * (lp.length - 1);
+      var k = Math.min(1, vw * .84 / tot), y = vh * (tel ? .6 : .64), x = (vw - tot * k) / 2;
+      lp.forEach(function (p, i) { var w = ws[i] * k; p.a = { l: x, t: y - w / p.r, w: w, h: w / p.r }; x += w + gap * k; });
+      G = { y: y, l: (vw - tot * k) / 2 - vw * .05, w: tot * k + vw * .1 };
+      et.style.cssText = 'left:' + G.l.toFixed(1) + 'px;top:' + (y - 3).toFixed(1) + 'px;width:' + G.w.toFixed(1) + 'px';
+    }
+    var attentes = [D.fonts && D.fonts.ready ? D.fonts.ready : null].concat(P.map(function (p) { return p.im.decode ? p.im.decode().catch(function () {}) : null; }));
+    Promise.all(attentes).then(function () { pret = true; poser(); });
+    var n = Math.max(1, lot.length);
+    function dessine(t) {
+      epi.caler();
+      if (!G) poser();
+      var vw = innerWidth, vh = innerHeight;
+      // la réglette clignote puis s'allume, la boutique sort du noir
+      var cl = t < 50 ? .15 : t < 120 ? 1 : t < 170 ? .25 : t < 230 ? 1 : t < 260 ? .5 : 1;
+      var o = ease(dans(TL, TL + TT * .8, t)), R = mur.getBoundingClientRect();
+      nuit.style.opacity = (.5 * (1 - dans(90, 360, t)) * (t < 120 ? 1 : t < 170 ? .92 : 1)).toFixed(3);
+      // le mur se resserre jusqu'à sa place (le motif reste calé sur celui de l'accueil)
+      var cT = lerp(0, R.top, o), cL = lerp(0, R.left, o), cR = lerp(0, vw - R.right, o), cB = lerp(0, vh - R.bottom, o);
+      var rh = disp === 'c' ? R.width / 2 : disp === 'b' ? 40 : 0, rb = disp === 'b' ? 18 : 0;
+      fond.style.backgroundPosition = R.left.toFixed(1) + 'px ' + R.top.toFixed(1) + 'px';
+      fond.style.clipPath = 'inset(' + [cT, cR, cB, cL].map(function (x) { return x.toFixed(1) + 'px'; }).join(' ') + ' round ' + (rh * o).toFixed(1) + 'px ' + (rh * o).toFixed(1) + 'px ' + (rb * o).toFixed(1) + 'px ' + (rb * o).toFixed(1) + 'px)';
+      nuit.style.clipPath = fond.style.clipPath;
+      var fa = disp === 'a' ? dans(TL + TT * .3, TL + TT * .7, t) : dans(TL + TT * .78, TL + TT, t);
+      fond.style.opacity = (1 - fa).toFixed(3);
+      reg.style.left = cL.toFixed(1) + 'px'; reg.style.width = (vw - cL - cR).toFixed(1) + 'px'; reg.style.top = cT.toFixed(1) + 'px';
+      reg.style.opacity = (cl * (disp === 'b' ? 1 - fa : 1 - dans(TL + TT * .2, TL + TT * .6, t))).toFixed(3);
+      et.style.opacity = (1 - dans(TL, TL + TT * .3, t)).toFixed(3);
+      // les produits : ils tombent sur l'étagère, rebondissent, puis glissent chacun à sa place
+      P.forEach(function (p, i) {
+        var b = boite(p.v, p.r), x, y, w, h, rot = 0, sy = 1, ombre = 0, op = 1;
+        if (p.lot >= 0) {
+          var a = p.a, L = n === 1 ? TL * .5 : TL * (.3 + p.lot * .19), F = 320;
+          var u = dans(L - F, L, t), v = dans(L, L + 320, t);
+          var chute = (1 - u * u) * (a.t + a.h + 60), rebond = Math.sin(v * Math.PI) * a.h * .07 * (1 - v);
+          rot = u < 1 ? -11 * (1 - u) : 3.5 * Math.sin(v * Math.PI * 2) * (1 - v);
+          sy = v > 0 && v < .18 ? 1 - .07 * Math.sin(v / .18 * Math.PI) : 1;
+          ombre = u * (1 - dans(TL, TL + TT * .25, t));
+          var f = ease(dans(TL + TT * (.04 + p.lot * .05), TL + TT * (.74 + p.lot * .05), t));
+          x = lerp(a.l, b.l, f); w = lerp(a.w, b.w, f); h = lerp(a.h, b.h, f);
+          y = lerp(a.t - chute - rebond, b.t, f) - Math.sin(f * Math.PI) * Math.min(60, vh * .06);
+          rot *= 1 - f; op = t < L - F ? 0 : 1;
+          p.om.style.cssText = 'left:' + (a.l + a.w * .08).toFixed(1) + 'px;top:' + (G.y - 9).toFixed(1) + 'px;width:' + (a.w * .84).toFixed(1) + 'px;opacity:' + ombre.toFixed(3) +
+            ';transform:scale(' + (.5 + .5 * u).toFixed(3) + ')';
+        } else {
+          // les autres (la rangée du bas de la vitrine) tombent directement à leur place pendant l'ouverture
+          var q = dans(TL + TT * (.5 + (i % 3) * .08), TL + TT * (.5 + (i % 3) * .08) + 380, t), g = 1 - Math.pow(1 - q, 3);
+          x = b.l; w = b.w; h = b.h; y = b.t - (1 - g) * 90 + Math.sin(q * Math.PI) * -6; rot = -8 * (1 - g); op = Math.min(1, q * 3);
+          p.om.style.opacity = 0;
+        }
+        p.im.style.width = w.toFixed(1) + 'px'; p.im.style.height = h.toFixed(1) + 'px';
+        p.im.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg) scaleY(' + sy.toFixed(3) + ')';
+        p.im.style.opacity = op;
+      });
+    }
+    function ouvrir() { if (ouvert) return; ouvert = true; H.classList.remove('ouverture'); H.classList.add('ouvre'); }
+    function finir() {
+      if (fin) return; fin = true;
+      $$('.prod, .monte', hero).forEach(function (x) { x.classList.add('vu'); });
+      H.classList.remove('ouverture', 'ouvre', 'ouv-' + disp);
+      if (ov.parentNode) ov.parentNode.removeChild(ov);
+      epi.lacher();
+      mesurer(); if (lenis) { lenis.resize(); lenis.start(); }
+    }
+    function tic(now) {
+      if (fin || fige) return;
+      var dt = dernier == null ? 0 : Math.min(64, now - dernier); dernier = now;
+      // l'horloge part quand les photos sont prêtes ; le chargement tient sur l'étagère pleine tant que tout n'est pas prêt (2,5 s au plus)
+      if (!pret && now - debut < 700) dt = 0;
+      else if (!pret && now - debut < MAX - TT && t + dt > TL * .95) t = TL * .95; else t += dt;
+      if (t >= TL) ouvrir();
+      if (t >= TL + TT) { finir(); return; }
+      dessine(t);
+      requestAnimationFrame(tic);
+    }
+    function figer(ms) {
+      fige = true; pret = true; t = ms; poser();
+      if (t >= TL) {
+        ouvrir(); getComputedStyle(B).opacity;
+        (D.getAnimations ? D.getAnimations() : []).forEach(function (a) { try { a.pause(); a.currentTime = Math.min(t - TL, 5000); } catch (x) {} });
+      }
+      dessine(Math.min(t, TL + TT - 1));
+      return t;
+    }
+    if (lenis) lenis.stop();
+    ov.addEventListener('click', function () { if (t < TL) t = TL; });
+    var mImg = Q.match(/[?&]image=(\d+)/);
+    P.forEach(function (p) { p.im.style.opacity = 0; });
+    if (mImg) setTimeout(function () { figer(+mImg[1]); }, 0); else requestAnimationFrame(tic);
+    return { fige: figer, TL: TL, TT: TT };
+  })();
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { var pg = $('.page:not([hidden])'); ajuster(pg); mesurer(); if (lenis) lenis.resize(); });
   window.addEventListener('load', function () { mesurer(); if (lenis) lenis.resize(); });
 })();

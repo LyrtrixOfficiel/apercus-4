@@ -2,10 +2,12 @@
    La page entière est écrite ici à partir de window.FICHE (voir _outils/generer.py).
    L'idée : la nuit du boulanger. Chaque page est une heure (3 h le fournil, 4 h le pain, 5 h la vitrine, 6 h commander,
    7 h la boutique) et le site passe du brun de la nuit à la lumière blonde du matin.
-   Ce qui bouge : l'horloge de 3 h à 7 h et le four qui s'allume (Bonjour), le rideau de la boutique qui se lève,
+   Ce qui bouge : le chargement (la nuit passe dans un cadre, l'heure court de 3 h à 7 h, puis la photo d'accueil
+   s'ouvre à sa place),
    le voile de farine entre deux pages, la nuit au fournil qui défile de côté, la croûte qui dore au défilement,
    les photos qui dorent en arrivant, le bon de commande qui s'écrit.
-   Réglages d'adresse : ?sansbonjour (pas de volet), ?calme=1 (rien ne bouge), ?fixe=1 (captures),
+   Réglages d'adresse : ?sansbonjour (pas de chargement), ?calme=1 (rien ne bouge), ?fixe=1 (captures),
+   ?image=N (le chargement figé à N ms, pour les captures image par image),
    ?date=AAAA-MM-JJ et ?heure=HH:MM (vérifier la saison et les horaires un autre jour). */
 (function () {
   'use strict';
@@ -505,17 +507,17 @@
     '<div class="pd-bas"><p class="pd-ap">Aperçu préparé pour ' + e(NOM) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.<br><b>Cette maquette vous plaît ? Répondez simplement au message.</b></p>' +
     '<a class="kzp" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura<small>Site imaginé par Kazura</small></span></a></div></div></footer>';
   var voile = '<div class="voile" id="voile" aria-hidden="true"><span class="voile-c"></span><img class="voile-f" src="' + src(cle('voile'), true) + '" alt=""><p class="voile-t" id="voile-t"></p></div>';
-  var salut = PRENOM ? 'Bonjour ' + e(PRENOM) + ',' : 'Bonjour,';
-  var bonjour = H.classList.contains('bonjour-actif') ?
-    '<div class="bonjour" id="bonjour" aria-hidden="true"><div class="bj-four"><img src="' + src(cle('bonjour')) + '" alt="" decoding="async"><span class="bj-lueur"></span></div>' +
-    '<div class="bj-c"><p class="bj-h"><span id="bj-h">3</span><span class="bj-hh"> h </span><span id="bj-m">00</span></p><p class="bj-s">' + salut + '</p><p class="bj-n">' + e(NOM) + '</p><p class="bj-me">' + e(METIER_V) + '</p></div>' +
-    '<span class="bj-rideau" aria-hidden="true"></span></div>' : '';
+  // le chargement : un cadre où passe la nuit (photos de la nuit au fournil) et l'heure qui court
+  var ouverture = H.classList.contains('ouverture') ?
+    '<div class="ouv" id="ouv" aria-hidden="true"><div class="ouv-cadre">' + ['n1', 'n2', 'n4', 'n5'].map(function (k) {
+      return '<img class="ouv-im" src="' + src(cle(k), true) + '" alt="" decoding="async">';
+    }).join('') + '</div><p class="ouv-h"><span id="ouv-h">3</span> h <span id="ouv-m">00</span></p></div>' : '';
 
   var CONSTR = { fournil: pFournil, pain: pPain, vitrine: pVitrine, commander: pCommander, boutique: pBoutique };
   function typo(h) { return h.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ').replace(/(\d) (h|€|parts)\b/g, '$1 $2').replace(/(\d\d) (\d\d) (\d\d) (\d\d) (\d\d)/g, '$1 $2 $3 $4 $5'); }
   B.insertAdjacentHTML('afterbegin', typo(tete + '<main id="contenu">' + PAGES.map(function (p) {
     return '<div class="page p-' + p[0] + '" data-page="' + p[0] + '" hidden>' + CONSTR[p[0]]() + '</div>';
-  }).join('') + '</main>' + pied + voile + bonjour));
+  }).join('') + '</main>' + pied + voile + ouverture));
 
   /* ---------------- défilement doux ---------------- */
   var lenis = null;
@@ -832,34 +834,111 @@
     bornes(); majBon();
   })();
 
-  /* ---------------- Bonjour : l'horloge de 3 h à 7 h, le four s'allume, le rideau se lève ---------------- */
-  var bj = $('#bonjour');
-  function finBonjour() {
-    if (!bj) return;
-    var x = bj; bj = null;
-    x.classList.add('leve');
-    H.classList.remove('bonjour-actif');
-    setTimeout(function () { if (x.parentNode) x.parentNode.removeChild(x); }, 900);
-  }
+  /* ---------------- Ouverture : la nuit passe en une seconde, puis la photo d'accueil va à sa place ----------------
+     html.ouverture (posée par la page) : le site est déjà là, éteint. Dans un cadre au centre, quatre moments de la nuit
+     (la pâte, elle lève, la grigne, le four) passent en coupe franche pendant que l'heure court de 3 h à 7 h ; à 7 h, le
+     cadre montre la photo d'accueil, qui glisse et s'agrandit jusqu'à sa place exacte dans l'accueil pendant que le reste
+     de l'accueil arrive. Il attend les polices et les photos (0,8 s au moins, 2,5 s au plus).
+     OUVERTURE.fige(ms) arrête l'horloge et dessine cet instant (captures image par image, ?image=ms). */
   aller(lireAncre() || 'fournil', true);
-  if (bj) {
-    var hE = $('#bj-h'), mE = $('#bj-m'), t0 = null, DUREE = 1750;
-    bj.addEventListener('click', finBonjour);
-    var img0 = $('.bj-four img', bj);
-    var part = function () {
-      bj.classList.add('va');
-      (function tic(t) {
-        if (!bj) return;
-        if (t0 == null) t0 = t;
-        var p = Math.min(1, (t - t0) / DUREE), q = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-        var mins = Math.round(q * 240 / 5) * 5, h = 3 + Math.floor(mins / 60), m = mins % 60;
-        hE.textContent = h; mE.textContent = (m < 10 ? '0' : '') + m;
-        if (p < 1) requestAnimationFrame(tic); else { bj.classList.add('ouvre'); setTimeout(finBonjour, 750); }
-      })(performance.now());
-    };
-    if (img0.complete) part(); else { img0.addEventListener('load', part); img0.addEventListener('error', part); setTimeout(function () { if (!bj || bj.classList.contains('va')) return; part(); }, 700); }
-    setTimeout(finBonjour, 4200);
-  }
+  window.OUVERTURE = (function () {
+    var ov = $('#ouv');
+    if (!ov) return null;
+    var TL = 1150, TT = 950, MAX = 2500, FIN_NUIT = .74;
+    var cadre = $('.ouv-cadre', ov), ims = $$('.ouv-im', ov), hE = $('#ouv-h'), mE = $('#ouv-m'), heure = $('.ouv-h', ov);
+    var pg = $('.page:not([hidden])'), fig = pg && ($('.hc-v', pg) || $('.hb-ph', pg) || $('.ha-ph', pg));
+    var heroImg = fig && $('img', fig);
+    if (!fig || !heroImg) { ov.parentNode.removeChild(ov); H.classList.remove('ouverture'); return null; }
+    // la photo d'accueil, posée sur sa section le temps du voyage (sous les textes de l'accueil, au-dessus de la photo)
+    var vol = D.createElement('div'); vol.className = 'ouv-vol';
+    var volImg = D.createElement('img'); volImg.alt = ''; volImg.decoding = 'async'; vol.appendChild(volImg); fig.parentNode.appendChild(vol);
+    var pret = false, fin = false, ouvert = false, fige = false, t = 0, dernier = null, debut = performance.now();
+    var attentes = [D.fonts && D.fonts.ready ? D.fonts.ready : null,
+      (heroImg.decode ? heroImg.decode() : Promise.resolve()).catch(function () {}).then(function () {
+        volImg.src = heroImg.currentSrc || heroImg.src;
+        return volImg.decode ? volImg.decode().catch(function () {}) : null;
+      })].concat(ims.map(function (im) { return im.decode ? im.decode().catch(function () {}) : null; }));
+    Promise.all(attentes).then(function () { pret = true; });
+    // l'horloge ne part qu'une fois la première image de la nuit prête (le cadre n'apparaît jamais vide)
+    var premier = false;
+    (ims[0].decode ? ims[0].decode() : Promise.resolve()).catch(function () {}).then(function () { premier = true; });
+    var dans = function (a, b, x) { return Math.min(1, Math.max(0, (x - a) / (b - a))); };
+    var doux = function (x) { return 1 - Math.pow(1 - x, 3); };
+    var ease = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    var sin = function (x) { return .5 - .5 * Math.cos(Math.PI * x); };
+    var lerp = function (a, b, x) { return a + (b - a) * x; };
+    var rayon = parseFloat(getComputedStyle(fig).borderTopLeftRadius) || 0;
+    function cadreF() {
+      var vw = innerWidth, vh = innerHeight, w = vw < 700 ? Math.min(214, vw * .56) : Math.min(290, vw * .2), h = Math.min(w * 1.25, vh * .5);
+      w = h / 1.25;
+      return { l: (vw - w) / 2, t: (vh - h) / 2 - Math.min(30, vh * .04), w: w, h: h };
+    }
+    function dessine(t) {
+      var F = cadreF(), nuit = t < TL * FIN_NUIT;
+      // les quatre moments de la nuit, en coupe franche, chacun qui se pose (léger recul de l'image)
+      var n = ims.length, pas = TL * FIN_NUIT / n, k = Math.floor(t / pas);
+      cadre.style.cssText = 'left:' + F.l + 'px;top:' + F.t + 'px;width:' + F.w + 'px;height:' + F.h + 'px;opacity:' + (nuit && premier ? 1 : 0);
+      ims.forEach(function (im, i) {
+        var on = nuit && i === k;
+        im.style.opacity = on ? 1 : 0;
+        if (on) im.style.transform = 'scale(' + (1.16 - .16 * doux(dans(i * pas, (i + 1) * pas, t))).toFixed(4) + ')';
+      });
+      // l'heure : de 3 h 00 à 7 h 00, par cinq minutes, sous le cadre
+      var mins = Math.round(sin(dans(0, TL * .96, t)) * 48) * 5, h = 3 + Math.floor(mins / 60), m = mins % 60;
+      hE.textContent = h; mE.textContent = (m < 10 ? '0' : '') + m;
+      var sortH = dans(TL, TL + TT * .28, t);
+      heure.style.left = (F.l + F.w / 2) + 'px';
+      heure.style.top = (F.t + F.h + 18) + 'px';
+      heure.style.opacity = premier ? (1 - sortH).toFixed(3) : 0;
+      heure.style.transform = 'translate(-50%,' + (-14 * doux(sortH)).toFixed(1) + 'px)';
+      // à 7 h : la photo d'accueil dans le cadre, puis elle glisse jusqu'à sa place dans l'accueil
+      var R = fig.getBoundingClientRect(), o = ease(dans(TL, TL + TT * .78, t)), x = dans(TL + TT * .78, TL + TT, t);
+      vol.style.cssText = nuit ? 'opacity:0' : 'left:' + lerp(F.l, R.left, o).toFixed(1) + 'px;top:' + lerp(F.t, R.top, o).toFixed(1) + 'px;width:' + lerp(F.w, R.width, o).toFixed(1) +
+        'px;height:' + lerp(F.h, R.height, o).toFixed(1) + 'px;border-radius:' + lerp(4, rayon, o).toFixed(1) + 'px;opacity:' + (1 - x).toFixed(3) + ';--g:' + sin(dans(TL + TT * .15, TL + TT * .7, t)).toFixed(3);
+      volImg.style.objectPosition = getComputedStyle(heroImg).objectPosition;
+      volImg.style.transform = !nuit && t < TL ? 'scale(' + (1.16 - .16 * doux(dans(TL * FIN_NUIT, TL, t))).toFixed(4) + ')' : '';
+      fig.style.visibility = o >= 1 ? '' : 'hidden';
+    }
+    function ouvrir() {
+      if (ouvert) return; ouvert = true;
+      H.classList.remove('ouverture'); H.classList.add('ouvre');
+    }
+    function finir() {
+      if (fin) return; fin = true;
+      H.classList.remove('ouverture', 'ouvre');
+      fig.style.visibility = '';
+      [ov, vol].forEach(function (x) { if (x.parentNode) x.parentNode.removeChild(x); });
+      mesurer(); if (lenis) { lenis.resize(); lenis.start(); }
+    }
+    function tic(now) {
+      if (fin || fige) return;
+      var dt = dernier == null ? 0 : Math.min(64, now - dernier); dernier = now;
+      // on tient sur la photo d'accueil tant que photos et polices ne sont pas prêtes (2,5 s au plus en tout)
+      if (!premier && now - debut < 700) dt = 0;
+      if (!pret && now - debut < MAX - TT && t + dt > TL * .95) t = TL * .95; else t += dt;
+      if (t >= TL) ouvrir();
+      if (t >= TL + TT) { finir(); return; }
+      dessine(t);
+      requestAnimationFrame(tic);
+    }
+    function figer(ms) {
+      fige = true; premier = true; t = ms;
+      if (t >= TL) {
+        ouvrir();
+        getComputedStyle(B).opacity;
+        // les arrivées de l'accueil (transitions CSS) : à leur instant
+        (D.getAnimations ? D.getAnimations() : []).forEach(function (a) { try { a.pause(); a.currentTime = Math.min(t - TL, 5000); } catch (x) {} });
+      }
+      dessine(Math.min(t, TL + TT - 1));
+      return t;
+    }
+    if (lenis) lenis.stop();
+    ov.addEventListener('click', function () { if (t < TL) t = TL; });
+    var mImg = Q.match(/[?&]image=(\d+)/);
+    dessine(0);
+    if (mImg) setTimeout(function () { figer(+mImg[1]); }, 0); else requestAnimationFrame(tic);
+    return { fige: figer, TL: TL, TT: TT };
+  })();
   D.fonts && D.fonts.ready && D.fonts.ready.then(function () { var pg = $('.page:not([hidden])'); ajuster(pg); mesurer(); });
   window.addEventListener('load', function () { mesurer(); if (lenis) lenis.resize(); });
 })();

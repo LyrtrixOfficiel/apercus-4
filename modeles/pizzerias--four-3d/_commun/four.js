@@ -3,7 +3,9 @@
    #salle ou #emporter ou #camion selon le type, #venir. Chaque bloc « temps » est un plan de la scène : le défilement fait avancer
    la caméra et la pizza (le pâton s'étale, la sauce tourne, les ingrédients tombent, la pelle l'enfourne, elle cuit, elle sort).
    Le feu du four suit les vrais horaires de la fiche. La commande part par SMS ou par appel depuis le téléphone du visiteur :
-   rien n'est envoyé tout seul, aucun paiement, aucun prix inventé. */
+   rien n'est envoyé tout seul, aucun paiement, aucun prix inventé.
+   À l'ouverture, la scène sert de chargement : le four s'allume dans le noir, puis la caméra recule jusqu'à l'accueil.
+   ?sansbonjour saute ce chargement, ?image=N le fige à N ms (captures image par image). */
 (function () {
   'use strict';
   var F = window.FICHE || {}, D = document, H = D.documentElement, B = D.body, Q = location.search;
@@ -468,7 +470,7 @@
     mesures = tempsP.map(function (el) { var r = el.getBoundingClientRect(); return { top: r.top + y, h: r.height }; });
   }
   function positionScene() {
-    if (!a3d || !tempsP.length) return;
+    if (!a3d || !tempsP.length || OUV_ACTIF) return;
     var c = (lenis ? lenis.scroll : scrollY) + innerHeight * 0.5, n = tempsP.length, i, etat = null;
     for (i = 0; i < n; i++) {
       var M = mesures[i], q = (c - M.top) / M.h;
@@ -705,68 +707,91 @@
     });
   });
 
-  /* ================= le volet Bonjour : écrit en farine, puis soufflé ================= */
-  function bonjour() {
-    if (!H.classList.contains('bonjour-actif')) return;
-    var v = D.createElement('div'); v.className = 'bonjour'; v.setAttribute('role', 'presentation');
-    v.innerHTML = '<canvas></canvas><p class="bj-l" aria-live="polite">' + (PRENOM ? 'Bonjour ' + e(PRENOM) + ',' : 'Bonjour,') + ' ' + e(NOM) + '</p><p class="bj-m">' + e(metierAff) + '</p>';
-    B.appendChild(v);
-    var cv = $('canvas', v), x = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, Hh = innerHeight;
-    cv.width = W * dpr; cv.height = Hh * dpr; x.scale(dpr, dpr);
-    var st = getComputedStyle(H), fDisp = st.getPropertyValue('--f-titre').trim() || 'serif';
-    var o = D.createElement('canvas'), ox = o.getContext('2d'); o.width = W; o.height = Hh;
-    var t1 = PRENOM ? 'Bonjour ' + PRENOM + ',' : 'Bonjour,', t2 = NOM;
-    var s2 = Math.min(W * (W < 760 ? 0.15 : 0.085), Hh * 0.2), s1 = s2 * 0.45;
-    ox.fillStyle = '#fff'; ox.textAlign = 'center'; ox.textBaseline = 'middle';
-    function ligne(t, taille, y, poids) {
-      ox.font = (poids || '') + ' ' + taille + 'px ' + fDisp;
-      var w = ox.measureText(t).width; if (w > W * 0.9) { taille *= W * 0.9 / w; ox.font = (poids || '') + ' ' + taille + 'px ' + fDisp; }
-      ox.fillText(t, W / 2, y); return taille;
-    }
-    var mots = t2.split(' '), l2 = [t2];
-    ox.font = s2 + 'px ' + fDisp;
-    if (ox.measureText(t2).width > W * 0.9 && mots.length > 1) { var mi = Math.ceil(mots.length / 2); l2 = [mots.slice(0, mi).join(' '), mots.slice(mi).join(' ')]; }
-    var hTot = s1 * 1.4 + l2.length * s2 * 1.05, y0 = Hh * 0.47 - hTot / 2;
-    ligne(t1, s1, y0 + s1 * 0.5, 'italic');
-    l2.forEach(function (t, i) { ligne(t, s2, y0 + s1 * 1.4 + s2 * (0.55 + i * 1.05)); });
-    var data = ox.getImageData(0, 0, W, Hh).data, pas = W < 760 ? 2 : 2.4, grains = [];
-    for (var yy = 0; yy < Hh; yy += pas) for (var xx = 0; xx < W; xx += pas) if (data[((yy | 0) * W + (xx | 0)) * 4 + 3] > 140) grains.push({ tx: xx + Math.random() * pas, ty: yy + Math.random() * pas, x: xx + (Math.random() - 0.5) * 60, y: -20 - Math.random() * Hh * 0.6, d: Math.random() * 0.45, a: 0.7 + Math.random() * 0.3, vx: 0, vy: 0, s: 1.3 + Math.random() * 1.4 });
-    if (grains.length > 22000) grains = grains.filter(function (g, i) { return i % Math.ceil(grains.length / 22000) === 0; });
-    // un voile de farine autour, plus fin
-    for (var k = 0; k < (W < 760 ? 500 : 1400); k++) grains.push({ tx: Math.random() * W, ty: Hh * 0.18 + Math.random() * Hh * 0.64, x: Math.random() * W, y: -20 - Math.random() * Hh, d: Math.random() * 0.6, a: 0.12 + Math.random() * 0.2, vx: 0, vy: 0, s: 0.8 + Math.random() });
-    var t0 = performance.now(), fin = false, souffle = 1.75, total = 2.9;
-    function ferme() { if (fin) return; fin = true; v.classList.add('part'); setTimeout(function () { v.remove(); H.classList.remove('bonjour-actif'); }, 700); }
-    function image(now) {
-      if (fin) return;
-      var t = (now - t0) / 1000;
-      x.clearRect(0, 0, W, Hh);
-      x.fillStyle = '#f6efe2';
-      for (var i = 0; i < grains.length; i++) {
-        var g = grains[i], u = Math.max(0, Math.min(1, (t - g.d) / 0.95)), e2 = 1 - Math.pow(1 - u, 3);
-        var px, py;
-        if (t < souffle) { px = g.x + (g.tx - g.x) * e2; py = g.y + (g.ty - g.y) * e2; g.px = px; g.py = py; }
-        else {
-          var w = t - souffle - (g.tx / W) * 0.35; if (w < 0) { px = g.px; py = g.py; }
-          else { g.vx += (0.9 + Math.sin(g.ty * 0.05 + t * 3) * 0.4) * 0.9; g.vy += (Math.cos(g.tx * 0.04 + t * 2) - 0.6) * 0.35; g.px += g.vx; g.py += g.vy; px = g.px; py = g.py; }
-        }
-        var al = g.a * (t < souffle ? Math.min(1, u * 1.4) : Math.max(0, 1 - Math.max(0, t - souffle - (g.tx / W) * 0.35) * 1.5));
-        if (al <= 0.01) continue;
-        x.globalAlpha = al; x.fillRect(px, py, g.s, g.s);
-      }
-      x.globalAlpha = 1;
-      if (t > souffle + 0.15 && !v.classList.contains('ouvre')) { v.classList.add('ouvre'); H.classList.remove('bonjour-actif'); }
-      if (t > total) { ferme(); return; }
-      requestAnimationFrame(image);
-    }
-    requestAnimationFrame(image);
-    v.addEventListener('click', ferme); D.addEventListener('keydown', function k1() { ferme(); D.removeEventListener('keydown', k1); });
-  }
-
   /* ================= départ ================= */
   var h0 = location.hash.slice(1);
   var dep = IDS[h0] ? h0 : 'four';
   majCompo(); majCommande();
   montrer(dep);
-  if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { bonjour(); mesurer(); positionScene(); }); else bonjour();
+  /* ---------------- Ouverture : le four s'allume dans le noir, puis la caméra recule jusqu'au plan de l'accueil =================
+     html.ouverture (posée par la page) : la scène 3D elle-même sert de chargement. Dans le noir, la caméra est tout près de
+     la bouche du four ; le feu prend (les braises rougeoient, les flammes montent et lèchent la voûte, les étincelles), puis
+     la suspension s'allume en grésillant sur le plan de travail. Ensuite la caméra recule et glisse jusqu'au premier plan de
+     l'accueil, la carte du commerce et l'en-tête arrivent : aucun écran à part, c'est déjà le site.
+     Il attend les polices et la première image 3D (0,8 s au moins, 2,5 s au plus). Sans WebGL, pas de chargement.
+     OUVERTURE.fige(ms) arrête l'horloge et dessine cet instant (captures image par image, ?image=ms). */
+  var OUV_ACTIF = false;
+  window.OUVERTURE = (function () {
+    if (!H.classList.contains('ouverture')) return null;
+    var hero = pageCourante && $('.temps.heros', pageCourante);
+    if (!a3d || !hero || !tempsP.length) { H.classList.remove('ouverture'); return null; }
+    OUV_ACTIF = true;
+    var TL = 1400, TT = 1150, MAX = 2500;
+    var ov = D.createElement('div'); ov.className = 'ouv'; ov.setAttribute('aria-hidden', 'true'); B.appendChild(ov);
+    var pret = false, fin = false, ouvert = false, fige = false, t = 0, dernier = null, debut = performance.now();
+    var dans = function (a, b, x) { return Math.min(1, Math.max(0, (x - a) / (b - a))); };
+    var ease = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    var douxS = function (x) { return 1 - Math.pow(1 - x, 2.4); };
+    // le plan d'arrivée : celui de l'accueil ; le plan de départ : tout près du feu, dans la bouche du four
+    function fin3d() { return evalPlan(tempsP[0], 0); }
+    // au téléphone (cadre étroit), la caméra se tient en face de la bouche, assez loin pour que l'arc encadre le feu sans
+    // que l'on frôle l'intrados ; elle recule ensuite tout droit vers le plan de l'accueil
+    function depart(E) { var pt = petit(); return pt ? { tx: 0, ty: 1.2, tz: -6.6, az: 0, el: 0.055, dist: 19, fov: 48, ox: 0, oy: 0 } : { tx: 0.5, ty: 1.05, tz: -7.4, az: 0.07, el: 0.09, dist: 10.5, fov: E.fov, ox: 0, oy: 0 }; }
+    var attentes = [D.fonts && D.fonts.ready ? D.fonts.ready : null, new Promise(function (ok) { requestAnimationFrame(function () { requestAnimationFrame(ok); }); })];
+    Promise.all(attentes).then(function () { pret = true; });
+    function dessine(t) {
+      var E = fin3d(), S = depart(E), e = {}, k;
+      // le chargement : la caméra avance à peine vers le feu qui prend ; la lampe s'allume en grésillant à la fin
+      var p = dans(0, TL, t), o = ease(dans(TL, TL + TT * .92, t));
+      var feu = 1.1 * douxS(dans(0, TL * .8, t)) + (E.feu - 1.1) * o;
+      var g = t - TL * .7, lampe = g < 0 ? 0 : g < 60 ? .55 : g < 110 ? .08 : g < 170 ? .8 : g < 210 ? .3 : 1;
+      for (k in E) e[k] = E[k];
+      for (k in S) e[k] = S[k] + (E[k] - S[k]) * o;
+      e.dist = (S.dist - .7 * p) + (E.dist - (S.dist - .7)) * o;
+      e.az = S.az - .05 * p + (E.az - (S.az - .05)) * o;
+      e.feu = feu; e.lampe = E.lampe * Math.min(1, lampe * (1 - o) + o);
+      S3.set(e, true);
+      // le noir de la pièce : il ne recule qu'avec le feu, puis la lampe chasse le reste
+      var nuitA = 1 - dans(0, 260, t), nuitB = .86 * (1 - .55 * douxS(dans(80, TL * .8, t))) * (1 - dans(TL * .72, TL + TT * .5, t));
+      // au téléphone, le noir garde le comptoir du premier plan dans l'ombre : seule la bouche du four rougeoie
+      ov.style.background = 'radial-gradient(' + (petit() ? 'ellipse 80% 21% at 50% 53%' : 'ellipse 60% 55% at 50% 52%') + ', rgba(18,12,9,' + Math.max(nuitA, nuitB * .35).toFixed(3) + ') 0, rgba(18,12,9,' + Math.max(nuitA, petit() ? .92 * (1 - dans(TL * .72, TL + TT * .5, t)) : nuitB).toFixed(3) + ') 100%)';
+      // la lueur de braise du tout début (avant la première image 3D) s'efface quand le vrai feu prend
+      ov.style.setProperty('--braise', (1 - dans(120, 640, t)).toFixed(3));
+    }
+    function ouvrir() { if (ouvert) return; ouvert = true; H.classList.remove('ouverture'); H.classList.add('ouvre'); $$('.panneau', hero).forEach(function (x) { x.classList.add('vu'); }); }
+    function finir() {
+      if (fin) return; fin = true; OUV_ACTIF = false;
+      S3.set(fin3d(), true);
+      H.classList.remove('ouverture', 'ouvre');
+      if (ov.parentNode) ov.parentNode.removeChild(ov);
+      mesurer(); positionScene(); if (lenis) { lenis.resize(); lenis.start(); }
+    }
+    function tic(now) {
+      if (fin || fige) return;
+      var dt = dernier == null ? 0 : Math.min(64, now - dernier); dernier = now;
+      // le feu attend la première image 3D ; il tient tant que tout n'est pas prêt (2,5 s au plus)
+      if (!pret && now - debut < 600) dt = 0;
+      else if (!pret && now - debut < MAX - TT && t + dt > TL * .95) t = TL * .95; else t += dt;
+      if (t >= TL) ouvrir();
+      if (t >= TL + TT) { finir(); return; }
+      dessine(t);
+      requestAnimationFrame(tic);
+    }
+    function figer(ms) {
+      fige = true; pret = true; t = ms;
+      if (t >= TL) {
+        ouvrir(); getComputedStyle(B).opacity;
+        (D.getAnimations ? D.getAnimations() : []).forEach(function (a) { try { a.pause(); a.currentTime = Math.min(t - TL, 5000); } catch (x) {} });
+      }
+      dessine(Math.min(t, TL + TT - 1));
+      return t;
+    }
+    if (lenis) lenis.stop();
+    ov.addEventListener('click', function () { if (t < TL) t = TL; });
+    var mImg = Q.match(/[?&]image=(\d+)/);
+    dessine(0);
+    if (mImg) setTimeout(function () { figer(+mImg[1]); }, 0); else requestAnimationFrame(tic);
+    return { fige: figer, TL: TL, TT: TT };
+  })();
+  if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { mesurer(); positionScene(); });
   window.FOUR = { aller: aller, etat: function () { return { page: pageCourante && pageCourante.getAttribute('data-page'), a3d: a3d }; }, commande: texteCommande };
 })();

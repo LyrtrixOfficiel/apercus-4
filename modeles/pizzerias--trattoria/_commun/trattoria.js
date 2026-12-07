@@ -2,7 +2,7 @@
    Toute la maquette est écrite ici à partir de window.FICHE (voir _outils/generer.py).
    La pizzeria de quartier tenue par une famille : papier crème, une encre profonde, une didone italienne en très grand,
    une écriture manuscrite discrète pour les mots de la maison, de grandes photos réelles, des filets fins.
-   Le geste qui porte l'idée : « la pâte s'étire ». Un pâton rond qui s'ouvre jusqu'à découvrir le site (volet Bonjour),
+   Le geste qui porte l'idée : « la pâte s'étire ». À l'ouverture, le nom se compose sur une feuille crème puis prend sa place, les photos s'étirent d'un pâton rond ;
    un disque d'encre qui s'étale depuis le lien cliqué puis s'ouvre en anneau (changements de page), des photos qui
    passent d'un ovale de pâte à leur cadre. La demande part toujours du téléphone du visiteur : on voit le message
    exact avant de l'envoyer (SMS prérempli) ou ce qu'on dira en appelant.
@@ -544,18 +544,14 @@
     '<a class="kzp" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura<small>Site imaginé par Kazura</small></span></a>' +
     '<p class="pd-fin">Cette maquette vous plaît ? Répondez simplement au message.</p></div></div></footer>';
 
-  /* ---------- volet Bonjour et pâton (changements de page) ---------- */
-  var bonjour = H.classList.contains('bonjour-actif')
-    ? '<div class="bonjour" id="bonjour" aria-hidden="true"><div class="bj-trou"></div><div class="bj-txt"><i class="bj-rond"></i>' +
-      '<p class="bj-b">Bonjour' + (PRENOM ? ' ' + e(PRENOM) : '') + ',</p><p class="bj-nom">' + NOM.split(' ').map(function (m, i) { return '<span style="--i:' + i + '">' + e(m) + '</span>'; }).join(' ') + '</p><p class="bj-m">' + e(METIER) + (VILLE ? ', ' + e(VILLE) : '') + '</p></div></div>'
-    : '';
+  /* ---------- le pâton (changements de page) ---------- */
   var paton = '<div class="paton" id="paton" aria-hidden="true"><i class="pt-d" id="pt-d"></i><p class="pt-t" id="pt-t"></p></div>';
 
   var CONSTR = { accueil: pAccueil, carte: pCarte, salle: pSalle, emporter: pEmporter, tournee: pTournee, maison: pMaison, venir: pVenir };
   function typo(h) { return h.replace(/ ([?!:;»])/g, '\u202f$1').replace(/« /g, '«\u202f').replace(/\b(0\d) (\d\d) (\d\d) (\d\d) (\d\d)\b/g, '$1\u00a0$2\u00a0$3\u00a0$4\u00a0$5').replace(/(\d) (h|€|personnes)/g, '$1\u00a0$2'); }
   B.insertAdjacentHTML('afterbegin', typo(bande + tete + '<main id="contenu">' + PAGES.map(function (p) {
     return '<div class="page p-' + p[0] + '" data-page="' + p[0] + '" hidden>' + CONSTR[p[0]]() + '</div>';
-  }).join('') + '</main>' + pied + paton + bonjour));
+  }).join('') + '</main>' + pied + paton));
 
   /* ---------- défilement doux ---------- */
   var lenis = null;
@@ -859,13 +855,140 @@
   /* ---------- départ ---------- */
   var depart = lireAncre() || 'accueil';
   montrer(depart);
-  var bj = $('#bonjour');
-  if (bj) {
-    H.classList.add('bj-joue');
-    if (lenis) lenis.stop();
-    setTimeout(function () { bj.classList.add('ouvre'); }, 2350);
-    setTimeout(function () { bj.remove(); H.classList.remove('bonjour-actif', 'bj-joue'); if (lenis) lenis.start(); }, 3500);
-  }
   window.addEventListener('load', function () { var pg = $('.page:not([hidden])'); ajuster(pg); ranger(pg); mesurer(); });
+  /* ---------------- Ouverture : le nom se compose sur la carte, puis il prend sa place et la pâte s'étire ----------------
+     html.ouverture (posée par la page) : une feuille de papier crème, comme le haut de la carte du restaurant. Le métier et
+     la ville en capitales, puis le nom en grande didone, mot après mot (le même geste que les titres du site) ; dessous, le
+     double filet se trace pendant le chargement, et la signature de la maison s'écrit à la main. Puis tout glisse et se
+     réduit jusqu'à sa vraie place dans l'accueil (le nom sur le nom, le filet sur le filet en disposition b), les photos
+     s'étirent depuis un petit pâton rond jusqu'à leur cadre, le reste de l'accueil arrive.
+     Il attend les polices et la photo d'accueil (0,8 s au moins, 2,5 s au plus).
+     OUVERTURE.fige(ms) arrête l'horloge et dessine cet instant (captures image par image, ?image=ms). */
+  window.OUVERTURE = (function () {
+    if (!H.classList.contains('ouverture')) return null;
+    var pg = $('.page:not([hidden])'), hero = pg && $('.heros', pg), nom = hero && $('.nom', hero);
+    if (!nom) { H.classList.remove('ouverture'); return null; }
+    var sur = $('.sur', hero), sig = $('.h-signe', hero), dbl = $('.double', hero), img = $('.ph-i', hero);
+    var TL = 1300, TT = 1050, MAX = 2500;
+    var ov = D.createElement('div'); ov.className = 'ouv'; ov.setAttribute('aria-hidden', 'true');
+    var cSur = sur ? sur.cloneNode(true) : D.createElement('p'); cSur.className = 'sur vu ouv-sur';
+    var copie = nom.cloneNode(true); copie.removeAttribute('aria-label'); copie.className = 'nom vu ouv-nom';
+    var regle = D.createElement('i'); regle.className = 'ouv-regle';
+    var piste = D.createElement('i'); piste.className = 'ouv-regle ouv-piste';
+    // disposition c : la feuille du chargement devient le carton posé sur la photo (mêmes deux filets d'encadrement)
+    var carton = $('.h-carton', hero), feuille = null;
+    if (carton) { ov.classList.add('ouv-cadre'); H.classList.add('ouv-c'); feuille = D.createElement('i'); feuille.className = 'ouv-feuille'; hero.insertBefore(feuille, carton); }
+    var tmp = D.createElement('div'); tmp.innerHTML = mn(e(SIGNE), 'h-signe ouv-sig'); var cSig = tmp.firstChild;
+    ov.appendChild(cSur); ov.appendChild(copie); ov.appendChild(piste); ov.appendChild(regle); ov.appendChild(cSig); B.appendChild(ov);
+    var mots = $$('.m>span', copie), sigE = $('.mn-e', cSig), filet = $('.filet', cSur), surT = $('span', cSur);
+    var pret = false, fin = false, ouvert = false, fige = false, t = 0, dernier = null, debut = performance.now(), G = null;
+    var dans = function (a, b, x) { return Math.min(1, Math.max(0, (x - a) / (b - a))); };
+    var doux = function (x) { return 1 - Math.pow(1 - x, 3); };
+    var ease = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    var lerp = function (a, b, x) { return a + (b - a) * x; };
+    // la boîte du texte (les mots, pas la colonne du titre)
+    function boite(h) {
+      var l = 1e9, tp = 1e9, r = -1e9, b = -1e9;
+      $$('.m', h).forEach(function (m) { var q = m.getBoundingClientRect(); l = Math.min(l, q.left); tp = Math.min(tp, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom); });
+      return { l: l, t: tp, w: r - l, h: b - tp };
+    }
+    // mise en place : la copie du nom, plus grande, avec les mêmes coupures de ligne que le titre de l'accueil
+    function poser() {
+      ajuster(pg);
+      var r = boite(nom), fs = parseFloat(getComputedStyle(nom).fontSize), vw = innerWidth, vh = innerHeight;
+      var K = Math.max(1, Math.min(vw < 700 ? 1.7 : 2.1, vw * .84 / r.w, vh * .34 / r.h));
+      var mr = $$('.m', nom), mc = $$('.m', copie);
+      $$('br', copie).forEach(function (x) { x.parentNode.removeChild(x); });
+      mr.forEach(function (m, i) { if (i && m.offsetTop > mr[i - 1].offsetTop + 2) mc[i].parentNode.insertBefore(D.createElement('br'), mc[i]); });
+      copie.style.transform = 'none'; copie.style.fontSize = (fs * K) + 'px';
+      var c = copie.getBoundingClientRect(), bc = boite(copie);
+      if (sur) { cSur.style.width = sur.offsetWidth + 'px'; cSur.style.whiteSpace = 'normal'; }
+      G = { ox: bc.l - c.left, oy: bc.t - c.top, w: bc.w, h: bc.h, sw: cSur.offsetWidth, sh: cSur.offsetHeight, gw: cSig.offsetWidth, gh: cSig.offsetHeight };
+    }
+    var attentes = [D.fonts && D.fonts.ready ? D.fonts.ready : null, img && img.decode ? img.decode().catch(function () {}) : null];
+    Promise.all(attentes).then(function () { pret = true; G = null; });
+    function place(el, x, y, a, plus) { el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)' + (plus || ''); if (a != null) el.style.opacity = a.toFixed(3); }
+    function dessine(t) {
+      if (!G) poser();
+      var vw = innerWidth, vh = innerHeight, o = ease(dans(TL, TL + TT * .86, t));
+      poserFeuille(o);
+      // le nom : centré sur la feuille, puis centre sur centre jusqu'au titre de l'accueil
+      var R = boite(nom), sF = R.w / G.w, s = lerp(1, sF, o);
+      var x0 = (vw - G.w) / 2, y0 = vh * .47 - G.h / 2;
+      var bx = lerp(x0, R.l, o), by = lerp(y0, R.t, o);
+      copie.style.transform = 'translate(' + (bx - G.ox * s).toFixed(1) + 'px,' + (by - G.oy * s).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+      // les mots montent un à un, comme les titres du site
+      mots.forEach(function (m, i) { var x = doux(dans(120 + i * 120, 120 + i * 120 + 720, t)); m.style.transform = 'translateY(' + (108 * (1 - x)).toFixed(2) + '%)'; });
+      // le métier et la ville, au-dessus du nom ; ils rejoignent leur ligne de l'accueil
+      var sx = Math.max(16, Math.min(x0, vw - G.sw - 16)), sy = y0 - G.sh - Math.max(14, G.h * .08), S = sur && sur.getBoundingClientRect();
+      if (S) place(cSur, lerp(sx, S.left, o), lerp(sy, S.top, o), 1);
+      else place(cSur, sx, sy, 1 - dans(TL, TL + TT * .3, t));
+      filet.style.transform = 'scaleX(' + doux(dans(0, 520, t)).toFixed(3) + ')';
+      surT.style.opacity = dans(120, 520, t).toFixed(3);
+      // le double filet : il se trace pendant le chargement ; en b il devient celui de l'affiche, sinon il se retire
+      var p = doux(dans(150, TL * .93, t)), ry = y0 + G.h + Math.max(16, G.h * .1);
+      piste.style.left = x0.toFixed(1) + 'px'; piste.style.top = ry.toFixed(1) + 'px'; piste.style.width = G.w.toFixed(1) + 'px';
+      piste.style.opacity = (.22 * (1 - dans(TL, TL + 200, t))).toFixed(3);
+      if (dbl) {
+        var Db = dbl.getBoundingClientRect();
+        regle.style.left = lerp(x0, Db.left, o).toFixed(1) + 'px'; regle.style.top = lerp(ry, Db.top, o).toFixed(1) + 'px';
+        regle.style.width = lerp(G.w, Db.width, o).toFixed(1) + 'px'; regle.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+      } else {
+        var q = dans(TL, TL + TT * .45, t);
+        regle.style.left = (x0 + G.w * q).toFixed(1) + 'px'; regle.style.top = (ry - 30 * o).toFixed(1) + 'px';
+        regle.style.width = (G.w * (1 - q)).toFixed(1) + 'px'; regle.style.transform = 'scaleX(' + (q > 0 ? 1 : p).toFixed(3) + ')';
+        regle.style.transformOrigin = '0 50%'; regle.style.opacity = (1 - q).toFixed(3);
+      }
+      // la signature de la maison, écrite à la main sous le filet ; en a elle rejoint la sienne
+      var gx = x0 + G.w - G.gw, gy = ry + 18, Sg = sig && sig.getBoundingClientRect();
+      sigE.style.clipPath = 'inset(-30% ' + (100 - 108 * doux(dans(TL * .5, TL * .95, t))).toFixed(1) + '% -30% -5%)';
+      if (Sg) place(cSig, lerp(gx, Sg.left, o), lerp(gy, Sg.top, o), 1, ' rotate(-2deg)');
+      else place(cSig, gx, gy - 20 * o, 1 - dans(TL, TL + TT * .35, t), ' rotate(-2deg)');
+    }
+    function poserFeuille(o) {
+      if (!feuille) return;
+      var Hr = hero.getBoundingClientRect(), C = carton.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
+      feuille.style.left = lerp(-Hr.left, C.left - Hr.left, o).toFixed(1) + 'px'; feuille.style.top = lerp(-Hr.top, C.top - Hr.top, o).toFixed(1) + 'px';
+      feuille.style.width = lerp(vw, C.width, o).toFixed(1) + 'px'; feuille.style.height = lerp(vh, C.height, o).toFixed(1) + 'px';
+      feuille.style.setProperty('--om', (.5 * o).toFixed(3));
+    }
+    function heroVu() { $$('.nom, .sur, .ph, .monte, .etat, .mn, .double', hero).forEach(function (x) { x.classList.add('vu'); }); }
+    function ouvrir() { if (ouvert) return; ouvert = true; heroVu(); H.classList.remove('ouverture'); H.classList.add('ouvre'); }
+    function finir() {
+      if (fin) return; fin = true;
+      H.classList.remove('ouverture', 'ouvre');
+      if (ov.parentNode) ov.parentNode.removeChild(ov);
+      if (feuille && feuille.parentNode) feuille.parentNode.removeChild(feuille);
+      H.classList.remove('ouv-c');
+      mesurer(); if (lenis) { lenis.resize(); lenis.start(); }
+    }
+    function tic(now) {
+      if (fin || fige) return;
+      var dt = dernier == null ? 0 : Math.min(64, now - dernier); dernier = now;
+      // le nom attend sa police ; le chargement tient, filet presque tracé, tant que tout n'est pas prêt (2,5 s au plus)
+      if (!pret && now - debut < 700) dt = 0;
+      else if (!pret && now - debut < MAX - TT && t + dt > TL * .95) t = TL * .95; else t += dt;
+      if (t >= TL) ouvrir();
+      if (t >= TL + TT) { finir(); return; }
+      dessine(t);
+      requestAnimationFrame(tic);
+    }
+    function figer(ms) {
+      fige = true; pret = true; t = ms; G = null;
+      if (t >= TL) {
+        ouvrir(); getComputedStyle(B).opacity;
+        (D.getAnimations ? D.getAnimations() : []).forEach(function (a) { try { a.pause(); a.currentTime = Math.min(t - TL, 5000); } catch (x) {} });
+      }
+      dessine(Math.min(t, TL + TT - 1));
+      return t;
+    }
+    if (lenis) lenis.stop();
+    ov.addEventListener('click', function () { if (t < TL) t = TL; });
+    var mImg = Q.match(/[?&]image=(\d+)/);
+    dessine(0);
+    if (mImg) setTimeout(function () { figer(+mImg[1]); }, 0); else requestAnimationFrame(tic);
+    return { fige: figer, TL: TL, TT: TT };
+  })();
+  if (!window.OUVERTURE && lenis) lenis.start();
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { var pg = $('.page:not([hidden])'); ajuster(pg); mesurer(); });
 })();

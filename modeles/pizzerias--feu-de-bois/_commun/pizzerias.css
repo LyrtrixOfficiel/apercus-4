@@ -40,7 +40,7 @@ button { cursor: pointer; }
 h1, h2, h3, p { margin: 0; }
 
 /* titres */
-.t1, .t2, .h-nom, .ch-mot, .pz h3, .fam-t span, .iris-t, .bj-nom, .h-mot, .h-nomb, .pd-n, .logo b, .jr-n, .re-nb output, .ch-compte b {
+.t1, .t2, .h-nom, .ch-mot, .pz h3, .fam-t span, .iris-t, .h-mot, .h-nomb, .pd-n, .logo b, .jr-n, .re-nb output, .ch-compte b {
   font-family: var(--f-t); font-weight: var(--f-tw); text-transform: var(--f-tt); letter-spacing: var(--f-tl); line-height: var(--f-th);
 }
 .t1 { font-size: clamp(46px, 7.2vw, 132px); }
@@ -469,28 +469,7 @@ html[data-page=four] .pied::before { display: none; }
 .kzp span { display: grid; font-weight: 800; font-size: 18px; line-height: 1.1; }
 .kzp small { font-weight: 400; font-size: 12px; opacity: .7; }
 
-/* ---------------- la bouche du four : volet Bonjour et changements de page ---------------- */
-.bonjour { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #0a0504; overflow: hidden; --o: 0; cursor: pointer;
-  -webkit-mask-image: radial-gradient(ellipse calc(var(--o) * 92vmax + 1px) calc(var(--o) * 78vmax + 1px) at 50% 60%, transparent 96%, #000 100%);
-  mask-image: radial-gradient(ellipse calc(var(--o) * 92vmax + 1px) calc(var(--o) * 78vmax + 1px) at 50% 60%, transparent 96%, #000 100%); }
-html:not(.bonjour-actif) .bonjour { display: none; }
-.bonjour-actif body { overflow: hidden; }
-.bj-fond { position: absolute; inset: -4%; background-size: cover; background-position: center; opacity: 0; filter: blur(3px) saturate(.9); transform: scale(1.12); transition: opacity 1.6s ease, transform 3s cubic-bezier(.2, .7, .2, 1); }
-.bonjour::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 60%, transparent 20%, rgba(10, 5, 4, .9) 80%); pointer-events: none; }
-.bonjour::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse calc(var(--o) * 92vmax + 1px) calc(var(--o) * 78vmax + 1px) at 50% 60%, rgba(255, 214, 150, .95) 95%, rgba(255, 120, 30, .75) 100%, rgba(150, 40, 8, .35) 112%, transparent 135%); }
-.bj-braise { position: absolute; left: 50%; top: 60%; width: 46vmin; height: 46vmin; margin: -23vmin 0 0 -23vmin; border-radius: 50%; background: radial-gradient(circle, #ffe2a8 0, #ff9a3a 12%, rgba(255, 90, 20, .55) 32%, transparent 68%); opacity: 0; transform: scale(.1); transition: opacity 1s ease, transform 1.6s cubic-bezier(.2, .8, .2, 1); }
-.bj-txt { position: relative; text-align: center; padding: 0 24px; }
-.bj-b { font-family: var(--f-a); font-style: italic; font-weight: var(--f-aw); font-size: clamp(28px, 3.4vw, 54px); color: #ffe9cc; opacity: 0; transform: translateY(14px); transition: opacity .7s .35s, transform .9s .35s cubic-bezier(.2, .8, .2, 1); }
-.bj-nom { font-size: clamp(54px, 9vw, 170px); color: #fff0d8; text-shadow: 0 0 30px rgba(255, 130, 40, .75), 0 0 90px rgba(255, 90, 20, .5); opacity: 0; transform: scale(.94); filter: blur(8px); transition: opacity .9s .7s, transform 1.4s .7s cubic-bezier(.2, .8, .2, 1), filter .9s .7s; margin: 6px 0 10px; }
-.bj-m { font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: clamp(13px, 1.1vw, 17px); color: #ffc58c; opacity: 0; transition: opacity .7s 1.05s; }
-.bonjour.joue .bj-fond { opacity: .3; transform: none; }
-.bonjour.joue .bj-braise { opacity: 1; transform: scale(1); animation: braiseVit 1.6s ease-in-out infinite alternate 1s; }
-@keyframes braiseVit { to { transform: scale(1.12); opacity: .8; } }
-.bonjour.joue .bj-b, .bonjour.joue .bj-nom, .bonjour.joue .bj-m { opacity: 1; transform: none; filter: none; }
-.bonjour.ouvre { --o: 1.25; transition: --o 1.25s cubic-bezier(.55, 0, .35, 1); }
-.bonjour.ouvre .bj-txt { opacity: 0; transform: translateY(-30px) scale(1.04); transition: opacity .45s, transform .9s; }
-.bonjour.sort { opacity: 0; transition: opacity .45s; }
-
+/* ---------------- la bouche du four : changements de page ---------------- */
 .iris { position: fixed; inset: 0; z-index: 90; pointer-events: none; visibility: hidden; background: #0a0504; display: grid; place-items: center; --o: 1.25;
   -webkit-mask-image: radial-gradient(ellipse calc(var(--o) * 92vmax + 1px) calc(var(--o) * 78vmax + 1px) at 50% 58%, transparent 95%, #000 100%);
   mask-image: radial-gradient(ellipse calc(var(--o) * 92vmax + 1px) calc(var(--o) * 78vmax + 1px) at 50% 58%, transparent 95%, #000 100%); }
@@ -501,6 +480,37 @@ html:not(.bonjour-actif) .bonjour { display: none; }
 .iris-t { position: relative; z-index: 2; font-size: clamp(44px, 7vw, 120px); color: #fff0d8; text-shadow: 0 0 30px rgba(255, 130, 40, .8); opacity: 0; transform: translateY(16px); transition: opacity .25s, transform .4s; text-align: center; padding: 0 20px; }
 .iris.tient .iris-t { opacity: 1; transform: none; }
 .iris.tient::before { content: ''; position: absolute; left: 50%; top: 58%; width: 30vmin; height: 30vmin; margin: -15vmin; border-radius: 50%; background: radial-gradient(circle, rgba(255, 160, 70, .9), rgba(255, 80, 20, .35) 35%, transparent 70%); z-index: 1; }
+
+/* ---------------- Ouverture : la braise prend, le four monte en température, puis la bouche du four s'ouvre sur l'accueil ----------------
+   html.ouverture : le chargement (le site est dessous, déjà en place) ; html.ouvre : la bouche s'ouvre, l'accueil arrive. */
+html.ouverture body { overflow: hidden; }
+.ouv { position: fixed; inset: 0; z-index: 100; overflow: hidden; cursor: pointer; background: #0a0504; --o: 0;
+  -webkit-mask-image: radial-gradient(ellipse calc(var(--o) * 92vmax + 1px) calc(var(--o) * 78vmax + 1px) at 50% 58%, transparent 95%, #000 100%);
+  mask-image: radial-gradient(ellipse calc(var(--o) * 92vmax + 1px) calc(var(--o) * 78vmax + 1px) at 50% 58%, transparent 95%, #000 100%); }
+.ouv::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse calc(var(--o) * 92vmax + 1px) calc(var(--o) * 78vmax + 1px) at 50% 58%, rgba(255, 214, 150, .95) 94%, rgba(255, 120, 30, .8) 100%, rgba(150, 40, 8, .3) 115%, transparent 140%); }
+/* le feu vu par la bouche qui s'ouvre (sous le noir du four), qui se dissout dans l'accueil */
+.ouv-dedans { position: fixed; inset: -3%; z-index: 99; pointer-events: none; opacity: 0; background: #2a0e05 center / cover no-repeat;
+  filter: blur(6px) saturate(1.3) brightness(.9); }
+.ouv-fond { position: absolute; inset: -3%; background-size: cover; background-position: center; filter: blur(4px) saturate(1.25) brightness(.85); opacity: 0; }
+.ouv-braise { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); mix-blend-mode: screen;
+  background: radial-gradient(circle, #fff1cf 0, #ffc46e 9%, #ff8a2a 22%, rgba(255, 90, 20, .55) 42%, rgba(160, 30, 6, .25) 62%, transparent 72%); }
+.ouv-et { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ouv-c { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); text-align: center; white-space: nowrap; pointer-events: none; }
+.ouv-l { font-family: var(--f-a); font-style: italic; font-weight: var(--f-aw); font-size: clamp(20px, 1.9vw, 32px); color: #ffd9a8; margin-bottom: .1em; text-shadow: 0 0 18px rgba(255, 110, 30, .7); }
+.ouv-deg { font-family: var(--f-t); font-weight: var(--f-tw); letter-spacing: var(--f-tl); line-height: 1; font-size: clamp(76px, min(13vw, 22vh), 200px); color: #fff0d8;
+  text-shadow: 0 0 26px rgba(255, 140, 40, .9), 0 0 80px rgba(255, 80, 20, .6); font-variant-numeric: tabular-nums; }
+.ouv-deg span { font-size: .42em; vertical-align: .95em; margin-left: .08em; }
+html.ouverture .apercu, html.ouverture .tete { opacity: 0; }
+html.ouverture .tete { transform: translateY(-100%); }
+html.ouvre .apercu, html.ouvre .tete { transition: opacity .6s ease .45s, transform .8s cubic-bezier(.2, .8, .2, 1) .45s; }
+html.ouverture .heros .ph .ph-i { transform: scale(1.09) !important; filter: sepia(.55) saturate(1.7) brightness(.55) !important; transition: none !important; }
+html.ouverture .heros .tm .m > span { transform: translateY(108%) !important; transition: none !important; }
+html.ouvre .heros .tm .m > span { transition-delay: calc(.38s + var(--i) * 70ms); }
+html.ouverture .heros :is(.h-kick, .h-chapo, .hb, .soir, .h-mot, .h-nomb, .h-ville, .pelle-note, .h-pelle .pelle) { opacity: 0; transform: translateY(26px); }
+html.ouvre .heros :is(.h-kick, .h-chapo, .hb, .soir, .h-mot, .h-nomb, .h-ville, .pelle-note, .h-pelle .pelle) { transition: opacity .7s ease .5s, transform .9s cubic-bezier(.2, .8, .2, 1) .5s; }
+html.ouvre .heros :is(.h-mot, .h-kick) { transition-delay: .32s; }
+html.ouvre .heros :is(.hb, .soir, .pelle-note) { transition-delay: .62s; }
 
 /* ---------------- tablette et téléphone ---------------- */
 @media (max-width: 1180px) {
@@ -572,7 +582,7 @@ html:not(.bonjour-actif) .bonjour { display: none; }
   .sa-tete, .se-tete, .ve-tete { padding: 30px 20px 70px; }
   .sa-g { grid-template-columns: 1fr 1fr; grid-template-rows: 1.3fr 1fr; height: 76svh; }
   .sa-1 { grid-row: auto; grid-column: 1 / -1; }
-  .ho-l li { grid-template-columns: 1fr; gap: 2px; padding: 12px 18px; }
+  .ho-l li { grid-template-columns: 1fr; gap: 2px; padding: 12px 18px; transform: translateY(16px); } /* pas de glissement latéral : la page ne déborde pas */
   .zo-cond { grid-template-columns: 1fr; }
   .em-g .em-2 { margin-top: 20vw; }
   .ch-1, .ch-5 { min-height: 86svh; }

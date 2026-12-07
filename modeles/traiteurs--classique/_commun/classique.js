@@ -1,6 +1,8 @@
 /* Traiteurs, DA classique « Le grand jour » (04/12/2026). Écrit toute la page à partir de window.FICHE.
    Photoréaliste plein écran : montage lent, plans qui s'ouvrent du cinémascope au plein cadre, bandes noires entre les pages.
-   Le réglage « animations réduites » du système n'est jamais lu ; ?calme=1 coupe le mouvement. Script classique (file:// possible). */
+   À l'ouverture, une fente de cinémascope s'ouvre sur le premier plan, puis les bandes noires s'écartent (?sansbonjour la saute,
+   ?image=N la fige à N ms pour les captures). Le réglage « animations réduites » du système n'est jamais lu ; ?calme=1 coupe le
+   mouvement. Script classique (file:// possible). */
 (function () {
   'use strict';
   var F = window.FICHE || {}, D = document, H = D.documentElement, W = window;
@@ -357,13 +359,12 @@
       '<p class="hors-site">Cette maquette vous plaît' + NBSP + '? <b>Répondez simplement au message.</b></p>';
   }
 
-  function volet() {
-    return '<div class="bonjour" aria-hidden="true"><div class="bj-img">' + img('h1', { eager: true }) + '</div><div class="bj-txt"><p class="salut">Bonjour' + (PRENOM ? ' ' + e(PRENOM) : '') + ',</p>' +
-      '<p class="voici">voici le site de</p><p class="nom">' + e(NOM) + '</p></div><button class="passer" type="button">Passer</button></div>' +
-      '<div class="rideau" aria-hidden="true"><i></i><i></i><small></small><b></b></div>';
+  // les bandes noires des changements de page
+  function rideau() {
+    return '<div class="rideau" aria-hidden="true"><i></i><i></i><small></small><b></b></div>';
   }
 
-  D.body.insertAdjacentHTML('afterbegin', ponct(tete() + '<main id="contenu">' + pageAccueil() + pageDeroule() + pageFormules() + pageOccasions() + pageMaison() + pageDevis() + '</main>' + generique() + volet()));
+  D.body.insertAdjacentHTML('afterbegin', ponct(tete() + '<main id="contenu">' + pageAccueil() + pageDeroule() + pageFormules() + pageOccasions() + pageMaison() + pageDevis() + '</main>' + generique() + rideau()));
 
   // ---------- défilement doux ----------
   var lenis = null;
@@ -704,35 +705,84 @@
   if (!nomDe(location.hash) && location.hash.length > 1 && D.getElementById(location.hash.slice(1))) depart = null;
   montrer(depart || 'accueil');
   function pret() { ouv.classList.add('pret'); }
-  var bj = q('.bonjour');
-  if (!H.classList.contains('bonjour-actif') || !bj.animate) { H.classList.remove('bonjour-actif'); setTimeout(pret, 60); return; }
-  if (CALME) {
-    // ?calme=1 : le volet s'affiche déjà composé, sans mouvement, puis disparaît d'un coup
-    var finCalme = function () { H.classList.remove('bonjour-actif'); pret(); };
-    q('.passer', bj).addEventListener('click', finCalme);
-    setTimeout(finCalme, 2600); return;
-  }
-  if (lenis) lenis.stop();
-  var fini = false, minuteurs = [];
-  function finir() {
-    if (fini) return; fini = true;
-    minuteurs.forEach(clearTimeout);
-    var a = bj.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 650, easing: 'ease-out', fill: 'forwards' });
-    pret();
-    a.onfinish = function () { H.classList.remove('bonjour-actif'); if (lenis) lenis.start(); };
-  }
-  q('.passer', bj).addEventListener('click', finir);
-  var bjImg = q('.bj-img', bj), bjIm = q('.bj-img img', bj), sal = q('.salut', bj), voi = q('.voici', bj), nm = q('.nom', bj), tx = q('.bj-txt', bj);
-  var lent = 'cubic-bezier(.22,.61,.2,1)';
-  sal.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 150, easing: lent, fill: 'forwards' });
-  bjImg.animate([{ clipPath: 'inset(50% 0 50% 0)' }, { clipPath: 'inset(29% 0 29% 0)' }], { duration: 1200, delay: 800, easing: lent, fill: 'forwards' });
-  bjIm.animate([{ transform: 'scale(1.2)' }, { transform: 'scale(1.12)' }], { duration: 3400, delay: 800, easing: 'linear', fill: 'forwards' });
-  voi.animate([{ opacity: 0 }, { opacity: .85 }], { duration: 700, delay: 1250, easing: 'ease-out', fill: 'forwards' });
-  nm.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 1400, easing: lent, fill: 'forwards' });
-  minuteurs.push(setTimeout(function () {
-    bjImg.animate([{ clipPath: 'inset(29% 0 29% 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 950, easing: lent, fill: 'forwards' });
-    bjIm.animate([{ filter: 'brightness(.66)' }, { filter: 'brightness(.88)' }], { duration: 950, easing: 'ease-out', fill: 'forwards' });
-    tx.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'ease-in', fill: 'forwards' });
-  }, 2650));
-  minuteurs.push(setTimeout(finir, 3450));
+  /* ---------------- Ouverture : une fente de cinémascope s'ouvre sur le premier plan, puis les bandes noires s'écartent ----------------
+     html.chargement (posée par la page) : l'écran est noir, comme une salle avant la séance. Une fente horizontale s'ouvre
+     sur la vraie photo de l'accueil (le premier plan du montage, déjà en mouvement) jusqu'au format cinémascope, pendant que
+     le compteur du film défile sous l'image avec le métier et la ville. Puis les bandes noires s'écartent jusqu'au plein
+     cadre (le geste des plans du site et des changements de page), le titre et l'en-tête arrivent.
+     Il attend les polices et la première photo (0,8 s au moins, 2,5 s au plus).
+     OUVERTURE.fige(ms) arrête l'horloge et dessine cet instant (captures image par image, ?image=ms). */
+  W.OUVERTURE = (function () {
+    if (!H.classList.contains('chargement')) return null;
+    var page = q('.page:not([hidden])'), hero = page && q('.ouverture', page), mont = hero && q('.montage', hero), im = mont && q('.plan.actif img', mont);
+    if (!mont) { H.classList.remove('chargement'); return null; }
+    var TL = 1350, TT = 1000, MAX = 2500;
+    var ov = D.createElement('div'); ov.className = 'chg'; ov.setAttribute('aria-hidden', 'true');
+    ov.innerHTML = '<i class="chg-b"></i><i class="chg-b"></i><i class="chg-b"></i><i class="chg-b"></i>' +
+      '<span class="etiq chg-l">' + e(METIER) + ' à ' + e(VILLE) + '</span><span class="etiq chg-tc">00:00:00:00</span>';
+    D.body.appendChild(ov);
+    var bd = qa('.chg-b', ov), lb = q('.chg-l', ov), tc = q('.chg-tc', ov);
+    var pretOk = false, fin = false, ouvert = false, fige = false, t = 0, dernier = null, debut = performance.now();
+    var dans = function (a, b, x) { return Math.min(1, Math.max(0, (x - a) / (b - a))); };
+    var doux = function (x) { return 1 - Math.pow(1 - x, 3); };
+    var ease = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    var lerp = function (a, b, x) { return a + (b - a) * x; };
+    var deux = function (n) { return (n < 10 ? '0' : '') + n; };
+    var attentes = [D.fonts && D.fonts.ready ? D.fonts.ready : null, im && im.decode ? im.decode().catch(function () {}) : null];
+    Promise.all(attentes).then(function () { pretOk = true; });
+    function boite(el, x, y, w, h) { el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; el.style.width = Math.max(0, w).toFixed(1) + 'px'; el.style.height = Math.max(0, h).toFixed(1) + 'px'; }
+    function dessine(t) {
+      var vw = innerWidth, vh = innerHeight, M = mont.getBoundingClientRect();
+      var x0 = Math.max(0, M.left), x1 = Math.min(vw, M.right), y0 = Math.max(0, M.top), y1 = Math.min(vh, M.bottom), cy = (y0 + y1) / 2;
+      // la fente : un trait de lumière qui s'ouvre jusqu'au format cinémascope (2,39 : 1) pendant le chargement
+      var bande = Math.min((y1 - y0) * .46, Math.max((x1 - x0) / 2.39, vh * .26));
+      var h = 1.5 + (bande - 1.5) * doux(dans(90, TL * .92, t));
+      // puis les bandes noires s'écartent jusqu'au plein cadre
+      var o = ease(dans(TL, TL + TT * .9, t));
+      var L = lerp(x0, 0, o), R = lerp(x1, vw, o), T = lerp(cy - h / 2, 0, o), Bo = lerp(cy + h / 2, vh, o);
+      boite(bd[0], 0, 0, vw, T); boite(bd[1], 0, Bo, vw, vh - Bo);
+      boite(bd[2], 0, T - 1, L, Bo - T + 2); boite(bd[3], R, T - 1, vw - R, Bo - T + 2);
+      // sous l'image : le métier et la ville, le compteur du film (24 images par seconde)
+      var a = dans(120, 420, t) * (1 - dans(TL, TL + 260, t)), a2 = (.7 + .3 * dans(120, 420, t)) * (1 - dans(TL, TL + 260, t)), f = Math.floor(t / 1000 * 24);
+      tc.textContent = '00:00:' + deux(Math.floor(f / 24)) + ':' + deux(f % 24);
+      // le compteur au-dessus de la fente, à droite ; le métier et la ville dessous, à gauche
+      var mg = Math.min(48, Math.max(18, (x1 - x0) * .04)), ly = cy + h / 2 + 16 + 30 * o, ty = cy - h / 2 - 16 - tc.offsetHeight - 30 * o;
+      lb.style.transform = 'translate(' + (x0 + mg).toFixed(1) + 'px,' + ly.toFixed(1) + 'px)';
+      tc.style.transform = 'translate(' + (x1 - mg - tc.offsetWidth).toFixed(1) + 'px,' + ty.toFixed(1) + 'px)';
+      lb.style.opacity = a.toFixed(3); tc.style.opacity = a2.toFixed(3);
+    }
+    function ouvrir() { if (ouvert) return; ouvert = true; H.classList.remove('chargement'); H.classList.add('ouvre'); pret(); montage(true); }
+    function finir() {
+      if (fin) return; fin = true;
+      H.classList.remove('chargement', 'ouvre');
+      if (ov.parentNode) ov.parentNode.removeChild(ov);
+      if (lenis) { lenis.resize(); lenis.start(); }
+    }
+    function tic(now) {
+      if (fin || fige) return;
+      var dt = dernier == null ? 0 : Math.min(64, now - dernier); dernier = now;
+      // la fente tient, presque ouverte, tant que la photo et les polices ne sont pas prêtes (2,5 s au plus)
+      if (!pretOk && now - debut < MAX - TT && t + dt > TL * .95) t = TL * .95; else t += dt;
+      if (t >= TL) ouvrir();
+      if (t >= TL + TT) { finir(); return; }
+      dessine(t);
+      requestAnimationFrame(tic);
+    }
+    function figer(ms) {
+      fige = true; pretOk = true; t = ms;
+      if (t >= TL) {
+        ouvrir(); getComputedStyle(D.body).opacity;
+        (D.getAnimations ? D.getAnimations() : []).forEach(function (a) { try { a.pause(); a.currentTime = Math.min(t - TL, 5000); } catch (x) {} });
+      }
+      dessine(Math.min(t, TL + TT - 1));
+      return t;
+    }
+    if (lenis) lenis.stop();
+    ov.addEventListener('click', function () { if (t < TL) t = TL; });
+    var mImg = location.search.match(/[?&]image=(\d+)/);
+    dessine(0);
+    if (mImg) setTimeout(function () { figer(+mImg[1]); }, 0); else requestAnimationFrame(tic);
+    return { fige: figer, TL: TL, TT: TT };
+  })();
+  if (!W.OUVERTURE) setTimeout(pret, 60);
 })();
