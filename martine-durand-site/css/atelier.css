@@ -1,15 +1,18 @@
-/* Dessine et Sens : le même papier, mais les cercles verts prennent les couleurs de ses personnages. */
+/* Dessine et Sens : la même feuille, le même en-tête et le même pied que le cabinet ; les cercles verts prennent les
+   couleurs de ses personnages (bleu, orange, violet, vert). */
 .page-atelier { background-color: #fffdf7; }
 .page-atelier .pied { background: linear-gradient(#fffdf7, #f6f0ff 60%, #eef4e3); }
+.page-atelier .entete-contact.bouton-couleur { margin-top: 0; padding: 13px 22px; }
 
+/* ---------- l'accueil de l'atelier ---------- */
 .at-accueil {
   position: relative; min-height: 100svh; overflow: hidden;
   display: grid; grid-template-rows: auto 1fr; justify-items: center; text-align: center;
-  padding: calc(var(--haut) + clamp(34px, 7vh, 80px)) var(--marge) 30px;
+  padding: calc(var(--haut) + clamp(34px, 6vh, 70px)) var(--marge) 30px;
 }
 .at-accueil-texte { position: relative; z-index: 2; }
 .at-accueil .sur-titre { color: #e8741e; }
-.at-titre { font: 700 clamp(76px, 13vw, 190px)/.88 var(--main); letter-spacing: -.01em; margin: 6px 0 20px; }
+.at-titre { font: 700 clamp(76px, 12vw, 180px)/.88 var(--main); letter-spacing: -.01em; margin: 6px 0 18px; }
 .at-titre .mot { display: inline-block; white-space: nowrap; }
 .at-titre .l { display: inline-block; transform-origin: 50% 90%; }
 .js .at-titre .l { opacity: 0; transform: translateY(.5em) rotate(-14deg) scale(.6); }
@@ -18,7 +21,16 @@
 .at-titre .l:hover { animation: saut .6s var(--rebond); }
 @keyframes saut { 40% { transform: translateY(-.18em) rotate(-6deg); } }
 .at-titre .espace { display: inline-block; width: .28em; }
-.at-sous-titre { font: 380 clamp(20px, 1.8vw, 26px)/1.45 var(--serif); color: var(--encre-2); max-width: 620px; margin: 0 auto; }
+.at-sous-titre { font: 380 clamp(20px, 1.8vw, 26px)/1.45 var(--serif); color: var(--encre-2); max-width: 640px; margin: 0 auto 6px; }
+.at-sous-titre strong { font-weight: 500; color: var(--encre); }
+.insecable { white-space: nowrap; }
+.at-anime { font: italic 400 clamp(16px, 1.2vw, 18px)/1.4 var(--serif); color: var(--encre-3); margin: 0 0 26px; }
+.puces-atelier { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.puces-atelier a {
+  text-decoration: none; font-weight: 700; font-size: 15px; color: var(--c); background: #fff; padding: 9px 16px; border-radius: 99px;
+  border: 2px solid var(--c); box-shadow: 3px 4px 0 color-mix(in srgb, var(--c) 22%, #fff); transition: transform .35s var(--rebond), box-shadow .35s;
+}
+.puces-atelier a:hover { transform: translateY(-3px) rotate(-2deg); box-shadow: 4px 7px 0 color-mix(in srgb, var(--c) 30%, #fff); }
 
 /* les bulles de couleur : ses trois cercles, en couleurs */
 .bulles i {
@@ -28,36 +40,127 @@
 .bulles i::after { content: ''; position: absolute; inset: 22%; border-radius: 50%; background: var(--c); opacity: .14; }
 @keyframes bulle { 50% { transform: translate(10px, -16px) scale(1.06); } }
 
-.at-ronde { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: center; width: min(980px, 100%); height: clamp(280px, 44vh, 470px); margin-top: 10px; }
+.at-ronde { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: center; width: min(900px, 100%); height: clamp(240px, 36vh, 420px); margin-top: 16px; }
 .at-ronde .perso { height: 92%; width: auto; animation: danse 3.2s ease-in-out infinite; }
 .at-ronde .p-bleu { height: 88%; margin-right: -2%; }
 .at-ronde .p-orange { height: 96%; margin-bottom: 4%; animation-duration: 2.8s; animation-delay: -.8s; }
 .at-ronde .p-violet { height: 80%; animation-duration: 3.5s; animation-delay: -1.6s; }
 .at-ronde .p-vert { height: 86%; animation-delay: -2.2s; }
-.at-ronde .perso { width: auto; }
 .perso[data-vitesse] { translate: 0 var(--py, 0px); }
 
-/* les étapes, chacune tenue par un personnage */
-.at-etapes { padding: clamp(60px, 8vw, 120px) 0; }
-.at-etapes .cadre { display: grid; gap: clamp(60px, 9vw, 120px); }
-.etape { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); align-items: center; gap: clamp(20px, 4vw, 60px); max-width: 900px; }
-.etape:nth-child(2) { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); justify-self: end; }
-.etape:nth-child(2) .perso { order: 2; }
-.etape .perso { width: 100%; max-width: 260px; justify-self: center; animation: danse 3.4s ease-in-out infinite; }
-.etape:nth-child(2) .perso { animation-delay: -1.2s; }
-.etape:nth-child(3) .perso { max-width: 200px; animation-delay: -2s; }
-.etape-bulle {
-  position: relative; background: #fff; border-radius: 34px; padding: clamp(26px, 3.4vw, 44px);
-  border: 2.5px solid var(--c-e); box-shadow: 10px 12px 0 var(--c-o);
+/* ---------- les sections de l'atelier ---------- */
+.at-section { padding: clamp(80px, 10vw, 140px) 0; position: relative; scroll-margin-top: var(--haut); }
+.at-tete { margin-bottom: clamp(34px, 5vw, 60px); }
+.at-h2 { font: 700 clamp(50px, 5.6vw, 82px)/.95 var(--main); color: var(--encre); margin: 0 0 12px; letter-spacing: -.005em; }
+.at-chapeau { font: 380 clamp(19px, 1.5vw, 22px)/1.5 var(--serif); color: var(--encre-2); margin: 0; max-width: 620px; }
+
+/* les cours : deux grandes bulles, chacune tenue par un personnage */
+.cours-grille { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(26px, 4vw, 56px); align-items: start; }
+.cours {
+  position: relative; background: #fff; border-radius: 34px; padding: clamp(30px, 3.6vw, 48px); padding-top: clamp(40px, 4vw, 56px);
+  border: 2.5px solid var(--c-e); box-shadow: 10px 12px 0 var(--c-o); margin-top: 70px;
 }
-.e-orange { --c-e: #e8741e; --c-o: #fde3c8; }
-.e-violet { --c-e: #7e4fb8; --c-o: #e9ddf7; }
-.e-vert { --c-e: #4caa3a; --c-o: #ddf0d3; }
-.etape-quand { font: 700 13px/1.3 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--c-e); margin: 0 0 8px; }
-.etape h2 { font: 700 clamp(44px, 5vw, 66px)/1 var(--main); color: var(--encre); margin: 0 0 12px; }
-.etape-bulle > p:not(.etape-quand) { font-size: clamp(17px, 1.3vw, 19px); color: var(--encre-2); margin: 0; }
-.etape-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.etape .bouton-couleur { margin-top: 0; }
+.c-bleu { --c-e: #3a6fb6; --c-o: #dbe6f6; }
+.c-orange { --c-e: #e8741e; --c-o: #fde3c8; }
+.cours-perso { position: absolute; right: 22px; top: -100px; width: auto; height: 140px; animation: danse 3.4s ease-in-out infinite; }
+.c-orange .cours-perso { height: 130px; animation-delay: -1.2s; }
+.cours-quand { display: flex; align-items: center; gap: 10px; font: 700 13.5px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--c-e); margin: 0 0 12px; }
+.cours h3 { font: 700 clamp(38px, 3.4vw, 50px)/1 var(--main); color: var(--encre); margin: 0 0 22px; max-width: 80%; }
+.cours-points { list-style: none; padding: 0; margin: 0; display: grid; gap: 22px; }
+.cours-points > li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; }
+.cours-points .n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--c-e); color: var(--c-e); font: 700 22px/1 var(--main); }
+.cours-points strong { display: block; font: 420 clamp(20px, 1.6vw, 23px)/1.3 var(--serif); color: var(--encre); margin: 6px 0 10px; }
+.cours-points p { margin: 0; color: var(--encre-2); }
+.saisons, .techniques { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.saisons li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; padding: 10px 0; border-bottom: 1.5px dashed rgba(58, 111, 182, .25); color: var(--encre-2); }
+.saisons li:last-child { border-bottom: 0; }
+.saisons em { font: 700 20px/1 var(--main); font-style: normal; }
+.s-automne { color: #e8741e; }
+.s-hiver { color: #3a6fb6; }
+.s-printemps { color: #4caa3a; }
+.techniques { display: flex; flex-wrap: wrap; gap: 8px; }
+.techniques li { white-space: nowrap; padding: 8px 14px; border-radius: 99px; background: var(--c-o); color: #9a4a10; font-weight: 700; font-size: 15px; }
+.js .cours .techniques li { opacity: 0; transform: scale(.6); transition: opacity .5s, transform .7s var(--rebond); }
+.js .cours.vu .techniques li { opacity: 1; transform: none; }
+.js .cours.vu .techniques li:nth-child(1) { transition-delay: .6s; }
+.js .cours.vu .techniques li:nth-child(2) { transition-delay: .75s; }
+.js .cours.vu .techniques li:nth-child(3) { transition-delay: .9s; }
+
+/* le calendrier : trois colonnes de pastilles, une par séance */
+.at-calendrier { background: linear-gradient(#fffdf7, #fff6ec 20%, #f2f6fd 55%, #eff7ea 85%, #fffdf7); }
+.saisons-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px); }
+.saison { background: #fff; border-radius: 30px; padding: 28px 24px 30px; border: 2.5px solid var(--c-e); box-shadow: 8px 10px 0 var(--c-o); }
+.sa-automne { --c-e: #e8741e; --c-o: #fde3c8; }
+.sa-hiver { --c-e: #3a6fb6; --c-o: #dbe6f6; }
+.sa-printemps { --c-e: #4caa3a; --c-o: #ddf0d3; }
+.saison h3 { font: 700 clamp(36px, 3vw, 46px)/1 var(--main); color: var(--c-e); margin: 0 0 18px; }
+.saison ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.saison li {
+  display: grid; place-items: center; min-height: 46px; border-radius: 99px; font-weight: 700; font-size: 15.5px; color: var(--encre);
+  background: color-mix(in srgb, var(--c-o) 70%, #fff); border: 1.5px solid color-mix(in srgb, var(--c-e) 30%, #fff);
+}
+.saison sup { font-size: .65em; }
+.js .saison li { opacity: 0; transform: scale(.4) rotate(-8deg); transition: opacity .4s, transform .6s var(--rebond); }
+.js .saison.vu li { opacity: 1; transform: none; }
+.saison.vu li:nth-child(1) { transition-delay: .25s; } .saison.vu li:nth-child(2) { transition-delay: .31s; }
+.saison.vu li:nth-child(3) { transition-delay: .37s; } .saison.vu li:nth-child(4) { transition-delay: .43s; }
+.saison.vu li:nth-child(5) { transition-delay: .49s; } .saison.vu li:nth-child(6) { transition-delay: .55s; }
+.saison.vu li:nth-child(7) { transition-delay: .61s; } .saison.vu li:nth-child(8) { transition-delay: .67s; }
+.saison.vu li:nth-child(9) { transition-delay: .73s; } .saison.vu li:nth-child(10) { transition-delay: .79s; }
+
+/* les stages */
+.stages-grille { display: grid; grid-template-columns: 1fr 1fr .8fr; gap: clamp(20px, 3vw, 40px); align-items: stretch; }
+.stage { position: relative; background: #fff; border-radius: 30px; padding: 30px 28px; border: 2.5px solid var(--c-e); box-shadow: 9px 11px 0 var(--c-o); display: flex; flex-direction: column; transition: transform .5s var(--rebond); }
+.stage:hover { transform: translateY(-4px) rotate(-.6deg); }
+.st-violet { --c-e: #7e4fb8; --c-o: #e9ddf7; }
+.st-vert { --c-e: #4caa3a; --c-o: #ddf0d3; }
+.stage-n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--c-e); color: #fff; font: 700 24px/1 var(--main); margin-bottom: 16px; }
+.stage h3 { font: 700 clamp(34px, 2.8vw, 42px)/1 var(--main); color: var(--encre); margin: 0 0 10px; }
+.stage p { color: var(--encre-2); margin: 0 0 18px; }
+.stage-prix { margin-top: auto !important; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-top: 16px; border-top: 1.5px dashed color-mix(in srgb, var(--c-e) 35%, #fff); font: 400 clamp(28px, 2.4vw, 34px)/1 var(--serif); color: var(--c-e) !important; }
+.stage-prix span { font: 700 13px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--encre-3); }
+.stage-dates { align-self: start; position: relative; background: #2f2a4a; color: #fff; border-radius: 30px; padding: 30px 26px; overflow: visible; }
+.stage-dates .perso { position: absolute; right: 14px; top: -84px; height: 110px; width: auto; animation: danse 3.2s ease-in-out infinite; }
+.stage-dates .etape-quand { font: 700 13px/1.3 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: #cdb8f0; margin: 0 0 14px; }
+.stage-dates ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.stage-dates li { font: 700 clamp(26px, 2.2vw, 32px)/1.1 var(--main); }
+
+/* tarifs */
+.tarifs-atelier-grille { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(40px, 7vw, 110px); align-items: start; }
+.at-feuille { border: 2.5px solid #4caa3a; box-shadow: 10px 12px 0 #ddf0d3; border-radius: 34px; }
+.at-feuille h3 { color: #4caa3a; }
+.at-feuille dd { color: var(--encre); }
+.reglement { margin: 8px 0 0; color: var(--encre-2); }
+
+/* s'inscrire : le bulletin dessiné, qui se télécharge */
+.at-inscription { background: linear-gradient(#fffdf7, #fdf1ef 30%, #fdf1ef 70%, #fffdf7); }
+.inscription-grille { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(40px, 7vw, 110px); align-items: center; }
+.inscription-texte > p { font: 380 clamp(19px, 1.5vw, 22px)/1.6 var(--serif); color: var(--encre); max-width: 540px; }
+.inscription-texte > p a { color: #b8352a; font-weight: 500; }
+.bouton-pdf { margin: 8px 0 30px; }
+.at-coord { margin-top: 0; }
+.at-coord .i { background: #fde3dc; }
+.at-coord a, .at-coord .sans-lien { color: #2f2a4a; }
+.bulletin { position: relative; display: block; justify-self: center; width: min(100%, 380px); text-decoration: none; color: var(--encre); perspective: 1200px; }
+.bulletin-feuille {
+  display: grid; gap: 11px; background: #fff; border-radius: 6px; padding: 34px 30px 36px;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .06), 0 34px 60px -30px rgba(80, 30, 20, .45);
+  transform: rotate(-3deg); transition: transform .9s var(--doux);
+}
+.js .bulletin .bulletin-feuille { transform: translateY(70px) rotate(-12deg); opacity: 0; transition: transform 1.3s var(--rebond), opacity .6s; }
+.js .bulletin.vu .bulletin-feuille { transform: rotate(-3deg); opacity: 1; }
+.js .bulletin.vu:hover .bulletin-feuille { transform: rotate(0) translateY(-6px); transition-duration: .6s; }
+.b-titre { font: 700 30px/1 var(--main); color: #4caa3a; text-align: center; margin-bottom: 8px; }
+.b-ligne { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: end; font-size: 14px; }
+.b-ligne b { font-weight: 600; color: var(--encre-2); }
+.b-ligne i { height: 1px; border-bottom: 1.5px dotted #c9c3b2; margin-bottom: 4px; }
+.b-sous { font: 700 20px/1 var(--main); color: #4caa3a; margin-top: 8px; }
+.b-case { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--encre-2); }
+.b-case em { position: relative; width: 18px; height: 18px; border: 2px solid #4caa3a; border-radius: 5px; flex: none; }
+.b-case em::after { content: ''; position: absolute; left: 4px; top: 0; width: 5px; height: 10px; border: solid #d2473a; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) scale(0); transition: transform .5s var(--rebond); }
+.bulletin.vu .b-coche em::after { transform: rotate(45deg) scale(1); transition-delay: 1.3s; }
+.bulletin.vu .b-coche-2 em::after { transition-delay: 1.7s; }
+.bulletin-perso { position: absolute; right: -30px; bottom: -40px; height: 170px; width: auto; animation: danse 3s ease-in-out infinite; }
 
 .at-oeuvre { padding: 20px 0 clamp(80px, 10vw, 130px); text-align: center; }
 .oeuvre { margin: 0 auto; max-width: 860px; }
@@ -66,10 +169,18 @@
 .retour { display: inline-flex; align-items: center; gap: 10px; margin-top: 40px; font-weight: 700; color: var(--vert-profond); text-decoration: none; padding: 12px 20px; border-radius: 99px; border: 1.5px solid var(--trait); background: #fff; transition: transform .4s var(--doux); }
 .retour:hover { transform: translateX(-4px); }
 
+.menu-mobile nav a.mm-sous { font-size: clamp(21px, 5.8vw, 26px); padding-left: 18px; color: #2f2a4a; }
+
+@media (max-width: 1180px) {
+  .stages-grille { grid-template-columns: 1fr 1fr; }
+  .stage-dates { grid-column: 1 / -1; margin-top: 70px; }
+}
+
 @media (max-width: 820px) {
-  .at-accueil { min-height: 0; padding-top: calc(var(--haut) + 34px); }
+  .at-accueil { min-height: 0; padding-top: calc(var(--haut) + 30px); }
   .at-accueil .sur-titre { font-size: 11.5px; letter-spacing: .14em; }
   .at-titre { font-size: clamp(66px, 21vw, 92px); line-height: .9; }
+  .puces-atelier a { font-size: 14px; padding: 8px 13px; }
   .at-ronde { height: auto; margin-top: 30px; align-items: flex-end; }
   .at-ronde .perso, .at-ronde .p-bleu, .at-ronde .p-orange, .at-ronde .p-violet, .at-ronde .p-vert { height: auto; margin: 0; }
   .at-ronde .p-bleu { width: 22%; }
@@ -78,11 +189,32 @@
   .at-ronde .p-vert { width: 19%; }
   .bulles i:nth-child(1) { left: 2%; top: 64%; }
   .bulles i:nth-child(3) { top: 86%; }
-  .etape, .etape:nth-child(2) { grid-template-columns: 1fr; justify-self: stretch; gap: 0; }
-  .etape:nth-child(2) .perso { order: 0; }
-  .etape .perso { max-width: 150px; margin-bottom: -18px; position: relative; z-index: 1; }
-  .etape:nth-child(3) .perso { max-width: 120px; }
-  .etape-bulle { border-radius: 26px; box-shadow: 7px 8px 0 var(--c-o); }
-  .etape-actions .bouton { flex: 1 1 auto; justify-content: center; }
+
+  .at-section { padding: 80px 0; }
+  .at-h2 { font-size: clamp(46px, 13vw, 58px); }
+  .cours-grille { grid-template-columns: 1fr; gap: 20px; }
+  .cours { border-radius: 26px; padding: 34px 22px 26px; box-shadow: 7px 8px 0 var(--c-o); }
+  .cours-perso { height: 110px; top: -86px; right: 14px; }
+  .c-orange .cours-perso { height: 104px; }
+  .cours h3 { max-width: 100%; font-size: 38px; }
+  .cours-points > li { grid-template-columns: 34px 1fr; gap: 12px; }
+  .cours-points .n { width: 34px; height: 34px; font-size: 19px; }
+
+  .saisons-grille { grid-template-columns: 1fr; gap: 26px; }
+  .saison { border-radius: 26px; box-shadow: 7px 8px 0 var(--c-o); }
+
+  .stages-grille { grid-template-columns: 1fr; gap: 22px; }
+  .stage { border-radius: 26px; box-shadow: 7px 8px 0 var(--c-o); }
+  .stage-dates { margin-top: 64px; }
+
+  .tarifs-atelier-grille { grid-template-columns: 1fr; gap: 0; }
+  .at-feuille { border-radius: 26px; box-shadow: 7px 8px 0 #ddf0d3; }
+
+  .inscription-grille { grid-template-columns: 1fr; gap: 60px; }
+  .bouton-pdf { width: 100%; justify-content: center; }
+  .bulletin { width: 82%; justify-self: start; margin-left: 4%; }
+  .bulletin-perso { right: -36px; height: 140px; }
   .oeuvre .toile { padding: 8px; }
 }
+
+.calme .saison li, .calme .cours .techniques li, .calme .bulletin .bulletin-feuille { opacity: 1 !important; transform: none !important; }

@@ -1,4 +1,4 @@
-/* Martine Durand : défilement doux, apparitions, le fil de la goutte, les quatre visages, le formulaire.
+/* Martine Durand : défilement doux, apparitions, le fil de la goutte, le formulaire (les visages ne défilent plus, 01/12).
    Le réglage système « mouvements réduits » n'est jamais lu ; la version calme se demande avec ?calme=1. */
 (function () {
   'use strict';
@@ -21,7 +21,7 @@
   var hauteurEntete = function () { var e = $('.entete'); return e ? e.offsetHeight : 0; };
   var allerA = function (cible) {
     if (!cible) return;
-    var decalage = cible.id === 'accueil' || cible.id === 'psychotherapie' ? 0 : -hauteurEntete() - 10;
+    var decalage = cible.id === 'accueil' ? 0 : -hauteurEntete() - 10;
     if (lenis) lenis.scrollTo(cible, { offset: decalage, duration: 1.5 });
     else window.scrollTo({ top: cible.getBoundingClientRect().top + window.scrollY + decalage, behavior: calme ? 'auto' : 'smooth' });
   };
@@ -91,7 +91,7 @@
   }
 
   /* ---------- apparitions ---------- */
-  var aReveler = $$('[data-revele], .pied, .atelier-persos');
+  var aReveler = $$('[data-revele], .pied, .atelier-persos, .accueil-titre');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entrees) {
       entrees.forEach(function (en) {
@@ -101,9 +101,7 @@
     aReveler.forEach(function (el) { io.observe(el); });
   } else aReveler.forEach(function (el) { el.classList.add('vu'); });
   // l'accueil se montre tout de suite
-  requestAnimationFrame(function () { $$('.accueil [data-revele]').forEach(function (el) { el.classList.add('vu'); }); });
-  // le titre de la scène des visages
-  var titreEmotions = $('.emotions .titre-section');
+  requestAnimationFrame(function () { $$('.accueil [data-revele], .accueil-titre').forEach(function (el) { el.classList.add('vu'); }); });
 
   /* ---------- le fil de la goutte (écrans larges) ---------- */
   var fil = $('.fil');
@@ -131,12 +129,6 @@
     marques.forEach(function (m, i) { m.style.top = (positions[i] * 100) + '%'; });
   };
 
-  /* ---------- les quatre visages ---------- */
-  var emotions = $('.emotions');
-  var cartes = $$('.carte-emotion');
-  var rotations = [-3, 2.4, -1.6, 1.2];
-  var etatE = -1;
-
   /* ---------- la boucle d'image ---------- */
   var entete = $('.entete');
   var toileAccueil = $('.accueil-toile .toile');
@@ -153,7 +145,9 @@
 
     // l'accueil : la toile monte un peu moins vite et se balance
     if (toileAccueil && y < vh * 1.3) {
-      toileAccueil.style.transform = 'translateY(' + (y * 0.12).toFixed(1) + 'px) rotate(' + (-2.2 + y * 0.004).toFixed(2) + 'deg)';
+      // au téléphone la citation est juste dessous : la toile descend peu, sinon elle la recouvre
+      var glisse = innerWidth <= 820 ? Math.min(y * 0.04, 26) : y * 0.12;
+      toileAccueil.style.transform = 'translateY(' + glisse.toFixed(1) + 'px) rotate(' + (-2.2 + y * 0.004).toFixed(2) + 'deg)';
     }
 
     // le fil
@@ -188,30 +182,6 @@
     });
     liensNav.forEach(function (a) { a.classList.toggle('actif', a === actif); });
 
-    // les visages : chacun se pose sur le précédent
-    if (emotions) {
-      var r = emotions.getBoundingClientRect();
-      var course = r.height - vh;
-      var q = borne(-r.top / course, 0, 1);
-      if (r.top < vh * 0.5 && titreEmotions) titreEmotions.classList.add('vu');
-      var s = q * 3.35;
-      var e = 0;
-      cartes.forEach(function (c, k) {
-        if (k === 0) {
-          var couvert0 = borne(s, 0, 1);
-          c.style.transform = 'rotate(' + rotations[0] + 'deg) scale(' + (1 - couvert0 * 0.04).toFixed(4) + ')';
-          return;
-        }
-        var t = adoucir(borne(s - (k - 1), 0, 1));
-        var couvert = borne(s - k, 0, 1);
-        if (t > 0.5) e = k;
-        var dy = (1 - t) * (vh * 1.05);
-        var rot = rotations[k] + (1 - t) * (k % 2 ? 9 : -9);
-        c.style.transform = 'translateY(' + dy.toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg) scale(' + (1 - couvert * 0.04).toFixed(4) + ')';
-      });
-      if (e === 0 && s > 0.5 && s < 1) e = 0;
-      if (e !== etatE) { emotions.setAttribute('data-e', e); etatE = e; }
-    }
   }
   var tic = false;
   var demander = function () { if (!tic) { tic = true; requestAnimationFrame(function () { tic = false; image(); }); } };
@@ -220,7 +190,6 @@
   window.addEventListener('resize', function () { mesurer(); y0 = -1; demander(); });
   window.addEventListener('load', function () { mesurer(); y0 = -1; demander(); });
   mesurer();
-  if (emotions) emotions.setAttribute('data-e', '0');
   image();
 
   /* ---------- formulaire : version d'aperçu, rien ne part ---------- */

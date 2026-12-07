@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Dessine et Sens, l’atelier d’arts plastiques de Martine Durand à Décines</title>
-  <meta name="description" content="Dessine et Sens : l’atelier d’arts plastiques de Martine Durand à Décines, 2 heures par semaine et des stages pendant les vacances scolaires.">
+  <title>Dessine et Sens, atelier de dessin et de peinture à Décines, Martine Durand</title>
+  <meta name="description" content="Dessine et Sens : l’atelier de dessin et de peinture de Martine Durand à Décines. Programme 2026-2027, 30 séances le lundi après-midi, 6 participants maximum, stages, tarifs et bulletin d’inscription.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#fffdf7">
   <meta name="color-scheme" content="light">
@@ -37,8 +37,13 @@
   <symbol id="goutte" viewBox="0 0 40 56"><path fill="url(#g-goutte)" d="M20 1.5C17 8 6 22 6 35a14 14 0 0 0 28 0C34 22 23 8 20 1.5Z"/><path fill="#fff" opacity=".75" d="M13.5 33c.4-4.6 2.6-8.8 4.6-11.8.4-.6-.3-1.1-.8-.6-3 3.3-5.6 7.8-5.9 12.3-.1 1.2 2 1.3 2.1.1Z"/></symbol>
   <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
     <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a12 12 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A17.6 17.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m4.5 7.5 7.5 6 7.5-6"/></symbol>
+    <symbol id="i-lieu" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
     <symbol id="i-fleche" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-retour" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5Z"/><path d="M14 3.5v5h5M12 11.5v6M9.5 15l2.5 2.5 2.5-2.5"/></symbol>
+    <symbol id="i-rythme" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/></symbol>
+    <symbol id="i-public" viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3.2"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M2.8 19.5c.6-3.4 2.9-5.3 5.7-5.3s5.1 1.9 5.7 5.3M14.6 14.3c2.8-.3 5 1.4 5.8 4.7"/></symbol>
   </g>
 </svg>
 
@@ -53,29 +58,32 @@
     <a href="index.html#psychotherapie">Psychothérapie</a>
     <a href="index.html#approches">Approches</a>
     <a href="index.html#formes">Séances</a>
-    <a href="index.html#parcours">Parcours</a>
+    <a href="index.html#parcours">Avec qui</a>
     <a href="index.html#tarifs">Tarifs</a>
+    <a href="index.html#bibliotheque">Bibliothèque</a>
     <a href="dessine-et-sens.html" class="nav-atelier actif" aria-current="page">Dessine et Sens</a>
   </nav>
-  <a class="bouton bouton-plein entete-contact" href="index.html#contact">Me contacter</a>
+  <a class="bouton bouton-couleur entete-contact" href="#inscription">S’inscrire</a>
   <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu-mobile"><span class="bm-traits" aria-hidden="true"><i></i><i></i></span><span class="bm-mot">Menu</span></button>
 </header>
 
 <div class="menu-mobile" id="menu-mobile" hidden>
   <nav aria-label="Menu">
-    <a href="index.html"><span>Accueil</span></a>
-    <a href="index.html#psychotherapie"><span>Psychothérapie</span></a>
-    <a href="index.html#approches"><span>Une thérapie intégrative</span></a>
-    <a href="index.html#formes"><span>Sous quelle forme</span></a>
-    <a href="index.html#parcours"><span>Avec qui</span></a>
-    <a href="index.html#tarifs"><span>Tarifs</span></a>
     <a href="dessine-et-sens.html" class="mm-atelier" aria-current="page"><span>Dessine et Sens</span></a>
+    <a href="#cours" class="mm-sous"><span>Les cours</span></a>
+    <a href="#calendrier" class="mm-sous"><span>Le calendrier</span></a>
+    <a href="#stages" class="mm-sous"><span>Les stages</span></a>
+    <a href="#tarifs-atelier" class="mm-sous"><span>Tarifs</span></a>
+    <a href="#inscription" class="mm-sous"><span>S’inscrire</span></a>
+    <a href="index.html"><span>Psychothérapie, accueil</span></a>
+    <a href="index.html#approches"><span>Une thérapie intégrative</span></a>
     <a href="index.html#contact"><span>Me contacter</span></a>
   </nav>
-  <a class="mm-tel" href="tel:+33652143463"><svg class="i"><use href="#i-tel"/></svg>06 52 14 34 63</a>
+  <a class="mm-tel" href="tel:+33621523199"><svg class="i"><use href="#i-tel"/></svg>06 21 52 31 99</a>
 </div>
 
 <main id="contenu">
+  <!-- 1. L'ACCUEIL DE L'ATELIER -->
   <section class="at-accueil">
     <span class="bulles" aria-hidden="true">
       <i style="--x:6%;--y:22%;--t:70px;--c:#3a6fb6;--v:.5"></i>
@@ -86,9 +94,17 @@
       <i style="--x:94%;--y:46%;--t:22px;--c:#4caa3a;--v:1.3"></i>
     </span>
     <div class="at-accueil-texte">
-      <p class="sur-titre" data-revele>L’atelier d’arts plastiques de Martine Durand</p>
+      <p class="sur-titre" data-revele>L’atelier de dessin et de peinture de Martine Durand</p>
       <h1 class="at-titre">Dessine et Sens</h1>
-      <p class="at-sous-titre" data-revele style="--i:3">2 heures par semaine, et des stages pendant les vacances scolaires.</p>
+      <p class="at-sous-titre" data-revele style="--i:3">À Décines, le lundi après-midi. <strong class="insecable">Programme 2026-2027.</strong></p>
+      <p class="at-anime" data-revele style="--i:4">animé par Martine Durand, formée à l’École des Beaux-Arts</p>
+      <nav class="puces-atelier" data-revele style="--i:5" aria-label="Dans cette page">
+        <a href="#cours" style="--c:#3a6fb6">Les cours</a>
+        <a href="#calendrier" style="--c:#e8741e">Le calendrier</a>
+        <a href="#stages" style="--c:#7e4fb8">Les stages</a>
+        <a href="#tarifs-atelier" style="--c:#4caa3a">Tarifs</a>
+        <a href="#inscription" style="--c:#d2473a">S’inscrire</a>
+      </nav>
     </div>
     <div class="at-ronde" aria-hidden="true">
       <img class="perso p-bleu" data-vitesse="-.06" src="img/perso-bleu.webp" width="212" height="431" alt="">
@@ -98,36 +114,158 @@
     </div>
   </section>
 
-  <section class="at-etapes">
+  <!-- 2. LES DEUX COURS DU LUNDI -->
+  <section class="at-section" id="cours">
     <div class="cadre">
-      <article class="etape e-orange" data-revele>
-        <img class="perso" data-vitesse="-.05" src="img/perso-orange.webp" width="315" height="400" alt="" aria-hidden="true" loading="lazy">
-        <div class="etape-bulle">
-          <p class="etape-quand">Chaque semaine</p>
-          <h2>2 heures d’atelier</h2>
-          <p>Un atelier d’arts plastiques, animé par Martine Durand.</p>
+      <header class="at-tete" data-revele>
+        <p class="sur-titre" style="color:#3a6fb6">Les cours</p>
+        <h2 class="at-h2">Deux cours, le lundi</h2>
+        <p class="at-chapeau">6 participants maximum, au 33 avenue Jean Jaurès à Décines.</p>
+      </header>
+      <div class="cours-grille">
+        <article class="cours c-bleu" data-revele>
+          <img class="perso cours-perso" src="img/perso-bleu.webp" width="212" height="431" alt="" aria-hidden="true" loading="lazy">
+          <p class="cours-quand"><svg class="i"><use href="#i-rythme"/></svg>Lundi de 13&nbsp;h&nbsp;30 à 15&nbsp;h&nbsp;30</p>
+          <h3>La ligne et ses valeurs</h3>
+          <ol class="cours-points">
+            <li><span class="n">1</span><div><strong>Dessiner le monde tel que je le vois</strong>
+              <ul class="saisons">
+                <li><span>Vision d’artiste</span><em class="s-automne">automne</em></li>
+                <li><span>Composition et perspectives</span><em class="s-hiver">hiver</em></li>
+                <li><span>Contrastes et lumière</span><em class="s-printemps">printemps</em></li>
+              </ul></div></li>
+          </ol>
+        </article>
+        <article class="cours c-orange" data-revele style="--i:1">
+          <img class="perso cours-perso" src="img/perso-orange.webp" width="315" height="400" alt="" aria-hidden="true" loading="lazy">
+          <p class="cours-quand"><svg class="i"><use href="#i-rythme"/></svg>Lundi de 15&nbsp;h&nbsp;30 à 17&nbsp;h&nbsp;30</p>
+          <h3>La couleur&nbsp;: technique, créativité, expression</h3>
+          <ol class="cours-points">
+            <li><span class="n">2</span><div><strong>Faire chanter la couleur</strong>
+              <ul class="techniques"><li>Pastel, huile</li><li>Acrylique, gouache</li><li>Aquarelle, encre</li></ul></div></li>
+            <li><span class="n">3</span><div><strong>Plus d’un projet personnel&nbsp;!</strong>
+              <p>Reproduction de toile, sujet personnel, abstraction, mouvement, étude…</p></div></li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. LE CALENDRIER DES 30 SÉANCES -->
+  <section class="at-section at-calendrier" id="calendrier">
+    <div class="cadre">
+      <header class="at-tete" data-revele>
+        <p class="sur-titre" style="color:#e8741e">Le calendrier</p>
+        <h2 class="at-h2">30 séances, de septembre à juin</h2>
+        <p class="at-chapeau">Programme prévisionnel de 30 séances, susceptibles d’aménagement.</p>
+      </header>
+      <div class="saisons-grille">
+        <div class="saison sa-automne" data-revele>
+          <h3>Automne</h3>
+          <ul><li>28 sept.</li><li>5 oct.</li><li>12 oct.</li><li>19 oct.</li><li>2 nov.</li><li>9 nov.</li><li>16 nov.</li><li>23 nov.</li><li>7 déc.</li><li>14 déc.</li></ul>
         </div>
-      </article>
-      <article class="etape e-violet" data-revele>
-        <img class="perso" data-vitesse=".05" src="img/perso-violet.webp" width="215" height="350" alt="" aria-hidden="true" loading="lazy">
-        <div class="etape-bulle">
-          <p class="etape-quand">Pendant les vacances scolaires</p>
-          <h2>Des stages</h2>
-          <p>L’atelier propose aussi des stages pendant les vacances scolaires.</p>
+        <div class="saison sa-hiver" data-revele style="--i:1">
+          <h3>Hiver</h3>
+          <ul><li>4 janv.</li><li>11 janv.</li><li>18 janv.</li><li>25 janv.</li><li><span>1<sup>er</sup> févr.</span></li><li>8 févr.</li><li>15 févr.</li><li><span>1<sup>er</sup> mars</span></li><li>8 mars</li><li>15 mars</li></ul>
         </div>
-      </article>
-      <article class="etape e-vert" data-revele>
-        <img class="perso" data-vitesse="-.04" src="img/perso-vert.webp" width="169" height="381" alt="" aria-hidden="true" loading="lazy">
-        <div class="etape-bulle">
-          <p class="etape-quand">Pour s’inscrire</p>
-          <h2>Un message, un appel</h2>
-          <p>Pour tout renseignement, il suffit d’écrire ou d’appeler Martine.</p>
-          <div class="etape-actions">
-            <a class="bouton bouton-couleur" href="index.html#contact">Écrire à Martine<svg class="i"><use href="#i-fleche"/></svg></a>
-            <a class="bouton bouton-ligne" href="tel:+33652143463"><svg class="i"><use href="#i-tel"/></svg>06 52 14 34 63</a>
-          </div>
+        <div class="saison sa-printemps" data-revele style="--i:2">
+          <h3>Printemps</h3>
+          <ul><li>22 mars</li><li>5 avr.</li><li>26 avr.</li><li>3 mai</li><li>10 mai</li><li>31 mai</li><li>7 juin</li><li>14 juin</li><li>21 juin</li><li>28 juin</li></ul>
         </div>
-      </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LES STAGES -->
+  <section class="at-section" id="stages">
+    <div class="cadre">
+      <header class="at-tete" data-revele>
+        <p class="sur-titre" style="color:#7e4fb8">Les stages</p>
+        <h2 class="at-h2">Du lundi au jeudi</h2>
+        <p class="at-chapeau">De 13&nbsp;h&nbsp;30 à 17&nbsp;h&nbsp;30.</p>
+      </header>
+      <div class="stages-grille">
+        <article class="stage st-violet" data-revele>
+          <span class="stage-n">4</span>
+          <h3>Dessiner avec le cerveau droit</h3>
+          <p>Aborder les concepts du dessin</p>
+          <p class="stage-prix"><span>Dessin</span>250&nbsp;€</p>
+        </article>
+        <article class="stage st-vert" data-revele style="--i:1">
+          <span class="stage-n">5</span>
+          <h3>La couleur dans tous ses états</h3>
+          <p>La théorie des couleurs et ses techniques</p>
+          <p class="stage-prix"><span>Peinture</span>350&nbsp;€</p>
+        </article>
+        <aside class="stage-dates" data-revele style="--i:2">
+          <img class="perso" src="img/perso-violet.webp" width="215" height="350" alt="" aria-hidden="true" loading="lazy">
+          <p class="etape-quand">Les dates</p>
+          <ul>
+            <li>19 au 19 février 2026</li>
+            <li>19 au 22 juillet 2026</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. TARIFS ET RÈGLEMENT -->
+  <section class="at-section" id="tarifs-atelier">
+    <div class="cadre tarifs-atelier-grille">
+      <header class="at-tete" data-revele>
+        <p class="sur-titre" style="color:#4caa3a">Tarifs</p>
+        <h2 class="at-h2">Combien ça coûte</h2>
+        <p class="at-chapeau">Le règlement se fait par chèque.</p>
+      </header>
+      <div class="tarifs-feuille at-feuille" data-revele>
+        <h3>Un cours</h3>
+        <dl>
+          <div><dt>À l’année</dt><dd>400&nbsp;€</dd></div>
+          <div><dt>Au trimestre</dt><dd>175&nbsp;€<small>ou 3 × 60&nbsp;€</small></dd></div>
+        </dl>
+        <h3>Stages</h3>
+        <dl>
+          <div><dt>Dessin</dt><dd>250&nbsp;€</dd></div>
+          <div><dt>Peinture</dt><dd>350&nbsp;€</dd></div>
+        </dl>
+        <h3>Règlement</h3>
+        <p class="reglement">3 chèques de 60&nbsp;€ en début de module, encaissés à la fin de chaque mois, ou 1 chèque de 175&nbsp;€ encaissé le 2<sup>e</sup> mois du trimestre.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. S'INSCRIRE : le bulletin à télécharger, pas de paiement en ligne -->
+  <section class="at-section at-inscription" id="inscription">
+    <div class="cadre inscription-grille">
+      <div class="inscription-texte">
+        <header class="at-tete" data-revele>
+          <p class="sur-titre" style="color:#d2473a">S’inscrire</p>
+          <h2 class="at-h2">Le bulletin d’inscription</h2>
+        </header>
+        <p data-revele>Merci de remplir le bulletin et de l’envoyer à l’atelier, ou par mail à <a href="mailto:dessines.sens@gmail.com">dessines.sens@gmail.com</a>.</p>
+        <a class="bouton bouton-couleur bouton-pdf" href="docs/dessine-et-sens-programme-bulletin-2026-2027.pdf" download data-revele><svg class="i"><use href="#i-pdf"/></svg>Programme et bulletin (PDF)</a>
+        <ul class="coordonnees at-coord" data-revele>
+          <li><a href="tel:+33621523199"><svg class="i"><use href="#i-tel"/></svg><span>06 21 52 31 99</span></a></li>
+          <li><a href="mailto:dessines.sens@gmail.com"><svg class="i"><use href="#i-mail"/></svg><span>dessines.sens@gmail.com</span></a></li>
+          <li><span class="sans-lien"><svg class="i"><use href="#i-lieu"/></svg><span>Atelier Dessine et Sens, 33 avenue Jean Jaurès, 69150 Décines</span></span></li>
+        </ul>
+      </div>
+      <a class="bulletin" href="docs/dessine-et-sens-programme-bulletin-2026-2027.pdf" download data-revele aria-label="Télécharger le programme et le bulletin d’inscription (PDF)">
+        <span class="bulletin-feuille" aria-hidden="true">
+          <span class="b-titre">Bulletin d’inscription</span>
+          <span class="b-ligne"><b>Nom</b><i></i></span>
+          <span class="b-ligne"><b>Prénom</b><i></i></span>
+          <span class="b-ligne"><b>Téléphone</b><i></i></span>
+          <span class="b-ligne"><b>Email</b><i></i></span>
+          <span class="b-sous">Cours souhaités</span>
+          <span class="b-case b-coche"><em></em>La ligne et ses valeurs</span>
+          <span class="b-case"><em></em>La couleur</span>
+          <span class="b-sous">Stage souhaité</span>
+          <span class="b-case b-coche b-coche-2"><em></em>Dessin</span>
+          <span class="b-case"><em></em>Peinture</span>
+        </span>
+        <img class="perso bulletin-perso" src="img/perso-vert.webp" width="169" height="381" alt="" aria-hidden="true" loading="lazy">
+      </a>
     </div>
   </section>
 
@@ -137,7 +275,7 @@
         <div class="toile"><img src="img/persos.webp" width="885" height="571" alt="Aquarelle de Martine Durand : quatre personnages ronds et colorés, bleu, orange, violet et vert, qui dansent" loading="lazy"></div>
         <figcaption>Les personnages de l’atelier, aquarelle de Martine Durand</figcaption>
       </figure>
-      <a class="retour" href="index.html" data-revele><svg class="i"><use href="#i-retour"/></svg>Retour au site de Martine Durand</a>
+      <a class="retour" href="index.html" data-revele><svg class="i"><use href="#i-retour"/></svg>La psychothérapie avec Martine Durand</a>
     </div>
   </section>
 </main>
@@ -149,14 +287,14 @@
   </div>
   <p class="pied-phrase">C’est par le contact et la relation que nous guérissons.</p>
   <p class="pied-nom">Martine Durand</p>
-  <p class="pied-metier">Psychopraticienne intégrative <i class="pt"></i> Analyste transactionnelle certifiée EATA <i class="pt"></i> Art-thérapie</p>
+  <p class="pied-metier">Psychopraticienne <i class="pt"></i> Psychothérapie intégrative à Décines <i class="pt"></i> Atelier Dessine et Sens</p>
   <nav class="pied-nav" aria-label="Plan du site">
-    <a href="index.html#psychotherapie">Psychothérapie</a><a href="index.html#approches">Approches</a><a href="index.html#formes">Séances</a><a href="index.html#parcours">Parcours</a><a href="index.html#tarifs">Tarifs</a><a href="dessine-et-sens.html">Dessine et Sens</a><a href="index.html#contact">Contact</a>
+    <a href="index.html#psychotherapie">Psychothérapie</a><a href="index.html#approches">Approches</a><a href="index.html#formes">Séances</a><a href="index.html#parcours">Avec qui</a><a href="index.html#tarifs">Tarifs</a><a href="index.html#bibliotheque">Bibliothèque</a><a href="dessine-et-sens.html">Dessine et Sens</a><a href="index.html#contact">Contact</a>
   </nav>
   <p class="pied-coord"><a href="tel:+33652143463">06 52 14 34 63</a><i class="pt"></i><a href="mailto:martine.simiane.durand@gmail.com">martine.simiane.durand@gmail.com</a><i class="pt"></i><span>33 avenue Jean Jaurès, 69150 Décines</span></p>
   <div class="pied-bas">
     <span>© <span data-annee>2026</span> Martine Durand</span>
-    <span>Peintures et aquarelles&nbsp;: Martine Durand</span>
+    <span>Images&nbsp;: Martine Durand</span>
     <span>Site conçu par <a href="https://kazura.fr" target="_blank" rel="noopener">Kazura</a></span>
   </div>
 </footer>
