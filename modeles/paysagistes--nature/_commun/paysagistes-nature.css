@@ -85,11 +85,12 @@ b,strong{font-weight:var(--x-g)}
 .me-bas{position:relative;display:flex;flex-wrap:wrap;gap:10px;padding:10px 22px 30px}
 .me-bas .bt.plein{background:var(--sur-profond);border-color:var(--sur-profond);color:var(--profond)}
 
-/* ---------- l'ouverture (07/12/2026) : l'ombre d'un feuillage passe, le nom se pose à sa place ---------- */
+/* ---------- l'ouverture (07/12/2026) : la lumière tachetée d'un feuillage, le nom s'y pose, puis l'ombre se retire ---------- */
 .ouv{position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none}
 .ouv-fond{position:absolute;inset:0;background:var(--papier)}
-.ouv-bande{position:absolute;top:0;bottom:0;left:0;display:flex;width:calc(100vw + 2 * max(70vw,700px));transform:translate3d(100vw,0,0);will-change:transform}
-.ouv .ouv-nom{position:absolute;left:0;top:0;margin:0;color:#efe8d6;will-change:transform,opacity}
+.ouv-ombre{position:absolute;inset:0;-webkit-mask-image:radial-gradient(ellipse 62% 17% at 50% 50%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 62% 17% at 50% 50%,transparent 30%,#000 100%)}
+.ouv-feuil{position:absolute;left:0;top:0;width:150vw;height:112vw;background:url(photos/ombre-bord.webp) 0 0/100% 100% no-repeat;opacity:0;will-change:transform,opacity}
+.ouv .ouv-nom{position:absolute;left:0;top:0;margin:0;color:var(--encre);will-change:transform,opacity}
 .ouv .ouv-nom.encre{transition:color .5s}
 html.ouverture body{overflow:hidden}
 html.ouv-cache .heros .h-nom{visibility:hidden}

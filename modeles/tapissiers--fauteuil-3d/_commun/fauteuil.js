@@ -533,7 +533,7 @@
   /* ================================================================== départ : l'ouverture (07/12/2026 : remplace le volet Bonjour)
      Le chargement : l'atelier s'allume sur le fauteuil, vu de plus près, qui tourne lentement et se garnit couche par
      couche au rythme du chargement (polices et première image 3D ; 1,2 s au moins, 2,5 s au plus) : carcasse, sangles,
-     ressorts, crin, toile blanche. Quand tout est prêt, le tissu se tend sur le fauteuil pendant que la caméra recule
+     ressorts, crin, toile blanche, chaque couche posée d'un geste court, ses morceaux venus de tout près. Quand tout est prêt, le tissu se tend sur le fauteuil pendant que la caméra recule
      jusqu'au cadrage exact de l'accueil et que le texte, l'en-tête et le voile arrivent : la dernière image de
      l'ouverture est l'accueil. ?ouverture=0.4 fige le chargement à 40 %, ?ouverture=1.5 la transition à moitié. */
   (function () {
@@ -551,6 +551,9 @@
     function bor(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
     function sortie(x) { x = bor(x); return 1 - Math.pow(1 - x, 3); }
     function eio(x) { x = bor(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    function lisse01(x) { x = bor(x); return x * x * (3 - 2 * x); }
+    // quatre couches (sangles, ressorts, crin, toile) posées autour de 10, 30, 50 et 70 % du chargement
+    function marches(p) { var v = 0; for (var j = 0; j < 4; j++) v += lisse01((p - 0.05 - 0.2 * j) / 0.1); return v; }
     // le cadrage d'arrivée : exactement celui que l'accueil donne en haut de page
     function arrivee() { return adapter(POSES[DISP === 'b' ? 'herosB' : 'heros']); }
     // p : avancée du chargement (0 à 1) ; k : la transition (null pendant le chargement)
@@ -559,14 +562,17 @@
       var A = { az: B.az - 78 + 48 * sortie(p), el: B.el + 9, dist: B.dist * (PORTRAIT ? 0.5 : 0.8), x: B.x, y: B.y - 0.02, z: B.z, dx: 0, dy: PORTRAIT ? 0.04 : 0, coupe: 0, auto: 0 };
       CHAMPS.forEach(function (n) { if (n === 'defait') return; c[n] = A[n] + (B[n] - A[n]) * v; });
       S.cible = c; S.coupe = false; S.auto = 0; S.saut = true;
-      // la garniture : de la carcasse nue (5) à la toile blanche (1) pendant le chargement, puis le tissu (0)
-      S.defaitForce = k == null ? 5 - 4 * sortie(p) : 1 - eio(k / 0.6);
+      // la garniture : de la carcasse nue (5) à la toile blanche (1) pendant le chargement, puis le tissu (0). Chaque
+      // couche se pose d'un geste court entre deux paliers (jamais à moitié posée, jamais « déchirée ») et ses morceaux
+      // ne viennent que de tout près (S.envol) : pas de bouts de tissu qui flottent au-dessus du dossier
+      S.envol = 0.12;
+      S.defaitForce = k == null ? 5 - marches(p) : 1 - lisse01(k / 0.22);
     }
     var lache = false;
     function lacher() { if (lache) return; lache = true; H.classList.remove('ouv-tient'); }
     function finir() {
       lacher(); OUVRE = false;
-      S.defaitForce = null; S.saut = false;
+      S.defaitForce = null; S.envol = null; S.saut = false;
       H.classList.remove('ouverture'); el.remove();
       W.removeEventListener('wheel', bloque); W.removeEventListener('touchmove', bloque); W.removeEventListener('keydown', touche);
       if (lenis) lenis.start();

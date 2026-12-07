@@ -479,26 +479,30 @@
   }
   function etatFini() { var o = etatDepart(); ORDRE.forEach(function (k) { o[MAP[k]] = 1; }); o.arrosage = OFFRE.arrosage ? 1 : 0; o.dessouch = OFFRE.dessouchage || !OFFRE.abattage ? 1 : 0; o.vieille = 0; return o; }
 
-  /* ---------- l'ouverture (07/12/2026 : remplace le volet Bonjour) ----------
-     Le chargement : sur la nuit du site, une herbe sombre pousse du bas de l'écran pendant que le jardin 3D se prépare
-     (polices et première image de la scène ; 0,9 s au moins, 2,5 s au plus). Puis une tondeuse invisible la fauche de
-     gauche à droite, comme au passage de page : derrière, le vrai jardin, où l'herbe 3D pousse en vague du premier plan
-     vers la maison pendant que la caméra descend du ciel et se pose à sa place d'accueil ; le panneau monte. Aucun écran
-     intermédiaire : la dernière image de l'ouverture est l'accueil. ?ouverture=0.4 fige le chargement à 40 %,
-     ?ouverture=1.5 la transition à moitié (captures). */
-  var POSE_CIEL = [[1.2, 11.5, 21.0], [-0.2, -0.6, -1.5]], POSE_ARR = [[0.4, 3.2, 11.7], [-0.2, 0.4, -1.5]];
+  /* ---------- l'ouverture (07/12/2026 : remplace le volet Bonjour ; revue le 07/12 : une vraie tonte en bandes) ----------
+     Le chargement : sur la nuit du site, une herbe haute et sombre pousse du bas de l'écran et le nom du paysagiste
+     s'y pose, dans la typographie du titre de l'accueil, pendant que le jardin 3D se prépare (polices et première
+     image de la scène ; 1 s au moins, 2,5 s au plus). Puis la tonte : la pelouse est coupée en bandes droites, de
+     haut en bas, une bande après l'autre de gauche à droite ; chaque bande tondue est nette, claire ou foncée en
+     alternance comme sur un gazon soigné, avec son bord de coupe et quelques brins coupés. Derrière la coupe, la
+     bande s'efface sur le vrai jardin, où la caméra descend du ciel jusqu'à sa place d'accueil ; le nom glisse à sa
+     place dans le panneau, qui apparaît autour de lui. Aucun écran intermédiaire : la dernière image de l'ouverture
+     est l'accueil. ?ouverture=0.4 fige le chargement à 40 %, ?ouverture=1.5 la transition à moitié (captures). */
+  var POSE_CIEL = [[2.4, 21.0, 27.0], [-0.2, -1.2, -2.5]], POSE_ARR = [[0.4, 3.2, 11.7], [-0.2, 0.4, -1.5]];
   function borne(x, a, b) { return x < a ? a : x > b ? b : x; }
   function ouvrir(fini) {
-    var O = $('#ouv'), C = O && $('canvas', O);
-    if (!O || !C) { fini(); return; }
-    var X = C.getContext('2d'), T_MIN = 800, T_MAX = 2500, T_TR = 1400;
+    var O = $('#ouv'), C = O && $('canvas', O), N = $('#nom');
+    if (!O || !C || !N) { if (O) O.remove(); H.classList.remove('ouverture'); fini(); if (N) N.classList.add('vu'); return; }
+    var X = C.getContext('2d'), T_MIN = 1000, T_MAX = 2500, T_TR = 1900;
     var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
     H.classList.add('ouv-tient');
     var css = getComputedStyle(H);
     function couleur(v, d) { return css.getPropertyValue(v).trim() || d; }
     var NUIT = couleur('--nuit', '#0f1d17'), N2 = couleur('--nuit-2', '#182a22'), N3 = couleur('--nuit-3', '#22382e'), CL = couleur('--clair', '#a7d4b6');
-    var dpr = Math.min(2, window.devicePixelRatio || 1), L = 1, Hc = 1, br = [];
+    // les deux verts de la pelouse tondue (ceux du gazon 3D : une bande dans le sens de la coupe, l'autre à rebours)
+    var RAY = ['#88b055', '#4d6c28'];
+    var dpr = Math.min(2, window.devicePixelRatio || 1), L = 1, Hc = 1, br = [], NB = 5, LB = 1, brins = [];
     (function () {
       L = C.width = Math.round(innerWidth * dpr); Hc = C.height = Math.round(innerHeight * dpr);
       var s = 11, n = Math.round(innerWidth / 2.4);
@@ -506,63 +510,127 @@
       // trois rangs : au fond les plus hauts et les plus sombres, devant les plus courts, quelques pointes claires
       for (var i = 0; i < n; i++) { var c = r(); br.push({ x: (i + r()) / n * L, h: c < 0.45 ? 0.9 + r() * 0.45 : c < 0.85 ? 0.62 + r() * 0.4 : 0.34 + r() * 0.3, p: (r() - 0.5) * 0.8, w: 0.7 + r() * 0.8, c: c, d: r(), f: r() * 6.28 }); }
       br.sort(function (a, b) { return a.c - b.c; });
+      // les bandes de tonte : de 5 (téléphone) à 10 (grand écran), et les brins coupés qu'elles laissent
+      NB = Math.max(5, Math.min(10, Math.round(innerWidth / 75))); LB = L / NB;
+      for (var j = 0; j < NB * 26; j++) brins.push({ b: j % NB, x: r(), y: r(), a: r() * 3.14, l: 3 + r() * 6 });
     })();
     var LARG = L / br.length * 4.2;
+    var BANDE = document.createElement('canvas'), BX = BANDE.getContext('2d');
+    BANDE.width = Math.ceil(LB) + 2; BANDE.height = Hc;
+    // le grain du gazon tondu : de courts brins couchés dans le sens de la coupe, clairs et sombres
+    var GRAIN = (function () {
+      var g = document.createElement('canvas'), n = Math.round(56 * dpr); g.width = g.height = n;
+      var c = g.getContext('2d'), s = 5;
+      function r() { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }
+      for (var i = 0; i < 150; i++) { c.fillStyle = r() < 0.5 ? 'rgba(255,255,240,.2)' : 'rgba(10,25,5,.22)'; c.fillRect(r() * n, r() * n, Math.max(1, dpr * 0.9), (3 + r() * 7) * dpr); }
+      return BX.createPattern(g, 'repeat');
+    })();
+    // le nom : une copie du titre de l'accueil, même police, même corps, mêmes lignes
+    var clone = N.cloneNode(true); clone.removeAttribute('id'); clone.className = 'nom vu ouv-nom'; clone.setAttribute('aria-hidden', 'true');
+    O.appendChild(clone);
+    var G = {};
+    function mesurer() {
+      var r = N.getBoundingClientRect(), cs = getComputedStyle(N);
+      ['fontFamily', 'fontWeight', 'fontSize', 'lineHeight', 'letterSpacing', 'textTransform', 'color', 'fontStyle'].forEach(function (k) { clone.style[k] = cs[k]; });
+      clone.style.width = r.width + 'px';
+      G.cx = (innerWidth - r.width) / 2; G.cy = (innerHeight - clone.offsetHeight) / 2 - innerHeight * 0.06; G.fx = r.left; G.fy = r.top;
+    }
     function lisse(a, b, x) { x = borne((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }
     function sortie(x) { x = borne(x, 0, 1); return 1 - Math.pow(1 - x, 3); }
     function eio(x) { x = borne(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
-    // une image du voile : t en ms depuis le début, k l'avancée de la fauche (null pendant le chargement)
+    var TENUE = 0.16, FONTE = 0.3;
+    function coupe(i, k) { return k == null ? -1 : eio((k - i * 0.03) / 0.52) * Hc * (1.02 + TENUE + FONTE); }
+    // une image du voile : t en ms depuis le début, k l'avancée de la tonte (null pendant le chargement)
     function voile(t, k) {
       X.clearRect(0, 0, L, Hc);
-      var front = k == null ? -1 : -L * 0.1 + eio(k / 0.8) * L * 1.32, trace = L * 0.16;
-      if (front < L) { X.fillStyle = NUIT; X.fillRect(Math.max(0, front), 0, L, Hc); }
-      for (var i = 0; i < br.length; i++) {
+      var i, e, x0;
+      // la nuit et l'herbe haute, seulement là où la tondeuse n'est pas encore passée
+      X.save(); X.beginPath();
+      for (i = 0; i < NB; i++) { e = coupe(i, k); x0 = Math.floor(i * LB); if (e < Hc) X.rect(x0, Math.max(0, e), Math.ceil(LB) + 1, Hc - Math.max(0, e)); }
+      X.clip();
+      X.fillStyle = NUIT; X.fillRect(0, 0, L, Hc);
+      for (i = 0; i < br.length; i++) {
         var b = br[i], x = b.x;
         var g = sortie((t - b.d * 260 - (1 - b.c) * 120) / (T_MIN * 0.85));
         var hb = Hc * b.h * g;
-        if (k != null && x < front) hb *= Math.max(0, 1 - (front - x) / trace);
         if (hb < 2) continue;
         var w = LARG * b.w * (0.6 + 0.4 * g), pen = b.p + Math.sin(t / 900 + b.f) * 0.05;
         X.fillStyle = b.c < 0.45 ? N2 : b.c < 0.88 ? N3 : CL;
         X.globalAlpha = b.c < 0.88 ? 1 : 0.16;
         X.beginPath(); X.moveTo(x - w, Hc); X.quadraticCurveTo(x - w * 0.25, Hc - hb * 0.62, x + pen * hb * 0.32, Hc - hb); X.quadraticCurveTo(x + w * 0.25, Hc - hb * 0.62, x + w, Hc); X.fill();
       }
-      X.globalAlpha = 1;
+      X.globalAlpha = 1; X.restore();
+      if (k == null) return;
+      // les bandes tondues : nettes près de la coupe, puis elles s'effacent sur le jardin
+      var tenue = Hc * TENUE, fonte = Hc * FONTE;
+      for (i = 0; i < NB; i++) {
+        e = coupe(i, k); if (e <= 0) continue;
+        x0 = Math.floor(i * LB); var lw = Math.ceil(LB) + 1, bas = Math.min(e, Hc), haut = Math.max(0, e - tenue - fonte);
+        if (bas <= haut) continue;
+        // la bande : son vert, son grain, puis elle s'efface derrière la coupe (masque en dégradé)
+        BX.globalCompositeOperation = 'source-over'; BX.clearRect(0, 0, BANDE.width, Hc);
+        BX.fillStyle = RAY[i % 2]; BX.fillRect(0, haut, lw, bas - haut);
+        BX.save(); BX.translate(-x0, 0); BX.fillStyle = GRAIN; BX.fillRect(x0, haut, lw, bas - haut); BX.restore();
+        var gr = BX.createLinearGradient(0, e, 0, e - tenue - fonte);
+        gr.addColorStop(0, '#000'); gr.addColorStop(tenue / (tenue + fonte), '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+        BX.globalCompositeOperation = 'destination-in'; BX.fillStyle = gr; BX.fillRect(0, 0, BANDE.width, Hc);
+        X.drawImage(BANDE, 0, haut, lw, bas - haut, x0, haut, lw, bas - haut);
+        if (e < Hc + 4) {
+          // le bord de coupe : une ligne nette, et quelques brins coupés juste derrière
+          X.fillStyle = 'rgba(16,30,12,.55)'; X.fillRect(x0, e - 2 * dpr, lw, 2 * dpr);
+          X.fillStyle = i % 2 ? '#9cbf63' : '#c4dc8f';
+          for (var j = 0; j < brins.length; j++) {
+            var c = brins[j]; if (c.b !== i) continue;
+            var cy = e - 4 * dpr - c.y * Hc * 0.07; if (cy < 0 || cy > Hc) continue;
+            X.save(); X.translate(x0 + c.x * lw, cy); X.rotate(c.a); X.globalAlpha = 0.75 * (1 - c.y); X.fillRect(-c.l * dpr / 2, -0.7 * dpr, c.l * dpr, 1.4 * dpr); X.restore();
+          }
+          X.globalAlpha = 1;
+        }
+      }
     }
-    // le jardin derrière : la caméra descend du ciel, l'herbe 3D pousse
+    // le nom : il monte dans l'herbe pendant le chargement, puis glisse à sa place dans le panneau
+    function nom(t, k) {
+      var a = k == null ? eio((t / T_MIN - 0.18) / 0.55) : 1, v = k == null ? 0 : eio((k - 0.3) / 0.6);
+      var px = G.cx + (G.fx - G.cx) * v, py = G.cy + (G.fy - G.cy) * v + (1 - a) * 24;
+      clone.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0)';
+      clone.style.opacity = a.toFixed(3);
+    }
+    // le jardin derrière : la caméra descend du ciel (on la voit faire), l'herbe 3D pousse
     function jardin(k) {
       if (!scene) return;
-      var c = sortie(k), a = POSE_CIEL, b = POSE_ARR;
+      var c = eio((k - 0.08) / 0.92), a = POSE_CIEL, b = POSE_ARR;
       var p = [0, 1, 2].map(function (i) { return a[0][i] + (b[0][i] - a[0][i]) * c; }), q = [0, 1, 2].map(function (i) { return a[1][i] + (b[1][i] - a[1][i]) * c; });
       scene.camera([p, q], true);
-      scene.pousse(k >= 1 ? 1 : sortie((k - 0.04) / 0.9));
+      scene.pousse(k >= 1 ? 1 : sortie((k - 0.1) / 0.85));
     }
     var lache = false;
-    function lacher() { if (lache) return; lache = true; H.classList.remove('ouv-tient'); var n = $('#nom'); if (n) n.classList.add('vu'); }
+    function lacher() { if (lache) return; lache = true; H.classList.remove('ouv-tient'); N.classList.add('vu'); }
     function finir() {
       lacher(); jardin(1); O.remove(); H.classList.remove('ouverture');
       if (lenis) lenis.start();
       fini();
     }
-    jardin(0); voile(0, null);
+    mesurer(); jardin(0); voile(0, null); nom(0, null);
     var pret = false;
     var att = [document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : Promise.resolve()];
     if (scene) att.push(new Promise(function (ok) { scene.pret(function () { requestAnimationFrame(ok); }); }));
-    Promise.race([Promise.all(att), new Promise(function (ok) { setTimeout(ok, T_MAX); })]).then(function () { pret = true; });
+    var tout = Promise.race([Promise.all(att), new Promise(function (ok) { setTimeout(ok, T_MAX); })]);
+    tout.then(function () { pret = true; mesurer(); });
     if (fige != null) {
-      Promise.race([Promise.all(att), new Promise(function (ok) { setTimeout(ok, T_MAX); })]).then(function () {
-        if (fige <= 1) { jardin(0); voile(fige * T_MIN, null); }
-        else { var k = Math.min(1, fige - 1); jardin(k); voile(T_MIN, k); if (k > 0.5) lacher(); }
+      tout.then(function () {
+        mesurer();
+        if (fige <= 1) { jardin(0); voile(fige * T_MIN, null); nom(fige * T_MIN, null); }
+        else { var k = Math.min(1, fige - 1); jardin(k); voile(T_MIN, k); nom(T_MIN, k); if (k > 0.45) lacher(); }
       });
       return;
     }
     var t0 = performance.now(), tOuv = null;
     requestAnimationFrame(function image(now) {
       var t = now - t0;
-      if (tOuv == null && ((pret && t >= T_MIN) || t >= T_MAX)) { tOuv = t; window.OUVERTURE = { debut: now }; }
+      if (tOuv == null && ((pret && t >= T_MIN) || t >= T_MAX)) { tOuv = t; mesurer(); window.OUVERTURE = { debut: now }; }
       var k = tOuv == null ? null : borne((t - tOuv) / T_TR, 0, 1);
-      if (k != null) { jardin(k); if (k > 0.5) lacher(); }
-      voile(t, k);
+      if (k != null) { jardin(k); if (k > 0.45) lacher(); }
+      voile(t, k); nom(t, k);
       if (k === 1) finir(); else requestAnimationFrame(image);
     });
   }

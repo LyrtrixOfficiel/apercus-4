@@ -510,6 +510,10 @@ html[data-polices=grotesque] .coord .v { font-weight: 620; }
 /* ---------- L'ouverture (07/12/2026) : la photo de couverture s'allume dans le noir, puis se pose dans la couverture ---------- */
 .ouv { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
 .ouv-noir { position: absolute; inset: 0; background: #0c0c0c; will-change: transform; }
+/* le bord du noir qui monte : un filet de lumière (sans lui, en palette nuit, le rideau se confondait avec la page) */
+.ouv-noir::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(239, 238, 233, .55); box-shadow: 0 0 22px 3px rgba(239, 238, 233, .14); opacity: 0; transition: opacity .2s; }
+.ouv-noir.monte::after { opacity: 1; }
+html[data-palette=nuit] .ouv-noir { background: var(--voile); }
 .ouv-lum { position: absolute; inset: 0; background: radial-gradient(ellipse 42% 58% at 50% 40%, rgba(255, 255, 255, .085), transparent 72%); opacity: 0; }
 .ouv .ouv-photo { position: absolute; margin: 0; will-change: transform; color: #efeee9; }
 .ouv .ouv-photo .cadre { background: transparent; }

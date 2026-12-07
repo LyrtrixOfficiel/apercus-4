@@ -226,7 +226,8 @@
     // couleur
     ' vec3 terre=mix(uClayDry,uClayWet,uWet)*(0.9+0.2*sm);',
     ' terre=mix(terre,uClayFired*(0.88+0.24*sm),uFired);',
-    ' terre=mix(terre,uClayWet*1.45,uWet*smoothstep(0.55,0.85,sm)*0.55);',
+    // les zones plus humides : à peine plus claires, fondues (07/12 : plus de taches franches qui se lisaient comme des reflets noirs)
+    ' terre=mix(terre,uClayWet*1.22,uWet*smoothstep(0.25,0.95,sm)*0.3);',
     ' float sp=smoothstep(0.86,0.95,vn(p*34.0+uSeed*5.0)); terre*=1.0-sp*(0.08+0.35*uFired);',
     ' vec3 gF=mix(uGlThin,uGlThick,ep); vec3 gl=mix(uGlRaw*(0.94+0.1*grain),gF,uFired);',
     ' gl*=1.0-sp*0.25*uFired*(1.0-ep);',
@@ -245,14 +246,18 @@
     ' else { ao=mix(0.55,1.0,smoothstep(0.0,0.4,y)); }',
     ' float ndl=dot(N,uL); float dif=max((ndl+0.15)/1.15,0.0);',
     ' vec3 amb=mix(uGnd,uSky,N.y*0.5+0.5);',
-    ' float rTer=mix(0.9,0.46-0.14*smoothstep(0.55,0.85,sm),uWet); float rGl=mix(0.88,0.17,uFired); float rough=mix(rTer,rGl,gm);',
+    ' float rTer=mix(0.9,0.4,uWet); float rGl=mix(0.88,0.17,uFired); float rough=mix(rTer,rGl,gm);',
     ' float f0=mix(mix(0.02,0.035,uWet),0.05,gm); float nv=max(dot(N,V),0.0); float F=fres(nv,f0);',
     ' float spec=ggx(N,V,uL,rough)*fres(max(dot(normalize(uL+V),V),0.0),f0)*max(ndl,0.0);',
     ' float brille=mix(mix(0.15,0.55,uWet),mix(0.2,1.0,uFired),gm);',
     ' vec3 R=reflect(-V,N); float win=smoothstep(0.92,0.985,dot(R,uWin));',
-    ' vec3 env=mix(uGnd,uSky,R.y*0.5+0.5)*0.5+uLc*win*0.4;',
+    // la terre mouillée reflète surtout le jour de l'atelier, pas le sol sombre : des reflets clairs et doux
+    ' float mou=uWet*(1.0-gm);',
+    ' vec3 env=mix(mix(uGnd,uSky,0.65*mou),uSky,R.y*0.5+0.5)*0.5+uLc*win*0.4;',
     ' float gloss=(1.0-rough)*(1.0-rough);',
-    ' vec3 col=alb*(uLc*dif*sh+amb*ao)+uLc*min(spec,6.0)*sh*brille*mix(0.7,0.35,gm)+env*F*gloss*ao*brille;',
+    ' vec3 col=alb*(uLc*dif*sh+amb*ao*mix(1.0,1.3,mou))+uLc*min(spec,6.0)*sh*brille*mix(0.7,0.35,gm)+env*F*gloss*ao*brille;',
+    // le lustre de l'eau : une lumière douce qui glisse sur les flancs, jamais une tache
+    ' col+=mix(uSky*1.6,uLc,0.35)*0.08*mou*pow(1.0-nv,2.2)*ao;',
     ' vec3 chaud=mix(vec3(0.45,0.03,0.0),vec3(1.0,0.4,0.09),uHeat)*(uHeat*uHeat*2.0);',
     ' col=col*(1.0-0.8*uHeat)+chaud*0.55*(0.82+0.3*sm)*mix(1.0,0.8,gm);',
     ' gl_FragColor=vec4(tonemap(col),1.0);',

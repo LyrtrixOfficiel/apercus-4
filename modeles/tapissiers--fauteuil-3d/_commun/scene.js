@@ -99,7 +99,8 @@ function demarrer() {
   scene.fog = new THREE.Fog(new THREE.Color(AMB.fond || '#d8cfc0'), 9, 22);
   const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 60);
 
-  const U = { uTemps: { value: 0 }, uBruit: { value: texBruit() } };
+  // uEnvol : la distance d'envol des morceaux d'une couche (1 : l'éclaté du savoir-faire ; S.envol la réduit pendant l'ouverture)
+  const U = { uTemps: { value: 0 }, uBruit: { value: texBruit() }, uEnvol: { value: 1 } };
   const ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
   /* -------- injection dans les matières de three (ombres, lumière, brume, coupe) -------- */
@@ -110,11 +111,11 @@ function demarrer() {
       const vdec = o.decal ? `
         float pr = clamp(uDefait * 1.45 - aRetard, 0.0, 1.0);
         float ee = pr * pr * (3.0 - 2.0 * pr);
-        transformed += aDecal * ee;
+        transformed += aDecal * ee * uEnvol;
         transformed += objectNormal * sin(position.x * 23.0 + position.z * 17.0 + position.y * 11.0 + uTemps * 2.5) * 0.012 * sin(pr * 3.14159);
         vP = pr;` : 'vP = 0.0;';
       sh.vertexShader = sh.vertexShader
-        .replace('#include <common>', '#include <common>\nuniform float uTemps;\nuniform float uDefait;\nattribute vec2 aUv;\nattribute vec3 aDecal;\nattribute float aRetard;\nvarying vec2 vUvM;\nvarying vec3 vPosL;\nvarying float vP;\n' + (o.vtete || ''))
+        .replace('#include <common>', '#include <common>\nuniform float uTemps;\nuniform float uEnvol;\nuniform float uDefait;\nattribute vec2 aUv;\nattribute vec3 aDecal;\nattribute float aRetard;\nvarying vec2 vUvM;\nvarying vec3 vPosL;\nvarying float vP;\n' + (o.vtete || ''))
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvUvM = aUv; vPosL = position;\n' + vdec + (o.vdebut || ''));
       sh.fragmentShader = sh.fragmentShader
         .replace('#include <common>', '#include <common>\nuniform float uTemps;\nuniform float uDefait;\nuniform float uCoupe;\nuniform vec3 uCoupeN;\nvarying vec2 vUvM;\nvarying vec3 vPosL;\nvarying float vP;\nfloat gH = 0.0; float gR = -1.0; float gF = 1.0;\n' + GLSL + (o.ftete || ''))
@@ -1088,6 +1089,7 @@ function demarrer() {
     camera.updateProjectionMatrix();
 
     // les couches
+    U.uEnvol.value = S.envol == null ? 1 : S.envol;
     const unis = [defTissu, defToile, defCrin, defRess, defSangle];
     for (let i = 0; i < 5; i++) {
       const v = borne(defait - i, 0, 1);

@@ -368,7 +368,7 @@
 
   if (H.classList.contains('bonjour-actif')) { H.classList.remove('bonjour-actif'); H.classList.add('ouverture'); } // pages générées avant le 07/12
   document.body.insertAdjacentHTML('afterbegin',
-    (H.classList.contains('ouverture') ? '<div class="ouv" id="ouv" aria-hidden="true"><span class="ouv-fond"></span><div class="ouv-bande"><span class="pa-bord g"></span><span class="pa-plein"></span><span class="pa-bord d"></span></div></div>' : '') +
+    (H.classList.contains('ouverture') ? '<div class="ouv" id="ouv" aria-hidden="true"><span class="ouv-fond"></span><span class="ouv-ombre"><span class="ouv-feuil"></span></span></div>' : '') +
     '<p class="apercu"><span>Aperçu préparé pour ' + e(nom) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</span>' + KZ('kz') + '</p>' +
     '<header class="tete" id="tete"><div class="tete-l"><a class="marque" href="#jardin"><b>' + e(nom) + '</b><span>' + e(metier) + ' ' + e(aVille) + '</span></a>' +
     '<nav class="nav" aria-label="Pages">' + nav + '</nav>' +
@@ -642,22 +642,22 @@
   brancher(); index(); lAnnee(); laDemande();
   aller(location.hash.slice(1) || 'jardin', true);
   function brise() { if (!calme) setTimeout(function () { souffle(14); }, 300); }
-  /* ---------- l'ouverture (07/12/2026 : remplace le volet Bonjour) ----------
-     Le chargement est le premier passage de l'ombre, le geste des changements de page : sur le papier du site, l'ombre
-     d'un vrai feuillage arrive de la droite et couvre l'écran pendant que la photo d'accueil et les polices se chargent
-     (0,9 s au moins, 2,5 s au plus) ; le nom du jardinier se pose dans l'ombre. Puis l'ombre continue sa route et
-     découvre l'accueil en plein soleil : le nom glisse jusqu'à sa place dans l'accueil (c'est le même bloc, mêmes lignes),
-     la branche est secouée par le passage. Aucun écran intermédiaire. ?ouverture=0.4 fige le chargement à 40 %,
-     ?ouverture=1.5 la transition à moitié (captures). */
+  /* ---------- l'ouverture (07/12/2026 : remplace le volet Bonjour ; revue le 07/12 : plus d'aplat) ----------
+     Le chargement est une lumière tachetée : sur le papier du site, l'ombre d'un vrai feuillage (seulement sa partie
+     ajourée, jamais le plein) glisse et respire pendant que la photo d'accueil et les polices se chargent (0,95 s au
+     moins, 2,5 s au plus) ; le nom du jardinier se pose à l'encre dans une trouée de soleil, au milieu des taches. Puis l'ombre se
+     retire vers la droite, le papier s'efface sur l'accueil et le nom glisse jusqu'à sa place (c'est le même bloc,
+     mêmes lignes) ; la branche est secouée par le passage. Aucun écran intermédiaire. ?ouverture=0.4 fige le
+     chargement à 40 %, ?ouverture=1.5 la transition à moitié (captures). */
   var ouvEl = $('#ouv'), hNom = $('.heros .h-nom');
   if (ouvEl && hNom && !calme && hNom.offsetParent) ouvrir();
   else { if (ouvEl) ouvEl.remove(); H.classList.remove('ouverture'); H.classList.add('entre'); brise(); }
   function ouvrir() {
-    var T_MIN = 950, T_MAX = 2500, T_TR = 1050;
+    var T_MIN = 950, T_MAX = 2500, T_TR = 1150;
     var m = /[?&]ouverture=([\d.]+)/.exec(Q), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
-    var bande = $('.ouv-bande', ouvEl), fond = $('.ouv-fond', ouvEl);
-    // le nom : une copie exacte du titre de l'accueil (même largeur, même corps), posée au milieu de l'ombre
+    var feuil = $('.ouv-feuil', ouvEl), fond = $('.ouv-fond', ouvEl);
+    // le nom : une copie exacte du titre de l'accueil (même largeur, même corps), posée au milieu de la lumière
     var clone = hNom.cloneNode(true); clone.className = 'h-nom ouv-nom'; clone.removeAttribute('id');
     ouvEl.appendChild(clone);
     H.classList.add('ouv-cache');
@@ -667,22 +667,28 @@
       clone.style.cssText = 'width:' + r.width + 'px;font-size:' + cs.fontSize + ';line-height:' + cs.lineHeight + ';letter-spacing:' + cs.letterSpacing + ';text-align:' + cs.textAlign;
       var cw = clone.offsetWidth, ch = clone.offsetHeight;
       G.cx = (innerWidth - cw) / 2; G.cy = (innerHeight - ch) / 2; G.fx = r.left; G.fy = r.top;
-      G.W = innerWidth; G.B = Math.max(innerWidth * 0.7, 700);
+      G.W = innerWidth; G.H = innerHeight;
+      // l'image de l'ombre garde ses proportions (4/3) et couvre toujours la hauteur : pas de taches étirées
+      G.L = Math.max(G.W * 1.3, G.H * 4 / 3, 900);
+      feuil.style.width = G.L + 'px'; feuil.style.height = (G.L * 0.75) + 'px'; feuil.style.top = ((G.H - G.L * 0.75) / 2) + 'px';
+      // fenêtre visible de l'image : son bord droit s'arrête avant le plein (au-delà de 74 % de la largeur)
+      G.u1 = G.L * 0.72 - G.W; G.u0 = G.u1 - G.L * 0.26;
       G.encre = cs.color;
     }
     function sortie(x) { x = borne(x, 0, 1); return 1 - Math.pow(1 - x, 3); }
     function eio(x) { x = borne(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
-    function eioD(x) { x = borne(x, 0, 1); return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
     // t : ms depuis le début ; k : avancée de la transition (null pendant le chargement)
     function dessiner(t, k) {
-      var W = G.W, B = G.B, x;
-      if (k == null) x = W - (W + B) * sortie(t / T_MIN);
-      else x = -B - (W + B) * eioD(k / 0.92);
-      bande.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
-      fond.style.opacity = k == null ? 1 : 0;
-      // le nom monte dans l'ombre, puis glisse à sa place en reprenant l'encre du papier
-      var a = k == null ? eio((t / T_MIN - 0.38) / 0.5) : 1, v = k == null ? 0 : eio((k - 0.08) / 0.8);
-      var px = G.cx + (G.fx - G.cx) * v, py = G.cy + (G.fy - G.cy) * v + (1 - a) * 26;
+      var p = sortie(t / T_MIN), u = G.u0 + (G.u1 - G.u0) * p;
+      // le feuillage respire : un balancement lent, comme une brise dans l'arbre
+      var b = Math.sin(t / 520) * 10 + Math.sin(t / 233) * 4;
+      if (k != null) u -= (G.W + G.L * 0.3) * eio((k - 0.05) / 0.9);
+      feuil.style.transform = 'translate3d(' + (-u + b).toFixed(1) + 'px,' + (b * 0.4).toFixed(1) + 'px,0)';
+      feuil.style.opacity = k == null ? (0.18 + 0.4 * sortie(t / 500)).toFixed(3) : (0.58 * (1 - eio((k - 0.35) / 0.6))).toFixed(3);
+      fond.style.opacity = k == null ? 1 : (1 - eio((k - 0.05) / 0.6)).toFixed(3);
+      // le nom monte dans la lumière, puis glisse à sa place en prenant la couleur du titre de l'accueil
+      var a = k == null ? eio((t / T_MIN - 0.3) / 0.55) : 1, v = k == null ? 0 : eio((k - 0.08) / 0.8);
+      var px = G.cx + (G.fx - G.cx) * v, py = G.cy + (G.fy - G.cy) * v + (1 - a) * 22;
       clone.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0)';
       clone.style.opacity = a.toFixed(3);
       clone.style.color = v > 0.5 ? G.encre : '';
@@ -707,7 +713,7 @@
       if (tOuv == null && ((pret && t >= T_MIN) || t >= T_MAX)) { tOuv = t; mesurer(); window.OUVERTURE = { debut: now }; }
       var k = tOuv == null ? null : borne((t - tOuv) / T_TR, 0, 1);
       if (k != null && k > 0.3) lacher();
-      dessiner(tOuv == null ? Math.min(t, T_MIN) : T_MIN, k);
+      dessiner(t, k);
       if (k === 1) finir(); else requestAnimationFrame(image);
     });
   }

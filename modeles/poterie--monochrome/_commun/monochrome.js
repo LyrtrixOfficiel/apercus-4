@@ -776,14 +776,16 @@
   /* L'ouverture (07/12/2026 : remplace le volet Bonjour)
      Le chargement : la galerie est dans le noir ; au milieu, la photo de couverture, avec son cartel, s'allume comme une
      pièce qu'on éclaire : elle se dévoile de bas en haut (le geste des cadres du site) au rythme du chargement (polices et
-     photo ; 1 s au moins, 2,5 s au plus). Quand tout est prêt, le noir monte comme le texte de salle, la photo glisse à
-     sa place dans la couverture et le grand nom se lève : la dernière image de l'ouverture est l'accueil.
+     photo ; 1 s au moins, 2,5 s au plus). Quand tout est prêt, le noir monte comme le texte de salle (son bord est un
+     filet de lumière, lisible aussi en palette nuit), la photo glisse à sa place dans la couverture, et seulement une
+     fois posée le grand nom se lève au-dessus d'elle : la dernière image de l'ouverture est l'accueil.
      ?ouverture=0.4 fige le chargement à 40 %, ?ouverture=1.5 la transition à moitié (captures). */
   (function () {
     var el = $('#ouv'), cp = $('.couv-photo'), cadre = cp && $('.cadre', cp), im = cadre && $('img', cadre);
     if (!el) return;
     if (CALME || courante !== 'exposition' || !im) { el.parentNode.removeChild(el); H.classList.remove('ouverture', 'ouv-tient'); return; }
-    var T_MIN = 1000, T_MAX = 2500, T_TR = 1100;
+    // LACHE : le nom et le texte de l'accueil ne se lèvent qu'une fois la photo presque posée (jamais sous elle)
+    var T_MIN = 1000, T_MAX = 2500, T_TR = 1200, LACHE = 0.8;
     var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
     // pas de overflow:hidden (la barre de défilement ferait sauter la page à la fin) : on retient seulement la molette
@@ -830,6 +832,7 @@
       cl.classList.toggle('sur-page', k != null && k > 0.42);
       ca.style.opacity = lisse((p - 0.08) / 0.34).toFixed(3);
       noir.style.transform = 'translate3d(0,' + (k == null ? 0 : -100 * eio(k / 0.78)).toFixed(3) + '%,0)';
+      noir.classList.toggle('monte', k != null && k > 0);
     }
     var lache = false;
     function lacher() { if (lache) return; lache = true; H.classList.remove('ouv-tient'); }
@@ -846,7 +849,7 @@
     var pret = false, tout = Promise.race([Promise.all(att), new Promise(function (ok) { setTimeout(ok, T_MAX); })]);
     tout.then(function () { pret = true; ajusterTout(); mesurer(); });
     if (fige != null) {
-      tout.then(function () { setTimeout(function () { mesurer(); if (fige <= 1) dessiner(fige, null); else { var k = Math.min(1, fige - 1); if (k > 0.3) lacher(); dessiner(1, k); } }, 60); });
+      tout.then(function () { setTimeout(function () { mesurer(); if (fige <= 1) dessiner(fige, null); else { var k = Math.min(1, fige - 1); if (k > LACHE) lacher(); dessiner(1, k); } }, 60); });
       return;
     }
     var t0 = performance.now(), tOuv = null;
@@ -855,7 +858,7 @@
       if (tOuv == null && ((pret && t >= T_MIN) || t >= T_MAX)) { tOuv = t; mesurer(); window.OUVERTURE = { debut: now }; }
       var k = tOuv == null ? null : bor((t - tOuv) / T_TR);
       mesurer();
-      if (k != null && k > 0.3) lacher();
+      if (k != null && k > LACHE) lacher();
       dessiner(Math.min(1, t / T_MIN), k);
       if (k === 1) finir(); else requestAnimationFrame(image);
     });
