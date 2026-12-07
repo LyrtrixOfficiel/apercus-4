@@ -393,16 +393,17 @@ main { position: relative; }
 
 /* ---------- l'ouverture : la chambre noire ----------
    La page entière sous la lumière inactinique (un voile rouge en mode « produit » : le papier devient rouge, le noir reste noir),
-   le tirage de la couverture monte du blanc à sa place (--dev de 0 à 1, écrit sur le tirage seulement), puis la lumière blanche. */
+   le tirage de la couverture se devine très sombre dès la première image, puis monte à sa place (--dev de 0 à 1, écrit sur le tirage seulement), puis la lumière blanche. */
 .ouv, .ouv-blanc { position: fixed; inset: 0; pointer-events: none; display: none; }
 .ouverture-active .ouv, .ouverture-active .ouv-blanc { display: block; }
 .ouverture-active body { overflow: hidden; }
 .ouv { z-index: 100; mix-blend-mode: multiply;
   background: radial-gradient(120% 75% at 50% -6%, #f2593b 0%, #c8381f 34%, #84200f 70%, #4a0f07 100%); }
 .ouv-blanc { z-index: 101; background: #fffaf2; opacity: 0; }
-.tirage.ouv-dev::after { opacity: calc(1 - var(--dev, 0)); transition: none; }
+.tirage.ouv-dev { background: #2a2420; }
+.tirage.ouv-dev::after { opacity: calc(.3 * (1 - var(--dev, 0))); transition: none; }
 .tirage.ouv-dev img { transform: scale(1); transition: transform 2.4s var(--ease);
-  filter: grayscale(1) contrast(calc(.3 + .86 * var(--dev, 0))) brightness(calc(1.75 - .78 * var(--dev, 0))); }
+  filter: grayscale(1) contrast(calc(.78 + .38 * var(--dev, 0))) brightness(calc(.42 + .55 * var(--dev, 0))); }
 
 /* ---------- le sommaire du téléphone ---------- */
 .feuille { position: fixed; inset: 0; z-index: 80; background: var(--papier); padding: 18px var(--marge) 30px; display: flex; flex-direction: column; overflow-y: auto;

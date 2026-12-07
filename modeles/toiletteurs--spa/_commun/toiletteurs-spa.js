@@ -1,7 +1,7 @@
 /* Toiletteurs, DA « Le spa » (Kazura, 02/12/2026).
    La page entière est écrite ici à partir de window.FICHE (voir _outils/generer.py). Script classique, s'ouvre aussi en file://.
    L'idée : la carte des soins d'un spa pour chiens et chats. Le rituel en cinq soins, la carte selon le pelage, le pelage qui
-   s'illumine quand on le brosse du doigt, le bain qui se vide à l'ouverture, un rideau d'eau entre deux pages.
+   s'illumine quand on le brosse du doigt, le bain qui se vide à l'ouverture, un rideau d'eau entre deux pages ; aucune bulle dessinée nulle part (07/12).
    Le réglage système « réduire les animations » n'est jamais lu : tout bouge toujours (?calme=1 pour couper). */
 (function () {
   'use strict';
@@ -112,8 +112,6 @@
   function vague(cls) {
     return '<svg class="vague ' + (cls || '') + '" viewBox="0 0 2400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C200 10 400 10 600 40S1000 70 1200 40 1600 10 1800 40 2200 70 2400 40V80H0Z"/></svg>';
   }
-  // une bulle de savon : film irisé, reflets, transparente
-  function bulle(cls, style) { return '<span class="bulle ' + (cls || '') + '"' + (style ? ' style="' + style + '"' : '') + '><i></i></span>'; }
 
   /* ---------- le métier : textes vrais de n'importe quel toiletteur ---------- */
   var LIEU_N = { salon: 'Le salon', domicile: 'À domicile', camion: 'Le camion', '': 'Le lieu' };
@@ -232,7 +230,7 @@
     '<nav class="menu" aria-label="Pages"><ul>' + PAGES.map(function (p) { return '<li><a href="#' + p[0] + '" data-page="' + p[0] + '">' + t(p[1]) + '</a></li>'; }).join('') + '</ul></nav>' +
     '<a class="bt bt-plein bt-tete" href="#rendez-vous" data-page="rendez-vous">Prendre rendez-vous</a>' +
     '<button type="button" class="burger" aria-expanded="false" aria-controls="menu-tel"><span></span><span></span><b class="sr">Menu</b></button></div></header>');
-  h.push('<div class="menu-tel" id="menu-tel" hidden><div class="mt-fond" aria-hidden="true">' + bulle('mt-b1') + bulle('mt-b2') + '</div><ul>' + PAGES.map(function (p, i) {
+  h.push('<div class="menu-tel" id="menu-tel" hidden><ul>' + PAGES.map(function (p, i) {
     return '<li style="--r:' + i + '"><a href="#' + p[0] + '" data-page="' + p[0] + '">' + t(p[1]) + '</a></li>';
   }).join('') + '</ul><p class="mt-bas">' + (F.mobile ? '<a href="tel:' + MOB + '">' + I.tel + e(F.mobile) + '</a>' : '') + '</p></div>');
 
@@ -374,7 +372,7 @@
     return '<label class="pc"><input type="' + (type || 'radio') + '" name="' + groupe + '" value="' + val + '"><span>' + t(label) + '</span></label>';
   }
   var rdvTete = '<section class="ptete"><div class="cont pt-g"><div><p class="sur monte">Le rendez-vous</p><h1 class="h1 monte">' + titre('Un moment *pour* *lui*.') + '</h1></div>' +
-    '<p class="pt-p monte">' + t('Composez votre demande : elle s’écrit à droite, comme une carte de rendez-vous, puis part par SMS ou par mail depuis votre téléphone. Vous la relisez avant de l’envoyer.') + '</p></div></section>';
+    '<p class="pt-p monte">' + t('Composez votre demande : elle s’écrit à droite, comme une carte de rendez-vous, puis part par SMS ou par mail depuis votre téléphone. Vous la relisez avant de l’envoyer.').replace('à droite', '<span class="o-ordi">à droite</span><span class="o-tel">juste dessous</span>') + '</p></div></section>';
   var form = '<form class="rdv-f" novalidate autocomplete="off">' +
     '<fieldset><legend>' + t('Qui vient ?') + '</legend><div class="pcs">' + ANIMAUX.map(function (a) { return puce('animal', a[0], a[1]); }).join('') + '</div>' +
     '<div class="champs"><label class="ch"><span>' + t('Son nom') + '</span><input type="text" name="nom" maxlength="30" placeholder="Biscotte"></label>' +
@@ -390,7 +388,7 @@
     (F.mail ? '<a class="bt ' + (MOB ? 'bt-creux' : 'bt-plein') + ' env-mail" href="#">' + I.mail + 'Par mail</a>' : '') +
     (MOB || FIX ? '<a class="bt bt-creux" href="tel:' + (MOB || FIX) + '">' + I.tel + 'Appeler</a>' : '') +
     '<button type="button" class="bt bt-creux env-copie">' + I.copie + '<span>Copier le texte</span></button></div>';
-  var carteRdv = '<aside class="rdv-c"><div class="carton"><div class="ct-fond" aria-hidden="true">' + bulle('ct-b1') + bulle('ct-b2') + '</div>' +
+  var carteRdv = '<aside class="rdv-c"><div class="carton">' +
     '<p class="ct-sur">' + t('Demande de rendez-vous') + '</p><p class="ct-nom"><span class="ct-n">Votre compagnon</span></p><p class="ct-pour">' + t('chez ' + nom) + '</p>' +
     '<dl class="ct-l"><div><dt>Qui</dt><dd class="ct-qui"></dd></div><div><dt>Pelage</dt><dd class="ct-poil"></dd></div><div><dt>Soin</dt><dd class="ct-soin"></dd></div><div><dt>Quand</dt><dd class="ct-quand"></dd></div></dl>' +
     '<p class="ct-suite"></p></div>' + envois +
@@ -408,7 +406,7 @@
   h.push('</main>');
 
   var credits = (F.credits || []).join(', ');
-  h.push('<footer class="pied">' + vague('v-pied') + '<div class="pied-fond" aria-hidden="true">' + bulle('pb1') + bulle('pb2') + '</div><div class="cont pied-g">' +
+  h.push('<footer class="pied">' + vague('v-pied') + '<div class="cont pied-g">' +
     '<div class="pied-n"><p class="pied-nom">' + t(nom) + '</p><p class="pied-dev">' + titre('Il rentre *léger*.') + '</p>' +
     '<p>' + t(metier) + (ville ? ', ' + t(ville) : '') + '</p>' +
     '<p class="pied-c">' + (F.mobile ? '<a href="tel:' + MOB + '">' + e(F.mobile) + '</a>' : '') + (F.fixe ? '<a href="tel:' + FIX + '">' + e(F.fixe) + '</a>' : '') + (F.mail ? '<a href="mailto:' + e(F.mail) + '">' + e(F.mail) + '</a>' : '') +
@@ -420,9 +418,8 @@
     '<div class="bas-p"><div class="cont"><p>' + t('Cette maquette vous plaît ? Répondez simplement au message.') + '</p><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Site imaginé par Kazura</span></a></div></div></footer>');
 
   // le rideau d'eau (changement de page) et l'ouverture
-  var rb = ''; for (var ri = 0; ri < 6; ri++) rb += bulle('rb', '--x:' + Math.round(8 + ri * 16 + alea() * 8) + '%;--s:' + Math.round(40 + alea() * 90) + 'px;--d:' + (alea() * 0.4).toFixed(2) + 's');
   h.push('<div class="rideau" aria-hidden="true"><svg class="rd-v rd-haut" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 120V60C300 10 500 110 800 60S1300 10 1600 60 2100 110 2400 60V120Z"/></svg>' +
-    '<div class="rd-corps"><span class="rd-filets"></span>' + rb + '<p class="rd-nom"></p></div>' +
+    '<div class="rd-corps"><span class="rd-filets"></span><p class="rd-nom"></p></div>' +
     '<svg class="rd-v rd-bas" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 0V60C300 110 500 10 800 60S1300 110 1600 60 2100 10 2400 60V0Z"/></svg></div>');
   // l'ouverture (07/12) : le site est d'abord sous l'eau du bain, puis le bain se vide et le laisse au sec
   if (H.classList.contains('ouverture-active')) h.push('<div class="ouv" aria-hidden="true"><div class="ouv-eau"></div><svg class="ouv-surf" preserveAspectRatio="none"><path class="ouv-halo"/><path class="ouv-fil"/></svg></div>');

@@ -105,24 +105,6 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .mt-bas { position: relative; margin-top: 34px; }
 .mt-bas a { display: inline-flex; gap: 10px; align-items: center; text-decoration: none; font-size: 1.1rem; }
 .mt-bas svg { width: 20px; }
-.mt-fond { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.mt-fond .mt-b1 { --s: 220px; right: -60px; bottom: 12%; }
-.mt-fond .mt-b2 { --s: 90px; right: 30%; bottom: 40%; }
-
-/* ---------- la bulle de savon ---------- */
-.bulle { position: absolute; display: block; width: var(--s, 120px); height: var(--s, 120px); border-radius: 50%; pointer-events: none;
-  background:
-    radial-gradient(circle at 31% 27%, rgba(255,255,255,.98) 0, rgba(255,255,255,.75) 2.6%, rgba(255,255,255,0) 8.5%),
-    radial-gradient(ellipse 22% 12% at 36% 22%, rgba(255,255,255,.5), rgba(255,255,255,0) 70%),
-    radial-gradient(circle at 70% 79%, rgba(255,255,255,.55) 0, rgba(255,255,255,0) 7%),
-    radial-gradient(circle at 50% 50%, rgba(255,255,255,.05) 0, rgba(255,255,255,0) 55%, rgba(120,150,165,.10) 66%, rgba(255,255,255,.55) 70.4%, rgba(90,120,140,.20) 71.2%, rgba(255,255,255,0) 71.6%);
-  box-shadow: 0 calc(var(--s, 120px) * .05) calc(var(--s, 120px) * .12) rgba(40,60,70,.05); }
-.bulle i { position: absolute; inset: 0; border-radius: 50%;
-  background: conic-gradient(from 210deg, rgba(255,120,190,.75), rgba(120,190,255,.7), rgba(120,240,200,.6), rgba(255,226,120,.7), rgba(255,140,200,.75), rgba(150,140,255,.6), rgba(255,120,190,.75));
-  -webkit-mask: radial-gradient(circle, transparent 50%, rgba(0,0,0,.25) 62%, #000 69.5%, #000 70.6%, transparent 71.4%);
-  mask: radial-gradient(circle, transparent 50%, rgba(0,0,0,.25) 62%, #000 69.5%, #000 70.6%, transparent 71.4%);
-  opacity: .55; animation: irise 7s linear infinite; }
-@keyframes irise { to { transform: rotate(360deg); } }
 
 /* ---------- l'ouverture : le bain se vide ----------
    Une eau claire de la couleur de la palette, qui floute et éclaire ce qui est dessous ; sa surface (découpe en vagues) et le
@@ -152,8 +134,6 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .rd-filets { position: absolute; inset: -30% -10%; background: radial-gradient(40% 30% at 20% 30%, rgba(255,255,255,.55), transparent 70%), radial-gradient(35% 28% at 80% 65%, color-mix(in srgb, var(--reflet) 80%, transparent), transparent 70%), radial-gradient(30% 25% at 55% 15%, rgba(255,255,255,.4), transparent 70%); animation: filets 1.7s ease-in-out infinite alternate; }
 @keyframes filets { to { transform: translate3d(3%, 6%, 0) scale(1.06); } }
 .rd-nom { position: relative; font-size: clamp(2.4rem, min(7vw, 12vh), 6.5rem); margin: 0; color: var(--encre); }
-.rd-corps .rb { left: var(--x); bottom: -20%; animation: rb-monte 1.6s cubic-bezier(.2,.6,.3,1) var(--d) both; }
-@keyframes rb-monte { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -110vh, 0); } }
 
 /* ---------- ce qui arrive avec le défilement ---------- */
 .js .monte { opacity: 0; transform: translate3d(0, 26px, 0); transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--r, 0) * 90ms); }
@@ -215,31 +195,32 @@ main { position: relative; z-index: 0; overflow-x: clip; }
 .ha-ph .ph-i { border-radius: inherit; }
 
 /* b : titre au centre, la photo monte comme l'eau du bain */
-.hero-b { display: flex; flex-direction: column; min-height: clamp(640px, calc(100svh + 40px), 1200px); padding-top: clamp(10px, 3vh, 40px); }
+.hero-b { display: flex; flex-direction: column; min-height: clamp(600px, calc(100svh - 96px), 1100px); padding-top: clamp(8px, 2vh, 30px); }
 .hb-haut { width: min(100% - var(--marge), 1500px); margin: 0 auto; text-align: center; display: grid; grid-template-columns: 1fr; justify-items: center; }
 .hero-b .h-titre { font-size: clamp(2.6rem, min(5.6vw, 9.6vh), 7.4rem); margin-bottom: 0.2em; }
 .hero-b .h-titre .l1, .hero-b .h-titre .l2 { display: inline; }
 .hero-b .h-sous { margin-inline: auto; margin-bottom: 1em; }
 .hero-b .h-actions { justify-content: center; margin-bottom: 0.8em; }
 .hero-b .puces { justify-content: center; }
-.hb-bas { position: relative; flex: 1; min-height: 300px; margin: clamp(18px, 3vh, 40px) 24px 0; }
+.hb-bas { position: relative; flex: 1; min-height: 260px; margin: clamp(14px, 2.4vh, 34px) 24px 0; }
 .hb-ph { position: absolute; inset: 0; border-radius: 48% 52% 0 0 / 120px 120px 0 0; }
 .hb-ph .ph-i { border-radius: inherit; }
 .hb-rond { position: absolute; width: clamp(110px, 11vw, 210px); aspect-ratio: 1; border-radius: 50%; z-index: 2; border: 6px solid var(--fond); box-shadow: 0 20px 40px -20px rgba(0,0,0,.25); }
 .hb-rond .ph-i { border-radius: 50%; }
-.hb-rond.r1 { left: 6%; top: -6%; }
-.hb-rond.r2 { right: 7%; top: -9%; width: clamp(90px, 8vw, 160px); }
+.hb-rond.r1 { left: 4%; top: auto; bottom: 10%; }
+.hb-rond.r2 { right: 4%; top: auto; bottom: 22%; width: clamp(90px, 8vw, 160px); }
 
 /* c : le flacon, une capsule au centre, le titre de part et d'autre */
-.hero-c { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(24px, 3.4vw, 70px); align-items: center; width: min(100% - var(--marge), 1680px); margin: 0 auto; height: clamp(560px, calc(100svh - 106px), 980px); padding: 14px 0 30px; }
+.hero-c { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(28px, 3vw, 56px); align-items: center; width: min(100% - var(--marge), 1560px); margin: 0 auto; height: clamp(560px, calc(100svh - 96px), 980px); padding: 8px 0 22px; }
 .hc-g { text-align: right; align-self: center; }
 .hc-g .h-sous { margin-left: auto; }
-.hc-flacon { height: clamp(480px, calc(100svh - 170px), 900px); aspect-ratio: 0.66; max-width: 34vw; position: relative; }
-.hc-ph .ill { left: 50%; bottom: auto; top: 9%; transform: translateX(-50%); }
-.hc-flacon::before { content: ''; position: absolute; inset: 6% -14% -2%; border-radius: 999px; background: linear-gradient(180deg, var(--reflet), var(--accent2)); opacity: .75; transform: rotate(-6deg); }
+.hc-flacon { height: clamp(480px, calc(100svh - 128px), 900px); aspect-ratio: 0.64; max-width: 36vw; position: relative; }
+.hc-ph .ill { left: 50%; top: auto; bottom: 62px; transform: translateX(-50%); font-size: 0.62rem; padding: 3px 9px; }
+.hc-flacon::before { content: ''; position: absolute; inset: 5% -5% -1%; border-radius: 999px; background: linear-gradient(180deg, var(--reflet), var(--accent2)); opacity: .6; transform: rotate(-5deg); }
 .hc-ph { position: relative; height: 100%; border-radius: 999px; }
 .hc-ph .ph-i { border-radius: 999px; }
-.hero-c .h-titre { font-size: clamp(2.5rem, min(4.6vw, 10vh), 6.6rem); }
+.hero-c .h-titre { font-size: clamp(2.6rem, min(4.6vw, 12.5vh), 7.6rem); line-height: 1.02; text-wrap: balance; }
+.hero-c .h-sous { font-size: clamp(1rem, 1.05vw, 1.2rem); }
 .h-titre2 { margin-bottom: 0.45em; }
 .hero-c .l2m { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -471,10 +452,6 @@ main { position: relative; z-index: 0; overflow-x: clip; }
 .carton { position: relative; overflow: hidden; padding: clamp(26px, 2.6vw, 44px); border-radius: 50% 50% 34px 34px / 120px 120px 34px 34px; background: linear-gradient(165deg, var(--fond), var(--eau1) 60%, var(--reflet)); box-shadow: 0 40px 70px -50px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.8); text-align: center; }
 .carton.bouge .ct-n { animation: ct-n .6s cubic-bezier(.2,.7,.2,1); }
 @keyframes ct-n { from { opacity: .4; transform: translateY(6px); } }
-.ct-fond { position: absolute; inset: 0; pointer-events: none; }
-.ct-b1 { --s: 120px; right: -30px; top: 30%; }
-.ct-b2 { --s: 56px; left: 8%; bottom: 14%; }
-.carton:not(.joue) .bulle i { animation-play-state: paused; }
 .ct-sur { position: relative; margin: 40px 0 4px; font-size: 0.76rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
 .ct-nom { position: relative; margin: 0; font-size: clamp(2.4rem, 3.6vw, 4rem); overflow-wrap: anywhere; }
 .ct-nom .ct-n { font-family: var(--fi); font-style: italic; font-variation-settings: var(--fiv); display: inline-block; }
@@ -502,10 +479,6 @@ main { position: relative; z-index: 0; overflow-x: clip; }
 .pied { position: relative; background: var(--pied); color: var(--pied-t); margin-top: 60px; overflow-x: clip; }
 .pied .v-pied { bottom: calc(100% - 1px); fill: var(--pied); animation: vague 18s linear infinite; animation-play-state: paused; }
 .pied.joue .v-pied { animation-play-state: running; }
-.pied-fond { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.pied-fond .bulle { opacity: .5; }
-.pied:not(.joue) .bulle i { animation-play-state: paused; }
-.pb1 { --s: 300px; right: -120px; top: -150px; } .pb2 { --s: 90px; left: 38%; top: -30px; }
 .pied-g { position: relative; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr) minmax(0, 0.8fr); gap: 40px clamp(30px, 4vw, 90px); padding: clamp(50px, 8vh, 100px) 0 40px; }
 .pied-nom { font-size: clamp(2.6rem, min(5vw, 11vh), 6rem); margin: 0 0 0.1em; }
 .pied-dev { font-family: var(--ft); font-weight: var(--fw); font-variation-settings: var(--fv); font-size: clamp(1.5rem, 2.2vw, 2.4rem); margin-bottom: 0.8em; }
@@ -523,6 +496,8 @@ main { position: relative; z-index: 0; overflow-x: clip; }
 .bas-p .cont { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; font-size: 0.88rem; }
 .bas-p p { margin: 0; }
 .sentinelle { display: block; height: 1px; margin-bottom: -1px; }
+
+.o-tel { display: none; }
 
 /* ---------- les écrans moyens ---------- */
 @media (max-width: 1280px) {
@@ -547,6 +522,7 @@ main { position: relative; z-index: 0; overflow-x: clip; }
   .cp-poils { grid-template-columns: repeat(6, 1fr); }
   .cp-tailles { grid-template-columns: repeat(4, 1fr); }
   .rdv-g { grid-template-columns: 1fr; }
+  .o-ordi { display: none; } .o-tel { display: inline; }
   .rdv-c { position: static; }
   .pied-g { grid-template-columns: 1fr 1fr; }
   .pied-n { grid-column: 1 / -1; }
@@ -579,12 +555,20 @@ main { position: relative; z-index: 0; overflow-x: clip; }
   .hero-c .h-titre { font-size: clamp(2.3rem, 11vw, 3.2rem); }
   .h-actions .bt-plein { width: 100%; justify-content: center; }
   .hero-b { min-height: 0; }
-  .hb-bas { flex: none; min-height: 0; height: 92vw; margin: 44px 12px 0; }
+  .hb-bas { flex: none; min-height: 0; height: min(54svh, 112vw); margin: 34px 12px 0; order: -1; }
+  .hero-b { padding-top: 0; }
+  .hb-haut { padding-top: 22px; }
   .hb-ph { border-radius: 46% 54% 0 0 / 60px 60px 0 0; }
-  .hb-rond.r1 { left: 2%; top: -40px; width: 96px; } .hb-rond.r2 { right: 3%; top: -26px; width: 76px; }
-  .ha-bain { height: 108vw; }
+  .hb-rond.r1 { left: 2%; top: -40px; bottom: auto; width: 96px; } .hb-rond.r2 { right: 3%; top: -26px; bottom: auto; width: 76px; }
+  .brosse .ill, .hc-ph .ill { left: 14px; bottom: 14px; top: auto; transform: none; font-size: 0.62rem; padding: 3px 9px; }
+  .ha-bain { height: min(56svh, 118vw); order: -1; }
+  .hero-a { padding-top: 12px; gap: 22px; }
   .ha-ph { border-radius: 50% 50% 28px 28px / 30% 30% 28px 28px; }
-  .hc-flacon { height: 128vw; width: 82%; }
+  .hc-flacon { height: min(56svh, 118vw); width: 100%; order: -1; }
+  .hc-flacon::before { display: none; }
+  .hc-ph { border-radius: 50% 50% 28px 28px / 30% 30% 28px 28px; }
+  .hc-ph .ph-i { border-radius: inherit; }
+  .hero-c { padding-top: 12px; gap: 20px; }
   .manif-t { font-size: clamp(1.9rem, 8.6vw, 2.6rem); }
   .nu-l { grid-template-columns: repeat(3, 1fr); gap: 16px 12px; }
   .nu-a b { font-size: 1.05rem; }

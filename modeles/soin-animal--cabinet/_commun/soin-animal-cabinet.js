@@ -700,7 +700,7 @@
 
   /* ---------- l'ouverture : la chambre noire ----------
      Toute la page est d'abord sous la lumière rouge du labo (un voile rouge en « produit », le noir reste noir) ; le nom monte,
-     le tirage de la couverture se révèle à sa place, du blanc du papier jusqu'au noir profond, au rythme du chargement.
+     le tirage de la couverture, qui se devine très sombre dès la première image, monte à sa place au rythme du chargement.
      Quand tout est là, on rallume la lumière blanche : le rouge s'en va, la page est déjà le site. Rien ne bouge de place. */
   var ouv = $('.ouv');
   if (ouv && H.classList.contains('ouverture-active')) {
@@ -718,7 +718,7 @@
         requestAnimationFrame(function () { oTx.forEach(function (el) { el.classList.add('vu'); }); });
       },
       rendu: function (a, b) {
-        // le révélateur : chaque tirage monte du blanc, l'un après l'autre s'ils sont trois
+        // le révélateur : chaque tirage sort de l'ombre, l'un après l'autre s'ils sont trois
         oT.forEach(function (t, i) {
           var d = lisse(a * (1 + 0.22 * (oT.length - 1)) - i * 0.22);
           t.style.setProperty('--dev', d.toFixed(3));

@@ -167,6 +167,11 @@ figcaption.ill { position: absolute; left: 0; bottom: 0; background: var(--fond)
 .mast-c { margin: 12px 0 0; line-height: .8; font-family: var(--f-titre); text-transform: var(--tt); letter-spacing: var(--ls); color: var(--acc); }
 .typo { word-spacing: -.12em; font: min(calc(clamp(58px, 8.4vw, 168px) * var(--tz)), 25svh)/.98 var(--f-titre); text-transform: var(--tt); letter-spacing: var(--ls); margin: clamp(14px, 2vw, 30px) 0 clamp(18px, 2vw, 30px); }
 .typo .ligne { white-space: nowrap; }
+.cc-g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 3vw, 56px); align-items: stretch; margin: clamp(14px, 2vw, 30px) 0 clamp(18px, 2vw, 30px); }
+.cc-g .typo { margin: 0; align-self: center; font-size: min(calc(clamp(52px, 6.6vw, 150px) * var(--tz)), 21svh); }
+[data-polices="sixcaps"] .cc-g .typo { font-size: min(10vw, 22svh); }
+.cc-g .typo .ligne { display: block; }
+.cc-g .cov-ph { min-height: clamp(300px, 52svh, 640px); }
 .typo .m-g.it { font-family: var(--f-it); font-style: italic; color: var(--acc); text-transform: none; }
 [data-polices="sixcaps"] .typo .m-g.it { font-size: .58em; }
 .vign { display: inline-block; position: relative; width: 1.55em; height: .74em; border-radius: 999px; overflow: hidden; vertical-align: .04em; margin: 0 .16em; background: var(--fond2); }
@@ -547,8 +552,12 @@ html[data-polices="sixcaps"] .edito.sans .ed-t { max-width: none; }
   .typo { font-size: calc(15.5vw * var(--tz)); }
   [data-polices="sixcaps"] .typo { font-size: 24vw; }
   .typo .ligne { display: block; white-space: nowrap; }
-  .typo .vign { width: 1.2em; }
-  [data-polices="sixcaps"] .typo .vign { width: .9em; }
+  .cc-g { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .cc-g .cov-ph { order: -1; min-height: 0; height: 52svh; }
+  .cc-g .typo { font-size: calc(15.5vw * var(--tz)); }
+  [data-polices="sixcaps"] .cc-g .typo { font-size: 24vw; }
+  /* le titre de la une ne descend plus sur la photo (ses lettres dépassent de sa ligne très serrée) */
+  .cov-a .mast, .cov-c .mast-c { padding-bottom: .14em; }
   html:not([data-polices="sixcaps"]) .typo .m-g.it { font-size: .8em; }
   .ch-col { columns: 1; }
   .trip { grid-template-columns: 1fr 1fr; }

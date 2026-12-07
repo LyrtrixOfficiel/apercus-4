@@ -217,11 +217,10 @@
     cover = '<section class="cover cov-b"><div class="cov-g">' + photo(hero, 'cov-ph', 'Portrait d’un ' + (chatsSeuls ? 'chat' : 'chien') + ' en noir et blanc', '(max-width: 760px) 100vw, 50vw', { prio: true, px: true }) + '</div>' +
       '<div class="cov-d">' + kicker + masthead + gros + chapo + cta + une + '</div></section>';
   } else {
-    var h2 = pro(1) || PH.hero2, h3 = pro(2) || PH.hero3;
-    var vign = function (k, c) { return '<span class="vign ' + c + ' rc r"><span class="ph-i">' + img(k, '', '22vw', true) + '</span></span>'; };
     cover = '<section class="cover cov-c">' + kicker +
       '<p class="mast-c fit" data-maxh="0.19"><span class="fit-i lettres">' + lettres(nom) + '</span></p>' +
-      '<h1 class="typo"><span class="ligne">' + '<span class="m-g">Bain</span>' + vign(hero, 'v1') + '</span> <span class="ligne"><span class="m-g">coupe</span>' + vign(h2, 'v2') + '</span> <span class="ligne"><span class="m-g it">&amp; brushing</span>' + vign(h3, 'v3') + '</span></h1>' +
+      '<div class="cc-g"><h1 class="typo"><span class="ligne"><span class="m-g">Bain</span></span> <span class="ligne"><span class="m-g">coupe</span></span> <span class="ligne"><span class="m-g it">&amp; brushing</span></span></h1>' +
+      photo(hero, 'cov-ph', 'Portrait d’un ' + (chatsSeuls ? 'chat' : 'chien') + ' en noir et blanc', '(max-width: 760px) 100vw, 46vw', { prio: true, px: true }) + '</div>' +
       '<div class="cov-pied">' + chapo + cta + '</div><div class="cov-une">' + une + '</div></section>';
   }
 
@@ -407,7 +406,15 @@
   var CONTENUS = { couverture: pCouverture, reportage: pReportage, collection: pCollection, adresse: pAdresse, 'rendez-vous': pRdv };
   // l'ouverture (07/12) : les couvertures défilent sous le titre du magazine, puis la dernière devient la une
   var RAFALE = [];
-  ['p-frise', 'saison', 'p-double', 'p-chat', 'p-dur', 'edito', 'p-long'].forEach(function (k) { var x = PH[k]; if (x && x !== hero && RAFALE.indexOf(x) < 0 && RAFALE.length < 5) RAFALE.push(x); });
+  var RAF_CHIENS = ['mode-01', 'pelage-09', 'mode-04', 'nobles-10', 'mode-13', 'pelage-03', 'mode-09', 'pelage-07', 'vie-04', 'mode-02', 'pelage-11', 'mode-10', 'nobles-01', 'pelage-16', 'mode-14', 'vie-06'];
+  var RAF_CHATS = ['chat-05', 'chat-02', 'chat-06', 'chat-04', 'chat-10'];
+  var rafSel = 0; for (var ri = 0; ri < nom.length; ri++) rafSel = (rafSel * 31 + nom.charCodeAt(ri)) % 9973;
+  var rafSource = chatsSeuls ? RAF_CHATS : RAF_CHIENS;
+  for (var rj = 0; rj < rafSource.length && RAFALE.length < 5; rj++) {
+    var rx = rafSource[(rafSel + rj * 3) % rafSource.length];
+    if (rx !== hero && RAFALE.indexOf(rx) < 0) RAFALE.push(rx);
+    if (chat && !chatsSeuls && RAFALE.length === 2) RAFALE.push(RAF_CHATS[rafSel % RAF_CHATS.length]);
+  }
   var petite = function (k) { return estPro(k) ? k : '../_commun/photos/' + k + '-800.webp'; };
   var ouvHtml = H.classList.contains('ouverture-active') ? '<div class="ouv" aria-hidden="true"><div class="ouv-cadre"><div class="ouv-in">' +
     RAFALE.map(function (k) { return '<img class="ouv-r" src="' + petite(k) + '" alt=""' + (POS[k] ? ' style="object-position:' + POS[k] + '"' : '') + '>'; }).join('') +
@@ -634,7 +641,7 @@
   compose();
 
   /* ---------- l'ouverture : les couvertures défilent ----------
-     Le titre du magazine (le nom du salon) s'écrit à sa place exacte, dans sa couleur ; dessous, en plein écran, les couvertures
+     Le titre du magazine (le nom du salon) s'écrit à sa place exacte, dans sa couleur ; dessous, jusqu'au bas de l'écran, les couvertures
      des numéros passés défilent de plus en plus vite, avec l'éclair du flash, au rythme du chargement. La dernière est la
      photo de la une : elle se rétracte jusque dans son cadre et la page du magazine apparaît autour. ?sansbonjour la saute. */
   var ouv = $('.ouv');
@@ -649,10 +656,10 @@
     if (lenis) lenis.stop();
     var oPg = $('#page-' + courante);
     var oMast = $('.cover .mast, .cover .mast-c', oPg) || $('.p-t, h1', oPg);
-    var oFig = $('.cover .cov-ph, .cover .vign.v1', oPg), oPhi = oFig ? $('.ph-i', oFig) : null, oVrai = oPhi ? $('img', oPhi) : null;
+    var oFig = $('.cover .cov-ph', oPg), oPhi = oFig ? $('.ph-i', oFig) : null, oVrai = oPhi ? $('img', oPhi) : null;
     var oCadre = $('.ouv-cadre', ouv), oIn = $('.ouv-in', ouv), oFlash = $('.ouv-flash', ouv), oH = $('.ouv-h', ouv);
     var oR = $$('.ouv-r', ouv), oVues = oR.concat(oVrai ? [oH] : []), oN = oVues.length;
-    var oClone = null, oLet = [], oCible = null, oIdx = -1;
+    var oClone = null, oLet = [], oCible = null, oIdx = -1, oBase = 0, oBaseH = 0;
     var oB = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
     var oE = function (x) { x = oB(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
     if (oVrai) {
@@ -670,6 +677,11 @@
       }
       ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'lineHeight', 'letterSpacing', 'textTransform', 'textAlign', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'whiteSpace'].forEach(function (k) { oClone.style[k] = cs[k]; });
       oClone.style.left = r.left + 'px'; oClone.style.top = r.top + 'px'; oClone.style.width = r.width + 'px';
+      // les photos défilent sous le titre, jamais derrière lui
+      // (au-dessus du titre si la photo de la une est au-dessus de lui, au téléphone en disposition b)
+      var fr0 = oFig ? oFig.getBoundingClientRect() : null;
+      if (fr0 && fr0.top + fr0.height / 2 < r.top) { oBase = Math.max(0, Math.round(fr0.top)); oBaseH = Math.max(120, Math.round(r.top - 6) - oBase); }
+      else { oBase = Math.max(0, Math.min(innerHeight * 0.5, Math.round(r.bottom + 6))); oBaseH = innerHeight - oBase; }
     };
     var oMesurer = function () {
       if (!oFig) return null;
@@ -696,20 +708,20 @@
         var e = Math.pow(oB(a), 1.35) * (oN - 0.001), k = Math.min(oN - 1, Math.floor(e)), fr = e - k;
         if (b > 0) { k = oN - 1; fr = 1; }
         if (k !== oIdx) { oVues.forEach(function (v, j) { v.style.visibility = j === k ? 'visible' : 'hidden'; }); oIdx = k; }
-        var fl = (a > 0.02 && b === 0) ? Math.max(0, 1 - fr / 0.3) * 0.7 : 0;
+        var fl = (a > 0.02 && b === 0) ? Math.max(0, 1 - fr / 0.3) * 0.5 : 0;
         oFlash.style.opacity = fl.toFixed(3);
         var v = oVues[k];
         if (v) v.style.transform = 'scale(' + (b > 0 ? 1 : 1.07 - 0.07 * oE(fr)).toFixed(4) + ')';
         // la transition : la une se rétracte dans son cadre de la page
         if (b > 0 && !oCible) { oPlacer(); oCible = oMesurer(); }
-        var c = oCible, t = oE(b / 0.92);
+        var c = oCible, t = oE(b / 0.8), Hb = oBaseH || (Hh - oBase);
         if (c) {
-          var fx = c.f.left * t, fy = c.f.top * t, fw = W + (c.f.width - W) * t, fh = Hh + (c.f.height - Hh) * t;
+          var fx = c.f.left * t, fy = oBase + (c.f.top - oBase) * t, fw = W + (c.f.width - W) * t, fh = Hb + (c.f.height - Hb) * t;
           oPose(oCadre, fx, fy, fw, fh);
           oCadre.style.borderRadius = (c.br * t).toFixed(1) + 'px';
           var ix = (c.i.left - c.f.left) * t, iy = (c.i.top - c.f.top) * t, iw = fw + (c.i.width - c.f.width) * t, ih = fh + (c.i.height - c.f.height) * t;
           oPose(oIn, ix, iy, iw, ih);
-        } else { oPose(oCadre, 0, 0, W, Hh); oCadre.style.borderRadius = '0px'; oPose(oIn, 0, 0, W, Hh); }
+        } else { oPose(oCadre, 0, oBase, W, Hb); oCadre.style.borderRadius = '0px'; oPose(oIn, 0, 0, W, Hb); }
       },
       lance: function () { observe(oPg); },
       fin: function () {
