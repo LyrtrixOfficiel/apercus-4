@@ -130,24 +130,27 @@ h1, h2, h3 { margin: 0; font-weight: var(--fw); }
 .volet-t { font-family: var(--ft); text-transform: var(--casse); letter-spacing: var(--trk); font-size: calc(clamp(64px, 12vw, 230px) * var(--k)); line-height: var(--lh); margin: 0; white-space: nowrap; }
 .volet-s { font-family: var(--fa); font-style: var(--fa-st); font-size: clamp(20px, 2.2vw, 36px); margin: 10px 0 0; opacity: .75; }
 
-/* ---------------- l'ouverture : « Bonjour », puis la coupe franche ---------------- */
-.bonjour { display: none; }
-.bonjour-actif .bonjour { display: block; position: fixed; inset: 0; z-index: 120; pointer-events: none; }
-.bonjour-actif body { overflow: hidden; }
-.bj-m { position: absolute; inset: 0; background: var(--s); color: var(--c); display: grid; place-items: center; transition: transform 1s cubic-bezier(.75, 0, .2, 1); }
-.bj-a { clip-path: polygon(0 0, 100% 0, 100% calc(41% + 3px), 0 calc(59% + 3px)); }
-.bj-b { clip-path: polygon(0 calc(59% - 3px), 100% calc(41% - 3px), 100% 100%, 0 100%); }
-.bj-c { text-align: center; padding: 0 5vw; width: 100%; }
-.bj-1 { font-family: var(--fa); font-style: var(--fa-st); font-size: clamp(30px, 4.4vw, 76px); color: var(--a-s); margin: 0 0 .1em; line-height: 1.1; opacity: 0; transform: translate3d(0, 30px, 0); transition: opacity .7s .15s, transform .9s .15s cubic-bezier(.2, .8, .15, 1); }
-.bj-2 { font-family: var(--ft); text-transform: var(--casse); letter-spacing: var(--trk); font-size: calc(clamp(52px, 9.5vw, 190px) * var(--k)); line-height: var(--lh); margin: 0; clip-path: inset(0 0 100% 0); transform: translate3d(0, 20px, 0); transition: clip-path 1s .65s cubic-bezier(.75, 0, .2, 1), transform 1.2s .65s cubic-bezier(.2, .8, .15, 1); }
-.bj-3 { font-size: clamp(13px, 1.1vw, 17px); font-weight: 600; letter-spacing: .26em; text-transform: uppercase; margin: 1.4em 0 0; opacity: 0; transition: opacity .8s 1.15s; }
-.bj-go .bj-1, .bj-go .bj-3 { opacity: 1; transform: none; }
-.bj-go .bj-2 { clip-path: inset(-10% 0 -10% 0); transform: none; }
-.bj-trait { position: absolute; left: 0; top: 59%; width: 102%; height: 4px; margin-top: -2px; background: var(--a); transform-origin: 0 50%; transform: rotate(var(--bj-angle, -5deg)) scaleX(0); transition: transform .32s cubic-bezier(.6, 0, .3, 1), opacity .4s .3s; }
-.bj-coupe .bj-trait { transform: rotate(var(--bj-angle, -5deg)) scaleX(1.06); }
-.bj-ouvre .bj-trait { opacity: 0; }
-.bj-ouvre .bj-a { transform: translate3d(-2vw, -72vh, 0) rotate(-1.5deg); }
-.bj-ouvre .bj-b { transform: translate3d(2vw, 72vh, 0) rotate(-1.5deg); }
+/* ---------------- l'ouverture (07/12) : le chargement, puis la coupe franche ----------------
+   Le nom se remplit de blanc pendant le chargement (de la gauche vers la droite), puis un trait de la couleur
+   d'accent le tranche en biais, et les deux moitiés de l'écran glissent l'une contre l'autre sur la couverture.
+   Tout est piloté image par image par le script (voir lancerOuverture). */
+.ouv { display: none; }
+.ouverture-active .ouv { display: block; position: fixed; inset: 0; z-index: 120; pointer-events: none; }
+.ouverture-active body { overflow: hidden; }
+.ouv-m { position: absolute; inset: 0 -12vw; background: var(--s); color: var(--c); display: grid; place-items: center; will-change: transform; }
+.ouv-a { clip-path: polygon(-1% -1%, 101% -1%, 101% calc(var(--ouv-g) + 1px), -1% calc(var(--ouv-d) + 1px)); }
+.ouv-b { clip-path: polygon(-1% calc(var(--ouv-d) - 1px), 101% calc(var(--ouv-g) - 1px), 101% 101%, -1% 101%); }
+.ouv { --ouv-g: 43%; --ouv-d: 57%; }
+.ouv-c { text-align: center; padding: 0 6vw; width: 100%; }
+.ouv-n { position: relative; display: inline-block; margin: 0; font-family: var(--ft); text-transform: var(--casse); letter-spacing: var(--trk); line-height: var(--lh); font-size: calc(clamp(52px, 9vw, 176px) * var(--k)); opacity: 0; transition: opacity .25s; }
+.ouv-polices .ouv-n { opacity: 1; }
+.ouv-li { display: block; white-space: nowrap; }
+.ouv-fond { display: block; color: color-mix(in srgb, var(--c) 13%, var(--s)); padding: .06em 0 .1em; }
+.ouv-plein { position: absolute; inset: 0; display: block; padding: .06em 0 .1em; color: var(--c); clip-path: inset(-10% 100% -10% 0); }
+.ouv-l { margin: 1.5em 0 0; font-size: clamp(12px, 1vw, 15px); font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--a-s); opacity: 0; transition: opacity .4s .15s; }
+.ouv-polices .ouv-l { opacity: 1; }
+.ouv-trait { position: absolute; left: -12vw; top: 57%; height: 5px; margin-top: -2.5px; background: var(--a); transform-origin: 0 50%; transform: rotate(var(--ouv-angle, -5deg)) scaleX(0); box-shadow: 0 0 22px color-mix(in srgb, var(--a) 70%, transparent); }
+@media (max-width: 760px) { .ouv { --ouv-g: 46%; --ouv-d: 54%; } }
 
 /* ---------------- les pages ---------------- */
 .page { display: none; }
@@ -169,6 +172,7 @@ section { position: relative; }
 .nli { display: inline-block; white-space: nowrap; transform: translate3d(0, 110%, 0); transition: transform 1.2s cubic-bezier(.2, .8, .15, 1); }
 .nl + .nl .nli { transition-delay: .12s; }
 .heros.vu .nli { transform: none; }
+html.ouv-nom-tient .heros .nli { transform: translate3d(0, 110%, 0); }
 .accroche { font-size: clamp(17px, 1.2vw, 21px); max-width: 34em; margin: 0 0 1.4em; }
 .heros .rv { transition-delay: .5s; }
 .heros .bts.rv { transition-delay: .65s; }

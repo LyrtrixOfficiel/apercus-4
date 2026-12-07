@@ -397,24 +397,15 @@ html[data-polices="playfair"] .msg { font-family: var(--titre); font-style: ital
 .kzp small { font-family: var(--texte); font-style: normal; font-size: 11.5px; opacity: .7; }
 .plait { grid-column: 1 / -1; margin: 0; font-family: var(--ital); font-style: var(--ital-st); font-weight: var(--ital-w); font-size: 18px; color: var(--d); }
 
-/* ---------- le volet Bonjour ---------- */
-#bonjour { display: none; }
-html.bonjour-actif #bonjour { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(14px, 2.4vh, 26px); padding: 20px; cursor: pointer; }
-html.bonjour-actif body { overflow: hidden; }
-.bj-miroir { position: relative; width: min(36vw, 380px); height: min(58vh, 540px); border-radius: 100vmax 100vmax 14px 14px; overflow: hidden; isolation: isolate; }
-.bj-miroir::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 11px var(--d); z-index: 3; }
-.bj-ph { position: absolute; inset: 0; }
-.bj-ph img { width: 100%; height: 100%; object-fit: cover; }
-.bj-voile { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.5)); }
-.bj-mot { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: grid; text-align: center; margin: 0; padding: 0 22px; color: #fff8ef; font-family: var(--ital); font-style: var(--ital-st); font-weight: var(--ital-w); font-size: clamp(30px, 3.4vw, 54px); line-height: 1.05; z-index: 2; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
-.bj-mot > span { grid-area: 1 / 1; }
-.bj-envers { transform: scaleX(-1); }
-#bonjour .reflet { width: 90%; z-index: 2; }
-.bj-nom { text-align: center; max-width: 92vw; }
-.bj-t { font-family: var(--titre); font-style: var(--titre-st); font-weight: var(--titre-w); font-size: clamp(40px, 6.4vw, 112px); line-height: .95; letter-spacing: var(--serre); margin: 0 0 .2em; }
-.bj-k { font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; margin: 0; }
-.bj-k em { font-family: var(--ital); font-style: var(--ital-st); font-weight: var(--ital-w); text-transform: none; letter-spacing: 0; font-size: 1.35em; color: var(--d); }
-
+/* ---------- l'ouverture (07/12) : le miroir qui se dore, puis s'ouvre sur le site (dessiné image par image dans le canevas) ---------- */
+.ouv { display: none; }
+html.ouverture-active .ouv { display: block; position: fixed; inset: 0; z-index: 200; pointer-events: none; background: transparent; }
+html.ouverture-active body { overflow: hidden; }
+.ouv-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ouv-nom { position: absolute; left: 0; right: 0; top: 78%; text-align: center; padding: 0 20px; color: var(--at); opacity: 0; will-change: transform, opacity; }
+.ouv-polices .ouv-nom { opacity: 1; }
+.ouv-t { font-family: var(--titre); font-style: var(--titre-st); font-weight: var(--titre-w); letter-spacing: var(--serre); font-size: clamp(30px, 3.2vw, 58px); line-height: 1; margin: 0 0 .35em; }
+.ouv-k { font-size: 11.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; margin: 0; opacity: .8; }
 /* ---------- le miroir qui passe (changement de page) ---------- */
 .passe { position: fixed; inset: 0; z-index: 150; visibility: hidden; transform: translate3d(101%, 0, 0); display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .passe::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 16px; background: var(--vif); }
@@ -481,7 +472,6 @@ html.calme .w > span, html.calme .mir-in, html.calme .volet-in { transform: none
   .pied-bas { grid-template-columns: minmax(0, 1fr); }
   .gal.vide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .gal.vide .cadre:last-child { display: none; }
-  .bj-miroir { width: 70vw; height: 52vh; }
   .duo-ph { grid-template-columns: minmax(0, 1fr); }
   .prat-grille { grid-template-columns: minmax(0, 1fr); }
   .prat-ph { grid-row: auto; max-width: 340px; }

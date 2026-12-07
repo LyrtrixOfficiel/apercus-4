@@ -34,7 +34,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 body { margin: 0; background: var(--blanc); color: var(--encre); font-family: var(--fx); font-weight: var(--fx-w); font-size: var(--t-txt); line-height: 1.62; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-html.bonjour-actif body, html.menu-ouvert body { overflow: hidden; }
+html.ouverture-active body, html.menu-ouvert body { overflow: hidden; }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
 p { margin: 0 0 1em; }
@@ -120,21 +120,26 @@ html[data-polices="studio"] .m-nom { font-weight: 300; }
 .mm-bas { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 30px; }
 html.menu-ouvert .tete { position: fixed; left: 0; right: 0; }
 
-/* ---------- ouverture ---------- */
-.bonjour { position: fixed; inset: 0; z-index: 90; background: #fff; display: flex; align-items: center; padding: 0 var(--m); transition: transform .9s cubic-bezier(.75, 0, .2, 1); }
-.bonjour.part { transform: translateY(-100%); }
-.bonjour::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--v); transform: scaleX(0); transform-origin: left; transition: transform 1.2s cubic-bezier(.6, 0, .2, 1) .9s; }
-.bonjour.joue::after { transform: none; }
-.bj-l1 { font-family: var(--ft); font-weight: var(--ft-w); font-size: clamp(26px, 3.2vw, 58px); letter-spacing: var(--ft-ls); line-height: 1.1; margin: 0 0 0.35em; }
-.bj-nom { font-family: var(--ft); font-weight: var(--ft-w); font-size: clamp(54px, min(10vw, 21vh), 230px); letter-spacing: var(--ft-ls); line-height: var(--ft-lh); margin: 0; }
-.bj-met { font-family: var(--fe); font-weight: 500; font-size: 11.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sourd); margin: 30px 0 0; opacity: 0; transition: opacity .9s ease 1.35s; }
-.bonjour .mot-i { transform: translateY(110%); transition: transform 1s cubic-bezier(.2, .75, .1, 1); }
-.bonjour.joue .mot-i { transform: none; }
-.bj-l1 .mot:nth-child(1) .mot-i { transition-delay: .1s; } .bj-l1 .mot:nth-child(2) .mot-i { transition-delay: .18s; }
-.bj-nom .mot:nth-child(1) .mot-i { transition-delay: .5s; } .bj-nom .mot:nth-child(2) .mot-i { transition-delay: .58s; } .bj-nom .mot:nth-child(3) .mot-i { transition-delay: .66s; } .bj-nom .mot:nth-child(n+4) .mot-i { transition-delay: .74s; }
-.bj-nom .pt { transform: scale(0); transform-origin: 50% 85%; transition: transform .7s cubic-bezier(.3, 1.8, .5, 1) 1.25s; }
-.bonjour.joue .bj-nom .pt { transform: none; }
-.bonjour.joue .bj-met { opacity: 1; }
+/* ---------- le chargement (07/12) : la goutte de vernis qui devient le point du nom, la feuille qui se lève ---------- */
+.ouv { display: none; }
+html.ouverture-active .ouv { display: block; position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.ouv-f { position: absolute; inset: 0; background: var(--blanc); will-change: transform; }
+.ouv-f::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--v); opacity: var(--filet, 0); }
+.ouv-n { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-58%); text-align: center; opacity: 0; transition: opacity .35s ease; }
+.ouv-n.pret { opacity: 1; }
+.ouv-met { margin: 0 0 1.1em; font-family: var(--fe); font-weight: 500; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--sourd, #8a8a8a); }
+.ouv-nm { position: relative; display: inline-block; margin: 0; white-space: nowrap; font-family: var(--ft); font-weight: var(--ft-w); letter-spacing: var(--ft-ls); line-height: 1.1; font-size: 60px; }
+.ouv-g { color: rgba(18, 18, 18, .1); }
+.ouv-e { position: absolute; left: 0; top: 0; color: var(--encre, #121212); clip-path: inset(-0.2em 100% -0.3em 0); }
+.ouv-mk { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+.ouv-pt { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; transform-origin: 50% 50%; will-change: transform; visibility: hidden;
+  box-shadow: inset 0 0 0 1px rgba(18, 18, 18, calc(.28 * var(--anneau, 1))); }
+.ouv-v { position: absolute; left: -10%; right: -10%; top: -6%; bottom: 0; background: var(--v); border-radius: 46% 46% 0 0 / 10% 10% 0 0; transform: translate3d(0, 104%, 0);
+  background-image: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 26%), linear-gradient(160deg, rgba(255, 255, 255, .12), rgba(0, 0, 0, .18)); }
+/* tant que le chargement tient l'écran, l'accueil attend en dessous (sans se dévoiler) */
+html.ouv-tient .heros .mot-i, html.ouv-tient .p-tete .mot-i { transform: translateY(110%) !important; }
+html.ouv-tient .heros [data-rev]:not(.titre), html.ouv-tient .p-tete [data-rev]:not(.titre) { opacity: 0 !important; transform: translateY(26px) !important; }
+html.ouv-tient .heros .ph img, html.ouv-tient .heros .ph .ongles { opacity: 0 !important; transform: scale(1.045) !important; }
 
 /* ---------- feuille entre deux pages ---------- */
 .feuille { position: fixed; inset: 0; z-index: 80; background: #fff; display: flex; align-items: center; justify-content: center; transform: translateY(100%); visibility: hidden; pointer-events: none; }
@@ -159,6 +164,13 @@ html.menu-ouvert .tete { position: fixed; left: 0; right: 0; }
 .hb-ph .ph { height: 100%; min-height: 520px; }
 .hb-tx { display: flex; flex-direction: column; justify-content: flex-end; padding: 48px var(--m) 56px; }
 .heros-b .h-nom { font-size: clamp(52px, min(7.4vw, 19vh), 190px); }
+@media (min-width: 901px) {
+  .heros-b { height: calc(100svh - var(--hh) - 33px); min-height: 560px; }
+  .hb-ph { position: relative; min-height: 0; }
+  .hb-ph .ph { position: absolute; inset: 0; height: auto; min-height: 0; }
+  .hb-tx { justify-content: center; padding: 40px var(--m) 44px; min-height: 0; }
+  .heros-b .h-nom { font-size: clamp(48px, min(6.6vw, 15vh), 170px); margin: 16px 0 22px; }
+}
 .heros-c { padding: clamp(26px, 3vw, 48px) var(--m) 0; }
 .hc-haut .h-nom { font-size: clamp(52px, min(10.5vw, 23vh), 250px); margin: 14px 0 clamp(26px, 3vw, 46px); }
 .hc-bas { display: grid; grid-template-columns: 34fr 30fr 18fr 18fr; gap: clamp(14px, 1.8vw, 32px); align-items: start; }

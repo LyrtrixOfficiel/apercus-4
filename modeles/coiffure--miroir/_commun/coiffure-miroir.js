@@ -351,20 +351,20 @@
       '<p class="plait">Cette maquette vous plaît ? Répondez simplement au message.</p></div></footer>';
   }
 
-  /* --- le volet Bonjour et le miroir qui passe --- */
-  function bonjour() {
-    var b = 'Bonjour' + (prenom ? ' ' + e(prenom) : '') + ',';
-    return '<div id="bonjour" class="s-b" aria-hidden="true"><div class="bj-miroir"><div class="bj-ph">' + img('couv', '60vw', '', true) + '</div><i class="bj-voile"></i>' +
-      '<p class="bj-mot"><span class="bj-envers">' + b + '</span><span class="bj-endroit">' + b + '</span></p><i class="reflet"></i></div>' +
-      '<div class="bj-nom"><p class="bj-t">' + mots(nom) + '</p><p class="bj-k">' + kicker + '</p></div></div>';
+  /* --- l'ouverture (07/12) : un miroir dont le cadre se dore pendant le chargement, puis le reflet passe et le miroir s'agrandit sur le site --- */
+  var ouvActive = H.classList.contains('ouverture-active');
+  function ouvertureHtml() {
+    if (!ouvActive) return '';
+    return '<div id="ouv" class="ouv s-a" aria-hidden="true"><canvas class="ouv-cv"></canvas><div class="ouv-nom"><p class="ouv-t">' + e(nom) + '</p><p class="ouv-k">' + e(metier) + (ville ? ' à ' + e(ville) : '') + '</p></div></div>';
   }
+  /* --- le miroir qui passe entre deux pages --- */
   function passe() {
     return '<div class="passe" aria-hidden="true"><div class="passe-in"><p class="passe-t"><span class="p-envers"></span><span class="p-endroit"></span></p><p class="passe-k"></p></div><i class="reflet"></i></div>';
   }
 
   /* ================= écriture de la page ================= */
   var illu = Object.keys(PH).length > 0;
-  document.body.innerHTML = bonjour() + apercu() + entete() + '<main id="haut">' +
+  document.body.innerHTML = ouvertureHtml() + apercu() + entete() + '<main id="haut">' +
     PAGES.map(function (p) {
       var c = { accueil: pageAccueil, prestations: pagePrestations, nuancier: pageNuancier, salon: pageSalon, 'rendez-vous': pageRdv }[p[0]]();
       return '<div class="page" data-page="' + p[0] + '" hidden>' + c + '</div>';
@@ -404,7 +404,9 @@
   }, { rootMargin: '0px 0px -3% 0px', threshold: 0.01 }) : null;
   $$('.rv, .tr, .mir, .volet, .cadre').forEach(function (x) { if (io && !calme) io.observe(x); else x.classList.add('vu'); });
   /* la couverture arrive d'un coup, même ce qui touche le bas d'un écran bas */
-  $$('.couv .rv, .couv .tr, .couv .mir').forEach(function (x) { if (io) io.unobserve(x); setTimeout(function () { x.classList.add('vu'); }, 60); });
+  $$('.couv .rv, .couv .tr, .couv .mir').forEach(function (x) { if (io) io.unobserve(x); });
+  function lancerCouv() { $$('.couv .rv, .couv .tr, .couv .mir').forEach(function (x) { x.classList.add('vu'); }); }
+  if (!ouvActive) setTimeout(lancerCouv, 60);
   /* les reflets qui reviennent de temps en temps : seulement à l'écran */
   var ioEcran = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (x) { x.target.classList.toggle('ecran', x.isIntersecting); });
@@ -647,31 +649,135 @@
     dernier = s;
   }
 
-  /* ===== le volet Bonjour ===== */
-  function finBonjour() {
-    var b = $('#bonjour'); if (!b) return;
-    H.classList.remove('bonjour-actif');
-    b.parentNode.removeChild(b);
-    if (lenis) lenis.start();
-  }
-  function lancerBonjour() {
-    var b = $('#bonjour');
-    if (!H.classList.contains('bonjour-actif') || !b || !b.animate) { finBonjour(); return; }
+  /* ===== l'ouverture ===== */
+  /* Le miroir : un aplat de la couleur de la couverture, percé d'un miroir en arche. Pendant le chargement, son cadre
+     se dore d'un bout à l'autre ; quand tout est prêt, le reflet balaie la glace, la glace devient transparente
+     (on voit la couverture à travers) et le miroir s'agrandit jusqu'à disparaître : on est dans le site. */
+  function lancerMiroir() {
+    var o = $('#ouv');
+    if (!o) return;
     if (lenis) lenis.stop();
-    var mir = $('.bj-miroir', b), env = $('.bj-envers', b), end = $('.bj-endroit', b), ref = $('.reflet', b), nm = $('.bj-nom', b);
-    var ease = 'cubic-bezier(.2,.8,.2,1)';
-    mir.animate([{ clipPath: 'inset(100% 0 0 0 round 999px 999px 0 0)', transform: 'translateY(30px)' }, { clipPath: 'inset(0 0 0 0 round 999px 999px 0 0)', transform: 'none' }], { duration: 700, easing: ease, fill: 'both' });
-    $('.bj-ph img', b).animate([{ transform: 'scale(1.25)' }, { transform: 'scale(1.05)' }], { duration: 3000, easing: 'ease-out', fill: 'both' });
-    $('.bj-mot', b).animate([{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1 }], { duration: 900, fill: 'both' });
-    end.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 100% 0 0)', offset: 0.5 }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1700, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'both' });
-    env.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 0)', offset: 0.5 }, { clipPath: 'inset(0 0 0 100%)' }], { duration: 1700, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'both' });
-    ref.animate([{ transform: 'translate3d(-90%,0,0) skewX(-16deg)' }, { transform: 'translate3d(-90%,0,0) skewX(-16deg)', offset: 0.5 }, { transform: 'translate3d(190%,0,0) skewX(-16deg)' }], { duration: 1750, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'both' });
-    $$('.bj-t .w > span', b).forEach(function (s, i) { s.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 700, delay: 1300 + i * 90, easing: ease, fill: 'both' }); });
-    $('.bj-k', b).animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 1800, easing: ease, fill: 'both' });
-    var sortie = b.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 100% 0)' }], { duration: 700, delay: 2750, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'both' });
-    nm.animate([{ transform: 'none' }, { transform: 'translateY(-40px)' }], { duration: 700, delay: 2750, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'both' });
-    sortie.onfinish = finBonjour;
-    b.addEventListener('click', function () { sortie.finish(); });
+    var cv = $('.ouv-cv', o), cx = cv.getContext('2d'), nm = $('.ouv-nom', o);
+    var W = innerWidth, Hh = innerHeight, r = Math.min(2, window.devicePixelRatio || 1), petit = W <= 760;
+    cv.width = Math.round(W * r); cv.height = Math.round(Hh * r);
+    var st = getComputedStyle(o);
+    var C = { fond: st.getPropertyValue('--a').trim() || '#a9471f', or: st.getPropertyValue('--d').trim() || '#e3a845', glace: st.getPropertyValue('--c').trim() || '#f4e4d1', ombre: st.getPropertyValue('--b').trim() || '#2a120c' };
+    var rgba = function (hex, al) { var h = hex.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); var n = parseInt(h, 16); return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + al + ')'; };
+    // le miroir : une arche (demi-cercle sur un rectangle), centrée un peu au-dessus du milieu
+    var aw = petit ? Math.min(W * 0.6, 300) : Math.min(W * 0.2, Hh * 0.42, 330), ah = Math.min(aw * 1.55, Hh * (petit ? 0.5 : 0.6));
+    var acx = W / 2, acy = Hh * (petit ? 0.42 : 0.43);
+    var ep = petit ? 8 : 10;
+    nm.style.top = Math.round(acy + ah / 2 + (petit ? 26 : 30)) + 'px';
+    function arche(s) {
+      var w = aw * s, h = ah * s, x0 = acx - w / 2, y0 = acy - h / 2, rr = w / 2;
+      cx.moveTo(x0, y0 + h); cx.lineTo(x0, y0 + rr); cx.arc(acx, y0 + rr, rr, Math.PI, 0); cx.lineTo(x0 + w, y0 + h); cx.closePath();
+    }
+    // le tracé du cadre, du pied gauche au pied droit en passant par le sommet (pour le dorer petit à petit)
+    var lg = 2 * (ah - aw / 2) + Math.PI * aw / 2;
+    function cadre(s) {
+      var w = aw * s, h = ah * s, x0 = acx - w / 2, y0 = acy - h / 2, rr = w / 2;
+      cx.moveTo(x0, y0 + h); cx.lineTo(x0, y0 + rr); cx.arc(acx, y0 + rr, rr, Math.PI, 0); cx.lineTo(x0 + w, y0 + h);
+    }
+    var eDeux = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    var eSort = function (x) { return 1 - Math.pow(1 - x, 3); };
+    var borne = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+    // l'échelle qui fait sortir l'arche de l'écran (ses coins compris)
+    var sFin = 1.25 * Math.max(Math.hypot(W, Hh) / aw * 1.15, (Hh + acy) / (ah - aw / 2));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { o.classList.add('ouv-polices'); }); else o.classList.add('ouv-polices');
+    lancerOuverture({
+      el: o, duree: 1050, seuil: 0.3,
+      images: $$('.page:not([hidden]) .couv img').slice(0, 2),
+      rendu: function (a, b) {
+        var g = eDeux(borne((b - 0.22) / 0.78)), s = Math.exp(Math.log(sFin) * g);
+        cx.setTransform(r, 0, 0, r, 0, 0);
+        cx.clearRect(0, 0, W, Hh);
+        // l'aplat, percé du miroir
+        cx.beginPath(); cx.rect(0, 0, W, Hh); arche(s); cx.fillStyle = C.fond; cx.fill('evenodd');
+        // la glace : claire et ombrée pendant le chargement, elle devient transparente au passage du reflet et laisse voir le site
+        var clair = borne((b - 0.12) / 0.3);
+        cx.save(); cx.beginPath(); arche(s); cx.clip();
+        if (clair < 1) {
+          cx.globalAlpha = 1 - eSort(clair);
+          cx.fillStyle = C.glace; cx.fillRect(0, 0, W, Hh);
+          var gr = cx.createLinearGradient(acx - aw * s / 2, acy - ah * s / 2, acx + aw * s / 2, acy + ah * s / 2);
+          gr.addColorStop(0, rgba(C.fond, 0)); gr.addColorStop(0.5, rgba(C.fond, 0.16)); gr.addColorStop(1, rgba(C.ombre, 0.42));
+          cx.fillStyle = gr; cx.fillRect(0, 0, W, Hh);
+          cx.globalAlpha = 1;
+        }
+        // le reflet : une bande de lumière en biais, lente pendant le chargement, vive à l'ouverture
+        var pos = b > 0 ? -0.2 + 1.7 * eDeux(borne(b / 0.5)) : -0.75 + 0.55 * a, force = b > 0 ? 0.75 * (1 - borne((b - 0.4) / 0.2)) : 0.5;
+        if (force > 0.005) {
+          var bw = aw * s * 0.55, bx = acx - aw * s / 2 + pos * aw * s * 1.3;
+          cx.translate(bx, acy); cx.transform(1, 0, -0.32, 1, 0, 0);
+          var rg = cx.createLinearGradient(-bw / 2, 0, bw / 2, 0);
+          rg.addColorStop(0, 'rgba(255,255,255,0)'); rg.addColorStop(0.42, 'rgba(255,255,255,' + force + ')'); rg.addColorStop(0.55, 'rgba(255,255,255,' + force * 0.25 + ')');
+          rg.addColorStop(0.66, 'rgba(255,255,255,' + force * 0.6 + ')'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+          cx.fillStyle = rg; cx.fillRect(-bw / 2, -Hh * 2, bw, Hh * 4);
+          cx.setTransform(r, 0, 0, r, 0, 0);
+        }
+        cx.restore();
+        // le cadre doré : la trace pâle, puis l'or qui la parcourt pendant le chargement
+        cx.lineWidth = ep * (1 + (s - 1) * 0.35); cx.lineCap = 'butt'; cx.lineJoin = 'round';
+        cx.beginPath(); cadre(s); cx.strokeStyle = 'rgba(0,0,0,.16)'; cx.setLineDash([]); cx.stroke();
+        var p = a;
+        if (p > 0.001) { cx.beginPath(); cadre(s); cx.strokeStyle = C.or; cx.setLineDash([lg * s * p, lg * s * 2]); cx.stroke(); cx.setLineDash([]); }
+        // le nom, sous le miroir : il descend et s'efface quand le miroir grandit
+        var sn = borne(b / 0.35);
+        nm.style.transform = 'translate3d(0,' + (sn * sn * 40).toFixed(2) + 'px,0)';
+        nm.style.opacity = (1 - sn).toFixed(3);
+      },
+      lance: lancerCouv,
+      fin: function () { if (lenis) lenis.start(); }
+    });
+  }
+
+  /* ================= l'ouverture (07/12) : un chargement court dans la DA, puis le site s'ouvre =================
+     Plus de « Bonjour ». Le chargement attend les polices et les photos de la couverture (0,8 s au moins, 2,5 s au plus),
+     puis se transforme directement en l'accueil. ?sansbonjour la saute (et ?calme=1).
+     Pour les planches : ?ouverture=0.4 fige l'image (de 0 à 1 le chargement, de 1 à 2 la transition), ?lent=4 la ralentit. */
+  function lancerOuverture(o) {
+    var Q = location.search, m = Q.match(/[?&]ouverture=([\d.]+)/), fige = m ? Math.max(0, Math.min(2, +m[1])) : null;
+    var lent = Math.max(1, +((Q.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1);
+    var MIN = 800 * lent, MAX = 2500 * lent, DB = o.duree * lent, pret = false, lance = false, finie = false;
+    var attentes = (o.images || []).filter(Boolean).map(function (img) {
+      return new Promise(function (ok) {
+        function dec() { if (img.decode) img.decode().then(ok, ok); else ok(); }
+        if (img.complete && img.naturalWidth) dec(); else { img.addEventListener('load', dec); img.addEventListener('error', ok); }
+      });
+    });
+    if (document.fonts && document.fonts.ready) attentes.push(document.fonts.ready);
+    (o.attentes || []).forEach(function (p) { attentes.push(p); });
+    Promise.all(attentes.map(function (p) { return Promise.resolve(p).catch(function () {}); })).then(function () { pret = true; });
+    function lancer() { if (!lance) { lance = true; if (o.lance) o.lance(); } }
+    function finir() { if (finie) return; finie = true; lancer(); H.classList.remove('ouverture-active'); if (o.el && o.el.parentNode) o.el.parentNode.removeChild(o.el); if (o.fin) o.fin(); }
+    o.rendu(0, 0);
+    if (fige != null) {
+      var t1 = performance.now();
+      (function guette() {
+        if (!pret && performance.now() - t1 < MAX) { setTimeout(guette, 50); return; }
+        var a = Math.min(1, fige), b = Math.max(0, fige - 1);
+        o.rendu(a, b);
+        if (fige > 1 && b >= (o.seuil || 0)) lancer();
+        if (fige >= 2) finir();
+      })();
+      return;
+    }
+    var t0 = performance.now(), avant = t0, a = 0, tB = 0;
+    requestAnimationFrame(function pas(now) {
+      var dt = Math.min(64, Math.max(0, now - avant)), t = now - t0; avant = now;
+      if (!tB) {
+        var lin = t / MIN, cible = (pret || t > MAX) ? lin : Math.min(lin, 0.9 * (1 - Math.exp(-t / (650 * lent))));
+        a = Math.min(1, a + Math.min(Math.max(0, cible - a), dt / (420 * lent)));
+        o.rendu(a, 0);
+        if (a >= 1) tB = now;
+      } else {
+        var b = Math.min(1, (now - tB) / DB);
+        o.rendu(1, b);
+        if (b >= (o.seuil || 0)) lancer();
+        if (b >= 1) { finir(); return; }
+      }
+      requestAnimationFrame(pas);
+    });
   }
 
   /* ===== démarrage ===== */
@@ -679,7 +785,7 @@
   montrer(ids.indexOf(depart) >= 0 ? depart : 'accueil');
   rendreNuance(false);
   majRdv(false);
-  lancerBonjour();
+  lancerMiroir();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { mesurer(); auDefilement(window.scrollY); });
   window.addEventListener('load', function () { mesurer(); auDefilement(window.scrollY); });
   var minuteur;

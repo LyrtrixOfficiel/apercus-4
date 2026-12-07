@@ -322,9 +322,11 @@
 
   var CONTENUS = { accueil: ACCUEIL, carte: CARTE, geste: GESTE, mariage: MARIAGE, salon: SALON, 'rendez-vous': RDV };
 
-  /* ================= l'ouverture : la coupe ================= */
-  var bjContenu = '<div class="bj-c"><p class="bj-1">Bonjour' + (prenom ? ' ' + e(prenom) : '') + ',</p><p class="bj-2">' + e(nom) + '</p><p class="bj-3">' + e(metier) + (ville ? ' ' + e(aVille) : '') + '</p></div>';
-  var bonjour = '<div class="bonjour" id="bonjour" aria-hidden="true"><div class="bj-m bj-a">' + bjContenu + '</div><div class="bj-m bj-b">' + bjContenu + '</div><i class="bj-trait"></i></div>';
+  /* ================= l'ouverture : le nom se remplit, puis la coupe ================= */
+  var ouvActive = H.classList.contains('ouverture-active');
+  var ouvLignes = nomLignes.map(function (l) { return '<span class="ouv-li">' + e(l) + '</span>'; }).join('');
+  var ouvContenu = '<div class="ouv-c"><p class="ouv-n"><span class="ouv-fond">' + ouvLignes + '</span><span class="ouv-plein">' + ouvLignes + '</span></p><p class="ouv-l">' + e(metier) + (ville ? ' ' + e(aVille) : '') + '</p></div>';
+  var ouvHtml = ouvActive ? '<div class="ouv" id="ouv" aria-hidden="true"><div class="ouv-m ouv-a">' + ouvContenu + '</div><div class="ouv-m ouv-b">' + ouvContenu + '</div><i class="ouv-trait"></i></div>' : '';
 
   var PLUS = domicile
     ? ['Le lookbook des coupes', 'Les mariages', 'Zones et frais de déplacement', 'Les cartes cadeaux', 'Les produits conseillés']
@@ -334,7 +336,7 @@
 
   function insecables(h) { return h.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« '); }
   var nav = PAGES.map(function (p) { return '<a href="#' + p[0] + '" data-page-lien="' + p[0] + '">' + p[1] + '</a>'; }).join('');
-  document.body.innerHTML = insecables('<a class="evite" href="#contenu">Aller au contenu</a>' + bonjour +
+  document.body.innerHTML = insecables('<a class="evite" href="#contenu">Aller au contenu</a>' + ouvHtml +
     '<p class="prepare"><a href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '</a><span>Aperçu préparé pour <b>' + e(nom) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</span></p>' +
     '<header class="tete" id="tete"><a class="marque" href="#accueil" data-page-lien="accueil"><b>' + e(nom) + '</b><small>' + e(metier) + '</small></a>' +
     '<nav class="nav" aria-label="Pages">' + nav + '</nav>' +
@@ -509,7 +511,7 @@
     surDefile(y);
     ajuster();
     contenir();
-    if (id === 'accueil' && !H.classList.contains('bonjour-actif')) setTimeout(lancerHeros, 60);
+    if (id === 'accueil' && !H.classList.contains('ouverture-active')) setTimeout(lancerHeros, 60);
     if (lenis) lenis.resize();
   }
   function aller(id, cible, sansVolet) {
@@ -621,7 +623,6 @@
   }
 
   /* ---------------- l'ouverture ---------------- */
-  var bonjourActif = H.classList.contains('bonjour-actif');
   var depart = (location.hash || '#accueil').slice(1);
   activer(ids.indexOf(depart) >= 0 ? depart : 'accueil');
   longueur(1);
@@ -629,20 +630,100 @@
   var tAj;
   window.addEventListener('resize', function () { clearTimeout(tAj); tAj = setTimeout(function () { ajuster(); contenir(); }, 150); });
 
-  var bj = $('#bonjour');
-  if (bonjourActif) {
-    (function () {
-      var w = window.innerWidth, h = window.innerHeight, dy = 0.18 * h, tr = $('.bj-trait', bj);
-      tr.style.width = Math.ceil(Math.sqrt(w * w + dy * dy) + 8) + 'px';
-      tr.style.setProperty('--bj-angle', (-Math.atan2(dy, w) * 180 / Math.PI).toFixed(3) + 'deg');
-    })();
+  var ouv = $('#ouv');
+  if (ouv) {
     if (lenis) lenis.stop();
-    H.classList.add('bj-go');
-    setTimeout(function () { H.classList.add('bj-coupe'); }, 1900);
-    setTimeout(function () { H.classList.add('bj-ouvre'); lancerHeros(); }, 2250);
-    setTimeout(function () { H.classList.remove('bonjour-actif', 'bj-go', 'bj-coupe', 'bj-ouvre'); bj.parentNode && bj.parentNode.removeChild(bj); if (lenis) lenis.start(); }, 3300);
-  } else {
-    bj.parentNode.removeChild(bj);
-    lancerHeros();
+    H.classList.add('ouv-nom-tient');
+    var oA = $('.ouv-a', ouv), oB = $('.ouv-b', ouv), oTrait = $('.ouv-trait', ouv), oPlein = $$('.ouv-plein', ouv);
+    var oW = window.innerWidth, oH = window.innerHeight, oPetit = oW <= 760;
+    var oG = (oPetit ? 0.46 : 0.43) * oH, oD = (oPetit ? 0.54 : 0.57) * oH;
+    var oL = oW * 1.24; // les moitiés débordent de 12 vw de chaque côté : rien ne se découvre quand elles glissent
+    oTrait.style.width = Math.ceil(Math.sqrt(oL * oL + (oD - oG) * (oD - oG)) + 12) + 'px';
+    oTrait.style.top = oD + 'px';
+    oTrait.style.setProperty('--ouv-angle', (-Math.atan2(oD - oG, oL) * 180 / Math.PI).toFixed(3) + 'deg');
+    // le nom à la plus grande taille qui tient (80 à 86 % de la largeur, 30 à 50 % de la hauteur), une fois les polices là
+    var oAjuste = function () {
+      $$('.ouv-n', ouv).forEach(function (n) {
+        n.style.fontSize = '100px';
+        var w = 0; $$('.ouv-fond .ouv-li', n).forEach(function (l) { w = Math.max(w, l.scrollWidth); });
+        var lh = n.offsetHeight || 100;
+        if (w) n.style.fontSize = Math.min(100 * oW * (oPetit ? 0.86 : 0.8) / w, 100 * oH * (oPetit ? 0.3 : 0.5) / lh).toFixed(1) + 'px';
+      });
+      ouv.classList.add('ouv-polices');
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(oAjuste); else oAjuste();
+    var eDeux = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    var eSort = function (x) { return 1 - Math.pow(1 - x, 3); };
+    var borne = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+    lancerOuverture({
+      el: ouv, duree: 950, seuil: 0.42,
+      images: $$('.page.active .heros img').slice(0, 3),
+      rendu: function (a, b) {
+        // le chargement : le nom se remplit de blanc, de la gauche vers la droite
+        var r = (100 - a * 100).toFixed(2);
+        oPlein.forEach(function (p) { p.style.clipPath = 'inset(-10% ' + r + '% -10% 0)'; });
+        // la coupe : le trait traverse l'écran d'un coup sec, puis s'efface
+        var tc = borne(b / 0.2);
+        oTrait.style.transform = 'rotate(var(--ouv-angle)) scaleX(' + eSort(tc).toFixed(4) + ')';
+        oTrait.style.opacity = (1 - borne((b - 0.3) / 0.25)).toFixed(3);
+        // les deux moitiés glissent l'une contre l'autre le long de la coupe, puis s'écartent
+        var g = eDeux(borne((b - 0.17) / 0.83)), gl = eSort(borne((b - 0.17) / 0.4));
+        oA.style.transform = 'translate3d(' + (-6 * gl - 2 * g).toFixed(3) + 'vw,' + (-66 * g).toFixed(3) + 'vh,0)';
+        oB.style.transform = 'translate3d(' + (6 * gl + 2 * g).toFixed(3) + 'vw,' + (66 * g).toFixed(3) + 'vh,0)';
+        // le titre de l'accueil reste caché tant que les moitiés du nom passent dessus (pas de nom en double)
+        H.classList.toggle('ouv-nom-tient', b < 0.7);
+      },
+      lance: lancerHeros,
+      fin: function () { if (lenis) lenis.start(); }
+    });
+  } else lancerHeros();
+
+  /* ================= l'ouverture (07/12) : un chargement court dans la DA, puis le site s'ouvre =================
+     Plus de « Bonjour ». Le chargement attend les polices et les photos de la couverture (0,8 s au moins, 2,5 s au plus),
+     puis se transforme directement en l'accueil. ?sansbonjour la saute (et ?calme=1).
+     Pour les planches : ?ouverture=0.4 fige l'image (de 0 à 1 le chargement, de 1 à 2 la transition), ?lent=4 la ralentit. */
+  function lancerOuverture(o) {
+    var Q = location.search, m = Q.match(/[?&]ouverture=([\d.]+)/), fige = m ? Math.max(0, Math.min(2, +m[1])) : null;
+    var lent = Math.max(1, +((Q.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1);
+    var MIN = 800 * lent, MAX = 2500 * lent, DB = o.duree * lent, pret = false, lance = false, finie = false;
+    var attentes = (o.images || []).filter(Boolean).map(function (img) {
+      return new Promise(function (ok) {
+        function dec() { if (img.decode) img.decode().then(ok, ok); else ok(); }
+        if (img.complete && img.naturalWidth) dec(); else { img.addEventListener('load', dec); img.addEventListener('error', ok); }
+      });
+    });
+    if (document.fonts && document.fonts.ready) attentes.push(document.fonts.ready);
+    (o.attentes || []).forEach(function (p) { attentes.push(p); });
+    Promise.all(attentes.map(function (p) { return Promise.resolve(p).catch(function () {}); })).then(function () { pret = true; });
+    function lancer() { if (!lance) { lance = true; if (o.lance) o.lance(); } }
+    function finir() { if (finie) return; finie = true; lancer(); H.classList.remove('ouverture-active'); if (o.el && o.el.parentNode) o.el.parentNode.removeChild(o.el); if (o.fin) o.fin(); }
+    o.rendu(0, 0);
+    if (fige != null) {
+      var t1 = performance.now();
+      (function guette() {
+        if (!pret && performance.now() - t1 < MAX) { setTimeout(guette, 50); return; }
+        var a = Math.min(1, fige), b = Math.max(0, fige - 1);
+        o.rendu(a, b);
+        if (fige > 1 && b >= (o.seuil || 0)) lancer();
+        if (fige >= 2) finir();
+      })();
+      return;
+    }
+    var t0 = performance.now(), avant = t0, a = 0, tB = 0;
+    requestAnimationFrame(function pas(now) {
+      var dt = Math.min(64, Math.max(0, now - avant)), t = now - t0; avant = now;
+      if (!tB) {
+        var lin = t / MIN, cible = (pret || t > MAX) ? lin : Math.min(lin, 0.9 * (1 - Math.exp(-t / (650 * lent))));
+        a = Math.min(1, a + Math.min(Math.max(0, cible - a), dt / (420 * lent)));
+        o.rendu(a, 0);
+        if (a >= 1) tB = now;
+      } else {
+        var b = Math.min(1, (now - tB) / DB);
+        o.rendu(1, b);
+        if (b >= (o.seuil || 0)) lancer();
+        if (b >= 1) { finir(); return; }
+      }
+      requestAnimationFrame(pas);
+    });
   }
 })();

@@ -39,7 +39,7 @@ p { margin: 0 0 1em; }
 .apercu { position: relative; z-index: 21; margin: 0; display: flex; align-items: center; gap: 10px; padding: 7px clamp(16px, 3vw, 44px); font-size: 12.5px; line-height: 1.35; background: var(--fond2); color: var(--encre); }
 .apercu svg { width: 16px; height: 16px; flex: none; opacity: .75; }
 .tete { position: sticky; top: 0; z-index: 20; height: var(--tete); display: flex; align-items: center; gap: clamp(14px, 2vw, 34px); padding: 0 clamp(16px, 3vw, 44px);
-  background: color-mix(in srgb, var(--fond) 90%, transparent); transition: background-color .7s ease, box-shadow .4s ease; }
+  background: var(--fond); transition: background-color .7s ease, box-shadow .4s ease; }
 .defile .tete { box-shadow: 0 10px 30px -22px rgb(0 0 0 / .35); }
 .marque { text-decoration: none; display: flex; flex-direction: column; line-height: 1.05; margin-right: auto; min-width: 0; }
 .m-nom { font: var(--t-poids) 23px/1.05 var(--f-t); letter-spacing: var(--t-esp); white-space: nowrap; }
@@ -119,7 +119,7 @@ html[data-polices="lumiere"] .etiq dd { font-weight: 300; }
 .rv:not(.ph) { opacity: 0; transform: translateY(26px); transition: opacity 1s ease, transform 1.1s cubic-bezier(.2, .8, .2, 1); }
 .rv.vu:not(.ph) { opacity: 1; transform: none; }
 .texte .rv:nth-child(2) { transition-delay: .08s; } .texte .rv:nth-child(3) { transition-delay: .16s; } .texte .rv:nth-child(4) { transition-delay: .24s; } .texte .rv:nth-child(5) { transition-delay: .3s; }
-.bonjour-actif .heros .rv.vu:not(.ph) { opacity: 0; transform: translateY(26px); }
+html.ouv-tient .heros .rv.vu:not(.ph), html.ouv-tient .heros .rv:not(.ph) { opacity: 0; transform: translateY(26px); }
 
 /* ---------- l'accueil ---------- */
 .ch-accueil { min-height: calc(100vh - var(--tete) - 30px); padding-top: 4vh; padding-bottom: 8vh; align-items: center; }
@@ -133,6 +133,7 @@ html[data-polices="lumiere"] .nom { font-size: clamp(58px, min(8vw, 17.5vh), 164
 .dit { font: italic 400 20px/1.4 var(--f-t); max-width: 28em; }
 .dit span { display: block; font: 600 11px/1 var(--f-x); letter-spacing: .24em; text-transform: uppercase; margin-top: 10px; color: var(--accent); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+html.defile .heros .indice.rv { opacity: 0; transition: opacity .35s ease; }
 .indice { font-size: 11.5px; letter-spacing: .24em; text-transform: uppercase; opacity: .6; margin-top: 4vh; font-stretch: var(--x-large); }
 .repli-heros { display: none; }
 .sans-3d .ch-accueil .repli-heros { display: block; position: absolute; right: 5vw; top: 6vh; bottom: 8vh; width: 34vw; }
@@ -228,21 +229,14 @@ html[data-polices="lumiere"] .nom { font-size: clamp(58px, min(8vw, 17.5vh), 164
 .kzp small { display: block; font-size: 11.5px; letter-spacing: .04em; text-transform: none; font-weight: 400; opacity: .7; margin-top: 3px; }
 .plait { margin: 0; font: italic 400 19px var(--f-t); }
 
-/* ---------- l'ouverture : « Bonjour », puis le flacon se referme derrière ---------- */
-.bonjour { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; padding: 0 7vw; pointer-events: none; }
-.bonjour::before, .bonjour::after { content: ''; position: absolute; inset: 0; }
-.bonjour::before { background: var(--fond); transition: opacity .7s ease; }
-.bonjour::after { background: linear-gradient(90deg, var(--fond) 0, var(--fond) 34%, color-mix(in srgb, var(--fond) 0%, transparent) 62%); opacity: 1; transition: opacity .8s ease; }
-.bj-in { position: relative; z-index: 1; max-width: 46vw; transition: opacity .6s ease, transform .8s ease; }
-.bj-salut { font: italic var(--t-poids) clamp(44px, 6.4vw, 112px)/1 var(--f-t); letter-spacing: var(--t-esp); margin: 0 0 22px; animation: monte 1s cubic-bezier(.2, .8, .2, 1) .1s both; }
-.bj-nom { font: 500 clamp(18px, 2vw, 32px)/1.3 var(--f-x); letter-spacing: .3em; text-transform: uppercase; margin: 0 0 12px; font-stretch: var(--x-large); }
-.bj-nom span { display: inline-block; animation: monte .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.55s + var(--i) * 35ms); }
-.bj-met { font-size: 12.5px; letter-spacing: .24em; text-transform: uppercase; color: var(--accent); animation: monte .8s ease 1.05s both; font-stretch: var(--x-large); }
-@keyframes monte { from { opacity: 0; transform: translateY(40%); } to { opacity: 1; transform: none; } }
-.bj-1 .bonjour::before { opacity: 0; }
-.bj-2 .bonjour::after { opacity: 0; }
-.bj-2 .bj-in { opacity: 0; transform: translateY(-16px); }
-.sans-3d .bonjour::after { background: var(--fond); }
+/* ---------- le chargement (07/12) : un aplat de la couleur du studio et un filet de la teinte, puis le flacon ---------- */
+.ouv { display: none; }
+html.ouverture-active .ouv { display: block; position: fixed; inset: 0; z-index: 60; background: var(--fond); pointer-events: none; }
+.ouv-c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* pendant le chargement, la scène apparaît d'un coup sous le dessin (pas de fondu qui la laisserait vide) */
+html.ouverture-active .scene canvas { transition: none; }
+html.ouverture-active .tete, html.ouverture-active .apercu, html.ouverture-active .heros { transition: opacity .5s ease; }
+html.ouv-tient .tete, html.ouv-tient .apercu, html.ouv-tient .heros { opacity: 0; }
 
 /* ---------- ordinateur plus étroit ---------- */
 @media (max-width: 1500px) and (min-aspect-ratio: 105/100) {
@@ -293,9 +287,6 @@ html[data-polices="lumiere"] .nom { font-size: clamp(58px, min(8vw, 17.5vh), 164
   .finitions button { padding: 11px 12px; letter-spacing: .1em; }
   .pied { padding-top: 60px; margin-top: 10vh; }
   .pied-haut { grid-template-columns: 1fr; gap: 34px; }
-  .bonjour { align-items: flex-end; padding: 0 24px 12vh; }
-  .bonjour::after { background: linear-gradient(0deg, var(--fond) 0, var(--fond) 38%, color-mix(in srgb, var(--fond) 0%, transparent) 64%); }
-  .bj-in { max-width: none; }
   .passage { left: 16px; bottom: 5vh; }
   .sans-3d .air { height: 0; }
   .sans-3d .ch { padding-top: 10px; }

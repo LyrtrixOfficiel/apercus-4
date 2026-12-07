@@ -1,13 +1,13 @@
 /* Ongles, DA « Le geste » (Kazura, 05/12/2026) : monochrome éditorial minimal.
    Tout est en noir et blanc, sauf le vernis. La page entière est écrite ici à partir de window.FICHE.
-   Script classique (pas de module) : la page s'ouvre aussi depuis le disque. ?sansbonjour saute l'ouverture,
+   Script classique (pas de module) : la page s'ouvre aussi depuis le disque. ?sansbonjour saute le chargement,
    ?calme=1 coupe le mouvement. Le réglage système « réduire les animations » n'est jamais lu. */
 (function () {
   'use strict';
   var F = window.FICHE || {};
   var H = document.documentElement;
   var CALME = H.classList.contains('calme');
-  var BONJOUR = H.classList.contains('bonjour-actif');
+  var OUV = H.classList.contains('ouverture-active');
   function e(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -430,12 +430,15 @@
   }
 
   /* ---------------- ouverture et feuille ---------------- */
-  var bonjour = '<div class="bonjour" aria-hidden="true"><div class="bj-in"><p class="bj-l1">' + mots(prenom ? 'Bonjour ' + e(prenom) + ',' : 'Bonjour,') + '</p><p class="bj-nom">' + colle(mots(e(nom)), '<span class="pt">.</span>') + '</p><p class="bj-met">' + e(ligneMetier) + '</p></div></div>';
+  /* le chargement : une goutte de vernis qui se remplit dans un cercle fin (07/12) */
+  var ouvHtml = '<div class="ouv" aria-hidden="true"><div class="ouv-f"><div class="ouv-n"><p class="ouv-met">' + e(ligneMetier) + '</p>' +
+    '<p class="ouv-nm"><span class="ouv-g">' + e(nom) + '</span><span class="ouv-e">' + e(nom) + '</span><i class="ouv-mk"></i></p></div></div>' +
+    '<div class="ouv-pt"><i class="ouv-v"></i></div></div>';
   var feuille = '<div class="feuille" aria-hidden="true"><p class="fe-t"></p></div>';
 
   /* ---------------- montage ---------------- */
   var accueil = '<section class="pg" data-page="accueil">' + heros() + manifeste() + spread() + teaser() + sommaire() + suite('accueil') + '</section>';
-  document.body.insertAdjacentHTML('afterbegin', DEFS + (BONJOUR ? bonjour : '') + tete + '<main id="pages">' + accueil + carte() + teintes() + detail() + lieu() + rdv() + '</main>' + pied() + feuille);
+  document.body.insertAdjacentHTML('afterbegin', DEFS + (OUV ? ouvHtml : '') + tete + '<main id="pages">' + accueil + carte() + teintes() + detail() + lieu() + rdv() + '</main>' + pied() + feuille);
   /* typographie française : espace insécable avant ? ! : ; et à l'intérieur des guillemets */
   (function () {
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
@@ -660,15 +663,141 @@
   majForme(true);
   var depart = hashPage();
   montrer($('.pg[data-page="' + depart + '"]') ? depart : 'accueil');
-  if (BONJOUR) {
-    var bj = $('.bonjour');
+  /* Le chargement : sur le blanc, le nom en filigrane se remplit d'encre de gauche à droite, et son point final,
+     un cercle fin, se remplit de vernis comme un flacon qu'on regarde à contre-jour.
+     Quand tout est prêt, la feuille blanche se lève en emportant le nom (le même geste que le passage d'une page
+     à l'autre) et la goutte s'envole pour devenir le point du vrai nom ; les ongles de la photo se vernissent ensuite. */
+  if (OUV) {
     if (lenis) lenis.stop();
-    requestAnimationFrame(function () { bj.classList.add('joue'); });
-    setTimeout(function () { bj.classList.add('part'); if (courante === 'accueil') setTimeout(function () { herosPeint = false; peindreHeros(); }, 380); }, 2350);
-    setTimeout(function () { bj.parentNode.removeChild(bj); H.classList.remove('bonjour-actif'); if (lenis) lenis.start(); }, 3200);
-    herosPeint = true; /* attend la fin de l'ouverture */
+    H.classList.add('ouv-tient');
+    herosPeint = true; /* attend la fin du chargement */
+    var ouv = $('.ouv'), oF = $('.ouv-f', ouv), oP = $('.ouv-pt', ouv), oV = $('.ouv-v', ouv);
+    var oN = $('.ouv-n', ouv), oNm = $('.ouv-nm', ouv), oE = $('.ouv-e', ouv), oMk = $('.ouv-mk', ouv);
+    var oW = window.innerWidth, oH = window.innerHeight, D0 = oW <= 760 ? 34 : 44, dep = null;
+    /* le nom du chargement tient sur une ligne, sans jamais dépasser l'écran */
+    var ajuster = function () {
+      oNm.style.fontSize = '100px';
+      var w = oNm.scrollWidth || 1, fs = Math.min(100 * oW * (oW <= 760 ? 0.86 : 0.8) / w, oW <= 760 ? oW * 0.15 : Math.min(oW * 0.085, oH * 0.17, 150));
+      fs = Math.max(20, fs);
+      oNm.style.fontSize = fs.toFixed(1) + 'px';
+      D0 = Math.max(13, Math.min(34, fs * 0.2));
+      oP.style.width = oP.style.height = D0.toFixed(1) + 'px';
+    };
+    /* le point du nom de chargement : juste après la dernière lettre, posé sur la ligne de base */
+    var posePoint = function () {
+      var r = oMk.getBoundingClientRect(), fs = parseFloat(oNm.style.fontSize) || 60;
+      return { x: r.left + fs * 0.05 + D0 / 2, y: r.bottom - D0 / 2 - fs * 0.01 };
+    };
+    ajuster();
+    var montre = function () { if (!oN.classList.contains('pret')) { ajuster(); oN.classList.add('pret'); } };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(montre);
+    setTimeout(montre, 350);
+    var ptNom = $('.pg:not([hidden]) .h-nom .pt'), cible = null;
+    if (ptNom) { ptNom.style.opacity = '0'; ptNom.style.transition = 'none'; ptNom.style.transform = 'none'; }
+    /* où se pose la goutte : l'encre du point du nom (mesurée sans le mouvement des mots, une seule fois, polices chargées) */
+    var viser = function () {
+      if (!ptNom) return null;
+      var mi = ptNom.parentNode, mk = document.createElement('i');
+      mk.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+      mi.insertBefore(mk, ptNom.nextSibling);
+      mi.style.setProperty('transition', 'none', 'important'); mi.style.setProperty('transform', 'none', 'important');
+      var r = ptNom.getBoundingClientRect(), base = mk.getBoundingClientRect().bottom;
+      mi.style.removeProperty('transform'); mi.getBoundingClientRect(); mi.style.removeProperty('transition');
+      mk.parentNode.removeChild(mk);
+      var cs = getComputedStyle(ptNom), cv = document.createElement('canvas').getContext('2d');
+      cv.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      var m = cv.measureText('.'), g = m.actualBoundingBoxLeft || 0, d = m.actualBoundingBoxRight || r.width * 0.6;
+      var hA = m.actualBoundingBoxAscent || r.width * 0.5, hD = m.actualBoundingBoxDescent || 0;
+      var x = r.left + (d - g) / 2, y = base - (hA - hD) / 2, t = Math.max(d + g, hA + hD);
+      if (!(t > 2) || y > oH - 4 || y < 0) return null;
+      return { x: x, y: y, d: t };
+    };
+    var eDeux = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    var eSort = function (x) { return 1 - Math.pow(1 - x, 3); };
+    var borne = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+    var vise = false;
+    lancerOuverture({
+      el: ouv, duree: 1250, seuil: 0.06,
+      images: $$('.pg:not([hidden]) .heros img').slice(0, 3),
+      rendu: function (a, b) {
+        if (b > 0 && !vise) { vise = true; montre(); cible = viser(); }
+        /* le nom se remplit d'encre, de gauche à droite ; le point se remplit de vernis, du bas vers le haut */
+        oE.style.clipPath = 'inset(-0.2em ' + ((1 - eSort(a)) * 100).toFixed(2) + '% -0.3em 0)';
+        oV.style.transform = 'translate3d(0,' + ((1 - eSort(a)) * 104).toFixed(2) + '%,0)';
+        oP.style.setProperty('--anneau', (1 - borne(b / 0.12)).toFixed(3));
+        oP.style.visibility = oN.classList.contains('pret') ? 'visible' : 'hidden';
+        if (b === 0 || !dep) dep = posePoint();
+        /* la goutte quitte le nom et s'envole vers le point du vrai nom */
+        var g = eDeux(borne((b - 0.04) / 0.62)), x = dep.x, y = dep.y, d = D0;
+        if (cible) { x += (cible.x - x) * g; y += (cible.y - y) * g - Math.sin(Math.PI * g) * Math.min(90, oH * 0.1); d += (cible.d - d) * g; }
+        else d = D0 * (1 - g);
+        oP.style.transform = 'translate3d(' + (x - D0 / 2).toFixed(2) + 'px,' + (y - D0 / 2).toFixed(2) + 'px,0) scale(' + (d / D0).toFixed(4) + ')';
+        var fondu = borne((b - 0.8) / 0.18);
+        oP.style.opacity = (1 - fondu).toFixed(3);
+        if (ptNom) ptNom.style.opacity = fondu.toFixed(3);
+        /* la feuille blanche se lève, un filet de vernis sur son bord */
+        oF.style.transform = 'translate3d(0,' + (-100 * eDeux(borne((b - 0.02) / 0.7))).toFixed(3) + '%,0)';
+        oF.style.setProperty('--filet', borne(b / 0.08).toFixed(3));
+      },
+      lance: function () {
+        H.classList.remove('ouv-tient');
+        $$('.pg:not([hidden]) .h-nom, .pg:not([hidden]) .heros [data-rev], .pg:not([hidden]) .heros .ph, .pg:not([hidden]) .p-tete [data-rev]').forEach(function (x) { x.classList.add('vu'); });
+        if (courante === 'accueil') setTimeout(function () { herosPeint = false; peindreHeros(); }, 420);
+      },
+      fin: function () { if (ptNom) { ptNom.style.opacity = ''; ptNom.style.transition = ''; ptNom.style.transform = ''; } if (lenis) lenis.start(); }
+    });
   }
+
+  /* ================= l'ouverture (07/12) : un chargement court dans la DA, puis le site s'ouvre =================
+     Plus de « Bonjour ». Le chargement attend les polices et les photos de la couverture (0,8 s au moins, 2,5 s au plus),
+     puis se transforme directement en l'accueil. ?sansbonjour la saute (et ?calme=1).
+     Pour les planches : ?ouverture=0.4 fige l'image (de 0 à 1 le chargement, de 1 à 2 la transition), ?lent=4 la ralentit. */
+  function lancerOuverture(o) {
+    var Q = location.search, m = Q.match(/[?&]ouverture=([\d.]+)/), fige = m ? Math.max(0, Math.min(2, +m[1])) : null;
+    var lent = Math.max(1, +((Q.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1);
+    var MIN = 800 * lent, MAX = 2500 * lent, DB = o.duree * lent, pret = false, lance = false, finie = false;
+    var attentes = (o.images || []).filter(Boolean).map(function (img) {
+      return new Promise(function (ok) {
+        function dec() { if (img.decode) img.decode().then(ok, ok); else ok(); }
+        if (img.complete && img.naturalWidth) dec(); else { img.addEventListener('load', dec); img.addEventListener('error', ok); }
+      });
+    });
+    if (document.fonts && document.fonts.ready) attentes.push(document.fonts.ready);
+    (o.attentes || []).forEach(function (p) { attentes.push(p); });
+    Promise.all(attentes.map(function (p) { return Promise.resolve(p).catch(function () {}); })).then(function () { pret = true; });
+    function lancer() { if (!lance) { lance = true; if (o.lance) o.lance(); } }
+    function finir() { if (finie) return; finie = true; lancer(); H.classList.remove('ouverture-active'); if (o.el && o.el.parentNode) o.el.parentNode.removeChild(o.el); if (o.fin) o.fin(); }
+    o.rendu(0, 0);
+    if (fige != null) {
+      var t1 = performance.now();
+      (function guette() {
+        if (!pret && performance.now() - t1 < MAX) { setTimeout(guette, 50); return; }
+        var a = Math.min(1, fige), b = Math.max(0, fige - 1);
+        o.rendu(a, b);
+        if (fige > 1 && b >= (o.seuil || 0)) lancer();
+        if (fige >= 2) finir();
+      })();
+      return;
+    }
+    var t0 = performance.now(), avant = t0, a = 0, tB = 0;
+    requestAnimationFrame(function pas(now) {
+      var dt = Math.min(64, Math.max(0, now - avant)), t = now - t0; avant = now;
+      if (!tB) {
+        var lin = t / MIN, cible = (pret || t > MAX) ? lin : Math.min(lin, 0.9 * (1 - Math.exp(-t / (650 * lent))));
+        a = Math.min(1, a + Math.min(Math.max(0, cible - a), dt / (420 * lent)));
+        o.rendu(a, 0);
+        if (a >= 1) tB = now;
+      } else {
+        var b = Math.min(1, (now - tB) / DB);
+        o.rendu(1, b);
+        if (b >= (o.seuil || 0)) lancer();
+        if (b >= 1) { finir(); return; }
+      }
+      requestAnimationFrame(pas);
+    });
+  }
+
   /* rien ne reste caché si l'observateur tarde (capture d'écran, onglet en arrière-plan) */
-  setTimeout(function () { $$('.pg:not([hidden]) .h-nom, .pg:not([hidden]) .heros [data-rev], .pg:not([hidden]) .p-tete [data-rev]').forEach(function (x) { x.classList.add('vu'); }); }, BONJOUR ? 2500 : 60);
-  document.addEventListener('visibilitychange', function () { if (lenis) { if (document.hidden) lenis.stop(); else if (!H.classList.contains('menu-ouvert') && !H.classList.contains('bonjour-actif')) lenis.start(); } });
+  setTimeout(function () { $$('.pg:not([hidden]) .h-nom, .pg:not([hidden]) .heros [data-rev], .pg:not([hidden]) .p-tete [data-rev]').forEach(function (x) { x.classList.add('vu'); }); }, 60);
+  document.addEventListener('visibilitychange', function () { if (lenis) { if (document.hidden) lenis.stop(); else if (!H.classList.contains('menu-ouvert') && !H.classList.contains('ouverture-active')) lenis.start(); } });
 })();

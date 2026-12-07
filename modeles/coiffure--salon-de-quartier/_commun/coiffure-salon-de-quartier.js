@@ -1,7 +1,7 @@
 /* Famille « coiffure », DA « Le salon de quartier » (02/12/2026, Kazura).
    Toute la maquette est écrite ici à partir de window.FICHE (voir _outils/generer.py).
    Le salon où l'on se sent bien : la grande vitrine, le store rayé, les miroirs ronds, le lettrage peint sur la vitre.
-   L'ouverture : la porte vitrée, « Bonjour <prénom>, » se peint sur la vitre, la clochette se balance, la porte s'ouvre.
+   L'ouverture (07/12) : le store du salon se déroule pendant le chargement, le nom peint sur son lambrequin, puis il remonte et devient le store de l'en-tête.
    Au défilement, la lumière de la vitrine glisse sur les photos ; entre deux pages, un miroir rond pivote.
    Le rendez-vous : pour qui, la prestation, la durée indicative, les créneaux de la semaine selon les horaires (à confirmer),
    puis la demande part par SMS ou par un appel, depuis le téléphone du visiteur.
@@ -221,7 +221,7 @@
     domicile: 'Pas besoin de vous déplacer : ' + nous + ' arrive avec ciseaux, peignes, séchoir et serviettes. Une chaise près d’un point d’eau suffit. C’est idéal pour les emplois du temps serrés, les personnes qui sortent peu et les familles nombreuses.'
   }[type].replace('<em>', '');
   var signature = prenom ? '<p class="signe rv"><span class="lettrage">' + e(prenom) + '</span>' + (F.creation ? '<small>depuis ' + e(F.creation) + '</small>' : '') + '</p>' : (F.creation ? '<p class="signe rv"><small>Depuis ' + e(F.creation) + '</small></p>' : '');
-  var bienvenue = '<section class="bienv" id="bienvenue"><div class="bv-g"><div class="bv-txt">' + sur(domicile ? 'Bonjour !' : 'Bienvenue au salon') + titre(BIENV_T, 'grand') +
+  var bienvenue = '<section class="bienv" id="bienvenue"><div class="bv-g"><div class="bv-txt">' + sur(domicile ? 'Le salon chez vous' : 'Bienvenue au salon') + titre(BIENV_T, 'grand') +
     (F.description ? '<blockquote class="citation rv"><p>' + e(F.description) + '</p></blockquote>' : '<p class="txt rv">' + BIENV_P + '</p>') + signature +
     (F.description ? '' : '<p class="note-ici rv">' + ici('Ici, quelques mots sur vous, votre salon et votre façon de travailler.') + '</p>') + '</div>' +
     '<div class="bv-ph">' + photo('bienvenue', 'arche', 'bv-a', '(max-width: 760px) 90vw, 34vw', 'L’intérieur d’un salon de coiffure') + miroir('miroir3', 'bv-mi', '(max-width: 760px) 40vw, 14vw', '') + '</div></div></section>';
@@ -394,17 +394,10 @@
 
   var CONTENUS = { accueil: ACCUEIL, prestations: PRESTATIONS, salon: SALON, 'rendez-vous': RDV, infos: INFOS };
 
-  /* ================= l'ouverture : la porte ================= */
-  var CLOCHE = '<svg class="bj-cloche" viewBox="0 0 120 150" aria-hidden="true"><path class="cl-bras" d="M8 10h66c14 0 22 8 22 20v6" fill="none" stroke-width="9" stroke-linecap="round"/><circle class="cl-vis" cx="8" cy="10" r="8"/>' +
-    '<g class="cl-g"><path class="cl-attache" d="M96 34v12" stroke-width="7" stroke-linecap="round"/><path class="cl-corps" d="M96 44c-17 0-26 13-27 32-1 17-5 27-13 34h80c-8-7-12-17-13-34-1-19-10-32-27-32z"/><rect class="cl-bord" x="50" y="106" width="92" height="10" rx="5"/><circle class="cl-batant" cx="96" cy="124" r="9"/><path class="cl-eclat" d="M80 62c2-7 6-11 11-13" fill="none" stroke-width="5" stroke-linecap="round"/></g></svg>';
-  var motsG = domicile ? ['Coupe', 'Couleur', 'Chez vous'] : enfants ? ['Coupe', 'Tresses', 'Attaches'] : ['Coupe', 'Couleur', presta.indexOf('barbe') >= 0 ? 'Barbe' : presta.indexOf('balayage') >= 0 ? 'Balayage' : 'Brushing'];
-  var motsD = QUI.map(function (q) { return q[2]; });
-  if (motsD.length < 2) motsD = domicile ? ['Sur', 'rendez-vous'] : ['Bienvenue'];
-  function verre(mots, cls) { return '<div class="bj-vt ' + cls + '"><div class="bj-verre">' + img('vitrine', '30vw', '', true) + '<p class="bj-mots">' + mots.map(function (m) { return '<span>' + e(m) + '</span>'; }).join('') + '</p></div></div>'; }
-  var bonjour = '<div class="bonjour" id="bonjour" aria-hidden="true"><div class="bj-scene"><div class="bj-store"></div><div class="bj-facade">' + verre(motsG, 'bj-vg') +
-    '<div class="bj-cadre"><div class="bj-porte"><div class="bj-vitre">' + img('vitrine', '40vw', '', true) +
-    '<div class="bj-lettres"><p class="bj-1"><span>Bonjour' + (prenom ? '' : ',') + '</span>' + (prenom ? '<span>' + e(prenom) + ',</span>' : '') + '</p><p class="bj-2">' + e(nom) + '</p><p class="bj-3">' + e(metier) + (ville ? ' ' + e(aVille) : '') + '</p></div></div>' +
-    '<i class="bj-poignee"></i><i class="bj-plinthe"></i></div>' + CLOCHE + '</div>' + verre(motsD, 'bj-vd') + '</div></div></div>';
+  /* ================= l'ouverture : le store ================= */
+  var ouvActive = H.classList.contains('ouverture-active');
+  var ouvHtml = ouvActive ? '<div class="ouv" id="ouv" aria-hidden="true"><div class="ouv-mur"></div><div class="ouv-toile"></div>' +
+    '<div class="ouv-lamb"><p class="ouv-nom">' + e(nom) + '</p></div><div class="ouv-feston"></div><p class="ouv-sous">' + e(metier) + (ville ? ' ' + e(aVille) : '') + '</p></div>' : '';
 
   var PLUS = domicile
     ? ['Les coupes en images', 'Les mariages', 'Zones et frais de déplacement', 'Les cartes cadeaux', 'Les produits conseillés']
@@ -414,7 +407,7 @@
   function insecables(h) { return h.replace(/ ([?!;»])/g, ' $1').replace(/ :/g, ' :').replace(/« /g, '« '); }
   var nav = PAGES.map(function (p) { return '<a href="#' + p[0] + '" data-page-lien="' + p[0] + '">' + p[1] + '</a>'; }).join('');
   var store = '<div class="store" aria-hidden="true"></div>';
-  document.body.innerHTML = insecables('<a class="evite" href="#contenu">Aller au contenu</a>' + bonjour +
+  document.body.innerHTML = insecables('<a class="evite" href="#contenu">Aller au contenu</a>' + ouvHtml +
     '<p class="prepare"><a href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '</a><span>Aperçu préparé pour <b>' + e(nom) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</span></p>' +
     '<header class="tete" id="tete">' + store + '<div class="tete-g"><a class="marque" href="#accueil" data-page-lien="accueil"><b>' + e(nom) + '</b><small>' + e(metier) + (ville ? ' ' + e(aVille) : '') + '</small></a>' +
     '<nav class="nav" aria-label="Pages">' + nav + '</nav>' +
@@ -473,20 +466,6 @@
       var budget = vw < 760 ? 0.2 : disp === 'c' ? 0.25 : disp === 'a' ? 0.27 : 0.32;
       var taille = Math.min(100 * w / max * 0.97, vh * budget / (lignes.length * 0.95), vw < 760 ? 110 : 200);
       h.style.fontSize = Math.max(30, taille).toFixed(1) + 'px';
-    });
-    var b1 = $('.bj-1');
-    if (b1) {
-      var v = $('.bj-vitre'), bw = v ? v.clientWidth * 0.84 : 300, sm = 1;
-      b1.style.fontSize = '100px';
-      $$('span', b1).forEach(function (x) { sm = Math.max(sm, x.scrollWidth); });
-      b1.style.fontSize = Math.min(100 * bw / sm, 76).toFixed(1) + 'px';
-    }
-    $$('.bj-mots').forEach(function (m) {
-      var v = m.parentNode, bw = v.clientWidth * 0.66, sm = 1, n = $$('span', m).length;
-      if (!v.clientWidth) return;
-      m.style.fontSize = '100px';
-      $$('span', m).forEach(function (x) { sm = Math.max(sm, x.scrollWidth); });
-      m.style.fontSize = Math.min(100 * bw / sm, v.clientHeight * 0.6 / (n * 1.15)).toFixed(1) + 'px';
     });
   }
   function contenir() {
@@ -570,7 +549,7 @@
     if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
     if (lenis) lenis.resize();
     mesurer(); surDefile(y);
-    if (!H.classList.contains('bonjour-actif')) setTimeout(lancerHeros, 60);
+    if (!H.classList.contains('ouverture-active')) setTimeout(lancerHeros, 60);
   }
   function aller(id, cible, sansMiroir) {
     if (ids.indexOf(id) < 0) id = 'accueil';
@@ -703,7 +682,6 @@
   if (QUI.length) choisirQui(S.qui);
 
   /* ---------------- l'ouverture ---------------- */
-  var bonjourActif = H.classList.contains('bonjour-actif');
   var depart = (location.hash || '#accueil').slice(1);
   activer(ids.indexOf(depart) >= 0 ? depart : 'accueil');
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ajuster(); contenir(); if (lenis) lenis.resize(); mesurer(); surDefile(window.scrollY); });
@@ -711,22 +689,100 @@
   var tAj;
   window.addEventListener('resize', function () { clearTimeout(tAj); tAj = setTimeout(function () { vh = window.innerHeight; ajuster(); contenir(); mesurer(); surDefile(window.scrollY); }, 150); });
 
-  var bj = $('#bonjour');
-  if (bonjourActif) {
+  /* Le store : pendant le chargement, il se déroule depuis le haut de l'écran, le nom du salon peint sur son lambrequin.
+     Quand tout est prêt, il remonte d'un coup (le lambrequin se replie) et se range exactement à la place du store
+     rayé de l'en-tête, pendant que le mur s'efface sur l'accueil. */
+  var ouv = $('#ouv');
+  if (ouv) {
     if (lenis) lenis.stop();
-    (function () {
-      var sc = $('.bj-scene', bj), c = $('.bj-cadre', bj);
-      if (!sc || !c) return;
-      var a = sc.getBoundingClientRect(), b = c.getBoundingClientRect();
-      sc.style.transformOrigin = (b.left + b.width / 2 - a.left).toFixed(0) + 'px ' + (b.top + b.height * 0.45 - a.top).toFixed(0) + 'px';
-    })();
-    requestAnimationFrame(function () { H.classList.add('bj-go'); });
-    setTimeout(function () { H.classList.add('bj-ding'); }, 1650);
-    setTimeout(function () { H.classList.add('bj-ouvre'); lancerHeros(); }, 1900);
-    setTimeout(function () { H.classList.add('bj-entre'); }, 2700);
-    setTimeout(function () { H.classList.remove('bonjour-actif', 'bj-go', 'bj-ding', 'bj-ouvre', 'bj-entre'); if (bj.parentNode) bj.parentNode.removeChild(bj); if (lenis) lenis.start(); }, 3500);
-  } else {
-    bj.parentNode.removeChild(bj);
-    lancerHeros();
+    var oT = $('.ouv-toile', ouv), oL = $('.ouv-lamb', ouv), oF = $('.ouv-feston', ouv), oM = $('.ouv-mur', ouv), oN = $('.ouv-nom', ouv);
+    var oW = window.innerWidth, oH = window.innerHeight, oPetit = oW <= 760;
+    var sto = $('.tete .store'), r0 = sto ? sto.getBoundingClientRect() : { top: 0, height: 18 };
+    var hautStore = r0.top, basStore = r0.top + r0.height;
+    var lambH = Math.round(Math.min(Math.max(oH * (oPetit ? 0.12 : 0.15), 70), 128));
+    var basA = oH * (oPetit ? 0.56 : 0.6), oS = $('.ouv-sous', ouv);
+    var oAjuste = function () {
+      oN.style.fontSize = '100px';
+      var w = oN.scrollWidth || 1;
+      oN.style.fontSize = Math.min(100 * oW * (oPetit ? 0.84 : 0.7) / w, lambH * 0.62).toFixed(1) + 'px';
+      ouv.classList.add('ouv-polices');
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(oAjuste); else oAjuste();
+    oL.style.height = lambH + 'px';
+    var eDeux = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    var eSort = function (x) { return 1 - Math.pow(1 - x, 3); };
+    var borne = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+    lancerOuverture({
+      el: ouv, duree: 900, seuil: 0.08,
+      images: $$('.page.active .heros img').slice(0, 3),
+      rendu: function (a, b) {
+        // le bas de la toile : il descend pendant le chargement, puis remonte jusqu'au bas du store de l'en-tête
+        var bas = basA * eSort(a);
+        var g = eDeux(borne(b / 0.8));
+        if (b > 0) bas = bas + (basStore - bas) * g;
+        var haut = hautStore * eSort(borne((b - 0.35) / 0.5));
+        var pli = 1 - eSort(borne(b / 0.55));
+        oT.style.transform = 'translate3d(0,' + (bas - oH).toFixed(2) + 'px,0)';
+        oT.style.clipPath = 'inset(' + Math.max(0, haut - (bas - oH)).toFixed(1) + 'px 0 0 0)';
+        oL.style.transform = 'translate3d(0,' + bas.toFixed(2) + 'px,0) scaleY(' + pli.toFixed(4) + ')';
+        oN.style.opacity = borne(1 - b / 0.25).toFixed(3);
+        oF.style.transform = 'translate3d(0,' + (bas + lambH * pli - 0.5).toFixed(2) + 'px,0)';
+        // le mur s'efface d'un coup bref dès que le store remonte (pas de long fondu pâle sur l'accueil)
+        oM.style.opacity = (1 - eSort(borne(b / 0.16))).toFixed(3);
+        oS.style.transform = 'translate3d(0,' + (bas + lambH * pli + 34).toFixed(2) + 'px,0)';
+        oS.style.opacity = (borne(a * 3) * (1 - borne(b / 0.2))).toFixed(3);
+      },
+      lance: lancerHeros,
+      fin: function () { if (lenis) lenis.start(); }
+    });
+  } else lancerHeros();
+
+  /* ================= l'ouverture (07/12) : un chargement court dans la DA, puis le site s'ouvre =================
+     Plus de « Bonjour ». Le chargement attend les polices et les photos de la couverture (0,8 s au moins, 2,5 s au plus),
+     puis se transforme directement en l'accueil. ?sansbonjour la saute (et ?calme=1).
+     Pour les planches : ?ouverture=0.4 fige l'image (de 0 à 1 le chargement, de 1 à 2 la transition), ?lent=4 la ralentit. */
+  function lancerOuverture(o) {
+    var Q = location.search, m = Q.match(/[?&]ouverture=([\d.]+)/), fige = m ? Math.max(0, Math.min(2, +m[1])) : null;
+    var lent = Math.max(1, +((Q.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1);
+    var MIN = 800 * lent, MAX = 2500 * lent, DB = o.duree * lent, pret = false, lance = false, finie = false;
+    var attentes = (o.images || []).filter(Boolean).map(function (img) {
+      return new Promise(function (ok) {
+        function dec() { if (img.decode) img.decode().then(ok, ok); else ok(); }
+        if (img.complete && img.naturalWidth) dec(); else { img.addEventListener('load', dec); img.addEventListener('error', ok); }
+      });
+    });
+    if (document.fonts && document.fonts.ready) attentes.push(document.fonts.ready);
+    (o.attentes || []).forEach(function (p) { attentes.push(p); });
+    Promise.all(attentes.map(function (p) { return Promise.resolve(p).catch(function () {}); })).then(function () { pret = true; });
+    function lancer() { if (!lance) { lance = true; if (o.lance) o.lance(); } }
+    function finir() { if (finie) return; finie = true; lancer(); H.classList.remove('ouverture-active'); if (o.el && o.el.parentNode) o.el.parentNode.removeChild(o.el); if (o.fin) o.fin(); }
+    o.rendu(0, 0);
+    if (fige != null) {
+      var t1 = performance.now();
+      (function guette() {
+        if (!pret && performance.now() - t1 < MAX) { setTimeout(guette, 50); return; }
+        var a = Math.min(1, fige), b = Math.max(0, fige - 1);
+        o.rendu(a, b);
+        if (fige > 1 && b >= (o.seuil || 0)) lancer();
+        if (fige >= 2) finir();
+      })();
+      return;
+    }
+    var t0 = performance.now(), avant = t0, a = 0, tB = 0;
+    requestAnimationFrame(function pas(now) {
+      var dt = Math.min(64, Math.max(0, now - avant)), t = now - t0; avant = now;
+      if (!tB) {
+        var lin = t / MIN, cible = (pret || t > MAX) ? lin : Math.min(lin, 0.9 * (1 - Math.exp(-t / (650 * lent))));
+        a = Math.min(1, a + Math.min(Math.max(0, cible - a), dt / (420 * lent)));
+        o.rendu(a, 0);
+        if (a >= 1) tB = now;
+      } else {
+        var b = Math.min(1, (now - tB) / DB);
+        o.rendu(1, b);
+        if (b >= (o.seuil || 0)) lancer();
+        if (b >= 1) { finir(); return; }
+      }
+      requestAnimationFrame(pas);
+    });
   }
 })();

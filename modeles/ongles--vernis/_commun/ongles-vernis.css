@@ -52,7 +52,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 body { margin: 0; background: var(--fond); color: var(--encre); font: 400 clamp(16px, 1.05vw, 18.5px)/1.6 var(--f-x); overflow-x: hidden; }
-html.bonjour-actif body { overflow: hidden; }
+html.ouverture-active body { overflow: hidden; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -448,28 +448,13 @@ main { position: relative; z-index: 1; }
 .volet.entre .vt { opacity: 1; transition: opacity .3s .5s; }
 .volet.entre.sort .vt { opacity: 0; transition: opacity .2s; }
 
-/* ---------------- l'ouverture : la goutte et la nappe ---------------- */
-.bonjour { position: fixed; inset: 0; z-index: 100; background: var(--fond); overflow: hidden; }
-.bonjour.couvert { background: transparent; }
-.bj-goutte { position: absolute; left: 50%; top: 0; width: clamp(56px, 5.5vw, 100px); transform: translate(-50%, -140%); }
-.bj-goutte svg { display: block; width: 100%; height: auto; }
-.bonjour.go .bj-goutte { transform: translate(-50%, 40vh) scaleY(1.2); transition: transform .55s cubic-bezier(.6, 0, .9, .5); }
-.bonjour.nappe .bj-goutte { opacity: 0; transition: transform .55s cubic-bezier(.6, 0, .9, .5), opacity .2s .15s; }
-.bj-rideau { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform: translateY(-135%); }
-.bj-fond { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 var(--g); overflow: hidden; }
-.bj-coul { position: absolute; top: calc(100% - 1px); left: 0; width: 100%; height: 26vh; }
-.bonjour .bj-coul { transform: none; transition: none; }
-.bonjour.nappe .bj-rideau { transform: translateY(0); transition: transform .8s cubic-bezier(.6, 0, .25, 1); }
-.bonjour.part .bj-rideau { transform: translateY(calc(100% + 30vh)); transition: transform .85s cubic-bezier(.7, 0, .35, 1); }
-.bj-b { font: 500 clamp(20px, 2vw, 32px)/1.2 var(--f-x); margin: 0 0 14px; }
-.bj-n { display: block; font-size: clamp(50px, 9vw, 170px); color: var(--sur-laque); }
-.bj-m { margin: 20px 0 0; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: clamp(12px, 1vw, 15px); }
-.bj-b, .bj-n .mot, .bj-m { opacity: 0; transform: translateY(26px); }
-.bonjour.texte .bj-b, .bonjour.texte .bj-n .mot, .bonjour.texte .bj-m { opacity: 1; transform: none; transition: opacity .6s, transform .9s cubic-bezier(.2, .8, .2, 1); }
-.bonjour.texte .bj-n .mot { transition-delay: calc(.15s + var(--k, 0) * 80ms); }
-.bonjour.texte .bj-m { transition-delay: .45s; }
-.bj-reflet { position: absolute; inset: -20% -50%; background: linear-gradient(110deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, .45) 47%, rgba(255, 255, 255, 0) 54%); transform: translateX(-80%); }
-.bonjour.texte .bj-reflet { animation: reflet 1.4s cubic-bezier(.45, 0, .2, 1) .55s both; }
+/* ---------------- l'ouverture (07/12) : la goutte, la nappe, les coulures (dessinées dans le canevas) ---------------- */
+.ouv { display: none; }
+html.ouverture-active .ouv { display: block; position: fixed; inset: 0; z-index: 100; pointer-events: none; }
+.ouv-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ouv-nom { position: absolute; left: 0; right: 0; top: 60%; text-align: center; padding: 0 var(--g); color: var(--encre); opacity: 0; }
+.ouv-t { margin: 0 0 .3em; font-size: clamp(34px, 4.2vw, 76px); line-height: 1; }
+.ouv-m { margin: 0; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: clamp(11px, .9vw, 14px); color: var(--doux); }
 
 /* ---------------- le menu du téléphone ---------------- */
 .menu { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--tete) + 70px) var(--g) 40px; transform: translateY(-105%); transition: transform .6s cubic-bezier(.7, 0, .25, 1); }

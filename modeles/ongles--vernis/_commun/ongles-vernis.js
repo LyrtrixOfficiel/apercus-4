@@ -177,7 +177,7 @@
     svg.firstChild.setAttribute('d', d);
     svg.lastChild.innerHTML = gouttes.map(function (q) { return '<ellipse cx="' + f(q.cx - q.w * 0.14) + '" cy="' + f(b + q.L - q.w * 0.5) + '" rx="' + f(q.w * 0.08) + '" ry="' + f(q.w * 0.17) + '" fill="#fff" opacity=".45"/>'; }).join('');
   }
-  function dessinerCoulures() { $$('.page.active .coulure, .pied .coulure, .bonjour .coulure').forEach(dessinerCoulure); }
+  function dessinerCoulures() { $$('.page.active .coulure, .pied .coulure').forEach(dessinerCoulure); }
 
   /* Un « swatch » : la trace d'un coup de pinceau chargé de vernis, comme sur un nuancier. */
   function trace(t, cls) {
@@ -434,7 +434,7 @@
   var PLUS = ['Les collections de saison', 'La carte cadeau', 'Les ongles de mariée', 'Vos avis clientes', 'Les nouveautés couleur', 'Les formations'];
   var nav = PAGES.map(function (p) { return '<a href="#' + p[0] + '" data-page-lien="' + p[0] + '">' + p[1] + '</a>'; }).join('');
   var credits = (F.credits || []).join(', ');
-  var bjNom = '<span class="bj-n t">' + titreMots(nom) + '</span>';
+  var ouvActive = H.classList.contains('ouverture-active') && !calme;
   document.body.insertAdjacentHTML('afterbegin', DEFS +
     '<div class="apercu"><a class="kz-a" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '</a><p>Aperçu préparé pour <b>' + e(nom) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p></div>' +
     '<header class="tete" id="tete"><a class="marque" href="#accueil" data-page-lien="accueil"><b>' + e(nom) + '</b><small>' + e(metierLigne) + '</small></a>' +
@@ -454,8 +454,7 @@
     '<a class="kzp" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Site imaginé par Kazura</span></a>' +
     '<p class="mot-k">Cette maquette vous plaît ? Répondez simplement au message.</p></div></footer>' +
     '<div class="volet" id="volet" aria-hidden="true"><span class="vb"></span><span class="vb"></span><span class="vb"></span><p class="vt t"></p></div>' +
-    '<div class="bonjour" id="bonjour" aria-hidden="true"><div class="bj-goutte"><svg viewBox="0 0 60 90"><path d="M30,2 C30,2 4,44 4,60 C4,76 16,88 30,88 C44,88 56,76 56,60 C56,44 30,2 30,2 Z" fill="url(#g-laque-v)"/><ellipse cx="20" cy="58" rx="5" ry="12" fill="#fff" opacity=".55"/></svg></div>' +
-    '<div class="bj-rideau"><div class="bj-fond laque"><p class="bj-b">' + (prenom ? 'Bonjour ' + e(prenom) + ',' : 'Bonjour,') + '</p>' + bjNom + '<p class="bj-m">' + e(metierLigne) + ' ' + e(ouLigne) + '</p><span class="bj-reflet"></span></div>' + coulure('bj-coul', 9, 200) + '</div></div>');
+    (ouvActive ? '<div class="ouv" id="ouv" aria-hidden="true"><canvas class="ouv-cv"></canvas><div class="ouv-nom"><p class="ouv-t t">' + e(nom) + '</p><p class="ouv-m">' + e(metierLigne) + ' ' + e(ouLigne) + '</p></div></div>' : ''));
 
   /* ================= les mouvements ================= */
   var lenis = null;
@@ -471,8 +470,8 @@
       if (vigie && !calme) vigie.observe(el); else el.classList.add('vu');
     });
   }
-  function lancerHeros() {
-    if (H.classList.contains('bonjour-actif')) return;
+  function lancerHeros(forcer) {
+    if (H.classList.contains('ouverture-active') && !forcer) return;
     $$('.page.active .heros').forEach(function (h) { h.classList.add('lance'); });
     $$('.page.active .heros .rv, .page.active .heros .ph, .page.active .heros .coulure, .page.active .tete-p .rv, .page.active .tete-p .ph').forEach(function (el, i) { el.classList.add('vu'); });
     $$('.page.active .brille').forEach(function (b) { b.classList.remove('luit'); void b.offsetWidth; b.classList.add('luit'); });
@@ -610,20 +609,177 @@
   if (svgMain) { finir(); composer(); }
   var nuF = $('#nu-f'); if (nuF) nuF.addEventListener('submit', function (ev) { ev.preventDefault(); });
 
-  /* ---------------- l'ouverture : la goutte qui coule et nappe l'écran ---------------- */
+  /* ---------------- l'ouverture (07/12) : la goutte de vernis ----------------
+     Pendant le chargement, une goutte de laque se forme au bord haut de l'écran et grossit. Quand tout est prêt, elle
+     tombe, s'écrase et s'étale en une nappe brillante qui couvre l'écran, puis la nappe remonte en laissant couler
+     ses gouttes, et découvre l'accueil (dont les coulures arrivent à leur tour). Dessiné image par image (canevas). */
   var depart = (location.hash || '#accueil').slice(1);
-  var bj = $('#bonjour');
   activer(ids.indexOf(depart) >= 0 ? depart : 'accueil', null);
-  if (H.classList.contains('bonjour-actif') && !calme) {
+  var ouv = $('#ouv');
+  if (ouv) lancerGoutte(); else { H.classList.remove('ouverture-active'); lancerHeros(); }
+
+  function lancerGoutte() {
     if (lenis) lenis.stop();
-    requestAnimationFrame(function () { requestAnimationFrame(function () { bj.classList.add('go'); }); });
-    setTimeout(function () { bj.classList.add('nappe'); }, 420);
-    setTimeout(function () { bj.classList.add('texte'); }, 900);
-    setTimeout(function () { bj.classList.add('couvert'); }, 1150);
-    setTimeout(function () { bj.classList.add('part'); H.classList.remove('bonjour-actif'); lancerHeros(); }, 2350);
-    setTimeout(function () { bj.remove(); if (lenis) lenis.start(); }, 3200);
-  } else {
-    H.classList.remove('bonjour-actif');
-    bj.remove();
+    var cv = $('.ouv-cv', ouv), cx = cv.getContext('2d'), nm = $('.ouv-nom', ouv);
+    var W = innerWidth, Hh = innerHeight, r = Math.min(2, window.devicePixelRatio || 1), petit = W <= 760;
+    cv.width = Math.round(W * r); cv.height = Math.round(Hh * r);
+    var st = getComputedStyle(H);
+    var C = { fond: st.getPropertyValue('--fond').trim(), clair: st.getPropertyValue('--laque-c').trim(), laque: st.getPropertyValue('--laque').trim(), fonce: st.getPropertyValue('--laque2').trim() };
+    var gx = W / 2, Rmax = petit ? Math.min(W * 0.17, 72) : Math.min(W * 0.055, Hh * 0.11, 88), yImpact = Hh * 0.58;
+    nm.style.top = Math.round(Hh * 0.6) + 'px';
+    // les coulures du bord de la nappe : un tirage propre à cette prothésiste
+    var g0 = graine(F.slug || 'k') >>> 0;
+    var hasard = function () { g0 = (g0 + 0x6D2B79F5) | 0; var t = Math.imul(g0 ^ (g0 >>> 15), 1 | g0); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    var n = Math.max(4, Math.round(W / (petit ? 80 : 120))), pas = W / n, gouttes = [], Lmax = Hh * 0.2;
+    for (var i = 0; i < n; i++) {
+      var gw = (petit ? 22 : 30) + hasard() * (petit ? 18 : 26);
+      gouttes.push({ cx: pas * i + pas * (0.25 + hasard() * 0.5), w: gw, L: Math.max(gw, (i % 3 === 1 ? 0.75 : 0.25 + hasard() * 0.35) * Lmax) });
+    }
+    var eDeux = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    var eSort = function (x) { return 1 - Math.pow(1 - x, 3); };
+    var borne = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+    function laqueV(y0, y1) { var gr = cx.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, C.clair); gr.addColorStop(0.35, C.laque); gr.addColorStop(1, C.fonce); return gr; }
+    // la goutte pendue au bord : une ampoule ronde reliée au bord par un col qui s'évase
+    function goutte(R, yc, col, haut) {
+      var cw = R * col;
+      cx.beginPath();
+      cx.moveTo(gx - cw - R * 1.1, haut);
+      cx.bezierCurveTo(gx - cw * 0.9, haut, gx - cw * 0.55, yc - R * 1.2, gx - R * 0.98, yc - R * 0.2);
+      cx.arc(gx, yc, R, Math.PI * 1.06, Math.PI * 1.94, true);
+      cx.bezierCurveTo(gx + cw * 0.55, yc - R * 1.2, gx + cw * 0.9, haut, gx + cw + R * 1.1, haut);
+      cx.closePath();
+      cx.fillStyle = laqueV(haut, yc + R); cx.fill();
+    }
+    function bulle(R, yc, ey) {
+      cx.save(); cx.translate(gx, yc); cx.scale(1 / Math.sqrt(ey), ey);
+      cx.beginPath(); cx.arc(0, 0, R, 0, Math.PI * 2); cx.fillStyle = laqueV(-R, R); cx.fill();
+      cx.restore();
+    }
+    function reflet(R, yc, al) {
+      cx.save();
+      var lu = cx.createRadialGradient(gx - R * 0.32, yc - R * 0.34, 0, gx - R * 0.32, yc - R * 0.34, R * 0.75);
+      lu.addColorStop(0, 'rgba(255,255,255,' + (0.42 * al / 0.5) + ')'); lu.addColorStop(1, 'rgba(255,255,255,0)');
+      cx.fillStyle = lu; cx.beginPath(); cx.arc(gx, yc, R, 0, Math.PI * 2); cx.fill();
+      cx.globalAlpha = Math.min(1, al * 1.8); cx.fillStyle = '#fff';
+      cx.beginPath(); cx.ellipse(gx - R * 0.4, yc - R * 0.32, R * 0.12, R * 0.26, -0.45, 0, Math.PI * 2); cx.fill();
+      cx.beginPath(); cx.arc(gx - R * 0.12, yc - R * 0.62, R * 0.06, 0, Math.PI * 2); cx.fill();
+      cx.globalAlpha = al * 0.7; cx.strokeStyle = '#fff'; cx.lineWidth = Math.max(1.5, R * 0.05); cx.lineCap = 'round';
+      cx.beginPath(); cx.arc(gx, yc, R * 0.8, Math.PI * 0.2, Math.PI * 0.62); cx.stroke();
+      cx.restore();
+    }
+    // le bord bas de la nappe, avec ses coulures (même dessin que les coulures du site)
+    function nappe(bas, allonge, seul) {
+      cx.beginPath(); cx.moveTo(0, -10); cx.lineTo(W, -10); cx.lineTo(W, bas);
+      gouttes.slice().reverse().forEach(function (q) {
+        var rr = q.w * 0.42, col = q.w * 0.33, y = bas + q.L * allonge;
+        cx.lineTo(q.cx + q.w * 1.15, bas);
+        cx.quadraticCurveTo(q.cx + q.w * 0.55, bas + 1, q.cx + col, bas + 12);
+        cx.bezierCurveTo(q.cx + col, bas + 20, q.cx + col, y - rr * 2, q.cx + rr, y - rr);
+        cx.arc(q.cx, y - rr, rr, 0, Math.PI, false);
+        cx.bezierCurveTo(q.cx - col, y - rr * 2, q.cx - col, bas + 20, q.cx - col, bas + 12);
+        cx.quadraticCurveTo(q.cx - q.w * 0.55, bas + 1, Math.max(0, q.cx - q.w * 1.15), bas);
+      });
+      cx.lineTo(0, bas); cx.closePath();
+      if (seul) { cx.fillStyle = seul; cx.fill(); return; }
+      cx.fillStyle = laqueV(bas - Hh, bas + Lmax); cx.fill();
+      // les reflets blancs des gouttes
+      cx.fillStyle = 'rgba(255,255,255,.42)';
+      gouttes.forEach(function (q) { var y = bas + q.L * allonge; cx.beginPath(); cx.ellipse(q.cx - q.w * 0.14, y - q.w * 0.5, q.w * 0.08, q.w * 0.17, 0, 0, Math.PI * 2); cx.fill(); });
+      // le lustre de la laque, une bande claire en biais
+      var lu = cx.createLinearGradient(0, bas - Hh * 0.5, W, bas);
+      lu.addColorStop(0, 'rgba(255,255,255,0)'); lu.addColorStop(0.46, 'rgba(255,255,255,0)'); lu.addColorStop(0.5, 'rgba(255,255,255,.22)'); lu.addColorStop(0.56, 'rgba(255,255,255,0)');
+      cx.fillStyle = lu; cx.fillRect(0, Math.max(0, bas - Hh), W, Math.min(Hh, bas));
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ouv.classList.add('ouv-polices'); }); else ouv.classList.add('ouv-polices');
+    lancerOuverture({
+      el: ouv, duree: 1200, seuil: 0.4,
+      images: $$('.page.active .heros img').slice(0, 2),
+      rendu: function (a, b) {
+        cx.setTransform(r, 0, 0, r, 0, 0);
+        cx.clearRect(0, 0, W, Hh);
+        // la nappe : elle remonte en coulures dès qu'elle couvre (jamais d'aplat plein qui dure) ; au-dessus de son bord,
+        // le fond du chargement (ou la laque), au-dessous, l'accueil
+        var xm = borne((b - 0.36) / 0.64), mt = 0.5 * xm + 0.5 * eDeux(xm), basN = Hh + Lmax * 0.5 - (Hh + Lmax * 2.1) * mt, al = 0.8 + 0.7 * mt;
+        nappe(basN, al, C.fond);
+        // un filet de laque au bord haut : la goutte en pend
+        cx.fillStyle = laqueV(0, 8); cx.fillRect(0, 0, W, b > 0 ? 6 * (1 - borne(b / 0.3)) : 6);
+        // 1. la goutte se forme et grossit avec le chargement
+        var R = Rmax * (0.22 + 0.78 * eSort(a)), ycA = R * 1.25 + 8 + 26 * a;
+        if (b < 0.3) {
+          var ch = eDeux(borne(b / 0.3)) * eDeux(borne(b / 0.3));
+          // le ménisque au bord haut (il reste un instant quand la goutte se détache)
+          var men = 1 - borne(b / 0.12);
+          if (b === 0) { goutte(R, ycA, 1.15, 0); reflet(R, ycA, 0.5); }
+          else {
+            goutte(R * 0.55 * (0.3 + 0.7 * men), R * 0.7 * men + 2, 1.1, 0);
+            var yc = ycA + (yImpact - ycA) * ch;
+            bulle(R, yc, 1 + 0.25 * ch); reflet(R, yc, 0.5);
+          }
+        }
+        // 2. l'impact : la laque s'étale en flaque ronde et brillante, et sa partie basse coule déjà
+        if (b >= 0.26) {
+          var sp = eSort(borne((b - 0.26) / 0.3)), Rn = R + (Math.hypot(W, Hh) * 1.05) * sp;
+          cx.save(); cx.beginPath(); cx.arc(gx, yImpact, Rn, 0, Math.PI * 2); cx.clip();
+          nappe(basN, al);
+          if (sp < 1) { cx.beginPath(); cx.arc(gx, yImpact, Rn * 0.96, Math.PI * 1.08, Math.PI * 1.42); cx.lineWidth = Math.max(3, Rn * 0.035); cx.strokeStyle = 'rgba(255,255,255,.35)'; cx.lineCap = 'round'; cx.stroke(); }
+          cx.restore();
+        }
+        // le nom, sous la goutte
+        var sn = borne(b / 0.2);
+        nm.style.opacity = (borne(a * 2.5) * (1 - sn)).toFixed(3);
+        nm.style.transform = 'translate3d(0,' + (sn * 18).toFixed(1) + 'px,0)';
+      },
+      lance: function () { lancerHeros(true); },
+      fin: function () { if (lenis) lenis.start(); }
+    });
+  }
+
+  /* ================= l'ouverture (07/12) : un chargement court dans la DA, puis le site s'ouvre =================
+     Plus de « Bonjour ». Le chargement attend les polices et les photos de la couverture (0,8 s au moins, 2,5 s au plus),
+     puis se transforme directement en l'accueil. ?sansbonjour la saute (et ?calme=1).
+     Pour les planches : ?ouverture=0.4 fige l'image (de 0 à 1 le chargement, de 1 à 2 la transition), ?lent=4 la ralentit. */
+  function lancerOuverture(o) {
+    var Q = location.search, m = Q.match(/[?&]ouverture=([\d.]+)/), fige = m ? Math.max(0, Math.min(2, +m[1])) : null;
+    var lent = Math.max(1, +((Q.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1);
+    var MIN = 800 * lent, MAX = 2500 * lent, DB = o.duree * lent, pret = false, lance = false, finie = false;
+    var attentes = (o.images || []).filter(Boolean).map(function (img) {
+      return new Promise(function (ok) {
+        function dec() { if (img.decode) img.decode().then(ok, ok); else ok(); }
+        if (img.complete && img.naturalWidth) dec(); else { img.addEventListener('load', dec); img.addEventListener('error', ok); }
+      });
+    });
+    if (document.fonts && document.fonts.ready) attentes.push(document.fonts.ready);
+    (o.attentes || []).forEach(function (p) { attentes.push(p); });
+    Promise.all(attentes.map(function (p) { return Promise.resolve(p).catch(function () {}); })).then(function () { pret = true; });
+    function lancer() { if (!lance) { lance = true; if (o.lance) o.lance(); } }
+    function finir() { if (finie) return; finie = true; lancer(); H.classList.remove('ouverture-active'); if (o.el && o.el.parentNode) o.el.parentNode.removeChild(o.el); if (o.fin) o.fin(); }
+    o.rendu(0, 0);
+    if (fige != null) {
+      var t1 = performance.now();
+      (function guette() {
+        if (!pret && performance.now() - t1 < MAX) { setTimeout(guette, 50); return; }
+        var a = Math.min(1, fige), b = Math.max(0, fige - 1);
+        o.rendu(a, b);
+        if (fige > 1 && b >= (o.seuil || 0)) lancer();
+        if (fige >= 2) finir();
+      })();
+      return;
+    }
+    var t0 = performance.now(), avant = t0, a = 0, tB = 0;
+    requestAnimationFrame(function pas(now) {
+      var dt = Math.min(64, Math.max(0, now - avant)), t = now - t0; avant = now;
+      if (!tB) {
+        var lin = t / MIN, cible = (pret || t > MAX) ? lin : Math.min(lin, 0.9 * (1 - Math.exp(-t / (650 * lent))));
+        a = Math.min(1, a + Math.min(Math.max(0, cible - a), dt / (420 * lent)));
+        o.rendu(a, 0);
+        if (a >= 1) tB = now;
+      } else {
+        var b = Math.min(1, (now - tB) / DB);
+        o.rendu(1, b);
+        if (b >= (o.seuil || 0)) lancer();
+        if (b >= 1) { finir(); return; }
+      }
+      requestAnimationFrame(pas);
+    });
   }
 })();

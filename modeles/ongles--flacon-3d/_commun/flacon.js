@@ -8,6 +8,7 @@
   var D = window.FICHE || {};
   var H = document.documentElement;
   var CALME = H.classList.contains('calme');
+  var OUV = H.classList.contains('ouverture-active');
   var e = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var P = '../_commun/photos/';
   var SCEAU = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor" fill-rule="evenodd"><path d="M50 2a48 48 0 1 0 0 96 48 48 0 1 0 0-96zm0 6a42 42 0 1 1 0 84 42 42 0 1 1 0-84z"/>' +
@@ -57,7 +58,7 @@
 
   // l'état partagé avec la scène 3D
   var FL = window.FLACON = {
-    p: 0, horsVue: false, pret: false, intro: { debut: 0 },
+    p: 0, horsVue: false, pret: false, intro: { t: OUV ? 0 : null },
     nom: D.nom || '', ville: D.ville || '', policeTitre: POLICES[0], policeTexte: POLICES[1],
     teinte: { cle: maison, nom: tMaison[1], hex: tMaison[2], lum: lum(tMaison[2]) }, couleurs: COUL,
     finition: 'brillant', finitionChoisie: false, disposition: H.classList.contains('disp-b') ? 'b' : 'a',
@@ -265,11 +266,7 @@
       '<div class="pied-bas"><a class="kzp" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura<small>Site imaginé par Kazura, créateur de sites pour les indépendants</small></span></a>' +
       '<p class="plait">Cette maquette vous plaît ? Répondez simplement au message.</p></div></footer>' +
     '<div class="passage" aria-hidden="true"><span></span></div>';
-  if (H.classList.contains('bonjour-actif')) {
-    html += '<div class="bonjour" aria-hidden="true"><div class="bj-in"><p class="bj-salut">Bonjour' + (prenom ? ' ' + e(prenom) : '') + ',</p>' +
-      '<p class="bj-nom">' + nom.split('').map(function (c, i) { return c === ' ' ? ' ' : '<span style="--i:' + i + '">' + e(c) + '</span>'; }).join('') + '</p>' +
-      '<p class="bj-met">' + e(metier) + (domicile ? ' autour de ' : ' à ') + e(ville) + '</p></div></div>';
-  }
+  if (OUV) html += '<div class="ouv" aria-hidden="true"><canvas class="ouv-c"></canvas></div>';
   document.body.insertAdjacentHTML('afterbegin', html);
   document.title = nom + ', ' + metierBas + ' à ' + ville;
 
@@ -418,31 +415,173 @@
   }
   recap();
 
-  /* ---------- l'ouverture « Bonjour » ---------- */
-  var bonjour = document.querySelector('.bonjour'), tBonjour = performance.now();
-  if (bonjour) {
+  /* ---------- le chargement (07/12, revu le soir) ----------
+     Le flacon dessiné, exactement à l'endroit où la scène 3D le montrera : sa silhouette (le même tour à section
+     carrée arrondie que le modèle, projeté avec la même caméra) se remplit de la teinte du bas vers le haut, comme
+     une jauge. Quand la scène est prête, le dessin s'efface sur le vrai flacon, au même endroit, et la caméra recule
+     jusqu'à se caler sur l'accueil. À froid, si la 3D n'est pas prête, le dessin reste en place (2,5 s au plus) ;
+     passé ce délai, la page s'ouvre sur sa version photo plutôt que sur une scène vide. */
+  var ouv = document.querySelector('.ouv'), surPretOuv = null;
+  var pret3d = new Promise(function (ok) { surPretOuv = ok; });
+  if (ouv) {
     lenis && lenis.stop();
-    H.classList.add('bj-0');
-    // le fond s'efface dès que la scène est prête (au plus tôt à 1,3 s, au plus tard à 2,3 s) : derrière le « Bonjour »,
-    // le pinceau rentre dans le flacon, le bouchon se revisse et la caméra recule jusqu'à l'accueil
-    setTimeout(function () { if (FL.pret || H.classList.contains('sans-3d')) etape1(); }, 1300);
-    setTimeout(etape1, 2300);
-  }
-  var bjFait = false;
-  function etape1() {
-    if (bjFait || !bonjour) return; bjFait = true;
-    H.classList.add('bj-1');
-    if (FL.pret) FL.intro.debut = performance.now();
-    setTimeout(function () { H.classList.add('bj-2'); }, 1450);
-    setTimeout(function () { bonjour.remove(); H.classList.remove('bonjour-actif', 'bj-0', 'bj-1', 'bj-2'); lenis && lenis.start(); }, 2150);
+    H.classList.add('ouv-tient');
+    var oSort = function (x) { return 1 - Math.pow(1 - x, 3); };
+    var oBorne = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+    var oLisse = function (a, b, x) { var t = oBorne((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+    /* les profils du modèle 3D (flacon3d.js) : rayon, hauteur */
+    var P_OUT = [[0, 0], [0.3, 0], [0.37, 0.006], [0.394, 0.03], [0.4, 0.075], [0.4, 0.3], [0.4, 0.5], [0.4, 0.7], [0.396, 0.745], [0.375, 0.78], [0.32, 0.805], [0.22, 0.822], [0.16, 0.836], [0.137, 0.856], [0.13, 0.885], [0.13, 0.95], [0.13, 0.99], [0.126, 1.005], [0.118, 1.01]];
+    var P_LAQ = [[0, 0.193], [0.25, 0.193], [0.326, 0.205], [0.346, 0.228], [0.352, 0.28], [0.352, 0.5], [0.352, 0.72]];
+    var P_CAP = [[0.12, 0], [0.168, 0], [0.172, 0.008], [0.172, 0.3], [0.172, 0.58], [0.168, 0.604], [0.152, 0.619], [0.09, 0.625], [0, 0.626]];
+    var NIVEAU = 0.62, BAS_LAQ = 0.193, COL = 0.86;
+    var expoVerre = function (y) { return 4.2 + (2 - 4.2) * oLisse(0.74, 0.85, y); };
+    /* la courbe de Catmull-Rom de three.js (SplineCurve), échantillonnée */
+    var courbe = function (pts, n) {
+      var out = [], N = pts.length;
+      for (var k = 0; k <= n; k++) {
+        var q = (N - 1) * k / n, i = Math.floor(q), w = q - i;
+        var p0 = pts[i === 0 ? i : i - 1], p1 = pts[i], p2 = pts[i > N - 2 ? N - 1 : i + 1], p3 = pts[i > N - 3 ? N - 1 : i + 2];
+        var cr = function (c) {
+          var v0 = (p2[c] - p0[c]) * 0.5, v1 = (p3[c] - p1[c]) * 0.5, t2 = w * w, t3 = t2 * w;
+          return (2 * p1[c] - 2 * p2[c] + v0 + v1) * t3 + (-3 * p1[c] + 3 * p2[c] - 2 * v0 - v1) * t2 + v0 * w + p1[c];
+        };
+        out.push([Math.max(0, cr(0)), cr(1)]);
+      }
+      return out;
+    };
+    var C_OUT = courbe(P_OUT, 90), C_LAQ = courbe(P_LAQ, 40), C_CAP = courbe(P_CAP, 40);
+    var oC = ouv.querySelector('.ouv-c'), oX = oC.getContext('2d'), V = null, couches = null;
+    var cssv = function (n, d) { return (getComputedStyle(H).getPropertyValue(n) || '').trim() || d; };
+    /* la caméra de départ, partagée avec la scène : le flacon et son bouchon (1,49 de haut) au centre, en grand */
+    var vue = function () {
+      var W = oC.clientWidth || innerWidth, Hh = oC.clientHeight || innerHeight, asp = W / Hh, portrait = asp < 1.05;
+      var fov = portrait ? Math.min(52, 2 * Math.atan(Math.tan(15 * Math.PI / 180) * 1.35 / asp) * 180 / Math.PI) : 30;
+      var tg = Math.tan(fov * Math.PI / 360), frac = portrait ? 0.44 : 0.66, cy = 0.7;
+      var d = 1.486 / (2 * frac * tg) + 0.2;
+      FL.introPose = { cy: cy, d: d };
+      return { W: W, H: Hh, r: Math.min(2, devicePixelRatio || 1), P11: 1 / tg, P00: 1 / (tg * asp), d: d, cy: cy };
+    };
+    var proj = function (x, y, z) { var k = 1 / (V.d - z); return [V.W / 2 * (1 + V.P00 * x * k), V.H / 2 * (1 - V.P11 * (y - V.cy) * k)]; };
+    /* une rangée du tour : la moitié avant de la section (superellipse), projetée */
+    var rangee = function (r, y, ex, n, sens) {
+      var pts = [];
+      for (var j = 0; j <= n; j++) {
+        var t = Math.PI * (sens > 0 ? j : n - j) / n, c = Math.cos(t), s = Math.sin(t);
+        pts.push(proj(r * (c < 0 ? -1 : 1) * Math.pow(Math.abs(c), ex), y, r * Math.pow(Math.abs(s), ex)));
+      }
+      return pts;
+    };
+    /* le solide entier : des bandes entre rangées successives, toutes dans le même sens (union sans trou) */
+    var tour = function (ctx, prof, expo, dy, n) {
+      ctx.beginPath();
+      for (var i = 0; i < prof.length - 1; i++) {
+        var a = rangee(prof[i][0], prof[i][1] + dy, 2 / expo(prof[i][1]), n, 1), b = rangee(prof[i + 1][0], prof[i + 1][1] + dy, 2 / expo(prof[i + 1][1]), n, -1);
+        ctx.moveTo(a[0][0], a[0][1]);
+        for (var j = 1; j < a.length; j++) ctx.lineTo(a[j][0], a[j][1]);
+        for (j = 0; j < b.length; j++) ctx.lineTo(b[j][0], b[j][1]);
+        ctx.closePath();
+      }
+    };
+    /* le dessus d'une rangée (ellipse entière), pour la surface de la laque et le dessus du socle */
+    var disque = function (ctx, r, y, ex, n) {
+      ctx.beginPath();
+      for (var j = 0; j <= n; j++) {
+        var t = 2 * Math.PI * j / n, c = Math.cos(t), s = Math.sin(t);
+        var q = proj(r * (c < 0 ? -1 : 1) * Math.pow(Math.abs(c), ex), y, r * (s < 0 ? -1 : 1) * Math.pow(Math.abs(s), ex));
+        if (j) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]);
+      }
+      ctx.closePath();
+    };
+    var toile = function () { var c = document.createElement('canvas'); c.width = Math.round(V.W * V.r); c.height = Math.round(V.H * V.r); var x = c.getContext('2d'); x.setTransform(V.r, 0, 0, V.r, 0, 0); return [c, x]; };
+    var cerne = function (dest, masque, couleur, ep) {
+      /* un trait fin autour d'une forme : la forme teintée, décalée tout autour, moins la forme elle-même */
+      var t = toile(), x = t[1];
+      for (var k = 0; k < 12; k++) { var an = k * Math.PI / 6; x.drawImage(masque, Math.cos(an) * ep, Math.sin(an) * ep, V.W, V.H); }
+      x.globalCompositeOperation = 'source-in'; x.fillStyle = couleur; x.fillRect(0, 0, V.W, V.H);
+      x.globalCompositeOperation = 'destination-out'; x.drawImage(masque, 0, 0, V.W, V.H);
+      dest.drawImage(t[0], 0, 0, V.W, V.H);
+    };
+    var construire = function () {
+      V = vue();
+      oC.width = Math.round(V.W * V.r); oC.height = Math.round(V.H * V.r);
+      var encre = cssv('--encre', '#241315'), seg = V.W < 700 ? 28 : 40;
+      var capCoul = FL.bouchon === 'or' ? '#c6a165' : FL.bouchon === 'ivoire' ? '#eee6d9' : '#151214';
+      /* le socle de pierre claire */
+      var bas = toile(), bx = bas[1];
+      bx.fillStyle = 'rgba(0,0,0,.05)'; tour(bx, [[1.62, -0.62], [1.62, 0]], function () { return 2; }, 0, 64); bx.fill();
+      bx.fillStyle = 'rgba(255,255,255,.55)'; disque(bx, 1.62, 0, 1, 128); bx.fill();
+      bx.fillStyle = 'rgba(0,0,0,.07)'; disque(bx, 0.5, 0.001, 2 / 4.2, 64); bx.fill();
+      /* le verre : un voile clair, cerné d'un trait fin */
+      var mv = toile(); mv[1].fillStyle = '#000'; tour(mv[1], C_OUT, expoVerre, 0, seg); mv[1].fill();
+      var vr = toile(); vr[1].drawImage(mv[0], 0, 0, V.W, V.H); vr[1].globalCompositeOperation = 'source-in'; vr[1].fillStyle = 'rgba(255,255,255,.34)'; vr[1].fillRect(0, 0, V.W, V.H);
+      bx.drawImage(vr[0], 0, 0, V.W, V.H);
+      cerne(bx, mv[0], encre, 1.1);
+      /* le haut : le reflet vertical sur le verre, puis le bouchon */
+      var haut = toile(), hx = haut[1];
+      var g0 = proj(-0.4, 0.5, 0.4), g1 = proj(0.4, 0.5, 0.4), gr = hx.createLinearGradient(g0[0], 0, g1[0], 0);
+      gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.16, 'rgba(255,255,255,.55)'); gr.addColorStop(0.24, 'rgba(255,255,255,0)');
+      gr.addColorStop(0.8, 'rgba(255,255,255,0)'); gr.addColorStop(0.86, 'rgba(255,255,255,.3)'); gr.addColorStop(0.9, 'rgba(255,255,255,0)');
+      hx.drawImage(mv[0], 0, 0, V.W, V.H); hx.globalCompositeOperation = 'source-in'; hx.fillStyle = gr; hx.fillRect(0, 0, V.W, V.H); hx.globalCompositeOperation = 'source-over';
+      var mc = toile(); mc[1].fillStyle = '#000'; tour(mc[1], C_CAP, function () { return 2.7; }, COL, seg); mc[1].fill();
+      var cc = toile(), c0 = proj(-0.172, 1.2, 0.172), c1 = proj(0.172, 1.2, 0.172), gc = cc[1].createLinearGradient(c0[0], 0, c1[0], 0);
+      gc.addColorStop(0, capCoul); gc.addColorStop(0.22, 'rgba(255,255,255,.38)'); gc.addColorStop(0.3, capCoul); gc.addColorStop(1, capCoul);
+      cc[1].drawImage(mc[0], 0, 0, V.W, V.H); cc[1].globalCompositeOperation = 'source-in'; cc[1].fillStyle = capCoul; cc[1].fillRect(0, 0, V.W, V.H); cc[1].globalCompositeOperation = 'source-atop'; cc[1].fillStyle = gc; cc[1].globalAlpha = 0.9; cc[1].fillRect(0, 0, V.W, V.H);
+      hx.drawImage(cc[0], 0, 0, V.W, V.H);
+      cerne(hx, mc[0], encre, 0.8);
+      couches = { bas: bas[0], haut: haut[0], seg: seg };
+    };
+    /* la laque, recalculée à chaque image jusqu'au niveau atteint */
+    var laque = function (niv) {
+      if (niv <= BAS_LAQ + 0.002) return;
+      var prof = [];
+      for (var i = 0; i < C_LAQ.length; i++) {
+        if (C_LAQ[i][1] < niv) prof.push(C_LAQ[i]);
+        else { var p = C_LAQ[i - 1] || C_LAQ[i], w = (niv - p[1]) / Math.max(1e-6, C_LAQ[i][1] - p[1]); prof.push([p[0] + (C_LAQ[i][0] - p[0]) * w, niv]); break; }
+      }
+      if (prof.length < 2) return;
+      var teinte = FL.teinte.hex || cssv('--teinte', '#a8152b'), ex = 2 / expoVerre(niv), rN = prof[prof.length - 1][0];
+      oX.fillStyle = teinte; tour(oX, prof, expoVerre, 0, Math.round(couches.seg * 0.7)); oX.fill();
+      /* la surface, un peu plus claire, et son ménisque */
+      oX.fillStyle = teinte; disque(oX, rN, niv, ex, 48); oX.fill();
+      oX.fillStyle = 'rgba(255,255,255,.2)'; disque(oX, rN * 0.97, niv, ex, 48); oX.fill();
+      /* le reflet sombre du bas et la lumière sur le côté */
+      oX.fillStyle = 'rgba(0,0,0,.12)'; tour(oX, prof.filter(function (q) { return q[1] < BAS_LAQ + 0.05; }).concat([[0.35, BAS_LAQ + 0.05]]), expoVerre, 0, 20); oX.fill();
+    };
+    var dessiner = function (a) {
+      if (!couches) return;
+      oX.setTransform(V.r, 0, 0, V.r, 0, 0);
+      oX.clearRect(0, 0, V.W, V.H);
+      oX.drawImage(couches.bas, 0, 0, V.W, V.H);
+      laque(BAS_LAQ + (NIVEAU - BAS_LAQ) * oSort(a));
+      oX.drawImage(couches.haut, 0, 0, V.W, V.H);
+    };
+    construire();
+    var aVu = 0;
+    addEventListener('resize', function () { if (ouv.parentNode) { construire(); dessiner(aVu); } });
+    lancerOuverture({
+      el: ouv, duree: 1800, seuil: 0.62, attentes: [pret3d],
+      rendu: function (a, b) {
+        aVu = a;
+        if (b > 0 && !FL.pret && !FL.abandon && !H.classList.contains('sans-3d')) {
+          /* la 3D n'est pas venue à temps : la page s'ouvre sur sa version photo, jamais sur une scène vide */
+          FL.abandon = true; repli();
+        }
+        if (b === 0) dessiner(a);
+        ouv.style.opacity = (1 - oLisse(0.02, 0.22, b)).toFixed(3);
+        FL.intro.t = b;
+      },
+      lance: function () { H.classList.remove('ouv-tient'); },
+      fin: function () { lenis && lenis.start(); }
+    });
   }
 
   /* ---------- la scène 3D ---------- */
-  var repli = function () { H.classList.add('sans-3d'); };
+  var repli = function () { H.classList.add('sans-3d'); FL.intro.t = null; surPretOuv && surPretOuv(); };
   FL.echec = repli;
   FL.surPret = function () {
+    if (FL.abandon) return;
     H.classList.add('a-3d');
-    if (bonjour && performance.now() - tBonjour >= 1300) etape1();
+    surPretOuv && surPretOuv();
   };
   var gl = null;
   try { var cv = document.createElement('canvas'); gl = cv.getContext('webgl2') || cv.getContext('webgl'); } catch (x) { gl = null; }
@@ -451,5 +590,53 @@
     var s = document.createElement('script'); s.type = 'module'; s.src = '../_commun/flacon3d.js';
     s.onerror = repli; document.body.appendChild(s);
     setTimeout(function () { if (!FL.pret) repli(); }, 9000);
+  }
+  /* ================= l'ouverture (07/12) : un chargement court dans la DA, puis le site s'ouvre =================
+     Plus de « Bonjour ». Le chargement attend les polices et les photos de la couverture (0,8 s au moins, 2,5 s au plus),
+     puis se transforme directement en l'accueil. ?sansbonjour la saute (et ?calme=1).
+     Pour les planches : ?ouverture=0.4 fige l'image (de 0 à 1 le chargement, de 1 à 2 la transition), ?lent=4 la ralentit. */
+  function lancerOuverture(o) {
+    var Q = location.search, m = Q.match(/[?&]ouverture=([\d.]+)/), fige = m ? Math.max(0, Math.min(2, +m[1])) : null;
+    var lent = Math.max(1, +((Q.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1);
+    var MIN = 800 * lent, MAX = 2500 * lent, DB = o.duree * lent, pret = false, lance = false, finie = false;
+    var attentes = (o.images || []).filter(Boolean).map(function (img) {
+      return new Promise(function (ok) {
+        function dec() { if (img.decode) img.decode().then(ok, ok); else ok(); }
+        if (img.complete && img.naturalWidth) dec(); else { img.addEventListener('load', dec); img.addEventListener('error', ok); }
+      });
+    });
+    if (document.fonts && document.fonts.ready) attentes.push(document.fonts.ready);
+    (o.attentes || []).forEach(function (p) { attentes.push(p); });
+    Promise.all(attentes.map(function (p) { return Promise.resolve(p).catch(function () {}); })).then(function () { pret = true; });
+    function lancer() { if (!lance) { lance = true; if (o.lance) o.lance(); } }
+    function finir() { if (finie) return; finie = true; lancer(); H.classList.remove('ouverture-active'); if (o.el && o.el.parentNode) o.el.parentNode.removeChild(o.el); if (o.fin) o.fin(); }
+    o.rendu(0, 0);
+    if (fige != null) {
+      var t1 = performance.now();
+      (function guette() {
+        if (!pret && performance.now() - t1 < MAX) { setTimeout(guette, 50); return; }
+        var a = Math.min(1, fige), b = Math.max(0, fige - 1);
+        o.rendu(a, b);
+        if (fige > 1 && b >= (o.seuil || 0)) lancer();
+        if (fige >= 2) finir();
+      })();
+      return;
+    }
+    var t0 = performance.now(), avant = t0, a = 0, tB = 0;
+    requestAnimationFrame(function pas(now) {
+      var dt = Math.min(64, Math.max(0, now - avant)), t = now - t0; avant = now;
+      if (!tB) {
+        var lin = t / MIN, cible = (pret || t > MAX) ? lin : Math.min(lin, 0.9 * (1 - Math.exp(-t / (650 * lent))));
+        a = Math.min(1, a + Math.min(Math.max(0, cible - a), dt / (420 * lent)));
+        o.rendu(a, 0);
+        if (a >= 1) tB = now;
+      } else {
+        var b = Math.min(1, (now - tB) / DB);
+        o.rendu(1, b);
+        if (b >= (o.seuil || 0)) lancer();
+        if (b >= 1) { finir(); return; }
+      }
+      requestAnimationFrame(pas);
+    });
   }
 })();

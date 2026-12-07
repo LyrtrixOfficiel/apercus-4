@@ -561,10 +561,10 @@ addEventListener('resize', taille); taille();
 let pS = F.p || 0, tPrec = performance.now(), temps = 0, yawPrec = 0, tiltPrec = 0;
 const vague = { x: 0, z: 0, vx: 0, vz: 0 };
 let mesures = [], qualiteFaite = false, premier = true, actif = true;
-const introDuree = 2700;
 
 function image(now) {
   requestAnimationFrame(image);
+  if (F.abandon) { actif = false; return; }
   if (!actif || document.hidden || F.horsVue) { tPrec = now; return; }
   const dt = Math.min(0.05, (now - tPrec) / 1000); tPrec = now; temps += dt;
   if (!qualiteFaite && !premier) {
@@ -577,12 +577,12 @@ function image(now) {
   }
   U.uTemps.value = temps;
 
-  // le chapitre (lissé), ou l'ouverture qui rejoue le récit à l'envers
+  // le chapitre (lissé), ou l'ouverture (F.intro.t, de 0 à 1, pilotée par flacon.js) : le flacon fermé, de face,
+  // exactement là où le chargement l'a dessiné, puis la caméra recule jusqu'à l'accueil
   let p = F.p || 0, intro = null;
-  if (F.intro && F.intro.debut) {
-    const t = sat((now - F.intro.debut) / introDuree);
-    if (t < 1) { intro = t; const e = lisseP(0.3, 1, t); p = 1.0 - e * (1.0 - p); pS = p; }
-    else F.intro.debut = 0;
+  if (F.intro && F.intro.t != null) {
+    if (F.intro.t < 1) { intro = F.intro.t; pS = p; }
+    else F.intro.t = null;
   }
   if (intro === null) pS = amortir(pS, p, 4.5, dt);
 
@@ -603,7 +603,7 @@ function image(now) {
   // le flacon : balancement au repos, quart de tour au chapitre 1, bascule, tours plus loin
   const ferme = 1 - (lisseP(0.45, 0.6, pS) - lisseP(3.0, 3.2, pS));
   if (!tire) { vitUtil *= Math.exp(-dt * 3); yawUtil += vitUtil * dt; }
-  const yaw = 0.24 * Math.sin(temps * 0.33) * ferme + (Math.PI / 2) * lisseP(0.05, 0.5, pS) - (Math.PI / 2) * lisseP(3.1, 3.9, pS)
+  const yaw = 0.24 * Math.sin(temps * 0.33) * ferme * (intro === null ? 1 : lisseP(0.3, 1, intro)) + (Math.PI / 2) * lisseP(0.05, 0.5, pS) - (Math.PI / 2) * lisseP(3.1, 3.9, pS)
     + 0.9 * lisseP(4.2, 4.8, pS) - 0.9 * lisseP(5.3, 5.9, pS) + 0.5 * lisseP(6.2, 6.8, pS) - 0.5 * lisseP(7.2, 7.8, pS) + yawUtil;
   const tilt = -0.27 * bosse(0.06, 0.5, pS);
   pivot.position.set(0.4, 0, 0); pivot.rotation.set(0, 0, tilt);
@@ -651,11 +651,10 @@ function image(now) {
 
   // la caméra
   let cible = poseCamera(pS, portrait);
-  if (intro !== null) {
-    // pendant l'ouverture, le flacon reste du côté opposé au « Bonjour » (à droite, ou en haut au téléphone)
-    const e = lisseP(0.3, 1, intro), h = POSES[0];
-    if (portrait) { cible.sx = 0; cible.sy = h.p[1] + 0.06 * (1 - e); } else { cible.sx = h.l[0] || 0.38 * (1 - e); cible.sy = h.l[1] * e; }
-    cible.d *= 1 - 0.12 * (1 - e);
+  if (intro !== null && F.introPose) {
+    // pendant l'ouverture : la caméra du dessin (de face, flacon au centre), puis elle recule et se cale sur l'accueil
+    const e = lisseP(0.14, 1, intro), S = { cx: 0, cy: F.introPose.cy, cz: 0, d: F.introPose.d, el: 0, az: 0, sx: 0, sy: 0 };
+    for (const c in cible) cible[c] = S[c] + (cible[c] - S[c]) * e;
   }
   const k = cam.init ? 5 : 1000;
   for (const c in cible) cam[c] = amortir(cam[c], cible[c], k, cam.init ? dt : 1);
