@@ -33,7 +33,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 body { margin: 0; background: var(--fond); color: var(--encre); font-family: var(--fx); font-size: 17px; line-height: 1.6; font-weight: 400; overflow-x: clip; -webkit-font-smoothing: antialiased; }
-html.bonjour-actif body { overflow: hidden; }
+html.ouverture-active body { overflow: hidden; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
@@ -48,7 +48,7 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 /* titres : fins, ronds, les mots ne se coupent jamais */
 .mot { display: inline-block; white-space: nowrap; }
 .mot.it { font-family: var(--fi); font-style: italic; font-weight: var(--fiw); font-variation-settings: var(--fiv); color: var(--accent); letter-spacing: -0.01em; padding-right: 0.04em; }
-.h-titre, .h1, .h2, .pied-nom, .bj-salut, .bj-nom, .ct-nom, .cp-soin, .ar-c h2, .rd-nom, .manif-t, .suite b {
+.h-titre, .h1, .h2, .pied-nom, .ct-nom, .cp-soin, .ar-c h2, .rd-nom, .manif-t, .suite b {
   font-family: var(--ft); font-weight: var(--fw); font-variation-settings: var(--fv); letter-spacing: var(--ls); line-height: 1.02; }
 .h1 { font-size: clamp(2.6rem, min(6.2vw, 12vh), 7.2rem); }
 .h2 { font-size: clamp(2.1rem, min(4.2vw, 9vh), 5rem); margin-bottom: 0.4em; }
@@ -124,37 +124,19 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   opacity: .55; animation: irise 7s linear infinite; }
 @keyframes irise { to { transform: rotate(360deg); } }
 
-/* ---------- le volet Bonjour : des bulles qui montent puis éclatent ---------- */
-@property --trou { syntax: '<percentage>'; inherits: false; initial-value: -10%; }
-.bonjour { position: fixed; inset: 0; z-index: 100; overflow: hidden; cursor: pointer; --trou: -10%;
-  -webkit-mask-image: radial-gradient(circle at 50% 48%, transparent var(--trou), #000 calc(var(--trou) + 7%));
-  mask-image: radial-gradient(circle at 50% 48%, transparent var(--trou), #000 calc(var(--trou) + 7%));
-  transition: --trou .95s cubic-bezier(.55,0,.25,1), opacity .4s .65s; }
-.bonjour.fin { --trou: 120%; opacity: 0; pointer-events: none; }
-.bj-fond { position: absolute; inset: 0; background:
-  radial-gradient(60% 55% at 18% 20%, var(--reflet), transparent 70%),
-  radial-gradient(55% 60% at 85% 75%, var(--eau2), transparent 70%),
-  radial-gradient(45% 45% at 70% 15%, var(--accent2), transparent 70%),
-  linear-gradient(160deg, var(--fond), var(--fond2)); }
-.bj-m { position: absolute; left: var(--x); top: var(--y); transform: translate3d(0, 85vh, 0) scale(.55); opacity: 0; }
-.bj-m .bulle { position: relative; }
-.bonjour.go .bj-m { animation: bj-monte var(--v) cubic-bezier(.2,.7,.25,1) var(--d) forwards; }
-.bonjour.go .bj-m .bulle { animation: bj-pop .32s ease-in var(--p) forwards; }
-@keyframes bj-monte { 0% { opacity: 0; transform: translate3d(0, 85vh, 0) scale(.55); } 15% { opacity: 1; } 100% { opacity: 1; transform: translate3d(calc(var(--s) * -.15), 0, 0) scale(1); } }
-@keyframes bj-pop { 0% { transform: scale(1); opacity: 1; } 55% { transform: scale(1.14); opacity: .9; } 100% { transform: scale(1.3); opacity: 0; } }
-.bj-grande { left: 50%; top: 48%; --s: min(74vw, 66vh); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); }
-.bonjour.go .bj-grande { animation: bj-grande 1.5s cubic-bezier(.2,.75,.2,1) forwards; }
-.bonjour.go .bj-grande .bulle { animation: none; }
-.bonjour.eclate .bj-grande .bulle { animation: bj-pop .3s ease-in forwards; }
-@keyframes bj-grande { 0% { opacity: 0; transform: translate3d(0, 60vh, 0) scale(.5); } 20% { opacity: 1; } 100% { opacity: 1; transform: none; } }
-.bj-t { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; z-index: 2; }
-.bj-salut { font-size: clamp(2.6rem, min(8vw, 13vh), 7rem); margin: 0; }
-.bj-nom { font-size: clamp(1.4rem, min(3.2vw, 6vh), 2.8rem); margin: 0.35em 0 0.2em; opacity: 0; transform: translateY(16px); }
-.bj-met { font-size: 0.82rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin: 0; opacity: 0; transform: translateY(12px); }
-.bonjour.go .bj-nom { animation: bj-txt .9s cubic-bezier(.2,.7,.2,1) .75s forwards; }
-.bonjour.go .bj-met { animation: bj-txt .9s cubic-bezier(.2,.7,.2,1) 1.05s forwards; }
-@keyframes bj-txt { to { opacity: 1; transform: none; } }
-.bonjour.eclate .bj-t { transform: scale(1.04); opacity: 0; transition: transform .6s, opacity .5s .1s; }
+/* ---------- l'ouverture : le bain se vide ----------
+   Une eau claire de la couleur de la palette, qui floute et éclaire ce qui est dessous ; sa surface (découpe en vagues) et le
+   reflet de la surface sont recalculés à chaque image pendant le chargement seulement. */
+.ouv { position: fixed; inset: 0; z-index: 100; pointer-events: none; display: none; overflow: hidden; }
+.ouverture-active .ouv { display: block; }
+.ouv-eau { position: absolute; inset: 0 0 -200px; -webkit-backdrop-filter: blur(8px) saturate(1.35); backdrop-filter: blur(8px) saturate(1.35);
+  background:
+    linear-gradient(104deg, transparent 30%, rgba(255,255,255,.22) 46%, transparent 62%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent2) 78%, transparent) 0, color-mix(in srgb, var(--accent2) 55%, transparent) 90px, color-mix(in srgb, var(--accent) 34%, transparent) 75%, color-mix(in srgb, var(--accent) 48%, transparent)); }
+.ouv-surf { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+.ouv-surf path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ouv-halo { stroke: rgba(255,255,255,.55); stroke-width: 14; filter: blur(7px); }
+.ouv-fil { stroke: rgba(255,255,255,.9); stroke-width: 1.6; }
 
 /* ---------- le rideau d'eau entre deux pages ---------- */
 .rideau { position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100lvh; z-index: 80; pointer-events: none; transform: translate3d(0, -130%, 0); visibility: hidden; }

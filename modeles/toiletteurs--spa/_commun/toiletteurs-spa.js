@@ -1,7 +1,7 @@
 /* Toiletteurs, DA « Le spa » (Kazura, 02/12/2026).
    La page entière est écrite ici à partir de window.FICHE (voir _outils/generer.py). Script classique, s'ouvre aussi en file://.
    L'idée : la carte des soins d'un spa pour chiens et chats. Le rituel en cinq soins, la carte selon le pelage, le pelage qui
-   s'illumine quand on le brosse du doigt, des bulles de savon au Bonjour, un rideau d'eau entre deux pages.
+   s'illumine quand on le brosse du doigt, le bain qui se vide à l'ouverture, un rideau d'eau entre deux pages.
    Le réglage système « réduire les animations » n'est jamais lu : tout bouge toujours (?calme=1 pour couper). */
 (function () {
   'use strict';
@@ -419,22 +419,13 @@
     '<p>' + t('Durées données à titre indicatif. Les tarifs sont à compléter.') + (F.siret ? ' ' + t('SIRET ' + F.siret + '.') : '') + '</p></div>' +
     '<div class="bas-p"><div class="cont"><p>' + t('Cette maquette vous plaît ? Répondez simplement au message.') + '</p><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Site imaginé par Kazura</span></a></div></div></footer>');
 
-  // le rideau d'eau (changement de page) et le volet Bonjour
+  // le rideau d'eau (changement de page) et l'ouverture
   var rb = ''; for (var ri = 0; ri < 6; ri++) rb += bulle('rb', '--x:' + Math.round(8 + ri * 16 + alea() * 8) + '%;--s:' + Math.round(40 + alea() * 90) + 'px;--d:' + (alea() * 0.4).toFixed(2) + 's');
   h.push('<div class="rideau" aria-hidden="true"><svg class="rd-v rd-haut" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 120V60C300 10 500 110 800 60S1300 10 1600 60 2100 110 2400 60V120Z"/></svg>' +
     '<div class="rd-corps"><span class="rd-filets"></span>' + rb + '<p class="rd-nom"></p></div>' +
     '<svg class="rd-v rd-bas" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 0V60C300 110 500 10 800 60S1300 110 1600 60 2100 10 2400 60V0Z"/></svg></div>');
-  if (H.classList.contains('bonjour-actif')) {
-    var bb = '';
-    for (var bi = 0; bi < 12; bi++) {
-      var taille = Math.round(36 + alea() * 150);
-      bb += '<span class="bj-m" style="--x:' + Math.round(3 + alea() * 92) + 'vw;--y:' + Math.round(4 + alea() * 70) + 'vh;--s:' + taille + 'px;--d:' + (alea() * 0.7).toFixed(2) + 's;--v:' + (2 + alea() * 0.8).toFixed(2) + 's;--p:' + (2.15 + alea() * 0.55).toFixed(2) + 's">' + bulle() + '</span>';
-    }
-    h.push('<div class="bonjour" role="dialog" aria-label="Bonjour"><div class="bj-fond"></div>' + bb +
-      '<span class="bj-m bj-grande">' + bulle() + '</span>' +
-      '<div class="bj-t"><p class="bj-salut">' + titre(prenom ? 'Bonjour *' + prenom + '*,' : 'Bonjour,') + '</p><p class="bj-nom">' + t(nom) + '</p><p class="bj-met">' + t(metier + (ville ? ', ' + ville : '')) + '</p></div>' +
-      '<span class="bj-goutte" aria-hidden="true"></span></div>');
-  }
+  // l'ouverture (07/12) : le site est d'abord sous l'eau du bain, puis le bain se vide et le laisse au sec
+  if (H.classList.contains('ouverture-active')) h.push('<div class="ouv" aria-hidden="true"><div class="ouv-eau"></div><svg class="ouv-surf" preserveAspectRatio="none"><path class="ouv-halo"/><path class="ouv-fil"/></svg></div>');
   document.body.insertAdjacentHTML('afterbegin', h.join(''));
 
   /* =====================================================================================
@@ -561,7 +552,7 @@
   brosses.forEach(function (b) { Brosse(b); });
   var demoObs = new IntersectionObserver(function (en) {
     en.forEach(function (x) {
-      if (x.isIntersecting && !H.classList.contains('bonjour-actif')) {
+      if (x.isIntersecting && !H.classList.contains('ouverture-active')) {
         var im = $('img', x.target);
         var go = function () { setTimeout(function () { x.target.demo && x.target.demo(); }, 500); };
         if (im.complete && im.naturalWidth) go(); else im.addEventListener('load', go, { once: true });
@@ -755,19 +746,88 @@
   if (depart && $('#' + depart) && $('#' + depart).classList.contains('page')) montrer(depart); else montrer('accueil');
   try { history.scrollRestoration = 'manual'; } catch (x) { }
   enHaut(); setTimeout(enHaut, 60); window.addEventListener('load', function () { enHaut(); setTimeout(enHaut, 30); });
-  var bj = $('.bonjour');
-  function finBonjour() {
-    if (!bj || bj.classList.contains('fin')) return;
-    bj.classList.add('fin');
-    setTimeout(function () { H.classList.remove('bonjour-actif'); lancerDemos(); }, 650);
-    setTimeout(function () { if (bj.parentNode) bj.parentNode.removeChild(bj); }, 1300);
-  }
-  if (bj) {
+  /* ---------- l'ouverture : le bain se vide ----------
+     Au chargement, tout l'accueil est déjà là, sous une eau claire teintée de la palette (flou, reflets) ; le niveau baisse au
+     rythme du chargement, la surface ondule, et la page sort de l'eau par le haut : le titre, puis la photo. Quand tout est
+     chargé, le reste de l'eau s'écoule par le bas et le site est au sec. Rien ne change de place. ?sansbonjour la saute. */
+  var ouv = $('.ouv');
+  if (ouv && H.classList.contains('ouverture-active')) {
     if (lenis) lenis.stop();
-    requestAnimationFrame(function () { bj.classList.add('go'); });
-    var tb = setTimeout(function () { bj.classList.add('eclate'); setTimeout(function () { finBonjour(); if (lenis) lenis.start(); }, 240); }, 2850);
-    var passer = function () { clearTimeout(tb); bj.classList.add('eclate'); finBonjour(); if (lenis) lenis.start(); };
-    bj.addEventListener('click', passer);
-    document.addEventListener('keydown', function k(ev) { if (ev.key === 'Enter' || ev.key === 'Escape' || ev.key === ' ') { passer(); document.removeEventListener('keydown', k); } });
+    var oEau = $('.ouv-eau', ouv), oSurf = $('.ouv-surf', ouv), oHalo = $('.ouv-halo', ouv), oFil = $('.ouv-fil', ouv);
+    var oB = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+    var oSort = function (x) { x = oB(x); return 1 - Math.pow(1 - x, 2.2); };
+    var oDeux = function (x) { x = oB(x); return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+    lancerOuverture({
+      el: ouv, duree: 1050, seuil: 0.15,
+      images: $$('.page:not([hidden]) .hero img').slice(0, 3),
+      rendu: function (a, b) {
+        var W = innerWidth, Hh = innerHeight, N = 28;
+        // le niveau : il baisse pendant le chargement (jusqu'aux deux tiers), puis l'eau s'écoule
+        var niv = -0.04 * Hh + 0.66 * Hh * oSort(a) + (b > 0 ? (0.42 * Hh + 90) * oDeux(b) : 0);
+        var ph = (a * 1.7 + b * 1.4) * Math.PI * 2, amp = Math.min(W, 900) * (0.012 + 0.012 * Math.sin(Math.PI * oB(a * 0.8 + b)));
+        var pts = [], d = '';
+        for (var i = 0; i <= N; i++) {
+          var x = W * i / N, y = niv + amp * Math.sin(i / N * Math.PI * 2.2 + ph) + amp * 0.45 * Math.sin(i / N * Math.PI * 5.3 - ph * 1.3);
+          pts.push(x.toFixed(1) + 'px ' + y.toFixed(1) + 'px');
+          d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+        }
+        oEau.style.clipPath = 'polygon(' + pts.join(',') + ',' + W + 'px ' + (Hh + 200) + 'px,0px ' + (Hh + 200) + 'px)';
+        oSurf.setAttribute('viewBox', '0 0 ' + W + ' ' + Hh);
+        oHalo.setAttribute('d', d); oFil.setAttribute('d', d);
+        oSurf.style.opacity = (niv > 2 ? 1 : 0) * (1 - oB((b - 0.8) / 0.2));
+      },
+      lance: function () { observer(document); },
+      fin: function () { lancerDemos(); if (lenis) lenis.start(); }
+    });
   } else lancerDemos();
+
+  /* ================= l'ouverture (07/12) : un chargement court dans la DA, puis le site s'ouvre =================
+     Plus de « Bonjour ». Le chargement attend les polices et les photos de l'accueil (0,8 s au moins, 2,5 s au plus),
+     puis se transforme directement en l'accueil. ?sansbonjour le saute (et ?calme=1).
+     Pour les planches : ?ouverture=0.4 fige l'image (de 0 à 1 le chargement, de 1 à 2 la transition), ?lent=4 la ralentit. */
+  function lancerOuverture(o) {
+    var Qo = location.search, m = Qo.match(/[?&]ouverture=([\d.]+)/), fige = m ? Math.max(0, Math.min(2, +m[1])) : null;
+    var lent = Math.max(1, +((Qo.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1);
+    var MIN = 800 * lent, MAX = 2500 * lent, DB = o.duree * lent, pret = false, lance = false, finie = false;
+    var attentes = (o.images || []).filter(Boolean).map(function (im) {
+      return new Promise(function (ok) {
+        function dec() { if (im.decode) im.decode().then(ok, ok); else ok(); }
+        if (im.complete && im.naturalWidth) dec(); else { im.addEventListener('load', dec); im.addEventListener('error', ok); }
+      });
+    });
+    if (document.fonts && document.fonts.ready) attentes.push(document.fonts.ready);
+    (o.attentes || []).forEach(function (p) { attentes.push(p); });
+    Promise.all(attentes.map(function (p) { return Promise.resolve(p).catch(function () {}); })).then(function () { pret = true; });
+    function lancer() { if (!lance) { lance = true; if (o.lance) o.lance(); } }
+    function finir() { if (finie) return; finie = true; lancer(); H.classList.remove('ouverture-active'); if (o.el && o.el.parentNode) o.el.parentNode.removeChild(o.el); if (o.fin) o.fin(); }
+    if (o.debut) o.debut();
+    o.rendu(0, 0);
+    if (fige != null) {
+      var t1 = performance.now();
+      (function guette() {
+        if (!pret && performance.now() - t1 < MAX) { setTimeout(guette, 50); return; }
+        var a = Math.min(1, fige), b = Math.max(0, fige - 1);
+        o.rendu(a, b);
+        if (fige > 1 && b >= (o.seuil || 0)) lancer();
+        if (fige >= 2) finir();
+      })();
+      return;
+    }
+    var t0 = performance.now(), avant = t0, a = 0, tB = 0;
+    requestAnimationFrame(function pas(now) {
+      var dt = Math.min(64, Math.max(0, now - avant)), t = now - t0; avant = now;
+      if (!tB) {
+        var lin = t / MIN, cible = (pret || t > MAX) ? lin : Math.min(lin, 0.9 * (1 - Math.exp(-t / (650 * lent))));
+        a = Math.min(1, a + Math.min(Math.max(0, cible - a), dt / (420 * lent)));
+        o.rendu(a, 0);
+        if (a >= 1) tB = now;
+      } else {
+        var b = Math.min(1, (now - tB) / DB);
+        o.rendu(1, b);
+        if (b >= (o.seuil || 0)) lancer();
+        if (b >= 1) { finir(); return; }
+      }
+      requestAnimationFrame(pas);
+    });
+  }
 })();

@@ -422,17 +422,13 @@
     '<p>' + nb('Aperçu préparé pour ' + e(nom) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.') + '</p></div>' +
     '<div class="kz-bas"><p style="margin:0">' + nb('Cette maquette vous plaît ? Répondez simplement au message.') + '</p><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Site imaginé par Kazura</span></a></div></div></footer>');
 
-  // le sommaire du téléphone, le bain, le bonjour
+  // le sommaire du téléphone, le bain, l'ouverture
   h.push('<div class="feuille" id="feuille" role="dialog" aria-modal="true" aria-label="Sommaire"><div class="feuille-h"><span class="pc">Sommaire</span><button type="button" class="som-btn fermer" style="display:inline-flex">Fermer</button></div><nav>' +
     PAGES.map(function (p, i) { return '<a href="#' + p.id + '" data-p="' + p.id + '"><i>' + (p.n || '') + '</i><span>' + p.titre + '</span><span class="pc">p. ' + (i * 12 + 1) + '</span></a>'; }).join('') + '</nav>' +
     (TELN ? '<a class="appel" href="tel:' + TELN + '">Appeler ' + e(TEL) + '</a>' : '') + '</div>');
   h.push('<div class="bain" aria-hidden="true"><div class="bain-n"></div><div class="bain-t"></div><div class="pc"></div></div>');
-  var kBj = (PH.trio && PH.trio[0]) || PH.couv;
-  kBj = P.length ? P[0].f : kBj;
-  h.push('<div class="bonjour" role="dialog" aria-label="Bonjour"><div class="bj-bac"><div class="bj-feuille">' + (kBj ? '<img src="' + src(kBj, !estPro(kBj)) + '" alt="">' : '') + '</div></div>' +
-    '<div class="bj-txt"><p class="bj-bonjour">' + (prenom ? 'Bonjour ' + e(prenom) + ',' : 'Bonjour,') + '</p><p class="bj-nom">voici <span class="acc">' + e(nom) + '</span></p><p class="pc">' + e(metier) + ' à ' + VIL + '</p></div>' +
-    '<button type="button" class="bj-passer">Passer</button></div>');
-
+  // l'ouverture : la chambre noire (la lumière inactinique, le tirage de la couverture qui monte, puis la lumière blanche)
+  if (H.classList.contains('ouverture-active')) h.push('<div class="ouv" aria-hidden="true"></div><div class="ouv-blanc" aria-hidden="true"></div>');
   document.body.insertAdjacentHTML('afterbegin', h.join(''));
 
   /* =================== le comportement =================== */
@@ -702,22 +698,92 @@
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { ajusterNom(); mesurerPx(); }, 150); });
   window.addEventListener('load', function () { mesurerPx(); if (lenis) lenis.resize(); });
 
-  // Bonjour : un tirage dans la chambre noire, puis le site
-  var bj = $('.bonjour');
-  if (H.classList.contains('bonjour-actif')) {
+  /* ---------- l'ouverture : la chambre noire ----------
+     Toute la page est d'abord sous la lumière rouge du labo (un voile rouge en « produit », le noir reste noir) ; le nom monte,
+     le tirage de la couverture se révèle à sa place, du blanc du papier jusqu'au noir profond, au rythme du chargement.
+     Quand tout est là, on rallume la lumière blanche : le rouge s'en va, la page est déjà le site. Rien ne bouge de place. */
+  var ouv = $('.ouv');
+  if (ouv && H.classList.contains('ouverture-active')) {
     if (lenis) lenis.stop();
-    // les apparitions de la couverture attendent la fin du volet
-    var couv = $$('.couv .tirage, .couv .titre, .couv .monte');
-    couv.forEach(function (el) { if (io) io.unobserve(el); el.classList.remove('vu'); });
-    var fini = false;
-    var finir = function () {
-      if (fini) return; fini = true;
-      bj.classList.add('part');
-      setTimeout(function () { couv.forEach(function (el) { el.classList.add('vu'); }); }, 350);
-      setTimeout(function () { H.classList.remove('bonjour-actif'); bj.classList.remove('part'); if (lenis) lenis.start(); }, 980);
-    };
-    setTimeout(finir, 3100);
-    bj.addEventListener('click', finir);
-    document.addEventListener('keydown', function k() { finir(); document.removeEventListener('keydown', k); });
+    var oT = $$('.couv .tirage'), oTx = $$('.couv .titre, .couv .monte');
+    var oRouge = ouv, oBlanc = $('.ouv-blanc');
+    oT.concat(oTx).forEach(function (el) { if (io) io.unobserve(el); });
+    var lisse = function (x) { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); };
+    lancerOuverture({
+      el: ouv, duree: 680, seuil: 0.3,
+      images: oT.map(function (t) { return $('img', t); }),
+      debut: function () {
+        oT.forEach(function (t) { t.classList.add('ouv-dev'); });
+        // le nom et les lignes de la couverture montent tout de suite, sous la lumière rouge
+        requestAnimationFrame(function () { oTx.forEach(function (el) { el.classList.add('vu'); }); });
+      },
+      rendu: function (a, b) {
+        // le révélateur : chaque tirage monte du blanc, l'un après l'autre s'ils sont trois
+        oT.forEach(function (t, i) {
+          var d = lisse(a * (1 + 0.22 * (oT.length - 1)) - i * 0.22);
+          t.style.setProperty('--dev', d.toFixed(3));
+        });
+        // la lumière blanche se rallume : un éclat bref, puis le rouge s'efface
+        oRouge.style.opacity = (1 - lisse(b / 0.5)).toFixed(3);
+        oBlanc.style.opacity = (b > 0 ? 0.36 * Math.sin(Math.min(1, b / 0.42) * Math.PI) : 0).toFixed(3);
+      },
+      lance: function () { oT.forEach(function (t) { t.classList.add('vu'); }); },
+      fin: function () {
+        oT.forEach(function (t) { t.classList.remove('ouv-dev'); t.style.setProperty('--dev', '1'); });
+        if (oBlanc.parentNode) oBlanc.parentNode.removeChild(oBlanc);
+        observer(document);
+        if (lenis) lenis.start();
+      }
+    });
+  }
+
+  /* ================= l'ouverture (07/12) : un chargement court dans la DA, puis le site s'ouvre =================
+     Plus de « Bonjour ». Le chargement attend les polices et les photos de l'accueil (0,8 s au moins, 2,5 s au plus),
+     puis se transforme directement en l'accueil. ?sansbonjour le saute (et ?calme=1).
+     Pour les planches : ?ouverture=0.4 fige l'image (de 0 à 1 le chargement, de 1 à 2 la transition), ?lent=4 la ralentit. */
+  function lancerOuverture(o) {
+    var Qo = location.search, m = Qo.match(/[?&]ouverture=([\d.]+)/), fige = m ? Math.max(0, Math.min(2, +m[1])) : null;
+    var lent = Math.max(1, +((Qo.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1);
+    var MIN = 800 * lent, MAX = 2500 * lent, DB = o.duree * lent, pret = false, lance = false, finie = false;
+    var attentes = (o.images || []).filter(Boolean).map(function (im) {
+      return new Promise(function (ok) {
+        function dec() { if (im.decode) im.decode().then(ok, ok); else ok(); }
+        if (im.complete && im.naturalWidth) dec(); else { im.addEventListener('load', dec); im.addEventListener('error', ok); }
+      });
+    });
+    if (document.fonts && document.fonts.ready) attentes.push(document.fonts.ready);
+    (o.attentes || []).forEach(function (p) { attentes.push(p); });
+    Promise.all(attentes.map(function (p) { return Promise.resolve(p).catch(function () {}); })).then(function () { pret = true; });
+    function lancer() { if (!lance) { lance = true; if (o.lance) o.lance(); } }
+    function finir() { if (finie) return; finie = true; lancer(); H.classList.remove('ouverture-active'); if (o.el && o.el.parentNode) o.el.parentNode.removeChild(o.el); if (o.fin) o.fin(); }
+    if (o.debut) o.debut();
+    o.rendu(0, 0);
+    if (fige != null) {
+      var t1 = performance.now();
+      (function guette() {
+        if (!pret && performance.now() - t1 < MAX) { setTimeout(guette, 50); return; }
+        var a = Math.min(1, fige), b = Math.max(0, fige - 1);
+        o.rendu(a, b);
+        if (fige > 1 && b >= (o.seuil || 0)) lancer();
+        if (fige >= 2) finir();
+      })();
+      return;
+    }
+    var t0 = performance.now(), avant = t0, a = 0, tB = 0;
+    requestAnimationFrame(function pas(now) {
+      var dt = Math.min(64, Math.max(0, now - avant)), t = now - t0; avant = now;
+      if (!tB) {
+        var lin = t / MIN, cible = (pret || t > MAX) ? lin : Math.min(lin, 0.9 * (1 - Math.exp(-t / (650 * lent))));
+        a = Math.min(1, a + Math.min(Math.max(0, cible - a), dt / (420 * lent)));
+        o.rendu(a, 0);
+        if (a >= 1) tB = now;
+      } else {
+        var b = Math.min(1, (now - tB) / DB);
+        o.rendu(1, b);
+        if (b >= (o.seuil || 0)) lancer();
+        if (b >= 1) { finir(); return; }
+      }
+      requestAnimationFrame(pas);
+    });
   }
 })();

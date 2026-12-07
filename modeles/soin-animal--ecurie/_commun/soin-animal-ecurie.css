@@ -31,7 +31,7 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:hidden}
 body{background:var(--fond);color:var(--encre);font-family:var(--texte);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-html.bonjour-actif body{overflow:hidden}
+html.ouverture-active body{overflow:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -41,7 +41,7 @@ em{font-style:italic}
 .large{width:min(1640px,calc(100% - 2 * clamp(1.15rem,5vw,6rem)));margin:0 auto}
 
 /* ---------- typographie ---------- */
-.t,.p-tete h1,.lz-t,.pq-v,blockquote,.logo b,.pied-nom,.bj-2,.bj-1,.pa-t,.tel-g,.pied-tel,.msg,.qr-i button,.metier,.es-c b,.sa-l a span{font-family:var(--titre);font-weight:var(--tw);font-variation-settings:var(--tfv);letter-spacing:var(--tls)}
+.t,.p-tete h1,.lz-t,.pq-v,blockquote,.logo b,.pied-nom,.pa-t,.tel-g,.pied-tel,.msg,.qr-i button,.metier,.es-c b,.sa-l a span{font-family:var(--titre);font-weight:var(--tw);font-variation-settings:var(--tfv);letter-spacing:var(--tls)}
 .t{font-size:clamp(2.1rem,3.9vw,4.4rem);line-height:1.04;text-wrap:balance}
 .t.geant{font-size:clamp(2.5rem,5vw,5.8rem);line-height:1}
 .t em,.p-tete h1 em{color:var(--accent)}
@@ -384,26 +384,20 @@ textarea{margin-top:.8rem}
 .kz-bas{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1.6rem;color:var(--sur-sombre)}
 .kz-bas .kz svg{width:26px;height:26px}
 
-/* ---------- le volet Bonjour : les portes de l'écurie s'ouvrent sur le matin ---------- */
-.portes{position:fixed;inset:0;z-index:100;display:none}
-.bonjour-actif .portes{display:block}
-.portes.parti{display:none}
-.battant{position:absolute;top:0;bottom:0;width:50.5%;background:#14100b;transition:transform 1.25s cubic-bezier(.65,0,.25,1)}
-.battant.g{left:0;background:linear-gradient(90deg,#120e0a 0,#1b150f 100%)}
-.battant.d{right:0;background:linear-gradient(270deg,#120e0a 0,#1b150f 100%)}
-.ouvre .battant.g{transform:translateX(-101%)}
-.ouvre .battant.d{transform:translateX(101%)}
-.fente{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:linear-gradient(to bottom,rgba(var(--lum),0),rgba(255,236,200,1) 30%,rgba(255,236,200,1) 70%,rgba(var(--lum),0));box-shadow:0 0 60px 18px rgba(var(--lum),.45);transform:scaleY(0);transition:transform 1s cubic-bezier(.4,0,.2,1),opacity .6s}
-.t2 .fente{transform:scaleY(1)}
-.ouvre .fente{opacity:0}
-.bj{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f3e9d7;padding:1.5rem;transition:opacity .7s,transform .9s}
-.ouvre .bj{opacity:0;transform:translateY(-14px)}
-.bj p{opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.15,1)}
-.bj-1{font-style:italic;font-size:clamp(1.6rem,3vw,2.8rem)}
-.bj-2{font-size:clamp(2.6rem,6.4vw,6.8rem);line-height:1;margin-top:.4rem;text-shadow:0 0 40px #14100b}
-.bj-3{font-size:clamp(.8rem,1vw,1rem);letter-spacing:.2em;text-transform:uppercase;margin-top:1.2rem;color:#cfc1a8}
-.t1 .bj-1,.t3 .bj-2,.t3 .bj-3{opacity:1;transform:none}
-.t3 .bj-3{transition-delay:.25s}
+/* ---------- l'ouverture : la nuit d'écurie, un rai de lumière sur le nom, puis le jour se lève en biais ---------- */
+.ouv{position:fixed;inset:0;z-index:100;pointer-events:none;display:none;overflow:hidden}
+.ouverture-active .ouv{display:block}
+.ouv-nuit{position:absolute;inset:0;background:radial-gradient(140% 90% at 30% 55%,rgba(14,13,12,.74),rgba(7,7,8,.9))}
+.ouv-rai{position:absolute;left:0;width:140vw;opacity:0;mix-blend-mode:screen;
+  background:radial-gradient(max(110px,16vw) 46% at 71.43% 50%,rgba(var(--lum),.5),rgba(var(--lum),.14) 55%,rgba(var(--lum),0)),linear-gradient(90deg,rgba(var(--lum),0),rgba(var(--lum),.06) 32%,rgba(var(--lum),.16) 71.43%,rgba(var(--lum),0) 82%);
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 35%,#000 65%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 35%,#000 65%,transparent)}
+.ouv-crete{position:absolute;top:-20%;bottom:-20%;left:0;width:100vw;opacity:0;
+  background:linear-gradient(105deg,rgba(var(--lum),0) 28%,rgba(var(--lum),.5) 50%,rgba(var(--lum),0) 72%)}
+.ouv-nom{position:absolute;margin:0;text-wrap:balance;filter:drop-shadow(0 0 26px rgba(var(--lum),.38))}
+.ouv-nom span{display:block;color:transparent;-webkit-background-clip:text;background-clip:text;background-size:200% 100%;background-position:100% 0;background-repeat:no-repeat;
+  background-image:linear-gradient(90deg,#fff6e6 0%,var(--lumiere) 44%,rgba(var(--lum),.95) 49%,rgba(var(--lum),.13) 53%,rgba(var(--lum),.13) 100%)}
+.ouv-cache{visibility:hidden}
+.ouv-cache .m>span{transition:none!important}
 
 /* ---------- la transition de page : une lumière rasante traverse ---------- */
 .passage{position:fixed;inset:0;z-index:90;pointer-events:none;visibility:hidden;overflow:hidden}

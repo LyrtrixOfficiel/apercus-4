@@ -365,7 +365,7 @@
   }
   var pRdv = '<section class="rdv"><p class="kick"><b>En couverture</b><span>' + folio('rendez-vous') + '</span><span>' + e(nom) + '</span></p>' +
     '<h1 class="rdv-t t-mots">' + mots('Votre ' + (chatsSeuls ? 'chat' : 'chien') + ' *en couverture.*') + '</h1>' +
-    '<p class="chapo">' + t('Remplissez sa fiche : sa couverture se compose à côté, et elle devient votre demande. Elle part par SMS ou par mail depuis votre téléphone, rien n’est envoyé tout seul.') + '</p>' +
+    '<p class="chapo">' + t('Remplissez sa fiche : sa couverture se compose en même temps, et elle devient votre demande. Elle part par SMS ou par mail depuis votre téléphone, rien n’est envoyé tout seul.') + '</p>' +
     '<div class="rdv-g"><form class="rdv-f" autocomplete="off" onsubmit="return false">' +
     (ESPECES.length > 1 ? '<fieldset><legend>Qui vient ?</legend>' + choix('esp', ESPECES) + '</fieldset>' : '<input type="hidden" name="esp" value="' + e(ESPECES[0]) + '">') +
     '<div class="champs2"><label class="champ"><span>Son nom</span><input name="anom" maxlength="24" placeholder="Praline"></label><label class="champ"><span>Sa race</span><input name="race" maxlength="40" placeholder="Caniche, croisé..."></label></div>' +
@@ -405,9 +405,14 @@
 
   /* ---------- assemblage ---------- */
   var CONTENUS = { couverture: pCouverture, reportage: pReportage, collection: pCollection, adresse: pAdresse, 'rendez-vous': pRdv };
-  var bonjour = H.classList.contains('bonjour-actif') ? '<div class="bonjour" id="bonjour" role="dialog" aria-label="Bienvenue"><div class="bj-in"><p class="bj-salut">' + t(prenom ? 'Bonjour ' + prenom + ',' : 'Bonjour,') + '</p>' +
-    '<p class="bj-sur">voici le premier numéro de</p><p class="bj-mast fit" data-maxh="0.3"><span class="fit-i lettres">' + lettres(nom) + '</span></p><p class="bj-ed">' + t(accroche) + '</p></div><span class="bj-flash"></span></div>' : '';
-  document.body.innerHTML = bonjour + apercu + tete + '<main id="contenu">' + PAGES.map(function (p) {
+  // l'ouverture (07/12) : les couvertures défilent sous le titre du magazine, puis la dernière devient la une
+  var RAFALE = [];
+  ['p-frise', 'saison', 'p-double', 'p-chat', 'p-dur', 'edito', 'p-long'].forEach(function (k) { var x = PH[k]; if (x && x !== hero && RAFALE.indexOf(x) < 0 && RAFALE.length < 5) RAFALE.push(x); });
+  var petite = function (k) { return estPro(k) ? k : '../_commun/photos/' + k + '-800.webp'; };
+  var ouvHtml = H.classList.contains('ouverture-active') ? '<div class="ouv" aria-hidden="true"><div class="ouv-cadre"><div class="ouv-in">' +
+    RAFALE.map(function (k) { return '<img class="ouv-r" src="' + petite(k) + '" alt=""' + (POS[k] ? ' style="object-position:' + POS[k] + '"' : '') + '>'; }).join('') +
+    '<img class="ouv-h" alt=""></div><span class="ouv-flash"></span></div></div>' : '';
+  document.body.innerHTML = ouvHtml + apercu + tete + '<main id="contenu">' + PAGES.map(function (p) {
     return '<div class="page' + (p[0] === 'couverture' ? ' active' : '') + '" data-page="' + p[0] + '" id="page-' + p[0] + '">' + CONTENUS[p[0]] + '</div>';
   }).join('') + '</main>' + ours +
     '<div class="tourne" aria-hidden="true"><div class="feuille"><div class="fe-in"><p class="fe-folio"></p><p class="fe-t"></p><p class="fe-s"></p><p class="fe-nom">' + e(nom) + '</p></div><span class="fe-ombre"></span></div></div>';
@@ -419,7 +424,7 @@
 
   // les grands titres s'ajustent à la largeur (mesurés une fois, jamais pendant le défilement)
   function ajuste(racine) {
-    var els = $$('.fit', racine || document).filter(function (el) { return el.offsetParent !== null || el.closest('.bonjour'); });
+    var els = $$('.fit', racine || document).filter(function (el) { return el.offsetParent !== null; });
     els.forEach(function (el) { el.style.fontSize = '100px'; });
     var mesures = els.map(function (el) { var i = el.firstElementChild; var cs = getComputedStyle(el); return [el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), i ? i.offsetWidth : 1, i ? i.offsetHeight : 1]; });
     els.forEach(function (el, k) {
@@ -434,7 +439,7 @@
   // apparitions
   var vus = null;
   function observe(racine) {
-    var els = $$('.r, .t-mots, .lettres, .rc', racine || document).filter(function (el) { return !el.closest('.bonjour, .tourne'); });
+    var els = $$('.r, .t-mots, .lettres, .rc', racine || document).filter(function (el) { return !el.closest('.ouv, .tourne'); });
     if (CALME || FIXE || !('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('vu'); }); return; }
     if (!vus) vus = new IntersectionObserver(function (es) {
       es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); vus.unobserve(x.target); } });
@@ -481,7 +486,7 @@
     courante = id; marqueNav(id);
     enHaut();
     var pg = $('#page-' + id);
-    ajuste(pg); if (!$('#bonjour')) observe(pg); relevePx(); dernierY = -1;
+    ajuste(pg); if (!H.classList.contains('ouverture-active')) observe(pg); relevePx(); dernierY = -1;
     document.title = (id === 'couverture' ? '' : PAGES.filter(function (p) { return p[0] === id; })[0][1] + ' · ') + F.titre;
   }
   var enCours = false;
@@ -628,33 +633,145 @@
   });
   compose();
 
-  /* ---------- le volet Bonjour ---------- */
-  function finBonjour() {
-    var b = $('#bonjour'); if (!b || b.classList.contains('fin')) return;
-    b.classList.add('fin'); H.classList.remove('bonjour-actif');
-    setTimeout(function () { b.remove(); }, 900);
-    observe();
-  }
-  var bj = $('#bonjour');
+  /* ---------- l'ouverture : les couvertures défilent ----------
+     Le titre du magazine (le nom du salon) s'écrit à sa place exacte, dans sa couleur ; dessous, en plein écran, les couvertures
+     des numéros passés défilent de plus en plus vite, avec l'éclair du flash, au rythme du chargement. La dernière est la
+     photo de la une : elle se rétracte jusque dans son cadre et la page du magazine apparaît autour. ?sansbonjour la saute. */
+  var ouv = $('.ouv');
   ajuste();
-  if (bj) {
-    if (lenis) lenis.stop();
-    setTimeout(function () { bj.classList.add('compose'); }, 350);
-    setTimeout(function () { bj.classList.add('flash'); }, 1900);
-    setTimeout(function () { bj.classList.add('tourne-bj'); if (lenis) lenis.start(); }, 2150);
-    setTimeout(finBonjour, 3000);
-    bj.addEventListener('click', function () { if (lenis) lenis.start(); finBonjour(); });
-    document.addEventListener('keydown', function (ev) { if (/Enter|Escape| /.test(ev.key) && $('#bonjour')) { if (lenis) lenis.start(); finBonjour(); } });
-  }
-
   /* ---------- départ ---------- */
   var depart = location.hash.slice(1);
   if (depart === 'top' || !CONTENUS[depart]) depart = 'couverture';
   montre(depart);
-  if (!bj) observe();
+  if (!ouv) observe();
   marqueNav(depart);
+  if (ouv && H.classList.contains('ouverture-active')) {
+    if (lenis) lenis.stop();
+    var oPg = $('#page-' + courante);
+    var oMast = $('.cover .mast, .cover .mast-c', oPg) || $('.p-t, h1', oPg);
+    var oFig = $('.cover .cov-ph, .cover .vign.v1', oPg), oPhi = oFig ? $('.ph-i', oFig) : null, oVrai = oPhi ? $('img', oPhi) : null;
+    var oCadre = $('.ouv-cadre', ouv), oIn = $('.ouv-in', ouv), oFlash = $('.ouv-flash', ouv), oH = $('.ouv-h', ouv);
+    var oR = $$('.ouv-r', ouv), oVues = oR.concat(oVrai ? [oH] : []), oN = oVues.length;
+    var oClone = null, oLet = [], oCible = null, oIdx = -1;
+    var oB = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+    var oE = function (x) { x = oB(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    if (oVrai) {
+      oH.src = oVrai.currentSrc || oVrai.src;
+      oVrai.addEventListener('load', function () { oH.src = oVrai.currentSrc || oVrai.src; });
+      oH.style.objectPosition = oVrai.style.objectPosition || '';
+    }
+    // le titre du magazine, recopié à sa place exacte (mêmes police, taille, interlettrage, alignement)
+    var oPlacer = function () {
+      if (!oMast) return;
+      var r = oMast.getBoundingClientRect(), cs = getComputedStyle(oMast);
+      if (!oClone) {
+        oClone = oMast.cloneNode(true); oClone.removeAttribute('id'); oClone.className = 'ouv-mast'; oClone.setAttribute('aria-hidden', 'true');
+        ouv.appendChild(oClone); oLet = $$('.l', oClone);
+      }
+      ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'lineHeight', 'letterSpacing', 'textTransform', 'textAlign', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'whiteSpace'].forEach(function (k) { oClone.style[k] = cs[k]; });
+      oClone.style.left = r.left + 'px'; oClone.style.top = r.top + 'px'; oClone.style.width = r.width + 'px';
+    };
+    var oMesurer = function () {
+      if (!oFig) return null;
+      var f = oFig.getBoundingClientRect(), i = oPhi.getBoundingClientRect(), br = parseFloat(getComputedStyle(oFig).borderTopLeftRadius) || 0;
+      return { f: f, i: i, br: Math.min(br, f.width / 2, f.height / 2) };
+    };
+    var oPose = function (el, x, y, w, h) { el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)'; el.style.width = w.toFixed(1) + 'px'; el.style.height = h.toFixed(1) + 'px'; };
+    lancerOuverture({
+      el: ouv, duree: 950, seuil: 0.5,
+      images: [oVrai].concat(oR),
+      debut: function () {
+        // la une est déjà en place sous le volet : ni recadrage ni lettres qui montent, elle attend juste d'être découverte
+        if (oFig) { oFig.classList.add('ouv-fixe', 'vu'); }
+        if (oMast) { $$('.lettres', oMast).forEach(function (l) { l.classList.add('vu'); }); oMast.classList.add('ouv-fixe'); }
+        oPlacer();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ajuste(); oPlacer(); });
+      },
+      rendu: function (a, b) {
+        var W = innerWidth, Hh = innerHeight;
+        // le titre s'écrit, lettre à lettre, pendant la première moitié du chargement
+        var n = oLet.length;
+        oLet.forEach(function (l, k) { var t = oE((a * 1.9 - k / Math.max(1, n) * 0.9) / 0.55); l.style.transform = 'translate3d(0,' + ((1 - t) * 160).toFixed(1) + '%,0)'; });
+        // les couvertures défilent, de plus en plus vite ; la dernière est la une
+        var e = Math.pow(oB(a), 1.35) * (oN - 0.001), k = Math.min(oN - 1, Math.floor(e)), fr = e - k;
+        if (b > 0) { k = oN - 1; fr = 1; }
+        if (k !== oIdx) { oVues.forEach(function (v, j) { v.style.visibility = j === k ? 'visible' : 'hidden'; }); oIdx = k; }
+        var fl = (a > 0.02 && b === 0) ? Math.max(0, 1 - fr / 0.3) * 0.7 : 0;
+        oFlash.style.opacity = fl.toFixed(3);
+        var v = oVues[k];
+        if (v) v.style.transform = 'scale(' + (b > 0 ? 1 : 1.07 - 0.07 * oE(fr)).toFixed(4) + ')';
+        // la transition : la une se rétracte dans son cadre de la page
+        if (b > 0 && !oCible) { oPlacer(); oCible = oMesurer(); }
+        var c = oCible, t = oE(b / 0.92);
+        if (c) {
+          var fx = c.f.left * t, fy = c.f.top * t, fw = W + (c.f.width - W) * t, fh = Hh + (c.f.height - Hh) * t;
+          oPose(oCadre, fx, fy, fw, fh);
+          oCadre.style.borderRadius = (c.br * t).toFixed(1) + 'px';
+          var ix = (c.i.left - c.f.left) * t, iy = (c.i.top - c.f.top) * t, iw = fw + (c.i.width - c.f.width) * t, ih = fh + (c.i.height - c.f.height) * t;
+          oPose(oIn, ix, iy, iw, ih);
+        } else { oPose(oCadre, 0, 0, W, Hh); oCadre.style.borderRadius = '0px'; oPose(oIn, 0, 0, W, Hh); }
+      },
+      lance: function () { observe(oPg); },
+      fin: function () {
+        if (oFig) oFig.classList.remove('ouv-fixe');
+        if (oMast) oMast.classList.remove('ouv-fixe');
+        observe(); relevePx(); dernierY = -1;
+        if (lenis) lenis.start();
+      }
+    });
+  }
   var redim = null;
   window.addEventListener('resize', function () { clearTimeout(redim); redim = setTimeout(function () { ajuste(); relevePx(); dernierY = -1; }, 120); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ajuste(); relevePx(); });
   window.addEventListener('load', function () { relevePx(); dernierY = -1; });
+
+  /* ================= l'ouverture (07/12) : un chargement court dans la DA, puis le site s'ouvre =================
+     Plus de « Bonjour ». Le chargement attend les polices et les photos de l'accueil (0,8 s au moins, 2,5 s au plus),
+     puis se transforme directement en l'accueil. ?sansbonjour le saute (et ?calme=1).
+     Pour les planches : ?ouverture=0.4 fige l'image (de 0 à 1 le chargement, de 1 à 2 la transition), ?lent=4 la ralentit. */
+  function lancerOuverture(o) {
+    var Qo = location.search, m = Qo.match(/[?&]ouverture=([\d.]+)/), fige = m ? Math.max(0, Math.min(2, +m[1])) : null;
+    var lent = Math.max(1, +((Qo.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1);
+    var MIN = 800 * lent, MAX = 2500 * lent, DB = o.duree * lent, pret = false, lance = false, finie = false;
+    var attentes = (o.images || []).filter(Boolean).map(function (im) {
+      return new Promise(function (ok) {
+        function dec() { if (im.decode) im.decode().then(ok, ok); else ok(); }
+        if (im.complete && im.naturalWidth) dec(); else { im.addEventListener('load', dec); im.addEventListener('error', ok); }
+      });
+    });
+    if (document.fonts && document.fonts.ready) attentes.push(document.fonts.ready);
+    (o.attentes || []).forEach(function (p) { attentes.push(p); });
+    Promise.all(attentes.map(function (p) { return Promise.resolve(p).catch(function () {}); })).then(function () { pret = true; });
+    function lancer() { if (!lance) { lance = true; if (o.lance) o.lance(); } }
+    function finir() { if (finie) return; finie = true; lancer(); H.classList.remove('ouverture-active'); if (o.el && o.el.parentNode) o.el.parentNode.removeChild(o.el); if (o.fin) o.fin(); }
+    if (o.debut) o.debut();
+    o.rendu(0, 0);
+    if (fige != null) {
+      var t1 = performance.now();
+      (function guette() {
+        if (!pret && performance.now() - t1 < MAX) { setTimeout(guette, 50); return; }
+        var a = Math.min(1, fige), b = Math.max(0, fige - 1);
+        o.rendu(a, b);
+        if (fige > 1 && b >= (o.seuil || 0)) lancer();
+        if (fige >= 2) finir();
+      })();
+      return;
+    }
+    var t0 = performance.now(), avant = t0, a = 0, tB = 0;
+    requestAnimationFrame(function pas(now) {
+      var dt = Math.min(64, Math.max(0, now - avant)), t = now - t0; avant = now;
+      if (!tB) {
+        var lin = t / MIN, cible = (pret || t > MAX) ? lin : Math.min(lin, 0.9 * (1 - Math.exp(-t / (650 * lent))));
+        a = Math.min(1, a + Math.min(Math.max(0, cible - a), dt / (420 * lent)));
+        o.rendu(a, 0);
+        if (a >= 1) tB = now;
+      } else {
+        var b = Math.min(1, (now - tB) / DB);
+        o.rendu(1, b);
+        if (b >= (o.seuil || 0)) lancer();
+        if (b >= 1) { finir(); return; }
+      }
+      requestAnimationFrame(pas);
+    });
+  }
 })();

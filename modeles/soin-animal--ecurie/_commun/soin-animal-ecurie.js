@@ -1,6 +1,6 @@
 /* Soin animal, DA « Le geste » (Kazura, 02/12/2026).
    La page entière est écrite ici à partir de window.FICHE (voir _outils/generer.py). Script classique, s'ouvre aussi en file://.
-   L'idée : un cabinet de soin dans la lumière d'une écurie au petit matin. Les portes s'ouvrent sur le jour, les photos respirent,
+   L'idée : un cabinet de soin dans la lumière d'une écurie au petit matin. Le jour se lève sur l'accueil, les photos respirent,
    une ligne fine suit le dos de l'animal comme la main du praticien, et « Pourquoi consulter ? » devient la demande.
    Le réglage système « réduire les animations » n'est jamais lu (il est actif sur le PC de Mathéo) : mode calme seulement avec ?calme=1. */
 (function () {
@@ -388,9 +388,8 @@
     '<div><p class="kicker">Et toutes celles que vous voulez</p><p class="pied-p">Ce site peut avoir autant de pages qu’il vous faut. Par exemple :</p><ul class="pied-l plus">' + plus.map(function (t) { return '<li>' + lien('contact', '+ ' + e(t)) + '</li>'; }).join('') + '</ul></div></div>' +
     '<div class="large pied-b"><p class="note">' + TXT.pied + '</p>' + ((F.credits || []).length ? '<p class="credits">Photos d’illustration (Pexels) : ' + F.credits.map(e).join(', ') + '.</p>' : '') +
     '<div class="kz-bas"><p>Cette maquette vous plaît ? Répondez simplement au message.</p><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Site imaginé par Kazura</span></a></div></div></footer>');
-  // le volet Bonjour : les portes de l'écurie s'ouvrent sur le matin
-  h.push('<div class="portes" aria-hidden="true"><div class="battant g"></div><div class="battant d"></div><div class="fente"></div><div class="bj"><p class="bj-1">' + (prenom ? 'Bonjour ' + e(prenom) + ',' : 'Bonjour,') + '</p>' +
-    '<p class="bj-2">' + e(nom) + '</p><p class="bj-3">' + e(metier) + ' ' + e(aVille) + '</p></div></div>');
+  // l'ouverture : la nuit d'écurie, un rai de lumière qui passe sur le nom, puis le jour qui se lève sur l'accueil
+  if (H.classList.contains('ouverture-active')) h.push('<div class="ouv" aria-hidden="true"><div class="ouv-nuit"></div><div class="ouv-rai"></div><div class="ouv-crete"></div><p class="ouv-nom"><span></span></p></div>');
   // la transition de page : une lumière rasante traverse l'écran
   h.push('<div class="passage" aria-hidden="true"><div class="pa-v"><p class="pa-t"></p></div></div>');
   document.body.insertAdjacentHTML('afterbegin', h.join('').replace(/ ([:;?!»])/g, ' $1').replace(/« /g, '« '));
@@ -451,7 +450,7 @@
     document.title = (p === 'accueil' ? '' : t + ', ') + (F.titre || nom);
     enHaut();
     if (lenis) lenis.resize();
-    if (!H.classList.contains('bonjour-actif')) surveiller($('#page-' + p));
+    if (!H.classList.contains('ouverture-active')) surveiller($('#page-' + p));
     if (p === 'geste') ligneMesurer();
     if (p === 'seance') { momentsMesurer(); setTimeout(momentsMesurer, 900); }
   }
@@ -696,29 +695,116 @@
   }
 
   /* =====================================================================================
-     LE DÉPART : les portes s'ouvrent, puis le jour se lève sur l'accueil
+     LE DÉPART : l'ouverture (07/12). La page est déjà là, dans la nuit de l'écurie ; un rai de lumière rasante entre par la
+     gauche et passe sur le nom au rythme du chargement ; puis le jour se lève en biais sur tout l'accueil (le même angle que la
+     lumière des photos) et le nom éclairé devient le titre. ?sansbonjour la saute, ?calme=1 aussi.
      ===================================================================================== */
   rendreLigne();
   montrer(pageDe(location.hash));
   majChoix();
-  var portes = $('.portes');
-  function leJour() { H.classList.add('jour'); surveiller($('#page-' + courante)); }
-  function finBonjour() {
-    if (!H.classList.contains('bonjour-actif')) return;
-    H.classList.remove('bonjour-actif');
-    portes.classList.add('parti');
-    surveiller($('#page-' + courante));
-    if (lenis) lenis.start();
-  }
-  if (H.classList.contains('bonjour-actif')) {
+  function leJour() { H.classList.add('jour'); }
+  var ouv = $('.ouv');
+  if (ouv && H.classList.contains('ouverture-active')) {
     if (lenis) lenis.stop();
-    var mins = [[60, function () { portes.classList.add('t1'); }], [700, function () { portes.classList.add('t2'); }], [1250, function () { portes.classList.add('t3'); }],
-      [2050, function () { portes.classList.add('ouvre'); leJour(); }], [3050, finBonjour]].map(function (x) { return setTimeout(x[1], x[0]); });
-    var passer = function () { mins.forEach(clearTimeout); portes.classList.add('t1', 't2', 't3', 'ouvre'); leJour(); setTimeout(finBonjour, 700); };
-    portes.addEventListener('click', passer);
-    window.addEventListener('keydown', function k() { passer(); window.removeEventListener('keydown', k); });
+    var oPage = $('#page-' + courante), oH1 = $('h1', oPage);
+    var oNuit = $('.ouv-nuit', ouv), oRai = $('.ouv-rai', ouv), oCrete = $('.ouv-crete', ouv), oNom = $('.ouv-nom', ouv), oNomI = oNom.firstChild;
+    var oBorne = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+    var oDouce = function (x) { x = oBorne(x); return x * x * (3 - 2 * x); };
+    var oCx = 50, oL = 0, oW = innerWidth;
+    // le nom éclairé : une copie exacte du titre, posée à sa place (mêmes police, taille, interlignage, largeur)
+    var oPlacer = function () {
+      if (!oH1) return;
+      var r = oH1.getBoundingClientRect(), cs = getComputedStyle(oH1);
+      ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'lineHeight', 'letterSpacing', 'fontVariationSettings', 'textAlign'].forEach(function (k) { oNom.style[k] = cs[k]; });
+      oNom.style.left = r.left + 'px'; oNom.style.top = r.top + 'px'; oNom.style.width = r.width + 'px';
+      oNomI.textContent = oH1.textContent;
+      var cy = r.top + r.height / 2;
+      oRai.style.top = (cy - Math.max(r.height, 120) * 1.3) + 'px'; oRai.style.height = (Math.max(r.height, 120) * 2.6) + 'px';
+      oCx = (r.left + r.width / 2) / innerWidth * 100;
+      oL = r.left; oW = r.width;
+    };
+    lancerOuverture({
+      el: ouv, duree: 1150, seuil: 0.32,
+      images: $$('.heros img', oPage).slice(0, 3),
+      debut: function () {
+        if (oH1) { oH1.classList.add('ouv-cache', 'vu'); }
+        $$('.heros .ph', oPage).forEach(function (ph) { ph.classList.add('vu'); });
+        oPlacer();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(oPlacer);
+      },
+      rendu: function (a, b) {
+        // le chargement : la lumière glisse de gauche à droite sur le nom
+        var f = oBorne(a);
+        oNomI.style.backgroundPosition = ((1 - f) * 100).toFixed(2) + '% 0';
+        oRai.style.transform = 'translate3d(' + (oL + f * oW - innerWidth).toFixed(1) + 'px,0,0)';
+        var raiA = oDouce(a / 0.18);
+        // le jour se lève en biais : la nuit s'efface derrière une crête de lumière
+        var P = -30 + 150 * (b < 0.5 ? 2 * b * b : 1 - Math.pow(-2 * b + 2, 2) / 2);
+        var m = 'linear-gradient(105deg, transparent ' + P.toFixed(2) + '%, #000 ' + (P + 22).toFixed(2) + '%)';
+        oNuit.style.webkitMaskImage = m; oNuit.style.maskImage = m;
+        oCrete.style.transform = 'translateX(' + (P + 11 - 50).toFixed(2) + 'vw)';
+        oCrete.style.opacity = (b > 0 ? Math.min(1, b * 6) * (1 - oDouce((b - 0.75) / 0.25)) : 0).toFixed(3);
+        oRai.style.opacity = (raiA * (1 - oDouce(b / 0.45))).toFixed(3);
+        // quand la lumière atteint le nom, le titre de l'accueil prend sa place
+        var passe = oDouce((P - oCx + 18) / 26);
+        oNom.style.opacity = (1 - passe).toFixed(3);
+        if (oH1 && passe > 0.02) oH1.classList.remove('ouv-cache');
+        if (b > 0) leJour();
+      },
+      lance: function () { surveiller(oPage); },
+      fin: function () { if (oH1) oH1.classList.remove('ouv-cache'); surveiller(oPage); if (lenis) lenis.start(); }
+    });
   } else {
-    portes.classList.add('parti');
-    requestAnimationFrame(leJour);
+    requestAnimationFrame(function () { leJour(); surveiller($('#page-' + courante)); });
+  }
+
+  /* ================= l'ouverture (07/12) : un chargement court dans la DA, puis le site s'ouvre =================
+     Plus de « Bonjour ». Le chargement attend les polices et les photos de l'accueil (0,8 s au moins, 2,5 s au plus),
+     puis se transforme directement en l'accueil. ?sansbonjour le saute (et ?calme=1).
+     Pour les planches : ?ouverture=0.4 fige l'image (de 0 à 1 le chargement, de 1 à 2 la transition), ?lent=4 la ralentit. */
+  function lancerOuverture(o) {
+    var Qo = location.search, m = Qo.match(/[?&]ouverture=([\d.]+)/), fige = m ? Math.max(0, Math.min(2, +m[1])) : null;
+    var lent = Math.max(1, +((Qo.match(/[?&]lent=([\d.]+)/) || [])[1]) || 1);
+    var MIN = 800 * lent, MAX = 2500 * lent, DB = o.duree * lent, pret = false, lance = false, finie = false;
+    var attentes = (o.images || []).filter(Boolean).map(function (im) {
+      return new Promise(function (ok) {
+        function dec() { if (im.decode) im.decode().then(ok, ok); else ok(); }
+        if (im.complete && im.naturalWidth) dec(); else { im.addEventListener('load', dec); im.addEventListener('error', ok); }
+      });
+    });
+    if (document.fonts && document.fonts.ready) attentes.push(document.fonts.ready);
+    (o.attentes || []).forEach(function (p) { attentes.push(p); });
+    Promise.all(attentes.map(function (p) { return Promise.resolve(p).catch(function () {}); })).then(function () { pret = true; });
+    function lancer() { if (!lance) { lance = true; if (o.lance) o.lance(); } }
+    function finir() { if (finie) return; finie = true; lancer(); H.classList.remove('ouverture-active'); if (o.el && o.el.parentNode) o.el.parentNode.removeChild(o.el); if (o.fin) o.fin(); }
+    if (o.debut) o.debut();
+    o.rendu(0, 0);
+    if (fige != null) {
+      var t1 = performance.now();
+      (function guette() {
+        if (!pret && performance.now() - t1 < MAX) { setTimeout(guette, 50); return; }
+        var a = Math.min(1, fige), b = Math.max(0, fige - 1);
+        o.rendu(a, b);
+        if (fige > 1 && b >= (o.seuil || 0)) lancer();
+        if (fige >= 2) finir();
+      })();
+      return;
+    }
+    var t0 = performance.now(), avant = t0, a = 0, tB = 0;
+    requestAnimationFrame(function pas(now) {
+      var dt = Math.min(64, Math.max(0, now - avant)), t = now - t0; avant = now;
+      if (!tB) {
+        var lin = t / MIN, cible = (pret || t > MAX) ? lin : Math.min(lin, 0.9 * (1 - Math.exp(-t / (650 * lent))));
+        a = Math.min(1, a + Math.min(Math.max(0, cible - a), dt / (420 * lent)));
+        o.rendu(a, 0);
+        if (a >= 1) tB = now;
+      } else {
+        var b = Math.min(1, (now - tB) / DB);
+        o.rendu(1, b);
+        if (b >= (o.seuil || 0)) lancer();
+        if (b >= 1) { finir(); return; }
+      }
+      requestAnimationFrame(pas);
+    });
   }
 })();
