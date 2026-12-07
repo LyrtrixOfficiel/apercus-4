@@ -247,10 +247,6 @@
     return PAGES.map(function (p, i) { return '<a href="#' + p[0] + '" data-aller="' + p[0] + '">' + (menu ? '<small>' + (i + 1) + '</small>' : '') + e(p[1]) + '</a>'; }).join('');
   }
   var h = [];
-  h.push('<div class="bonjour" role="dialog" aria-label="Ouverture"><div class="bj-photo">' + img(P[0] ? P[0].f : PH.h1, '', '100vw', true) + '</div>' +
-    '<div class="bj-haut"><span class="bj-salut">' + (PRENOM ? 'Bonjour ' + e(PRENOM) + ',' : 'Bonjour,') + '</span></div>' +
-    '<div class="bj-bas"><span class="bj-nom">' + e(F.nom) + '</span><span class="bj-ligne">' + e(METIER) + ', ' + e(F.ville) + '</span></div>' +
-    '<button class="bj-passer" type="button">Entrer</button></div>');
   h.push('<div class="prospect"><p>Aperçu préparé pour <b>' + e(F.nom) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p>' +
     '<a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a></div>');
   h.push('<header class="tete" id="tete"><a class="marque" href="#accueil" data-aller="accueil"><b>' + e(F.nom) + '</b><span>' + e(METIER) + ', ' + e(F.ville) + '</span></a>' +
@@ -766,19 +762,70 @@
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { mesurer(); });
   window.addEventListener('load', function () { mesurer(); if (lenis) lenis.resize(); });
 
-  // le volet Bonjour : un générique d'ouverture de 3 secondes, qui se fond dans la première image
-  var bj = $('.bonjour');
-  if (H.classList.contains('bonjour-actif')) {
+  /* l'ouverture : le titre d'un film, puis la première image sort du noir
+     Sur le noir de l'accueil, le nom de l'activité est déjà à sa place, éteint. Pendant le chargement (polices et première
+     photo vraiment prêtes), ses mots s'allument l'un après l'autre, comme un titre de générique : c'est la jauge. Puis la
+     première image sort du noir derrière lui, avec son voile, et le reste de l'accueil se pose. Pas d'écran à part.
+     p : chargement, q : transition. ?gel=0.4 fige une image (1.5 : la transition à moitié), pour les captures. */
+  function borneO(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function seg(x, a, b) { return borneO((x - a) / (b - a)); }
+  function sortie(x) { return 1 - Math.pow(1 - x, 3); }
+  function doux(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function ouvrir(o) {
+    var gel = /[?&]gel=([\d.]+)/.exec(location.search), t0 = performance.now(), avant = t0, pret = false, p = 0, q = 0, t1 = 0;
+    var tout = Promise.all(o.attendre.map(function (x) { return Promise.resolve(x).catch(function () {}); }));
+    tout.then(function () { pret = true; });
+    setTimeout(function () { pret = true; }, 2300);
+    if (gel) { var g = Math.min(2, +gel[1]); tout.then(function () { requestAnimationFrame(function () { o.rendu(Math.min(g, 1), Math.max(0, g - 1)); }); }); return; }
+    (function image(t) {
+      var dt = Math.min(64, t - avant); avant = t;
+      if (!t1) { p = Math.min(pret ? 1 : 0.88, p + dt / (pret && t - t0 > o.duree ? 240 : o.duree)); if (p >= 1 && t - t0 >= 850) t1 = t; }
+      else q = Math.min(1, (t - t1) / o.tr);
+      o.rendu(p, q);
+      if (q < 1) requestAnimationFrame(image); else o.fin();
+    })(t0);
+  }
+  (function ouverture() {
+    if (!H.classList.contains('chargement') || courante !== 'accueil' || !heros) { H.classList.remove('chargement'); return; }
     if (lenis) lenis.stop();
-    var fini = false;
-    var finir = function () {
-      if (fini) return; fini = true;
-      bj.classList.add('fini');
-      if (lenis) lenis.start();
-      setTimeout(function () { H.classList.remove('bonjour-actif'); bj.parentNode && bj.parentNode.removeChild(bj); }, 950);
-    };
-    setTimeout(finir, 3050);
-    bj.addEventListener('click', finir);
-    D.addEventListener('keydown', function k(ev) { if (ev.key === 'Enter' || ev.key === 'Escape' || ev.key === ' ') { finir(); D.removeEventListener('keydown', k); } });
-  } else if (bj) bj.parentNode.removeChild(bj);
+    var titre = $('.heros-texte .t1', heros), mots = $$('.mot', titre), metier = $('.heros-texte .metier', heros);
+    var plan = $('.plan.actif', heros), imP = plan && $('img', plan), voile = $('.voile', heros), boite = H.classList.contains('disp-b') ? $('.heros-texte', heros) : null;
+    var suite = $$('.heros-texte .devise, .heros-texte .boutons, .heros-texte .gages, .heros-bas .devise, .heros-bas .boutons, .sous-titre, .illu', heros), haut = [tete, $('.prospect')];
+    titre.classList.add('vu');
+    var tous = mots.concat(suite, haut, [metier, plan, voile, boite]).filter(Boolean);
+    tous.forEach(function (x) { x.style.transition = 'none'; });
+    ouvrir({
+      duree: 1200, tr: 1500,
+      attendre: [D.fonts ? D.fonts.ready : 0, imP && imP.decode ? imP.decode() : 0],
+      rendu: function (p, q) {
+        /* les mots du nom s'allument un à un : c'est la jauge */
+        var n = mots.length;
+        mots.forEach(function (m, i) {
+          var k = sortie(seg(p, .06 + .86 * i / n, .06 + .86 * (i + 1) / n));
+          m.style.opacity = (.13 + .87 * k).toFixed(3);
+          m.style.filter = k < 1 ? 'blur(' + (5 * (1 - k)).toFixed(2) + 'px)' : '';
+          m.style.transform = 'translate3d(0,' + (.2 * (1 - k)).toFixed(3) + 'em,0)';
+        });
+        if (metier) metier.style.opacity = (.85 * sortie(seg(p, 0, .25))).toFixed(3);
+        /* la première image sort du noir */
+        var f = doux(seg(q, 0, .7));
+        if (plan) { plan.style.opacity = f.toFixed(3); plan.style.filter = f < 1 ? 'brightness(' + (.35 + .65 * f).toFixed(3) + ')' : ''; }
+        if (voile) voile.style.opacity = sortie(seg(q, 0, .5)).toFixed(3);
+        /* disp-b : le cartouche clair se pose sous le titre */
+        if (boite) {
+          var kb = doux(seg(q, .3, .8));
+          boite.style.backgroundColor = 'color-mix(in srgb, var(--fond) ' + (100 * kb).toFixed(1) + '%, transparent)';
+          boite.style.color = 'color-mix(in srgb, var(--encre) ' + (100 * kb).toFixed(1) + '%, #fff)';
+        }
+        suite.forEach(function (x, i) { var k = sortie(seg(q, .45 + i * .06, .9 + i * .02)); x.style.opacity = k.toFixed(3); x.style.transform = (x.classList.contains('sous-titre') && !x.closest('.disp-a, .disp-b, .disp-c') ? 'translateX(-50%) ' : '') + 'translate3d(0,' + (18 * (1 - k)).toFixed(1) + 'px,0)'; });
+        haut.forEach(function (x) { if (x) x.style.opacity = q > 0 ? sortie(seg(q, .5, 1)).toFixed(3) : 0; });
+      },
+      fin: function () {
+        tous.forEach(function (x) { x.style.opacity = ''; x.style.transform = ''; x.style.filter = ''; x.style.backgroundColor = ''; x.style.color = ''; });
+        requestAnimationFrame(function () { tous.forEach(function (x) { x.style.transition = ''; }); });
+        H.classList.remove('chargement');
+        if (lenis) lenis.start();
+      }
+    });
+  })();
 })();

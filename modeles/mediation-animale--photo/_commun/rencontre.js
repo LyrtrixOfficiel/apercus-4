@@ -317,10 +317,6 @@
     '<div class="rideau" aria-hidden="true"></div>' +
     '<main>' + PAGES.map(function (p) { return '<div class="page" id="page-' + p.id + '" data-nom="' + p.id + '">' + corps[p.id]() + '</div>'; }).join('') + '</main>' + pied() +
     '<div class="agrand" role="dialog" aria-modal="true" aria-label="Agrandissement"></div>';
-  if (H.classList.contains('bonjour-actif')) {
-    html += '<div class="bonjour" aria-hidden="true">' + photo(R.heros[0]).replace('<span class="illu">Photo d’illustration</span>', '') +
-      '<div class="dans"><p class="salut">Bonjour' + (prenom ? ' ' + e(prenom) : '') + ',</p><p class="qui">' + e(nom) + '</p><p class="quoi">' + e(metier) + ' ' + e(aVille(ville)) + '</p></div><button class="passer" type="button">Passer</button></div>';
-  }
   document.body.insertAdjacentHTML('beforeend', html);
 
   var lumiere = $('.lumiere'), tete = $('.tete'), barre = $('.barre'), rideau = $('.rideau');
@@ -389,7 +385,7 @@
     if (sur) [0.12, 0.55, 0.86].forEach(function (k) {
       if (!sur) return;
       var pile = document.elementsFromPoint(Math.round(W * k), y), el = null;
-      for (var i = 0; i < pile.length; i++) { if (!pile[i].closest('.tete, .lumiere, .rideau, .bonjour') && pile[i] !== H && pile[i] !== document.body) { el = pile[i]; break; } }
+      for (var i = 0; i < pile.length; i++) { if (!pile[i].closest('.tete, .lumiere, .rideau, .ouv-nom') && pile[i] !== H && pile[i] !== document.body) { el = pile[i]; break; } }
       if (!el || el.closest('.boite, .cartel, .disp-b .ouverture .texte-photo, .disp-c .ouverture .texte-photo') || !el.closest('[data-sombre], .photo, .plein')) sur = false;
     });
     if (sur !== tete.classList.contains('sur-photo')) tete.classList.toggle('sur-photo', sur);
@@ -656,28 +652,77 @@
   observerPhotos($('.pied'));
   addEventListener('load', function () { mesurer(); ajuster(document); auDefilement(); });
 
-  /* ---------------- volet Bonjour ---------------- */
-  var bj = $('.bonjour');
-  if (bj) {
-    if (lenis) lenis.stop();
-    var bf = bj.querySelector('.photo'), heroFig = $('#page-' + depart + ' .photo[data-ph="' + R.heros[0] + '"]');
-    charger(bf, true); if (heroFig) { charger(heroFig, true); heroFig.__vue = 1; }
-    var debut = Date.now(), fini = false;
-    var finir = function () {
-      if (fini) return; fini = true;
-      if (heroFig) mettreAuPoint(heroFig);
-      bj.classList.add('fin');
-      setTimeout(function () { bj.classList.add('parti'); }, 280);
-      setTimeout(function () { H.classList.remove('bonjour-actif'); bj.remove(); if (lenis) lenis.start(); }, 1250);
-    };
-    setTimeout(function () { bj.classList.add('t1'); }, 120);
-    setTimeout(function () { bj.classList.add('t2'); }, 700);
-    var focus = function () { bf.__vue = 1; mettreAuPoint(bf); };
-    setTimeout(function () { if (bf.__pret) focus(); else { var i = bf.querySelector('img.net'); i.addEventListener('load', focus); } }, 1250);
-    setTimeout(finir, 2700);
-    bj.addEventListener('click', finir);
-    document.addEventListener('keydown', function k(ev) { if (ev.key === 'Enter' || ev.key === 'Escape' || ev.key === ' ') { finir(); document.removeEventListener('keydown', k); } });
+  /* ---------------- l'ouverture : une mise au point, du nom vers la photo ----------------
+     La photo d'accueil est déjà à sa place, plein cadre, mais floue et sombre, comme un objectif qui cherche ; le nom de
+     l'activité est net au milieu. Pendant le chargement (polices et photo nette vraiment prêtes), la scène s'éclaire peu
+     à peu. Puis la mise au point bascule, comme au cinéma : le nom se brouille et s'efface, la photo devient nette, et
+     le texte de l'accueil se pose. p : chargement, q : transition. ?gel=0.4 fige une image (1.5 : la transition à moitié). */
+  function borneO(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function seg(x, a, b) { return borneO((x - a) / (b - a)); }
+  function sortie(x) { return 1 - Math.pow(1 - x, 3); }
+  function doux(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function ouvrir(o) {
+    var gel = /[?&]gel=([\d.]+)/.exec(location.search), t0 = performance.now(), avant = t0, pret = false, p = 0, q = 0, t1 = 0;
+    var tout = Promise.all(o.attendre.map(function (x) { return Promise.resolve(x).catch(function () {}); }));
+    tout.then(function () { pret = true; });
+    setTimeout(function () { pret = true; }, 2300);
+    if (gel) { var g = Math.min(2, +gel[1]); tout.then(function () { requestAnimationFrame(function () { o.rendu(Math.min(g, 1), Math.max(0, g - 1)); }); }); return; }
+    (function image(t) {
+      var dt = Math.min(64, t - avant); avant = t;
+      if (!t1) { p = Math.min(pret ? 1 : 0.88, p + dt / (pret && t - t0 > o.duree ? 240 : o.duree)); if (p >= 1 && t - t0 >= 850) t1 = t; }
+      else q = Math.min(1, (t - t1) / o.tr);
+      o.rendu(p, q);
+      if (q < 1) requestAnimationFrame(image); else o.fin();
+    })(t0);
   }
+  (function ouverture() {
+    var hero = depart === 'accueil' ? $('#page-accueil .heros.ouverture') : null;
+    if (!H.classList.contains('chargement') || !hero) { H.classList.remove('chargement'); return; }
+    if (lenis) lenis.stop();
+    var figs = $$('.photo[data-ph]', hero), cadres = figs.map(function (f) { return $('.cadre', f); }), nets = figs.map(function (f) { return $('img.net', f); });
+    var textes = $$('.texte-photo > *', hero), carte = $('.texte-photo', hero), haut = [tete].concat($$('.photo .illu', hero));
+    var nm = document.createElement('p'); nm.className = 'ouv-nom'; nm.setAttribute('aria-hidden', 'true'); nm.textContent = nom;
+    document.body.appendChild(nm);
+    var avecCarte = H.classList.contains('disp-b') || H.classList.contains('disp-c');
+    figs.forEach(function (f) { charger(f, true); f.__vue = 1; });
+    nets.concat(textes, carte ? [carte] : []).forEach(function (x) { if (x) x.style.transition = 'none'; });
+    ouvrir({
+      duree: 1150, tr: 1300,
+      attendre: [document.fonts ? document.fonts.ready : 0].concat(nets.map(function (i) {
+        return new Promise(function (ok) { if (!i) return ok(); function fait() { (i.decode ? i.decode() : Promise.resolve()).then(ok, ok); } if (i.complete && i.naturalWidth) fait(); else { i.addEventListener('load', fait); i.addEventListener('error', ok); } });
+      })),
+      rendu: function (p, q) {
+        /* la photo : floue et sombre, elle s'éclaire ; puis la mise au point */
+        var f = doux(seg(q, .05, .75)), fl = (46 - 20 * sortie(p)) * (1 - f), lum = (.32 + .3 * sortie(p)) + (1 - .62) * f;
+        cadres.forEach(function (c) { c.style.filter = fl > .3 || lum < .995 ? 'blur(' + fl.toFixed(1) + 'px) brightness(' + lum.toFixed(3) + ')' : ''; });
+        nets.forEach(function (i) { if (i) i.style.opacity = Math.max(seg(p, .4, 1) * .6, f); });
+        /* le nom, net pendant le chargement, se brouille quand la mise au point passe sur la photo */
+        var n = seg(p, 0, .45), s = doux(seg(q, 0, .55));
+        /* le nom se tient au milieu de la partie visible des photos (au téléphone, la carte du texte est dessous) */
+        var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+        figs.forEach(function (fg) { var r = fg.getBoundingClientRect(); x0 = Math.min(x0, r.left); x1 = Math.max(x1, r.right); y0 = Math.min(y0, r.top); y1 = Math.max(y1, r.bottom); });
+        x0 = Math.max(0, x0); x1 = Math.min(innerWidth, x1); y0 = Math.max(0, y0); y1 = Math.min(innerHeight, y1);
+        if (x1 - x0 > 120 && y1 - y0 > 160) { nm.style.left = ((x0 + x1) / 2).toFixed(1) + 'px'; nm.style.top = ((y0 + y1) / 2).toFixed(1) + 'px'; }
+        nm.style.opacity = (sortie(n) * (1 - s)).toFixed(3);
+        nm.style.filter = 'blur(' + ((1 - sortie(n)) * 10 + s * 22).toFixed(1) + 'px)';
+        nm.style.transform = 'translate(-50%,-50%) scale(' + (1.04 - .04 * sortie(n) + .06 * s).toFixed(4) + ')';
+        /* le texte de l'accueil se pose */
+        if (carte && avecCarte) { var kc = sortie(seg(q, .42, .9)); carte.style.opacity = kc; carte.style.transform = 'translateY(' + (30 * (1 - kc)).toFixed(1) + 'px)'; }
+        textes.forEach(function (x, i) { var k = sortie(seg(q, .48 + i * .07, .9 + i * .03)); x.style.opacity = k; x.style.transform = 'translateY(' + (22 * (1 - k)).toFixed(1) + 'px)'; });
+        haut.forEach(function (x) { if (x) x.style.opacity = q > 0 ? sortie(seg(q, .5, 1)) : 0; });
+      },
+      fin: function () {
+        nm.remove();
+        figs.forEach(function (fg) { fg.__pret = 1; mettreAuPoint(fg); });
+        cadres.forEach(function (c) { c.style.filter = ''; });
+        nets.concat(textes, haut, carte ? [carte] : []).forEach(function (x) { if (x) { x.style.opacity = ''; x.style.transform = ''; } });
+        requestAnimationFrame(function () { nets.concat(textes, carte ? [carte] : []).forEach(function (x) { if (x) x.style.transition = ''; }); });
+        H.classList.remove('chargement');
+        if (lenis) lenis.start();
+        verifierTete();
+      }
+    });
+  })();
 
   if (/[?&]essai/.test(location.search)) window.__rencontre = { aller: aller, S: S, lenis: lenis, mesures: mesures };
 })();

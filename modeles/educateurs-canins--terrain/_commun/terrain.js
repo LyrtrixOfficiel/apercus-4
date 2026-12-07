@@ -4,7 +4,7 @@
    L'idée : « Le programme ». Le site est construit comme un programme d'entraînement sur un terrain : on coche ce qui coince,
    le parcours se dessine plot après plot, les séances s'écrivent, et le tout devient la demande envoyée par SMS ou mail.
    Le réglage « mouvements réduits » n'est JAMAIS lu : tout bouge toujours. ?calme=1 coupe le mouvement, ?sansbonjour saute
-   le volet, ?fixe=1 fige les photos (captures), ?date=AAAA-MM-JJ essaie une autre saison. Rien n'est inventé sur le
+   le chargement, ?gel=0.4 fige une image du chargement (1.5 : la transition à moitié), ?fixe=1 fige les photos (captures), ?date=AAAA-MM-JJ essaie une autre saison. Rien n'est inventé sur le
    professionnel : ce qu'on ignore est un emplacement « Ici, ... ». */
 (function () {
   'use strict';
@@ -358,7 +358,7 @@
     (reseaux ? '<div class="inf"><small>Réseaux</small><div class="actions">' + reseaux + '</div></div>' : '') + '</div></section>';
 
   /* =====================================================================================================
-     LE CADRE : en-tête, menu, passage, bonjour, pied
+     LE CADRE : en-tête, menu, passage, pied
      ===================================================================================================== */
   var nav = PAGES.map(function (p, i) { return '<a href="#' + p.id + '" data-lien="' + p.id + '"><small>' + idx(i) + '</small>' + e(p.court) + '</a>'; }).join('');
   var apercuHaut = '<p class="apercu haut">Aperçu préparé pour ' + e(nom) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p>';
@@ -369,11 +369,6 @@
     '<div class="menu-l">' + PAGES.map(function (p, i) { return '<a href="#' + p.id + '" data-lien="' + p.id + '" style="--i:' + i + '"><small>' + idx(i) + '</small>' + e(p.mot) + '</a>'; }).join('') + '</div>' +
     '<div class="menu-b">' + (tel ? '<a class="bt plein" ' + telLien + '>' + e(telTxt) + '</a>' : '') + KZ + '</div></nav>';
   var passage = '<div class="passage" id="passage" aria-hidden="true"><span class="pa-b b1"></span><span class="pa-b b2"></span><span class="pa-b b3"><span class="pa-mot"><small></small><b></b></span></span></div>';
-  var prenomB = F.prenom ? ' ' + F.prenom : '';
-  var bonjour = '<div class="bonjour" id="bonjour" aria-hidden="true"><span class="bj-ligne"></span>' +
-    '<div class="bj-couloirs">' + [0, 1, 2, 3].map(function (i) { return '<span class="bj-c" style="--i:' + i + '"><span class="bj-c-in" style="background-image:url(' + e(PH.heros0 ? PH.heros0.m : '') + ')"></span></span>'; }).join('') + '</div>' +
-    '<p class="bj-mot"><span class="mo"><i>Bonjour' + e(prenomB) + ',</i></span></p>' +
-    '<p class="bj-nom"><b>' + e(nom) + '</b><span>' + e(metier) + ' ' + e(aVille) + '</span></p></div>';
   var credits = (F.credits || []).map(e).join(', ');
   var pied = '<footer class="pied"><div class="large">' +
     '<div class="pi-haut"><p class="pi-grand">Votre site peut avoir <em>autant de pages</em> que vous voulez.</p>' +
@@ -389,7 +384,7 @@
   /* la typographie française : une espace insécable avant ? ! : ; » et après « (jamais de signe seul en début de ligne) */
   document.body.innerHTML = (apercuHaut + tete + menu + '<main id="haut">' +
     PAGES.map(function (p, i) { return '<div class="page" id="p-' + p.id + '" data-page="' + p.id + '"' + (i ? ' hidden' : '') + '>' + contenus[p.id] + '</div>'; }).join('') +
-    '</main>' + pied + passage + bonjour).replace(/ ([?!:;»])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;');
+    '</main>' + pied + passage).replace(/ ([?!:;»])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;');
   document.title = F.titre || nom;
 
   /* =====================================================================================================
@@ -630,20 +625,93 @@
     b.addEventListener('click', function () { var o = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', o ? 'false' : 'true'); b.closest('.q').classList.toggle('ouvert', !o); });
   });
 
-  /* ---------------- le volet Bonjour ---------------- */
-  var eBj = $('#bonjour');
-  function finBonjour() { H.classList.remove('bonjour-actif'); H.classList.add('bonjour-fini'); setTimeout(function () { eBj.remove(); }, 900); }
-  if (H.classList.contains('bonjour-actif')) {
-    eBj.classList.add('joue');
-    var tFin = setTimeout(finBonjour, 2600);
-    eBj.addEventListener('click', function () { clearTimeout(tFin); finBonjour(); });
-    document.addEventListener('keydown', function k() { clearTimeout(tFin); finBonjour(); document.removeEventListener('keydown', k); });
-  } else eBj.remove();
+  /* ---------------- l'ouverture : la barre de coupe court sur le terrain ----------------
+     Dans le cadre de la photo d'accueil, à sa place exacte : la barre de couleur (celle qui balaie les photos de l'accueil)
+     court de gauche à droite le long d'une règle graduée de 0 à 50 m, et découvre la photo derrière elle ; la distance
+     s'affiche en chiffres à chasse fixe. C'est le chargement : il attend vraiment les polices et la première photo.
+     Arrivée à 50 m, la barre sort du cadre, la règle s'efface et le texte de l'accueil entre comme d'habitude.
+     p (0 à 1) : le chargement ; q (0 à 1) : la transition. ?gel=0.4 fige une image (1.5 : la transition à moitié). */
+  function borneO(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function seg(x, a, b) { return borneO((x - a) / (b - a)); }
+  function sortie(x) { return 1 - Math.pow(1 - x, 3); }
+  function doux(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function ouvrir(o) {
+    var gel = /[?&]gel=([\d.]+)/.exec(Q), t0 = performance.now(), avant = t0, pret = false, p = 0, q = 0, t1 = 0;
+    var tout = Promise.all(o.attendre.map(function (x) { return Promise.resolve(x).catch(function () {}); }));
+    tout.then(function () { pret = true; });
+    setTimeout(function () { pret = true; }, 2300);
+    if (gel) { var g = Math.min(2, +gel[1]); tout.then(function () { requestAnimationFrame(function () { o.rendu(Math.min(g, 1), Math.max(0, g - 1)); }); }); return; }
+    (function image(t) {
+      var dt = Math.min(64, t - avant); avant = t;
+      if (!t1) { p = Math.min(pret ? 1 : 0.88, p + dt / (pret && t - t0 > o.duree ? 240 : o.duree)); if (p >= 1 && t - t0 >= 850) t1 = t; }
+      else q = Math.min(1, (t - t1) / o.tr);
+      o.rendu(p, q);
+      if (q < 1) requestAnimationFrame(image); else o.fin();
+    })(t0);
+  }
+  function ouverture() {
+    var hh = $('#p-accueil .heros'), ph = hh && $('.h-photo', hh), tx = hh && $('.h-texte', hh);
+    if (!H.classList.contains('chargement') || !ph || pageActive !== 'accueil') { H.classList.remove('chargement'); return; }
+    if (lenis) lenis.stop();
+    var ld = document.createElement('div');
+    ld.className = 'ld'; ld.setAttribute('aria-hidden', 'true');
+    var gr = '';
+    for (var k = 0; k <= 50; k++) gr += '<i style="left:' + (k * 2) + '%"' + (k % 10 ? '' : ' class="dix"') + '>' + (k % 10 ? '' : '<b>' + k + '</b>') + '</i>';
+    ld.innerHTML = '<span class="ld-cache"></span><span class="ld-regle">' + gr + '</span><span class="ld-barre"></span>';
+    ph.appendChild(ld);
+    var m = document.createElement('p'); m.className = 'ld-m'; m.setAttribute('aria-hidden', 'true'); m.innerHTML = '<b>00</b><small>m</small>';
+    document.body.appendChild(m);
+    var cache = $('.ld-cache', ld), regle = $('.ld-regle', ld), barre = $('.ld-barre', ld), mb = $('b', m), hNom = $('.h-nom', hh);
+    var nomIn = $('.h-nom-in', hh), lents = $$('.kick, .h-metier, .h-sous, .actions', hh), stats = $$('.h-stats li', hh), compte = $('.cut-compte', hh), haut = $$('.h-marque', hh).concat($$('.apercu.haut, .tete'));
+    [nomIn].concat(lents, stats).forEach(function (x) { x.style.transition = 'none'; });
+    function cadre() {
+      /* la partie visible du cadre photo (sur ordinateur, le texte en recouvre parfois le début) */
+      var rp = ph.getBoundingClientRect(), rt = tx.getBoundingClientRect(), l0 = 0;
+      if (rt.right > rp.left + 4 && rt.left <= rp.left + 4 && rt.bottom > rp.top + 4 && rt.top < rp.bottom - 4) l0 = Math.min(rp.width * .7, rt.right + 10 - rp.left);
+      return { l0: l0, w: rp.width, h: rp.height };
+    }
+    ouvrir({
+      duree: 1150, tr: 1050,
+      attendre: [document.fonts ? document.fonts.ready : 0].concat($$('.cut.on img', hh).map(function (i) { return i.decode ? i.decode() : 0; })),
+      rendu: function (p, q) {
+        var c = cadre(), bw = parseFloat(getComputedStyle(barre).width) || 24;
+        /* la barre court de 0 à 50 m, puis sort du cadre */
+        var x = c.l0 + (c.w - c.l0) * doux(p) + (bw + 30) * sortie(seg(q, 0, .42));
+        cache.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+        barre.style.transform = 'translate3d(' + (x - bw).toFixed(1) + 'px,0,0)';
+        regle.style.left = c.l0 + 'px'; regle.style.clipPath = 'inset(0 0 0 ' + Math.max(0, x - c.l0).toFixed(1) + 'px)';
+        regle.style.opacity = 1 - seg(q, 0, .3);
+        var d = Math.round(doux(p) * 50); mb.textContent = (d < 10 ? '0' : '') + d;
+        /* la distance occupe la place du nom, puis lui cède la place */
+        var rn = hNom.getBoundingClientRect(), fn = Math.max(parseFloat(getComputedStyle(hNom).fontSize) * 1.2, Math.min(innerWidth * .24, innerHeight * .2));
+        m.style.left = rn.left.toFixed(1) + 'px'; m.style.top = Math.max(0, Math.min(rn.top, innerHeight - fn * 1.05)).toFixed(1) + 'px'; m.style.fontSize = fn.toFixed(1) + 'px';
+        var km = sortie(seg(q, 0, .3));
+        m.style.clipPath = 'inset(' + (km * 100).toFixed(1) + '% -5% -10% -5%)';
+        m.style.transform = 'translateY(' + (-30 * km).toFixed(1) + '%)';
+        if (compte) compte.style.opacity = seg(q, .35, .8);
+        /* le texte de l'accueil entre, comme d'habitude */
+        var kN = sortie(seg(q, .16, .62));
+        nomIn.style.clipPath = 'inset(' + (-10 * kN).toFixed(1) + '% -5% ' + (-10 + 110 * (1 - kN)).toFixed(1) + '% -5%)';
+        nomIn.style.transform = 'translateY(' + (30 * (1 - kN)).toFixed(1) + '%)';
+        lents.forEach(function (el, i) { var k = sortie(seg(q, (i ? .3 + i * .08 : .1), (i ? .72 + i * .07 : .5))); el.style.opacity = k; el.style.transform = 'translateY(' + (24 * (1 - k)).toFixed(1) + 'px)'; });
+        stats.forEach(function (el, i) { var k = sortie(seg(q, .5 + i * .07, .9 + i * .03)); el.style.opacity = k; el.style.transform = 'translateY(' + (24 * (1 - k)).toFixed(1) + 'px)'; });
+        haut.forEach(function (el) { el.style.opacity = q > 0 ? sortie(seg(q, .45, 1)) : 0; });
+      },
+      fin: function () {
+        ld.remove(); m.remove();
+        [nomIn].concat(lents, stats, haut, compte ? [compte] : []).forEach(function (x) { x.style.opacity = ''; x.style.transform = ''; x.style.clipPath = ''; });
+        requestAnimationFrame(function () { [nomIn].concat(lents, stats).forEach(function (x) { x.style.transition = ''; }); });
+        H.classList.remove('chargement');
+        if (lenis) lenis.start();
+      }
+    });
+  }
 
   /* ---------------- départ ---------------- */
   var dep = (location.hash || '').slice(1);
   if (contenus[dep] && dep !== 'accueil') { pageActive = ''; montrer(dep); } else { pageActive = ''; montrer('accueil'); }
   cutsDemarrer();
+  ouverture();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusterNom);
   var tRes; window.addEventListener('resize', function () { clearTimeout(tRes); tRes = setTimeout(ajusterNom, 150); });
 })();

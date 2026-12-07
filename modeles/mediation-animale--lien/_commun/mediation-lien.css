@@ -34,7 +34,7 @@ body { margin: 0; background: var(--fond); color: var(--encre); font-family: var
 img { max-width: 100%; }
 a { color: inherit; }
 h1, h2, h3, .titre { font-family: var(--titre); font-weight: var(--tw); font-variation-settings: var(--tvar); letter-spacing: var(--tls); line-height: 1.02; margin: 0; text-wrap: balance; }
-h1 em, h2 em, h3 em, .pied-grand em, .bande-mot em, .bj-1 em { font-style: var(--em); color: var(--fil-f); }
+h1 em, h2 em, h3 em, .pied-grand em, .bande-mot em { font-style: var(--em); color: var(--fil-f); }
 .m { white-space: nowrap; display: inline-block; }
 p { margin: 0; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -327,23 +327,14 @@ legend { font-weight: 800; margin-bottom: 10px; padding: 0; }
 .credits { flex: 1 1 100%; }
 .apercu-bas { font-weight: 800; color: var(--encre); }
 
-/* ---------------- volet Bonjour ---------------- */
-#bonjour { display: none; }
-.bonjour-actif #bonjour, .bonjour-fini #bonjour { display: grid; position: fixed; inset: 0; z-index: 100; background: var(--fond); place-items: center; overflow: hidden; transition: transform 1s cubic-bezier(.7, 0, .2, 1), border-radius 1s; cursor: pointer; }
-.bonjour-actif { overflow: hidden; }
-.bonjour-fini #bonjour { transform: translateY(-104%); border-radius: 0 0 50% 50% / 0 0 14% 14%; }
-.bj-fil { position: absolute; inset: 0; width: 100%; height: 100%; }
-.bj-fil path { fill: none; stroke: var(--fil); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
-#bonjour.joue .bj-fil path { animation: bj-trace 2s cubic-bezier(.45, .1, .25, 1) forwards; }
-@keyframes bj-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-.bj-txt { position: relative; text-align: center; padding: 0 20px; }
-.bj-1 { font-family: var(--titre); font-weight: var(--tw); font-variation-settings: var(--tvar); font-size: clamp(3rem, 8vw, 7.4rem); line-height: 1; }
-.bj-2 { font-family: var(--titre); font-weight: var(--tw); font-variation-settings: var(--tvar); font-size: clamp(1.7rem, 3.6vw, 3.4rem); color: var(--fil-f); margin-top: 14px; }
-.bj-3 { margin-top: 10px; color: var(--encre2); font-weight: 700; }
-.bj-1, .bj-2, .bj-3 { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .9s cubic-bezier(.2, .8, .2, 1); }
-.joue .bj-1 { opacity: 1; transform: none; transition-delay: .35s; }
-.joue .bj-2 { opacity: 1; transform: none; transition-delay: .95s; }
-.joue .bj-3 { opacity: 1; transform: none; transition-delay: 1.25s; }
+/* ---------------- l'ouverture : le fil dessine le cadre de la photo d'accueil ---------------- */
+html.chargement { overflow: hidden; }
+.ouv-fil { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; overflow: visible; }
+.of-l { fill: none; stroke: var(--fil); stroke-width: 3; stroke-linecap: round; }
+.of-p { fill: var(--fil); stroke: var(--fond); stroke-width: 3; }
+.ph.ombre.ouv-tient::before { animation: none; opacity: var(--og, 0); transform: translate(calc(var(--ogd, 22px) * var(--og, 0)), calc(var(--ogd, 22px) * var(--og, 0))); }
+.ph.ombre.deja::before { animation: none; }
+@media (max-width: 760px) { .ph.ombre { --ogd: 12px; } }
 
 /* ---------------- ruban des changements de page ---------------- */
 .ruban { position: fixed; inset: 0; z-index: 80; pointer-events: none; visibility: hidden; }

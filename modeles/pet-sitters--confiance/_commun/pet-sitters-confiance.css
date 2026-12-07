@@ -492,7 +492,7 @@ html[data-polices="archivo"] .bloc-f h3 { font-weight: 700; }
 .pied .bas-p p { margin: 0; color: #e9e4da; }
 .pied .bas-p .kz { color: #e9e4da; }
 
-/* La porte cochère : ouverture (Bonjour) et changements de page */
+/* La porte cochère : les changements de page */
 .portes { position: fixed; inset: 0; z-index: 200; perspective: 2600px; perspective-origin: 50% 45%; pointer-events: none; visibility: hidden; }
 .portes.montree { visibility: visible; pointer-events: auto; }
 .battant { position: absolute; top: 0; bottom: 0; width: 50.2%; background: var(--porte); backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .5s var(--porte-ease); will-change: transform; overflow: hidden; }
@@ -508,22 +508,15 @@ html[data-polices="archivo"] .bloc-f h3 { font-weight: 700; }
 .portes.ouverte .ombre { opacity: 1; }
 .portes .sur-porte { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--sur-acc); padding: 0 var(--g); pointer-events: none; transition: opacity .35s; }
 .portes.ouverte .sur-porte { opacity: 0; }
-.portes .bonjour { font-family: var(--ft); font-weight: var(--ft-poids); font-stretch: var(--ft-larg); letter-spacing: var(--ft-esp); font-size: clamp(2.6rem, min(7vw, 13vh), 7.6rem); line-height: 1; margin: 0 0 clamp(14px, 3vh, 30px); font-style: var(--ft-it); }
 .plaque { position: relative; display: inline-flex; flex-direction: column; align-items: center; padding: clamp(14px, 2.4vh, 22px) clamp(26px, 3vw, 46px); border-radius: 10px; background: linear-gradient(160deg, var(--laiton-c), var(--laiton) 45%, var(--laiton-f)); color: #2a1f0b; box-shadow: 0 16px 30px -14px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .45); max-width: min(92vw, 900px); }
 .plaque b { font-family: var(--ft); font-weight: var(--ft-poids); font-stretch: var(--ft-larg); letter-spacing: var(--ft-esp); font-size: clamp(1.6rem, min(3.6vw, 7vh), 3.4rem); line-height: 1.05; text-shadow: 0 1px 0 rgba(255, 255, 255, .35); }
 .plaque small { font-size: clamp(12px, 1.2vw, 15px); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-top: 6px; opacity: .8; }
-.serrure { position: relative; margin-top: clamp(20px, 4.5vh, 46px); width: 74px; height: 120px; border-radius: 37px; background: linear-gradient(160deg, var(--laiton-c), var(--laiton) 50%, var(--laiton-f)); box-shadow: 0 14px 26px -12px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .45); display: grid; place-items: center; }
-.serrure::before { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 30px; margin: -15px 0 0 -7px; border-radius: 7px 7px 3px 3px; background: #1b140a; }
-.serrure .tete-cle { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; opacity: 0; transform: scale(1.9) translate(40px, -30px); transition: transform .6s var(--dur), opacity .3s; }
-.serrure .tete-cle svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .45)); }
-.portes.cle-entre .tete-cle { opacity: 1; transform: none; }
-.portes.cle-tourne .tete-cle { transform: rotate(90deg); transition: transform .65s cubic-bezier(.5, -0.2, .25, 1.35); }
-.portes.deverrou .battant.g { transform: rotateY(5deg); transition-duration: .25s; }
-.portes.deverrou .battant.d { transform: rotateY(-5deg); transition-duration: .25s; }
-.portes .passer { position: absolute; right: 18px; bottom: 18px; border: 0; background: rgba(255, 253, 249, .14); color: var(--sur-acc); border-radius: 999px; height: 38px; padding: 0 16px; font-size: 13px; font-weight: 600; pointer-events: auto; }
-.portes.transit .passer, .portes.transit .bonjour, .portes.transit .serrure { display: none; }
 .portes.transit .plaque b { font-size: clamp(1.8rem, min(4vw, 8vh), 3.8rem); }
-.bonjour-actif body { overflow: hidden; }
+html.chargement { overflow: hidden; }
+/* l'ouverture : la note du carnet, en grand, puis à sa place sur la photo */
+.mini-carnet.ouv-carte { position: fixed !important; z-index: 150; margin: 0 !important; right: auto !important; bottom: auto !important; max-width: none !important; transform-origin: 50% 50%; pointer-events: none; display: grid !important; }
+.ouv-carte .ok { transform: scale(0); }
+.ouv-carte .h { font-variant-numeric: tabular-nums; }
 
 /* Hors écran : on met en pause */
 .hors * { animation-play-state: paused !important; }

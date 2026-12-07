@@ -137,26 +137,10 @@ html.calme .apparait, html.calme .mots-un .m { opacity: 1; transform: none; tran
 .rideau .etiq { opacity: 0; transition: opacity .7s ease .05s; }
 .rideau.titre .t1, .rideau.titre .etiq { opacity: 1; transform: none; }
 
-/* ---------- volet Bonjour ---------- */
-.bonjour { position: fixed; inset: 0; z-index: 90; display: none; background: var(--profond); }
-html.bonjour-actif .bonjour { display: block; }
-.bonjour .photo { position: absolute; inset: 0; }
-.bonjour .photo::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to top, rgba(10, 8, 6, .62), rgba(10, 8, 6, .22) 60%, rgba(10, 8, 6, .3)); transition: opacity 1.2s ease; }
-.bonjour .photo .net { transition: opacity 1.4s ease, transform 2.8s cubic-bezier(.2, .7, .2, 1); }
-.bonjour .dans { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; padding: 0 clamp(22px, 6vw, 110px) clamp(40px, 12vh, 130px); color: #fff; text-shadow: 0 2px 30px rgba(0, 0, 0, .35); }
-.bonjour .salut { font-family: var(--titre); font-style: italic; font-weight: var(--pti); font-size: calc(clamp(3rem, 8vw, 9rem) * var(--corr)); line-height: 1; margin: 0; }
-/* l'accent grave de Cormorant italique se colle au l (« Solène ») : le Bonjour reste droit avec cette police */
-html[data-polices="cormorant"] .bonjour .salut { font-style: normal; font-weight: 400; letter-spacing: -.01em; }
-.bonjour .qui { font-family: var(--titre); font-weight: var(--pt); font-size: calc(clamp(1.5rem, 2.6vw, 2.8rem) * var(--corr)); margin: .35em 0 0; }
-.bonjour .quoi { font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; margin: 1.2em 0 0; opacity: .9; }
-.bonjour .salut, .bonjour .qui, .bonjour .quoi { opacity: 0; transform: translateY(20px); transition: opacity 1s ease, transform 1.3s cubic-bezier(.2, .7, .2, 1); }
-.bonjour.t1 .salut, .bonjour.t2 .qui, .bonjour.t2 .quoi { opacity: 1; transform: none; }
-.bonjour.t2 .qui { transition-delay: .1s; }
-.bonjour.t2 .quoi { transition-delay: .35s; }
-.bonjour.fin .dans { opacity: 0; transform: translateY(-14px); transition: opacity .7s ease, transform .9s ease; }
-.bonjour.fin .photo::after { opacity: 0; }
-.bonjour.parti { opacity: 0; transition: opacity .9s ease; pointer-events: none; }
-.bonjour .passer { position: absolute; z-index: 4; right: 18px; top: 16px; background: rgba(0, 0, 0, .25); color: #fff; border: 1px solid rgba(255, 255, 255, .5); border-radius: 99px; padding: .4em 1em; font-size: .8rem; cursor: pointer; }
+/* ---------- l'ouverture : la mise au point passe du nom à la photo ---------- */
+html.chargement { overflow: hidden; }
+.ouv-nom { position: fixed; z-index: 95; left: 50%; top: 50%; margin: 0; width: min(92vw, 1400px); text-align: center; pointer-events: none; color: #fff; text-shadow: 0 2px 40px rgba(0, 0, 0, .35);
+  font-family: var(--titre); font-weight: var(--pt); font-size: calc(clamp(2.6rem, 7.4vw, 8.4rem) * var(--corr)); line-height: 1.02; letter-spacing: -.012em; text-wrap: balance; opacity: 0; transform: translate(-50%, -50%); }
 
 /* ---------- blocs pleins Ã©cran ---------- */
 .plein { position: relative; min-height: 100vh; min-height: 100svh; display: flex; overflow: hidden; color: #fff; }
@@ -461,6 +445,5 @@ html.calme .plans { height: auto; }
   .pied .cols { grid-template-columns: 1fr; }
   .pied .dans { padding-top: 26vh; }
   .agrand { grid-template-rows: 46svh auto; }
-  .bonjour .dans { padding-bottom: 70px; }
   .planche .grille { grid-template-columns: 1fr 1fr; }
 }

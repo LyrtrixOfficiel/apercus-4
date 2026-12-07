@@ -6,7 +6,7 @@
    Le fil : les six soucis que les maîtres viennent régler, chacun en plein écran avec ce que l'éducateur fait concrètement ;
    l'âge du chien et son souci donnent la formule, le déroulé et les questions ; la demande part par SMS ou par mail.
    Le réglage « mouvements réduits » n'est JAMAIS lu : tout bouge toujours. ?calme=1 coupe le mouvement, ?sansbonjour saute
-   le volet, ?fixe=1 fige les photos (captures), ?date=AAAA-MM-JJ essaie une autre saison. Rien n'est inventé sur le
+   le chargement, ?gel=0.4 fige une image du chargement (1.5 : la transition à moitié), ?fixe=1 fige les photos (captures), ?date=AAAA-MM-JJ essaie une autre saison. Rien n'est inventé sur le
    professionnel : ce qu'on ignore est un emplacement « Ici, ... ». */
 (function () {
   'use strict';
@@ -383,7 +383,7 @@
     (reseaux ? '<div class="inf"><small>Réseaux</small><div class="actions">' + reseaux + '</div></div>' : '') + '</div></section>';
 
   /* =====================================================================================================
-     LE CADRE : en-tête, menu, passage, bonjour, pied
+     LE CADRE : en-tête, menu, passage, pied
      ===================================================================================================== */
   var nav = PAGES.map(function (p) { return '<a href="#' + p.id + '" data-lien="' + p.id + '">' + e(p.court) + '</a>'; }).join('');
   var apercuHaut = '<p class="apercu haut">Aperçu préparé pour ' + e(nom) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.<span class="ap-kz">' + KZ + '</span></p>';
@@ -396,11 +396,6 @@
     '<div class="menu-l">' + PAGES.map(function (p, i) { return '<a href="#' + p.id + '" data-lien="' + p.id + '" style="--i:' + i + '">' + e(p.mot) + '</a>'; }).join('') + '</div>' +
     '<div class="menu-b">' + (tel ? '<a class="bt vif" ' + telLien + '>' + e(tel) + '</a>' : '') + KZ + '</div></nav>';
   var passage = '<div class="passage" id="passage" aria-hidden="true"><div class="pa-cadre"><img alt="" class="pa-img"><span class="pa-voile"></span><p class="pa-mot"></p></div></div>';
-  var prenomB = F.prenom ? ' ' + F.prenom : '';
-  var bonjour = '<div class="bonjour" id="bonjour" aria-hidden="true"><div class="bj-cadre">' +
-    [PH.h1, PH.h2, PH.h0].map(function (o, i) { return '<span class="bj-p p' + i + '" style="background-image:url(' + e(o ? o.m : '') + ')"></span>'; }).join('') + '<span class="bj-voile"></span></div>' +
-    '<p class="bj-mot">' + ('Bonjour' + prenomB + ',').split(' ').map(function (m, i) { return '<span style="--i:' + i + '">' + e(m) + '</span>'; }).join(' ') + '</p>' +
-    '<p class="bj-nom"><b>' + e(nom) + '</b><span>' + e(metier) + ' ' + e(aVille) + '</span></p></div>';
   var credits = (F.credits || []).map(e).join(', ');
   var pied = '<footer class="pied"><div class="large">' +
     '<div class="pi-haut"><p class="pi-grand">' + e(nom) + '</p><p class="pi-sous">' + e(metier) + ' ' + e(aVille) + (tel ? ', <a ' + telLien + '>' + e(tel) + '</a>' : '') + '</p></div>' +
@@ -415,7 +410,7 @@
   /* la typographie française : une espace insécable avant ? ! : ; » et après « */
   document.body.innerHTML = (apercuHaut + tete + menu + '<main id="haut">' +
     PAGES.map(function (p, i) { return '<div class="page" id="p-' + p.id + '" data-page="' + p.id + '"' + (i ? ' hidden' : '') + '>' + contenus[p.id] + '</div>'; }).join('') +
-    '</main>' + pied + passage + bonjour).replace(/ ([?!:;»])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;');
+    '</main>' + pied + passage).replace(/ ([?!:;»])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;');
   document.title = F.titre || nom;
 
   /* =====================================================================================================
@@ -674,22 +669,122 @@
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, ok); else ok();
   });
 
-  /* ---------------- le volet Bonjour ---------------- */
-  function bonjourJouer() {
-    var b = $('#bonjour'), hh = $('.heros');
+  /* ---------------- l'ouverture : le nom de l'activité, en grand, est une fenêtre sur la photo d'accueil ----------------
+     Sur le fond clair, les lettres du nom se remplissent de la photo de bas en haut (c'est le chargement : il attend
+     vraiment les polices et la photo). Puis on plonge dans la lettre la plus épaisse : elle grandit jusqu'à couvrir tout
+     l'écran, et l'on est dans la photo, qui est celle de l'accueil ; le nom se pose à sa place, net. Rien ne saute.
+     p (0 à 1) : le chargement ; q (0 à 1) : la transition. ?gel=0.4 fige une image (1.5 : la transition à moitié). */
+  function borneO(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function seg(x, a, b) { return borneO((x - a) / (b - a)); }
+  function sortie(x) { return 1 - Math.pow(1 - x, 3); }
+  function entree(x) { return x * x * x; }
+  function ouvrir(o) {
+    var gel = /[?&]gel=([\d.]+)/.exec(Q), t0 = performance.now(), avant = t0, pret = false, p = 0, q = 0, t1 = 0;
+    var tout = Promise.all(o.attendre.map(function (x) { return Promise.resolve(x).catch(function () {}); }));
+    tout.then(function () { pret = true; });
+    setTimeout(function () { pret = true; }, 2300);
+    if (gel) { var g = Math.min(2, +gel[1]); tout.then(function () { o.prepare(); requestAnimationFrame(function () { o.rendu(Math.min(g, 1), Math.max(0, g - 1)); }); }); return; }
+    (function image(t) {
+      var dt = Math.min(64, t - avant); avant = t;
+      if (!t1) { p = Math.min(pret ? 1 : 0.88, p + dt / (pret && t - t0 > o.duree ? 240 : o.duree)); if (p >= 1 && t - t0 >= 850) t1 = t; }
+      else q = Math.min(1, (t - t1) / o.tr);
+      o.rendu(p, q);
+      if (q < 1) requestAnimationFrame(image); else o.fin();
+    })(t0);
+  }
+  function ouverture() {
+    var hh = $('.heros');
     function pret() { if (hh) hh.classList.add('pret'); }
-    if (!H.classList.contains('bonjour-actif')) { b.remove(); requestAnimationFrame(pret); return; }
+    if (!H.classList.contains('chargement') || !hh) { H.classList.remove('chargement'); requestAnimationFrame(pret); return; }
     if (lenis) lenis.stop();
-    var fini = false;
-    function finir() {
-      if (fini) return; fini = true;
-      b.classList.add('sort'); pret();
-      setTimeout(function () { b.remove(); H.classList.remove('bonjour-actif'); if (lenis) lenis.start(); }, 760);
+    var hn = $('.h-nom', hh), mots = $$('.hm', hn), autres = $$('.h-metier, .h-phrase, .h-actions, .h-leg', hh), haut = $$('.apercu.haut, .tete');
+    var ov = document.createElement('div'), nm = document.createElement('p'), vo = document.createElement('div');
+    ov.className = 'ouv'; ov.setAttribute('aria-hidden', 'true'); nm.className = 'ouv-nom'; nm.textContent = nom;
+    vo.className = 'ouv-voile'; vo.setAttribute('aria-hidden', 'true');
+    ov.appendChild(nm); document.body.appendChild(vo); document.body.appendChild(ov);
+    var plonge = null, W0 = 0, H0 = 0, fond = (getComputedStyle(ov).backgroundColor.match(/\d+/g) || [244, 242, 236]).slice(0, 3).map(Number);
+    /* le nom au centre, aussi grand que possible ; puis le point le plus épais d'une lettre, où l'on plongera */
+    function poser() {
+      var W = innerWidth, Hh = innerHeight; W0 = W; H0 = Hh;
+      nm.style.transform = ''; nm.style.width = 'auto'; nm.style.whiteSpace = 'nowrap'; nm.style.fontSize = '100px';
+      var large = nm.offsetWidth || 1, fs = 100 * W * 0.9 / large;
+      if (fs >= Math.min(W, Hh) * 0.15) { fs = Math.min(fs, Hh * 0.3); }
+      else {
+        var r = document.createRange(), t = nm.firstChild, mx = 1, i0 = 0;
+        nom.split(' ').forEach(function (m) { r.setStart(t, i0); r.setEnd(t, i0 + m.length); mx = Math.max(mx, r.getBoundingClientRect().width); i0 += m.length + 1; });
+        fs = Math.min(100 * W * 0.92 / mx, Hh * 0.2);
+        nm.style.whiteSpace = 'normal'; nm.style.width = Math.round(W * 0.9) + 'px';
+      }
+      nm.style.fontSize = fs.toFixed(1) + 'px';
+      nm.style.left = Math.round((W - nm.offsetWidth) / 2) + 'px'; nm.style.top = Math.round((Hh - nm.offsetHeight) / 2) + 'px';
+      plonge = chercher(fs);
     }
-    requestAnimationFrame(function () { b.classList.add('joue'); });
-    setTimeout(finir, 2850);
-    b.addEventListener('click', finir);
-    document.addEventListener('keydown', finir, { once: true });
+    function chercher(fs) {
+      try {
+        var cs = getComputedStyle(nm), t = nm.firstChild, best = null, i0 = 0, rg = document.createRange();
+        nom.split(' ').slice(0, 3).forEach(function (m) {
+          rg.setStart(t, i0); rg.setEnd(t, i0 + m.length); i0 += m.length + 1;
+          var rr = rg.getClientRects()[0]; if (!rr || rr.width < 2) return;
+          var mot = cs.textTransform === 'uppercase' ? m.toUpperCase() : m;
+          var c = document.createElement('canvas'), k = Math.min(1, 140 / fs), x = c.getContext('2d', { willReadFrequently: true });
+          var police = cs.fontWeight + ' ' + (fs * k).toFixed(1) + 'px ' + cs.fontFamily;
+          x.font = police; if ('fontStretch' in x) x.fontStretch = parseFloat(cs.fontStretch) >= 120 ? 'expanded' : parseFloat(cs.fontStretch) >= 110 ? 'semi-expanded' : 'normal';
+          var me = x.measureText(mot), asc = me.fontBoundingBoxAscent || fs * k * 0.9, des = me.fontBoundingBoxDescent || fs * k * 0.25;
+          c.width = Math.ceil(me.width) + 4; c.height = Math.ceil(asc + des) + 4;
+          x.font = police; if ('fontStretch' in x) x.fontStretch = parseFloat(cs.fontStretch) >= 120 ? 'expanded' : parseFloat(cs.fontStretch) >= 110 ? 'semi-expanded' : 'normal';
+          x.fillStyle = '#000'; x.textBaseline = 'alphabetic'; x.fillText(mot, 2, 2 + asc);
+          var d = x.getImageData(0, 0, c.width, c.height).data, L = c.width, Hc = c.height, plein = function (a, b) { return a >= 0 && b >= 0 && a < L && b < Hc && d[(b * L + a) * 4 + 3] > 128; };
+          var sx = rr.width / Math.max(1, me.width), sy = rr.height / Math.max(1, asc + des);
+          for (var b = 2; b < Hc; b += 2) for (var a = 2; a < L; a += 2) {
+            if (!plein(a, b)) continue;
+            var g = 0, dr = 0, u = 0, v = 0;
+            while (plein(a - g - 1, b)) g++; while (plein(a + dr + 1, b)) dr++; while (plein(a, b - u - 1)) u++; while (plein(a, b + v + 1)) v++;
+            var rad = Math.min(Math.min(g, dr) * sx, Math.min(u, v) * sy);
+            if (!best || rad > best.r) best = { r: rad, x: rr.left + (a - 2) * sx, y: rr.top + (b - 2) * sy };
+          }
+        });
+        return best && best.r > 2 ? best : null;
+      } catch (er) { return null; }
+    }
+    poser();
+    mots.forEach(function (m) { m.style.transition = 'none'; });
+    autres.forEach(function (x) { x.style.transition = 'none'; });
+    ouvrir({
+      duree: 1050, tr: 1150,
+      attendre: [document.fonts ? document.fonts.ready : 0].concat($$('.h-plan.on img', hh).map(function (i) { return i.decode ? i.decode() : 0; })),
+      prepare: poser,
+      rendu: function (p, q) {
+        if (innerWidth !== W0 || innerHeight !== H0) poser();
+        /* les lettres se remplissent de la photo, de bas en haut */
+        var f = (p * 100).toFixed(1);
+        nm.style.backgroundImage = 'linear-gradient(to top, #000 ' + f + '%, rgba(0,0,0,.1) ' + f + '%)';
+        /* la plongée dans la lettre */
+        var z = entree(seg(q, 0, .5));
+        if (plonge) {
+          var ox = plonge.x - parseFloat(nm.style.left), oy = plonge.y - parseFloat(nm.style.top);
+          var loin = Math.max(Math.hypot(plonge.x, plonge.y), Math.hypot(innerWidth - plonge.x, plonge.y), Math.hypot(plonge.x, innerHeight - plonge.y), Math.hypot(innerWidth - plonge.x, innerHeight - plonge.y));
+          var S = Math.exp(Math.log(loin * 1.15 / plonge.r) * z);
+          nm.style.transformOrigin = ox.toFixed(1) + 'px ' + oy.toFixed(1) + 'px';
+          nm.style.transform = 'scale(' + S.toFixed(3) + ')';
+        } else nm.style.transform = 'scale(' + (1 + z * .25).toFixed(3) + ')';
+        /* le fond clair s'éteint (sécurité : à la fin de la plongée, toute la photo est là) */
+        var n = 1 - seg(q, plonge ? .47 : 0, .5);
+        vo.style.opacity = 1 - seg(q, .12, .5);
+        ov.style.backgroundColor = n >= 1 ? '' : 'rgb(' + fond.map(function (c) { return Math.round(c * n); }) + ')';
+        ov.style.display = vo.style.display = q >= .5 ? 'none' : '';
+        /* le vrai nom de l'accueil se pose, net, puis le reste */
+        mots.forEach(function (m, i) { var k = sortie(seg(q, .44 + i * .05, .86 + i * .03)); m.style.opacity = k; m.style.filter = k < 1 ? 'blur(' + ((1 - k) * 14).toFixed(1) + 'px)' : 'none'; m.style.transform = 'scale(' + (1.1 - .1 * k).toFixed(4) + ')'; });
+        autres.forEach(function (x, i) { var k = sortie(seg(q, .58 + i * .06, .94 + i * .02)); x.style.opacity = k; x.style.transform = 'translateY(' + ((1 - k) * 20).toFixed(1) + 'px)'; });
+        haut.forEach(function (x) { x.style.opacity = q > 0 ? sortie(seg(q, .55, 1)) : 0; });
+      },
+      fin: function () {
+        ov.remove(); vo.remove(); pret();
+        mots.concat(autres, haut).forEach(function (x) { x.style.opacity = ''; x.style.transform = ''; x.style.filter = ''; });
+        requestAnimationFrame(function () { mots.concat(autres).forEach(function (x) { x.style.transition = ''; }); });
+        H.classList.remove('chargement');
+        if (lenis) lenis.start();
+      }
+    });
   }
 
   /* ---------------- départ ---------------- */
@@ -697,7 +792,7 @@
   if (contenus[dep] && dep !== 'accueil') montrer(dep); else { observer($('#p-accueil')); }
   montage(); reglerJeu(); plansJeu(); majChoix();
   $$('.ch-scene, .regler, .saison, .fin').forEach(function (x) { if (vigie) vigie.observe(x); });
-  bonjourJouer();
+  ouverture();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ajusterNom(); mesurer(); });
   window.addEventListener('load', function () { ajusterNom(); mesurer(); });
   setTimeout(mesurer, 300);

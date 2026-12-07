@@ -313,8 +313,8 @@
 
   /* ----- La porte cochère ----- */
   var battant = function (c) { return '<div class="battant ' + c + '"><div class="pans"><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="ombre"></span></div>'; };
-  h.push('<div class="portes" aria-hidden="true">' + battant('g') + battant('d') + '<div class="sur-porte"><p class="bonjour">' + (prenom ? 'Bonjour ' + e(prenom) + ',' : 'Bonjour,') + '</p><div class="plaque"><b class="plaque-nom">' + e(F.nom) + '</b><small class="plaque-sous">' + e(F.metier) + ', ' + e(F.ville) + '</small></div>' +
-    '<div class="serrure"><span class="tete-cle"><svg viewBox="0 0 60 60"><rect x="21" y="2" width="18" height="56" rx="9" fill="url(#laitonG)"/><rect x="27" y="9" width="6" height="13" rx="3" fill="#2a1f0b" opacity=".75"/></svg></span></div></div><button class="passer" type="button">Entrer</button></div>');
+  h.push('<div class="portes" aria-hidden="true">' + battant('g') + battant('d') + '<div class="sur-porte"><div class="plaque"><b class="plaque-nom">' + e(F.nom) + '</b><small class="plaque-sous">' + e(F.metier) + ', ' + e(F.ville) + '</small></div>' +
+    '</div></div>');
 
   document.body.insertAdjacentHTML('beforeend', h.join(''));
 
@@ -376,7 +376,7 @@
     document.title = (p === 'maison' ? '' : titre + ', ') + F.titre;
     enHaut();
     if (lenis) lenis.resize();
-    if (!H.classList.contains('bonjour-actif')) surveiller($('#page-' + p));
+    if (!H.classList.contains('chargement')) surveiller($('#page-' + p));
   }
   function allerA(p) {
     if (enCours) return;
@@ -551,25 +551,84 @@
   }, { threshold: 0.2 }) : null;
   if (vigieReg) vigieReg.observe($('.registre'));
 
-  /* ----- l'ouverture : la clé tourne, la porte s'ouvre ----- */
+  /* ----- l'ouverture : la note du carnet arrive, la photo s'ouvre -----
+     Sur le fond de la page, la petite note du carnet de l'accueil, en grand au milieu : l'heure tourne de 18 h 00 à
+     18 h 41 pendant le chargement (polices et photo d'accueil vraiment prêtes), puis la coche s'allume. Alors la note
+     se pose à sa place exacte sur la photo, qui s'ouvre depuis le milieu comme une porte, et le texte de l'accueil
+     arrive. p : chargement, q : transition. ?gel=0.4 fige une image (1.5 : la transition à moitié), pour les captures. */
   montrer(pageDe(location.hash));
   surveiller($('.pied'));
-  function finBonjour() {
-    if (!H.classList.contains('bonjour-actif')) return;
-    H.classList.remove('bonjour-actif');
-    portes.classList.remove('montree', 'cle-entre', 'cle-tourne', 'deverrou', 'ouverte', 'lent');
-    surveiller($('#page-' + courante));
+  function borneO(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function seg(x, a, b) { return borneO((x - a) / (b - a)); }
+  function sortie(x) { return 1 - Math.pow(1 - x, 3); }
+  function doux(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function rebond(x) { var c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+  function ouvrir(o) {
+    var gel = /[?&]gel=([\d.]+)/.exec(location.search), t0 = performance.now(), avant = t0, pret = false, p = 0, q = 0, t1 = 0;
+    var tout = Promise.all(o.attendre.map(function (x) { return Promise.resolve(x).catch(function () {}); }));
+    tout.then(function () { pret = true; });
+    setTimeout(function () { pret = true; }, 2300);
+    if (gel) { var g = Math.min(2, +gel[1]); tout.then(function () { requestAnimationFrame(function () { o.rendu(Math.min(g, 1), Math.max(0, g - 1)); }); }); return; }
+    (function image(t) {
+      var dt = Math.min(64, t - avant); avant = t;
+      if (!t1) { p = Math.min(pret ? 1 : 0.88, p + dt / (pret && t - t0 > o.duree ? 240 : o.duree)); if (p >= 1 && t - t0 >= 850) t1 = t; }
+      else q = Math.min(1, (t - t1) / o.tr);
+      o.rendu(p, q);
+      if (q < 1) requestAnimationFrame(image); else o.fin();
+    })(t0);
   }
-  if (H.classList.contains('bonjour-actif')) {
+  (function ouverture() {
+    var page = $('#page-maison'), hero = page && page.classList.contains('actif') ? $('.heros', page) : null, carte = hero && $('.mini-carnet', hero);
+    if (!H.classList.contains('chargement') || !carte) { H.classList.remove('chargement'); surveiller($('#page-' + courante)); return; }
     if (lenis) lenis.stop();
-    portes.classList.add('montree', 'sans-trans');
-    void portes.offsetWidth; portes.classList.remove('sans-trans');
-    var etapes = [[380, function () { portes.classList.add('cle-entre'); }], [1080, function () { portes.classList.add('cle-tourne'); }], [1720, function () { portes.classList.add('deverrou'); }],
-      [1980, function () { portes.classList.remove('deverrou'); portes.classList.add('lent', 'ouverte'); H.classList.add('porte-ouverte'); surveiller($('#page-' + courante)); }], [3050, function () { if (lenis) lenis.start(); finBonjour(); }]];
-    var minuteurs = etapes.map(function (x) { return setTimeout(x[1], x[0]); });
-    var passer = function () { minuteurs.forEach(clearTimeout); if (lenis) lenis.start(); portes.classList.add('lent', 'ouverte'); setTimeout(finBonjour, 700); };
-    $('.passer', portes).addEventListener('click', passer);
-    portes.addEventListener('click', function (ev) { if (ev.target === portes || ev.target.closest('.battant')) passer(); });
-    document.addEventListener('keydown', function k(ev) { if (ev.key === 'Escape' || ev.key === 'Enter') { passer(); document.removeEventListener('keydown', k); } });
-  }
+    var photos = $$('.heros-photo .photo', hero), imgs = photos.map(function (x) { return $('img', x); });
+    var rond = H.classList.contains('disp-a') ? '240px 240px var(--r) var(--r)' : 'var(--r)';
+    var textes = $$('.heros-texte .sur, .heros-texte .chapo, .heros-texte .actions, .heros-texte .garanties, .heros-photo .etiq, .trio figcaption, .legende-ill', hero), motsT = $$('.heros-texte .t1 .mot', hero);
+    var boite = $('.disp-b .heros-texte', hero), haut = $$('.apercu, .tete');
+    var nc = carte.cloneNode(true); nc.classList.add('ouv-carte'); document.body.appendChild(nc);
+    var heure = $('.h', nc), coche = $('.ok', nc);
+    carte.style.visibility = 'hidden';
+    var figs = $$('.trio figure[data-r]', hero);
+    figs.forEach(function (f) { f.style.transition = 'none'; f.classList.add('vu'); });
+    photos.concat(imgs, textes, motsT, boite ? [boite] : []).forEach(function (x) { if (x) x.style.transition = 'none'; });
+    ouvrir({
+      duree: 1150, tr: 1200,
+      attendre: [document.fonts ? document.fonts.ready : 0].concat(imgs.map(function (i) { return i && i.decode ? i.decode() : 0; })),
+      rendu: function (p, q) {
+        var W = innerWidth, Hh = innerHeight, r = carte.getBoundingClientRect(), vis = r.width > 0;
+        if (vis) { nc.style.left = r.left + 'px'; nc.style.top = r.top + 'px'; nc.style.width = r.width + 'px'; }
+        else { nc.style.left = Math.round((W - nc.offsetWidth) / 2) + 'px'; nc.style.top = Math.round((Hh - nc.offsetHeight) / 2) + 'px'; }
+        var w = nc.offsetWidth, h = nc.offsetHeight, x0 = parseFloat(nc.style.left), y0 = parseFloat(nc.style.top);
+        var s0 = Math.min(W < 700 ? 1.3 : 1.7, (W * .86) / w), m = vis ? doux(seg(q, .05, .62)) : 0;
+        var dx = (W / 2 - (x0 + w / 2)) * (1 - m), dy = (Hh / 2 - (y0 + h / 2)) * (1 - m), s = s0 + (1 - s0) * m;
+        var arrive = sortie(seg(p, 0, .3));
+        nc.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + (dy + 26 * (1 - arrive)).toFixed(1) + 'px,0) scale(' + s.toFixed(4) + ')';
+        nc.style.opacity = arrive * (vis ? 1 : 1 - seg(q, .3, .6));
+        /* l'heure du passage tourne, puis la coche */
+        var mn = Math.round(41 * doux(seg(p, .1, .96)));
+        heure.textContent = '18 h ' + (mn < 10 ? '0' : '') + mn;
+        var c = seg(p, .9, 1); coche.style.transform = 'scale(' + (c > 0 ? rebond(c) : 0).toFixed(3) + ')';
+        /* la photo s'ouvre depuis le milieu */
+        photos.forEach(function (ph, i) {
+          var k = doux(seg(q, .12 + i * .07, .78 + i * .07));
+          if (!H.classList.contains('disp-b')) ph.style.clipPath = 'inset(0 ' + (50 * (1 - k)).toFixed(2) + '% 0 ' + (50 * (1 - k)).toFixed(2) + '% round ' + rond + ')';
+          else ph.style.opacity = k;
+          if (imgs[i]) imgs[i].style.transform = 'scale(' + (1.08 - .08 * sortie(seg(q, .12, 1))).toFixed(4) + ')';
+        });
+        if (boite) { var kb = sortie(seg(q, .3, .8)); boite.style.opacity = kb; boite.style.transform = 'translateY(' + (30 * (1 - kb)).toFixed(1) + 'px)'; }
+        motsT.forEach(function (x, i) { var k = sortie(seg(q, .3 + i * .06, .75 + i * .06)); x.style.opacity = k; x.style.transform = 'translateY(' + (.3 * (1 - k)).toFixed(3) + 'em)'; });
+        textes.forEach(function (x, i) { var k = sortie(seg(q, .42 + i * .05, .88 + i * .02)); x.style.opacity = k; x.style.transform = 'translateY(' + (20 * (1 - k)).toFixed(1) + 'px)'; });
+        haut.forEach(function (x) { x.style.opacity = q > 0 ? sortie(seg(q, .5, 1)) : 0; });
+      },
+      fin: function () {
+        nc.remove(); carte.style.visibility = '';
+        photos.forEach(function (ph) { ph.classList.add('vu'); });
+        photos.concat(imgs, textes, motsT, haut, boite ? [boite] : []).forEach(function (x) { if (x) { x.style.opacity = ''; x.style.transform = ''; x.style.clipPath = ''; } });
+        requestAnimationFrame(function () { photos.concat(imgs, textes, motsT, figs, boite ? [boite] : []).forEach(function (x) { if (x) x.style.transition = ''; }); });
+        H.classList.remove('chargement');
+        surveiller($('#page-' + courante));
+        if (lenis) lenis.start();
+      }
+    });
+  })();
 })();
