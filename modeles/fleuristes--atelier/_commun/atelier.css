@@ -308,7 +308,9 @@ h2 em,.titre-p em,.h1 em{color:var(--accent)}
 .som .ph img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .som a:hover .s-n,.som a:focus-visible .s-n{transform:translateX(clamp(10px,2vw,36px));color:var(--accent)}
 .som a:hover .ph img{transform:scale(1.12)}
-@media (min-width:900px){.som{grid-template-columns:1fr 1fr;column-gap:clamp(40px,6vw,120px)}.som a:nth-child(even){margin-top:56px}}
+@media (min-width:900px){.som{grid-template-columns:1fr 1fr;column-gap:clamp(40px,6vw,120px)}.som a:nth-child(even){margin-top:56px}.som .s-n{font-size:clamp(40px,min(4.3vw,10vh),84px)}}
+/* 09/12 : un titre ne passe jamais sous la photo */
+.som a>span:first-child{min-width:0;position:relative;z-index:1}.som .ph{position:relative;z-index:2}
 
 /* la boutique */
 .boutique-g{display:grid;gap:34px}
@@ -562,3 +564,4 @@ h2 em,.titre-p em,.h1 em{color:var(--accent)}
 .esp-b,.mode-deuil .esp-c,.mode-mariage .esp-c{display:none}
 .mode-deuil .esp-b,.mode-mariage .esp-b{display:block}
 @media (max-width:640px){.ephem li{grid-template-columns:104px minmax(0,1fr);gap:6px 18px;align-items:start}.ephem .ph{grid-row:1/4}.ephem .j{grid-column:2;grid-row:1;font-size:56px}.ephem .n,.ephem .x{grid-column:2}}
+@media (max-width:480px){.som .s-n{font-size:clamp(30px,9.4vw,40px)}}

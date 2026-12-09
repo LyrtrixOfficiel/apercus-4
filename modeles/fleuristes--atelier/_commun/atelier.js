@@ -355,7 +355,7 @@
   /* ---------- commander : le compositeur ---------- */
   var commander =
     '<section class="p-tete"><div class="l p-tete-g"><div><p class="kick maj ap"><b>Commander</b></p><h1 class="t titre-p lettres">Votre <em>bouquet</em></h1></div>' +
-      '<p class="chapeau ap d1">Choisissez les fleurs, la teinte, la taille et le papier. Votre demande s’écrit à mesure, puis part de votre téléphone, par SMS ou par mail. Rien ne se paie ici.</p></div></section>' +
+      '<p class="chapeau ap d1">Composez l’idée de votre bouquet. On vous répond avec les plus belles fleurs du moment.</p></div></section>' +
     '<section class="bloc" style="padding-top:10px"><div class="l compo" id="compo">' +
       '<div class="c-scene"><div class="bq" id="bq" data-papier="kraft"><div class="bq-ph" id="bqPh"></div><div class="bq-pp"><i class="g papier-t"></i><i class="d papier-t"></i></div><span class="bq-lien"></span>' +
         '<div class="bq-etiq" aria-live="polite"><b id="etiqT"></b><span id="etiqS"></span></div></div><div class="c-choisies" id="choisies" aria-hidden="true"></div>' +
@@ -369,8 +369,7 @@
         '<div class="c-q" id="qForme" hidden><h3>La composition</h3><div class="puces" id="cForme">' + FORMES.map(function (x, i) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (i === 0) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
         '<div class="c-q" id="qTaille"><h3>La taille</h3><div class="puces" id="cTaille">' + TAILLES.map(function (x, i) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (i === 1) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
         '<div class="c-q" id="qPapier"><h3>Le papier</h3><div class="puces" id="cPapier">' + PAPIERS.map(function (x, i) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (i === 0) + '"><span class="pastille" style="background:' + x[2] + '"></span>' + x[1] + '</button>'; }).join('') + '</div></div>' +
-        '<div class="c-q"><h3>Quand, et comment</h3><div class="puces" id="cMode"><button type="button" data-v="retrait" aria-pressed="true">Je passe le chercher</button><button type="button" data-v="livraison" aria-pressed="false">À livrer</button></div>' +
-          '<div class="deux"><div class="champ"><label for="cDate">Pour le</label><input id="cDate" type="date"></div><div class="champ" id="cOuW" hidden><label for="cOu">Livré à (commune)</label><input id="cOu" type="text" autocomplete="address-level2"></div></div>' +
+        '<div class="c-q"><h3>Un mot, si vous voulez</h3><div hidden><div id="cMode"></div><input id="cDate" type="date"><div id="cOuW"><label for="cOu"></label><input id="cOu" type="text"></div></div>' +
           '<div class="champ"><label for="cCarte" id="cCarteL">Le mot sur la carte</label><textarea id="cCarte" maxlength="240" placeholder="Avec toute mon affection."></textarea></div>' +
           '<div class="champ"><label for="cPrenom">Votre prénom</label><input id="cPrenom" type="text" autocomplete="given-name"></div></div>' +
         '<div class="bon papier-t"><p class="maj">Votre demande, prête à partir</p><p class="msg" id="msg"></p><div class="cta" id="envoi"></div><small>Le message s’ouvre dans votre téléphone ou votre messagerie&nbsp;: vous le relisez, puis vous l’envoyez vous-même.</small></div>' +
@@ -633,18 +632,16 @@
     if (S.occ === 7) {
       var fo = trouver(FORMES, S.forme) || FORMES[0];
       l.push('je voudrais ' + fo[2] + ' pour des obsèques' + (ton && S.ton !== 'blanc' ? ', ' + ton[3] : ', dans les blancs') + avec + '.');
-      l.push((S.mode === 'livraison' ? 'À livrer' + (ou ? ' à ' + ou : '') : 'Je passe la chercher') + (date ? ' le ' + date : '') + '.');
       if (carte) l.push('Sur le ruban : « ' + carte + ' »');
-      l.push('Pouvez-vous me dire si c’est possible, et à quel prix ?');
+      l.push('Que pouvez-vous me proposer avec les fleurs du moment, et à quel prix ?');
     } else if (S.occ === 6) {
-      l.push('nous nous marions' + (date ? ' le ' + date : '') + ' et nous aimerions parler des fleurs avec vous' + (ton ? ', plutôt ' + ton[3] : '') + avec + '.');
+      l.push('nous nous marions bientôt et nous aimerions parler des fleurs avec vous' + (ton ? ', plutôt ' + ton[3] : '') + avec + '.');
       l.push('Pourriez-vous nous proposer un rendez-vous ?');
     } else {
       l.push('je voudrais ' + taille[3] + (ton ? ' ' + ton[3] : '') + avec + ', ' + pap[3] + '.');
       l.push('C’est ' + OCCAS[S.occ][1] + '.');
-      l.push((S.mode === 'livraison' ? 'À livrer' + (ou ? ' à ' + ou : '') : 'Je passe le chercher') + (date ? ' le ' + date : '') + '.');
       if (carte) l.push('Sur la carte : « ' + carte + ' »');
-      l.push('Pouvez-vous me dire si c’est possible, et à quel prix ?');
+      l.push('Que pouvez-vous me proposer avec les fleurs du moment, et à quel prix ?');
     }
     l.push('Merci' + (prenom ? ', ' + prenom : '') + ' !');
     return l.join('\n');

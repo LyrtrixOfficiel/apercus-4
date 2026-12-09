@@ -291,8 +291,11 @@
     var hmin = borne(70 / Math.max(1, this.zonePx(xn)), .1, .44), hn = hmin + (1 - hmin) * (1 - etage), z = borne(etage * .9 + rnd() * .1, 0, 1);
     var r = (ray[0] + (ray[1] - ray[0]) * (z * .55 + rnd() * .45)) * (etroit ? .8 : 1);
     if (!face) r *= esp === 'lupin' || esp === 'eucalyptus' ? .62 : .72;
+    // 09/12 : la tête ne doit jamais plonger dans la butte (fleurs « coupées » au téléphone)
+    var bt = o.butte == null ? 46 : o.butte, hf = hn * (face ? 1 : .92), hmin2 = (r * (face ? 1.6 : 2.5) + bt * .5 + 30) / Math.max(1, this.zonePx(xn));
+    if (hf < hmin2) hf = Math.min(1, hmin2);
     return {
-      xn: xn, z: z, esp: esp, teinte: teinte, r: r, hn: hn * (face ? 1 : .92),
+      xn: xn, z: z, esp: esp, teinte: teinte, r: r, hn: hf,
       ph: rnd() * TAU, vit: .7 + rnd() * .6, raide: 26 + rnd() * 22, a: 0, v: 0, g: 0,
       seuil: rnd() * .55, retard: rnd() * 1.3 + (1 - z) * .5, courbe: (rnd() - .5) * .5, tourne: rnd() * TAU,
       fe: [[.3 + rnd() * .16, rnd() < .5 ? 1 : -1, .8 + rnd() * .5], [.52 + rnd() * .16, rnd() < .5 ? 1 : -1, .6 + rnd() * .5]],
@@ -406,7 +409,9 @@
     // la butte, par-dessus le pied des tiges
     if (o.sol) {
       c.setTransform(dpr, 0, 0, dpr, 0, 0); c.fillStyle = o.sol; c.beginPath(); c.moveTo(-2, H + 2);
-      for (var x = -2; x <= L + 12; x += 12) c.lineTo(x, this.yButte(x));
+      // 09/12 : la butte ondule doucement (houle lente), sans jamais découvrir le pied des tiges (posé 10 px plus bas)
+      var bh = (o.butte == null ? 46 : o.butte) * .14, ph = age * .55 * calme;
+      for (var x = -2; x <= L + 12; x += 12) c.lineTo(x, this.yButte(x) + Math.sin(x / L * TAU * 2.2 + ph) * bh + Math.sin(x / L * TAU * .9 - ph * .7) * bh * .5);
       c.lineTo(L + 2, H + 2); c.closePath(); c.fill();
     }
   };

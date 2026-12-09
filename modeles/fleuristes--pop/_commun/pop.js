@@ -33,7 +33,9 @@
   function melange(l) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(hasard() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
 
   /* ---------------- les fleurs détourées ---------------- */
-  var FL = window.FLEURS || [];
+  // 09/12 : retirées à la demande de Mathéo : détourage raté (halos, bords déchirés) ou fleur à l'envers ou couchée
+  var RETIREES = ['pavot-1', 'dahlia-2', 'poudre-1', 'rose-1', 'rose-3', 'rose-6', 'rose-8', 'blanche-8', 'renoncule-1', 'tournesol-1', 'arum-3'];
+  var FL = (window.FLEURS || []).filter(function (f) { return RETIREES.indexOf(f.k) < 0; });
   var PAR = {};
   FL.forEach(function (f) { (PAR[f.g] = PAR[f.g] || []).push(f); });
   Object.keys(PAR).forEach(function (g) { PAR[g] = melange(PAR[g]); });
@@ -359,7 +361,7 @@
   var GERBE = [{ f: fleurDe(['eucalyptus-2', 'olivier-1']), x: 40, y: 97, h: 66, r: -32 }, { f: fleurDe(['olivier-1', 'eucalyptus-2']), x: 60, y: 97, h: 56, r: 32 },
     { f: fleurDe(['blanche-11', 'blanche-4']), x: 47, y: 97, h: 78, r: -12 }, { f: fleurDe(['blanche-14', 'blanche-4']), x: 54, y: 97, h: 72, r: 14 },
     { f: fleurDe(['blanche-6']), x: 57, y: 97, h: 60, r: 30 }, { f: fleurDe(['blanche-9']), x: 50, y: 98, h: 48, r: -2 },
-    { f: fleurDe(['blanche-8']), x: 38, y: 64, w: 26, r: -8 }, { f: BL, x: 52, y: 98, h: 46, r: 4 }];
+    { f: fleurDe(['blanche-8', 'blanche-7', 'blanche-5']), x: 38, y: 64, w: 26, r: -8 }, { f: BL, x: 52, y: 98, h: 46, r: 4 }];
   var dlPh = [tire('deuil', 0), tire('deuil', 1)];
   var COMPOS = [['La gerbe', 'posée sur le cercueil ou à ses pieds'], ['La couronne', 'ronde et pleine, la plus traditionnelle'], ['Le coussin', 'un cœur ou un coussin de fleurs serrées'],
     ['Le dessus de cercueil', 'une composition longue et basse'], ['Le bouquet', 'pour la famille, ou à poser simplement'], ['La plante', 'qui reste, au cimetière ou à la maison']];
@@ -426,15 +428,13 @@
       '<div class="table" id="table"><div class="t-tete"><p class="sur">Votre bouquet</p><p class="t-compte" id="tCompte">Posez une première fleur</p></div>' +
         '<div class="t-scene" id="tScene"><div class="t-carre"><div class="papier" id="papier" data-p="kraft"><i></i></div><div class="lien" aria-hidden="true"></div><div class="bq t-bq vu" id="tBq"></div></div>' +
         '<p class="t-vide" id="tVide">Choisissez vos fleurs à droite :<br>elles se posent ici, une à une.</p></div>' +
-        '<p class="t-aide">Touchez une fleur du bouquet pour la retirer.</p></div>' +
-      '<div class="cmd-c"><h1 class="gt cmd-titre lettres">Composez</h1><p class="p ap">Posez les fleurs une à une, choisissez le papier et la taille : votre demande s’écrit toute seule, et vous l’envoyez depuis votre téléphone. ' + e(nom) + ' vous répond avec le prix et la date.</p>' +
+        '<div class="t-pris" id="tPris"></div><p class="t-aide" id="tAide" hidden>Touchez une fleur pour la retirer.</p></div>' +
+      '<div class="cmd-c"><h1 class="gt cmd-titre lettres">Composez</h1><p class="p ap">Posez les fleurs une à une, choisissez le papier et la taille. ' + e(nom) + ' vous répond avec les plus belles fleurs du moment.</p>' +
         '<h3 class="c-q">L’occasion</h3><div class="puces" id="cOcc">' + OCCAS.map(function (x, i) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (i === 0) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
         '<h3 class="c-q">Les fleurs</h3><p class="r-occ" id="rOcc" hidden></p><div class="rayon" id="rayon">' + rayonHtml('offrir') + '</div>' +
         '<h3 class="c-q">Le papier</h3><div class="puces" id="cPapier">' + PAPIERS.map(function (x, i) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (i === 0) + '">' + (x[2] ? '<span class="pastille" style="background:' + x[2] + '"></span>' : '') + x[1] + '</button>'; }).join('') + '</div>' +
         '<h3 class="c-q">La taille</h3><div class="puces" id="cTaille">' + TAILLES.map(function (x, i) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (i === 1) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-        '<div class="champs"><label><span>Pour quel jour</span><input type="date" id="cDate"></label>' +
-          '<div class="puces" id="cMode"><button type="button" data-v="retrait" aria-pressed="true">Je passe le chercher</button><button type="button" data-v="livraison" aria-pressed="false">À livrer</button></div>' +
-          '<label id="cOuW" hidden><span>Livré où</span><input type="text" id="cOu" placeholder="La commune, l’adresse"></label>' +
+        '<div class="champs"><div hidden><input type="date" id="cDate"><div id="cMode"></div><label id="cOuW"><span></span><input type="text" id="cOu"></label></div>' +
           '<label class="large"><span>Le mot sur la carte</span><input type="text" id="cCarte" maxlength="140" placeholder="Avec toute mon amitié"></label>' +
           '<label><span>Votre prénom</span><input type="text" id="cPrenom" autocomplete="given-name"></label></div>' +
         '<div class="demande"><p class="sur">Votre demande</p><pre id="msg"></pre><div class="envoi" id="envoi"></div><p class="note">Rien ne part tout seul : le message s’ouvre dans votre téléphone ou votre messagerie, vous le relisez et vous l’envoyez.</p></div>' +
@@ -737,6 +737,9 @@
     tBq.innerHTML = html;
     $$('.fl', tBq).forEach(function (fl, i) { fl.setAttribute('data-i', i); fl.setAttribute('tabindex', '0'); fl.setAttribute('role', 'button'); });
     $('#tVide').hidden = n > 0;
+    // 09/12 : retirer se voit : chaque fleur posée a sa pastille avec une croix
+    $('#tPris').innerHTML = S.fleurs.map(function (k, i) { var f = parCle(k); return '<button type="button" class="t-p" data-i="' + i + '" aria-label="Retirer : ' + e(f.e) + '"><img src="../_commun/fleurs/' + k + '-500.webp" alt=""><b aria-hidden="true">×</b></button>'; }).join('') + (n > 1 ? '<button type="button" class="t-tout">Tout retirer</button>' : '');
+    $('#tAide').hidden = !n;
     $('#tCompte').textContent = n ? n + (n > 1 ? ' fleurs posées' : ' fleur posée') : 'Posez une première fleur';
     S.ajout = false;
     majMessage();
@@ -745,6 +748,10 @@
   if (tBq) {
     tBq.addEventListener('click', function (ev) { var fl = ev.target.closest('.fl'); if (fl) retirer(+fl.getAttribute('data-i')); });
     tBq.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { var fl = ev.target.closest('.fl'); if (fl) { ev.preventDefault(); retirer(+fl.getAttribute('data-i')); } } });
+    $('#tPris').addEventListener('click', function (ev) {
+      if (ev.target.closest('.t-tout')) { S.fleurs = []; S.touche = true; dessinerTable(); return; }
+      var b = ev.target.closest('.t-p'); if (b) retirer(+b.getAttribute('data-i'));
+    });
     $('#rayon').addEventListener('click', function (ev) {
       var b = ev.target.closest('.r-f'); if (!b) return;
       if (S.fleurs.length >= 15) { $('#tCompte').textContent = 'Quinze fleurs : un beau bouquet déjà !'; return; }
@@ -778,14 +785,13 @@
     var avec = S.fleurs.length ? ', avec ' + listeFleurs() : '';
     var l = ['Bonjour,'];
     if (S.occ === 'mariage') {
-      l.push('nous nous marions' + (date ? ' le ' + date : '') + ' et nous aimerions parler des fleurs avec vous' + avec + '.');
+      l.push('nous nous marions bientôt et nous aimerions parler des fleurs avec vous' + avec + '.');
       l.push('Pourriez-vous nous proposer un rendez-vous ?');
     } else {
       l.push('je voudrais ' + taille[3] + avec + ', ' + pap[3] + '.');
       l.push('C’est ' + occ[2] + '.');
-      l.push((S.mode === 'livraison' ? 'À livrer' + (ou ? ' à ' + ou : '') : 'Je passe le chercher') + (date ? ' le ' + date : '') + '.');
       if (carte) l.push('Sur la carte : « ' + carte + ' »');
-      l.push('Pouvez-vous me dire si c’est possible, et à quel prix ?');
+      l.push('Que pouvez-vous me proposer avec les fleurs du moment, et à quel prix ?');
     }
     l.push('Merci' + (prenom ? ', ' + prenom : '') + ' !');
     return l.join('\n');
