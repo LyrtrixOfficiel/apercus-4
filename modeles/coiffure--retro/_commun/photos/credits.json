@@ -1,0 +1,942 @@
+{
+"vol-01": {
+"photographe": "Andrea Musto",
+"page": "https://www.pexels.com/photo/smiling-woman-with-hair-raised-up-17317554/",
+"alt": "Energetic portrait of a smiling woman flipping her long brown hair against a vivid red background.",
+"requete": "woman hair flip motion",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 17317554
+},
+"vol-02": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/back-view-of-a-woman-shaking-her-head-7273411/",
+"alt": "A woman with long hair swirling around, captured from the back against a plain white background.",
+"requete": "woman hair flip motion",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7273411
+},
+"vol-03": {
+"photographe": "Dima Sh",
+"page": "https://www.pexels.com/photo/a-woman-flipping-her-hair-10925507/",
+"alt": "Dynamic shot of a woman flipping her hair in an outdoor sunset scene.",
+"requete": "woman hair flip motion",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 10925507
+},
+"vol-04": {
+"photographe": "Antonio Friedemann",
+"page": "https://www.pexels.com/photo/woman-with-brown-hair-11423788/",
+"alt": "Engaging studio shot of a woman flipping her long hair, isolated on a white background.",
+"requete": "woman hair flip motion",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 11423788
+},
+"vol-05": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/short-haired-woman-in-beige-shirt-7273422/",
+"alt": "Woman performing a hair flip, showcasing dynamic motion against a minimalist white backdrop.",
+"requete": "woman hair flip motion",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7273422
+},
+"vol-06": {
+"photographe": "Zoli",
+"page": "https://www.pexels.com/photo/a-woman-flipping-her-hair-during-sunset-4588416/",
+"alt": "A dynamic silhouette of a woman flipping her hair against a vibrant sunset sky.",
+"requete": "woman hair flip motion",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 4588416
+},
+"vol-07": {
+"photographe": "Alec Aiello",
+"page": "https://www.pexels.com/photo/a-woman-with-blonde-hair-10228116/",
+"alt": "Blonde woman flipping hair outdoors in a vibrant field at sunset.",
+"requete": "long hair flying studio",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 10228116
+},
+"vol-08": {
+"photographe": "Alec Aiello",
+"page": "https://www.pexels.com/photo/a-woman-with-hair-flying-in-air-10228118/",
+"alt": "Young woman with flowing blonde hair captured in motion against a natural outdoor backdrop.",
+"requete": "long hair flying studio",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 10228118
+},
+"vol-09": {
+"photographe": "Đan Thy Nguyễn Mai",
+"page": "https://www.pexels.com/photo/fashionable-woman-in-vibrant-yellow-blazer-33020901/",
+"alt": "Stylish portrait of a woman in yellow blazer with a blurred motion effect on a yellow backdrop.",
+"requete": "hair in motion studio orange background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 33020901
+},
+"vol-10": {
+"photographe": "Ketut Subiyanto",
+"page": "https://www.pexels.com/photo/a-woman-dancing-with-a-smile-4584592/",
+"alt": "A young woman joyfully dancing and smiling in a vibrant orange shirt against a beige background.",
+"requete": "hair in motion studio orange background",
+"portrait": true,
+"l": 1065,
+"h": 1600,
+"pexels_id": 4584592
+},
+"vol-11": {
+"photographe": "Vlada Karpovich",
+"page": "https://www.pexels.com/photo/photo-of-woman-wearing-black-tank-top-4668521/",
+"alt": "A woman with curly hair and a stylish outfit enjoys a carefree moment outdoors.",
+"requete": "woman shaking curly hair",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 4668521
+},
+"vol-12": {
+"photographe": "Vlada Karpovich",
+"page": "https://www.pexels.com/photo/photo-of-woman-wearing-blue-dress-shirt-4668523/",
+"alt": "A carefree woman enjoying nature, showcasing happiness and freedom in a sunlit field.",
+"requete": "woman shaking curly hair",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 4668523
+},
+"vol-13": {
+"photographe": "Анастасия Войтко",
+"page": "https://www.pexels.com/photo/candid-shot-of-a-woman-9820619/",
+"alt": "Woman wearing a floral dress with hair in motion creates a lively and dynamic portrait.",
+"requete": "woman hair flip motion",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 9820619
+},
+"vol-14": {
+"photographe": "The Chongaiman Ace",
+"page": "https://www.pexels.com/photo/elegant-fashion-portrait-on-orange-background-41378324/",
+"alt": "Stylish portrait of an elegant woman in a white dress against an orange backdrop.",
+"requete": "hair in motion studio orange background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 41378324
+},
+"boucles-01": {
+"photographe": "srjosebaez",
+"page": "https://www.pexels.com/photo/curly-hair-woman-wearing-an-orange-cardigan-10042627/",
+"alt": "Portrait of a woman with curly hair wearing an orange cardigan, captured outdoors.",
+"requete": "curly hair woman orange background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 10042627
+},
+"boucles-02": {
+"photographe": "Kawê  Rodrigues",
+"page": "https://www.pexels.com/photo/cute-young-brunette-woman-in-studio-15441839/",
+"alt": "A cheerful young woman with glasses smiles brightly in a studio with an orange background.",
+"requete": "curly hair woman orange background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 15441839
+},
+"boucles-03": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/portrait-of-a-young-woman-in-lilac-blazer-holding-a-refreshing-drinks-8957491/",
+"alt": "Stylish young woman in blazer holding a vibrant purple drink against an orange background.",
+"requete": "curly hair woman orange background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8957491
+},
+"boucles-04": {
+"photographe": "Pavel Danilyuk",
+"page": "https://www.pexels.com/photo/a-woman-posing-at-the-camera-8422471/",
+"alt": "Fashionable woman with curly hair posing in a studio with an amber background.",
+"requete": "curly hair woman orange background",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 8422471
+},
+"boucles-05": {
+"photographe": "Atlantic Ambience",
+"page": "https://www.pexels.com/photo/woman-in-yellow-long-sleeve-shirt-12955781/",
+"alt": "Stylish woman with curly hair and red lips wearing a yellow top against an orange backdrop.",
+"requete": "curly hair woman orange background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 12955781
+},
+"boucles-06": {
+"photographe": "Mikhail Nilov",
+"page": "https://www.pexels.com/photo/a-topless-curly-haired-woman-7623524/",
+"alt": "A captivating back view portrait of a topless woman with curly hair, adding bold expression.",
+"requete": "afro hair woman portrait yellow background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7623524
+},
+"boucles-07": {
+"photographe": "Mikhail Nilov",
+"page": "https://www.pexels.com/photo/a-curly-haired-woman-in-yellow-long-sleeves-posing-7623518/",
+"alt": "Striking image of a fashionable woman with curly hair in a yellow attire against a neutral background.",
+"requete": "afro hair woman portrait yellow background",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7623518
+},
+"boucles-08": {
+"photographe": "Mohammad Gharib",
+"page": "https://www.pexels.com/photo/elegant-woman-with-red-hair-in-black-velvet-31202995/",
+"alt": "Sophisticated woman with red hair and pearl jewelry against a brown backdrop.",
+"requete": "big curly hair retro",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 31202995
+},
+"boucles-09": {
+"photographe": "Youngafrikanna .",
+"page": "https://www.pexels.com/photo/redhead-woman-with-corded-phone-lying-on-couch-15033701/",
+"alt": "Woman with curls using a retro blue phone on an orange sofa. Vibrant lifestyle image.",
+"requete": "big curly hair retro",
+"portrait": true,
+"l": 1280,
+"h": 1600,
+"pexels_id": 15033701
+},
+"boucles-10": {
+"photographe": "Gabriela Brasiliano",
+"page": "https://www.pexels.com/photo/elegant-portrait-of-female-in-pink-fashion-33202140/",
+"alt": "Stylish portrait of a woman with curly hair and pink outfit, exuding confidence and grace.",
+"requete": "woman curls volume studio warm",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 33202140
+},
+"boucles-11": {
+"photographe": "Angel Rondon",
+"page": "https://www.pexels.com/photo/stylish-portrait-of-woman-with-curly-hair-39833233/",
+"alt": "Portrait of woman with long curly hair, wearing a white skirt.",
+"requete": "woman curls volume studio warm",
+"portrait": true,
+"l": 1200,
+"h": 1600,
+"pexels_id": 39833233
+},
+"boucles-12": {
+"photographe": "Gabriela Brasiliano",
+"page": "https://www.pexels.com/photo/elegant-portrait-of-a-woman-in-pink-attire-33202153/",
+"alt": "Stylish portrait of a woman with curly hair wearing a pink off-shoulder outfit against a neutral background.",
+"requete": "woman curls volume studio warm",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 33202153
+},
+"boucles-13": {
+"photographe": "Meruyert Gonullu",
+"page": "https://www.pexels.com/photo/a-woman-with-curly-hair-wearing-a-gray-sweater-7244735/",
+"alt": "Artistic portrait of a woman with curly hair against a textured wall.",
+"requete": "woman curls volume studio warm",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7244735
+},
+"brushing-01": {
+"photographe": "Daniil Kondrashin",
+"page": "https://www.pexels.com/photo/a-woman-at-a-hairdresser-14615063/",
+"alt": "A stylist blow-dries a woman's hair using a brush and hairdryer in a salon.",
+"requete": "hairdresser blow dry hair salon",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 14615063
+},
+"brushing-02": {
+"photographe": "Expect Best",
+"page": "https://www.pexels.com/photo/a-hand-brushing-a-woman-s-hair-4880257/",
+"alt": "Close-up of a woman getting her blonde hair styled and brushed at a salon.",
+"requete": "hairdresser blow dry hair salon",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 4880257
+},
+"brushing-03": {
+"photographe": "Daniil Kondrashin",
+"page": "https://www.pexels.com/photo/close-up-of-curling-woman-hair-on-round-brush-14615064/",
+"alt": "Detailed view of hairstylist curling hair in salon using a round brush and hairdryer.",
+"requete": "blow drying hair round brush",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 14615064
+},
+"brushing-04": {
+"photographe": "Beyzanur K.",
+"page": "https://www.pexels.com/photo/young-woman-drying-red-hair-with-hairdryer-28994570/",
+"alt": "Close-up of a woman using a hairdryer to style her long red hair indoors.",
+"requete": "blow drying hair round brush",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 28994570
+},
+"brushing-05": {
+"photographe": "John Diez",
+"page": "https://www.pexels.com/photo/concentrated-hairdresser-drying-hair-of-black-customer-7389093/",
+"alt": "Skilled young hairdresser with dyed hair drying curls of African American customer sitting with towel on shoulders against pink background",
+"requete": "blow drying hair round brush",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7389093
+},
+"brushing-06": {
+"photographe": "Beyzanur K.",
+"page": "https://www.pexels.com/photo/woman-blow-drying-vibrant-red-hair-28994643/",
+"alt": "Woman blow drying her vibrant red hair with a modern blow dryer, showcasing hair styling technique.",
+"requete": "blow drying hair round brush",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 28994643
+},
+"brushing-07": {
+"photographe": "Mert Coşkun",
+"page": "https://www.pexels.com/photo/fashionable-woman-using-hair-dryer-indoors-33401868/",
+"alt": "Stylish woman in blazer drying her hair with a vivid purple hair dryer.",
+"requete": "blow drying hair round brush",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 33401868
+},
+"brushing-08": {
+"photographe": "Andrea Piacquadio",
+"page": "https://www.pexels.com/photo/woman-in-yellow-sweater-using-hairdryer-3765133/",
+"alt": "Woman with quirky hairstyle and glasses smiling with a hair dryer against a blue background.",
+"requete": "blow drying hair round brush",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 3765133
+},
+"brushing-09": {
+"photographe": "Engin Akyurt",
+"page": "https://www.pexels.com/photo/photo-of-person-s-hairstyle-3065209/",
+"alt": "Close-up of a stylist curling blonde hair into glamorous curls at a salon.",
+"requete": "hairstylist styling hair salon warm",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 3065209
+},
+"brushing-10": {
+"photographe": "Rene Terp",
+"page": "https://www.pexels.com/photo/person-braiding-a-woman-s-hair-13212603/",
+"alt": "Detailed view of a hairstylist braiding a woman's blonde hair in a salon setting.",
+"requete": "hairstylist styling hair salon warm",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 13212603
+},
+"brushing-11": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/a-woman-in-blue-denim-jeans-holding-a-hair-comb-7755216/",
+"alt": "Close-up of hairstylist cutting client's hair in a salon setting.",
+"requete": "hairstylist styling hair salon warm",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7755216
+},
+"brushing-12": {
+"photographe": "Oleskandra Biliak",
+"page": "https://www.pexels.com/photo/a-hairdresser-combing-clients-hair-23349912/",
+"alt": "A hairdresser skillfully combs wet hair, focusing on smooth styling in a salon setting.",
+"requete": "hairdresser blow dry hair salon",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 23349912
+},
+"salon-01": {
+"photographe": "Marvin  Sacdalan",
+"page": "https://www.pexels.com/photo/brown-leather-barbers-chairs-in-a-barber-shop-13138476/",
+"alt": "A stylish barbershop interior featuring modern leather chairs and mirrors.",
+"requete": "retro hair salon chairs",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 13138476
+},
+"salon-02": {
+"photographe": "wal_ 172619",
+"page": "https://www.pexels.com/photo/vintage-barber-shop-interior-with-classic-chairs-37764947/",
+"alt": "Charming vintage barber shop with classic green chairs and checkered floor tiles.",
+"requete": "retro hair salon chairs",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 37764947
+},
+"salon-03": {
+"photographe": "billow926",
+"page": "https://www.pexels.com/photo/chair-in-a-barber-shop-15642778/",
+"alt": "A cozy vintage barber shop interior featuring a teal chair and classic decor. Perfect for retro styling themes.",
+"requete": "retro hair salon chairs",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 15642778
+},
+"salon-04": {
+"photographe": "Jonathan Cooper",
+"page": "https://www.pexels.com/photo/a-chair-in-a-barbershop-12685937/",
+"alt": "Classic red barber chair in a retro-style barbershop interior with mirrors.",
+"requete": "retro hair salon chairs",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 12685937
+},
+"salon-05": {
+"photographe": "Antoni Shkraba",
+"page": "https://www.pexels.com/photo/man-at-hairdresser-6599032/",
+"alt": "A hairdresser styles a man's hair in a well-lit salon with a mirror reflection.",
+"requete": "hair salon mirror plants",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6599032
+},
+"salon-06": {
+"photographe": "Antoni Shkraba",
+"page": "https://www.pexels.com/photo/a-woman-giving-a-haircut-to-a-bearded-man-6599036/",
+"alt": "A hairdresser styles a client's hair in a cozy, indoor salon setting, reflected in a wall mirror.",
+"requete": "hair salon mirror plants",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6599036
+},
+"salon-07": {
+"photographe": "Ron Lach",
+"page": "https://www.pexels.com/photo/hairdresser-using-curling-iron-on-customers-hair-10318038/",
+"alt": "Hairdresser styling client's hair in a chic salon with a focus on detailed hair work.",
+"requete": "hair salon mirror plants",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 10318038
+},
+"salon-08": {
+"photographe": "Antoni Shkraba",
+"page": "https://www.pexels.com/photo/hairdresser-with-her-client-6599037/",
+"alt": "A woman styling a man's hair in a cozy, plant-filled salon.",
+"requete": "hair salon mirror plants",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6599037
+},
+"salon-09": {
+"photographe": "Beyzanur K.",
+"page": "https://www.pexels.com/photo/close-up-of-red-hair-being-cut-and-styled-28994396/",
+"alt": "Close-up of red hair being trimmed with scissors and comb on green background.",
+"requete": "hairdresser cutting hair salon",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 28994396
+},
+"salon-10": {
+"photographe": "Max Vakhtbovych",
+"page": "https://www.pexels.com/photo/spacious-hair-saloon-with-orange-sofas-7750100/",
+"alt": "Bright and airy hair salon with orange sofas and marble floor, ideal for chic interiors.",
+"requete": "hair salon interior warm",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 7750100
+},
+"salon-11": {
+"photographe": "Sergio Fdez",
+"page": "https://www.pexels.com/photo/vintage-barbershop-chair-with-worn-texture-36698552/",
+"alt": "Close-up of a vintage barbershop chair with a textured seat and armrest in a rustic setting.",
+"requete": "retro hair salon chairs",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 36698552
+},
+"salon-12": {
+"photographe": "MaGicA Production",
+"page": "https://www.pexels.com/photo/vintage-barbershop-chair-in-a-modern-salon-30547689/",
+"alt": "Stylish vintage barber chair in a modern salon setting, featuring chrome details and leather upholstery.",
+"requete": "retro hair salon chairs",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 30547689
+},
+"salon-13": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/woman-in-brown-jacket-holding-black-hair-3993470/",
+"alt": "Focused female stylist cutting client’s wet hair in a modern salon setting.",
+"requete": "hairdresser cutting hair salon",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 3993470
+},
+"salon-14": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/person-holding-silver-and-black-pen-3993466/",
+"alt": "A professional hairstylist cutting hair in a salon, showcasing skilled technique.",
+"requete": "hairdresser cutting hair salon",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 3993466
+},
+"salon-15": {
+"photographe": "Kampus Production",
+"page": "https://www.pexels.com/photo/person-cutting-hair-with-scissors-8834072/",
+"alt": "A hairstylist skillfully cutting a woman's hair with scissors and comb indoors.",
+"requete": "hairdresser cutting hair salon",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 8834072
+},
+"couleur-01": {
+"photographe": "John Diez",
+"page": "https://www.pexels.com/photo/hairdresser-applying-dye-on-head-of-customer-7388937/",
+"alt": "Crop female hairdresser in black gloves applying bright pigment on curly hair of client",
+"requete": "hair coloring salon brush",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7388937
+},
+"couleur-02": {
+"photographe": "John Diez",
+"page": "https://www.pexels.com/photo/concentrated-hairdresser-dying-hair-of-black-male-client-7388933/",
+"alt": "Serious woman with dyed hair applying paint on hair of African American model in studio against blue background",
+"requete": "colorist applying hair color",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7388933
+},
+"couleur-03": {
+"photographe": "John Diez",
+"page": "https://www.pexels.com/photo/professional-hairstylist-applying-hair-dye-on-curls-of-black-client-7388931/",
+"alt": "Low angle of hairdresser in gloves dying hair of African American male customer against blue background",
+"requete": "colorist applying hair color",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7388931
+},
+"couleur-04": {
+"photographe": "Beyzanur K.",
+"page": "https://www.pexels.com/photo/redhead-washing-hair-with-shampoo-lather-28994647/",
+"alt": "Back view of person washing red hair with shampoo in studio setting.",
+"requete": "copper red hair woman back",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 28994647
+},
+"couleur-05": {
+"photographe": "Beyzanur K.",
+"page": "https://www.pexels.com/photo/woman-grooming-red-hair-with-comb-and-mirror-28994564/",
+"alt": "Close-up of a woman with red hair combing while holding a mirror.",
+"requete": "copper red hair woman back",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 28994564
+},
+"couleur-06": {
+"photographe": "Stephanie Gray",
+"page": "https://www.pexels.com/photo/elegant-woman-in-blue-lace-dress-with-red-hair-30603531/",
+"alt": "Back view of a woman with red hair wearing a blue lace dress, captured indoors.",
+"requete": "copper red hair woman back",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 30603531
+},
+"couleur-07": {
+"photographe": "Hairlust Official",
+"page": "https://www.pexels.com/photo/back-view-of-woman-with-long-red-hair-35267455/",
+"alt": "A woman with flowing red hair stands against a plain backdrop in Copenhagen.",
+"requete": "copper red hair woman back",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 35267455
+},
+"couleur-08": {
+"photographe": "Sueda Dilli",
+"page": "https://www.pexels.com/photo/red-haired-woman-in-olive-blazer-standing-in-a-field-18406498/",
+"alt": "Elegant woman with red hair in olive blazer standing in rural field at sunset.",
+"requete": "copper red hair woman back",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 18406498
+},
+"couleur-09": {
+"photographe": "Spring Toan",
+"page": "https://www.pexels.com/photo/back-view-of-woman-on-plant-background-3704020/",
+"alt": "Back view of a red-haired woman standing in front of lush green leaves outdoors.",
+"requete": "copper red hair woman back",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 3704020
+},
+"couleur-10": {
+"photographe": "Nataliya Vaitkevich",
+"page": "https://www.pexels.com/photo/a-woman-in-white-shirt-coloring-her-hair-8468036/",
+"alt": "Woman getting blonde hair treatment in a salon with professional stylist applying dye.",
+"requete": "colorist applying hair color",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8468036
+},
+"couleur-11": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/red-and-black-handled-fork-in-stainless-steel-bucket-3993134/",
+"alt": "Vibrant brushes and tools in a metal pot at a salon vividly captured.",
+"requete": "hair coloring salon brush",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 3993134
+},
+"couleur-12": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/person-holding-black-comb-with-hair-dye-3993292/",
+"alt": "Close-up of stylist mixing hair dye with black brush in salon environment.",
+"requete": "hair coloring salon brush",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 3993292
+},
+"homme-01": {
+"photographe": "Antoni Shkraba",
+"page": "https://www.pexels.com/photo/man-getting-a-haircut-4625626/",
+"alt": "Barber performing a stylish haircut on a man in a modern barbershop.",
+"requete": "barber cutting hair",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 4625626
+},
+"homme-02": {
+"photographe": "Brian Silva",
+"page": "https://www.pexels.com/photo/close-up-of-haircut-at-a-barbershop-39559303/",
+"alt": "Detailed view of a barber cutting a client's hair with scissors.",
+"requete": "barber cutting hair",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 39559303
+},
+"homme-03": {
+"photographe": "@beres kepes",
+"page": "https://www.pexels.com/photo/man-trimming-hair-5509059/",
+"alt": "Close-up image of a barber using an electric trimmer for a modern male haircut.",
+"requete": "barber cutting hair",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5509059
+},
+"homme-04": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/man-in-white-and-black-stripe-shirt-holding-silver-and-black-pen-3998419/",
+"alt": "A professional barber trims a bearded man's beard with scissors in a barbershop.",
+"requete": "barber beard trim",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 3998419
+},
+"homme-05": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/man-in-white-and-black-stripe-shirt-holding-black-pen-3998429/",
+"alt": "A side view of a barber trimming a bearded man's hair in a barber shop.",
+"requete": "barber beard trim",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 3998429
+},
+"homme-06": {
+"photographe": "Gustavo Fring",
+"page": "https://www.pexels.com/photo/barber-grooming-facial-hair-7447142/",
+"alt": "Smiling man gets a haircut at a stylish barber shop, showcasing grooming and self-care.",
+"requete": "barber beard trim",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7447142
+},
+"homme-07": {
+"photographe": "iam luisao",
+"page": "https://www.pexels.com/photo/man-at-barber-shop-12706272/",
+"alt": "Close-up shot of a man's stylish haircut and beard, showcasing grooming precision.",
+"requete": "man haircut fade barbershop",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 12706272
+},
+"homme-08": {
+"photographe": "Alexander Mass",
+"page": "https://www.pexels.com/photo/barber-trimming-hair-with-clipper-and-comb-33461079/",
+"alt": "Close-up of a barber using clippers and comb to trim a client's hair at a salon.",
+"requete": "man haircut fade barbershop",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 33461079
+},
+"homme-09": {
+"photographe": "Alex Urezkov",
+"page": "https://www.pexels.com/photo/a-bearded-man-in-a-barbershop-10024238/",
+"alt": "Side view of a bearded man receiving a haircut in a modern barbershop setting.",
+"requete": "man haircut fade barbershop",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 10024238
+},
+"homme-10": {
+"photographe": "Gustavo Fring",
+"page": "https://www.pexels.com/photo/man-getting-his-hair-trimmed-7447150/",
+"alt": "Close-up of a professional barber trimming an afro hairstyle with scissors and comb.",
+"requete": "men haircut salon scissors",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7447150
+},
+"homme-11": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/person-cutting-a-man-s-hair-using-scissors-7697280/",
+"alt": "Close-up of a barber expertly trimming a man's hair with scissors and a razor indoors.",
+"requete": "men haircut salon scissors",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7697280
+},
+"homme-12": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/a-man-getting-his-beard-cut-7697679/",
+"alt": "A barber skillfully trims the beard of a customer using scissors in a salon.",
+"requete": "barber beard trim",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7697679
+},
+"enfant-01": {
+"photographe": "amir selfish",
+"page": "https://www.pexels.com/photo/stylish-child-in-sunglasses-at-barbershop-37451177/",
+"alt": "Young child with a trendy haircut and sunglasses, posing indoors against an artistic backdrop.",
+"requete": "kid getting haircut",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 37451177
+},
+"enfant-02": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/a-boy-having-his-hair-cut-by-a-barber-7697364/",
+"alt": "A young boy receives a haircut in an urban barbershop, capturing a moment of grooming.",
+"requete": "child haircut salon",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7697364
+},
+"enfant-03": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/man-in-white-dress-shirt-using-electric-razor-7697394/",
+"alt": "A barber skillfully trims a young boy's hair using clippers. Indoor barbershop setting with focus on grooming.",
+"requete": "child haircut salon",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7697394
+},
+"enfant-04": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/a-child-wearing-a-barber-s-cape-7697356/",
+"alt": "A child receives a haircut in a barbershop, wearing a cape, with a focus on the process.",
+"requete": "child haircut salon",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7697356
+},
+"enfant-05": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/boy-getting-a-haircut-7697358/",
+"alt": "A young boy receives a haircut from a barber using electric clippers inside a barbershop.",
+"requete": "child haircut salon",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7697358
+},
+"mariage-01": {
+"photographe": "Алёна",
+"page": "https://www.pexels.com/photo/back-view-of-a-bride-8501679/",
+"alt": "Back view of bride with elegant hairstyle holding a bouquet of white roses indoors.",
+"requete": "bridal hairstyle updo back",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 8501679
+},
+"mariage-02": {
+"photographe": "adrian vieriu",
+"page": "https://www.pexels.com/photo/photo-of-a-woman-s-hair-with-roses-11654504/",
+"alt": "Stunning back-view portrait of a woman in an elegant updo adorned with roses and fur wrap.",
+"requete": "bridal hairstyle updo back",
+"portrait": false,
+"l": 1600,
+"h": 1065,
+"pexels_id": 11654504
+},
+"mariage-03": {
+"photographe": "Keith Lobo",
+"page": "https://www.pexels.com/photo/elegant-hairstyle-of-anonymous-young-lady-standing-in-room-8881953/",
+"alt": "Back view of unrecognizable young female with elegant braided hairstyle decorated with gentle white flowers in festive attire standing in room",
+"requete": "wedding hair bun flowers",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8881953
+},
+"mariage-04": {
+"photographe": "Andrej Zeman",
+"page": "https://www.pexels.com/photo/bride-with-flowers-in-her-hair-5589755/",
+"alt": "Delicate bridal hairstyle adorned with fresh flowers, perfect for a wedding day look.",
+"requete": "wedding hair bun flowers",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5589755
+},
+"mariage-05": {
+"photographe": "Filipp Romanovski",
+"page": "https://www.pexels.com/photo/bride-wearing-a-bun-19879697/",
+"alt": "Back view of a brunette bride with a floral-adorned bun, perfect for elegant weddings.",
+"requete": "bridal hairstyle updo back",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 19879697
+},
+"mariage-06": {
+"photographe": "Alexander Mass",
+"page": "https://www.pexels.com/photo/elegant-bridal-hairstyle-from-above-31255042/",
+"alt": "Overhead view of elegant bridal hairstyle with pearls on wedding day.",
+"requete": "wedding hair bun flowers",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 31255042
+},
+"mariage-07": {
+"photographe": "Rene Terp",
+"page": "https://www.pexels.com/photo/braid-on-woman-back-5157580/",
+"alt": "A woman with a stylish braided hairstyle featuring long, brown hair, captured indoors with soft lighting.",
+"requete": "bride hairstyle braid",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5157580
+},
+"bac-01": {
+"photographe": "Oleskandra Biliak",
+"page": "https://www.pexels.com/photo/washing-woman-hair-at-hairdresser-23349910/",
+"alt": "Close-up of a woman getting her hair washed at a salon, highlighting professional care.",
+"requete": "hair wash salon sink",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 23349910
+},
+"bac-02": {
+"photographe": "Oleskandra Biliak",
+"page": "https://www.pexels.com/photo/a-hairdresser-washing-womans-hair-23349908/",
+"alt": "Woman enjoying a calming hair wash with foam and massage at a beauty salon.",
+"requete": "shampoo hair salon basin",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 23349908
+},
+"bac-03": {
+"photographe": "Oleskandra Biliak",
+"page": "https://www.pexels.com/photo/washing-woman-hair-at-hairdresser-23349900/",
+"alt": "A woman enjoys a relaxing hair wash at a salon sink, showcasing a calm pampering moment.",
+"requete": "hair wash salon sink",
+"portrait": true,
+"l": 1133,
+"h": 1600,
+"pexels_id": 23349900
+},
+"bac-04": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/a-woman-having-her-hair-washed-on-a-salon-sink-7755473/",
+"alt": "A woman enjoys a relaxing hair wash at a salon. Captured in a cozy indoor setting.",
+"requete": "hair wash salon sink",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7755473
+}
+}

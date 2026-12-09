@@ -1,0 +1,132 @@
+{
+ "vedette": [
+  "dessus-08"
+ ],
+ "rond-framboise": [
+  "dessus-12"
+ ],
+ "rond-chocolat": [
+  "dessus-10",
+  "dessus-04",
+  "dessus-09"
+ ],
+ "rond-citron": [
+  "dessus-13"
+ ],
+ "rond-vanille": [
+  "dessus-08",
+  "dessus-06"
+ ],
+ "rond-caramel": [
+  "dessus-11"
+ ],
+ "rond-fruits": [
+  "dessus-01",
+  "dessus-03"
+ ],
+ "hero-macro": [
+  "macro-01",
+  "macro-04",
+  "macro-12",
+  "macro-07"
+ ],
+ "macro-glacage": [
+  "macro-01"
+ ],
+ "macro-feuilletage": [
+  "macro-02",
+  "macro-03",
+  "macro-04"
+ ],
+ "macro-creme": [
+  "macro-05",
+  "macro-06",
+  "macro-07"
+ ],
+ "macro-chocolat": [
+  "macro-08",
+  "macro-09"
+ ],
+ "macro-sucre": [
+  "macro-10",
+  "macro-11",
+  "macro-12"
+ ],
+ "macro-caramel": [
+  "macro-13"
+ ],
+ "piece-eclair": [
+  "creation-01",
+  "creation-02",
+  "creation-03"
+ ],
+ "piece-macarons": [
+  "creation-04",
+  "creation-05"
+ ],
+ "piece-parisbrest": [
+  "creation-06"
+ ],
+ "piece-millefeuille": [
+  "creation-07"
+ ],
+ "piece-entremet": [
+  "creation-08",
+  "creation-09"
+ ],
+ "piece-tartecitron": [
+  "creation-10"
+ ],
+ "piece-bonbons": [
+  "chocolat-01",
+  "chocolat-02"
+ ],
+ "commande-mariage": [
+  "commande-01"
+ ],
+ "saison-buche": [
+  "saison-01",
+  "saison-02"
+ ],
+ "saison-galette": [
+  "saison-03"
+ ],
+ "saison-paques": [
+  "saison-04",
+  "saison-05"
+ ],
+ "saison-fraisier": [
+  "saison-06"
+ ],
+ "saison-ete": [
+  "saison-07"
+ ],
+ "saison-automne": [
+  "saison-08"
+ ],
+ "saison-marron": [
+  "saison-09"
+ ],
+ "maison-a": [
+  "maison-01",
+  "maison-03"
+ ],
+ "maison-b": [
+  "maison-02",
+  "maison-06"
+ ],
+ "maison-c": [
+  "maison-05",
+  "maison-07"
+ ],
+ "maison-the": [
+  "maison-04",
+  "maison-07"
+ ],
+ "piece-pistache": [
+  "creation-03"
+ ],
+ "piece-tablette": [
+  "macro-09"
+ ]
+}

@@ -1,0 +1,512 @@
+{
+"sticker-01": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/close-up-shot-of-woman-s-hands-in-pink-background-8182312/",
+"alt": "Close-up of a woman's hands with a minimalist ring set against a pink background, capturing elegance and simplicity.",
+"requete": "manicure hand pink background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8182312
+},
+"sticker-02": {
+"photographe": "SHVETS production",
+"page": "https://www.pexels.com/photo/photo-of-woman-s-hands-9775263/",
+"alt": "Close-up of graceful hands against a pastel pink backdrop, showcasing skincare beauty.",
+"requete": "manicure hand pink background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 9775263
+},
+"sticker-03": {
+"photographe": "SHVETS production",
+"page": "https://www.pexels.com/photo/hands-with-manicured-nails-9775261/",
+"alt": "Close-up of elegant manicured hands with a pink background, showcasing nail care and beauty.",
+"requete": "manicure hand pink background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 9775261
+},
+"sticker-04": {
+"photographe": "mehrab zahedbeigi",
+"page": "https://www.pexels.com/photo/pink-flower-on-hand-with-polished-nails-20758448/",
+"alt": "Close-up of a woman's hand with pink nails and a pink flower, showcasing delicate beauty.",
+"requete": "manicure hand pink background",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 20758448
+},
+"sticker-05": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/person-holding-a-round-coin-5871319/",
+"alt": "Detailed close-up of a hand with colorful nails holding an antique silver coin against a pink background.",
+"requete": "hand nails isolated colorful background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5871319
+},
+"sticker-06": {
+"photographe": "Anna Shvets",
+"page": "https://www.pexels.com/photo/close-up-of-colored-finger-nails-11124894/",
+"alt": "Close-up of a hand with orange nails and green jacket, vibrant yellow background.",
+"requete": "hand nails isolated colorful background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 11124894
+},
+"sticker-07": {
+"photographe": "Anna Shvets",
+"page": "https://www.pexels.com/photo/close-up-photo-of-manicured-nails-11124899/",
+"alt": "Close-up of a hand with vibrant orange nail polish against a bold yellow backdrop.",
+"requete": "hand nails isolated colorful background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 11124899
+},
+"sticker-08": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/person-wearing-watches-5870541/",
+"alt": "A hand with stylish nail art and two watches against a vibrant yellow background.",
+"requete": "hand nails isolated colorful background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5870541
+},
+"sticker-09": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/fingers-with-nail-polish-5870539/",
+"alt": "Close-up of a hand with vibrant patterned nail art against a bright yellow background.",
+"requete": "manicured hand yellow background",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5870539
+},
+"sticker-10": {
+"photographe": "Anna Shvets",
+"page": "https://www.pexels.com/photo/woman-wearing-orange-blazer-in-a-studio-11124884/",
+"alt": "Stylish orange manicured hands in orange sleeves on a vibrant yellow backdrop, highlighting bold fashion.",
+"requete": "manicured hand yellow background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 11124884
+},
+"sticker-11": {
+"photographe": "Ron Lach",
+"page": "https://www.pexels.com/photo/person-holding-a-blush-on-8128692/",
+"alt": "Minimalist photo of hands with pink nails holding a blush jar against a blue background.",
+"requete": "hand with colorful nails studio background",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8128692
+},
+"sticker-12": {
+"photographe": "Anna Shvets",
+"page": "https://www.pexels.com/photo/woman-wearing-green-leather-jacket-in-a-studio-11124890/",
+"alt": "Close-up of a woman's hand with yellow nails on a green leather jacket against a yellow background.",
+"requete": "manicured hand yellow background",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 11124890
+},
+"nailart-01": {
+"photographe": "Salim Da",
+"page": "https://www.pexels.com/photo/elegant-hand-with-red-manicure-and-stylish-nails-34871563/",
+"alt": "Close-up of a hand with red manicure and artistic nail design against a blue background.",
+"requete": "nail art colorful close up",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 34871563
+},
+"nailart-02": {
+"photographe": "Ssümçiğ",
+"page": "https://www.pexels.com/photo/close-up-of-stylish-manicure-with-colorful-nails-38283820/",
+"alt": "Elegant hands showcasing a vibrant multicolored manicure with unique designs.",
+"requete": "nail art colorful close up",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 38283820
+},
+"nailart-03": {
+"photographe": "Valeria Boltneva",
+"page": "https://www.pexels.com/photo/pink-manicure-939836/",
+"alt": "A close-up of a woman's hand displaying a stylish pink glitter manicure, highlighting nail art details.",
+"requete": "nail art colorful close up",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 939836
+},
+"nailart-04": {
+"photographe": "Salim Da",
+"page": "https://www.pexels.com/photo/elegant-hand-with-nail-art-and-ring-34835287/",
+"alt": "Close-up of a hand with pink and white nail art and a silver ring, set against a soft background.",
+"requete": "pastel nail art",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 34835287
+},
+"nailart-05": {
+"photographe": "Anna Shvets",
+"page": "https://www.pexels.com/photo/a-woman-in-blue-and-white-sweater-11124910/",
+"alt": "Close-up of beautifully manicured nails with vibrant nail polish colors, paired with a stylish striped sweater.",
+"requete": "pastel nail art",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 11124910
+},
+"nailart-06": {
+"photographe": "Râmbeț Ioana",
+"page": "https://www.pexels.com/photo/woman-hand-holding-plastic-cupcake-11866583/",
+"alt": "Close-up of a woman's hand with pastel nail polish holding a colorful plastic cupcake toy.",
+"requete": "pastel nail art",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 11866583
+},
+"nailart-07": {
+"photographe": "Casa Rio Beauty Salon",
+"page": "https://www.pexels.com/photo/elegant-manicured-hands-with-silver-nails-41062001/",
+"alt": "A close-up of elegantly manicured hands with metallic silver nails against a soft background.",
+"requete": "chrome nails",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 41062001
+},
+"nailart-08": {
+"photographe": "Casa Rio Beauty Salon",
+"page": "https://www.pexels.com/photo/elegant-silver-manicure-in-fashionable-style-41062006/",
+"alt": "Close-up of hands showcasing an elegant silver manicure with almond-shaped nails, perfect for fashion trends.",
+"requete": "chrome nails",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 41062006
+},
+"nailart-09": {
+"photographe": "Salim Da",
+"page": "https://www.pexels.com/photo/stylish-leopard-print-and-black-nail-art-34835304/",
+"alt": "Close-up of a hand showcasing leopard print and black nail art, stylish and trendy.",
+"requete": "chrome nails",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 34835304
+},
+"nailart-10": {
+"photographe": "honggyu kim",
+"page": "https://www.pexels.com/photo/close-up-of-woman-manicure-18730147/",
+"alt": "Close-up of women's hands showcasing artistic black and white nail art with ornate embellishments.",
+"requete": "chrome nails",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 18730147
+},
+"nailart-11": {
+"photographe": "Ivan S",
+"page": "https://www.pexels.com/photo/close-up-of-a-cleanser-with-glitters-7161617/",
+"alt": "Detailed shot of a manicured hand with glitters, showcasing beauty and skincare elements.",
+"requete": "glitter nails close up",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7161617
+},
+"nailart-12": {
+"photographe": "Salim Da",
+"page": "https://www.pexels.com/photo/close-up-of-artistic-pink-manicure-with-glitter-34835283/",
+"alt": "A detailed shot of a hand with pink glittery manicure, showcasing elegant nail art and a silver ring.",
+"requete": "glitter nails close up",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 34835283
+},
+"nailart-13": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/person-with-nail-art-on-yellow-glitter-5871920/",
+"alt": "Close-up of a hand with creative nail art partially buried in vibrant yellow sand.",
+"requete": "glitter nails close up",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5871920
+},
+"nailart-14": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/fingers-with-nail-art-5871927/",
+"alt": "Striking nail art with zebra patterns amidst vibrant yellow and blue hues. Captivating and stylish.",
+"requete": "glitter nails close up",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5871927
+},
+"nailart-15": {
+"photographe": "Salim Da",
+"page": "https://www.pexels.com/photo/close-up-of-stylish-manicure-with-leopard-print-34835305/",
+"alt": "Elegant close-up of a hand showcasing black and leopard print nails, perfect for fashion and beauty themes.",
+"requete": "cute nail art",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 34835305
+},
+"nailart-16": {
+"photographe": "Salim Da",
+"page": "https://www.pexels.com/photo/manicured-hand-with-pink-and-glitter-nail-art-34835286/",
+"alt": "Close-up of a hand with pink nails and glitter design on red fluffy surface.",
+"requete": "glitter nails close up",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 34835286
+},
+"nailart-17": {
+"photographe": "Salim Da",
+"page": "https://www.pexels.com/photo/trendy-leopard-print-manicure-close-up-34835299/",
+"alt": "Close-up of a stylish hand with black and leopard print nail art.",
+"requete": "cute nail art",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 34835299
+},
+"salon-01": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/person-with-red-nail-polish-3997384/",
+"alt": "Professional hand treatment features a stylish red manicure at a modern nail salon.",
+"requete": "nail salon manicure",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 3997384
+},
+"salon-02": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/person-with-red-nail-polish-3997381/",
+"alt": "Close-up of red manicured nails during a salon session with nail tools.",
+"requete": "nail salon manicure",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 3997381
+},
+"salon-03": {
+"photographe": "cottonbro studio",
+"page": "https://www.pexels.com/photo/person-with-red-manicure-3997397/",
+"alt": "Close-up of a professional manicure with red nail polish in a beauty salon.",
+"requete": "nail salon manicure",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 3997397
+},
+"salon-04": {
+"photographe": "Leeloo The First",
+"page": "https://www.pexels.com/photo/woman-getting-professional-manicure-4677850/",
+"alt": "Close-up of a professional manicure using a nail dryer in a salon setting.",
+"requete": "manicurist applying gel polish",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 4677850
+},
+"salon-05": {
+"photographe": "Leeloo The First",
+"page": "https://www.pexels.com/photo/a-manicurist-holding-nail-brushes-4677854/",
+"alt": "Close-up of a manicurist applying gel polish to a client's nails with precision.",
+"requete": "manicurist applying gel polish",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 4677854
+},
+"salon-06": {
+"photographe": "Kerim Eveyik",
+"page": "https://www.pexels.com/photo/professional-manicure-session-in-istanbul-37033371/",
+"alt": "Close-up of a professional manicure session in Istanbul, showcasing detailed nail art prep.",
+"requete": "manicurist applying gel polish",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 37033371
+},
+"salon-07": {
+"photographe": "Alexander Mass",
+"page": "https://www.pexels.com/photo/elegant-manicure-application-in-soft-lighting-39873703/",
+"alt": "Close-up of elegant hand applying nail polish, capturing the essence of beauty and self-care in soft lighting.",
+"requete": "manicurist applying gel polish",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 39873703
+},
+"salon-08": {
+"photographe": "Kerim Eveyik",
+"page": "https://www.pexels.com/photo/manicure-process-precision-hand-care-in-istanbul-37033378/",
+"alt": "Close-up of a professional manicure process with cuticle trimming in Istanbul.",
+"requete": "nail technician working",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 37033378
+},
+"salon-09": {
+"photographe": "Kerim Eveyik",
+"page": "https://www.pexels.com/photo/professional-manicure-with-artistic-nail-designs-37033372/",
+"alt": "Close-up of a professional manicurist creating artistic nail designs in a beauty salon.",
+"requete": "nail technician working",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 37033372
+},
+"salon-10": {
+"photographe": "Leeloo The First",
+"page": "https://www.pexels.com/photo/professional-manicure-in-close-up-4677852/",
+"alt": "Detailed view of a professional manicurist working on a client's nails, showcasing nail care.",
+"requete": "manicurist applying gel polish",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 4677852
+},
+"pieds-01": {
+"photographe": "Andrea Mosti",
+"page": "https://www.pexels.com/photo/close-up-of-womans-feet-with-pink-toenails-on-glittery-background-17056223/",
+"alt": "Close-up of a woman's feet with pink painted toenails against a sparkling glitter backdrop.",
+"requete": "pedicure colorful",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 17056223
+},
+"pieds-02": {
+"photographe": "Marcus Aurelius",
+"page": "https://www.pexels.com/photo/person-applying-nail-polish-9789204/",
+"alt": "A person applying nail polish to their toes, focusing on personal care and beauty routines.",
+"requete": "pedicure colorful",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 9789204
+},
+"pieds-03": {
+"photographe": "Marcus Aurelius",
+"page": "https://www.pexels.com/photo/person-doing-a-pedicure-9789207/",
+"alt": "Close-up of a person painting toenails with a brush on a bed, capturing a relaxing pedicure moment.",
+"requete": "pedicure colorful",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9789207
+},
+"pieds-04": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/barefoot-of-a-woman-with-manicured-nails-on-a-white-textile-6660617/",
+"alt": "A woman's painted toenails peeking from soft white linen sheets, conveying comfort and relaxation.",
+"requete": "painted toenails",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6660617
+},
+"pieds-05": {
+"photographe": "Olga Shiryaeva",
+"page": "https://www.pexels.com/photo/red-pedicure-on-acupressure-wooden-boards-34441483/",
+"alt": "Feet with red pedicure standing on wooden acupressure boards for health benefits.",
+"requete": "painted toenails",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 34441483
+},
+"flacons-01": {
+"photographe": "Los Muertos Crew",
+"page": "https://www.pexels.com/photo/variety-of-colorful-nail-polish-7615877/",
+"alt": "Elegant pastel nail polish bottles with green leaves in a soft, natural setting.",
+"requete": "colorful nail polish bottles",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7615877
+},
+"flacons-02": {
+"photographe": "DS stories",
+"page": "https://www.pexels.com/photo/green-liquid-on-clear-glass-bottle-7256116/",
+"alt": "Pastel nail polish bottles with vibrant spills on a gray background.",
+"requete": "colorful nail polish bottles",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7256116
+},
+"flacons-03": {
+"photographe": "Los Muertos Crew",
+"page": "https://www.pexels.com/photo/close-up-of-cosmetics-7615876/",
+"alt": "Various nail polish bottles arranged artistically with green leaves in soft daylight.",
+"requete": "colorful nail polish bottles",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 7615876
+},
+"flacons-04": {
+"photographe": "DS stories",
+"page": "https://www.pexels.com/photo/close-up-shot-of-spilled-cosmetic-products-7256103/",
+"alt": "Three pastel nail polish bottles spilling on a minimalist grey background, creating a soothing aesthetic.",
+"requete": "colorful nail polish bottles",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7256103
+},
+"flacons-05": {
+"photographe": "DS stories",
+"page": "https://www.pexels.com/photo/close-up-shot-of-cosmetic-products-on-a-gray-surface-7256105/",
+"alt": "Three pastel nail polish bottles elegantly arranged on a neutral gray surface. Perfect for beauty product promotions.",
+"requete": "colorful nail polish bottles",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7256105
+},
+"flacons-06": {
+"photographe": "Moose Photos",
+"page": "https://www.pexels.com/photo/spilled-white-nail-polish-on-pink-surface-1029894/",
+"alt": "Artistic top view of blue nail polish spill on a pink background with copyspace.",
+"requete": "nail polish pastel",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 1029894
+},
+"flacons-07": {
+"photographe": "DS stories",
+"page": "https://www.pexels.com/photo/close-up-shot-of-cosmetic-products-on-a-gray-surface-7256111/",
+"alt": "Three colorful nail polish brushes with pastel drops on a gray surface.",
+"requete": "nail polish pastel",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7256111
+}
+}
