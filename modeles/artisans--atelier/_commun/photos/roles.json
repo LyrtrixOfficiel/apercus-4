@@ -1,0 +1,245 @@
+{
+"matiere-isolation": [
+"chantierisol-03",
+"isolation-01",
+"chantierisol-04"
+],
+"travail-isolation": [
+"isolation-03",
+"isolation-04",
+"isolation-05",
+"isolation-06",
+"isolation-07",
+"isolation-02",
+"chantierisol-02"
+],
+"combles": [
+"chantierisol-01",
+"isolation-01",
+"interieur-04"
+],
+"ite": [
+"isolation-02"
+],
+"plancher": [
+"chantierisol-03",
+"interieur-01"
+],
+"matiere-platrerie": [
+"platre-05",
+"platre-02",
+"platre-03"
+],
+"travail-platrerie": [
+"platre-01",
+"platre-04",
+"platre-08",
+"platre-09",
+"isolation-04",
+"isolation-06"
+],
+"matiere-maconnerie": [
+"brique-01",
+"brique-02",
+"brique-03",
+"brique-04"
+],
+"travail-maconnerie": [
+"platre-06",
+"maison-02",
+"maison-05",
+"maison-01",
+"outils-01"
+],
+"matiere-renovation": [
+"brique-02",
+"bois-03",
+"platre-05"
+],
+"travail-renovation": [
+"interieur-01",
+"interieur-02",
+"interieur-03",
+"platre-04",
+"maison-04",
+"platre-06"
+],
+"matiere-peinture": [
+"menuiserie-08",
+"menuiserie-09",
+"platre-05"
+],
+"travail-peinture": [
+"isolation-05",
+"platre-08",
+"interieur-02",
+"interieur-03",
+"platre-09"
+],
+"matiere-couverture": [
+"ardoise-01",
+"ardoise-02",
+"ardoise-04",
+"toiture-05",
+"toiture-06"
+],
+"travail-couverture": [
+"toiture-01",
+"toiture-02",
+"toiture-03",
+"toiture-04",
+"toiture-07",
+"toiture-08",
+"ardoise-03"
+],
+"matiere-charpente": [
+"chantierisol-04",
+"bois-01",
+"bois-03"
+],
+"travail-charpente": [
+"chantierisol-05",
+"chantierisol-01",
+"toiture-03",
+"outils-07"
+],
+"matiere-menuiserie": [
+"bois-01",
+"bois-02",
+"bois-03",
+"bois-04"
+],
+"travail-menuiserie": [
+"menuiserie-01",
+"menuiserie-02",
+"menuiserie-03",
+"menuiserie-04",
+"menuiserie-05",
+"menuiserie-06",
+"menuiserie-07",
+"menuiserie-11",
+"menuiserie-12",
+"outils-06",
+"outils-07"
+],
+"matiere-plomberie": [
+"cuivre-01",
+"cuivre-02",
+"plomberie-02"
+],
+"travail-plomberie": [
+"plomberie-01",
+"plomberie-03",
+"plomberie-04",
+"plomberie-05",
+"plomberie-06",
+"plomberie-07"
+],
+"matiere-chauffage": [
+"chauffage-06",
+"chauffage-03",
+"cuivre-02"
+],
+"travail-chauffage": [
+"chauffage-01",
+"chauffage-02",
+"chauffage-04",
+"chauffage-05",
+"chauffage-07",
+"plomberie-05",
+"plomberie-06"
+],
+"matiere-electricite": [
+"cables-01",
+"cables-02",
+"cables-03"
+],
+"travail-electricite": [
+"electricite-01",
+"electricite-02",
+"electricite-03",
+"electricite-04",
+"electricite-05",
+"electricite-06",
+"electricite-07"
+],
+"matiere-solaire": [
+"solaire-07",
+"solaire-06",
+"solaire-02"
+],
+"travail-solaire": [
+"solaire-01",
+"solaire-02",
+"solaire-03",
+"solaire-04",
+"solaire-05"
+],
+"matiere-ventilation": [
+"chantierisol-02",
+"plomberie-07",
+"cables-03"
+],
+"travail-ventilation": [
+"chauffage-02",
+"plomberie-06",
+"isolation-04",
+"interieur-04"
+],
+"matiere-etancheite": [
+"ardoise-01",
+"toiture-05",
+"ardoise-02"
+],
+"travail-etancheite": [
+"toiture-02",
+"toiture-04",
+"toiture-07",
+"ardoise-03"
+],
+"matiere-carrelage": [
+"platre-07",
+"brique-03"
+],
+"travail-carrelage": [
+"platre-07",
+"plomberie-03",
+"plomberie-04",
+"interieur-01"
+],
+"plan": [
+"plan-01",
+"plan-02",
+"plan-03",
+"plan-04",
+"plan-05",
+"plan-06",
+"plan-07",
+"plan-08"
+],
+"outils": [
+"outils-01",
+"outils-02",
+"outils-03",
+"outils-04",
+"outils-05",
+"outils-08"
+],
+"maison": [
+"maison-01",
+"maison-02",
+"maison-03",
+"maison-04",
+"maison-05",
+"maison-06",
+"maison-07",
+"maison-08",
+"menuiserie-09",
+"menuiserie-10"
+],
+"velux": [
+"velux-01",
+"velux-02",
+"velux-03"
+]
+}

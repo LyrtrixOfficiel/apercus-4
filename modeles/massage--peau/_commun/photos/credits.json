@@ -1,0 +1,572 @@
+{
+"dos-01": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/a-tattooed-woman-getting-a-back-massage-6629613/",
+"alt": "A serene spa setting captures a relaxing back massage, enhancing wellness.",
+"requete": "back massage oil hands",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6629613
+},
+"dos-02": {
+"photographe": "Nothing Ahead",
+"page": "https://www.pexels.com/photo/relaxing-back-massage-therapy-session-37719647/",
+"alt": "A soothing massage therapy session focused on relaxation and wellness.",
+"requete": "back massage oil hands",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 37719647
+},
+"dos-03": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/a-masseuse-massaging-a-woman-6629610/",
+"alt": "A soothing massage session in a tranquil spa, focusing on relaxation and wellness.",
+"requete": "back massage oil hands",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6629610
+},
+"dos-04": {
+"photographe": "Nothing Ahead",
+"page": "https://www.pexels.com/photo/relaxing-outdoor-massage-therapy-session-37719557/",
+"alt": "A soothing outdoor massage session focusing on relaxation and wellness, enhancing physical and mental health.",
+"requete": "back massage oil hands",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 37719557
+},
+"dos-05": {
+"photographe": "Nothing Ahead",
+"page": "https://www.pexels.com/photo/relaxing-back-massage-therapy-session-37719642/",
+"alt": "Experienced hands providing a relaxing massage on a client's back, enhancing wellness and relaxation.",
+"requete": "back massage oil hands",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 37719642
+},
+"dos-06": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/a-person-having-a-body-massage-6628701/",
+"alt": "Hands massaging a person's back for relaxation in a calming indoor setting.",
+"requete": "massage therapist hands back close up",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628701
+},
+"dos-07": {
+"photographe": "Nothing Ahead",
+"page": "https://www.pexels.com/photo/professional-massage-therapy-session-in-spa-setting-37719671/",
+"alt": "Close-up of a relaxing massage therapy session, focusing on hand technique and skin care.",
+"requete": "massage therapist hands back close up",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 37719671
+},
+"dos-08": {
+"photographe": "Tima Miroshnichenko",
+"page": "https://www.pexels.com/photo/close-up-shot-of-a-person-massaging-the-shoulder-of-an-another-person-6188052/",
+"alt": "A calming shoulder massage for wellness and relaxation indoors.",
+"requete": "oil massage shoulders",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6188052
+},
+"dos-09": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/a-woman-having-a-massage-6628611/",
+"alt": "A serene massage session indoors highlighting hands-on body care and relaxation.",
+"requete": "relaxing back massage spa",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6628611
+},
+"dos-10": {
+"photographe": "Nothing Ahead",
+"page": "https://www.pexels.com/photo/relaxing-back-massage-therapy-session-37719555/",
+"alt": "A soothing massage session focusing on relaxation and healing touch techniques.",
+"requete": "relaxing back massage spa",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 37719555
+},
+"huile-01": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/a-masseuse-pouring-oil-on-her-hand-6629607/",
+"alt": "Close-up of a masseuse pouring massage oil during a relaxing spa session indoors.",
+"requete": "massage oil pouring skin",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6629607
+},
+"huile-02": {
+"photographe": "Sherin",
+"page": "https://www.pexels.com/photo/close-up-shot-of-a-person-holding-an-essential-oil-11187410/",
+"alt": "A person pouring essential oil into their hand with bright indoor lighting, showcasing relaxation and wellness.",
+"requete": "massage oil pouring skin",
+"portrait": true,
+"l": 899,
+"h": 1600,
+"pexels_id": 11187410
+},
+"huile-03": {
+"photographe": "Ekaterina Mitkina",
+"page": "https://www.pexels.com/photo/hand-pouring-oil-on-skin-10976260/",
+"alt": "A hand pouring oil onto skin for a soothing massage in a spa setting.",
+"requete": "massage oil pouring skin",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 10976260
+},
+"huile-04": {
+"photographe": "Shiny Diamond",
+"page": "https://www.pexels.com/photo/person-holding-white-and-gold-dropper-3762879/",
+"alt": "Close-up of hand applying serum with dropper on peach background. Perfect for beauty and skincare themes.",
+"requete": "oil drop on skin",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 3762879
+},
+"huile-05": {
+"photographe": "Shiny Diamond",
+"page": "https://www.pexels.com/photo/person-holding-serum-bottle-3762882/",
+"alt": "Close-up of hands using a dropper to apply skincare serum, ideal for health and beauty content.",
+"requete": "oil drop on skin",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 3762882
+},
+"huile-06": {
+"photographe": "Shiny Diamond",
+"page": "https://www.pexels.com/photo/persons-hand-on-orange-background-3762880/",
+"alt": "Close-up of hands with oil on peach background, emphasizing skincare and wellness.",
+"requete": "body oil hands",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 3762880
+},
+"peau-01": {
+"photographe": "Clara Ngo",
+"page": "https://www.pexels.com/photo/topless-woman-standing-near-white-wall-4026254/",
+"alt": "Artistic close-up of a woman's bare shoulder in soft lighting.",
+"requete": "bare shoulder soft light",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 4026254
+},
+"peau-02": {
+"photographe": "Anastasia Lashkevich",
+"page": "https://www.pexels.com/photo/bare-shoulder-of-a-person-8873933/",
+"alt": "A close-up view of a woman's bare shoulder adorned with a delicate necklace, showcasing elegance and simplicity outdoors.",
+"requete": "bare shoulder soft light",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 8873933
+},
+"peau-03": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/close-up-photo-of-human-skin-6642939/",
+"alt": "An artistic close-up photograph showcasing the natural folds and texture of human skin under soft lighting.",
+"requete": "skin close up warm light",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6642939
+},
+"peau-04": {
+"photographe": "Ekaterina Swiss",
+"page": "https://www.pexels.com/photo/bare-shoulder-of-a-young-woman-7902689/",
+"alt": "Detailed view of a woman's shoulder and skin tone with natural lighting.",
+"requete": "skin close up warm light",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7902689
+},
+"peau-05": {
+"photographe": "Veronica",
+"page": "https://www.pexels.com/photo/topless-back-of-a-person-5495189/",
+"alt": "Artistic silhouette of a person with sunlight casting shadows on skin.",
+"requete": "bare back sunlight",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5495189
+},
+"peau-06": {
+"photographe": "Armin  Rimoldi",
+"page": "https://www.pexels.com/photo/unrecognizable-shirtless-man-adjusting-long-black-hair-5301586/",
+"alt": "Back view anonymous male with naked torso adjusting long dark hair against gray wall in studio during photo session",
+"requete": "bare back sunlight",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5301586
+},
+"peau-07": {
+"photographe": "Maxim Shevchenko",
+"page": "https://www.pexels.com/photo/back-view-of-woman-in-white-shirt-13171299/",
+"alt": "Sophisticated back view of a woman in a draped white shirt on a clean background.",
+"requete": "bare back sunlight",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 13171299
+},
+"peau-08": {
+"photographe": "Heyy  Kazz",
+"page": "https://www.pexels.com/photo/charming-black-woman-in-stylish-outfit-6778208/",
+"alt": "Back view of slim African American female with dark hair in stylish clothes standing in studio against dark orange background",
+"requete": "bare back sunlight",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6778208
+},
+"draps-01": {
+"photographe": "Diana ✨",
+"page": "https://www.pexels.com/photo/crinkled-white-bed-sheets-in-soft-light-28513849/",
+"alt": "An artistic close-up of crumpled white bed sheets in soft, warm lighting.",
+"requete": "white linen sheets light",
+"portrait": false,
+"l": 1600,
+"h": 1065,
+"pexels_id": 28513849
+},
+"draps-02": {
+"photographe": "Lum3n",
+"page": "https://www.pexels.com/photo/black-and-beige-book-on-white-bed-sheet-1410227/",
+"alt": "A serene bedroom scene with soft white sheets and a book, evoking relaxation and calm.",
+"requete": "white linen sheets light",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 1410227
+},
+"draps-03": {
+"photographe": "Kate L",
+"page": "https://www.pexels.com/photo/cozy-natural-linen-bedding-texture-close-up-30618181/",
+"alt": "Soft and textured beige linen bedding fabric forming natural folds, perfect for interior decor themes.",
+"requete": "linen fabric texture warm",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 30618181
+},
+"draps-04": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/close-up-photo-of-beige-textile-4862909/",
+"alt": "A close-up shot of textured beige fabric with natural wrinkles and folds.",
+"requete": "linen fabric texture warm",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 4862909
+},
+"draps-05": {
+"photographe": "Davis  Vidal",
+"page": "https://www.pexels.com/photo/close-up-photo-of-a-smooth-cream-textile-8465944/",
+"alt": "Elegantly draped beige fabric creating graceful folds and a soft texture.",
+"requete": "linen fabric texture warm",
+"portrait": false,
+"l": 1600,
+"h": 1064,
+"pexels_id": 8465944
+},
+"draps-06": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/stack-of-light-beige-towels-on-white-stool-4210372/",
+"alt": "Stack of soft clean light beige folded towels placed on white minimalist stool against beige wall in daylight",
+"requete": "folded towels neutral",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 4210372
+},
+"draps-07": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/settee-by-the-window-6628520/",
+"alt": "Tranquil massage room setup with natural light from large windows, perfect for relaxation.",
+"requete": "massage table room natural light",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628520
+},
+"mains-01": {
+"photographe": "Angela Roma",
+"page": "https://www.pexels.com/photo/female-hand-and-nails-7479548/",
+"alt": "A detailed close-up of two hands gently touching, showcasing human connection and skin texture.",
+"requete": "hands close up warm light",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7479548
+},
+"mains-02": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/close-up-shot-of-woman-s-hands-in-pink-background-8182312/",
+"alt": "Close-up of a woman's hands with a minimalist ring set against a pink background, capturing elegance and simplicity.",
+"requete": "hands on skin gentle",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8182312
+},
+"mains-03": {
+"photographe": "Angela Roma",
+"page": "https://www.pexels.com/photo/close-up-photo-of-person-s-fingers-7479550/",
+"alt": "A detailed image capturing a soft touch on smooth skin, emphasizing tenderness and care.",
+"requete": "hands on skin gentle",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7479550
+},
+"mains-04": {
+"photographe": "Juan Pablo Serrano",
+"page": "https://www.pexels.com/photo/person-touching-hand-1242349/",
+"alt": "Close-up of hands gently caressing each other, symbolizing self-care and softness.",
+"requete": "hands on skin gentle",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 1242349
+},
+"mains-05": {
+"photographe": "Angela Roma",
+"page": "https://www.pexels.com/photo/crop-diverse-multiracial-people-touching-hands-gently-7480283/",
+"alt": "Closeup of crop anonymous multiracial people touching hands of each other tenderly during intimate moments",
+"requete": "hands on skin gentle",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7480283
+},
+"mains-06": {
+"photographe": "Angela Roma",
+"page": "https://www.pexels.com/photo/hand-touching-skin-of-ethnic-person-7480001/",
+"alt": "Hand with veins on fingers touching skin of ethnic unrecognizable person in dark room",
+"requete": "hands on skin gentle",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7480001
+},
+"pieds-01": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/a-person-having-a-foot-massage-6628700/",
+"alt": "Hands massaging a foot to provide relaxation and promote wellness indoors.",
+"requete": "foot massage reflexology",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628700
+},
+"pieds-02": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/a-person-having-a-foot-massage-6628705/",
+"alt": "Experience ultimate relaxation with a soothing foot massage in a calming indoor environment.",
+"requete": "foot massage reflexology",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628705
+},
+"pieds-03": {
+"photographe": "Ron Lach",
+"page": "https://www.pexels.com/photo/person-s-feet-in-close-up-shot-9146363/",
+"alt": "Calming spa scene showing relaxed feet wrapped in a towel, inviting tranquility.",
+"requete": "feet massage towel",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 9146363
+},
+"pieds-04": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/a-person-having-a-foot-massage-6628695/",
+"alt": "Soothing foot massage in a calm indoor setting, promoting relaxation and self-care.",
+"requete": "foot massage hands",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628695
+},
+"pieds-05": {
+"photographe": "Nataliya Vaitkevich",
+"page": "https://www.pexels.com/photo/baby-getting-a-foot-massage-5889964/",
+"alt": "Close-up of a baby's foot being gently massaged on a soft pink blanket.",
+"requete": "foot massage hands",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 5889964
+},
+"tete-01": {
+"photographe": "Oleskandra Biliak",
+"page": "https://www.pexels.com/photo/a-hairdresser-massaging-woman-head-23349902/",
+"alt": "Close-up of a woman receiving a soothing head massage and hair wash at a spa.",
+"requete": "head massage scalp",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 23349902
+},
+"tete-02": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/photo-of-a-woman-getting-a-face-massage-6628821/",
+"alt": "Woman enjoying a relaxing face massage indoors, eyes closed, with hands gently massaging temples.",
+"requete": "head massage scalp",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628821
+},
+"tete-03": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/close-up-photo-of-a-woman-getting-a-face-massage-6628807/",
+"alt": "A calming facial massage focusing on relaxation and skincare for a refreshing experience.",
+"requete": "face massage spa",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628807
+},
+"tete-04": {
+"photographe": "Tima Miroshnichenko",
+"page": "https://www.pexels.com/photo/person-s-hands-massaging-a-person-s-face-6187298/",
+"alt": "Close-up of hands performing a soothing facial massage for relaxation and wellness.",
+"requete": "face massage spa",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6187298
+},
+"enceinte-01": {
+"photographe": "Kinga Runo",
+"page": "https://www.pexels.com/photo/woman-hand-on-pregnant-abdomen-21327928/",
+"alt": "Close-up of a pregnant belly with shadows from lace fabric creating a serene atmosphere.",
+"requete": "pregnant belly hands soft light",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 21327928
+},
+"enceinte-02": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/a-pregnant-woman-in-white-top-and-white-pants-9214887/",
+"alt": "Close-up of a pregnant woman gently holding her belly, symbolizing maternity and motherhood.",
+"requete": "pregnant belly hands soft light",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9214887
+},
+"enceinte-03": {
+"photographe": "Douglas Mendes",
+"page": "https://www.pexels.com/photo/couple-hands-on-pregnant-woman-abdomen-18978126/",
+"alt": "Close-up of a couple tenderly cradling a pregnant belly in soft light, symbolizing love and anticipation.",
+"requete": "pregnant belly hands soft light",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 18978126
+},
+"shiatsu-01": {
+"photographe": "Tima Miroshnichenko",
+"page": "https://www.pexels.com/photo/person-massaging-the-palm-of-a-hand-6187840/",
+"alt": "A soothing hand massage captured during a calming spa treatment session.",
+"requete": "shiatsu massage",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6187840
+},
+"shiatsu-02": {
+"photographe": "Tima Miroshnichenko",
+"page": "https://www.pexels.com/photo/a-woman-doing-massage-on-a-client-s-leg-6188115/",
+"alt": "Professional Thai massage session with therapist applying pressure on client's leg for relaxation.",
+"requete": "thai massage stretching",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6188115
+},
+"shiatsu-03": {
+"photographe": "Tima Miroshnichenko",
+"page": "https://www.pexels.com/photo/a-masseuse-massaging-a-woman-6186774/",
+"alt": "A relaxing massage therapy session with a focus on professional stretching techniques for tension relief.",
+"requete": "thai massage stretching",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6186774
+},
+"shiatsu-04": {
+"photographe": "Tima Miroshnichenko",
+"page": "https://www.pexels.com/photo/close-up-shot-of-a-person-doing-a-massage-on-a-foot-6188032/",
+"alt": "Close-up of a soothing foot massage at a spa, promoting relaxation and wellness.",
+"requete": "thai massage stretching",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6188032
+},
+"lumiere-01": {
+"photographe": "Nothing Ahead",
+"page": "https://www.pexels.com/photo/shadows-of-leaves-on-beach-23499458/",
+"alt": "Artistic capture of leafy shadows creating a soft abstract pattern on sand-colored background.",
+"requete": "sunlight shadow wall warm",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 23499458
+},
+"lumiere-02": {
+"photographe": "Diana ✨",
+"page": "https://www.pexels.com/photo/abstract-sunlight-shadows-on-textured-wall-33312287/",
+"alt": "Soft shadows and sunlight patterns create an abstract effect on a textured wall.",
+"requete": "sunlight shadow wall warm",
+"portrait": true,
+"l": 1065,
+"h": 1600,
+"pexels_id": 33312287
+},
+"lumiere-03": {
+"photographe": "Kate L",
+"page": "https://www.pexels.com/photo/abstract-shadow-of-plant-on-window-pane-30618178/",
+"alt": "Intriguing shadow of a plant cast on a window, creating an artistic silhouette.",
+"requete": "warm minimal room light plant shadow",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 30618178
+},
+"lumiere-04": {
+"photographe": "Jill Burrow",
+"page": "https://www.pexels.com/photo/vase-of-plant-shadow-on-wall-in-daylight-6681870/",
+"alt": "Shadow on white wall of stem with leaves in glass vase in sunlight",
+"requete": "warm minimal room light plant shadow",
+"portrait": true,
+"l": 1060,
+"h": 1600,
+"pexels_id": 6681870
+}
+}
