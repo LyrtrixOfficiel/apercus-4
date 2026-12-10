@@ -409,7 +409,7 @@
     '<div class="page" data-page="pause">' + pPause + '</div>' +
     '<div class="page" data-page="offrir">' + pOffrir + '</div>' +
     '<div class="page" data-page="rendez-vous">' + pRdv + '</div></main>';
-  document.body.insertAdjacentHTML('beforeend', (teteH + main + pied()).replace(/ ([?!;»])/g, '\u202f$1').replace(/« /g, '«\u202f')); // la ponctuation haute ne part pas seule à la ligne
+  document.body.insertAdjacentHTML('beforeend', (teteH + main + pied()).replace(/ ([?!:;»])/g, '\u202f$1').replace(/« /g, '«\u202f')); // la ponctuation haute ne part pas seule à la ligne
 
   /* =============================== le nom en titre de couverture =============================== */
   var hNom = $('.couv-nom'), mes = document.createElement('div');

@@ -768,3 +768,7 @@ html.ouverture body { overflow: hidden; }
 .calme .cote i { transform: none; } .calme .cote b { opacity: 1; }
 .calme .ga-c i { transform: none; }
 .calme .cq, .calme .cqt { transition: none !important; }
+.calques { overflow-x: clip; }
+/* 10/12 passe qualité : le numéro du cartouche ne se coupe plus en deux lignes */
+.pc b a[href^="tel:"] { white-space: nowrap; }
+@media (max-width: 520px) { .pc b:has(a[href^="tel:"]) { font-size: 16px; letter-spacing: -.01em; } }

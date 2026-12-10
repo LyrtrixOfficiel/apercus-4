@@ -560,8 +560,16 @@
 
   /* ================= les pages et le papier qui s’enroule ================= */
   var voile = $('#voile'), courante = null, enCours = false;
+  // 10/12 : les titres du sommaire (« Commander » le plus long) tiennent toujours à côté de leur photo ; tous à la même taille
+  function ajusterSom() {
+    var ns = $$('.som .s-n'), k = 1;
+    ns.forEach(function (n) { n.style.fontSize = ''; });
+    ns.forEach(function (n) { if (n.clientWidth && n.scrollWidth > n.clientWidth) k = Math.min(k, n.clientWidth / n.scrollWidth); });
+    if (k < 1) ns.forEach(function (n) { n.style.fontSize = (parseFloat(getComputedStyle(n).fontSize) * k * .97).toFixed(1) + 'px'; });
+  }
   function montrer(id) {
     $$('.page').forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-page') === id); });
+    if (id === 'accueil') setTimeout(ajusterSom, 30);
     $$('.nav a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-lien') === id); });
     courante = id;
     var pg = $('.page[data-page="' + id + '"]');
@@ -713,10 +721,10 @@
   montrer(IDS.indexOf(depart) >= 0 ? depart : 'accueil');
   function entreeHeros() { if (hNom) hNom.classList.add('vu'); petaleHeros(); }
   var pret = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  pret.then(function () { cache = {}; nomCle = ''; ajusterNom(); mesurerFlottants(); });
+  pret.then(function () { cache = {}; nomCle = ''; ajusterNom(); mesurerFlottants(); ajusterSom(); });
   ajusterNom();
   var minuteur;
-  window.addEventListener('resize', function () { clearTimeout(minuteur); minuteur = setTimeout(function () { ajusterNom(); mesurerFlottants(); if (lenis) lenis.resize(); }, 150); });
+  window.addEventListener('resize', function () { clearTimeout(minuteur); minuteur = setTimeout(function () { ajusterNom(); mesurerFlottants(); ajusterSom(); if (lenis) lenis.resize(); }, 150); });
 
   /* ================= l’ouverture (07/12 : remplace le volet Bonjour) =================
      Le chargement : le papier de l’atelier (les deux pans des passages de page) est fermé ; au milieu, la photo de l’accueil

@@ -190,7 +190,7 @@
   /* ---------- les photos : celles de la maison d'abord, l'illustration seulement pour combler ---------- */
   var ILL = '../_commun/photos/';
   function illu(k) { if (!k) return null; var d = (M.pd || {})[k] || [1600, 1067, 128, 0]; return { s: ILL + k + '.webp', m: ILL + k + '-800.webp', l: d[0], h: d[1], lum: d[2], chaud: d[3], illu: true }; }
-  var PROPRES = (M.photos || []).map(function (p, i) { return { s: p.s, m: p.m, l: p.l, h: p.h, f: p.f || '', petit: p.petit, lum: p.lum || 128, chaud: p.chaud || 0, dehors: p.dehors || 0, n: i + 1 }; });
+  var PROPRES = (M.photos || []).map(function (p, i) { return { s: p.s, m: p.m, l: p.l, h: p.h, f: p.f || '', petit: p.petit, lum: p.lum || 128, chaud: p.chaud || 0, dehors: p.dehors || 0, d: p.d || '', n: i + 1 }; });
   var NP = PROPRES.length;
   var PH = M.ph || {};
   var A = (function () {
@@ -217,6 +217,13 @@
     var nuit = (NP >= 8 ? prend() : null) || illu(PH.nuit);
     var montage = reste.slice(0, 12), illuMontage = reste.length < 3;
     if (illuMontage) montage = (PH.maison || []).slice(CH ? 0 : 3).slice(0, CH ? 5 : 3).map(illu).filter(Boolean);
+    /* 09/12 : « photos_seules » : rien que ses photos pour la maison ; la nuit reprend sa première chambre, la galerie les montre toutes,
+       le détail du matin s'efface plutôt que de montrer une autre maison */
+    if (M.photos_seules && NP >= 3) {
+      if (matin2 && matin2.illu) matin2 = null;
+      if (nuit && nuit.illu) nuit = chambres.filter(function (p) { return p && !p.illu; })[0] || nuit;
+      montage = PROPRES.slice(0, 12); illuMontage = false;
+    }
     /* la page des chambres : chaque chambre a sa photo, le reportage montre toutes les autres */
     var pChambres = [], prises = {};
     var pool = PROPRES.slice();
@@ -260,11 +267,12 @@
   function lien(id, txt, cls) { return '<a href="#' + id + '" data-page="' + id + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + txt + '</a>'; }
   function lignes(txt) { return '<span class="l"><span>' + txt + '</span></span>'; }
   function nomFit(txt, maxh, cls, tag, maxhd) { tag = tag || 'h1'; return '<' + tag + ' class="nomg' + (cls ? ' ' + cls : '') + '" data-fit="' + e(txt) + '" data-maxh="' + maxh + '"' + (maxhd ? ' data-maxhd="' + maxhd + '"' : '') + ' aria-label="' + e(txt) + '">' + e(txt) + '</' + tag + '>'; }
-  function sect(ciel, cls, corps, attrs) { return '<section class="s ' + (cls || '') + '" data-ciel="' + ciel + '"' + (attrs || '') + '>' + corps + '</section>'; }
+  function sect(ciel, cls, corps, attrs) { return '<section class="s ' + (cls || '') + '" data-ciel="' + ciel + '"' + (/\bnuit-s\b/.test(cls || '') ? ' data-net' : '') + (attrs || '') + '>' + corps + '</section>'; }
   /* le titre d'un moment : son heure en grand, son nom en italique ; la composition change d'un moment à l'autre */
   function moment(m, lab, titre, cls, tag) {
     tag = tag || 'h2';
-    return '<div class="moment ' + (cls || '') + '"><p class="lab rv">' + lab + '</p><p class="grande rv">' + hr(m, 'roulante') + '</p><' + tag + ' class="titre rvl">' + titre + '</' + tag + '>' + '</div>';
+    // 10/12 : plus d'heure géante sur chaque moment (retour de Mathéo : « les trucs sur les heures »)
+    return '<div class="moment sans-h ' + (cls || '') + '"><p class="lab rv">' + lab + '</p><' + tag + ' class="titre rvl">' + titre + '</' + tag + '>' + '</div>';
   }
 
   var lieuTxt = VILLE + (DEP ? ', ' + DEP : '');
@@ -278,14 +286,23 @@
   })();
 
   function heros() {
-    var lab = H.classList.contains('disp-b') ? '<p class="lab lab-h rvh">Le lever du soleil, demain à ' + e(VILLE) + (EXACT ? '' : ' (à quelques minutes près)') + '</p>' : '<p class="lab lab-h rvh">Demain à ' + e(VILLE) + ', le jour se lève ' + vers + 'à</p>';
-    var h = '<p class="grande grande-h">' + hr(HEURES.lever, 'heros-hr') + '</p>';
+    var lab = '', h = '';
     var gen = '<p class="lab genre rvh">' + GENREC + (GENERIQUE ? '' : ' à ' + e(VILLE)) + (M.classement ? ', ' + e(M.classement) : '') + '</p>';
-    var nom = nomFit(GRAND, H.classList.contains('disp-b') ? .17 : .2, 'rvh', 'h1', .24);
     var txt = '<p class="faits rvh">' + faits + '</p>';
     var bts = '<div class="bts rvh">' + lien('reserver', 'Réserver une nuit ' + FL, 'bt plein') + lien('chambres', CH ? 'Voir les chambres' : 'Voir le gîte', 'bt') + '</div>';
-    var ph = photo(A.couv, { grand: true, cls: 'couv', g: 'g-aube', sizes: '(min-width: 900px) 60vw, 100vw', lazy: false, alt: NOM });
-    return sect('aube aube2', 'heros', '<div class="h-texte">' + lab + h + '<div class="h-nom">' + gen + nom + txt + bts + '</div></div>' + ph);
+    // 10/12 : l'idée forte. Le nom de la maison en très grand, glissé ENTRE deux calques de la même photo :
+    // derrière le ciel, devant rien ; le bas de la photo (la maison, le jardin) repasse devant les lettres.
+    // Au chargement, le nom se lève derrière la maison ; au défilement, il s'y enfonce.
+    var voile = '<i class="voile"></i></figure>';
+    var fond = photo(A.couv, { grand: true, cls: 'couv h2-fond', g: 'g-aube', sizes: '100vw', lazy: false, alt: NOM }).replace(/<\/figure>$/, voile);
+    // Premier plan détouré (« d », _outils/detourer-devant.py) : une image transparente posée sur la photo, le voile du bas
+    // passe alors au-dessus des deux calques. Sans détourage : la même photo, coupée par un masque en dégradé.
+    var D2 = A.couv.d ? { s: A.couv.d, m: A.couv.d.replace(/\.webp$/, '-800.webp'), f: A.couv.f } : null;
+    var devant = D2 ? photo(D2, { grand: true, cls: 'couv h2-devant detoure', g: 'g-aube', sizes: '100vw', lazy: false, alt: '', eti: false }).replace('<figure ', '<figure aria-hidden="true" ') + '<i class="voile voile-dessus" aria-hidden="true"></i>'
+      : photo(A.couv, { grand: true, cls: 'couv h2-devant', g: 'g-aube', sizes: '100vw', lazy: false, alt: '', eti: false }).replace(/<\/figure>$/, voile).replace('<figure ', '<figure aria-hidden="true" ');
+    var nom2 = nomFit(GRAND, .3, 'h2-nom', 'h1', .4);
+    return sect('aube aube2', 'heros heros2', '<div class="h2-scene' + (D2 ? ' a-detoure' : '') + '">' + fond + '<div class="h2-titre">' + gen + nom2 + '</div>' + devant +
+      '<div class="h2-bas">' + txt + bts + '</div></div>');
   }
 
   function enBref() {
@@ -327,11 +344,11 @@
   }
 
   function chambreBloc(c, p, i, page) {
-    var phrase = CH ? (c.vrai ? 'Une des chambres de la maison, le petit-déjeuner compris.' : 'Son nom, ses lits, sa vue : à vous de les raconter ici.') : 'La maison entière, ' + (CAPA ? 'pour ' + CAPA + ' personnes, ' : '') + 'avec sa cuisine et ses chambres.';
+    var phrase = CH ? (c.vrai ? '' : 'Son nom, ses lits, sa vue : à vous de les raconter ici.') : 'La maison entière, ' + (CAPA ? 'pour ' + CAPA + ' personnes, ' : '') + 'avec sa cuisine et ses chambres.';
     var prec = CH ? '<p class="prec rv">Lits, salle d’eau, vue : à préciser.</p>' : '';
     var dem = '<a class="demande rv" href="#reserver" data-page="reserver" data-chambre="' + e(CH ? c.nom : '') + '">' + (CH ? 'Demander ' + e(c.nom) : 'Demander mes dates') + ' ' + FL + '</a>';
     return '<article class="chambre ch-' + (i % 3) + '">' + photo(p, { cls: 'rvp', g: 'g-jour', ratio: page ? '3/2' : (i % 3 === 1 ? '4/5' : '3/2'), sizes: '(min-width: 900px) 40vw, 100vw', alt: c.nom, groupe: page ? 'chambres' : null }) +
-      '<div class="info"><h3 class="nomch rvl">' + lignes(e(c.nom)) + '</h3><p class="rv">' + phrase + '</p>' + prec + dem + '</div></article>';
+      '<div class="info"><h3 class="nomch rvl">' + lignes(e(c.nom)) + '</h3>' + (phrase ? '<p class="rv">' + phrase + '</p>' : '') + prec + dem + '</div></article>';
   }
 
   function blocChambres() {
@@ -342,7 +359,7 @@
     else corps = '<div class="gite-trio">' + photo(A.chambres[0], { cls: 'rvp a', g: 'g-jour', ratio: '3/2', sizes: '(min-width: 900px) 50vw, 100vw' }) + photo(A.gite[0], { cls: 'rvp b', g: 'g-jour', ratio: '4/5', sizes: '(min-width: 900px) 25vw, 50vw' }) + photo(A.gite[1], { cls: 'rvp c', g: 'g-jour', ratio: '4/5', sizes: '(min-width: 900px) 25vw, 50vw' }) + '</div>' +
       '<div class="gite-info"><p class="rv">' + giteDetails() + '</p><div class="bts rv">' + lien('reserver', 'Demander mes dates ' + FL, 'bt plein') + '</div></div>';
     var plus = CH && CHAMBRES.length > 3 ? '<p class="rv plus">' + lien('chambres', 'Les ' + CHAMBRES.length + ' chambres ' + FL, 'bt') + '</p>' : '';
-    return sect('midi', 'chambres-s', moment(HEURES.chambres, 'En fin de matinée', CH ? 'Les <em>chambres</em>' : 'Le <em>gîte</em>', 'm-droite') + '<p class="intro rv">' + intro + '</p>' + corps + plus);
+    return sect('midi', 'chambres-s', moment(HEURES.chambres, CH ? 'Où dormir' : 'La maison', CH ? 'Les <em>chambres</em>' : 'Le <em>gîte</em>', 'm-droite') + '<p class="intro rv">' + intro + '</p>' + corps + plus);
   }
   function giteDetails() {
     var d = [];
@@ -358,9 +375,9 @@
     return '<ol class="lieux">' + l.map(function (a) { return '<li class="rv"><span class="lieu">' + e(a[0]) + '<small>' + e(cap(a[1])) + '</small></span><span class="dist">' + a[2] + '&nbsp;km<small>' + comment(a[2]) + '</small></span></li>'; }).join('') + '</ol>';
   }
   function blocAutour() {
-    return sect('apres', 'autour-s', moment(HEURES.autour, 'L’après-midi', 'Autour de <em>' + e(VILLE) + '</em>', 'm-gauche') +
+    return sect('apres', 'autour-s', moment(HEURES.autour, 'Se promener', 'Autour de <em>' + e(VILLE) + '</em>', 'm-gauche') +
       '<div class="autour-grille">' + photo(A.pays, { cls: 'rvp para', g: 'g-apres', ratio: '4/5', sizes: '(min-width: 900px) 40vw, 100vw', alt: 'Le pays autour de ' + VILLE }) +
-      '<div><p class="intro rv">' + (DANS ? e(cap(VILLE)) + ', ' + e(DANS) + '. ' : '') + 'Ce qu’il y a à voir, du plus proche au plus loin.</p>' + listeLieux(5) + '<p class="rv">' + lien('autour', 'Tout ce qu’il y a autour ' + FL, 'bt') + '</p></div></div>');
+      '<div><p class="intro rv">Ce qu’il y a à voir, du plus proche au plus loin.</p>' + listeLieux(5) + '<p class="rv">' + lien('autour', 'Tout ce qu’il y a autour ' + FL, 'bt') + '</p></div></div>');
   }
 
   function blocDore() {
@@ -368,12 +385,11 @@
     /* la galerie est rangée de la plus claire à la plus sombre : elle passe du jour au soir */
     liste.sort(function (a, b) { return (b.lum - .25 * b.chaud) - (a.lum - .25 * a.chaud); });
     if (A.illuMontage) { titre = 'Une maison où l’on <em>dort bien</em>'; sous = 'Photos d’illustration, à remplacer par les vôtres : la page se met en forme toute seule, avec 3 photos comme avec 30.'; }
-    else { titre = 'La maison en <em>' + (NP) + '&nbsp;photos</em>'; sous = 'Rangées de la plus claire à la plus dorée, comme la journée. Touchez une photo pour l’agrandir.'; }
+    else { titre = 'La maison en <em>' + (NP) + '&nbsp;photos</em>'; sous = 'Touchez une photo pour l’agrandir.'; }
     var n = liste.length;
     var planche = '<div class="planche" data-planche="montage">' + liste.map(function (p, i) { return photo(p, { groupe: 'montage', eti: A.illuMontage ? false : undefined, cls: 'rvp', g: 'g-prog', style: '--k:' + (n > 1 ? (i / (n - 1)).toFixed(2) : '0'), sizes: '(min-width: 900px) 33vw, 50vw' }); }).join('') + '</div>';
     var plus = !A.illuMontage && A.reportage.length > liste.length + 2 ? '<p class="plus rv">' + lien('chambres', 'Voir les ' + NP + ' photos ' + FL, 'bt') + '</p>' : '';
-    return sect('dore dore2', 'dore-s', '<div class="dore-tete">' + photo(A.dore, { cls: 'rvp large', g: 'g-dore', sizes: '100vw', alt: 'La maison le soir' }) +
-      '<div class="moment m-sur"><p class="lab rv">Ce soir, le soleil se couche ' + vers + 'à</p><p class="grande rv">' + hr(HEURES.coucher, 'roulante') + '</p></div></div>' +
+    return sect('dore dore2', 'dore-s', '<div class="dore-tete' + (A.dore && A.dore.petit ? ' petite' : '') + '">' + photo(A.dore, { cls: 'rvp large para', g: 'g-dore', sizes: '100vw', alt: 'La maison le soir' }) + '</div>' +
       '<div class="mont-tete"><h2 class="titre rvl">' + titre + '</h2><p class="rv">' + sous + '</p></div>' + planche + plus);
   }
 
@@ -381,9 +397,8 @@
     var p = phaseLune(new Date(AUJ.getTime() + 22 * 3600e3));
     var t = 'Cette nuit à ' + e(VILLE) + ', ' + nomLune(p) + '.';
     return sect('crep nuit', 'nuit-s', '<div class="nuit-grille">' + photo(A.nuit, { cls: 'rvp', g: 'g-nuit', ratio: '4/5', sizes: '(min-width: 900px) 34vw, 86vw', alt: 'Une chambre, le soir' }) +
-      '<div class="nuit-texte">' + moment(HEURES.nuit, 'La nuit', 'Réservez <em>la vôtre</em>', 'm-centre') +
-      '<p class="rv">Choisissez vos dates : la demande s’écrit toute seule et part de votre téléphone, par SMS ou par mail. ' + e(HOTEC) + ' vous répond pour confirmer. Rien n’est payé ici.</p>' +
-      '<p class="lune-l rv">' + lune(p) + '<span>' + t + '</span></p>' +
+      '<div class="nuit-texte">' + moment(HEURES.nuit, 'Réservation', 'Venez <em>dormir ici</em>', 'm-centre') +
+      '<p class="rv">Choisissez vos dates, ' + e(HOTE) + ' vous confirme la disponibilité.</p>' +
       '<div class="bts rv">' + lien('reserver', 'Choisir mes nuits ' + FL, 'bt plein') + (TEL ? '<a class="bt" href="tel:' + TEL + '">Appeler, ' + TELTXT + '</a>' : '') + '</div></div></div>');
   }
 
@@ -396,8 +411,8 @@
 
   function pageChambres() {
     var t = tetePage('chambres', CH ? (NCH ? cap(nbTxt(NCH)) + ' chambre' + (NCH > 1 ? 's' : '') + ' à ' + e(VILLE) : 'Les chambres, à ' + e(VILLE)) : 'Le gîte, à ' + e(VILLE),
-      CH ? 'Les <em>chambres</em>' : 'Le <em>gîte</em>',
-      CH ? 'Chaque chambre a son nom, ses lits et sa lumière. Le petit-déjeuner et le linge de maison sont compris, comme dans toute chambre d’hôtes.' : 'Toute la maison pour vous : on arrive, on pose les sacs, et le séjour commence.', 'midi');
+      CH ? 'Où l’on <em>dort</em>' : 'Toute la <em>maison</em>',
+      CH ? 'Le petit-déjeuner et le linge sont compris.' : 'On arrive, on pose les sacs, le séjour commence.', 'midi');
     var ch = sect('midi', 'chambres-p', '<div class="chambres-l en-page">' + CHAMBRES.map(function (c, i) { return chambreBloc(c, A.pChambres[i], i, true); }).join('') + '</div>');
     var conf = sect('midi apres', 'confort', '<p class="lab rv">Le confort</p>' + (EQ.length ? '<p class="voix rv">' + e(cap(EQ.join(', ').toLowerCase())) + '.</p>' : '<p class="voix vide rv">Wifi, jardin, terrasse, cheminée : la liste se remplit avec vos mots.</p>'));
     var rep = '';
@@ -409,7 +424,7 @@
   }
 
   function pageAutour() {
-    var t = tetePage('autour', 'L’après-midi, autour de la maison', 'Autour de <em>' + e(VILLE) + '</em>', (DANS ? e(cap(VILLE)) + ', ' + e(DANS) + '. ' : '') + 'Ce qu’il y a à voir, du plus proche au plus loin, et comment y aller.', 'apres');
+    var t = tetePage('autour', 'Autour de la maison', 'À voir près de <em>' + e(VILLE) + '</em>', 'Ce qu’il y a à voir, du plus proche au plus loin.', 'apres');
     var vue = sect('apres', 'vue', photo(A.pays2, { cls: 'rvp large para', g: 'g-apres', sizes: '100vw', alt: 'Le pays' }));
     var lieux = sect('apres', 'lieux-s', '<p class="lab rv">Du plus proche au plus loin</p>' + listeLieux(10));
     var adr = sect('apres dore', 'adresses-s', '<p class="lab rv">Les adresses ' + (PRENOM ? 'd’' + e(PRENOM) : 'de la maison') + '</p><h2 class="titre rvl">Celles qu’on ne trouve pas <em>dans les guides</em></h2>' +
@@ -418,7 +433,7 @@
   }
 
   function pagePratique() {
-    var t = tetePage('pratique', 'L’arrivée', 'Infos <em>pratiques</em>', 'Les prix, les horaires, ce qui est compris, et le chemin jusqu’à la maison.', 'dore');
+    var t = tetePage('pratique', 'Infos pratiques', 'Avant de <em>venir</em>', 'Les prix, les horaires, ce qui est compris et le chemin.', 'dore');
     function ligne(lab, val, vide, txt) { return '<div class="ligne rv"><h3 class="lab">' + lab + '</h3><div><p class="val' + (vide ? ' vide' : '') + '">' + val + '</p>' + (txt ? '<p>' + txt + '</p>' : '') + '</div></div>'; }
     var p = sect('dore', 'prat-s', '<div class="prat">' +
       ligne('Tarifs', PRIX ? 'Dès ' + PRIX + ' €' : 'Vos tarifs ici', !PRIX, PRIX ? 'La nuit, ' + (CH ? 'petit-déjeuner compris' : 'pour la maison') + '. Le prix exact dépend des dates : ' + e(HOTE) + ' vous le confirme.' : 'Le prix de la nuit, selon la saison et le nombre de voyageurs.') +
@@ -428,15 +443,15 @@
       (M.classement ? ligne('Classement', e(M.classement), false, '') : '') + '</div>');
     var faq = [
       CH ? ['Le petit-déjeuner est-il compris ?', 'Oui. Dans une chambre d’hôtes, le petit-déjeuner et le linge de maison sont compris dans le prix de la nuit.'] : ['Que faut-il apporter ?', 'Demandez-le ' + e(A_HOTE) + ' dans votre message : draps, linge, bois pour la cheminée, chacun fait à sa façon.'],
-      ['Comment réserver ?', 'Choisissez vos dates sur la page Réserver : la demande s’écrit toute seule et part de votre téléphone, par SMS ou par mail. ' + e(HOTEC) + ' vous répond pour confirmer. Rien n’est payé sur ce site.'],
+      ['Comment réserver ?', 'Sur la page Réserver : choisissez vos dates et envoyez la demande par SMS ou par mail. ' + e(HOTEC) + ' vous confirme la disponibilité.'],
       ['Les animaux sont-ils acceptés ?', EQ.some(function (q) { return /animaux/i.test(q); }) ? 'Oui, sur demande : dites-le dans votre message.' : 'Posez la question dans votre demande, ' + e(HOTE) + ' vous répondra.'],
       ['Peut-on se garer ?', EQ.some(function (q) { return /parking/i.test(q); }) ? 'Oui, la maison a un parking.' : 'Demandez-le dans votre message.'],
       ['À quelle heure arrive-t-on ?', 'Dites votre heure d’arrivée dans la demande ; ' + e(HOTE) + ' vous dira comment se passe l’accueil.']
     ].map(function (q) { return '<details class="rv"><summary>' + q[0] + '<i>+</i></summary><p>' + q[1] + '</p></details>'; }).join('');
     var f = sect('dore dore2', 'faq-s', '<p class="lab rv">Les questions des voyageurs</p><div class="faq">' + faq + '</div>');
     var gps = M.lat != null ? M.lat + ',' + M.lon : '';
-    var v = sect('dore2 crep', 'venir', '<p class="lab rv">Venir</p><h2 class="titre rvl">' + e(M.adr || VILLE) + (M.adr ? '<br><em>' + e((M.cp ? M.cp + ' ' : '') + VILLE) + '</em>' : '') + '</h2>' +
-      '<p class="rv">' + (VILLES.length ? VILLES.map(function (x) { return e(x[0]) + ' à ' + x[1] + ' km'; }).join(', ') + '. ' : '') + 'Ce soir, le soleil se couche ' + vers + 'à ' + hTxt(SOL0.coucher) + ' : arriver avant la nuit, c’est voir la maison dans sa plus belle lumière.</p>' +
+    var v = sect('dore2', 'venir', '<p class="lab rv">Venir</p><h2 class="titre rvl">' + e(M.adr || VILLE) + (M.adr ? '<br><em>' + e((M.cp ? M.cp + ' ' : '') + VILLE) + '</em>' : '') + '</h2>' +
+      '<p class="rv">' + (VILLES.length ? VILLES.map(function (x) { return e(x[0]) + ' à ' + x[1] + ' km'; }).join(', ') + '. ' : '') + 'Prévenez de votre heure d’arrivée.</p>' +
       (gps ? '<div class="bts rv"><a class="bt plein" href="https://www.google.com/maps/dir/?api=1&destination=' + gps + '" target="_blank" rel="noopener">Itinéraire ' + FL + '</a><a class="bt" href="https://waze.com/ul?ll=' + gps + '&navigate=yes" target="_blank" rel="noopener">Waze</a></div>' : ''));
     return t + p + f + v + blocNuit(true);
   }
@@ -444,13 +459,13 @@
   function pageReserver() {
     var puces = CH && CHAMBRES.length > 1 ? '<div class="champ"><h3 class="lab">La chambre</h3><div class="puces" data-ch><button type="button" aria-pressed="true" data-v="">Peu importe</button>' + CHAMBRES.map(function (c) { return '<button type="button" aria-pressed="false" data-v="' + e(c.nom) + '">' + e(c.nom) + '</button>'; }).join('') + '</div></div>' : '';
     var bts = (MOBILE ? '<a class="bt plein" data-envoi="sms" href="#">Envoyer par SMS ' + FL + '</a>' : '') + (MAIL ? '<a class="bt' + (MOBILE ? '' : ' plein') + '" data-envoi="mail" href="#">Par mail</a>' : '') + (TEL ? '<a class="bt" href="tel:' + TEL + '">Appeler</a>' : '');
-    var t = tetePage('reserver', 'La nuit', 'Vos <em>nuits</em>', 'Touchez le soir d’arrivée, puis le matin du départ. Pour chaque nuit, l’heure du coucher et du lever du soleil à ' + e(VILLE) + ', et la lune. La demande s’écrit à mesure et part de votre téléphone.', 'crep');
+    var t = tetePage('reserver', 'Réservation', 'Vos <em>dates</em>', 'Choisissez l’arrivée et le départ, puis envoyez la demande. ' + e(HOTEC) + ' vous confirme la disponibilité.', 'crep');
     var compo = sect('nuit', 'compo', '<div class="compo-grille"><div class="cal-zone"><div class="cal-nav"><button type="button" data-cal="-1" aria-label="Mois précédent">←</button><button type="button" data-cal="1" aria-label="Mois suivant">→</button></div><div class="cal" data-cal-zone></div><div class="nuit-info" data-nuit-info></div></div>' +
       '<div class="champs"><div class="champ"><h3 class="lab">Les voyageurs</h3><div class="pas"><span>Adultes</span><span class="ctl"><button type="button" data-pas="ad,-1" aria-label="Un adulte de moins">−</button><output data-o="ad">2</output><button type="button" data-pas="ad,1" aria-label="Un adulte de plus">+</button></span></div>' +
       '<div class="pas"><span>Enfants</span><span class="ctl"><button type="button" data-pas="en,-1" aria-label="Un enfant de moins">−</button><output data-o="en">0</output><button type="button" data-pas="en,1" aria-label="Un enfant de plus">+</button></span></div></div>' +
       puces + '<div class="champ"><label class="lab" for="f-prenom">Votre prénom</label><input id="f-prenom" autocomplete="given-name" placeholder="Camille"></div>' +
       '<div class="champ"><label class="lab" for="f-mot">Un mot</label><textarea id="f-mot" rows="3" placeholder="Nous arriverons vers 18 h, avec un chien très sage."></textarea></div></div>' +
-      '<div class="lettre"><p class="lab">Votre demande</p><p class="voix" data-phrase></p><div class="bts">' + bts + '</div><small>Le message s’ouvre dans votre application, prêt à partir : vous le relisez, vous l’envoyez. Rien ne part tout seul, rien n’est payé ici.</small></div></div>');
+      '<div class="lettre"><p class="lab">Votre demande</p><p class="voix" data-phrase></p><div class="bts">' + bts + '</div><small>Le message s’ouvre prêt à envoyer. Aucun paiement en ligne.</small></div></div>');
     return t + compo;
   }
 
@@ -460,19 +475,20 @@
       '<nav aria-label="Pages">' + PAGES.map(function (p) { return p.id === 'reserver' ? '' : lien(p.id, p.nom); }).join('') + '</nav>' +
       lien('reserver', 'Réserver', 'resa') + '<button class="btmenu" type="button" aria-expanded="false" aria-controls="menu">Menu</button></header>' +
       '<div class="menu" id="menu" role="dialog" aria-label="Menu"><div class="haut"><span class="lab">' + e(NOM) + '</span><button class="fermer" type="button">Fermer</button></div><ol>' +
-      PAGES.map(function (p) { return '<li>' + lien(p.id, '<span>' + p.nom + '</span>' + hr(p.h)) + '</li>'; }).join('') + '</ol><div class="bas">' + (TEL ? '<a class="bt plein" href="tel:' + TEL + '">Appeler, ' + TELTXT + '</a>' : '') + '<a class="kz" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura</span></a></div></div>';
+      PAGES.map(function (p, i) { return '<li>' + lien(p.id, '<span>' + p.nom + '</span><i class="no">0' + (i + 1) + '</i>') + '</li>'; }).join('') + '</ol><div class="bas">' + (TEL ? '<a class="bt plein" href="tel:' + TEL + '">Appeler, ' + TELTXT + '</a>' : '') + '<a class="kz" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura</span></a></div></div>';
   }
 
   function pied() {
     var credits = (M.credits || []).join(', ');
     var pol = { didone: 'Bodoni Moda, Hanken Grotesk', gare: 'Six Caps, Bodoni Moda, Jost', affiche: 'Big Shoulders, Young Serif, Hanken Grotesk' }[H.getAttribute('data-polices')] || 'Bodoni Moda, Hanken Grotesk';
-    return '<footer class="pied" data-ciel="nuit@6 nuit0@64 aube@88 aube2@100" data-ton="sombre">' + nomFit(NOM, .3, 'rvl', 'p', .32) +
+    // 10/12 : le pied reste dans la nuit jusqu'en bas (plus de fondu vers l'aube)
+    return '<footer class="pied" data-ciel="nuit@0 nuit0@100" data-ton="sombre">' + nomFit(NOM, .3, 'rvl', 'p', .32) +
       '<div class="cols"><div><h3 class="lab">Les pages</h3><ul>' + PAGES.map(function (p) { return '<li>' + lien(p.id, p.nom) + '</li>'; }).join('') + '</ul></div>' +
       '<div><h3 class="lab">' + e(HOTEC) + '</h3><ul>' + (TEL ? '<li><a href="tel:' + TEL + '">' + TELTXT + '</a></li>' : '') + (MAIL ? '<li><a href="mailto:' + e(MAIL) + '">' + e(MAIL) + '</a></li>' : '') + '<li>' + e((M.adr ? M.adr + ', ' : '') + (M.cp ? M.cp + ' ' : '') + VILLE) + '</li></ul></div>' +
       '<div><h3 class="lab">Votre site peut avoir autant de pages que vous voulez</h3><p class="pages-plus">Une page par chambre, la table d’hôtes, le livre d’or, les bons cadeaux, les séjours à thème, la maison au fil des saisons, le site en anglais et en allemand.</p></div></div>' +
-      '<p class="credits">' + (credits ? 'Photos d’illustration (Pexels) : ' + e(credits) + ', à remplacer par les vôtres. ' : '') + (M.photos_credit ? e(cap(M.photos_credit)) + '. ' : '') + 'Heures du lever et du coucher du soleil calculées pour ' + e(VILLE) + (EXACT ? '' : ' (à quelques minutes près)') + '. Typographies libres : ' + pol + '.</p>' +
-      '<div class="aube-bas"><div class="demain"><p class="lab">Demain à ' + e(VILLE) + ', le jour se lève ' + vers + 'à</p><p class="grande">' + hr(HEURES.lever) + '</p></div>' +
-      '<div class="fin"><p>Cette maquette vous plaît ? Répondez simplement au message.</p><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura</span></a></div></div></footer>';
+      '<p class="credits">' + (credits ? 'Photos d’illustration (Pexels) : ' + e(credits) + ', à remplacer par les vôtres. ' : '') + (M.photos_credit ? e(cap(M.photos_credit)) + '. ' : '') + 'Typographies libres : ' + pol + '.</p>' +
+      '<div class="signe"><a class="kz kz-grand" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a>' +
+      '<p>Site imaginé par Kazura pour ' + e(NOM) + '. Il vous plaît ? Répondez simplement au message.</p></div></footer>';
   }
 
   /* ---------- on écrit la page ---------- */
@@ -497,6 +513,12 @@
     secs.forEach(function (s) {
       var r = s.getBoundingClientRect(), top = r.top + W.scrollY - y0, h = r.height;
       var ks = s.getAttribute('data-ciel').split(' ');
+      // 10/12 : une section « nette » ne se fond pas dans la précédente : celle-ci garde sa couleur jusque sous l'arrondi
+      if (s.hasAttribute('data-net') && arrets.length) {
+        var avant = arrets[arrets.length - 1].split(' ')[0];
+        arrets.push(avant + ' ' + Math.round(top + Math.min(h * .2, 160)) + 'px');
+        s.style.background = 'linear-gradient(180deg,' + ks.map(function (k) { return CIEL[k.split('@')[0]] || CIEL.midi; }).join(',') + ')';
+      }
       var lum = 0;
       ks.forEach(function (k0, i) {
         var k = k0.split('@')[0], c = CIEL[k] || CIEL.midi;
@@ -596,7 +618,16 @@
     el.innerHTML = ''; el.appendChild(frag);
   }
   function planches() { $$('[data-planche]').forEach(function (el) { if (el.offsetParent !== null) planche(el); }); }
-  function miseEnPage() { ajusteTout(); planches(); peintTout(); mesure(); }
+  // 10/12 : le calque de devant ne couvre que le bas de la dernière ligne du nom, quelle que soit sa taille
+  function masque() {
+    var sc = $('.h2-scene'), t = $('.h2-titre'), nm = $('.h2-nom'), dv = $('.h2-devant');
+    if (!sc || !t || !nm || !dv || !sc.offsetHeight) return;
+    var ls = $$('.l', nm), last = ls[ls.length - 1], lh = last ? last.offsetHeight : nm.offsetHeight;
+    var bas = t.offsetTop + nm.offsetTop + nm.offsetHeight, H0 = sc.offsetHeight;
+    dv.style.setProperty('--m1', ((bas - lh * .42) / H0 * 100).toFixed(1) + '%');
+    dv.style.setProperty('--m2', ((bas - lh * .04) / H0 * 100).toFixed(1) + '%');
+  }
+  function miseEnPage() { ajusteTout(); planches(); peintTout(); masque(); mesure(); }
 
   /* ---------- les pages : le temps passe d'une page à l'autre ---------- */
   var pageActive = null;
@@ -621,15 +652,15 @@
     if (sansPassage || CALME) { bascule(); return; }
     var pa = $('.passage');
     // le ciel qui monte : en haut celui de la page suivante, en bas encore un peu celui qu'on quitte (le temps passe)
-    $('.ciel-p', pa).style.background = 'linear-gradient(180deg,' + CIEL[vers2.ciel] + ' 0%,' + CIEL[vers2.ciel] + ' 58%,' + CIEL[de.ciel] + ' 100%)';
-    pa.classList.toggle('sombre', lumi(CIEL[vers2.ciel]) < .3);
-    $('.grande', pa).innerHTML = hr(vers2.h);
-    $('.lab', pa).textContent = vers2.nom;
-    pa.classList.remove('part'); pa.classList.add('monte');
-    roule($('.grande .hr', pa), de.h, 900);
-    setTimeout(function () { bascule(); }, 620);
-    setTimeout(function () { pa.classList.add('part'); }, 1000);
-    setTimeout(function () { pa.classList.remove('monte', 'part'); }, 1650);
+    // 10/12 : un voile courbe de la couleur de la page suivante, sans texte (plus d'heure ni de mot répété) ;
+    // la page quittée s'efface et recule pendant qu'il monte, la nouvelle arrive en remontant doucement
+    $('.ciel-p', pa).style.background = CIEL[vers2.ciel];
+    $('.grande', pa).innerHTML = ''; $('.lab', pa).textContent = '';
+    pa.classList.remove('part', 'monte'); void pa.offsetWidth;
+    pa.classList.add('monte'); H.classList.add('quitte');
+    setTimeout(function () { bascule(); H.classList.remove('quitte'); H.classList.add('arrive'); }, 760);
+    setTimeout(function () { pa.classList.add('part'); }, 820);
+    setTimeout(function () { pa.classList.remove('monte', 'part'); H.classList.remove('arrive'); }, 1750);
   }
   D.addEventListener('click', function (ev) {
     var a = ev.target.closest('a[data-page], button[data-page]');
@@ -652,7 +683,7 @@
   var lenis = null;
   if (!CALME && W.Lenis) { lenis = new W.Lenis({ duration: 1.15, smoothWheel: true, wheelMultiplier: .95, touchMultiplier: 1.4 }); }
   function aller(y, net) { if (lenis) lenis.scrollTo(y, { immediate: !!net, force: true }); else W.scrollTo(0, y); }
-  var sy = 0, besoin = true, vh = W.innerHeight;
+  var sy = 0, besoin = true, vh = W.innerHeight, h2t = $('.heros2 .h2-titre');
   if (lenis) lenis.on('scroll', function (l) { sy = l.scroll; besoin = true; });
   W.addEventListener('scroll', function () { if (!lenis) { sy = W.scrollY; besoin = true; } }, { passive: true });
   var mes = { para: [] };
@@ -665,6 +696,7 @@
     if (lenis) lenis.raf(t);
     if (besoin) {
       besoin = false;
+      if (!CALME && !FIXE && h2t && pageActive === 'accueil' && sy < vh * 1.2) h2t.style.transform = 'translate3d(0,' + (sy * .42).toFixed(1) + 'px,0)';
       if (!CALME && !FIXE) mes.para.forEach(function (o) {
         var p = (sy + vh - o.haut) / (vh + o.h);
         if (p > -.1 && p < 1.1) o.im.style.transform = 'translate3d(0,' + ((p - .5) * -10).toFixed(2) + '%,0) scale(1.12)';
@@ -678,9 +710,14 @@
 
   /* ---------- apparitions : chaque photo se lève comme le jour, chaque heure roule depuis la précédente ---------- */
   var io = 'IntersectionObserver' in W ? new IntersectionObserver(function (en) {
+    var rang = 0;
     en.forEach(function (x) {
       if (!x.isIntersecting) return;
-      var t = x.target; t.classList.add('vu'); io.unobserve(t);
+      var t = x.target;
+      // 10/12 : ce qui entre ensemble à l'écran apparaît l'un après l'autre, sans se presser
+      var dl = Math.min(rang++, 5) * .14;
+      if (dl) { if (t.classList.contains('rvp')) { var im = t.querySelector('img'); if (im) im.style.transitionDelay = dl + 's'; } else t.style.transitionDelay = dl + 's'; }
+      t.classList.add('vu'); io.unobserve(t);
       var h = t.querySelector && t.querySelector('.roulante');
       if (h && !t.closest('.heros') && !t.hasAttribute('data-fait')) {
         var avant = 0, toutes = $$('.page.active .roulante'), i = toutes.indexOf(h);
@@ -688,7 +725,7 @@
         roule(h, avant, 1100);
       }
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: .06 }) : null;
+  }, { rootMargin: '0px 0px -12% 0px', threshold: .08 }) : null;
   var ioN = 'IntersectionObserver' in W ? new IntersectionObserver(function (en) {
     en.forEach(function (x) { if (pageActive === 'accueil') H.classList.toggle('nom-vu', !x.isIntersecting && x.boundingClientRect.top < 0); });
   }, { threshold: 0 }) : null;
@@ -699,6 +736,25 @@
       if (!io || CALME) el.classList.add('vu'); else io.observe(el);
     });
   }
+
+  /* ---------- 10/12 : les questions s'ouvrent en douceur (la hauteur glisse, la réponse monte en fondu) ---------- */
+  $$('.faq details').forEach(function (d) {
+    var s = $('summary', d), p = $('p', d), anim = null;
+    if (!s || !p || !p.animate) return;
+    s.addEventListener('click', function (ev) {
+      if (CALME) return;
+      ev.preventDefault();
+      if (anim) anim.cancel();
+      var ouvrir = !d.open || d.classList.contains('ferme');
+      d.classList.toggle('ferme', !ouvrir);
+      if (ouvrir) d.open = true;
+      var h = p.scrollHeight;
+      var a = { height: '0px', paddingBottom: '0px', opacity: 0, transform: 'translate3d(0,-10px,0)' }, b = { height: h + 'px', paddingBottom: '20px', opacity: 1, transform: 'none' };
+      p.style.overflow = 'hidden';
+      anim = p.animate(ouvrir ? [a, b] : [b, a], { duration: ouvrir ? 620 : 460, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+      anim.onfinish = function () { anim = null; p.style.overflow = ''; if (!ouvrir) { d.open = false; d.classList.remove('ferme'); } };
+    });
+  });
 
   /* ---------- la visionneuse : la photo telle qu'elle est, sans étalonnage ---------- */
   var vis = $('.vis'), visG = null, visI = 0;
@@ -744,12 +800,11 @@
   }
   function infoNuit() {
     var z = $('[data-nuit-info]'); if (!z) return;
-    if (!etat.arr) { z.innerHTML = '<p>Touchez un soir pour voir sa nuit.</p>'; return; }
-    var d = etat.arr, s = soleil(new Date(d.getTime() + 3600e3), LAT, LON) || SOL;
-    var dd = etat.dep || new Date(d.getTime() + 864e5), s2 = soleil(new Date(dd.getTime() + 3600e3), LAT, LON) || SOL;
-    var p = phaseLune(new Date(d.getTime() + 22 * 3600e3));
-    z.innerHTML = lune(p) + '<p><b>' + cap(jourTxt(d)) + '</b>, le soleil se couche ' + vers + 'à ' + hTxt(s.coucher) + ', ' + nomLune(p) + '. ' +
-      '<b>' + cap(jourTxt(dd)) + '</b>, il se lève ' + vers + 'à ' + hTxt(s2.lever) + '.</p>';
+    // 10/12 : un récapitulatif simple (arrivée, départ, nuits), sans heures de soleil ni lune
+    if (!etat.arr) { z.innerHTML = '<p>Choisissez le jour d’arrivée.</p>'; return; }
+    if (!etat.dep) { z.innerHTML = '<p>Arrivée le <b>' + jourTxt(etat.arr) + '</b>. Choisissez le jour du départ.</p>'; return; }
+    var n = nuits();
+    z.innerHTML = '<p>Arrivée le <b>' + jourTxt(etat.arr) + '</b>, départ le <b>' + jourTxt(etat.dep) + '</b> : ' + n + ' nuit' + (n > 1 ? 's' : '') + '.</p>';
   }
   function phrase() {
     var n = nuits(), s;
@@ -785,8 +840,8 @@
     var ov = D.createElement('div'); ov.className = 'nuitv'; ov.setAttribute('aria-hidden', 'true');
     ov.style.background = 'linear-gradient(180deg,' + CIEL.nuit0 + ' 0%,' + CIEL.nuit0 + ' 56%,' + CIEL.aube2 + 'aa 70%,' + CIEL.aube2 + '00 100%)';
     D.body.appendChild(ov);
-    var hh = $('.heros .heros-hr'), img = $('.heros .couv img'), revs = $$('.heros .rvh'), tete = $('.tete'), bande = $('.apercu');
-    var f = rouleaux(hh, HEURES.lever - 150);
+    var hh = $('.heros .heros-hr'), img = $('.heros .couv img'), imgs = $$('.heros .couv img'), revs = $$('.heros .rvh'), tete = $('.tete'), bande = $('.apercu');
+    var f = hh ? rouleaux(hh, HEURES.lever - 150) : function () {};
     var pret = FIGE != null ? .45 : null, t0 = performance.now(), fini = false;
     var attente = [];
     if (D.fonts && D.fonts.ready) attente.push(D.fonts.ready);
@@ -796,11 +851,12 @@
     function dessine(t) {
       f(clamp((t - .05) / .95, 0, 1));
       var s = pret == null ? 99 : pret;
-      var kc = lisse(s + .15, s + .8, t); hh.style.color = 'rgb(' + [247, 240, 228].map(function (v, i) { return Math.round(v + ([27, 23, 18][i] - v) * kc); }).join(',') + ')';
+      var kc = lisse(s + .15, s + .8, t); if (hh) hh.style.color = 'rgb(' + [247, 240, 228].map(function (v, i) { return Math.round(v + ([27, 23, 18][i] - v) * kc); }).join(',') + ')';
       var k = doux((t - s) / 1.05);
       ov.style.transform = 'translate3d(0,' + (-k * 100).toFixed(2) + '%,0)';
       var l = sortie((t - s - .08) / 1.1);
-      if (img) img.style.filter = 'var(--f) var(--g) brightness(' + (.22 + .78 * l).toFixed(3) + ') saturate(' + (.3 + .7 * l).toFixed(3) + ') contrast(' + (1.25 - .25 * l).toFixed(3) + ')';
+      var filt = 'var(--f) var(--g) brightness(' + (.22 + .78 * l).toFixed(3) + ') saturate(' + (.3 + .7 * l).toFixed(3) + ') contrast(' + (1.25 - .25 * l).toFixed(3) + ')'; imgs.forEach(function (im) { im.style.filter = filt; });
+      if (t >= s + .25) H.classList.add('leve');
       revs.forEach(function (el, i) { var q = sortie((t - s - .5 - i * .06) / .6); el.style.opacity = q.toFixed(3); el.style.transform = 'translate3d(0,' + ((1 - q) * 22).toFixed(1) + 'px,0)'; });
       var q2 = sortie((t - s - .75) / .5);
       if (tete) tete.style.opacity = q2.toFixed(3);
@@ -818,8 +874,8 @@
     function termine() {
       fini = true; f(1);
       ov.remove();
-      if (img) img.style.filter = '';
-      revs.forEach(function (el) { el.style.opacity = ''; el.style.transform = ''; el.classList.add('vu'); }); hh.style.color = '';
+      imgs.forEach(function (im) { im.style.filter = ''; }); H.classList.add('leve');
+      revs.forEach(function (el) { el.style.opacity = ''; el.style.transform = ''; el.classList.add('vu'); }); if (hh) hh.style.color = '';
       if (tete) tete.style.opacity = ''; if (bande) bande.style.opacity = '';
       H.classList.remove('ouverture');
       depart();
@@ -842,6 +898,7 @@
   } else {
     H.classList.remove('ouverture');
     $$('.heros .rvh').forEach(function (el) { el.classList.add('vu'); });
+    setTimeout(function () { H.classList.add('leve'); }, 120);
   }
   prets.then(function () { miseEnPage(); if (!H.classList.contains('ouverture')) depart(); });
   W.addEventListener('load', function () { miseEnPage(); });

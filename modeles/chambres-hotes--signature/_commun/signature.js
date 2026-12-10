@@ -50,6 +50,8 @@
   var PRENOM = nettoie(M.prenom);
   var HOTE = PRENOM || (CH ? 'vos hôtes' : 'le propriétaire');
   var HOTEC = PRENOM || (CH ? 'Vos hôtes' : 'Le propriétaire');
+  var PLUR = !PRENOM && CH; /* « vos hôtes » : verbes au pluriel */
+  function vb(s, p) { return PLUR ? p : s; }
   var A_HOTE = PRENOM ? 'à ' + PRENOM : (CH ? 'à vos hôtes' : 'au propriétaire');
   var DEP = nettoie(M.dep);
   var DANS = nettoie(M.dans);
@@ -172,7 +174,7 @@
   /* ---------- l'accueil ---------- */
   function heros() {
     return '<section class="heros"><div class="h-ph">' + img(A.couv, { grand: true, sizes: '100vw', lazy: false, alt: NOM }) + '</div><i class="h-voile"></i>' +
-      '<div class="h-txt"><p class="lab h-a">' + e(GENREC) + (lieuTxt ? ' à ' + e(lieuTxt) : '') + (M.classement ? ' <span class="cl">' + e(M.classement) + '</span>' : '') + '</p>' +
+      '<div class="h-txt"><p class="lab h-a">' + e(GENREC) + (lieuTxt ? (GENERIQUE ? ', ' : ' à ') + e(lieuTxt) : '') + (M.classement ? ' <span class="cl">' + e(M.classement) + '</span>' : '') + '</p>' +
       nomFit(GRAND, .3, 'h-nom', 'h1', .34) +
       '<div class="h-bas h-a"><p class="h-faits">' + FAITS + '</p><div class="bts">' + lien('reserver', 'Réserver ' + FL, 'bt plein') + lien('chambres', CH ? 'Voir les chambres' : 'Visiter la maison', 'bt verre') + '</div></div></div>' +
       (A.couv && A.couv.illu ? '<span class="eti h-eti">Photo d’illustration</span>' : '') + '</section>';
@@ -239,7 +241,7 @@
 
   function blocAppel(cls) {
     return '<section class="appel' + (cls ? ' ' + cls : '') + '"><div class="a-in"><p class="lab rv">En direct, sans intermédiaire</p><h2 class="t rvl">' + lignes('Réservez') + lignes('<em>' + (PRENOM ? 'chez ' + e(PRENOM) : 'en direct') + '</em>') + '</h2>' +
-      '<p class="rv">Pas de plateforme, pas de commission : vous envoyez votre demande, ' + e(HOTE) + ' vous confirme la disponibilité et le prix.</p>' +
+      '<p class="rv">Pas de plateforme, pas de commission : vous envoyez votre demande, ' + e(HOTE) + ' vous ' + vb('confirme', 'confirment') + ' la disponibilité et le prix.</p>' +
       '<div class="bts rv">' + lien('reserver', 'Choisir mes dates ' + FL, 'bt clair') + (TEL ? '<a class="bt verre" href="tel:' + TEL + '">Appeler, ' + TELTXT + '</a>' : '') + '</div></div></section>';
   }
 
@@ -260,31 +262,30 @@
       ajoute('Les lits', d.lits && e(d.lits));
       ajoute('Pour', d.pour && e(d.pour) + (/\d$/.test(String(d.pour)) ? ' personnes' : ''));
       ajoute('Salle d’eau', d.sdb && e(d.sdb));
-      ajoute('Compris', 'Petit-déjeuner et linge de maison');
     } else {
       ajoute('Pour', CAPA && CAPA + ' personnes');
       ajoute('Chambres', NCH && String(NCH));
       ajoute('Couchages', d.lits && e(d.lits));
       ajoute('Salle de bain', d.sdb && e(d.sdb));
     }
-    var texte = d.texte ? '<p class="c-texte rv">' + e(d.texte) + '</p>' : '<p class="c-texte rv">' + vide(CH ? 'Quelques mots sur la chambre : sa lumière, sa vue, ce qu’on y aime.' : 'Quelques mots sur la maison : ses pièces, sa lumière, ce qu’on y aime.') + '</p>';
+    var texte = d.texte ? '<p class="c-texte rv">' + e(d.texte) + '</p>' : '<p class="c-texte rv">' + vide(CH ? ['Quelques mots sur la chambre : sa lumière, sa vue, ce qu’on y aime.', 'Ce qui la rend à part : le lit, la fenêtre, le calme.', 'Pour qui elle est faite : un couple, une famille, un voyageur seul.'][i % 3] : 'Quelques mots sur la maison : ses pièces, sa lumière, ce qu’on y aime.') + '</p>';
     var vign = ps.slice(1, 4).map(function (p) { return '<figure class="c-vig"' + ouvre('ch' + i, p) + '>' + img(p, { sizes: '160px', alt: '' }) + '</figure>'; }).join('');
     if (ps[0]) ouvre('ch' + i, ps[0]);
     var grand = ps[0] ? '<figure class="c-ph ' + formes[i % 3] + ' rvp" data-ouvre="ch' + i + '" data-i="0" tabindex="0" role="button" aria-label="Agrandir la photo">' + img(ps[0], { sizes: '(min-width: 900px) 52vw, 100vw', alt: c.nom }) + eti(ps[0]) + '</figure>' : '';
     return '<article class="chambre' + (i % 2 ? ' inv' : '') + '" id="ch-' + i + '"><div class="c-photos">' + grand + (vign ? '<div class="c-vigs rv">' + vign + '</div>' : '') + '</div>' +
-      '<div class="c-info"><p class="lab rv">' + (CH ? 'Chambre ' + (i + 1) + ' sur ' + CHAMBRES.length : 'Le gîte') + '</p><h2 class="t rvl">' + lignes(e(c.nom)) + '</h2>' + texte +
+      '<div class="c-info"><p class="lab rv">' + (CH ? (/^chambre\s*\d+$/i.test(c.nom) ? (d.pour ? 'Pour ' + e(d.pour) + (/\d$/.test(String(d.pour)) ? ' personnes' : '') : 'La chambre') : 'Chambre ' + (i + 1) + ' sur ' + CHAMBRES.length) : 'Le gîte') + '</p><h2 class="t rvl">' + lignes(e(c.nom)) + '</h2>' + texte +
       (lignesD.length ? '<dl class="c-det rv">' + lignesD.map(function (l) { return '<div><dt>' + l[0] + '</dt><dd>' + l[1] + '</dd></div>'; }).join('') + '</dl>' : '<div class="c-det"></div>') +
       '<p class="rv">' + lien('reserver', (CH ? 'Réserver cette chambre ' : 'Réserver la maison ') + FL, 'bt plein', ' data-chambre="' + e(CH ? c.nom : '') + '"') + '</p></div></article>';
   }
   function pageChambres() {
-    var t = enTete(CH ? 'À ' + e(M.ville) + ', chez ' + e(PRENOM || NOM) : 'À ' + e(M.ville) + (CAPA ? ', pour ' + CAPA + ' personnes' : ''), lignes(CH ? 'À chacun <em>son nid</em>' : 'Pièce par <em>pièce</em>'),
-      CH ? 'Le petit-déjeuner et le linge sont toujours compris.' : 'Toute la maison, rien que pour vous.');
+    var t = enTete(CH ? 'À ' + e(M.ville) + (PRENOM ? ', chez ' + e(PRENOM) : '') : 'À ' + e(M.ville) + (CAPA ? ', pour ' + CAPA + ' personnes' : ''), lignes(CH ? 'À chacun <em>son nid</em>' : 'Pièce par <em>pièce</em>'),
+      CH ? 'Le petit-déjeuner et le linge sont toujours compris.' : 'Elle est à vous seuls, de la cuisine au jardin.');
     var ch = '<section class="s chambres">' + CHAMBRES.map(chambre).join('') + '</section>';
     var conf = '<section class="s confort"><div class="cf-tete"><p class="lab rv">Dans la maison</p><h2 class="t rvl">' + lignes('Le <em>confort</em>') + '</h2></div>' +
       (EQ.length ? '<ul class="cf-liste rv">' + EQ.map(function (q) { return '<li>' + e(q) + '</li>'; }).join('') + '</ul>' : '<p class="rv">' + vide('Wifi, jardin, terrasse, cheminée : la liste de votre maison ici.') + '</p>') + '</section>';
     var toutes = '';
     if (NP >= 4) {
-      toutes = '<section class="s toutes"><div class="cf-tete"><p class="lab rv">' + NP + ' photos</p><h2 class="t rvl">' + lignes('Toute la <em>maison</em>') + '</h2></div><div class="mur-ph">' +
+      toutes = '<section class="s toutes"><div class="cf-tete"><p class="lab rv">' + NP + ' photos</p><h2 class="t rvl">' + lignes('Chaque <em>recoin</em>') + '</h2></div><div class="mur-ph">' +
         PROPRES.map(function (p) { return '<figure class="rvp"' + ouvre('toutes', p) + '>' + img(p, { sizes: '(min-width: 900px) 30vw, 50vw', alt: '' }) + '</figure>'; }).join('') + '</div></section>';
     }
     return t + ch + conf + blocAppel(); // la maison en images est sur l’accueil : pas deux fois
@@ -324,7 +325,7 @@
       ((M.regles && M.regles.length) ? '<div class="regles rv"><p class="lab">La maison vous demande</p><ul>' + M.regles.map(function (r) { return '<li>' + e(r) + '</li>'; }).join('') + '</ul></div>' : '') + '</section>';
     var q = (M.faq && M.faq.length) ? M.faq : [
       CH ? ['Le petit-déjeuner est-il compris ?', 'Oui, il est compris dans le prix de la nuit, comme dans toute chambre d’hôtes.'] : ['Que faut-il apporter ?', 'Posez la question dans votre demande : draps, linge, bois pour la cheminée, chaque maison fait à sa façon.'],
-      ['Comment réserver ?', 'Choisissez vos dates sur la page Réserver et envoyez votre demande. ' + e(HOTEC) + ' vous confirme la disponibilité et le prix.'],
+      ['Comment réserver ?', 'Choisissez vos dates sur la page Réserver et envoyez votre demande. ' + e(HOTEC) + ' vous ' + vb('confirme', 'confirment') + ' la disponibilité et le prix.'],
       ['À quelle heure peut-on arriver ?', M.arrivee ? 'Arrivée ' + e(M.arrivee) + '. Prévenez si vous arrivez plus tard.' : 'Indiquez votre heure d’arrivée dans votre demande.'],
       ['Les animaux sont-ils acceptés ?', aEq(/animaux/i) ? 'Oui, sur demande : dites-le dans votre message.' : 'Posez la question dans votre demande.'],
       ['Peut-on se garer ?', aEq(/parking/i) ? 'Oui, il y a un parking à la maison.' : 'Posez la question dans votre demande.']
@@ -354,13 +355,13 @@
       '<p class="r-total" data-r="total"></p>' +
       '<div class="champ"><label for="f-prenom">Votre prénom et nom</label><input id="f-prenom" autocomplete="name" placeholder="Camille Martin"></div>' +
       '<div class="champ"><label for="f-mot">Un message <span>(facultatif)</span></label><textarea id="f-mot" rows="2" placeholder="Nous arriverons vers 18 h."></textarea></div>' +
-      envoi + '<p class="r-note">Votre demande s’ouvre dans votre messagerie, prête à partir. ' + e(HOTEC) + ' vous répond pour confirmer.</p></div></div></aside></section>';
+      envoi + '<p class="r-note">Votre demande s’ouvre dans votre messagerie, prête à partir. ' + e(HOTEC) + ' vous ' + vb('répond', 'répondent') + ' pour confirmer.</p></div></div></aside></section>';
   }
 
   /* ---------- l'en-tête, le menu, le pied ---------- */
   function tete() {
     return (SANSBANDE ? '' : '<div class="apercu"><p>Aperçu préparé pour <b>' + e(NOM) + '</b>.<span class="ap-plus"> Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</span></p><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a></div>') +
-      '<header class="tete"><a class="marque" href="#accueil" data-page="accueil"><b>' + e(NOM) + '</b><small>' + e(lieuTxt) + '</small></a>' +
+      '<header class="tete"><a class="marque' + (NOM.length > 24 ? ' long' : '') + '" href="#accueil" data-page="accueil"><b>' + e(NOM) + '</b><small>' + e(lieuTxt) + '</small></a>' +
       '<nav aria-label="Pages">' + PAGES.map(function (p) { return p.id === 'reserver' || p.id === 'accueil' ? '' : lien(p.id, p.nom); }).join('') + lien('reserver', 'Réserver', 'bt plein petit') + '</nav>' +
       '<button class="btmenu" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><i></i></button></header>' +
       '<div class="menu" id="menu" role="dialog" aria-label="Menu"><i class="mb g"></i><i class="mb d"></i><div class="m-in"><div class="m-haut"><span class="lab">' + e(NOM) + '</span><button class="fermer" type="button">Fermer</button></div><ol>' +
@@ -387,6 +388,11 @@
   var hote = D.createElement('div'); hote.innerHTML = corps;
   while (hote.firstChild) D.body.appendChild(hote.firstChild);
   D.title = M.titre || NOM;
+  /* espaces insécables : jamais un « ? » ou un « : » seul en début de ligne */
+  (function () {
+    var tw = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = tw.nextNode())) { if (/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) continue; if (/ [?!:;»]|« /.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); }
+  })();
 
   /* ---------- les noms en grand : ajustés à la largeur, coupés entre les mots seulement ---------- */
   function morceaux(txt) {

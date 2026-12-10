@@ -301,7 +301,7 @@
     ['Et si c’est un chien de catégorie ?', a('categorise') ? 'On l’accompagne aussi, y compris pour ce que la loi demande à son maître. On en parle au premier appel.' : 'Dites-le dès le premier message : on vous répond franchement sur ce qu’on peut faire pour vous.'],
     ['Où ont lieu les séances ?', F.terrain ? F.terrain + ', chez vous, ou là où le souci se pose : la rue, le parc, le chemin de la balade.' : 'Chez vous, dans votre quartier, là où le souci se pose : la rue, le parc, le chemin de la balade.']
   ];
-  var formules = entete(pex(PF.collectif || PF.bilan), 'Votre formule', 'Votre chien, votre formule.', 'Indiquez son âge et ce qui coince le plus : on vous dit par où commencer, comment ça se passe, et ce qu’on vous demandera.', 'et-formules') +
+  var formules = entete(pex(PF.collectif || PF.bilan), 'Votre formule', 'Chaque chien a son point de départ.', 'Indiquez son âge et ce qui coince le plus : on vous dit par où commencer, comment ça se passe, et ce qu’on vous demandera.', 'et-formules') +
     '<section class="choix" id="choix"><div class="cx-fonds" aria-hidden="true">' + ['bilan', 'individuel', 'collectif', 'chiot'].map(function (k) { return '<figure class="cx-fond" data-f="' + k + '">' + img(pex(PF[k]), '', '100vw') + '</figure>'; }).join('') + '</div><div class="cx-voile"></div>' +
     '<div class="large cx-g"><div class="cx-q">' +
     '<div class="cx-bloc"><p class="sur">1. Son âge</p><div class="age"><output id="age-v" class="age-v">8 mois</output><input id="age" type="range" min="0" max="100" step="1" value="24" aria-label="L’âge de votre chien"><div class="age-rep" aria-hidden="true"><span>2 mois</span><span>1 an</span><span>15 ans</span></div></div></div>' +
@@ -360,7 +360,7 @@
   var reseaux = (F.instagram ? '<a class="bt" href="https://www.instagram.com/' + e(F.instagram) + '" target="_blank" rel="noopener">Instagram</a>' : '') +
     (F.facebook ? '<a class="bt" href="https://www.facebook.com/' + e(F.facebook) + '" target="_blank" rel="noopener">Facebook</a>' : '');
   var DISPOS = ['En semaine', 'Le soir', 'Le week-end'];
-  var contact = entete(PH.contact, 'Demander un bilan', 'Parlez-moi de lui.', 'Quelques mots suffisent. Le message s’écrit à mesure que vous remplissez, puis il part depuis votre téléphone.', 'et-contact') +
+  var contact = entete(PH.contact, 'Demander un bilan', 'Parlez-moi de lui.', 'Son âge, ce qui coince, vos disponibilités : quelques mots suffisent pour un premier rendez-vous.', 'et-contact') +
     '<section class="demande"><div class="large de-g"><form class="compose" id="compose" onsubmit="return false" autocomplete="off">' +
     '<label class="champ"><small>Il s’appelle</small><input id="c-nom" type="text" maxlength="18" placeholder="Son nom" autocapitalize="words"></label>' +
     '<div class="champ"><small>Son âge</small><p class="c-ref"><b id="c-age">8 mois</b> <a href="#choix" class="c-mod" data-va-choix>modifier</a></p></div>' +
@@ -374,7 +374,7 @@
     '<p class="le-msg" id="msg"></p></div>' +
     '<div class="actions">' + (F.mobile ? '<a class="bt vif gros" id="c-sms" href="#">Envoyer par SMS</a>' : '') + (F.mail ? '<a class="bt' + (F.mobile ? '' : ' vif gros') + '" id="c-mail" href="#">Par mail</a>' : '') +
     (tel ? '<a class="bt" ' + telLien + '>Appeler</a>' : '') + '<button type="button" class="bt" id="c-copie">Copier le message</button></div>' +
-    '<p class="c-note">Rien ne part d’ici : votre application s’ouvre avec le message, vous relisez, vous envoyez.</p></div></div></section>' +
+    '<p class="c-note">Le message s’ouvre dans votre application, prêt à envoyer.</p></div></div></section>' +
     '<section class="infos"><div class="large in-g">' +
     '<div class="inf"><small>Téléphone</small>' + (tel ? '<a class="inf-gros" ' + telLien + '>' + e(tel) + '</a>' : ici('Ici, votre numéro')) + '</div>' +
     '<div class="inf"><small>Mail</small>' + (F.mail ? '<a href="mailto:' + e(F.mail) + '">' + e(F.mail) + '</a>' : ici('Ici, votre adresse mail')) + '</div>' +
@@ -605,7 +605,7 @@
     if (cle !== dernier) {
       dernier = cle;
       if (!etat.s) {
-        eRep.innerHTML = '<div class="rp-vide"><p class="sur">Votre formule</p><p class="rp-attente">Choisissez ce qui coince le plus : la formule s’affiche ici, avec le déroulé des séances et les questions qu’on vous posera.</p></div>';
+        eRep.innerHTML = '<div class="rp-vide"><p class="sur">Votre formule</p><p class="rp-attente">Choisissez ce qui coince le plus : sa formule s’affiche ici, avec le déroulé des séances.</p></div>';
         $$('.cx-fond').forEach(function (f, i) { f.classList.toggle('on', i === 0); });
       } else {
         var c = choisir(m, etat.s), f = FORM[c.f];
@@ -648,14 +648,14 @@
     if (vi) t += 'Nous habitons ' + vi + '. ';
     if (etat.dispo.length) t += 'Plutôt disponible : ' + etat.dispo.join(', ').toLowerCase() + '. ';
     if (plus) t += plus + (/[.!?]$/.test(plus) ? ' ' : '. ');
-    t += 'Merci !' + (moi ? ' ' + moi : '');
+    t += 'Merci !' + (moi ? ' ' + moi : '');
     return { t: t, f: c ? FORM[c.f].nom : '' };
   }
   function composer() {
     if (!eMsg) return;
     var r = texteMessage();
     eMsg.textContent = r.t;
-    $('#le-formule').textContent = r.f ? 'Formule : ' + r.f : 'Formule : à choisir';
+    $('#le-formule').textContent = r.f ? 'Formule : ' + r.f : 'Formule : à choisir';
     $('#c-age').textContent = ageTexte(moisDe(etat.v));
     var sms = $('#c-sms'), mail = $('#c-mail');
     if (sms) sms.href = 'sms:' + (F.mobile || '').replace(/[^0-9+]/g, '') + '?&body=' + encodeURIComponent(r.t);
@@ -801,6 +801,20 @@
   montage(); reglerJeu(); plansJeu(); majChoix();
   $$('.ch-scene, .regler, .saison, .fin').forEach(function (x) { if (vigie) vigie.observe(x); });
   ouverture();
+  /* 10/12 : les questions s'ouvrent et se ferment en glissant (plus de saut brutal) */
+  document.addEventListener('click', function (ev) {
+    var s = ev.target.closest && ev.target.closest('details > summary');
+    if (!s || calme) return;
+    var d = s.parentElement;
+    ev.preventDefault();
+    if (d._anim) return;
+    var ouvrir = !d.open, h0 = d.offsetHeight;
+    d.open = ouvrir; var h1 = d.offsetHeight; d.open = true;
+    d.style.overflow = 'hidden';
+    var a = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: ouvrir ? 480 : 380, easing: 'cubic-bezier(.33,.8,.25,1)' });
+    d._anim = a;
+    a.onfinish = a.oncancel = function () { d._anim = null; d.open = ouvrir; d.style.overflow = ''; if (lenis) lenis.resize(); };
+  });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ajusterNom(); mesurer(); });
   window.addEventListener('load', function () { ajusterNom(); mesurer(); });
   setTimeout(mesurer, 300);

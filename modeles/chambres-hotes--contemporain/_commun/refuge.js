@@ -85,7 +85,7 @@
     if (!p) return '';
     var src = grand === false ? p.m : p.s;
     return '<img class="' + (cls || '') + '" src="' + e(src) + '" srcset="' + e(p.m) + ' 800w, ' + e(p.s) + ' 1600w" sizes="' + (grand === false ? '50vw' : '100vw') + '" alt="' + e(alt || '') + '" width="' + p.l + '" height="' + p.h + '"' +
-      (p.f ? ' style="filter:' + e(p.f) + '"' : '') + ' decoding="async" draggable="false">';
+      (p.f ? ' style="filter:' + e(p.f) + '"' : '') + ' decoding="async" loading="' + (cls === 'h-photo' ? 'eager' : 'lazy') + '" draggable="false">';
   }
   function marque(p) { return p && p.illus ? '<span class="illus">Photo d’illustration</span>' : ''; }
   function cadre(p, cls, alt, grand) { return '<figure class="cadre ' + (cls || '') + '"><div class="c-in">' + img(p, '', alt, grand) + '</div>' + marque(p) + '</figure>'; }
@@ -120,7 +120,7 @@
     '<h1 class="h-nom ' + taille + '">' + e(titre).split(' ').map(function (m, i) { return '<span class="mot" style="--i:' + i + '">' + m + '</span>'; }).join(' ') + '</h1>' +
     '<p class="h-phrase rv">' + e(phrase) + '</p>' +
     '<div class="h-bts rv"><a class="bt plein" href="#reserver">Demander mes dates' + FLECHE + '</a><a class="bt ligne" href="#espaces">' + (ch ? 'Voir les chambres' : 'Voir le gîte') + '</a></div>' +
-    '</div>' + cartouche('accueil', 'ca-heros') + '</section>';
+    '</div><div class="h-calque" aria-hidden="true"><div class="h-par">' + img(P.heros, 'h-photo', '', true) + '</div></div>' + cartouche('accueil', 'ca-heros') + '</section>';
 
   var desc = (F.desc || []).map(function (x) { return String(x).trim(); }).filter(Boolean);
   var tout = desc.join(' ').replace(/\s+/g, ' ');
@@ -136,7 +136,7 @@
   var lieuMots = reste ? '<div class="lieu-mots">' + reste.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý])/).reduce(function (acc, s) { var d = acc[acc.length - 1]; if (d && d.length < 260) acc[acc.length - 1] = d + ' ' + s; else acc.push(s); return acc; }, []).map(function (p) { return '<p>' + e(p) + '</p>'; }).join('') + '</div>'
     : '<div class="lieu-mots"><p>' + (ch ? 'Des chambres d’hôtes, c’est une maison où l’on est reçu : un lit fait, le petit-déjeuner servi le matin, et quelqu’un pour vous indiquer la bonne balade ou la table du soir.' : 'Un gîte, c’est une maison entière à vous, avec sa cuisine, ses chambres et son extérieur, le temps d’un week-end ou d’une semaine.') +
       ' À ' + e(F.ville) + ', ' + e(dans) + '.</p><p class="attente"><span class="mono">À écrire avec vous</span> L’histoire de la maison, ce que l’on voit depuis les fenêtres, ce que vous aimez faire découvrir.</p></div>';
-  var signe = desc.length ? '<p class="signe mono">' + (hote ? 'Les mots de ' + e(hote) : 'Les mots de la maison') + '</p>' : '';
+  var signe = desc.length ? '<p class="signe mono">' + (hote ? (/^[aeiouyhàâéèêîôûAEIOUYHÀÂÉÈÊÎÔÛ]/.test(hote) ? 'Les mots d’' : 'Les mots de ') + e(hote) : 'Les mots de la maison') + '</p>' : '';
 
   var lieu = '<section class="lieu">' +
     '<div class="lieu-g"><p class="mono rv">Le lieu</p><p class="lieu-grand rv">' + e(lieuGrand) + '</p>' + signe + lieuMots + '</div>' +
@@ -229,7 +229,7 @@
     }).join('') + '</div><p class="g-aide mono">Faites glisser, ou touchez une photo pour l’agrandir.' + (PROP.length && P.galerie.length > PROP.length ? ' Les dernières sont des photos d’illustration.' : '') + '</p></section>';
   var compris = ch ? '<section class="compris"><p class="mono rv">Dans chaque chambre</p><p class="compris-grand rv">Le lit fait à l’arrivée, le linge de toilette, et le petit-déjeuner du matin.</p><p class="rv">C’est la règle des chambres d’hôtes : tout cela est compris dans la nuit.' + (F.eq && F.eq.length ? ' Et ici : ' + e(F.eq.join(', ').toLowerCase()) + '.' : '') + '</p></section>'
     : '<section class="compris"><p class="mono rv">Dans le gîte</p><p class="compris-grand rv">Une cuisine pour vous, des chambres pour chacun, et le dehors à la porte.</p><p class="rv">' + (F.eq && F.eq.length ? 'Ici : ' + e(F.eq.join(', ').toLowerCase()) + '.' : 'Les équipements, le linge, le ménage : ce qui est prévu s’écrira ici.') + '</p></section>';
-  var pEspaces = tete('espaces', P.espaces, pageEsp, ch ? (nbEsp ? maj(nbMot(nbEsp, true)) + ' chambre' + (nbEsp > 1 ? 's' : '') + ', le petit-déjeuner compris.' : 'Les chambres, le petit-déjeuner compris.') : (F.capa ? 'Jusqu’à ' + F.capa + ' personnes, une maison pour vous.' : 'Une maison pour vous.')) +
+  var pEspaces = tete('espaces', P.espaces, ch ? (nbEsp ? maj(nbMot(nbEsp, true)) + ' chambre' + (nbEsp > 1 ? 's' : '') : 'Où dormir') : 'Pour vous seuls', ch ? 'Le petit-déjeuner est compris, le linge aussi.' : (F.capa ? 'Jusqu’à ' + F.capa + ' personnes, sans voisins de palier.' : 'Toute la maison, sans voisins de palier.')) +
     '<div class="espaces">' + listeEsp + '</div>' + compris + galerie;
 
   /* ---------- Autour ---------- */
@@ -262,7 +262,7 @@
   var villes = (F.villes || []).length ? '<div class="villes"><p class="mono rv">Les villes proches</p><div class="villes-l">' + F.villes.map(function (v) { return '<div class="v rv"><span class="v-km">' + v[1] + '<small>km</small></span><b>' + e(v[0]) + '</b></div>'; }).join('') + '</div></div>' : '';
   var adresses = '<section class="adresses">' + villes + '<div class="adr-txt"><p class="mono rv">Vos adresses</p><p class="adr-grand rv">La boulangerie du matin, le marché, la table du soir, la balade que vous conseillez toujours.</p><p class="rv">' + (hote ? e(hote) + ' les connaît' : 'Vos hôtes les connaissent') + ' : elles s’écriront ici, avec un mot pour chacune.</p></div></section>' +
     '<section class="paysages">' + (P.paysages[1] ? cadre(P.paysages[1], 'pay1 rv-c', 'Paysage', true) : '') + (P.paysages[2] ? cadre(P.paysages[2], 'pay2 rv-c', 'Paysage', false) : '') + '</section>';
-  var pAutour = tete('autour', P.paysages[0], 'Autour', pMax ? 'Ce qu’il y a à voir à moins de ' + pMax + ' km de ' + F.ville + '.' : maj(dans) + '.') + situ + adresses;
+  var pAutour = tete('autour', P.paysages[0], pMax ? pMax + ' km à la ronde' : 'Alentour', pMax ? 'Ce qu’il y a à voir depuis ' + F.ville + '.' : maj(dans) + '.') + situ + adresses;
 
   /* ---------- Fiche technique ---------- */
   var att = '<span class="att">à préciser</span>';
@@ -288,7 +288,7 @@
     ['Peut-on venir avec un animal ?', (F.eq || []).indexOf('Animaux bienvenus') >= 0 ? 'Oui, les animaux sont bienvenus, sur demande. Dites-le dans votre message.' : 'Demandez-le dans votre message : la réponse vous viendra de ' + deVous + '.'],
     ['À quelle heure arriver ?', 'Les heures d’arrivée et de départ s’écriront ici. Si vous arrivez tard, prévenez simplement.']
   ];
-  var pFiche = '<header class="p-tete p-tete-fente" data-cadre="fiche"><div class="pt-txt"><p class="mono">Planche ' + numPage('fiche') + ' sur ' + PAGES.length + '</p><h1>Fiche technique</h1><p class="pt-sous">Tout ce qu’il faut savoir avant de venir, rangé comme sur un plan.</p></div>' +
+  var pFiche = '<header class="p-tete p-tete-fente" data-cadre="fiche"><div class="pt-txt"><p class="mono">Planche ' + numPage('fiche') + ' sur ' + PAGES.length + '</p><h1>Avant de venir</h1><p class="pt-sous">Le lieu, les équipements, les tarifs et l’accès, rangés comme sur un plan.</p></div>' +
     '<figure class="pt-img fente-vue"><div class="h-par">' + img(P.fiche, '', 'Détail', true) + '</div>' + marque(P.fiche) + '</figure></header>' +
     '<section class="fiche"><div class="fiche-grille">' + groupe('Le lieu', gLieu) + groupe('Le séjour', gSejour) +
     '<div class="grp rv"><h3 class="mono">Équipements</h3><ul class="eq">' + gEq + '</ul></div>' +
@@ -361,13 +361,13 @@
   /* apparitions : la fente s'ouvre, l'image se recadre */
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); io.unobserve(x.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 }) : null;
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0 }) : null;
   function observer(racine) {
-    $$('.rv, .rv-c, .fente-vue, .heros, .p-tete, .chiffres, .situ, .situ-liste', racine).forEach(function (x) { if (io && !calme) io.observe(x); else x.classList.add('vu'); });
+    $$('.rv, .rv-c, .fente-vue, .heros, .p-tete, .chiffres, .situ, .situ-liste', racine).forEach(function (x) { if (io && !calme && !(x.closest && x.closest('.heros'))) io.observe(x); else x.classList.add('vu'); });
   }
 
   /* recadrage lent des photos de tête, arrêté hors écran */
-  var ioAnim = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (x) { x.target.classList.toggle('joue', x.isIntersecting); }); }) : null;
+  var ioAnim = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (x) { x.target.classList.toggle('joue', x.isIntersecting); var c = x.target.classList.contains('h-img') && x.target.parentNode.querySelector('.h-calque'); if (c) c.classList.toggle('joue', x.isIntersecting); }); }) : null;
   $$('.h-img, .pt-img').forEach(function (x) { if (ioAnim) ioAnim.observe(x); else x.classList.add('joue'); });
 
   /* tête : pleine quand on descend ; parallaxe des photos */
@@ -379,13 +379,14 @@
     pars = pg ? $$('.par', pg).map(function (el) { var r = el.parentNode.getBoundingClientRect(); return { el: el, top: r.top + scrollY, h: r.height }; }) : [];
     var hp = pg ? $('.h-par', pg) : null;
     pars.heros = hp;
+    pars.calque = pg ? $('.h-calque .h-par', pg) : null;
   }
   function auDefile() {
     var y = lenis ? lenis.scroll : scrollY;
     var plein = y > 24;
     if (plein !== etatPlein) { etatPlein = plein; tete.classList.toggle('pleine', plein); }
     if (fixe || calme) return;
-    if (pars.heros && y < vh * 1.2) pars.heros.style.transform = 'translate3d(0,' + (y * 0.22).toFixed(1) + 'px,0)';
+    if (pars.heros && y < vh * 1.2) { pars.heros.style.transform = 'translate3d(0,' + (y * 0.22).toFixed(1) + 'px,0)'; if (pars.calque) pars.calque.style.transform = pars.heros.style.transform; }
     for (var i = 0; i < pars.length; i++) {
       var p = pars[i], pr = (y + vh - p.top) / (vh + p.h);
       if (pr > -0.1 && pr < 1.1) p.el.style.transform = 'translate3d(0,' + ((pr - 0.5) * -9).toFixed(2) + '%,0) scale(1.12)';
@@ -406,7 +407,7 @@
     etatPlein = null;
     observer($('#p-' + id));
     if (lenis) lenis.resize();
-    requestAnimationFrame(function () { mesurer(); auDefile(); if (id === 'autour') placer(); });
+    requestAnimationFrame(function () { mesurer(); auDefile(); if (id === 'autour') placer(); if (id === 'accueil') { ajuster(); calque(); } });
     document.title = (id === 'accueil' ? '' : PAGES[numPage(id) - 1][1] + ', ') + F.titre;
   }
   var fente = $('#fente');
@@ -418,6 +419,7 @@
     enCours = true;
     var p = IMG_PAGE[id] || P.heros;
     $('.fe-img', fente).innerHTML = img(p, '', '', true);
+    claire($('.fe-img img', fente), $('.fe-img', fente));
     $('.fe-num', fente).textContent = 'Planche ' + numPage(id) + ' sur ' + PAGES.length;
     $('.fe-nom', fente).textContent = PAGES[numPage(id) - 1][1];
     fente.className = 'on';
@@ -527,6 +529,36 @@
       haut = Math.max(haut, b + a.h);
     });
     s.style.setProperty('--haut', (Math.max(haut, A) + 40 + 56) + 'px');
+  }
+  /* 10/12 : le nom passe derrière un pan de la photo (même photo, deux calques, clip-path) */
+  function calque() {
+    $$('.heros').forEach(function (hs) {
+      var c = $('.h-calque', hs), n = $('.h-nom', hs), im = $('.h-img', hs);
+      if (!c || !n || !im) return;
+      var mots = $$('.mot', n); if (!mots.length) return;
+      var rc = c.getBoundingClientRect(); if (!rc.width || !rc.height) return;
+      /* position sans la translation de l'animation d'entrée des mots */
+      var vrai = function (m) { var r = m.getBoundingClientRect(), ty = 0; try { ty = new DOMMatrixReadOnly(getComputedStyle(m).transform).m42 || 0; } catch (x) {} return { top: r.top - ty, left: r.left, right: r.right }; };
+      var haut1 = Infinity; mots.forEach(function (m) { haut1 = Math.min(haut1, vrai(m).top); });
+      var ligne = mots.filter(function (m) { return vrai(m).top < haut1 + 4; });
+      var r0 = vrai(ligne[0]), r1 = vrai(ligne[ligne.length - 1]);
+      var cs = getComputedStyle(n), fs = parseFloat(cs.fontSize), asc = fs * 0.95, desc = fs * 0.25, cap = fs * 0.7;
+      try { var cx = document.createElement('canvas').getContext('2d'); cx.font = cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily; var mt = cx.measureText('H'); if (mt.fontBoundingBoxAscent) { asc = mt.fontBoundingBoxAscent; desc = mt.fontBoundingBoxDescent; cap = mt.actualBoundingBoxAscent; } } catch (x) {}
+      var ib = getComputedStyle(ligne[0]).display !== 'inline';
+      var lh = parseFloat(cs.lineHeight) || fs * 0.84;
+      var base = ib ? r0.top + (lh - asc - desc) / 2 + asc : r0.top + asc;
+      var capHaut = base - cap;
+      var tel = rc.width < 700;
+      var bas = capHaut + cap * (tel ? 0.2 : 0.2) - rc.top;
+      var g = Math.max(r0.left, rc.left) - rc.left;
+      var gauche = tel ? rc.width * 0.06 : Math.max(rc.width * 0.12, Math.min(g + (r1.right - Math.max(r0.left, rc.left)) * 0.45, rc.width * 0.5));
+      var droite = tel ? rc.width * 0.06 : rc.width * 0.07;
+      var hautP = Math.max(rc.height * (tel ? 0.1 : 0.07), 8);
+      if (bas - hautP < rc.height * 0.18 || r1.right < rc.left + gauche + 20) { c.style.clipPath = 'inset(100% 0 0 0)'; return; }
+      c.style.clipPath = 'inset(' + hautP.toFixed(1) + 'px ' + droite.toFixed(1) + 'px ' + (rc.height - bas).toFixed(1) + 'px ' + gauche.toFixed(1) + 'px)';
+      c.style.setProperty('--cl', gauche.toFixed(1) + 'px'); c.style.setProperty('--cr', droite.toFixed(1) + 'px');
+      c.style.setProperty('--ct', hautP.toFixed(1) + 'px'); c.style.setProperty('--cb', (rc.height - bas).toFixed(1) + 'px');
+    });
   }
   function ajuster() {
     $$('.h-nom').forEach(function (h) {
@@ -687,8 +719,51 @@
   } else { OV.parentNode.removeChild(OV); H.classList.remove('ouverture'); H.classList.add('apres-ouverture'); }
 
   var tRes;
-  ajuster();
-  addEventListener('resize', function () { clearTimeout(tRes); tRes = setTimeout(function () { rangeesContact(); ajuster(); mesurer(); placer(); auDefile(); }, 150); });
-  addEventListener('load', function () { ajuster(); mesurer(); placer(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ajuster(); placer(); mesurer(); });
+  /* 10/12 : photos très claires (linge blanc, petit-déjeuner en contre-jour) : mesurées une fois, elles reçoivent
+     un traitement plus sombre et plus contrasté en tête de page, pour ne pas paraître grises sur le noir */
+  var LUM = {};
+  function claire(im, fig) {
+    if (!im || !fig) return;
+    var src = im.currentSrc || im.src;
+    var poser = function (l) { fig.classList.toggle('claire', l > 0.6); if (fig.parentNode.classList.contains('p-tete-plein')) fig.parentNode.classList.toggle('tete-claire', l > 0.6); };
+    if (LUM[src] != null) { poser(LUM[src]); return; }
+    var mesure = function () {
+      try {
+        var c = document.createElement('canvas'); c.width = c.height = 24;
+        var x = c.getContext('2d'); x.drawImage(im, 0, 0, 24, 24);
+        var d = x.getImageData(0, 0, 24, 24).data, t = 0;
+        for (var i = 0; i < d.length; i += 4) t += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255;
+        LUM[src] = t / (d.length / 4); poser(LUM[src]);
+      } catch (er) { LUM[src] = 0; }
+    };
+    if (im.complete && im.naturalWidth) mesure(); else im.addEventListener('load', mesure, { once: true });
+  }
+  $$('.p-tete .pt-img').forEach(function (f) { claire($('img', f), f); });
+
+  /* 10/12 : la FAQ s'ouvre et se ferme en glissant (avant : d'un coup) */
+  document.addEventListener('click', function (ev) {
+    var sm = ev.target.closest && ev.target.closest('.q > summary');
+    if (!sm) return;
+    var d = sm.parentNode, rep = $('p', d);
+    if (!rep || calme || !rep.animate) return;
+    ev.preventDefault();
+    if (d.dataset.anime) return;
+    d.dataset.anime = '1';
+    var fin = function () { delete d.dataset.anime; rep.style.overflow = ''; if (lenis) lenis.resize(); };
+    rep.style.overflow = 'hidden';
+    if (d.open) {
+      d.classList.add('ferme');
+      rep.animate([{ height: rep.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 520, easing: 'cubic-bezier(.65,0,.2,1)' }).onfinish = function () { d.open = false; d.classList.remove('ferme'); fin(); };
+    } else {
+      d.open = true;
+      var h = rep.offsetHeight;
+      rep.animate([{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }], { duration: 620, easing: 'cubic-bezier(.2,.7,.1,1)' }).onfinish = fin;
+    }
+  });
+
+  ajuster(); calque();
+  document.addEventListener('animationend', function (ev) { if (ev.target.classList && ev.target.classList.contains('mot')) calque(); });
+  addEventListener('resize', function () { clearTimeout(tRes); tRes = setTimeout(function () { rangeesContact(); ajuster(); calque(); mesurer(); placer(); auDefile(); }, 150); });
+  addEventListener('load', function () { ajuster(); calque(); mesurer(); placer(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ajuster(); calque(); placer(); mesurer(); });
 })();

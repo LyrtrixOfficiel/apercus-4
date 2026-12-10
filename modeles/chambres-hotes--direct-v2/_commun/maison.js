@@ -119,8 +119,18 @@
   var DETAILS = pxs(PH.details, '');
   function ratio(p) { return p ? p.l / p.h : 1.5; }
   function oriente(p) { var r = ratio(p); return r > 1.15 ? 'L' : r < 0.87 ? 'P' : 'C'; }
+  /* 10/12 : chaque photo affichée est comptée ; les pages suivantes prennent la moins vue (une photo ne sert qu'une fois quand c'est possible) */
+  var VUES = {};
+  function vue1(p) { if (p) VUES[p.s] = (VUES[p.s] || 0) + 1; return p; }
+  function prendre(cands) {
+    var best = null, bu = 1e9;
+    (cands || []).forEach(function (p) { if (!p) return; var u = VUES[p.s] || 0; if (u < bu) { bu = u; best = p; } });
+    return vue1(best);
+  }
+  function insec(s) { return String(s == null ? '' : s).replace(/-/g, '‑'); }
   function img(p, tailles, classe, alt) {
     if (!p) return '';
+    vue1(p);
     var st = (p.f ? 'filter:' + p.f + ';' : '') + (p.pos ? 'object-position:' + p.pos + ';' : '');
     return '<img class="' + (classe || '') + '" src="' + e(p.m) + '" srcset="' + e(p.m) + ' 800w, ' + e(p.s) + ' ' + Math.max(801, Math.round(p.l)) + 'w" sizes="' + (tailles || '100vw') +
       '" alt="' + e(alt || p.leg || '') + '" loading="lazy" decoding="async"' + (st ? ' style="' + st + '"' : '') + ' width="' + Math.round(p.l) + '" height="' + Math.round(p.h) + '">';
@@ -139,8 +149,15 @@
     { id: 'maison', nom: NOMMAISON, rub: 'Le reportage' },
     { id: 'autour', nom: 'Autour', rub: 'Le carnet de route' },
     { id: 'pratique', nom: 'Infos pratiques', rub: 'Pratique' },
-    { id: 'reserver', nom: 'Réserver', rub: 'Votre demande' }
+    { id: 'reserver', nom: 'Réserver', rub: 'En direct' }
   ];
+  /* 10/12 : chaque rubrique s'ouvre comme une page de magazine, une grande photo plein cadre et le titre posé dessus */
+  function ouvPhoto(cls, p, rub, titre, chapo, extra) {
+    return '<header class="ouverture ouv-ph ' + cls + '">' +
+      (p ? '<figure class="ouv-fond plx' + (p.propre ? '' : ' illus') + '">' + img(p, '100vw', '', '').replace('loading="lazy"', 'loading="eager"') + '</figure>' : '') +
+      '<div class="ouv-txt">' + (rub ? '<p class="rub">' + e(rub) + '</p>' : '') + '<h1>' + titreMots(titre) + '</h1>' +
+      (chapo ? '<p class="chapo">' + chapo + '</p>' : '') + (extra || '') + '</div></header>';
+  }
   function lien(id, txt, cls) { return '<a href="#' + id + '" data-aller="' + id + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + txt + '</a>'; }
   function folio(i) {
     return '<div class="folio"><span>' + e(NOM) + '</span><span>' + e(PAGES[i].rub) + '</span><span>' + (i + 1) + '<small>/' + NPAGES + '</small></span></div>';
@@ -149,7 +166,7 @@
     /* un titre dont chaque mot arrive à son tour ; les mots ne se coupent jamais */
     return '<span class="mots ' + (cls || '') + '">' + String(t).split(/(\s+)/).map(function (m, i) {
       if (/^\s+$/.test(m)) return ' ';
-      return '<span class="m"><span style="--i:' + i + '">' + m + '</span></span>';
+      return '<span class="m"><span style="--i:' + i + '">' + insec(m) + '</span></span>';
     }).join('') + '</span>';
   }
 
@@ -177,11 +194,11 @@
       '<div class="couv-mots">' +
         '<p class="numero"><span>' + e(SAISON) + ' ' + ANNEE + '</span><span>' + e(CE) + ' à ' + e(M.ville) + '</span></p>' +
         '<p class="surtitre">' + e(SURTITRE) + '</p>' +
-        '<h1 class="titre-couv"><span class="ajuste">' + e(TITRE) + '</span></h1>' +
+        '<h1 class="titre-couv"><span class="ajuste">' + String(TITRE).split(/\s+/).map(function (m) { return '<span class="tm">' + e(insec(m)) + '</span>'; }).join(' ') + '</span></h1>' +
         '<p class="chapo">' + e(CH ? 'Des chambres d’hôtes ' : 'Un gîte ') + e(DANS || ('à ' + M.ville)) + '. ' +
           '<b>On réserve ici en direct, avec ' + e(HOTE) + '.</b></p>' +
         '<ul class="couv-som">' +
-          '<li>' + lien('maison', '<b>2</b><span>' + e(NOMMAISON) + (CH && NCH ? ', ' + NCH + ' chambre' + (NCH > 1 ? 's' : '') : !CH && M.capa ? ', pour ' + M.capa : '') + '</span>') + '</li>' +
+          '<li>' + lien('maison', '<b>2</b><span>' + e(NOMMAISON) + (!CH && M.capa ? ', pour ' + M.capa : '') + '</span>') + '</li>' +
           '<li>' + lien('autour', '<b>3</b><span>' + (AUTOUR.length > 1 ? Math.min(8, AUTOUR.length) + ' lieux à voir dans un rayon de ' + Math.max(1, AUTOUR[Math.min(8, AUTOUR.length) - 1][2]) + ' km' : 'Autour de ' + e(M.ville)) + '</span>') + '</li>' +
           '<li>' + lien('reserver', '<b>5</b><span>Réserver en direct' + (PRENOM ? ' avec ' + e(PRENOM) : '') + '</span>') + '</li>' +
         '</ul>' +
@@ -229,7 +246,7 @@
     var mot = { matin: 'Le matin se lève sur', jour: 'Le jour sur', soir: 'Le soir tombe sur', nuit: 'La nuit sur' }[MOMENT] || 'Le jour sur';
     h += '<section class="vue plx" aria-label="La vue">' +
         '<figure class="vue-ph">' + img(vue, '100vw', '', 'La vue') + '</figure>' +
-        '<div class="vue-leg"><p class="rv">' + e(mot) + '</p><p class="grand rv" style="--i:3">' + e(M.ville) + '</p></div>' +
+        '<div class="vue-leg"><p class="rv">' + e(mot) + '</p><p class="grand rv" style="--i:3">' + String(M.ville).split(/\s+/).map(function (m) { return '<span class="tm">' + e(insec(m)) + '</span>'; }).join(' ') + '</p></div>' +
     '</section>';
 
     /* la citation en grand */
@@ -245,6 +262,7 @@
     var porto = NP >= 9 ? suite(Math.min(8, NP - vusAcc.length), vusAcc, []) : [];
     if (porto.length >= 4) {
       vusAcc = vusAcc.concat(porto);
+      porto.forEach(vue1);
       h += '<section class="porto"><div class="porto-tete"><p class="rub">En images</p><h2>' + titreMots('La maison en ' + NP + ' photos.') + '</h2>' +
         lien('maison', 'Tout le reportage ' + FLECHE, 'bt') + '</div>' +
         '<div class="reportage" data-ids="' + porto.map(function (p) { return REPORTAGE.indexOf(p); }).join(',') + '"></div></section>';
@@ -254,9 +272,9 @@
     /* le sommaire, comme celui d'un magazine */
     var som = [
       { id: 'maison', t: NOMMAISON, d: CH ? 'Les pièces, la lumière, le confort.' : 'La maison, pièce par pièce.', p: somPh[0] || COUV },
-      { id: 'autour', t: 'Autour', d: AUTOUR.length ? AUTOUR.length + ' lieux à voir, le plus proche à ' + AUTOUR[0][2] + ' km.' : 'Ce qu’il y a à voir autour.', p: PAYSAGE[1] || PAYSAGE[0] },
+      { id: 'autour', t: 'Autour', d: AUTOUR.length ? AUTOUR.length + ' lieux à voir, le plus proche à ' + AUTOUR[0][2] + ' km.' : 'Ce qu’il y a à voir autour.', p: prendre(PAYSAGE.slice(1).concat(PAYSAGE)) },
       { id: 'pratique', t: 'Infos pratiques', d: 'Tarifs, arrivée, questions, venir.', p: somPh[1] || DETAILS[1] || COUV },
-      { id: 'reserver', t: 'Réserver', d: 'Vos dates, en direct avec ' + HOTE + '.', p: SOIR || somPh[2] || COUV }
+      { id: 'reserver', t: 'Réserver', d: 'Vos dates, en direct avec ' + HOTE + '.', p: somPh[2] || prendre(DETAILS.concat(PAYSAGE)) || COUV }
     ];
     h += '<section class="sommaire"><div class="som-tete"><p class="rub">Au sommaire</p><h2>' + titreMots('Dans ce numéro') + '</h2></div><ol>' +
       som.map(function (s, i) {
@@ -265,10 +283,11 @@
       }).join('') + '</ol></section>';
 
     /* l'invitation à écrire */
-    h += '<section class="invite">' +
+    var invP = prendre([SOIR].concat(PAYSAGE.slice(1), PAYSAGE));
+    h += '<section class="invite plx">' + (invP ? '<figure class="invite-fond" aria-hidden="true">' + img(invP, '100vw') + '</figure>' : '') +
       '<p class="rub">En direct</p>' +
-      '<h2>' + titreMots('Écrivez à ' + HOTE + ', ' + (PRENOM ? PRENOM : 'on') + ' vous répond.') + '</h2>' +
-      '<p>Choisissez vos dates et le nombre de voyageurs : votre demande part par SMS ou par mail, depuis votre téléphone. Pas de compte à créer, pas de frais de réservation.</p>' +
+      '<h2>' + titreMots('Écrivez à ' + HOTE + '.') + '</h2>' +
+      '<p>Vos dates, vos voyageurs, et c’est envoyé. Sans frais de réservation.</p>' +
       '<div class="actions">' + lien('reserver', 'Choisir mes dates ' + FLECHE, 'bt plein clair') + (TEL ? '<a class="bt clair" href="tel:' + TEL + '">' + e(TELTXT) + '</a>' : '') + '</div>' +
     '</section>';
     return h + folio(0);
@@ -293,8 +312,9 @@
     });
     if (cur.length) {
       var der = rows[rows.length - 1];
-      if (der && der.t === 'rang' && der.s + s <= U * 1.5) { der.p = der.p.concat(cur); der.s += s; }
-      else rows.push({ t: s < U * 0.6 ? 'seul' : 'rang', p: cur, s: s });
+      /* 10/12 : une photo seule laissait un trou a droite ; elle rejoint la rangee d'avant, sinon elle prend toute la largeur */
+      if (der && der.t === 'rang' && (der.s + s <= U * 1.5 || s < U * 0.6 || cur.length === 1)) { der.p = der.p.concat(cur); der.s += s; }
+      else rows.push({ t: 'rang', p: cur, s: s });
     }
     return rows.map(function (r) {
       var somme = r.p.reduce(function (a, p) { return a + ratio(p); }, 0);
@@ -317,13 +337,7 @@
     return true;
   }
   function pageMaison() {
-    var h = '<header class="ouverture">' +
-      '<p class="rub">Le reportage</p>' +
-      '<h1>' + titreMots(NOMMAISON) + '</h1>' +
-      '<p class="chapo">' + e(CH ? (NCH ? NCH + ' chambre' + (NCH > 1 ? 's' : '') + ' ' : 'Des chambres ') + 'chez ' + (PRENOM || 'l’habitant') + ', à ' + M.ville + '. Le petit-déjeuner est compris, servi à la maison.' :
-        'Un gîte à ' + M.ville + (M.capa ? ', pour ' + M.capa + ' personnes' : '') + '. Toute la maison pour vous, le temps du séjour.') + '</p>' +
-      (PROPRES.length ? '<p class="note-ph">' + PROPRES.length + ' photo' + (PROPRES.length > 1 ? 's' : '') + ' de la maison. Touchez une photo pour l’agrandir.</p>' : '<p class="note-ph">Photos d’illustration, à remplacer par les vôtres. Touchez une photo pour l’agrandir.</p>') +
-    '</header>';
+    var h = '';
     /* les chambres ou les logements */
     var pieces = [];
     if (LOG.length) pieces = LOG;
@@ -331,6 +345,21 @@
     /* chaque chambre a sa photo (la couverture en dernier recours) ; le reportage montre toutes les autres, aucune deux fois */
     var phPieces = NP >= 3 ? suite(pieces.length, NP > pieces.length ? [COUV] : [], [COUV]) : pieces.map(function (n, i) { return CHAMBRES_PH[i % Math.max(1, CHAMBRES_PH.length)]; });
     var reste = REPORTAGE.filter(function (p) { return phPieces.indexOf(p) < 0; });
+    /* 10/12 : l'ouverture prend une photo en largeur du reportage (pas la couverture de l'accueil), retirée du reportage */
+    var ouvP = reste.filter(function (p) { return p !== COUV && oriente(p) === 'L'; })[0] || reste.filter(function (p) { return p !== COUV; })[0] || COUV;
+    reste = reste.filter(function (p) { return p !== ouvP; });
+    h = ouvPhoto('maison-ouv', ouvP, '', CH ? 'Entrez, c’est ouvert.' : 'Toute la maison pour vous.',
+      e(CH ? (NCH ? NCH + ' chambre' + (NCH > 1 ? 's' : '') : 'Des chambres') + ' chez ' + (PRENOM || 'l’habitant') + ', à ' + M.ville + '.' :
+        'Un gîte à ' + M.ville + (M.capa ? ', pour ' + M.capa + ' personnes' : '') + '.'),
+      '<p class="note-ph">' + (PROPRES.length ? 'Touchez une photo pour l’agrandir.' : 'Photos d’illustration, à remplacer par les vôtres.') + '</p>');
+    reste.concat(phPieces).forEach(vue1);
+    /* 10/12 : une respiration entre la photo d'ouverture et le reportage, pour que deux grandes photos ne se suivent pas */
+    var chif = [];
+    if (M.prix) chif.push([euros(M.prix), CH ? 'la nuit pour deux' : 'la nuit']);
+    chif.push(['0 €', 'de frais de réservation']);
+    if (AUTOUR.length) chif.push([AUTOUR[0][2] + ' km', nettoie(AUTOUR[0][0])]);
+    h += '<section class="respire"><div class="respire-t"><p class="rub">Le reportage</p><h2>' + titreMots(CH ? 'La maison, pièce par pièce.' : 'Le gîte, pièce par pièce.') + '</h2></div>' +
+      '<ul class="chiffres">' + chif.map(function (c, i) { return '<li class="rv" style="--i:' + i + '"><b>' + e(c[0]) + '</b><span>' + e(c[1]) + '</span></li>'; }).join('') + '</ul></section>';
     var moitie = Math.max(2, Math.ceil(reste.length / 2));
     function ids(l) { return l.map(function (p) { return REPORTAGE.indexOf(p); }).join(','); }
     if (reste.length) h += '<div class="reportage" data-ids="' + ids(reste.slice(0, moitie)) + '"></div>';
@@ -370,19 +399,17 @@
 
   /* ============ AUTOUR : le carnet de route ============ */
   function pageAutour() {
-    var h = '<header class="ouverture autour-ouv">' +
-      '<p class="rub">Le carnet de route</p>' +
-      '<h1>' + titreMots('Autour de ' + (GENERIQUE ? 'la maison' : NOM)) + '</h1>' +
-      '<p class="chapo">' + e(cap(M.ville) + ', ' + (DANS || '') + '.').replace(/,\s*\./, '.') + (VILLES.length ? ' ' + e(VILLES.map(function (v) { return v[0] + ' à ' + v[1] + ' km'; }).join(', ')) + '.' : '') + '</p>' +
-    '</header>';
-    if (PAYSAGE[0]) h += '<figure class="ph rv plein-cadre plx illus">' + img(PAYSAGE[0], '100vw') + '<figcaption>Photo d’illustration</figcaption></figure>';
-    if (AUTOUR.length) {
+    var ouvA = prendre(PAYSAGE) || COUV;
+    var h = ouvPhoto('autour-ouv', ouvA, '', cap(M.ville) + ' et ses environs.',
+      e(DANS ? cap(DANS) + '.' : (VILLES.length ? VILLES.map(function (v) { return v[0] + ' à ' + v[1] + ' km'; }).join(', ') + '.' : '')),
+      ouvA !== COUV ? '<p class="note-ph">Photo d’illustration</p>' : '');
+       if (AUTOUR.length) {
       h += '<section class="lieux"><p class="rub">À voir, du plus proche au plus loin</p><ol>' + AUTOUR.slice(0, 8).map(function (a) {
-        return '<li class="rv"><span class="km">' + a[2] + '<small>km</small></span><span class="lieu">' + e(nettoie(a[0])) + '</span><span class="type">' + e(a[1]) + '</span></li>';
+        return '<li class="rv"><span class="km">' + a[2] + '<small>km</small></span><span class="lieu">' + e(insec(nettoie(a[0]))) + '</span><span class="type">' + e(a[1]) + '</span></li>';
       }).join('') + '</ol><p class="petit">Distances à vol d’oiseau depuis la maison.</p></section>';
     }
     h += '<section class="carnet">' +
-      '<div class="carnet-ph">' + fig(PAYSAGE[1] || PAYSAGE[0], { c: 'c1', tailles: '40vw' }) + fig(PAYSAGE[2] || DETAILS[2] || PAYSAGE[0], { c: 'c2', tailles: '30vw' }) + '</div>' +
+      '<div class="carnet-ph">' + fig(prendre(PAYSAGE.concat(DETAILS)), { c: 'c1', tailles: '40vw' }) + fig(prendre(PAYSAGE.concat(DETAILS)), { c: 'c2', tailles: '30vw' }) + '</div>' +
       '<div class="carnet-txt"><p class="rub">Les adresses de ' + e(PRENOM || 'la maison') + '</p>' +
       '<h2>' + titreMots('Ce qu’on ne trouve pas dans les guides.') + '</h2>' +
       '<ul class="adresses"><li><b>Le marché</b><span class="a-ecrire">le jour, la place</span></li><li><b>La table du soir</b><span class="a-ecrire">votre adresse préférée</span></li><li><b>La balade</b><span class="a-ecrire">le chemin à ne pas manquer</span></li><li><b>Pour la pluie</b><span class="a-ecrire">le musée, la cave, l’atelier</span></li></ul>' +
@@ -397,24 +424,23 @@
   function pagePratique() {
     var tarifs = CH ? [['La nuit pour deux', 'petit-déjeuner compris'], ['Une personne seule', 'la nuit'], ['Personne en plus', 'lit d’appoint, enfant'], ['Table d’hôtes', 'le dîner, sur réservation']] :
       [['La nuit', 'hors saison'], ['La semaine', 'en été'], ['Le week-end', 'deux nuits'], ['Le ménage', 'en fin de séjour']];
-    var h = '<header class="ouverture"><p class="rub">Pratique</p><h1>' + titreMots('Tout savoir avant de venir.') + '</h1>' +
-      '<p class="chapo">Les prix, les heures, les réponses aux questions que tout le monde se pose. Et pour le reste, ' + e(HOTE) + ' répond.</p></header>';
-    h += '<section class="tarifs"><div class="tarifs-tete"><p class="rub">Les tarifs</p>' +
+    var h = ouvPhoto('pratique-ouv', prendre([px(PH.petitdej, ''), SOIR].concat(DETAILS)) || COUV, '', 'Tout savoir avant de venir.',
+      'Les prix, les heures, les réponses. Pour le reste, ' + e(HOTE) + ' répond.');    h += '<section class="tarifs"><div class="tarifs-tete"><p class="rub">Les tarifs</p>' +
       (M.prix ? '<p class="des">dès <b>' + euros(M.prix) + '</b> la nuit</p>' : '<p class="des a-ecrire-grand">Vos tarifs ici</p>') +
-      '<p class="petit">En direct : le prix de ' + e(HOTE) + ', sans frais de réservation ajoutés.</p>' + fig(PROPRES[3] || px(PH.petitdej) || DETAILS[1], { c: 'tarifs-ph', tailles: '(max-width: 760px) 100vw, 40vw' }) + '</div>' +
+      '<p class="petit">En direct : le prix de ' + e(HOTE) + ', sans frais de réservation ajoutés.</p>' + fig(prendre(PROPRES.concat([px(PH.petitdej, '')], DETAILS)), { c: 'tarifs-ph', tailles: '(max-width: 760px) 100vw, 40vw' }) + '</div>' +
       '<dl>' + tarifs.map(function (t) { return '<div class="rv"><dt>' + e(t[0]) + '<small>' + e(t[1]) + '</small></dt><dd class="vide">' + (M.prix && /nuit pour deux|^La nuit$/.test(t[0]) ? euros(M.prix) : 'votre prix') + '</dd></div>'; }).join('') +
       '<div class="rv"><dt>Taxe de séjour<small>par personne et par nuit</small></dt><dd>selon la commune</dd></div></dl></section>';
-    h += '<section class="heures"><div class="heure rv"><p class="rub">Arrivée</p><p class="h-grand vide">à partir de … h</p></div><div class="heure rv"><p class="rub">Départ</p><p class="h-grand vide">avant … h</p></div>' +
+    h += '<section class="heures"><div class="heure rv"><p class="rub">Arrivée</p><p class="h-grand">' + e(M.arrivee ? 'dès ' + M.arrivee : 'en fin d’après-midi') + '</p></div><div class="heure rv"><p class="rub">Départ</p><p class="h-grand">' + e(M.depart ? 'avant ' + M.depart : 'en fin de matinée') + '</p></div>' +
       '<div class="heure rv"><p class="rub">Compris</p><p class="h-moyen">' + (CH ? 'Petit-déjeuner, linge de maison' : '<span class="vide">draps, serviettes, ménage : à préciser</span>') + '</p></div></section>';
     var faq = [
-      ['Comment réserver ?', 'Choisissez vos dates sur la page Réserver : votre demande part par SMS ou par mail, depuis votre téléphone. ' + HOTEC + ' vous répond pour confirmer.'],
-      ['Faut-il payer en ligne ?', 'Non. Rien n’est payé sur ce site : le règlement se convient directement avec ' + HOTE + '.'],
-      ['Les animaux sont-ils acceptés ?', EQ.some(function (x) { return /animau/i.test(x); }) ? 'Oui, sur demande : dites-le dans votre message.' : 'Posez la question dans votre message, ' + HOTE + ' vous dira.'],
-      [CH ? 'Le petit-déjeuner est-il compris ?' : 'Le linge est-il fourni ?', CH ? 'Oui, comme dans toute chambre d’hôtes, il est compris dans la nuit et servi à la maison.' : 'Dites-le dans votre demande : ' + HOTE + ' vous précisera ce qui est fourni.'],
-      ['Peut-on arriver tard ?', 'Prévenez simplement de votre heure d’arrivée dans votre message.'],
-      ['Et si je dois annuler ?', 'Les conditions sont celles de ' + HOTE + ' : demandez-les en réservant.']
+      ['Comment réserver\u00a0?', 'Sur la page Réserver : choisissez vos dates et envoyez la demande. ' + HOTEC + ' vous confirme.'],
+      ['Faut-il payer en ligne\u00a0?', 'Non. Rien n’est payé sur ce site : le règlement se convient directement avec ' + HOTE + '.'],
+      ['Les animaux sont-ils acceptés\u00a0?', EQ.some(function (x) { return /animau/i.test(x); }) ? 'Oui, sur demande : dites-le dans votre message.' : 'Posez la question dans votre message, ' + HOTE + ' vous dira.'],
+      [CH ? 'Le petit-déjeuner est-il compris\u00a0?' : 'Le linge est-il fourni\u00a0?', CH ? 'Oui, comme dans toute chambre d’hôtes, il est compris dans la nuit et servi à la maison.' : 'Dites-le dans votre demande : ' + HOTE + ' vous précisera ce qui est fourni.'],
+      ['Peut-on arriver tard\u00a0?', 'Prévenez simplement de votre heure d’arrivée dans votre message.'],
+      ['Et si je dois annuler\u00a0?', 'Les conditions sont celles de ' + HOTE + ' : demandez-les en réservant.']
     ];
-    h += '<section class="faq"><div class="faq-tete"><p class="rub">Les questions des voyageurs</p>' + fig(PROPRES[4] || DETAILS[2] || DETAILS[0], { c: 'faq-ph', tailles: '(max-width: 760px) 100vw, 30vw' }) + '</div><div class="faq-l">' + faq.map(function (q, i) {
+    h += '<section class="faq"><div class="faq-tete"><p class="rub">Les questions des voyageurs</p>' + fig(prendre(PROPRES.concat(DETAILS, pxs(PH.chambres, ''))), { c: 'faq-ph', tailles: '(max-width: 760px) 100vw, 30vw' }) + '</div><div class="faq-l">' + faq.map(function (q, i) {
       return '<details class="rv"' + (i === 0 ? ' open' : '') + '><summary><span>' + e(q[0]) + '</span><i aria-hidden="true"></i></summary><p>' + e(q[1]) + '</p></details>';
     }).join('') + '</div></section>';
     var adr = nettoie(M.adr);
@@ -432,7 +458,7 @@
   /* ============ RÉSERVER ============ */
   function pageReserver() {
     var pieces = LOG.length ? LOG : (CH && NCH > 1 ? Array.apply(null, { length: Math.min(NCH, 6) }).map(function (x, i) { return 'Chambre ' + (i + 1); }) : []);
-    var p = CHAMBRES_PH[1] || CHAMBRES_PH[0] || COUV;
+    var p = prendre(CHAMBRES_PH.concat(pxs(PH.chambres, ''), [SOIR], DETAILS)) || COUV;
     var h = '<section class="resa">' +
       '<div class="resa-ph"><figure class="ph propre-ou-non">' + img(p, '(max-width: 760px) 100vw, 40vw') + '</figure>' +
         '<div class="resa-ph-mots"><p class="rub">Votre demande</p><p class="resa-titre">' + titreMots('Vos dates chez ' + (PRENOM || (GENERIQUE ? 'nous' : NOM)) + '.') + '</p></div></div>' +
@@ -461,7 +487,7 @@
             (MAIL ? '<a class="bt env-mail" href="#">Envoyer par mail</a>' : '') +
             (TEL ? '<a class="bt env-tel" href="tel:' + TEL + '">Appeler ' + e(TELTXT) + '</a>' : '') +
           '</div>' +
-          '<p class="petit">Rien n’est payé ni envoyé tout seul : le message s’ouvre dans votre téléphone, vous l’envoyez vous-même. ' + e(HOTEC) + ' vous répond pour confirmer.</p>' +
+          '<p class="petit">Aucun paiement en ligne. ' + e(HOTEC) + ' vous confirme la réservation.</p>' +
         '</div>' +
       '</form>' +
     '</section>';
@@ -473,19 +499,17 @@
     var noms = (M.credits || []).filter(Boolean);
     return '<footer class="pied">' +
       '<div class="pied-haut">' +
-        '<p class="pied-nom">' + e(NOM) + '</p>' +
+        '<p class="pied-nom">' + String(NOM).split(/\s+/).map(function (m) { return '<span class="tm">' + e(insec(m)) + '</span>'; }).join(' ') + '</p>' +
         '<p class="pied-ou">' + e(GENREC + ' à ' + M.ville) + (DANS ? ', ' + e(DANS) : '') + '</p>' +
         '<div class="pied-contact">' + (TEL ? '<a href="tel:' + TEL + '">' + e(TELTXT) + '</a>' : '') + (MAIL ? '<a href="mailto:' + e(MAIL) + '">' + e(MAIL) + '</a>' : '') + '</div>' +
         '<nav class="pied-nav" aria-label="Pages">' + PAGES.map(function (p) { return lien(p.id, e(p.nom)); }).join('') + '</nav>' +
       '</div>' +
-      '<div class="pied-apercu"><p class="pa-titre">Votre site peut avoir autant de pages que vous voulez.</p>' +
-        '<p class="pa-liste"><span>une page par chambre</span><span>la table d’hôtes</span><span>le livre d’or</span><span>les bons cadeaux</span><span>les séjours à thème</span><span>en anglais et en allemand</span><span>la galerie des saisons</span></p></div>' +
       '<div class="pied-bas">' +
         '<p class="credits">' + (ILLUS || PAYSAGE.length ? 'Photos d’illustration' + (noms.length ? ' : ' + e(noms.join(', ')) + ' (Pexels)' : '') + ', à remplacer par les vôtres.' : '') +
         (PROPRES.length && M.photos_credit ? ' Photos de la maison : ' + e(M.photos_credit) + '.' : '') + '</p>' +
         '<a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a>' +
       '</div>' +
-      '<p class="pied-msg">Cette maquette vous plaît ? Répondez simplement au message.</p>' +
+      '<p class="pied-msg">Maquette Kazura : autant de pages que vous voulez. Elle vous plaît ? Répondez au message.</p>' +
     '</footer>';
   }
 
@@ -600,7 +624,10 @@
   function ajuster() {
     $$('.ajuste').forEach(function (el) {
       var bloc = el.parentNode; el.style.fontSize = '100px';
-      var w = el.scrollWidth, dispo = bloc.clientWidth;
+      /* 10/12 : --titre-mot = 1, le titre passe sur plusieurs lignes et c'est le mot le plus long qui fixe la taille */
+      var parMot = getComputedStyle(bloc).getPropertyValue('--titre-mot').trim() === '1';
+      el.style.whiteSpace = parMot ? 'normal' : '';
+      var w = parMot ? Math.max.apply(null, $$('.tm', el).map(function (x) { return x.offsetWidth; }).concat([1])) : el.scrollWidth, dispo = bloc.clientWidth;
       if (!w || !dispo) return;
       var cs = getComputedStyle(bloc);
       var max = parseFloat(cs.getPropertyValue('--titre-max')) || 400;
@@ -609,7 +636,18 @@
       var min = parseFloat(cs.getPropertyValue('--titre-min')) || 40;
       var t = Math.max(min, Math.min(max, 100 * dispo / w * 0.985));
       el.style.fontSize = t + 'px';
-      el.classList.toggle('deux', t <= min + 0.5 && el.scrollWidth > dispo);
+      el.classList.toggle('deux', !parMot && t <= min + 0.5 && el.scrollWidth > dispo);
+    });
+    /* 10/12 : les noms composés ne se coupent plus aux traits d'union ; si le mot le plus long dépasse, le titre rapetisse juste assez */
+    $$('.ouv-ph h1, .vue-leg .grand, .pied-nom, .page h2').forEach(function (el) {
+      var pa = el.parentNode, cp = getComputedStyle(pa);
+      var dispo = Math.min(el.clientWidth, pa.clientWidth - (parseFloat(cp.paddingLeft) || 0) - (parseFloat(cp.paddingRight) || 0));
+      if (!dispo || dispo < 0) return;
+      el.style.fontSize = '';
+      var mots = $$('.m, .tm', el);
+      if (!mots.length) return;
+      var w = Math.max.apply(null, mots.map(function (x) { return x.offsetWidth; }));
+      if (w > dispo) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * dispo / w * 0.97) + 'px';
     });
   }
 
@@ -647,7 +685,8 @@
     if (sansVolet || CALME) { montrer(id); return; }
     if (enCours) return; enCours = true;
     var p = PAGES.filter(function (x) { return x.id === id; })[0];
-    fermerVolets(p.rub, p.nom, function () {
+    /* 10/12 : le volet montre le numéro et la rubrique, jamais le mot de l'onglet qu'on vient de toucher */
+    fermerVolets((PAGES.indexOf(p) + 1) + ' / ' + NPAGES, p.rub, function () {
       montrer(id);
       setTimeout(function () { ouvrirVolets(function () { enCours = false; }); }, 320);
     });
@@ -684,6 +723,24 @@
     new IntersectionObserver(function (en) { TETE.classList.toggle('pose', !en[0].isIntersecting); }).observe(sentinelle);
   }
 
+  /* ---------- la FAQ : la réponse glisse, à l'ouverture comme à la fermeture (10/12) ---------- */
+  $$('.faq details').forEach(function (d) {
+    var s = d.querySelector('summary');
+    s.addEventListener('click', function (ev) {
+      if (CALME || !d.animate) return;
+      ev.preventDefault();
+      if (d.getAttribute('data-anim')) return;
+      d.setAttribute('data-anim', '1');
+      var ouvrir = !d.open, h0 = d.offsetHeight, bt = parseFloat(getComputedStyle(d).borderTopWidth) || 0;
+      d.style.overflow = 'hidden';
+      if (ouvrir) d.open = true;
+      var h1 = ouvrir ? d.offsetHeight : s.offsetHeight + bt;
+      var a = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: ouvrir ? 520 : 420, easing: 'cubic-bezier(.22,.7,.2,1)' });
+      var r = d.querySelector('p');
+      if (r) r.animate({ opacity: ouvrir ? [0, 1] : [1, 0], transform: ouvrir ? ['translateY(-8px)', 'none'] : ['none', 'translateY(-6px)'] }, { duration: ouvrir ? 520 : 300, easing: 'ease-out' });
+      a.onfinish = function () { if (!ouvrir) d.open = false; d.style.overflow = ''; d.removeAttribute('data-anim'); mesurer(); };
+    });
+  });
   /* ---------- l'édito replié ---------- */
   $$('.lire').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -892,8 +949,8 @@
       });
     };
     ajusterNom(); if (D.fonts && D.fonts.ready) D.fonts.ready.then(ajusterNom);
-    var img = $('.couv-p1 img'), photoPrete = !img, policesPretes = !D.fonts, t0 = performance.now(), ouvert = false;
-    if (img) { var fini = function () { photoPrete = true; }; if (img.complete) (img.decode ? img.decode().then(fini, fini) : fini()); else { img.addEventListener('load', function () { img.decode ? img.decode().then(fini, fini) : fini(); }); img.addEventListener('error', fini); } }
+    var imgCouv = $('.couv-p1 img'), photoPrete = !imgCouv, policesPretes = !D.fonts, t0 = performance.now(), ouvert = false;
+    if (imgCouv) { var fini = function () { photoPrete = true; }; if (imgCouv.complete) (imgCouv.decode ? imgCouv.decode().then(fini, fini) : fini()); else { imgCouv.addEventListener('load', function () { imgCouv.decode ? imgCouv.decode().then(fini, fini) : fini(); }); imgCouv.addEventListener('error', fini); } }
     if (D.fonts) D.fonts.ready.then(function () { policesPretes = true; });
     var ouvrir = function () {
       if (ouvert) return; ouvert = true;

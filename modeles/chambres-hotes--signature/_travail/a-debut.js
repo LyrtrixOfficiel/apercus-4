@@ -50,6 +50,8 @@
   var PRENOM = nettoie(M.prenom);
   var HOTE = PRENOM || (CH ? 'vos hôtes' : 'le propriétaire');
   var HOTEC = PRENOM || (CH ? 'Vos hôtes' : 'Le propriétaire');
+  var PLUR = !PRENOM && CH; /* « vos hôtes » : verbes au pluriel */
+  function vb(s, p) { return PLUR ? p : s; }
   var A_HOTE = PRENOM ? 'à ' + PRENOM : (CH ? 'à vos hôtes' : 'au propriétaire');
   var DEP = nettoie(M.dep);
   var DANS = nettoie(M.dans);

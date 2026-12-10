@@ -154,7 +154,7 @@
     return lignes.map(function (l, k) {
       var acc = lignes.length > 1 && k === lignes.length - 1;
       return '<span class="ligne' + (acc ? ' acc' : '') + '" aria-hidden="true">' + l.map(function (m) {
-        return '<span class="mot">' + Array.prototype.map.call(m, function (c) { return '<span class="le" style="--i:' + (i++) + '">' + e(c) + '</span>'; }).join('') + '</span>';
+        return '<span class="mot">' + Array.prototype.map.call(m, function (c) { return '<span class="le' + (c === '&' ? ' amp' : '') + '" style="--i:' + (i++) + '">' + e(c) + '</span>'; }).join('') + '</span>';
       }).join(' ') + '</span>';
     }).join('');
   }
@@ -724,7 +724,7 @@
   }
   function direBouquet(plein) {
     if (!posees.length) { bqCompte.textContent = 'Le papier attend ses fleurs.'; return; }
-    bqCompte.textContent = (plein ? 'Il est plein, et il est beau : ' : posees.length + (posees.length > 1 ? ' tiges : ' : ' tige : ')) + listeBouquet() + '.';
+    bqCompte.textContent = (plein ? 'Il est plein, et il est beau : ' : posees.length + (posees.length > 1 ? ' tiges : ' : ' tige : ')) + listeBouquet() + '.';
   }
   TIGES.forEach(function (t) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'tig'; b.appendChild(E.fleurEl(t[0], t[1], 22)); var s = document.createElement('span'); s.textContent = t[2]; b.appendChild(s);

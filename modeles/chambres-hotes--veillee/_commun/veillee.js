@@ -226,7 +226,7 @@
         '<button type="button" class="lien" data-demande="' + e(CH ? p.nom : '') + '">' + (CH ? 'Demander cette chambre' : 'Demander mes dates') + ' ' + FLECHE + '</button></li>';
     }).join('');
     var vues = PIECES.map(function (p, i) { return fig(PIECES_PH[i], i ? '' : 'on', { sizes: '(max-width: 960px) 100vw, 46vw' }); }).join('');
-    var sCh = '<section class="sec s-ch" aria-label="' + e(PAGES[1].nom) + '">' +
+    var sCh = '<section class="sec s-ch" data-ciel="nuit" aria-label="' + e(PAGES[1].nom) + '">' +
       stete(CH ? 'Les chambres' : 'Le gîte', CH ? (NCH > 1 ? tt(NCH + ' chambres') + ', <em>une maison</em>' : 'Dormir <em>ici</em>') : 'La maison <em>pour vous</em>',
         '<p class="txt">' + (CH ? 'Chaque nuit comprend le petit-déjeuner et le linge de maison. On réserve en direct avec ' + e(HOTE) + ', sans plateforme ni frais.' : 'Tout le gîte pour vous' + (M.capa ? ', jusqu’à ' + e(M.capa) + ' personnes' : '') + ', réservé en direct avec ' + e(HOTE) + ', sans plateforme ni frais.') + '</p>') +
       '<div class="ch-liste larg n' + PIECES.length + '"><div class="ch-vues">' + vues + '</div><ol class="ch-noms">' + rangs + '</ol></div>' +
@@ -235,21 +235,21 @@
     var mot = CITATION
       ? '<blockquote class="mot"><p class="chapo">« ' + e(CITATION) + ' »</p>' + (PRENOM ? '<footer>' + e(PRENOM) + '</footer>' : '') + '</blockquote>'
       : '<p class="chapo">' + e(cap(GENRE)) + ' à ' + e(M.ville) + (DANS ? ', ' + e(DANS) : '') + '. <span class="trou-mot">Ici, vos mots : la maison, son histoire, ce que vous aimez y offrir.</span></p>';
-    var sMaison = '<section class="sec s-maison" aria-label="La maison"><div class="s-tete larg"><div><p class="etiq monte">La maison</p><h2 class="titre g2 monte ajuste" data-lignes="2">Entrez, <em>c’est ici</em></h2></div><div class="s-d monte">' + mot + '</div></div>' +
+    var sMaison = '<section class="sec s-maison" data-ciel="crep" aria-label="La maison"><div class="s-tete larg"><div><p class="etiq monte">La maison</p><h2 class="titre g2 monte ajuste" data-lignes="2">Entrez, <em>c’est ici</em></h2></div><div class="s-d monte">' + mot + '</div></div>' +
       '<div class="larg monte">' + mosaique('m', MOSA, 4) + '</div>' +
       '<div class="larg s-pied monte"><p class="txt">' + (MOSA.some(function (p) { return p.propre; }) ? (NP > 1 ? NP + ' photos de la maison.' : 'Une photo de la maison.') + ' Touchez une photo pour l’agrandir.' : 'Photos d’illustration, à remplacer par celles de la maison.') + '</p>' +
         lienPage('maison', (RESTE_ACC ? 'Voir les ' + NP + ' photos' : 'Toute la maison') + ' ' + FLECHE, 'bt') + '</div>' +
     '</section>';
 
     var soirs3 = SOIRS.slice(0, 3);
-    var sSoir = '<section class="sec s-soir" aria-label="Le soir">' +
+    var sSoir = '<section class="sec s-soir" data-ciel="soir" aria-label="Le soir">' +
       stete('Le soir, ici', 'Quand la journée <em>s’achève</em>', '<p class="txt">À ' + e(M.ville) + ', ' + e(PAYS) + ' s’endort tôt. On rentre, on retrouve la maison, et le soir commence.</p>') +
       '<div class="soirs larg">' + soirs3.map(function (s) {
         return '<article class="soir monte">' + fig(s.p, '', { sizes: '(max-width: 960px) 100vw, 33vw', pos: s.k === 'ciel' ? '50% 60%' : '' }) + '<h3 class="titre g4">' + e(s.t) + '</h3><p class="txt">' + e(s.txt) + '</p></article>';
       }).join('') + '</div></section>';
 
     var lieux = AUTOUR.slice(0, 4);
-    var sMatin = '<section class="sec s-matin"><div class="matin larg">' +
+    var sMatin = '<section class="sec s-matin" data-ciel="aube"><div class="matin larg">' +
       '<div class="m-g">' + fig(px(PH.matin), 'monte', { sizes: '(max-width: 960px) 100vw, 44vw' }) + '</div>' +
       '<div class="m-d"><p class="etiq monte">Le matin</p><h2 class="titre g2 monte ajuste" data-lignes="2">' + (CH ? 'Le petit-déjeuner, <em>compris</em>' : 'Le matin, <em>rien ne presse</em>') + '</h2>' +
         '<p class="txt monte">' + (CH ? 'Il est servi à la maison. Ce qu’il y a sur la table (le pain, les confitures, les produits d’ici) : <span class="trou-mot">à raconter ' + e(PAR_HOTE) + '</span>.' : 'La cuisine, la terrasse, le temps de traîner : la maison est à vous, la journée peut attendre.') + '</p>' +
@@ -258,12 +258,12 @@
           '<div class="bts monte" style="margin-top:26px">' + lienPage('autour', 'Les alentours ' + FLECHE, 'lien') + '</div>' : '') +
       '</div></div></section>';
 
-    var sAppel = '<section class="appel">' + fig(px(PH.appel), 'fond-appel', { sizes: '100vw', pos: '50% 65%' }) + '<div class="voile"></div><div class="a-txt larg">' +
+    var sAppel = '<section class="appel" data-ciel="nuit">' + fig(px(PH.appel), 'fond-appel', { sizes: '100vw', pos: '50% 65%' }) + '<div class="voile"></div><div class="a-txt larg">' +
       '<p class="etiq monte">Réserver en direct</p><h2 class="titre g1 monte ajuste" data-lignes="2">Vos nuits <em>à ' + tt(M.ville) + '</em></h2>' +
       '<p class="txt monte">Choisissez vos dates : la demande part de votre téléphone, par SMS ou par mail, et ' + e(HOTE) + ' ' + REPOND + ' directement. Aucuns frais de réservation.</p>' +
       '<div class="bts monte">' + lienPage('reserver', 'Demander mes dates ' + FLECHE, 'bt plein') + (TEL ? '<a class="bt" href="tel:' + TEL + '">Appeler ' + e(TELTXT) + '</a>' : '') + '</div></div></section>';
 
-    return '<section class="page" id="p-accueil" aria-label="Accueil">' + heros + sCh + sMaison + sSoir + sMatin + sAppel + '</section>';
+    return '<section class="page" id="p-accueil" aria-label="Accueil">' + heros + sMaison + sSoir + sCh + sMatin + sAppel + '</section>';
   }
 
   /* la barre de réservation : les dates, le nombre, et la demande */
@@ -294,7 +294,7 @@
     var eqTxt = EQ.filter(function (x) { return !/table d|petit-d/i.test(x); }).map(function (x) { return x.toLowerCase().replace(/^wifi$/, 'le wifi'); });
     var confort = eqTxt.length ? 'Ici : <span>' + e(eqTxt.join(', ')) + '</span>.' : 'Le confort de la maison : <span class="trou-mot">à préciser ' + e(PAR_HOTE) + '</span>.';
     return '<section class="page" id="p-chambres" aria-label="' + e(PAGES[1].nom) + '">' +
-      ptete('chambres', CH ? 'Les <em>chambres</em>' : 'Le <em>gîte</em>',
+      ptete('chambres', 'Où l’on <em>dort</em>',
         '<p class="chapo">' + (CH ? (NCH ? tt(NCH + (NCH > 1 ? ' chambres' : ' chambre')) + ', une seule maison.' : 'Des chambres calmes, une seule maison.') : 'Toute la maison, pour vous.') + '</p><p class="txt" style="margin-top:12px">' + (CH ? 'Le petit-déjeuner et le linge de maison sont compris dans la nuit.' : 'Le séjour, les chambres, le dehors : tout est à vous le temps du séjour.') + ' On réserve en direct avec ' + e(HOTE) + '.</p>') +
       '<div class="rangs">' + rangs + '</div>' +
       '<div class="sec serre confort"><div class="larg"><p class="etiq monte">Le confort</p><p class="titre g3 monte" style="margin-top:16px">' + confort + '</p></div></div>' +
@@ -312,6 +312,7 @@
     if (A_SPA) bref.push(['Détente', 'spa, jacuzzi ou sauna']);
     if (A_TABLE) bref.push(['Table d’hôtes', 'sur réservation']);
     bref.push(['Réservation', 'en direct, sans commission']);
+    desc = desc.map(function (p) { [CITATION, MOT_SOIR].forEach(function (c) { if (c) p = p.split(c).join(''); }); return p.replace(/\s{2,}/g, ' ').trim(); }).filter(function (p) { return p.length > 25; });
     var mots = (desc.length ? desc.map(function (p) { return '<p class="txt">' + e(p) + '</p>'; }).join('') :
       '<p class="txt">À ' + e(M.ville) + ', ' + e(PAYS) + ' s’endort tôt. On rentre de la journée, on retrouve une chambre calme, une lampe, un vrai lit. <span class="trou-mot">Ici, l’histoire de la maison, racontée ' + e(PAR_HOTE) + '.</span></p>');
     var moments = SOIRS.map(function (s, i) {
@@ -321,7 +322,7 @@
       '</article>';
     }).join('');
     return '<section class="page" id="p-maison" aria-label="La maison">' +
-      ptete('maison', 'La <em>maison</em>', '<p class="chapo">' + (CITATION ? '« ' + e(CITATION) + ' »' : e(cap(GENRE)) + ' à ' + e(M.ville) + '.') + '</p>' + (CITATION && PRENOM ? '<p class="signe">' + e(PRENOM) + '</p>' : '')) +
+      ptete('maison', 'Faites <em>le tour</em>', '<p class="chapo">' + (CITATION ? '« ' + e(CITATION) + ' »' : e(cap(GENRE)) + ' à ' + e(M.ville) + '.') + '</p>' + (CITATION && PRENOM ? '<p class="signe">' + e(PRENOM) + '</p>' : '')) +
       '<div class="sec serre"><div class="larg"><div class="monte">' + mosaique('g', GALERIE, 4) + '</div>' +
         '<p class="txt monte" style="margin-top:18px">' + (NP ? (NP > 1 ? 'Les ' + NP + ' photos de la maison.' : 'La photo de la maison.') + (NP < 3 ? ' Les autres sont des photos d’illustration.' : '') : 'Photos d’illustration, à remplacer par celles de la maison.') + ' Touchez une photo pour l’agrandir.</p></div></div>' +
       '<div class="sec"><div class="mots larg"><div class="monte">' + mots + '</div><ul class="bref monte">' + bref.map(function (b) { return '<li><span>' + e(b[0]) + '</span><b>' + e(b[1]) + '</b></li>'; }).join('') + '</ul></div></div>' +
@@ -336,7 +337,7 @@
     var villes = VILLES.length ? '<p class="txt monte" style="margin-top:26px">Les villes : ' + VILLES.map(function (v) { return '<b>' + e(v[0]) + '</b> à ' + e(v[1]) + ' km'; }).join(', ') + '.</p>' : '';
     var PAYSAGE = pxs(PH.paysage);
     return '<section class="page" id="p-autour" aria-label="Alentours">' +
-      ptete('autour', 'Les <em>alentours</em>', '<p class="chapo">Le soir est à la maison, la journée est à ' + e(PAYS) + '.</p><p class="txt" style="margin-top:12px">Les lieux à voir près de ' + e(M.ville) + ', du plus proche au plus loin.</p>') +
+      ptete('autour', 'À voir, <em>tout près</em>', '<p class="chapo">Le soir est à la maison, la journée est à ' + e(PAYS) + '.</p><p class="txt" style="margin-top:12px">Du plus proche au plus loin, depuis ' + e(M.ville) + '.</p>') +
       '<div class="sec serre"><div class="autour-g larg"><div>' + (lieux ? '<ul class="lieux">' + lieux + '</ul>' : '<p class="chapo trou-mot">Les lieux à voir autour de la maison : à remplir.</p>') + villes + '</div>' +
         '<div class="monte">' + fig(PAYSAGE[0], '', { sizes: '(max-width: 960px) 100vw, 40vw' }) + '</div></div></div>' +
       '<div class="sec serre"><div class="larg"><p class="etiq monte">Les adresses ' + (PRENOM ? 'd’' + e(PRENOM) : 'de la maison') + '</p><h2 class="titre g2 monte ajuste">Ce qu’on vous <em>conseille</em></h2>' +
@@ -370,7 +371,7 @@
     var gps = M.lat && M.lon ? (+M.lat).toFixed(5) + ', ' + (+M.lon).toFixed(5) : '';
     var adr = [nettoie(M.adr), [M.cp, M.ville].filter(Boolean).join(' ')].filter(Boolean);
     return '<section class="page" id="p-reserver" aria-label="Réserver">' +
-      ptete('reserver', 'Réserver <em>en direct</em>', '<p class="chapo">Vos dates, vos envies.</p><p class="txt" style="margin-top:12px">La demande s’écrit à mesure, puis part de votre téléphone, par SMS ou par mail. ' + e(HOTEC) + ' ' + REPOND + ' pour confirmer.</p>') +
+      ptete('reserver', 'Demander <em>vos dates</em>', '<p class="chapo">Rien à payer en ligne.</p><p class="txt" style="margin-top:12px">La demande s’écrit à mesure, puis part de votre téléphone, par SMS ou par mail. ' + e(HOTEC) + ' ' + REPOND + ' pour confirmer.</p>') +
       '<div class="sec resa larg">' +
         '<form class="formu" onsubmit="return false">' +
           '<fieldset class="champ"><legend class="etiq">Vos dates</legend><p class="aide">Touchez le jour d’arrivée, puis celui du départ.</p><div class="cal"></div></fieldset>' +
@@ -460,7 +461,7 @@
     return '<a href="#' + p.id + '" data-aller="' + p.id + '" style="transition-delay:' + (0.05 * i + 0.05) + 's"><span class="titre">' + e(p.nom) + '</span><small>' + e(p.sous) + '</small></a>';
   }).join('') + lienPage('reserver', 'Réserver en direct ' + FLECHE, 'bt plein') + '</div>';
   var ouverture = '<div class="ouv" aria-hidden="true"><div class="ouv-lum"><div class="ouv-vif"><div class="ouv-halo"></div><div class="ouv-coeur"></div></div></div></div>';
-  var rideau = '<div class="rideau" aria-hidden="true"><div><p class="etiq"></p><p class="titre g2"></p></div></div>';
+  var rideau = '<div class="rideau" aria-hidden="true"><div class="ri-lueur"></div></div>';
   var vis = '<div class="vis" role="dialog" aria-label="Photos"><img alt=""><button type="button" class="v-f" aria-label="Fermer">' + CROIX + '</button><button type="button" class="v-p" aria-label="Photo précédente">' + GAUCHE + '</button><button type="button" class="v-s" aria-label="Photo suivante">' + DROITE + '</button><p class="v-n"></p></div>';
 
   var racine = D.createElement('div');
@@ -485,12 +486,45 @@
   var io = null;
   if ('IntersectionObserver' in W) {
     io = new IntersectionObserver(function (ents) {
-      ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('vu'); io.unobserve(en.target); } });
+      var k = 0;
+      ents.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var t = en.target;
+        if (t.classList.contains('monte')) { t.style.transitionDelay = Math.min(k++ * 0.12, 0.6) + 's'; setTimeout(function () { t.style.transitionDelay = ''; }, 2400); }
+        t.classList.add('vu'); io.unobserve(t);
+      });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
   }
   function observer(r) {
     $$('.monte, .ph', r).forEach(function (el) { if (io && !FIXE && !CALME) io.observe(el); else el.classList.add('vu'); });
   }
+
+  /* 10/12 : les questions s'ouvrent et se referment en glissant (la hauteur suit), jamais d'un coup */
+  D.addEventListener('click', function (ev) {
+    var su = ev.target.closest && ev.target.closest('.faq summary');
+    if (!su || CALME || !Element.prototype.animate) return;
+    var d = su.parentNode, p = d.querySelector('p');
+    if (!p) return;
+    ev.preventDefault();
+    if (d._anim) return;
+    var ouvrir = !d.open;
+    if (ouvrir) { d.open = true; d.classList.remove('ferme'); } else d.classList.add('ferme');
+    var h = p.offsetHeight;
+    var plein = { height: h + 'px', opacity: 1, marginBottom: '22px' }, vide = { height: '0px', opacity: 0, marginBottom: '0px' };
+    d._anim = p.animate(ouvrir ? [vide, plein] : [plein, vide], { duration: ouvrir ? 560 : 440, easing: ouvrir ? 'cubic-bezier(.2,.7,.2,1)' : 'cubic-bezier(.4,0,.2,1)' });
+    d._anim.onfinish = function () { if (!ouvrir) { d.open = false; d.classList.remove('ferme'); } d._anim = null; };
+  });
+
+  /* 10/12 : le ciel de la soirée ; le fond de toute la page passe du crépuscule à la nuit, puis à l'aube, selon la partie
+     qu'on lit (le fond change d'un bloc, en fondu lent : aucune ligne entre deux parties) */
+  var cielAttente = false;
+  function ciel() {
+    cielAttente = false;
+    var y = W.innerHeight * 0.5, v = '';
+    $$('.page.active [data-ciel]').forEach(function (s) { var r = s.getBoundingClientRect(); if (r.top < y && r.bottom > y) v = s.getAttribute('data-ciel'); });
+    if ((H.getAttribute('data-ciel') || '') !== v) { if (v) H.setAttribute('data-ciel', v); else H.removeAttribute('data-ciel'); }
+  }
+  W.addEventListener('scroll', function () { if (!cielAttente) { cielAttente = true; requestAnimationFrame(ciel); } }, { passive: true });
 
   /* les chambres de l'accueil : la photo suit la chambre qu'on lit (ou qu'on survole) */
   $$('.ch-liste').forEach(function (L) {
@@ -574,14 +608,12 @@
     if (id === courante) { if (pour) pour(); else if (lenis) lenis.scrollTo(0); else W.scrollTo(0, 0); return; }
     if (CALME || enCours) { afficher(id); if (pour) pour(); return; }
     enCours = true;
-    var pg = PAGES.filter(function (p) { return p.id === id; })[0];
-    $('.etiq', RI).textContent = id === 'accueil' ? GENREC + ' à ' + M.ville : NOM;
-    $('.titre', RI).innerHTML = tt(id === 'accueil' ? NOM : pg.nom);
+    /* 10/12 : on baisse la lumière (0,45 s), une lueur reste au centre, la nouvelle page s'allume derrière (1,6 s en tout) */
     RI.classList.remove('sort'); RI.classList.add('entre');
     if (lenis) lenis.stop();
-    setTimeout(function () { afficher(id); if (lenis) lenis.start(); if (pour) pour(); }, 520);
-    setTimeout(function () { RI.classList.add('sort'); }, 780);
-    setTimeout(function () { RI.classList.remove('entre', 'sort'); enCours = false; }, 1500);
+    setTimeout(function () { afficher(id); if (lenis) lenis.start(); if (pour) pour(); }, 480);
+    setTimeout(function () { RI.classList.add('sort'); }, 640);
+    setTimeout(function () { RI.classList.remove('entre', 'sort'); enCours = false; }, 1600);
   }
   D.addEventListener('click', function (ev) {
     var a = ev.target.closest('[data-aller]');
@@ -698,9 +730,13 @@
       $('.lettre .duree').innerHTML = 'Arrivée le <em>' + e(dateTxt(R.arr)) + ' ' + MOIS[R.arr.getMonth()] + '</em>';
     } else $('.lettre .duree').innerHTML = 'Vos <em>dates</em>';
     var qui = R.a + (R.a > 1 ? ' adultes' : ' adulte') + (R.e ? ' et ' + R.e + (R.e > 1 ? ' enfants' : ' enfant') : '');
-    var objet = CH ? 'une chambre' + (R.ch ? ' (' + R.ch + ')' : '') : 'le gîte';
+    var objet = CH ? (R.ch ? 'la chambre ' + R.ch : 'une chambre') : 'le gîte';
     var t = 'Bonjour' + (PRENOM ? ' ' + PRENOM : '') + ',\n';
-    t += quand ? 'je voudrais réserver ' + objet + ' ' + quand + ', pour ' + qui + '.' : 'je voudrais savoir si ' + (CH ? 'vous avez une chambre' : 'le gîte est libre') + ' pour ' + qui + ' (dates à préciser).';
+    /* 10/12 : une arrivée sans départ n'est plus « dates à préciser » (le message contredisait l'en-tête), et la chambre choisie est nommée */
+    var dispo = CH ? (R.ch ? 'la chambre ' + R.ch + ' est libre' : 'vous avez une chambre') : 'le gîte est libre';
+    if (quand) t += 'je voudrais réserver ' + objet + ' ' + quand + ', pour ' + qui + '.';
+    else if (R.arr) t += 'je voudrais savoir si ' + dispo + ' à partir du ' + dateTxt(R.arr) + ' ' + MOIS[R.arr.getMonth()] + ', pour ' + qui + ' (départ à préciser).';
+    else t += 'je voudrais savoir si ' + dispo + ' pour ' + qui + ' (dates à préciser).';
     ENVIES.forEach(function (v) { if (R.env[v.k]) t += ' ' + v.m; });
     var mot = nettoie($('.i-mot').value); if (mot) t += '\n' + mot;
     t += /\?/.test(t.split('\n').slice(1).join(' ')) ? '\nMerci d’avance,' : '\nEst-ce possible ? Merci,';

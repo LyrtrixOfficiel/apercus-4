@@ -90,7 +90,27 @@
     }
     return d;
   }
-  var ARB = [[590, 150, 80], [1065, 390, 68], [900, 470, 58]];
+  /* passe 10/12 (2) : le plan masse varie selon le prospect (nom + ville) : trois dispositions d'arbres, et le plan retourné une fois sur deux
+     (la maison à droite). Les textes et les photos ne sont jamais retournés. */
+  var VAR = (function (t) { var h = 7; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 100003; return h; })(String(F.nom || '') + '|' + String(F.ville || ''));
+  var MIR = VAR % 2 === 1;
+  var ARB = [[[590, 150, 80], [1065, 390, 68], [900, 470, 58]],
+    [[630, 175, 66], [1062, 330, 56], [720, 520, 50]],
+    [[560, 140, 62], [1050, 450, 72], [860, 520, 46], [660, 200, 36]]][Math.floor(VAR / 2) % 3];
+  var mX = function (x) { return MIR ? 1200 - x : x; };
+  /* retourne un dessin (repère 1200 x 800) en gardant ses étiquettes lisibles */
+  function Mir(s) {
+    if (!MIR) return s;
+    var etq = '';
+    s = s.replace(/<g class="etq[^"]*">[\s\S]*?<\/g>/g, function (g) {
+      etq += g.replace(/(<text[^>]*?x=")(-?\d+(?:\.\d+)?)/g, function (m, a, x) { return a + (1200 - x); })
+        .replace(/rotate\((-?\d+) (\d+(?:\.\d+)?) /g, function (m, r, x) { return 'rotate(' + r + ' ' + (1200 - x) + ' '; });
+      return '';
+    });
+    return '<g transform="matrix(-1 0 0 1 1200 0)">' + s + '</g>' + etq;
+  }
+  /* une photo dans une zone retournée : la zone suit le plan, la photo reste à l'endroit */
+  function imM(im, clip, x, w) { return MIR ? '<g clip-path="' + clip + '">' + im.replace('<image ', '<image transform="matrix(-1 0 0 1 ' + (2 * x + w) + ' 0)" ') + '</g>' : im.replace('/>', ' clip-path="' + clip + '"/>'); }
   var ECL = [[84, 416], [456, 416], [448, 482], [448, 650], [598, 250], [1068, 474], [930, 246], [760, 640]];
   var lames = ''; for (var lx = 86; lx < 470; lx += 16) lames += 'M' + lx + ' 300V430';
   var dalles = '', dallesA = ''; for (var di = 0; di < 7; di++) { dalles += Rc(360, 450 + di * 44, 72, 24); }
@@ -134,7 +154,7 @@
   var AIRES = ['terrasse', 'pelouse', 'bassin', 'potager', 'allee', 'massifs', 'arbres', 'haie', 'friche', 'souche', 'abattu'];
   var ZONES = ['limite', 'maison', 'terrasse', 'pelouse', 'bassin', 'potager', 'allee', 'massifs', 'arbres', 'haie', 'friche', 'souche', 'abattu', 'cloture', 'arrosage', 'eclairage'];
   var BOITE = { terrasse: [70, 300, 400, 130], pelouse: [520, 290, 480, 320], bassin: [760, 80, 340, 150], potager: [80, 480, 250, 140], allee: [360, 450, 72, 288],
-    massifs: [540, 650, 460, 86], arbres: [510, 70, 630, 460], haie: [1100, 58, 70, 700], friche: [1000, 590, 130, 160], souche: [680, 236, 40, 40], abattu: [440, 665, 84, 84] };
+    massifs: [540, 650, 460, 86], arbres: (function () { var a = ARB.map(function (t) { return t[0] - t[2]; }), b = ARB.map(function (t) { return t[1] - t[2]; }), c = ARB.map(function (t) { return t[0] + t[2]; }), d = ARB.map(function (t) { return t[1] + t[2]; }); var x = Math.min.apply(0, a), y = Math.min.apply(0, b); return [x, y, Math.max.apply(0, c) - x, Math.max.apply(0, d) - y]; })(), haie: [1100, 58, 70, 700], friche: [1000, 590, 130, 160], souche: [680, 236, 40, 40], abattu: [440, 665, 84, 84] };
 
   /* une planche : le fond (teintes, fenêtres de photo), la photo entière, les traits */
   var nPl = 0;
@@ -145,7 +165,7 @@
     var fen = '';
     if (o.fenetres) {
       defs += '<clipPath id="' + id + 'c">' + AIRES.filter(function (z) { return zs.indexOf(z) >= 0; }).map(function (z) { return '<path d="' + Z[z].a + '"/>'; }).join('') + '</clipPath>';
-      fen = '<image class="fen" href="' + url(o.fenetres, o.petit) + '" x="0" y="0" width="1200" height="800" preserveAspectRatio="xMidYMid slice" clip-path="url(#' + id + 'c)"/>';
+      fen = imM('<image class="fen" href="' + url(o.fenetres, o.petit) + '" x="0" y="0" width="1200" height="800" preserveAspectRatio="xMidYMid slice"/>', 'url(#' + id + 'c)', 0, 1200);
     }
     var zph = '';
     if (o.zph) {
@@ -153,7 +173,7 @@
         if (!o.zph[z] || zs.indexOf(z) < 0) return;
         defs += '<clipPath id="' + id + z + '"><path d="' + Z[z].a + '"/></clipPath>';
         var b = BOITE[z];
-        zph += '<image class="zph" data-z="' + z + '" href="' + url(o.zph[z], 1) + '" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" preserveAspectRatio="xMidYMid slice" clip-path="url(#' + id + z + ')"/>';
+        zph += imM('<image class="zph" data-z="' + z + '" href="' + url(o.zph[z], 1) + '" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" preserveAspectRatio="xMidYMid slice"/>', 'url(#' + id + z + ')', b[0], b[2]);
       });
     }
     defs += '</defs>';
@@ -168,11 +188,11 @@
     }).join('') + '</g>';
     var ar = o.slice ? 'xMidYMid slice' : 'xMidYMid meet';
     return '<div class="pl ' + (o.cls || '') + (o.slice ? ' pl-slice' : '') + '" id="' + (o.id || id) + '">' +
-      '<svg class="pl-fond" viewBox="0 0 1200 800" preserveAspectRatio="' + ar + '" aria-hidden="true">' + defs + '<g class="teintes">' + teintes + '</g>' + zph + fen + '</svg>' +
+      '<svg class="pl-fond" viewBox="0 0 1200 800" preserveAspectRatio="' + ar + '" aria-hidden="true">' + defs + Mir('<g class="teintes">' + teintes + '</g>' + zph + fen) + '</svg>' +
       (o.photo ? '<div class="pl-ph">' + img(o.photo, o.alt || '', o.tailles || '60vw', o.charge) + '</div>' : '') +
-      '<svg class="pl-tr" viewBox="0 0 1200 800" preserveAspectRatio="' + ar + '" aria-hidden="true"><rect class="pl-papier" x="0" y="0" width="1200" height="800"/>' + traits + etq + '</svg>' +
+      '<svg class="pl-tr" viewBox="0 0 1200 800" preserveAspectRatio="' + ar + '" aria-hidden="true"><rect class="pl-papier" x="0" y="0" width="1200" height="800"/>' + Mir(traits + etq) + '</svg>' +
       (o.slice ? '<svg class="pl-mini" viewBox="0 0 1200 800" aria-hidden="true"><rect class="pl-papier" x="0" y="0" width="1200" height="800"/>' +
-        ['limite', 'maison', 'terrasse', 'pelouse', 'bassin', 'potager', 'allee', 'massifs', 'arbres', 'haie'].map(function (z) { return '<path pathLength="1" class="tr ' + (Z[z].c || '') + '" d="' + Z[z].t + '"/>'; }).join('') + '</svg>' : '') +
+        Mir(['limite', 'maison', 'terrasse', 'pelouse', 'bassin', 'potager', 'allee', 'massifs', 'arbres', 'haie'].map(function (z) { return '<path pathLength="1" class="tr ' + (Z[z].c || '') + '" d="' + Z[z].t + '"/>'; }).join('')) + '</svg>' : '') +
       '</div>';
   }
   /* la flèche du nord et l'échelle graphique */
@@ -329,7 +349,7 @@
   ];
   var courbes = 'M40 236C300 200 620 280 1166 214M36 470C380 420 700 520 1168 450M32 690C340 650 760 730 1170 690';
   var RELEVE = '<path pathLength="1" class="tr fort" d="' + Z.limite.t + '"/><path pathLength="1" class="tr" d="' + Z.maison.t + '"/>' +
-    '<path pathLength="1" class="tr" d="' + Ci(590, 150, 80) + Ci(1065, 390, 68) + 'M584 150h12M590 144v12M1059 390h12M1065 384v12"/>' +
+    '<path pathLength="1" class="tr" d="' + ARB.slice(0, 2).map(function (t) { return Ci(t[0], t[1], t[2]) + 'M' + (t[0] - 6) + ' ' + t[1] + 'h12M' + t[0] + ' ' + (t[1] - 6) + 'v12'; }).join('') + '"/>' +
     '<path pathLength="1" class="tr fin" d="' + courbes + '"/><path pathLength="1" class="tr" d="M780 560l120 70M900 630l-24 -2M900 630l-12 -20"/>' +
     '<g class="etq"><text x="250" y="186" text-anchor="middle">MAISON</text><text x="940" y="610" text-anchor="middle">PENTE 4 %</text><text x="600" y="420" text-anchor="middle">SOL LIMONEUX</text><text x="1010" y="300" text-anchor="middle">CHÊNE</text><text x="600" y="258" text-anchor="middle">TILLEUL</text><text x="330" y="560" text-anchor="middle">VUE À GARDER</text><text x="1180" y="32" text-anchor="end">+0,00</text></g>';
   var ESQ = '<path class="esq" d="' + Rc(70, 300, 400, 130) + '"/><path class="esq" d="' + Rc(520, 290, 480, 320) + '"/><path class="esq" d="' + Rc(760, 80, 340, 150) + '"/><path class="esq" d="' + Rc(80, 480, 250, 140) + '"/><path class="esq" d="' + Rc(540, 650, 460, 86) + '"/><path class="esq" d="M1128 58h28v694h-28z"/>' +
@@ -340,10 +360,10 @@
   if (veut.plan && ids.indexOf('plan') >= 0) {
     var photoJ = PROS[1] || PROS[0] || P.jardin || (P.heros || [])[1];
     var etage = CALQUES.map(function (c, i) {
-      var contenu = i === 0 ? '<svg viewBox="0 0 1200 800" aria-hidden="true">' + RELEVE + '</svg>'
-        : i === 1 ? '<svg viewBox="0 0 1200 800" aria-hidden="true">' + ESQ + '</svg>'
+      var contenu = i === 0 ? '<svg viewBox="0 0 1200 800" aria-hidden="true">' + Mir(RELEVE) + '</svg>'
+        : i === 1 ? '<svg viewBox="0 0 1200 800" aria-hidden="true">' + Mir(ESQ) + '</svg>'
           : i === 2 ? planche({ cls: 'pl-cq', etiquettes: true })
-            : i === 3 ? '<svg viewBox="0 0 1200 800" aria-hidden="true">' + CHANT + '</svg>'
+            : i === 3 ? '<svg viewBox="0 0 1200 800" aria-hidden="true">' + Mir(CHANT) + '</svg>'
               : planche({ cls: 'pl-cq pl-fin', fenetres: photoJ, photo: photoJ, tailles: '(max-width: 800px) 100vw, 55vw', etiquettes: false });
       return '<div class="cq cq-' + i + '" data-i="' + i + '"><span class="cq-onglet">' + c[0] + '</span><div class="cq-d">' + contenu + '</div></div>';
     }).join('');
@@ -424,14 +444,14 @@
       ['La nuit respectée', 'On éclaire vers le sol, jamais vers le ciel, et on éteint dans la nuit : les oiseaux, les chauves-souris et les insectes en ont besoin.']];
     CONTENU.lumiere = teteDePage('lumiere', mots('Le jardin, du matin à la nuit'), 'Avant de planter, on regarde où tombe le soleil. Après le coucher, on choisit ce que la lumière montre.', N[0], { l: '9,20', h: '6,10' }) +
       '<section class="soleil" id="soleil"><div class="so-coller"><div class="so-scene"><div class="pl pl-so"><svg viewBox="0 0 1200 800" aria-hidden="true">' +
-      '<g class="so-omb"><path class="omb-m" d="' + Rc(70, 60, 360, 240) + '"/>' + ombres + '</g></svg>' + planche({ cls: 'pl-sol', etiquettes: true }) +
+      '<g class="so-omb"><path class="omb-m" d="' + Rc(mX(MIR ? 430 : 70), 60, 360, 240) + '"/>' + ombres + '</g></svg>' + planche({ cls: 'pl-sol', etiquettes: true }) +
       '<svg class="so-ciel" viewBox="0 0 1200 800" aria-hidden="true"><path class="so-arc" d="M1180 400A580 380 0 0 1 20 400"/><g class="so-astre"><circle r="26"/><path d="M0 -40v-12M0 40v12M-40 0h-12M40 0h12M28 28l9 9M-28 -28l-9 -9M28 -28l9 -9M-28 28l-9 9"/></g></svg></div></div>' +
       '<div class="so-txt"><p class="et">La course du soleil</p><p class="so-h"><span class="so-heure">7 h</span></p><p class="so-p"></p>' +
       '<p class="so-n">Sur ce plan, nord en haut. Faites défiler : la journée passe.</p></div></div></section>' +
       '<section class="nuit vigie"><div class="nu-ph"><div class="ph">' + img(N[1] || N[0], 'Un jardin éclairé de nuit', '100vw') + '</div></div>' +
       '<div class="nu-g"><div class="nu-t"><p class="et">Le jardin de nuit</p><h2 class="t2 mots">' + mots('Ce que la lumière choisit de montrer') + '</h2></div>' +
       '<div class="nu-plan">' + planche({ cls: 'pl-nuit', zones: ['limite', 'maison', 'terrasse', 'pelouse', 'bassin', 'allee', 'massifs', 'arbres', 'haie', 'eclairage'], etiquettes: false }) +
-      '<div class="nu-pts" aria-hidden="true">' + ECL.map(function (p, i) { return '<i style="left:' + (p[0] / 12).toFixed(2) + '%;top:' + (p[1] / 8).toFixed(2) + '%;--i:' + i + '"></i>'; }).join('') + '</div></div>' +
+      '<div class="nu-pts" aria-hidden="true">' + ECL.map(function (p, i) { return '<i style="left:' + (mX(p[0]) / 12).toFixed(2) + '%;top:' + (p[1] / 8).toFixed(2) + '%;--i:' + i + '"></i>'; }).join('') + '</div></div>' +
       '<ul class="nu-l">' + LUM.map(function (l) { return '<li class="monte"><b>' + l[0] + '</b><span>' + l[1] + '</span></li>'; }).join('') + '</ul></div>' +
       '<div class="nu-bande">' + N.slice(2, 5).map(function (k) { return '<figure class="cadre"><div class="ph">' + img(k, '', '(max-width: 800px) 70vw, 33vw') + '</div></figure>'; }).join('') + '</div>' + illus + '</section>' +
       suivante('lumiere');
@@ -539,7 +559,7 @@
   })();
   CONTENU.projet = '<section class="projet" id="pj"><div class="pj-tete"><p class="pt-cal"><span>Calque ' + nCal + ' sur ' + nCal + '</span><span>La demande</span></p>' +
     '<h1 class="pt-t mots">' + mots('Posez votre projet sur le plan') + '</h1>' +
-    '<p class="pt-c monte">Réglez la surface, cochez ce que vous voulez : le plan se dessine, et votre demande s’écrit à côté. Elle part de votre téléphone, par SMS ou par mail. Rien n’est envoyé sans vous.</p></div>' +
+    '<p class="pt-c monte">Réglez la surface, cochez ce que vous voulez : le plan se dessine, et votre demande est prête à envoyer par SMS ou par mail.</p></div>' +
     '<div class="pj-g"><div class="pj-plan"><div class="pj-coller"><div class="pj-feuille">' +
     '<svg class="pj-svg" id="pj-svg" viewBox="0 0 1000 720" role="img" aria-label="Le plan de votre projet"><g id="pj-dyn"></g></svg>' +
     '<p class="pj-cotes"><span id="pj-dim"></span><span>' + NORD + '</span><span class="pj-ech"><i id="pj-ech"></i><b id="pj-echt">10 m</b></span></p></div></div></div>' +
@@ -557,7 +577,7 @@
     '<div class="pj-env">' + (portable ? '<a class="bt plein" id="pj-sms" href="#">Envoyer par SMS</a>' : '') + (F.mail ? '<a class="bt' + (portable ? '' : ' plein') + '" id="pj-mail" href="#">Envoyer par mail</a>' : '') +
     (!portable && tel ? '<a class="bt' + (F.mail ? '' : ' plein') + '" ' + telLien + '>Appeler le ' + e(tel) + '</a>' : '') +
     '<button type="button" class="bt" id="pj-copie">Copier la demande</button></div>' +
-    '<p class="pj-note">Le message s’ouvre dans votre application, prêt à partir. Vous le relisez, vous l’envoyez.</p></div></form></div></section>';
+    '<p class="pj-note">Le message s’ouvre dans votre application, prêt à envoyer.</p></div></form></div></section>';
 
   /* ================= la page ================= */
   var SCEAU = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor" fill-rule="evenodd"><path d="M50 2a48 48 0 1 0 0 96 48 48 0 1 0 0-96zm0 6a42 42 0 1 1 0 84 42 42 0 1 1 0-84z"/>' +
@@ -597,7 +617,7 @@
       return '<a href="#' + p.id + '" data-p="' + p.id + '" style="--i:' + i + '"><i>' + p.n + '</i><span>' + p.nom + '</span><small>' + e(p.dit) + '</small></a>';
     }).join('') + '</nav><div class="me-bas">' + (tel ? '<a class="bt plein" ' + telLien + '>Appeler le ' + e(tel) + '</a>' : '') + '<button class="bt" id="me-f" type="button">Fermer</button></div></div>' +
     '<main id="contenu">' + PAGES.map(function (p) { return '<div class="page" data-page="' + p.id + '" id="p-' + p.id + '">' + CONTENU[p.id] + '</div>'; }).join('') + '</main>' + pied +
-    '<div class="passage" id="passage" aria-hidden="true"><div class="pa-f"><p class="pa-c"></p><p class="pa-nom"></p><svg class="pa-plan" viewBox="0 0 1200 800">' + voPlan + '</svg></div></div>';
+    '<div class="passage" id="passage" aria-hidden="true"><div class="pa-f"><p class="pa-c"></p><p class="pa-nom"></p><svg class="pa-plan" viewBox="0 0 1200 800">' + Mir(voPlan) + '</svg></div></div>';
   /* espaces insécables de la typographie française */
   html = html.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ').replace(/(\d) (m²|m\b|%|€|h\b)/g, '$1 $2');
   document.body.insertAdjacentHTML('afterbegin', html);
@@ -682,10 +702,10 @@
       else fin.classList.remove('fenetres', 'photo');
     }
   }
-  var SOLT = [[10.5, 'Le matin, le soleil se lève à l’est : l’ombre des arbres s’allonge sur la pelouse, la terrasse est encore fraîche.'],
-    [14, 'À midi, plein sud : la terrasse prend toute la lumière, les ombres se ramassent au pied des arbres.'],
-    [17.5, 'L’après-midi, l’ombre de la maison gagne le nord ; le grand arbre garde le bassin au frais.'],
-    [24, 'Le soir, le soleil rase la haie à l’ouest : c’est l’heure de la lumière dorée sur les graminées.']];
+  var SOLT = [[10.5, 'Le matin, le soleil se lève à l’est : l’ombre des arbres s’allonge sur la pelouse, la terrasse est encore fraîche.'],
+    [14, 'À midi, plein sud : la terrasse prend toute la lumière, les ombres se ramassent au pied des arbres.'],
+    [17.5, 'L’après-midi, l’ombre de la maison gagne le nord ; le grand arbre garde le bassin au frais.'],
+    [24, 'Le soir, le soleil rase la haie à l’ouest : c’est l’heure de la lumière dorée sur les graminées.']];
   function soleilAuDefilement(y) {
     if (!SO) return;
     var p = borne((y - SO.top) / Math.max(1, SO.long), 0, 1);
@@ -701,7 +721,7 @@
     var ang = Math.atan2(dy, dx) * 180 / Math.PI;
     ARB.forEach(function (t, i) {
       var k = t[2] * (0.4 + L * 0.9);
-      SO.omb[i].setAttribute('transform', 'translate(' + (t[0] + dx * k).toFixed(1) + ' ' + (t[1] + dy * k).toFixed(1) + ') rotate(' + ang.toFixed(1) + ') scale(' + (0.7 + L * 0.35).toFixed(2) + ' 1)');
+      SO.omb[i].setAttribute('transform', 'translate(' + (mX(t[0]) + dx * k).toFixed(1) + ' ' + (t[1] + dy * k).toFixed(1) + ') rotate(' + ang.toFixed(1) + ') scale(' + (0.7 + L * 0.35).toFixed(2) + ' 1)');
     });
     SO.ombM.setAttribute('transform', 'translate(' + (dx * 90 * L).toFixed(1) + ' ' + (dy * 90 * L).toFixed(1) + ')');
     var hh = Math.floor(heure), mm = Math.round((heure - hh) * 60 / 15) * 15;
@@ -805,7 +825,7 @@
         if (on.cloture) { var cd = 'M' + x0 + ' ' + y0 + 'V' + (y0 + h) + 'H' + (x0 + w * 0.42) + 'M' + (x0 + w * 0.5) + ' ' + (y0 + h) + 'H' + (x0 + w) + 'V' + y0, step = Math.max(14, m(2.5)); for (var cx2 = x0 + step; cx2 < x0 + w; cx2 += step) { if (cx2 > x0 + w * 0.42 && cx2 < x0 + w * 0.5) continue; cd += 'M' + cx2.toFixed(1) + ' ' + (y0 + h - 6) + 'v12'; } el('cloture', cd, 'cl-t'); }
         if (on.arrosage) el('arrosage', 'M' + (x0 + w * 0.3) + ' ' + (y0 + h * 0.2) + 'H' + (x0 + w * 0.82) + 'M' + (x0 + w * 0.3) + ' ' + (y0 + h * 0.74) + 'H' + (x0 + w * 0.82) + 'M' + (x0 + w * 0.3) + ' ' + (y0 + h - pad - h * 0.15) + 'H' + (x0 + w * 0.9), 'arr-t tirets');
         if (on.eclairage) { var ed = ''; [[0.04, 0.02], [0.3, 0.2], [0.82, 0.2], [0.3, 0.74], [0.6, 0.86], [0.88, 0.5]].forEach(function (q) { var ex = x0 + w * q[0] + 8, ey = y0 + h * q[1] + 8; ed += Ci(ex, ey, 5) + 'M' + (ex + 9) + ' ' + ey + 'h6M' + (ex - 9) + ' ' + ey + 'h-6M' + ex + ' ' + (ey + 9) + 'v6M' + ex + ' ' + (ey - 9) + 'v-6'; }); el('eclairage', ed, 'ec-t'); }
-        if (on.entretien) out += '<text class="pj-tx pj-ent' + (neuf.entretien ? ' neuf' : '') + '" x="' + (x0 + w - 10) + '" y="' + (y0 + h + 34) + '" text-anchor="end">ENTRETIEN : TOUTE L’ANNÉE</text>';
+        if (on.entretien) out += '<text class="pj-tx pj-ent' + (neuf.entretien ? ' neuf' : '') + '" x="' + (x0 + w - 10) + '" y="' + (y0 + h + 34) + '" text-anchor="end">ENTRETIEN : TOUTE L’ANNÉE</text>';
       } else {
         var nb2 = borne(Math.round(S / 250), 2, 7), r2 = borne(m(3.4), 16, 80), pos2 = [[0.2, 0.3], [0.6, 0.28], [0.85, 0.6], [0.38, 0.7], [0.12, 0.8], [0.7, 0.85], [0.5, 0.5]], all = '';
         for (var u = 0; u < nb2; u++) { var ux = x0 + w * pos2[u][0], uy = y0 + h * pos2[u][1]; all += Ci(ux, uy, r2) + 'M' + (ux - 5) + ' ' + uy + 'h10M' + ux + ' ' + (uy - 5) + 'v10'; }
@@ -843,11 +863,11 @@
       var arbresV = on.elagage || on.abattage;
       haut.hidden = !(elagueur && arbresV);
       var debut = elagueur ? 'j’ai un terrain' : 'je prépare un projet de jardin';
-      var txt = 'Bonjour' + (prenom ? ' ' + prenom : '') + ', ' + (n ? 'je m’appelle ' + n + '. ' + debut.charAt(0).toUpperCase() + debut.slice(1) : debut) + (cm ? ' à ' + cm : '') + ', d’environ ' + S.toLocaleString('fr-FR') + ' m². ' +
+      var txt = 'Bonjour' + (prenom ? ' ' + prenom : '') + ', ' + (n ? 'je m’appelle ' + n + '. ' + debut.charAt(0).toUpperCase() + debut.slice(1) : debut) + (cm ? ' à ' + cm : '') + ', d’environ ' + S.toLocaleString('fr-FR') + ' m². ' +
         (choix.length ? (elagueur ? 'Il faudrait ' : 'J’aimerais ') + (choix.length > 1 ? choix.slice(0, -1).join(', ') + ' et ' + choix[choix.length - 1] : choix[0]) + '. ' : '') +
         (elagueur && arbresV && hauteur() ? 'Les arbres font ' + hauteur() + '. ' : '') +
-        'Période : ' + per.charAt(0).toLowerCase() + per.slice(1) + '. ' + (d ? d.replace(/\s+/g, ' ') + (/[.!?]$/.test(d) ? ' ' : '. ') : '') +
-        'Pouvez-vous me rappeler ? Merci.';
+        'Période : ' + per.charAt(0).toLowerCase() + per.slice(1) + '. ' + (d ? d.replace(/\s+/g, ' ') + (/[.!?]$/.test(d) ? ' ' : '. ') : '') +
+        'Pouvez-vous me rappeler ? Merci.';
       msg.textContent = txt;
       var s = $('#pj-sms'); if (s) s.setAttribute('href', 'sms:' + portable + '?&body=' + encodeURIComponent(txt));
       var m = $('#pj-mail'); if (m) m.setAttribute('href', 'mailto:' + F.mail + '?subject=' + encodeURIComponent('Projet de jardin') + '&body=' + encodeURIComponent(txt));
@@ -1016,6 +1036,21 @@
       if (k === 1) finir(); else requestAnimationFrame(image);
     });
   }
+
+  /* 10/12 : les questions s'ouvrent et se ferment en glissant (plus de saut brutal) */
+  document.addEventListener('click', function (ev) {
+    var s = ev.target.closest && ev.target.closest('details > summary');
+    if (!s || calme) return;
+    var d = s.parentElement;
+    ev.preventDefault();
+    if (d._anim) return;
+    var ouvrir = !d.open, h0 = d.offsetHeight;
+    d.open = ouvrir; var h1 = d.offsetHeight; d.open = true;
+    d.style.overflow = 'hidden';
+    var a = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: ouvrir ? 480 : 380, easing: 'cubic-bezier(.33,.8,.25,1)' });
+    d._anim = a;
+    a.onfinish = a.oncancel = function () { d._anim = null; d.open = ouvrir; d.style.overflow = ''; if (lenis) lenis.resize(); };
+  });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { mesurer(); if (lenis) lenis.resize(); });
   addEventListener('load', function () { mesurer(); if (lenis) lenis.resize(); auDefilement(scrollY); });
 })();

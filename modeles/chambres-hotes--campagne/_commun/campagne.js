@@ -238,7 +238,7 @@
       '<ol class="som-l">' + lignes.map(function (l, i) {
         return '<li class="rv" style="--i:' + i + '"><a href="#' + l.id + '" data-aller="' + l.id + '" data-som="' + i + '">' +
           '<span class="som-ph">' + img(l.p, '(max-width: 760px) 92vw, 1px') + '</span>' +
-          '<span class="som-n">' + ROMAINS[PAGES.map(function (q) { return q.id; }).indexOf(l.id) - 1] + '</span><span class="som-t">' + e(l.t) + '</span><span class="som-d">' + e(l.d) + '</span>' + FLECHE + '</a></li>';
+          '<span class="som-n">' + ROMAINS[PAGES.map(function (q) { return q.id; }).indexOf(l.id) - 1] + '</span><span class="som-t">' + e(l.t) + '</span><span class="som-d">' + e(l.d) + '</span><span class="som-p">' + (PAGES.map(function (q) { return q.id; }).indexOf(l.id) + 1) + '</span>' + FLECHE + '</a></li>';
       }).join('') + '</ol>' +
     '</section>';
 
@@ -529,7 +529,7 @@
             '<div class="cpt" data-cpt="enfants"><span>Enfants</span><button type="button" data-d="-1" aria-label="Un enfant de moins">−</button><output>0</output><button type="button" data-d="1" aria-label="Un enfant de plus">+</button></div>' +
           '</div>' +
           (PIECES.length ? '<p class="sous">' + (CH ? 'La chambre' : 'Le logement') + '</p><div class="choix-ch" role="radiogroup" aria-label="' + (CH ? 'Chambre' : 'Logement') + '">' +
-            '<button type="button" role="radio" aria-checked="true" data-ch="" data-i="-1"><span class="cc-ph cc-vide"></span>Peu importe</button>' +
+            '<button type="button" role="radio" aria-checked="true" data-ch="" data-i="-1"><span class="cc-ph cc-tout">' + PIECES_PH.slice(0, 4).map(function (f) { return img(f, '60px'); }).join('') + '</span>Peu importe</button>' +
             PIECES.map(function (n, i) { return '<button type="button" role="radio" aria-checked="false" data-ch="' + e(n) + '" data-i="' + i + '"><span class="cc-ph">' + img(PIECES_PH[i], '120px') + '</span>' + e(n) + '</button>'; }).join('') + '</div>' : '') +
         '</fieldset>' +
         '<fieldset class="bloc"><legend><span>3</span>Un mot</legend>' +
@@ -642,17 +642,23 @@
   var vis = '<div class="vis" role="dialog" aria-modal="true" aria-label="Photos" hidden><figure class="vis-ph"><img alt=""><figcaption class="vis-n"></figcaption></figure>' +
     '<button type="button" class="vis-f" aria-label="Fermer">×</button><button type="button" class="vis-p" aria-label="Photo précédente">‹</button><button type="button" class="vis-s" aria-label="Photo suivante">›</button></div>';
 
-  /* l'ouverture : le livre fermé, toilé de la couleur de la maison, le nom doré sur le plat ; la couverture s'ouvre sur
-     la première page (la vraie photo de la couverture du site, découpée à la taille de la page) qui grandit jusqu'à l'accueil */
-  var ouverture = '<div class="ov" aria-hidden="true"><div class="ov-livre"><div class="ov-couv">' +
-    '<div class="ov-recto"><div class="ov-plat"><p class="ov-nom">' + String(TITRE).split(/\s+/).map(function (m, i) { return '<span style="--i:' + i + '">' + e(m) + '</span>'; }).join(' ') + '</p>' +
-    '<i class="ov-filet"></i><p class="ov-sous">' + e(GENREC + ' à ' + M.ville) + '</p></div></div>' +
-    '<div class="ov-verso"></div></div></div></div>';
+  /* l'ouverture (10/12) : la couverture du livre, toilée de la couleur de la maison, vue de face et plein écran, le nom doré
+     sur le plat ; elle s'ouvre d'un seul mouvement sur son dos (à gauche), en 3D, et découvre l'accueil dessous */
+  var ouverture = '<div class="ov" aria-hidden="true"><div class="ov-ombre"></div><div class="ov-couv"><div class="ov-plat">' +
+    '<p class="ov-nom">' + String(TITRE).split(/\s+/).map(function (m, i) { return '<span style="--i:' + i + '">' + e(m) + '</span>'; }).join(' ') + '</p>' +
+    '<i class="ov-filet"></i><p class="ov-sous">' + e(GENREC + ' à ' + M.ville) + '</p></div><i class="ov-reflet"></i></div></div>';
 
   D.body.innerHTML = (SANSBANDE ? '' : bande() + voletProprio()) + tete + menuTel +
     '<main id="site">' + PAGES.map(function (p, i) {
-      return '<section class="page" id="p-' + p.id + '" data-page="' + p.id + '"' + (i ? ' hidden' : '') + '>' + CORPS[p.id] + '</section>';
+      return '<section class="page" id="p-' + p.id + '" data-page="' + p.id + '"' + (i ? ' hidden' : '') + '>' + CORPS[p.id] + '<p class="folio" aria-hidden="true"><span>' + e(NOM) + '</span><span>' + (i ? 'Chapitre ' + ROMAINS[i - 1] + ', ' : '') + e(p.nom) + '</span><span class="folio-n">' + (i + 1) + '</span></p></section>';
     }).join('') + '</main>' + pied() + rideau + ouverture + vis;
+  /* 10/12 : jamais de « ? », « ! », « : » ou « ; » seul en début de ligne : espace insécable devant */
+  (function () {
+    var tw = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = tw.nextNode())) {
+      if (/\s[?!:;»]/.test(n.nodeValue) || /«\s/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/[ 	]+([?!:;»])/g, ' $1').replace(/«[ 	]+/g, '« ');
+    }
+  })();
   if (SANSBANDE) H.classList.add('sansbande');
   D.title = M.titre || (NOM + ', ' + GENRE + ' à ' + M.ville);
 
@@ -1050,6 +1056,31 @@
     compter($('.c-gain', VP), total * dir, euros);
   }
 
+  /* ---------- les questions : la réponse glisse à l'ouverture et à la fermeture (10/12), jamais d'un coup ---------- */
+  $$('.faq details').forEach(function (d) {
+    var s = $('summary', d), r = $('.faq-r', d);
+    if (!s || !r) return;
+    s.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      if (d.getAttribute('data-anim')) return;
+      var ouvrir = !d.open, h;
+      if (CALME) { d.open = ouvrir; return; }
+      d.setAttribute('data-anim', '1');
+      r.style.overflow = 'hidden';
+      if (ouvrir) {
+        d.open = true; h = r.scrollHeight;
+        r.style.height = '0px'; r.style.opacity = '0'; void r.offsetHeight;
+        r.style.transition = 'height .6s cubic-bezier(.3, .7, .2, 1), opacity .5s ease .1s';
+        r.style.height = h + 'px'; r.style.opacity = '1';
+      } else {
+        h = r.scrollHeight; r.style.height = h + 'px'; void r.offsetHeight;
+        r.style.transition = 'height .5s cubic-bezier(.5, 0, .3, 1), opacity .3s ease';
+        r.style.height = '0px'; r.style.opacity = '0';
+      }
+      setTimeout(function () { if (!ouvrir) d.open = false; r.style.cssText = ''; d.removeAttribute('data-anim'); }, ouvrir ? 640 : 540);
+    });
+  });
+
   /* ---------- départ : l'ouverture, puis la page demandée ---------- */
   var depart = (location.hash || '#accueil').slice(1);
   function entrer() {
@@ -1067,31 +1098,12 @@
   if (H.classList.contains('ouverture') && courante === 'accueil' && UPH) {
     if (lenis) lenis.stop();
     if (LENT > 1 && D.getAnimations) (function ralentir() { D.getAnimations().forEach(function (a) { if (a.playbackRate !== 1 / LENT) a.playbackRate = 1 / LENT; }); if (OV.isConnected) requestAnimationFrame(ralentir); })();
-    var LIV = $('.ov-livre', OV), NOMO = $('.ov-nom', OV), ouvert = false, L = 0, Hl = 0, x0 = 0, y0 = 0;
-    // la page découpée dans la photo de la couverture du site
-    var page = function (dx) {
-      var r = UPH.getBoundingClientRect();
-      var z = function (v) { return Math.max(0, Math.round(v)) + 'px'; };
-      UPH.style.clipPath = 'inset(' + z(y0 - r.top) + ' ' + z(r.right - x0 - L - dx) + ' ' + z(r.bottom - y0 - Hl) + ' ' + z(x0 + dx - r.left) + ')';
-    };
+    var NOMO = $('.ov-nom', OV), PLAT = $('.ov-plat', OV), ouvert = false;
+    // le nom tient sur le plat, mot par mot
     var poser = function () {
-      var r = UPH.getBoundingClientRect(), vh = innerHeight, bande = r.top > 0 && r.top < 60 ? r.top : 0;
-      var vis = { l: Math.max(0, r.left), t: Math.max(bande, r.top), r: Math.min(innerWidth, r.right), b: Math.min(vh, r.bottom) };
-      Hl = Math.min((vis.b - vis.t) * 0.56, 470); L = Hl * 0.75;
-      var lmax = (vis.r - vis.l) * 0.44; if (L > lmax) { L = lmax; Hl = L / 0.75; }
-      L = Math.round(L); Hl = Math.round(Hl);
-      // le livre au milieu de l'écran ; une fois ouvert, sa page de droite doit tomber dans la photo (accueil b : photo à droite)
-      var cx = Math.max(0, Math.min(innerWidth, r.right)) - Math.max(0, r.left) < innerWidth * 0.9 ? innerWidth / 2 : (vis.l + vis.r) / 2;
-      x0 = Math.round(cx - L / 2);
-      x0 = Math.max(Math.round(vis.l - L / 2 + 12), Math.min(Math.round(vis.r - 1.5 * L - 12), x0));
-      y0 = Math.round((Math.max(bande, 0) + vh) / 2 - Hl / 2); y0 = Math.max(vis.t + 8, Math.min(vis.b - Hl - 8, y0));
-      LIV.style.left = x0 + 'px'; LIV.style.top = y0 + 'px'; LIV.style.width = L + 'px'; LIV.style.height = Hl + 'px';
-      OV.style.setProperty('--dx', Math.round(L / 2) + 'px');
-      // le nom tient sur le plat, mot par mot
-      var t = L * 0.2; NOMO.style.fontSize = t + 'px';
+      var L = PLAT.clientWidth, Hp = PLAT.clientHeight, t = Math.min(L * 0.17, Hp * 0.16, 150); NOMO.style.fontSize = t + 'px';
       var mots = $$('span', NOMO), garde = 0;
-      while (t > 12 && garde++ < 40 && (NOMO.offsetHeight > Hl * 0.46 || mots.some(function (m) { return m.offsetWidth > L * 0.78; }))) { t *= 0.93; NOMO.style.fontSize = t + 'px'; }
-      if (!ouvert) page(0);
+      while (t > 14 && garde++ < 40 && (NOMO.offsetHeight > Hp * 0.5 || mots.some(function (m) { return m.offsetWidth > L * 0.84; }))) { t *= 0.93; NOMO.style.fontSize = t + 'px'; }
     };
     poser(); if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { if (!ouvert) poser(); });
     requestAnimationFrame(function () { requestAnimationFrame(function () { H.classList.add('ov-charge'); }); });
@@ -1106,24 +1118,20 @@
     if (D.fonts) D.fonts.ready.then(function () { policesPretes = true; });
     var ouvrir = function () {
       if (ouvert) return; ouvert = true;
-      H.classList.add('ov-part');                       // la couverture tourne sur son dos, le livre se recentre sur la double page
-      page(Math.round(L / 2));
-      setTimeout(function () {                          // la première page grandit jusqu'à l'accueil
-        H.classList.add('ov-plein');
-        UPH.style.clipPath = 'inset(0px 0px 0px 0px)';
-      }, 640 * LENT);
-      setTimeout(entrer, 900 * LENT);
+      H.classList.add('ov-part');                       // la couverture tourne sur son dos, l'accueil apparaît dessous
+      setTimeout(entrer, 380 * LENT);
       setTimeout(function () {
-        H.classList.remove('ouverture', 'ov-charge', 'ov-part', 'ov-plein');
-        UPH.style.clipPath = ''; OV.parentNode.removeChild(OV);
+        H.classList.remove('ouverture', 'ov-charge', 'ov-part');
+        if (OV.parentNode) OV.parentNode.removeChild(OV);
         if (lenis) lenis.start();
-      }, 1800 * LENT);
+      }, 1700 * LENT);
     };
     W.ouvrirLivre = ouvrir;
     W.addEventListener('resize', function () { if (!ouvert) poser(); });
+    OV.addEventListener('click', ouvrir);
     if (!/[?&]tenir/.test(Q)) (function guette() {   /* ?tenir garde le livre fermé, W.ouvrirLivre() l'ouvre */
       var t = performance.now() - t0;
-      if ((t > 1000 * LENT && photoPrete && policesPretes) || t > 2500 * LENT) ouvrir(); else setTimeout(guette, 50);
+      if ((t > 1500 * LENT && photoPrete && policesPretes) || t > 2800 * LENT) ouvrir(); else setTimeout(guette, 50);
     })();
   } else {
     H.classList.remove('ouverture'); OV.parentNode.removeChild(OV);

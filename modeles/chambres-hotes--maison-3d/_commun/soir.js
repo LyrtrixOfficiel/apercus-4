@@ -21,6 +21,34 @@
     '<path d="M50 46C39.5 37 34.5 23.5 50 7c15.5 16.5 10.5 30 0 39zm0-7.4c6.2-6 8.6-14.4 0-23.6-8.6 9.2-6.2 17.6 0 23.6z" transform="rotate(120 50 50)"/>' +
     '<path d="M50 46C39.5 37 34.5 23.5 50 7c15.5 16.5 10.5 30 0 39zm0-7.4c6.2-6 8.6-14.4 0-23.6-8.6 9.2-6.2 17.6 0 23.6z" transform="rotate(240 50 50)"/><circle cx="50" cy="50" r="4.6"/></g></svg>';
 
+  /* ============ la couleur du site suit celle des volets de la maison (10/12, même source que la 3D) ============ */
+  // La teinte des volets (fiche, photo de la façade ou région) devient l'accent : boutons, dates choisies, chiffres.
+  // On l'éclaircit juste ce qu'il faut pour qu'elle se lise sur le fond du soir (contraste 4,5 au moins), et le texte
+  // posé dessus est sombre ou clair selon ce qui se lit le mieux.
+  (function accentDesVolets() {
+    var v = H.getAttribute('data-volets') || '';
+    if (!/^#[0-9a-f]{6}$/i.test(v) || /[?&]accent=palette/.test(Q)) return;
+    function rgb(hex) { return [1, 3, 5].map(function (i) { return parseInt(hex.substr(i, 2), 16) / 255; }); }
+    function lum(c) { c = c.map(function (x) { return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+    function contraste(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+    function versHsl(c) { var r = c[0], g = c[1], b = c[2], mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, h = 0, s = 0, d = mx - mn;
+      if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; }
+      return [h, s, l]; }
+    function versRgb(h, s, l) { var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2, k = Math.floor(h / 60) % 6;
+      var t = [[c, x, 0], [x, c, 0], [0, c, x], [0, x, c], [x, 0, c], [c, 0, x]][k]; return [t[0] + m, t[1] + m, t[2] + m]; }
+    function hex(c) { return '#' + c.map(function (x) { return ('0' + Math.round(Math.max(0, Math.min(1, x)) * 255).toString(16)).slice(-2); }).join(''); }
+    var fondTxt = getComputedStyle(H).getPropertyValue('--encre').trim() || '#121a2c';
+    var fond = rgb(/^#[0-9a-f]{6}$/i.test(fondTxt) ? fondTxt : '#121a2c');
+    var hsl = versHsl(rgb(v)), h = hsl[0], s = hsl[1] < 0.08 ? hsl[1] : Math.max(0.24, Math.min(0.7, hsl[1])), l = Math.max(hsl[2], 0.6);
+    var a = versRgb(h, s, l);
+    while (contraste(a, fond) < 5 && l < 0.92) { l += 0.02; a = versRgb(h, s, l); }
+    var sombre = [0.07, 0.06, 0.05], clair = [1, 1, 1];
+    var sur = contraste(a, sombre) >= contraste(a, clair) ? sombre : clair;
+    H.style.setProperty('--accent', hex(a));
+    H.style.setProperty('--sur-accent', hex(sur));
+    H.setAttribute('data-contraste', contraste(a, fond).toFixed(2) + '/' + contraste(a, sur).toFixed(2));
+  })();
+
   /* ============ les mots de la maison ============ */
   var CH = M.cat !== 'gite';
   var GENRE = CH ? 'chambres d’hôtes' : 'gîte';
@@ -248,7 +276,7 @@
         '<div><dt>Compris</dt><dd>' + (CH ? 'petit-déjeuner, linge de maison' : 'draps, serviettes, ménage : à demander à ' + e(HOTE)) + '</dd></div></dl>' +
         '<p class="petit">La taxe de séjour s’ajoute selon la commune.</p></div>', 'cote etroit')) +
       moment('pratique-1', 1, 'd', panneau('<div class="txt"><p class="kick">Les questions</p><h2>Ce qu’on nous demande</h2>' +
-        qr.map(function (r) { return '<details><summary>' + e(r[0]) + '</summary><p>' + e(r[1]) + '</p></details>'; }).join('') + '</div>', 'cote etroit')) +
+        qr.map(function (r) { return '<details><summary>' + e(r[0]).replace(/ ([?:!;])/g, '\u00a0$1') + '</summary><p>' + e(r[1]).replace(/ ([?:!;])/g, '\u00a0$1') + '</p></details>'; }).join('') + '</div>', 'cote etroit')) +
       moment('pratique-2', 1, 'g', panneau('<div class="txt"><p class="kick">Venir</p><h2>' + e(M.adr || VILLE) + '</h2><p class="adr">' + e((M.cp || '') + ' ' + VILLE) + (M.dans ? '<br>' + e(cap(M.dans)) : '') + '</p>' +
         (gps ? '<p class="petit">GPS : ' + gps + '</p>' : '') +
         '<div class="actions"><a class="bt plein" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + dest + '" target="_blank" rel="noopener">Itinéraire ' + FLECHE + '</a>' +
@@ -258,8 +286,8 @@
 
   /* ---------- Réserver ---------- */
   function pageReserver() {
-    return moment('resa', 0.17, 'd', panneau('<div class="txt"><p class="kick">Réserver en direct</p><h2>Vos dates, ' + e(AVEC) + '</h2>' +
-      '<p class="petit">Touchez le jour d’arrivée, puis celui du départ.</p>' +
+    return moment('resa', 0.17, 'd', panneau('<div class="txt"><p class="kick">Réservation</p><h2>Vos dates</h2>' +
+      '<p class="petit">Le jour d’arrivée, puis le jour de départ.</p>' +
       '<div class="cal" aria-label="Calendrier"><div class="cal-tete"><button type="button" class="cal-p" aria-label="Mois précédent">‹</button><button type="button" class="cal-s" aria-label="Mois suivant">›</button></div><div class="cal-mois"></div></div>' +
       '<div class="form-g">' +
         '<div class="compteur" data-k="ad"><span>Adultes</span><button type="button" data-d="-1" aria-label="Un adulte de moins">−</button><output>2</output><button type="button" data-d="1" aria-label="Un adulte de plus">+</button></div>' +
@@ -267,10 +295,10 @@
       '</div>' +
       (CH && NBLOG > 1 ? '<fieldset class="choix-ch"><legend>La chambre</legend>' + ['Peu importe'].concat(LOGS).map(function (n, i) { return '<button type="button" class="chip" data-ch="' + (i - 1) + '" aria-pressed="' + (i === 0) + '">' + e(n) + '</button>'; }).join('') + '</fieldset>' : '') +
       '<label class="champ"><span>Votre prénom</span><input type="text" class="f-prenom" autocomplete="given-name" placeholder="Votre prénom"></label>' +
-      '<label class="champ"><span>Un mot (facultatif)</span><textarea class="f-mot" rows="2" placeholder="Heure d’arrivée, une question, une occasion…"></textarea></label>' +
+      '<label class="champ"><span>Message (facultatif)</span><textarea class="f-mot" rows="2" placeholder="Heure d’arrivée, une question…"></textarea></label>' +
       '<div class="resume"><p class="kick">Votre demande</p><p class="r-titre">Choisissez vos dates</p><p class="r-msg"></p>' +
-        '<div class="actions">' + (MOBILE_N ? '<a class="bt plein r-sms" href="#">Envoyer par SMS ' + FLECHE + '</a>' : '') + (MAIL ? '<a class="bt clair r-mail" href="#">Envoyer par mail</a>' : '') + (TEL ? '<a class="bt clair" href="tel:' + e(TEL) + '">Appeler ' + e(TELTXT) + '</a>' : '') + '</div>' +
-        '<p class="petit">Rien n’est payé ni envoyé tout seul : le message s’ouvre dans votre téléphone, vous l’envoyez vous-même. ' + e(cap(HOTE)) + ' vous répond pour confirmer.</p></div>' +
+        '<div class="actions">' + (MOBILE_N ? '<a class="bt plein r-sms" href="#">Envoyer la demande par SMS ' + FLECHE + '</a>' : '') + (MAIL ? '<a class="bt clair r-mail" href="#">Envoyer la demande par mail</a>' : '') + (TEL ? '<a class="bt clair" href="tel:' + e(TEL) + '">Appeler ' + e(TELTXT) + '</a>' : '') + '</div>' +
+        '<p class="petit">' + e(cap(HOTE)) + ' vous répond pour confirmer vos dates. Rien n’est payé en ligne.</p></div>' +
       '</div>', 'cote form'));
   }
 
@@ -355,7 +383,7 @@
   D.body.innerHTML = (SANSBANDE ? '' : bande() + voletProprio()) +
     '<div id="scene" class="scene" aria-hidden="true"></div>' +
     '<div class="repli" aria-hidden="true"><img class="rp-ph" src="' + e(P_FACADE.s) + '" alt=""' + (P_FACADE.f ? ' style="filter:' + e(P_FACADE.f) + '"' : '') + '><div class="rp-ciel"></div></div>' +
-    '<div class="voile-haut" aria-hidden="true"></div>' + tete + menuTel + horloge +
+    '<div class="voile-haut" aria-hidden="true"></div>' + tete + menuTel +
     '<main id="site">' + PAGES.map(function (p) {
       var c = { accueil: pageAccueil, chambres: pageChambres, table: pageTable, autour: pageAutour, pratique: pagePratique, reserver: pageReserver }[p.id]();
       return '<section class="page" id="p-' + p.id + '" data-page="' + p.id + '"' + (p.id === 'accueil' ? '' : ' hidden') + ' aria-label="' + e(p.nom) + '">' + c + '</section>';
@@ -450,7 +478,7 @@
     var ciel = h < 0.22 ? 'jour' : h < 0.33 ? 'soir' : h < 0.78 ? 'nuitc' : h < 0.88 ? 'aube' : 'matin';
     if (H.getAttribute('data-ciel') !== ciel) H.setAttribute('data-ciel', ciel);
     var txt = hm(heureDe(h));
-    if (txt !== dernMin) { dernMin = txt; $('.hz-h').textContent = txt; $('.hz-m').textContent = momentDe(h) + ' ' + aVille; }
+    if (txt !== dernMin && $('.hz-h')) { dernMin = txt; $('.hz-h').textContent = txt; $('.hz-m').textContent = momentDe(h) + ' ' + aVille; }
   }
   // l'heure vue par la scène (elle glisse en douceur) pilote l'horloge et le jour ou la nuit des panneaux
   (function suivre() { if (S.pret3d && S.hVu != null) heureAffichee(S.hVu); setTimeout(suivre, 120); })();
@@ -598,7 +626,7 @@
   function dateTxt(d) { return JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()]; }
   function resume() {
     var n = RES.a && RES.d ? Math.round((RES.d - RES.a) / 864e5) : 0;
-    var titre = RES.a && RES.d ? n + (n > 1 ? ' nuits' : ' nuit') + ' du ' + dateTxt(RES.a) + ' au ' + dateTxt(RES.d) : RES.a ? 'Arrivée le ' + dateTxt(RES.a) + ', touchez le départ' : 'Choisissez vos dates';
+    var titre = RES.a && RES.d ? n + (n > 1 ? ' nuits' : ' nuit') + ' du ' + dateTxt(RES.a) + ' au ' + dateTxt(RES.d) : RES.a ? 'Arrivée le ' + dateTxt(RES.a) + ', choisissez le départ' : 'Choisissez vos dates';
     $('.r-titre').textContent = titre;
     var pers = RES.ad + (RES.ad > 1 ? ' adultes' : ' adulte') + (RES.en ? ' et ' + RES.en + (RES.en > 1 ? ' enfants' : ' enfant') : '');
     var pr = $('.f-prenom').value.trim(), mot = $('.f-mot').value.trim();
@@ -659,6 +687,26 @@
   D.addEventListener('keydown', function (ev) {
     if (!VIS.hidden) { if (ev.key === 'Escape') visFermer(); if (ev.key === 'ArrowLeft') visMontrer(visI - 1); if (ev.key === 'ArrowRight') visMontrer(visI + 1); }
     else if (VP && !VP.hidden && ev.key === 'Escape') fermerCalc();
+  });
+
+  /* ============ la FAQ : chaque réponse glisse en douceur (10/12), jamais d'un coup ============ */
+  $$('details').forEach(function (d) {
+    var s = $('summary', d), anim = null;
+    s.addEventListener('click', function (ev) {
+      if (CALME || !d.animate) return;
+      ev.preventDefault();
+      var ouvrir = !d.open || d.classList.contains('ferme');
+      var h0 = d.offsetHeight;
+      if (anim) anim.cancel();
+      d.style.overflow = 'hidden';
+      if (ouvrir) { d.classList.remove('ferme'); d.open = true; }
+      var h1 = ouvrir ? d.offsetHeight : s.offsetHeight + parseFloat(getComputedStyle(d).borderTopWidth);
+      if (!ouvrir) d.classList.add('ferme');
+      anim = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: ouvrir ? 520 : 420, easing: 'cubic-bezier(.25, .8, .25, 1)' });
+      var p = $('p', d);
+      if (p && ouvrir) p.animate({ opacity: [0, 1], transform: ['translateY(-6px)', 'none'] }, { duration: 520, delay: 80, easing: 'ease-out', fill: 'backwards' });
+      anim.onfinish = function () { anim = null; d.style.overflow = ''; if (!ouvrir) { d.open = false; d.classList.remove('ferme'); } mesurer(); };
+    });
   });
 
   /* ============ le volet du propriétaire ============ */

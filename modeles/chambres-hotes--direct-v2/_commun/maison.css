@@ -234,6 +234,7 @@ section { position: relative; }
 /* le sommaire */
 .sommaire { padding: clamp(40px, 8vh, 100px) var(--marge) clamp(60px, 10vh, 120px); background: var(--papier2); }
 .som-tete { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: clamp(20px, 4vh, 44px); }
+@media (max-width: 760px) { .som-tete { display: block; } .som-tete .rub { margin-bottom: 8px; } }
 .som-tete h2 { font-size: clamp(38px, min(4.2vw, 9vh), 88px); }
 .sommaire ol { list-style: none; margin: 0; padding: 0; }
 .sommaire li a { position: relative; display: grid; grid-template-columns: clamp(60px, 7vw, 130px) minmax(0, 1.25fr) minmax(0, 1fr) clamp(110px, 14vw, 240px); gap: clamp(14px, 2vw, 40px); align-items: center; padding: clamp(14px, 2.4vh, 26px) 0; text-decoration: none; border-top: 2px solid var(--trait); }
@@ -355,7 +356,8 @@ section { position: relative; }
 .venir-route p { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin: 0; padding: clamp(14px, 2.4vh, 24px) 0; border-top: 2px solid var(--trait); font-family: var(--f-titre); font-weight: var(--t-poids); font-size: clamp(26px, min(2.6vw, 5.4vh), 50px); line-height: 1; }
 .venir-route b { font-family: var(--f-texte); font-size: 15px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--doux); }
 .venir-route .ici { background: var(--volet); color: var(--sur-volet); padding-left: 20px; padding-right: 20px; border-top: 0; border-radius: 4px; }
-.venir-route .ici b { color: var(--sur-volet); opacity: .85; }
+.venir-route .ici b { color: var(--sur-volet); opacity: .85; white-space: nowrap; font-size: 12px; }
+@media (max-width: 760px) { .venir-route .ici { flex-direction: column; gap: 4px; } }
 
 /* ---------- RÉSERVER ---------- */
 .resa { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); min-height: 100vh; }
@@ -488,6 +490,8 @@ html:has(.menu-tel.ouvert) .tete { color: var(--sur-volet); background: transpar
 [data-palette=nuit]:has(.menu-tel.ouvert) .tete { color: #f6eee0; }
 
 /* ---------- visionneuse ---------- */
+/* 10/12 : la visionneuse cachee couvrait tout le site (display: grid ecrasait hidden) et avalait chaque clic */
+[hidden] { display: none !important; }
 .vis { position: fixed; z-index: 95; inset: 0; background: rgba(12, 12, 12, .96); display: grid; place-items: center; opacity: 0; transition: opacity .3s; }
 .vis.ouvert { opacity: 1; }
 .vis-ph { margin: 0; }
@@ -656,3 +660,67 @@ html.ouv-cours .couv-mots > * { opacity: 0; transform: translateY(26px); }
 .couv-mots > :nth-child(2) { transition-delay: .06s; } .couv-mots > :nth-child(3) { transition-delay: .12s; } .couv-mots > :nth-child(4) { transition-delay: .2s; }
 .couv-mots > :nth-child(5) { transition-delay: .28s; } .couv-mots > :nth-child(6) { transition-delay: .34s; } .couv-mots > :nth-child(7) { transition-delay: .4s; }
 html.calme .ouv { display: none; }
+
+/* ---------- 10/12 : les rubriques s'ouvrent comme des pages de magazine ---------- */
+html:not([data-page=accueil]) .tete { background: color-mix(in srgb, var(--papier) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: none; }
+.ouverture.ouv-ph { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100vh; min-height: 100svh; padding: calc(var(--bande) + var(--tete) + 40px) var(--marge) clamp(44px, 9vh, 100px); color: #fff; overflow: hidden; background: var(--pied); }
+.ouv-fond { position: absolute; inset: 0; margin: 0; z-index: 0; }
+.ouv-fond img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
+.ouv-ph::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(0, 0, 0, .28) 0, rgba(0, 0, 0, 0) 32%, rgba(0, 0, 0, .08) 52%, rgba(0, 0, 0, .66) 100%); }
+.ouv-txt { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: clamp(24px, 5vw, 100px); align-items: end; }
+.ouv-ph .rub { grid-column: 1 / -1; color: #fff; opacity: .9; }
+.ouv-ph h1 { grid-column: 1; font-size: clamp(54px, min(9.5vw, 19vh), 230px); line-height: .95; text-shadow: 0 2px 40px rgba(0, 0, 0, .25); }
+.ouv-ph .chapo { grid-column: 2; margin: 0; color: rgba(255, 255, 255, .92); font-size: clamp(16px, 1.25vw, 20px); max-width: 26em; }
+.ouv-ph .note-ph { grid-column: 2; margin: .8em 0 0; color: rgba(255, 255, 255, .7); font-size: 13px; }
+/* la bande de folio : la couleur change, sans liseré */
+.folio { border-top: 0; }
+/* le pied : une ligne Kazura discrète, plus de bloc */
+.pied-msg { font-size: 13px; opacity: .6; }
+@media (max-width: 760px) {
+  .ouverture.ouv-ph { min-height: 84svh; padding-bottom: 40px; }
+  .ouv-txt { grid-template-columns: 1fr; }
+  .ouv-ph h1 { font-size: clamp(46px, 14vw, 72px); }
+  .ouv-ph .chapo, .ouv-ph .note-ph { grid-column: 1; }
+  .ouv-ph .chapo { margin-top: 1em; }
+}
+/* 10/12 : la couverture b, le titre en grand sur plusieurs lignes, comme une une de magazine */
+@media (min-width: 761px) {
+  .disp-b .titre-couv { --titre-mot: 1; --titre-max: 150; --titre-vh: .12; white-space: normal; line-height: .94; margin-bottom: .28em; }
+}
+.ouv-ph::before { content: ''; position: absolute; inset: 0; z-index: 1; background: rgba(0, 0, 0, .14); pointer-events: none; }
+.ouv-ph .rub, .ouv-ph .chapo, .ouv-ph .note-ph { text-shadow: 0 1px 14px rgba(0, 0, 0, .45); }
+/* 10/12 : sur la couverture b, le menu est à cheval sur la photo et le papier : une pastille claire le rend lisible partout */
+@media (min-width: 1101px) {
+  html.disp-b[data-page=accueil] .tete:not(.pose) .menu { background: color-mix(in srgb, var(--papier) 90%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-radius: 999px; padding: 4px; color: var(--encre); text-shadow: none; }
+}/* 10/12 : au téléphone, le nom de la couverture en grand, sur deux lignes */
+@media (max-width: 760px) {
+  html .couv .titre-couv { --titre-mot: 1; --titre-max: 68; --titre-min: 30; --titre-vh: .2; white-space: normal; line-height: .98; }
+}
+/* 10/12 : moins de vide entre la citation et le portfolio */
+.citation { padding-top: clamp(50px, 9vh, 110px); padding-bottom: clamp(30px, 6vh, 80px); }
+.porto { padding-top: clamp(20px, 4vh, 50px); }
+.h-grand { font-size: clamp(30px, min(3vw, 7vh), 58px); }
+/* 10/12 : l'invitation à écrire, sur une grande photo du soir teintée de la couleur des volets */
+.invite { position: relative; overflow: hidden; isolation: isolate; }
+.invite-fond { position: absolute; inset: 0; margin: 0; z-index: -2; }
+.invite-fond img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
+.invite:has(.invite-fond)::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, color-mix(in srgb, var(--volet) 92%, transparent) 0, color-mix(in srgb, var(--volet) 70%, transparent) 55%, color-mix(in srgb, var(--volet) 35%, transparent) 100%); }
+.invite:has(.invite-fond) { padding-top: clamp(90px, 18vh, 200px); padding-bottom: clamp(90px, 18vh, 200px); }
+@media (max-width: 760px) { .invite:has(.invite-fond)::before { background: color-mix(in srgb, var(--volet) 80%, transparent); } }
+
+/* 10/12 : Les chambres, une respiration entre l'ouverture et le reportage */
+.respire { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(30px, 6vw, 110px); align-items: end; padding: clamp(80px, 15vh, 170px) var(--marge) clamp(60px, 11vh, 130px); }
+.respire h2 { font-size: clamp(40px, min(5.6vw, 11vh), 104px); line-height: 1; margin-top: .25em; }
+.chiffres { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(18px, 3vh, 30px); }
+.chiffres li { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); align-items: baseline; gap: 18px; }
+.chiffres b { font-family: var(--f-titre); font-weight: var(--t-poids); font-size: clamp(34px, min(3.6vw, 7vh), 66px); line-height: 1; color: var(--volet); white-space: nowrap; }
+.chiffres span { font-size: 14px; letter-spacing: .04em; opacity: .75; }
+@media (max-width: 760px) {
+  .respire { grid-template-columns: 1fr; gap: 34px; padding-top: 64px; padding-bottom: 54px; }
+  .respire h2 { font-size: clamp(36px, 11vw, 52px); }
+  .chiffres li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+}
+
+/* 10/12 : un nom compose long (Tourville-sur-Sienne) ne doit pas elargir la colonne du titre ; le script le rapetisse */
+.ouv-txt > *, .pied-haut > * { min-width: 0; }
+@media (max-width: 760px) { .ouv-txt { grid-template-columns: minmax(0, 1fr); } }

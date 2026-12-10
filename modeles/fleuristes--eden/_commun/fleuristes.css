@@ -664,3 +664,8 @@ h1 em,h2 em,.adr em{font-family:var(--acc);font-style:var(--acc-style);font-weig
 /* les étiquettes des fleurs du mois passent à la ligne entre les mots, jamais hors de l'écran */
 @media(min-width:760px){.mo-n{white-space:normal;text-align:center;font-size:clamp(26px,2.3vw,40px);line-height:.95;max-width:100%}}
 @media(min-width:760px) and (max-width:999px){.portes{grid-template-columns:repeat(4,1fr);gap:30px 10px}.cr-mur{grid-template-columns:repeat(3,1fr)}}
+/* 10/12 : la queue du « & » (Pistil & Tilleul) était coupée par le bas de sa ligne : plus de place sous chaque ligne, et un « & » un peu plus petit qui ne touche plus la ligne du dessous */
+.nom .ligne{padding-bottom:.44em;margin-bottom:-.4em}
+.nom .le.amp{font-size:.8em}
+/* 10/12 : au téléphone, le couvercle du cadeau monte plus haut (loin des fleurs) et la scène grandit avec la boîte, pour qu'il ne touche jamais le texte du haut, même sur un grand téléphone */
+@media(max-width:759px){.ca-scene{padding-top:calc(min(64vw,270px)*.92*1.5 + 20px)}.boite.ouverte .b-couv{transform:translate(4%,-560%) rotate(-9deg)}}

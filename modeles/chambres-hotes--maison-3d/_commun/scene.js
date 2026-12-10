@@ -332,6 +332,7 @@ function demarrer() {
     blonde: ['#d6b47e', '#b48e5a', '#e2cfaa', 0.27],
     granit: ['#9c9a94', '#77736d', '#b9b3a8', 0.36],
     gres: ['#b8826c', '#946454', '#d0b09c', 0.31],
+    brique: ['#9d4c36', '#7a3a2a', '#d3c7b4', 0.2], // 10/12 : la brique (Sologne, Nord), joints clairs
   };
   const PI_ = PIERRES[PIERRE] || PIERRES.calcaire;
   // chaque maison a sa pierre : une nuance tirée de l'empreinte autour de la teinte de la région

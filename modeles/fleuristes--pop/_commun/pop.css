@@ -112,7 +112,7 @@ html.ouverture body { overflow: hidden; }
 .tete.ombre { box-shadow: 0 2px 0 var(--n); }
 .tete-l { display: flex; align-items: center; gap: 28px; height: 70px; padding: 0 clamp(16px, 3vw, 40px); }
 .marque { display: flex; flex-direction: column; text-decoration: none; font-family: var(--ft); font-stretch: var(--fts); font-weight: var(--ftw); text-transform: var(--tt); letter-spacing: var(--ls); font-size: 24px; line-height: .95; min-width: 0; max-width: 34vw; }
-.marque small { font-family: var(--fx); font-weight: 600; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.marque small { font-family: var(--fx); font-weight: 600; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin-top: 1px; line-height: 1.35; padding-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nav { display: flex; gap: 6px; margin-left: auto; }
 .nav a { text-decoration: none; font-weight: 600; font-size: 16px; padding: 9px 14px; border-radius: 99px; transition: background .25s, color .25s; }
 .nav a:hover { background: var(--b); color: var(--sb); }

@@ -137,41 +137,32 @@ html.haut-sombre.menu-ouvert .tete { color: var(--encre); }
 .tete-resa { min-height: 44px; padding: .6em 1.3em; }
 .bt-menu { display: none; }
 
-/* ---------- l'ouverture (07/12) : le livre fermé, la couverture s'ouvre, la première page devient l'accueil ----------
-   ov-charge : le livre se pose, le nom se dore lettre à lettre sur le plat, le filet se tire ; ov-part : la couverture tourne
-   sur son dos (on voit la garde au revers) et le livre se recentre sur la double page ; ov-plein : la première page, qui est
-   la photo de la couverture du site, grandit jusqu'aux bords, la garde s'efface, la tête revient. */
-.ov { position: fixed; z-index: 57; inset: 0; pointer-events: none; }
+/* ---------- l'ouverture (10/12) : la couverture du livre, plein écran, vue de face ----------
+   ov-charge : le nom se dore lettre à lettre sur le plat, le filet se tire ; ov-part : la couverture s'ouvre sur son dos
+   (à gauche) d'un seul mouvement, en perspective, l'ombre qu'elle porte sur la page s'efface, l'accueil est dessous. */
+.ov { position: fixed; z-index: 57; inset: 0; perspective: calc(150vw + 600px); perspective-origin: 50% 50%; cursor: pointer; }
 html:not(.ouverture) .ov { display: none; }
-html.ouverture:not(.ov-plein) .tete { opacity: 0; }
-.tete { transition: background-color .45s, color .45s, box-shadow .45s, opacity .7s ease .1s; }
-html.ouverture .une-ph { transition: clip-path .95s var(--ease); }
-html.ouverture:not(.ov-part) .une-ph { visibility: hidden; }
-html.ov-plein .une-ph { transition: clip-path 1.05s cubic-bezier(.7, 0, .2, 1); }
-.ov-livre { position: absolute; perspective: 2400px; opacity: 0; transform: translate3d(0, 16px, 0); transition: opacity .6s ease, transform .9s var(--sortie); }
-html.ov-charge .ov-livre { opacity: 1; transform: none; }
-html.ov-part .ov-livre { transform: translate3d(var(--dx), 0, 0); transition: transform .95s var(--ease); }
-.ov-couv { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; transition: transform .95s var(--ease); }
-html.ov-part .ov-couv { transform: rotateY(-180deg); }
-.ov-recto, .ov-verso { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 1px 4px 4px 1px; }
-/* le plat : une toile de la couleur de la maison, le grain du papier, le mors près du dos, la tranche des pages en bas et à droite */
-.ov-recto { background-color: var(--fonce); background-image: var(--papier-g), linear-gradient(90deg, rgba(0, 0, 0, .34) 0, rgba(255, 255, 255, .07) 2.4%, rgba(0, 0, 0, .22) 4.4%, transparent 7%, transparent 86%, rgba(255, 255, 255, .05));
-  box-shadow: 1px 1px 0 var(--papier), 2px 2px 0 var(--lin2), 3px 3px 0 var(--papier), 4px 4px 0 var(--lin2), 5px 5px 0 var(--papier), 0 34px 60px -26px rgba(30, 16, 4, .55), 0 6px 14px -6px rgba(30, 16, 4, .3);
-  transition: box-shadow .4s ease; }
-html.ov-part .ov-recto { box-shadow: 0 0 0 transparent; }
-.ov-plat { position: absolute; inset: 7% 8% 7% 11%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border: 1px solid color-mix(in srgb, var(--acc-sur-fonce) 34%, transparent); color: var(--acc-sur-fonce); }
-.ov-nom { margin: 0; font-family: var(--f-titre); font-weight: var(--t-poids); font-variation-settings: var(--t-var); letter-spacing: var(--t-ls); line-height: var(--t-lh); text-wrap: balance;
+html.ouverture:not(.ov-part) .tete { opacity: 0; }
+.tete { transition: background-color .45s, color .45s, box-shadow .45s, opacity .7s ease .5s; }
+.ov-ombre { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20, 10, 2, .55), rgba(20, 10, 2, .3) 40%, rgba(20, 10, 2, .12)); transition: opacity 1.2s ease .15s; }
+html.ov-part .ov-ombre { opacity: 0; }
+.ov-couv { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: transform;
+  background-color: var(--fonce); background-image: var(--papier-g), linear-gradient(90deg, rgba(0, 0, 0, .42) 0, rgba(255, 255, 255, .08) 1.6%, rgba(0, 0, 0, .24) 3%, transparent 6%, transparent 90%, rgba(0, 0, 0, .16));
+  transition: transform 1.35s cubic-bezier(.62, 0, .22, 1), opacity .5s ease .85s; }
+html.ov-part .ov-couv { transform: rotateY(-78deg); opacity: 0; }
+/* le reflet de la toile qui glisse quand elle tourne */
+.ov-reflet { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .1) 48%, transparent 66%); background-size: 260% 100%; background-position: 100% 0; opacity: .7; transition: background-position 1.35s cubic-bezier(.62, 0, .22, 1), opacity 1.35s ease; }
+html.ov-part .ov-reflet { background-position: 0 0; opacity: 1; }
+.ov-plat { position: absolute; inset: max(5vh, 28px) max(5vw, 22px) max(5vh, 28px) max(7vw, 34px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  border: 1px solid color-mix(in srgb, var(--acc-sur-fonce) 40%, transparent); outline: 1px solid color-mix(in srgb, var(--acc-sur-fonce) 18%, transparent); outline-offset: 6px; color: var(--acc-sur-fonce); }
+.ov-nom { margin: 0; max-width: 90%; font-family: var(--f-titre); font-weight: var(--t-poids); font-variation-settings: var(--t-var); letter-spacing: var(--t-ls); line-height: 1.08; text-wrap: balance;
   text-shadow: 0 1px 0 rgba(0, 0, 0, .35), 0 -1px 0 rgba(255, 255, 255, .12); }
-.ov-nom span { display: inline-block; white-space: nowrap; opacity: 0; filter: blur(3px); transform: scale(1.06); transition: opacity .55s ease, filter .7s ease, transform .9s var(--sortie); transition-delay: calc(.32s + var(--i) * .1s); }
+.ov-nom span { display: inline-block; white-space: nowrap; opacity: 0; filter: blur(3px); transform: translate3d(0, .18em, 0); transition: opacity .7s ease, filter .8s ease, transform 1s var(--sortie); transition-delay: calc(.2s + var(--i) * .11s); }
 html.ov-charge .ov-nom span { opacity: 1; filter: none; transform: none; }
-.ov-filet { display: block; width: 34%; height: 1px; margin: 1.1em 0 .9em; background: currentColor; opacity: .7; transform: scaleX(0); transition: transform 1s var(--sortie) .55s; }
+.ov-filet { display: block; width: min(30%, 160px); height: 1px; margin: 1.2em 0 1em; background: currentColor; opacity: .7; transform: scaleX(0); transition: transform 1s var(--sortie) .5s; }
 html.ov-charge .ov-filet { transform: none; }
-.ov-sous { margin: 0; padding: 0 6%; font-family: var(--f-ui); font-size: clamp(8.5px, .62vw + 4px, 11.5px); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; line-height: 1.5; opacity: 0; transition: opacity .7s ease .75s; }
-html.ov-charge .ov-sous { opacity: .82; }
-/* le revers : la garde, unie, couleur de la maison éclaircie */
-.ov-verso { transform: rotateY(180deg); background-color: color-mix(in srgb, var(--acc) 30%, var(--papier)); background-image: var(--papier-g), linear-gradient(270deg, rgba(0, 0, 0, .16), transparent 9%); box-shadow: inset 0 0 0 8px color-mix(in srgb, var(--acc) 12%, var(--papier)); }
-html.ov-plein .ov-recto, html.ov-plein .ov-verso { opacity: 0; transition: opacity .45s ease .1s, box-shadow .4s ease; }
-/* la première page : la photo de la couverture du site, découpée (clip-path posé par le script), qui grandit jusqu'aux bords */
+.ov-sous { margin: 0; padding: 0 6%; font-family: var(--f-ui); font-size: clamp(10px, .5vw + 7px, 13px); font-weight: 700; letter-spacing: .22em; text-transform: uppercase; line-height: 1.6; opacity: 0; transition: opacity .8s ease .7s; }
+html.ov-charge .ov-sous { opacity: .85; }
 
 /* ---------- le rideau des changements de page ---------- */
 .rideau { position: fixed; z-index: 56; top: var(--bande); left: 0; right: 0; bottom: 0; visibility: hidden; pointer-events: none; background-color: var(--fonce); color: var(--sur-fonce); clip-path: inset(100% 0 0 0); }
@@ -812,3 +803,78 @@ html:not(.calme) .sej-dates.bouge { animation: monte .8s var(--sortie); }
 
 /* ---------- calme : aucune animation ---------- */
 html.calme *, html.calme *::before, html.calme *::after { transition: none !important; animation: none !important; }
+
+/* ---------- l'esprit livre (10/12) : le folio en bas de chaque page, les numéros de page au sommaire ---------- */
+.folio { display: flex; align-items: baseline; gap: 18px; margin: 0; padding: 16px var(--marge) 22px; font-family: var(--f-titre); font-style: italic; font-variation-settings: var(--t-var); font-size: 14px; color: var(--doux);
+  border-top: 1px solid color-mix(in srgb, var(--encre) 14%, transparent); background: var(--lin); }
+.folio > span:nth-child(2) { flex: 1; text-align: center; }
+.folio-n { font-style: normal; font-variant-numeric: oldstyle-nums; font-size: 15px; color: var(--acc); }
+.som-l a { grid-template-columns: 3.2em auto minmax(0, 1fr) auto auto; }
+.som-p { font-family: var(--f-titre); font-variation-settings: var(--t-var); font-variant-numeric: oldstyle-nums; font-size: clamp(18px, 1.5vw, 26px); color: var(--acc); min-width: 1.6em; text-align: right; }
+@media (max-width: 1180px) { .som-l a { grid-template-columns: 2.6em minmax(0, 1fr) auto auto; } }
+@media (max-width: 760px) {
+  .som-l a { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .som-p { grid-column: 3; grid-row: 2; align-self: center; }
+  .som-l .fl { display: none; }
+  .folio { font-size: 13px; gap: 10px; padding: 14px var(--marge) 18px; }
+  .folio > span:first-child { display: none; }
+  .folio > span:nth-child(2) { text-align: left; }
+}
+/* 10/12 : au téléphone, « selon la commune » tenait sur deux lignes trop espacées, collées à droite */
+@media (max-width: 760px) { .carte-prix dd { line-height: 1.15; } }
+/* 10/12 : au téléphone, « 24 km » touchait le nom du lieu (colonne trop étroite) */
+@media (max-width: 760px) { .route-l li { grid-template-columns: 88px minmax(0, 1fr); column-gap: 12px; } .route-l .km { font-size: 36px; white-space: nowrap; } .km-l li { grid-template-columns: 88px minmax(0, 1fr); } .km-l b { white-space: nowrap; } }
+/* 10/12 : « Peu importe » montre les chambres en petite mosaïque (au lieu d'un carré vide) */
+.cc-tout { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; background: var(--papier); }
+.cc-tout img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
+.cc-tout img:only-child { grid-column: 1 / -1; grid-row: 1 / 3; }
+.cc-tout img:first-child:nth-last-child(2), .cc-tout img:first-child:nth-last-child(2) ~ img { grid-row: 1 / 3; }
+.cc-tout img:first-child:nth-last-child(3) { grid-row: 1 / 3; }
+
+/* ---------- le livre sur tout le site (10/12, fin d'après-midi) ----------
+   la reliure : l'ombre du dos à gauche de l'écran, la tranche des pages à droite (ordinateur) ;
+   les filets devant les rubriques ; les photos tirées comme des planches, numérotées ; la lettrine ;
+   la tourne de page entre les chapitres ; la caméra qui s'approche de la couverture. */
+body::after { content: ''; position: fixed; z-index: 44; top: var(--bande); bottom: 0; left: 0; width: clamp(10px, 2.4vw, 44px); pointer-events: none;
+  background: linear-gradient(90deg, rgba(30, 16, 4, .2), rgba(30, 16, 4, .07) 45%, transparent); }
+body::before { content: ''; position: fixed; z-index: 44; top: var(--bande); bottom: 0; right: 0; width: 7px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(30, 16, 4, .1) 0 1px, rgba(255, 255, 255, .25) 1px 2px), linear-gradient(90deg, transparent, rgba(30, 16, 4, .12)); }
+@media (max-width: 760px) { body::before { display: none; } body::after { width: 12px; background: linear-gradient(90deg, rgba(30, 16, 4, .16), transparent); } }
+
+/* les filets : un trait court devant chaque rubrique en petites capitales */
+#site .rub::before { content: ''; display: inline-block; width: 2.4em; height: 1px; margin-right: .9em; vertical-align: .32em; background: currentColor; opacity: .55; }
+
+/* les planches : la photo tirée sur papier, une marge blanche, une ombre posée, un numéro en chiffres romains */
+.page { counter-reset: planche; }
+#site :is(.ph.haut, .pieces .ph, .ph.a1, .ph.a2) { counter-increment: planche; background: var(--papier); background-image: var(--papier-g);
+  padding: clamp(7px, .8vw, 13px) clamp(7px, .8vw, 13px) 0; box-shadow: 0 1px 1px rgba(40, 20, 0, .07), 0 26px 46px -32px rgba(40, 20, 0, .5); }
+#site :is(.ph.haut, .pieces .ph, .ph.a1, .ph.a2) figcaption { margin: 0; padding: 9px 1px 11px; color: color-mix(in srgb, var(--encre) 62%, var(--papier)); }
+#site :is(.ph.haut, .pieces .ph, .ph.a1, .ph.a2):not(:has(figcaption)) { padding-bottom: clamp(7px, .8vw, 13px); }
+#site :is(.ph.haut, .pieces .ph, .ph.a1, .ph.a2) figcaption::before { content: 'Pl. ' counter(planche, upper-roman); font-family: var(--f-titre); font-style: italic; font-variation-settings: var(--t-var);
+  font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--acc); white-space: nowrap; }
+#site :is(.ph.haut, .pieces .ph, .ph.a1, .ph.a2) figcaption > span { margin-right: auto; }
+
+/* la lettrine du matin, comme celle du mot de la maison */
+.matin-txt > h2 + p:not([class])::first-letter { float: left; font-family: var(--f-titre); font-variation-settings: var(--t-var); font-size: 3.4em; line-height: .85; margin: .06em .1em 0 0; color: var(--acc-sur-fonce); }
+
+/* la tourne de page : la page du chapitre glisse depuis la tranche, son ombre au bord, puis elle se tourne sur le dos
+   comme la couverture et découvre le chapitre. Papier et encre, comme une page de titre. */
+.rideau { background-color: var(--papier); background-image: var(--papier-g); color: var(--encre); clip-path: inset(0 0 0 100%); transform-origin: 0 50%; }
+.rideau::after { content: ''; position: absolute; top: 0; bottom: 0; left: 100%; width: min(22vw, 260px); pointer-events: none; background: linear-gradient(90deg, rgba(30, 16, 4, .26), rgba(30, 16, 4, .08) 40%, transparent); }
+.rideau.entre { clip-path: inset(0 0 0 0); transition: clip-path .64s cubic-bezier(.65, 0, .3, 1); }
+.rideau.entre::after { left: 0; opacity: 0; transition: left .64s cubic-bezier(.65, 0, .3, 1), opacity .4s ease .5s; }
+.rideau.sort { clip-path: inset(0 0 0 0); transform: perspective(170vw) rotateY(-78deg); opacity: 0; transition: transform .62s cubic-bezier(.6, 0, .3, 1), opacity .28s ease .34s; }
+.rideau.sort .rid-in { transform: none; }
+.rid-n { color: var(--acc); }
+.rid-ph { background: var(--lin2); box-shadow: 0 0 0 clamp(7px, .8vw, 12px) var(--papier), 0 26px 46px -30px rgba(40, 20, 0, .5); }
+.rid-s { color: var(--doux); }
+.rid-t { color: var(--encre); }
+
+/* la caméra s'approche de la couverture pendant qu'elle attend */
+.ov-plat { transform: scale(.955); transition: transform 3.2s cubic-bezier(.2, .6, .2, 1); }
+html.ov-charge .ov-plat { transform: scale(1); }
+/* 10/12 : au téléphone le bloc du matin débordait de 13 px (colonne 1fr élargie par son contenu) : « photos d'illustration » touchait le bord */
+@media (max-width: 1000px) { .matin { grid-template-columns: minmax(0, 1fr); } .matin-txt, .matin-ph { min-width: 0; } }
+/* 10/12 : dans une planche étroite (Autour, « en chemin »), la légende passe à la ligne au lieu de sortir de l'écran */
+.ph figcaption { flex-wrap: wrap; row-gap: 3px; column-gap: 10px; }
+.ph figcaption small { margin-left: auto; }

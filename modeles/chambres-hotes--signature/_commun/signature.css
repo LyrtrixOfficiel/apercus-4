@@ -489,6 +489,11 @@ p { margin: 0; text-wrap: pretty; }
     padding: 12px var(--marge) calc(12px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--mur) 94%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 -1px 0 var(--trait); font-size: 14px; font-weight: 600; }
   .r-barre .bt { min-height: 46px; }
 }
+/* 10/12 passe qualité : un nom long ne se coupe plus dans l'en-tête du téléphone, il passe sur deux lignes */
+@media (max-width: 899px) {
+  .tete .marque.long b { white-space: normal; font-size: 16.5px; line-height: 1.12; text-overflow: clip; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .tete .marque.long small { display: none; }
+}
 @media (max-width: 420px) {
   .h-bas .bts { flex-direction: column; }
   .h-bas .bt { width: 100%; }

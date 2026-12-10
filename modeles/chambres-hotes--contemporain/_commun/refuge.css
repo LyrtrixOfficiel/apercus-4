@@ -687,3 +687,204 @@ h2 { font-size: clamp(34px, 4.5vw, 86px); font-weight: var(--tl); letter-spacing
   .venir { min-height: 88svh; }
   .ve-txt h2 { font-size: clamp(42px, 13vw, 72px); }
 }
+
+/* ==========================================================================
+   10/12 : identite « nuit beton » (retour 6 : aucune difference avec la demeure).
+   Fond tres sombre et froid, grotesque lourde, accueil asymetrique avec le nom
+   en tres grand qui traverse la photo (inversion de couleur sur la photo).
+   L'accent vif change selon la palette tiree de la maison.
+   ========================================================================== */
+html[data-palette] { --fond: #101214; --fond2: #181B1E; --encre: #E8EBED; --encre2: #8D959B; --sombre: #08090A; --sur-sombre: #E8EBED; --filet: rgba(232, 235, 237, .13); --accent: #FF5A2B; --sur-accent: #0B0C0D; color-scheme: dark; }
+html[data-palette=beton] { --accent: #C6F432; }
+html[data-palette=sauge] { --accent: #35E8A0; }
+html[data-palette=bouleau] { --accent: #FF7A3C; }
+html[data-palette=anthracite] { --accent: #4C8DFF; }
+html[data-polices] { --tl: 800; --tw: 500; }
+html[data-polices=figtree] { --tl: 850; }
+body { background: var(--fond); color: var(--encre); }
+.sombre { --filet: rgba(232, 235, 237, .12); }
+h2 { letter-spacing: -.045em; line-height: .96; }
+.mono { color: var(--encre2); }
+.bt.plein { background: var(--accent); color: var(--sur-accent); border-color: var(--accent); font-weight: 650; }
+.bt.plein:hover { background: var(--encre); color: var(--fond); border-color: var(--encre); }
+.bt.ligne { color: var(--encre); border-color: color-mix(in srgb, var(--encre) 45%, transparent); }
+.bt.ligne:hover { background: var(--encre); color: var(--fond); border-color: var(--encre); }
+.tete.pleine .barre, .menu-ouvert .barre, [data-page] .barre { background: color-mix(in srgb, var(--fond) 92%, transparent); color: var(--encre); box-shadow: 0 1px 0 var(--filet); text-shadow: none; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.barre .bt.plein { color: var(--sur-accent); }
+
+/* accueil : grille asymetrique, photo decalee a droite, nom geant devant */
+.heros.heros-a, .heros.heros-b, .heros.heros-c { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 1fr auto; column-gap: 0; padding-top: var(--tete); background: var(--fond); color: var(--encre); height: 100vh; height: 100svh; min-height: 620px; }
+.heros[class] .h-img { position: relative; inset: auto; margin: 0; grid-column: 6 / 13; grid-row: 1 / 3; overflow: hidden; }
+.heros[class] .h-img::after { display: none; }
+.heros[class] .h-img::before { display: block; content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--fond) 0, color-mix(in srgb, var(--fond) 55%, transparent) 30%, transparent 62%), linear-gradient(0deg, color-mix(in srgb, var(--fond) 80%, transparent) 0, transparent 45%); pointer-events: none; }
+.heros[class] .h-img img { filter: saturate(.82) contrast(1.06); }
+.heros[class] .h-txt { position: relative; left: auto; right: auto; bottom: auto; grid-column: 1 / 13; grid-row: 1 / 3; align-self: end; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); padding: 0 var(--g) clamp(26px, 5vh, 56px); z-index: 3; text-shadow: none; pointer-events: none; }
+.heros[class] .h-txt > * { pointer-events: auto; }
+.heros[class] .h-sur { grid-column: 1 / 6; grid-row: 1; align-self: start; background: none; padding: 0; margin: 0 0 auto; color: var(--accent); font-weight: 500; }
+.heros[class] .h-nom { grid-column: 1 / 13; grid-row: 2; text-transform: uppercase; font-weight: var(--tl); letter-spacing: -.055em; line-height: .84; margin: .1em 0 .14em -.05em; color: var(--encre); }
+.heros[class] .h-nom.t1 { font-size: min(14.5vw, 30vh); }
+.heros[class] .h-nom.t2 { font-size: min(10.4vw, 22vh); }
+.heros[class] .h-nom.t3 { font-size: min(8vw, 17vh); }
+.heros[class] .h-nom.t4 { font-size: min(6.2vw, 13.5vh); }
+.heros[class] .h-phrase { grid-column: 1 / 5; grid-row: 3; font-size: 16px; line-height: 1.5; color: var(--encre2); max-width: 30em; margin: 0 0 18px; }
+.heros[class] .h-bts { grid-column: 1 / 6; grid-row: 4; }
+.heros[class] .h-bts .bt.ligne { color: var(--encre); }
+.heros[class] .ca-heros { display: none; }
+/* filet d'accent vertical qui tient la composition */
+.heros[class]::after { content: ''; position: absolute; z-index: 4; left: calc(41.666% - 1px); top: var(--tete); width: 3px; height: clamp(60px, 14vh, 140px); background: var(--accent); pointer-events: none; }
+
+@media (max-width: 900px) {
+  .heros.heros-a, .heros.heros-b, .heros.heros-c { grid-template-columns: 1fr; grid-template-rows: 56svh auto; height: auto; min-height: 100svh; }
+  .heros[class] .h-img { grid-column: 1; grid-row: 1; }
+  .heros[class] .h-txt { grid-column: 1; grid-row: 1 / 3; grid-template-columns: 1fr; align-self: end; padding-top: 0; }
+  .heros[class] .h-sur, .heros[class] .h-nom, .heros[class] .h-phrase, .heros[class] .h-bts { grid-column: 1; grid-row: auto; }
+  .heros[class] .h-sur { order: 3; margin: 6px 0 12px; }
+  .heros[class] .h-nom { order: 1; margin-top: 0; }
+  .heros[class] .h-phrase { order: 4; font-size: 15.5px; }
+  .heros[class] .h-bts { order: 5; }
+  .heros[class] .h-nom.t1 { font-size: 21vw; } .heros[class] .h-nom.t2 { font-size: 15vw; } .heros[class] .h-nom.t3 { font-size: 12vw; } .heros[class] .h-nom.t4 { font-size: 9.6vw; }
+  .heros[class]::after { left: var(--g); top: calc(var(--tete) + 56svh - 60px); height: 60px; }
+}
+@media (max-width: 900px) {
+  .heros[class] .h-img::before { background: linear-gradient(0deg, var(--fond) 0, color-mix(in srgb, var(--fond) 70%, transparent) 22%, transparent 55%); }
+  .heros[class]::after { display: none; }
+  .heros[class] .h-sur { margin: 10px 0 12px; }
+}
+/* le filet d'accent attend la fin de l'ouverture (il flottait seul sur le noir pendant la fente) */
+.heros[class]::after { transition: opacity .8s ease .2s; }
+html.ouverture:not(.apres-ouverture) .heros[class]::after { opacity: 0; }
+/* boutons « clairs » (sur fond sombre) : accent plein ou contour, plus de pavés blancs */
+.bt.plein.clair { background: var(--accent); color: var(--sur-accent); border-color: var(--accent); }
+.bt.plein.clair:hover { background: var(--encre); color: var(--fond); border-color: var(--encre); }
+.rf-bts .bt:not(.plein), .sombre .bt.ligne, .bt.ligne.clair { background: transparent; color: var(--encre); border: 1px solid color-mix(in srgb, var(--encre) 45%, transparent); }
+.rf-bts .bt:not(.plein):hover, .sombre .bt.ligne:hover, .bt.ligne.clair:hover { background: var(--encre); color: var(--fond); }
+/* legende de la vue : coupee a droite au telephone */
+.rf-leg { white-space: normal; overflow-wrap: anywhere; right: clamp(20px, 3vw, 56px); }
+@media (max-width: 600px) { .rf-leg { letter-spacing: .06em; } }
+
+/* ==========================================================================
+   10/12 passe qualite : le nom passe derriere un pan de la photo, sans detourage.
+   .h-calque = la meme photo d'accueil, au meme endroit, posee devant le nom et
+   decoupee (clip-path calcule par calque() dans refuge.js) : le bas du pan mord
+   le haut de la premiere ligne du nom. Le pan reste en pleine lumiere, le reste
+   de la photo est assombri : on lit la profondeur.
+   ========================================================================== */
+.h-calque { display: none; }
+.heros[class] .h-calque { display: block; position: relative; grid-column: 6 / 13; grid-row: 1 / 3; overflow: hidden; z-index: 4; pointer-events: none; clip-path: inset(100% 0 0 0); transition: opacity 1.2s ease .35s; }
+.heros[class] .h-calque img { filter: saturate(.9) contrast(1.08); }
+html:not(.apres-ouverture) .heros[class] .h-calque, html.ouverture .heros[class] .h-calque { opacity: 0; }
+/* fin filet d'accent au bord bas du pan */
+.heros[class] .h-calque::after { content: ''; position: absolute; z-index: 2; left: var(--cl, 0); right: var(--cr, 0); bottom: var(--cb, 0); height: 2px; background: var(--accent); }
+@media (max-width: 900px) {
+  .heros[class] .h-calque { grid-column: 1; grid-row: 1; }
+}
+
+/* traitement photo commun : leger contraste, un peu desature, froid */
+.page figure img, #fente img { filter: saturate(.84) contrast(1.07) brightness(.94); }
+/* tetes de page : degrade vers le noir du fond, sans ligne */
+.p-tete-plein .pt-img::after { background: linear-gradient(180deg, color-mix(in srgb, var(--fond) 55%, transparent) 0, transparent 26%, transparent 40%, color-mix(in srgb, var(--fond) 70%, transparent) 72%, var(--fond) 100%); }
+.p-tete-plein .pt-img::before { background: radial-gradient(ellipse 80% 90% at 0% 100%, color-mix(in srgb, var(--fond) 70%, transparent) 0, transparent 70%); }
+.p-tete-plein { background: var(--fond); color: var(--encre); }
+.p-tete-plein .pt-txt .mono { background: none; padding: 0; margin-left: 0; color: var(--accent); }
+.p-tete-plein .pt-txt h1 { text-transform: uppercase; letter-spacing: -.05em; line-height: .86; }
+@media (max-width: 600px) { .p-tete-plein .pt-img::before { background: linear-gradient(0deg, var(--fond) 0, color-mix(in srgb, var(--fond) 60%, transparent) 30%, transparent 60%); } }
+/* grain argentique sur tout le site, tres discret */
+body::after { content: ''; position: fixed; inset: -50%; z-index: 9000; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(4) infinite; }
+@keyframes grain { 0% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } 100% { transform: translate(0, 0); } }
+html.calme body::after { animation: none; }
+/* tetes de page : les photos tres claires (petit-dejeuner, linge blanc) etaient fades sur le noir */
+.p-tete-plein .pt-img img { filter: saturate(.8) contrast(1.16) brightness(.76); }
+.p-tete-plein .pt-img::after { background: linear-gradient(180deg, color-mix(in srgb, var(--fond) 60%, transparent) 0, color-mix(in srgb, var(--fond) 18%, transparent) 30%, color-mix(in srgb, var(--fond) 22%, transparent) 46%, color-mix(in srgb, var(--fond) 78%, transparent) 76%, var(--fond) 100%); }
+.p-tete-fente .pt-txt h1 { text-transform: uppercase; letter-spacing: -.05em; line-height: .88; }
+.p-tete-fente .pt-img img { filter: saturate(.8) contrast(1.14) brightness(.8); }
+.p-tete-fente .pt-txt .mono, .resa .mono:first-child { color: var(--accent); }
+@media (max-width: 600px) {
+  .p-tete-plein .pt-txt h1 { font-size: 14vw; }
+  .p-tete-fente .pt-txt h1 { font-size: 12.5vw; }
+}
+.q.ferme .plus::after { transform: rotate(90deg); }
+/* telephone : la grille de l'accueil s'elargissait a la taille du nom (mots insecables), le nom et les boutons sortaient de l'ecran */
+.heros[class] .h-txt > * { min-width: 0; }
+@media (max-width: 900px) {
+  .heros[class] .h-txt { grid-template-columns: minmax(0, 1fr); width: 100%; box-sizing: border-box; }
+  .heros[class] .h-bts { display: flex; flex-wrap: wrap; gap: 10px; }
+}
+/* la mention « Photo d'illustration » passait sous le nom au telephone : elle remonte en haut de la photo */
+.heros[class] .h-img .illus { z-index: 5; }
+@media (max-width: 900px) { .heros[class] .h-img .illus { top: 10px; bottom: auto; } }
+/* « Venir » : la photo sort du noir du haut et y retourne en bas (texte lisible, aucune ligne entre les sections) */
+.ve-pano::after { background: linear-gradient(180deg, var(--fond) 0, color-mix(in srgb, var(--fond) 30%, transparent) 16%, transparent 34%, color-mix(in srgb, var(--sombre) 35%, transparent) 52%, color-mix(in srgb, var(--sombre) 86%, transparent) 82%, var(--sombre) 100%); }
+.ve-txt { color: var(--encre); text-shadow: none; }
+.ve-txt h2 { text-transform: uppercase; letter-spacing: -.055em; line-height: .86; }
+.ve-txt .mono { color: var(--accent); }
+.ve-txt p:not(.mono) { color: color-mix(in srgb, var(--encre) 88%, transparent); }
+/* liseré d'un pixel : la photo depassait sous son degrade au bas des sections */
+.ve-pano::after, .p-tete-plein .pt-img::after, .heros[class] .h-img::before { inset: -1px 0 -3px 0; }
+.venir::after { content: ''; position: absolute; z-index: 1; left: 0; right: 0; bottom: -1px; height: 4px; background: var(--sombre); pointer-events: none; }
+
+/* ==========================================================================
+   10/12 fin d'apres-midi : mouvement « nuit beton ».
+   Photos : un rideau d'accent monte, se retire vers le haut et decouvre
+   l'image qui arrive en contre-mouvement. Titres : glissent hors d'un masque.
+   Etiquettes : se deroulent de gauche a droite. Rythme volontairement pose.
+   Les panoramas gardent la fente (signature de la maquette).
+   ========================================================================== */
+:root { --net: cubic-bezier(.77, 0, .18, 1); --sort: cubic-bezier(.16, 1, .3, 1); }
+.rv { transform: translate3d(0, 44px, 0); transition: opacity 1.1s ease, transform 1.4s var(--sort); }
+h2.rv, .lieu-grand.rv, .seq-grand.rv, .compris-grand.rv, .adr-grand.rv { opacity: 1; clip-path: inset(0 0 99.4% 0); transform: translate3d(0, .45em, 0); transition: clip-path 1.25s var(--net), transform 1.4s var(--sort); }
+h2.rv.vu, .lieu-grand.rv.vu, .seq-grand.rv.vu, .compris-grand.rv.vu, .adr-grand.rv.vu { clip-path: inset(-25% -4% -30% -4%); transform: none; }
+.mono.rv { opacity: 1; transform: none; clip-path: inset(0 99.4% 0 0); transition: clip-path 1.1s var(--net) .1s; }
+.mono.rv.vu { clip-path: inset(-20% -3% -20% -1%); }
+
+/* photos : rideau d'accent puis image */
+.cadre.rv-c, .rv-c > .cadre { clip-path: inset(0 0 99.4% 0); transition: clip-path 1.2s var(--net); }
+.cadre.rv-c.vu, .rv-c.vu > .cadre { clip-path: inset(0 0 0 0); }
+.cadre.rv-c img, .rv-c > .cadre img { transform: scale(1.28) translate3d(0, -5%, 0); transition: transform 2.4s var(--sort) .35s; }
+.cadre.rv-c.vu img, .rv-c.vu > .cadre img { transform: none; }
+.cadre.rv-c::after, .rv-c > .cadre::after { content: ''; position: absolute; inset: 0; z-index: 3; background: var(--accent); transform-origin: 50% 0; transform: scaleY(1); pointer-events: none; }
+.cadre.rv-c.vu::after, .rv-c.vu > .cadre::after { transform: scaleY(0); transition: transform .95s var(--net) .6s; }
+/* le plan moyen et le gros plan arrivent de cote, decales */
+.seq-moyen > .cadre, .pay2.cadre { clip-path: inset(0 0 0 99.4%); }
+.seq-moyen > .cadre::after, .pay2.cadre::after { transform-origin: 0 50%; transform: scaleX(1); }
+.seq-moyen.vu > .cadre::after, .pay2.cadre.vu::after { transform: scaleX(0); }
+.seq-gros > .cadre { transition-delay: .3s; }
+.seq-gros.vu > .cadre::after { transition-delay: .9s; }
+
+/* tetes de page : le titre sort d'un masque */
+.p-tete .pt-txt h1 { opacity: 1; clip-path: inset(0 0 100% 0); transform: translate3d(0, .4em, 0); transition: clip-path 1.2s var(--net) .1s, transform 1.4s var(--sort) .1s; }
+.p-tete.vu .pt-txt h1 { opacity: 1; clip-path: inset(-25% -4% -30% -4%); transform: none; }
+
+/* changement de page : un rideau d'accent monte, le noir le suit, le nom de la page glisse, puis tout part vers le haut */
+#fente { background: transparent; opacity: 1; visibility: hidden; clip-path: inset(0 0 0 0); transition: none; }
+#fente.on { visibility: visible; opacity: 1; }
+#fente::before, #fente::after { content: ''; position: absolute; inset: 0; clip-path: inset(100% 0 0 0); }
+#fente::before { z-index: 0; background: var(--accent); }
+#fente::after { z-index: 1; background: var(--fond); }
+#fente.on::before { clip-path: inset(0 0 0 0); transition: clip-path .5s var(--net); }
+#fente.on::after { clip-path: inset(0 0 0 0); transition: clip-path .5s var(--net) .12s; }
+#fente .fe-img, #fente .fe-txt { z-index: 2; }
+#fente.part { opacity: 1; clip-path: inset(0 0 100% 0); transition: clip-path .5s var(--net); }
+.fe-txt { opacity: 1; overflow: hidden; }
+.fe-nom { font-size: clamp(40px, 7.4vw, 140px); text-transform: uppercase; letter-spacing: -.055em; line-height: .9; transform: translate3d(0, 105%, 0); transition: transform .7s var(--net); }
+.fe-num { color: var(--accent); transform: translate3d(0, 105%, 0); transition: transform .7s var(--net) .08s; }
+#fente.fente .fe-txt { opacity: 1; }
+#fente.fente .fe-nom, #fente.fente .fe-num { transform: none; }
+#fente.ouvre .fe-txt { opacity: 1; }
+#fente.ouvre .fe-nom, #fente.ouvre .fe-num { transform: translate3d(0, -105%, 0); transition-duration: .45s; }
+@media (max-width: 700px) { .fe-txt { flex-direction: column-reverse; gap: 8px; } }
+
+html.calme h2.rv, html.calme .mono.rv, html.calme .lieu-grand.rv, html.calme .seq-grand.rv, html.calme .compris-grand.rv, html.calme .adr-grand.rv, html.calme .p-tete .pt-txt h1 { clip-path: none !important; transform: none !important; }
+html.calme .cadre.rv-c::after, html.calme .rv-c > .cadre::after { display: none; }
+/* photos tres claires mesurees par claire() : plus sombres, plus contrastees, un peu froides */
+.p-tete .pt-img.claire img, #fente .fe-img.claire img { filter: saturate(.7) contrast(1.32) brightness(.58) hue-rotate(-6deg); }
+.p-tete-plein .pt-img.claire::after { background: linear-gradient(180deg, color-mix(in srgb, var(--fond) 70%, transparent) 0, color-mix(in srgb, var(--fond) 30%, transparent) 34%, color-mix(in srgb, var(--fond) 40%, transparent) 50%, color-mix(in srgb, var(--fond) 85%, transparent) 78%, var(--fond) 100%); }
+/* tete de page sur photo tres claire : plutot qu'un grand aplat gris, la photo entiere est posee en tirage,
+   decalee a droite au-dessus du titre, en couleurs naturelles sur le noir */
+.p-tete-plein.tete-claire .pt-img { background: transparent; }
+.p-tete-plein.tete-claire .pt-img::before, .p-tete-plein.tete-claire .pt-img::after { display: none; }
+.p-tete-plein.tete-claire .pt-img .h-par { inset: auto; top: calc(var(--tete) + 4vh); left: 54%; right: var(--g); bottom: 43%; height: auto; overflow: hidden; }
+.p-tete-plein.tete-claire .pt-img.claire img { filter: saturate(.92) contrast(1.12); transform: none; animation: none; object-position: 50% 72%; }
+.p-tete-plein.tete-claire .pt-img .illus { top: calc(var(--tete) + 5vh + 10px); bottom: auto; right: calc(var(--g) + 10px); }
+@media (max-width: 700px) { .p-tete-plein.tete-claire .pt-img .h-par { top: calc(var(--tete) + 3vh); left: var(--g); right: var(--g); bottom: 50%; } }
