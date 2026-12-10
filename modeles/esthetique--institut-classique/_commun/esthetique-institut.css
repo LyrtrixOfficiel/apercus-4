@@ -124,8 +124,8 @@ a:hover .fl { transform: translateX(5px); }
 .mq-mono { --ms: 54px; }
 
 /* ---------------- le menu du téléphone ---------------- */
-.menu { position: fixed; inset: 0; z-index: 80; background: var(--profond); color: var(--sur); clip-path: inset(0 0 100% 0); transition: clip-path .65s var(--ease2); overflow: auto; }
-.menu.ouvert { clip-path: inset(0 0 0 0); }
+.menu { position: fixed; inset: 0; z-index: 80; background: var(--profond); color: var(--sur); clip-path: inset(0 0 100% 0); transition: clip-path .65s var(--ease2), visibility 0s linear .65s; overflow: auto; visibility: hidden; pointer-events: none; }
+.menu.ouvert { clip-path: inset(0 0 0 0); visibility: visible; pointer-events: auto; transition: clip-path .65s var(--ease2), visibility 0s; }
 .menu-in { min-height: 100%; display: flex; flex-direction: column; padding: 18px 24px 34px; }
 .menu-h { display: flex; justify-content: space-between; align-items: center; }
 .menu-mono { --ms: 52px; color: var(--laiton); }
@@ -473,7 +473,7 @@ a:hover .fl { transform: translateX(5px); }
 .plus::after { transform: rotate(90deg); }
 .faq-i[open] .plus::after { transform: rotate(0); }
 .faq-i p { margin: 0; padding: 0 0 24px; color: var(--encre2); max-width: 64ch; }
-.faq-i[open] p { animation: pastille .6s var(--ease); }
+
 
 /* ---------------- le pied ---------------- */
 .pied { background: var(--profond); color: var(--sur); padding-top: clamp(80px, 12vh, 140px); text-align: center; }
@@ -639,3 +639,11 @@ html.calme *, html.calme *::before, html.calme *::after { transition: none !impo
 html.calme .rv, html.calme .ph .ph-i, html.calme .mots .m > span, html.calme .ph img { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 html.fixe .ph .ph-i { clip-path: none !important; transition: none !important; }
 html.fixe .ph img { transform: none !important; transition: none !important; }
+.faq-i[open].se-ferme .plus::after { transform: rotate(90deg); }
+/* 10/12 : au téléphone, moins de vide entre les parties de l’accueil */
+@media (max-width: 640px) { .heros-c { padding-bottom: 40px; } .mot, .m-texte { padding: 72px 0; } .eng { padding: 84px 0; } }
+/* 10/12 : passe-partout. Après le rideau, un filet de laiton se pose à l'intérieur des grandes photos, comme dans une brochure imprimée. */
+.ph-i::after { content: ''; position: absolute; inset: clamp(8px, 1.1vw, 14px); border: 1px solid var(--laiton); opacity: 0; transform: scale(.94); transition: opacity 1s ease calc(var(--d, 0s) + .9s), transform 1.5s var(--ease) calc(var(--d, 0s) + .9s); pointer-events: none; z-index: 2; }
+.ph.vu .ph-i::after { opacity: .9; transform: none; }
+.fr .ph-i::after, .gal .ph-i::after, .hb .ph-i::after { display: none; }
+html.calme .ph-i::after, html.fixe .ph-i::after { opacity: .9; transform: none; transition: none; }

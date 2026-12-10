@@ -116,8 +116,8 @@
 
   // 0. Accueil
   var accroche = D.accroche || (domicile
-    ? 'Semi-permanent, gel et manucure chez vous : des ongles nets et brillants, posés avec tout le matériel, sans bouger de chez vous.'
-    : 'Semi-permanent, gel et nail art : des ongles nets, brillants, qui tiennent, dans un salon où l’on prend son temps.');
+    ? 'Semi-permanent, gel et manucure chez vous, avec tout le matériel.'
+    : 'Semi-permanent, gel et nail art, dans un salon où l’on prend son temps.');
   var titreNom = nom.split(/\s+/).map(function (m) { return '<span class="mot">' + e(m) + '</span>'; }).join(' ');
   CH.push(['accueil', 'Accueil',
     '<div class="contenu heros">' +
@@ -215,7 +215,7 @@
   var nomsPresta = { semi: 'Semi-permanent', gel: 'Pose gel', capsules: 'Capsules', remplissage: 'Remplissage', nailart: 'Nail art', manucure: 'Manucure', pedicure: 'Beauté des pieds', depose: 'Dépose' };
   var rdv = '<div class="contenu rdv"><div class="texte">' +
     '<p class="lab rv">Rendez-vous</p><h2 class="rv">Choisissez votre teinte</h2>' +
-    '<p class="rv">Touchez une teinte : la laque change dans le flacon. Votre choix part avec votre demande.</p>' +
+    '<p class="rv">Touchez une teinte : la laque change dans le flacon. Puis choisissez la prestation et le jour.</p>' +
     '<div class="nuancier rv" role="radiogroup" aria-label="Teinte">' + TEINTES.map(function (t) {
       return '<button type="button" class="tn" role="radio" aria-checked="' + (t[0] === maison) + '" data-t="' + t[0] + '" style="--c:' + t[2] + '"><i></i><span>' + t[1] + '</span></button>';
     }).join('') + '</div>' +
@@ -231,7 +231,7 @@
       '<label class="champ"><span>Un mot (forme, longueur, une photo vue sur Instagram...)</span><textarea name="mot" rows="2" maxlength="300"></textarea></label>' +
       '<p class="recap" aria-live="polite"></p>' +
       '<p class="envoi">' + (smsNum ? '<a class="bt plein" id="sms" href="#">Envoyer par SMS</a>' : '') + (D.mail ? '<a class="bt" id="mail" href="#">Par e-mail</a>' : '') + (!smsNum && mobile ? '<a class="bt plein" href="' + telLien + '">Appeler le ' + e(mobile) + '</a>' : '') + '</p>' +
-      '<p class="petit-txt">Le message s’ouvre sur votre téléphone : rien ne part sans vous.</p>' +
+      
     '</form>' +
     '<div class="faq rv"><h3>Questions fréquentes</h3>' + [
       ['Combien de temps tient la couleur ?', 'Deux à trois semaines en général pour un semi-permanent, trois à quatre avant le remplissage pour un gel. Cela dépend aussi de vos mains et de votre quotidien.'],
@@ -251,7 +251,7 @@
   var html =
     '<div id="scene" class="scene"><figure class="repli-scene"><img src="' + P + 'flacons-01.webp" alt=""></figure></div>' +
     '<p class="apercu">' + SCEAU + '<span>Aperçu préparé pour <b>' + e(nom) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</span></p>' +
-    '<header class="tete"><a class="marque" href="#accueil"><span class="m-nom">' + e(nom) + '</span><span class="m-met">' + e(metier) + '</span></a>' +
+    '<header class="tete"><a class="marque" href="#accueil"><span class="m-nom">' + e(nom) + '</span><span class="m-met">' + e(metier).replace(/ (à domicile)$/i, '<span class="m-dom"> $1</span>') + '</span></a>' +
     '<nav class="menu" id="menu" aria-label="Pages">' + menuHtml + '</nav>' +
     '<a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a>' +
     '<a class="bt plein tete-rdv" href="#rdv">Rendez-vous</a>' +
@@ -639,4 +639,48 @@
       requestAnimationFrame(pas);
     });
   }
+})();
+
+/* 10/12, passe qualité : FAQ qui s'ouvrent et se ferment en glissant (plus d'ouverture brutale),
+   et espaces insécables devant : ; ? ! » (plus de ponctuation seule en début de ligne au téléphone). */
+(function () {
+  var SEL = '.faq summary';
+  function insecables() {
+    if (!document.body) return;
+    var tw = document.createTreeWalker(document.body, 4), n, l = [];
+    while ((n = tw.nextNode())) l.push(n);
+    l.forEach(function (t) {
+      if (!t.parentNode || /SCRIPT|STYLE|TEXTAREA/.test(t.parentNode.nodeName)) return;
+      var v = t.nodeValue, w = v.replace(/ ([:;?!»])/g, ' $1').replace(/« /g, '« ');
+      if (w !== v) t.nodeValue = w;
+    });
+  }
+  if (document.readyState === 'complete') insecables(); else window.addEventListener('load', insecables);
+  setTimeout(insecables, 1600);
+  document.addEventListener('click', function (ev) {
+    var s = ev.target.closest && ev.target.closest(SEL);
+    if (!s || !s.parentNode || s.parentNode.tagName !== 'DETAILS') return;
+    ev.preventDefault();
+    var d = s.parentNode;
+    if (d._glisse) return;
+    var r = d.querySelector(':scope > .acc-r');
+    if (!r) { r = document.createElement('div'); r.className = 'acc-r'; r.style.display = 'flow-root'; while (s.nextSibling) r.appendChild(s.nextSibling); d.appendChild(r); }
+    d._glisse = true;
+    r.style.overflow = 'hidden';
+    var fin = function () { r.style.height = ''; r.style.overflow = ''; r.style.transition = ''; r.style.opacity = ''; d.classList.remove('acc-ferme'); d._glisse = false; };
+    if (!d.open) {
+      d.open = true;
+      var h = r.scrollHeight;
+      r.style.height = '0px'; r.style.opacity = '0'; r.offsetHeight;
+      r.style.transition = 'height .55s cubic-bezier(.25,.8,.25,1), opacity .5s ease .08s';
+      r.style.height = h + 'px'; r.style.opacity = '1';
+      setTimeout(fin, 580);
+    } else {
+      d.classList.add('acc-ferme');
+      r.style.height = r.scrollHeight + 'px'; r.offsetHeight;
+      r.style.transition = 'height .45s cubic-bezier(.4,0,.2,1), opacity .3s ease';
+      r.style.height = '0px'; r.style.opacity = '0';
+      setTimeout(function () { d.open = false; fin(); }, 470);
+    }
+  });
 })();

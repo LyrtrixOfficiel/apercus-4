@@ -247,7 +247,7 @@
   }
 
   function pageOccasions() {
-    var h = '<section class="page" data-page="occasions" hidden><header class="occ-titre" data-fond="papier"><h1 class="mots">' + mots('Les') + ' <span class="it">' + mots('occasions.') + '</span></h1>' +
+    var h = '<section class="page" data-page="occasions" hidden><header class="occ-titre" data-fond="papier"><h1 class="mots">' + mots('À chaque fête,') + ' <span class="it">' + mots('sa' + NBSP + 'table.') + '</span></h1>' +
       '<nav class="ap" aria-label="Les occasions">' + OCCL.map(function (o) { return '<a href="#o-' + o + '">' + OCC[o].nom + '</a>'; }).join('') + '</nav></header>';
     OCCL.forEach(function (o) {
       var x = OCC[o];
@@ -301,7 +301,7 @@
       }).join('') + '</div><div style="padding:14px var(--marge) 0">' + mention(['m-1', 'm-2', 'm-3']) + '</div></section>';
     var com = (F.communes || []);
     h += '<section class="secteur" data-fond="sombre"><div class="photo cadre-ap">' + img('m-secteur') + '</div><div class="voile-bas"></div><div class="contenu"><div><span class="etiq ap">Où nous cuisinons</span>' +
-      '<h2 class="mots">' + mots(e(VILLE)) + '<span class="it">' + (F.dans ? 'et alentours, ' + e(F.dans) : 'et alentours') + '</span></h2></div>' +
+      '<h2 class="mots">' + mots(e(VILLE)) + ' <span class="it">' + (F.dans ? 'et alentours, ' + e(F.dans) : 'et alentours') + '</span></h2></div>' +
       '<ul class="ap">' + (com.length ? com.map(function (c) { return '<li>' + e(c) + '</li>'; }).join('') + '<li class="vide">et ailleurs, sur demande</li>' :
         '<li class="vide">ici, les communes où vous vous déplacez</li><li class="vide">ici, votre rayon d’intervention</li>') + '</ul></div></section>';
     h += '<section class="avis" data-fond="papier"><span class="etiq ap">Ils ont reçu</span><h2 class="mots">' + mots('Les mots') + ' <span class="it">' + mots('de vos clients.') + '</span></h2><div class="trio">' +
@@ -325,7 +325,7 @@
     var opts = [['service', 'Service en salle'], ['vaisselle', 'Vaisselle et verrerie'], ['nappage', 'Nappage'], ['boissons', 'Boissons'], ['gateau', 'Pièce montée ou gâteau'], ['brunch', 'Brunch du lendemain']];
     var regs = [['vegetarien', 'Végétarien'], ['sans-gluten', 'Sans gluten'], ['sans-porc', 'Sans porc'], ['enfants', 'Menus enfants'], ['allergies', 'Allergies à préciser']];
     var h = '<section class="page" data-page="devis" hidden><section class="devis"><div class="form" data-fond="papier"><span class="etiq">Votre demande</span><h1 class="mots">' + mots('Racontez-nous') + ' <span class="it">' + mots('votre grand jour.') + '</span></h1>' +
-      '<p class="intro">Quelques lignes suffisent. Le message s’écrit à droite à mesure, puis part depuis votre téléphone, par SMS ou par courriel. Le prix est établi par ' + e(NOM) + ' à la lecture de votre demande.</p>' +
+      '<p class="intro">Quelques lignes suffisent : l’occasion, la date, le lieu, le nombre d’invités. ' + e(NOM) + ' vous répond avec un devis.</p>' +
       '<div class="champ"><span class="lab">L’occasion</span>' + pills('occ', occItems) + '</div>' +
       '<div class="champ deux-champs"><div><label for="d-date">La date</label><input type="date" id="d-date"></div><div><label for="d-lieu">Le lieu</label><input type="text" id="d-lieu" placeholder="la commune ou la salle" autocomplete="off"></div></div>' +
       '<div class="champ"><label for="r-devis">Le nombre d’invités</label><div class="inv"><span class="chiffre" id="n-devis">80</span><span class="it">invités, environ</span></div><input type="range" id="r-devis" min="10" max="300" step="5" value="80"></div>' +
@@ -550,7 +550,7 @@
     var z = (1.34 - 0.34 * (n - 10) / 290).toFixed(3);
     qa('.simu .scene .photo img').forEach(function (im) { im.style.setProperty('--z', z); });
     q('.leg-t').textContent = FORM[f].nom + (f === 'cocktail' ? (S.sous === 'dinatoire' ? ' dînatoire' : ' en apéritif') : '') + ', ' + n + ' invités';
-    q('.leg-s').textContent = 'La photo recule à mesure que la salle se remplit. Les chiffres, eux, sont des repères.';
+    q('.leg-s').textContent = 'Des repères, ajustés ensuite sur devis.';
     q('#bt-simu').textContent = 'Demander un devis pour ' + n + ' invités';
   }
   rSimu.addEventListener('input', function () { S.n = +rSimu.value; majSimu(); majSyno(); });
@@ -667,7 +667,7 @@
     if (CALME || !rid.animate) { montrer(nom, cible); return; }
     enCours = true;
     var bars = qa('i', rid), titre = q('b', rid), pet = q('small', rid);
-    titre.textContent = TITRES[nom]; pet.textContent = nom === 'accueil' ? met + ' à ' + VILLE : NOM;
+    titre.textContent = NOM; pet.textContent = met + ' à ' + VILLE; // 10/12 : le rideau ne répète plus le mot de l'onglet
     rid.classList.add('actif');
     var ease = 'cubic-bezier(.7,0,.25,1)';
     bars.forEach(function (b) { b.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 620, easing: ease, fill: 'forwards' }); });
@@ -785,4 +785,42 @@
     return { fige: figer, TL: TL, TT: TT };
   })();
   if (!W.OUVERTURE) setTimeout(pret, 60);
+})();
+
+/* 10/12 : les questions (details) s'ouvrent et se ferment en glissant, jamais d'un coup ; et les « ? : ! ; » ne partent
+   jamais seuls à la ligne (espace insécable fine avant, comme dans un livre). */
+(function () {
+  var calme = /[?&]calme=1/.test(location.search);
+  document.addEventListener('click', function (ev) {
+    var s = ev.target.closest && ev.target.closest('details > summary');
+    if (!s || calme || !s.parentElement.animate) return;
+    var d = s.parentElement;
+    ev.preventDefault();
+    var ouvrir = !(d.open && !d._ferme);
+    if (d._anim) d._anim.cancel();
+    var h0 = d.getBoundingClientRect().height;
+    d.open = true; d._ferme = !ouvrir;
+    var hPlein = d.scrollHeight + (d.offsetHeight - d.clientHeight);
+    var hFerme = s.getBoundingClientRect().height + (d.offsetHeight - d.clientHeight);
+    var h1 = ouvrir ? hPlein : hFerme;
+    d.style.overflow = 'hidden';
+    var a = d._anim = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: Math.min(820, 380 + Math.abs(h1 - h0) * 1.4), easing: 'cubic-bezier(.22,1,.36,1)' });
+    a.onfinish = function () { d._anim = null; d.style.overflow = ''; if (!ouvrir) d.open = false; d._ferme = false; };
+    a.oncancel = function () { d.style.overflow = ''; };
+  }, true);
+  var RE = /([^\s\u00a0\u202f]) ([?!:;\u00bb])|(\u00ab) |^ ([?!:;\u00bb])/g;
+  function fixer(n) {
+    var tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), t;
+    while ((t = tw.nextNode())) {
+      var p = t.parentElement; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)) continue;
+      var v = t.nodeValue; if (v.indexOf(' ') < 0) continue;
+      var w = v.replace(RE, function (m, a, b, c, d) { return d ? '\u202f' + d : c ? c + '\u202f' : a + '\u202f' + b; });
+      if (w !== v) t.nodeValue = w;
+    }
+  }
+  function lancer() {
+    fixer(document.body);
+    new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') { if (m.target.parentNode) fixer(m.target.parentNode); } else m.addedNodes.forEach(function (x) { if (x.nodeType === 1 || x.nodeType === 3) fixer(x.nodeType === 3 ? x.parentNode || document.body : x); }); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lancer); else lancer();
 })();

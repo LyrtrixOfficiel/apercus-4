@@ -320,6 +320,12 @@
 
   /* ================= tête de page (pages 2 à 5) ================= */
   function tetePage(id, titre, sous, ph, variante) {
+    /* 10/12 : la coupe affiche déjà le nom de l'onglet en grand ; le titre de la page dit autre chose */
+    titre = ({
+      club: { dates: 'Prochains sets', musique: 'Ma couleur', lumiere: 'Le setup', reserver: 'Votre date' },
+      mariage: { soiree: 'Toute la nuit', musique: 'Votre playlist', lumiere: 'Plein feux', reserver: 'Votre date' },
+      evenement: { fetes: 'Chaque fête', musique: 'Le micro', lumiere: 'Plein feux', reserver: 'Votre date' }
+    }[GENRE] || {})[id] || titre;
     return '<section class="bloc tp tp-' + variante + '"><figure class="tp-ph">' + img(ph, '', '', '100vw') + '</figure><i class="tp-voile"></i>' + lasers(5, 'l-tp', GRAINE + id.length) +
       '<div class="large"><p class="kicker">' + e(NOM) + (VILLE ? ', ' + e(VILLE) : '') + '</p><h1 class="tp-t ajuste"><span class="neon-t bat" data-t="' + e(titre) + '">' + e(titre) + '</span></h1>' +
       '<p class="tp-p">' + e(sous) + '</p></div><div class="tp-onde">' + onde(180, GRAINE + id.length * 7, null, 'o-tp') + '<i class="tp-tete"></i></div>' + illus(ph) + '</section>';
@@ -516,7 +522,7 @@
   // apparitions au défilement, et pause des animations sans fin hors écran
   var vigie = new IntersectionObserver(function (es) {
     es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); vigie.unobserve(x.target); } });
-  }, { rootMargin: '0px 0px -8% 0px' });
+  }, { rootMargin: '0px 0px -12% 0px' }); /* 10/12 : un peu plus haut dans l'écran */
   var veille = new IntersectionObserver(function (es) {
     es.forEach(function (x) { x.target.classList.toggle('hors', !x.isIntersecting); });
   }, { rootMargin: '120px 0px' });
@@ -945,4 +951,38 @@
     if (depart === 'accueil' && !CALME) ouvrir(); else H.classList.remove('ouverture');
   }
   H.classList.add('pret');
+})();
+
+/* ===== Passe qualité du 10/12 =====
+   1. Espaces insécables avant ? ! : ; » et après « : plus de ponctuation seule en début de ligne au téléphone.
+   2. Questions (details / summary) : la hauteur glisse à l'ouverture comme à la fermeture, jamais d'à-coup. */
+(function () {
+  var D = document, R = / ([?!:;»])/g;
+  function passe() {
+    if (!D.body) return;
+    var w = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT), n, l = [];
+    while ((n = w.nextNode())) { if ((/ [?!:;»]|« /).test(n.nodeValue) && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) l.push(n); }
+    l.forEach(function (x) { x.nodeValue = x.nodeValue.replace(R, '\u00a0$1').replace(/« /g, '«\u00a0'); });
+  }
+  var prevu = 0;
+  function plus() { if (!prevu) prevu = setTimeout(function () { prevu = 0; passe(); }, 250); }
+  function go() { passe(); new MutationObserver(plus).observe(D.body, { childList: true, subtree: true, characterData: true }); }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', go); else go();
+
+  D.addEventListener('click', function (ev) {
+    var s = ev.target.closest && ev.target.closest('details > summary');
+    if (!s || ev.defaultPrevented) return;
+    var d = s.parentNode;
+    if (!d.animate || D.documentElement.classList.contains('calme')) return;
+    ev.preventDefault();
+    if (d._anim) { d._anim.cancel(); d._anim = null; }
+    var ouvre = !d.open, h0 = d.getBoundingClientRect().height, h1;
+    d.style.overflow = 'hidden';
+    if (ouvre) { d.open = true; h1 = d.getBoundingClientRect().height; }
+    else { d.open = false; h1 = d.getBoundingClientRect().height; d.open = true; }
+    var a = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: ouvre ? 520 : 420, easing: 'cubic-bezier(.3,.7,.2,1)' });
+    d._anim = a;
+    a.onfinish = function () { if (!ouvre) d.open = false; d.style.overflow = ''; d._anim = null; };
+    a.oncancel = function () { d.style.overflow = ''; };
+  });
 })();

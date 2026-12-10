@@ -1080,7 +1080,14 @@ function demarrer() {
 
     // la caméra en orbite autour de la cible ; le cadrage décale le fauteuil (dx, dy en fraction de l'écran)
     const a = cam.az * Math.PI / 180, e = cam.el * Math.PI / 180;
-    camera.position.set(cam.x + Math.sin(a) * Math.cos(e) * cam.dist, cam.y + Math.sin(e) * cam.dist, cam.z + Math.cos(a) * Math.cos(e) * cam.dist);
+    // 10/12 : la caméra ne passe jamais derrière le mur du fond (z -2,3) ni celui de la verrière (x -2,6) ; au téléphone, où
+    // elle recule davantage, elle se retrouvait derrière le rideau et la tête de lit (écran bordeaux) ou dehors (savoir-faire)
+    const ox = Math.sin(a) * Math.cos(e), oy = Math.sin(e), oz = Math.cos(a) * Math.cos(e);
+    let dCam = cam.dist;
+    if (oz < -0.01) dCam = Math.min(dCam, (cam.z - (-2.3 + 0.4)) / -oz);
+    if (ox < -0.01) dCam = Math.min(dCam, (cam.x - (-2.6 + 0.15)) / -ox);
+    dCam = Math.max(dCam, 0.6);
+    camera.position.set(cam.x + ox * dCam, cam.y + oy * dCam, cam.z + oz * dCam);
     camera.position.y = Math.max(camera.position.y, 0.08);
     camera.lookAt(cam.x, cam.y, cam.z);
     const portrait = camera.aspect < 1;

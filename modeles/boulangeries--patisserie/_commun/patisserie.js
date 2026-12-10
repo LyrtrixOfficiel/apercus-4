@@ -312,15 +312,16 @@
       ['macro-creme', 'La crème pochée', 'À la douille, d’un seul geste, chaque pointe à sa place.'],
       ['macro-chocolat', 'Le chocolat', 'Tempéré pour briller et casser net.'],
       ['macro-sucre', 'Le sucre glace', 'La dernière touche, juste avant la vitrine.']].filter(function (m) { return P[m[0]]; });
-    var matiere = '<section class="matiere" style="--n:' + MAT.length + '"><div class="mat-colle">' +
-      MAT.map(function (m, i) { return '<div class="mat-img" data-i="' + i + '">' + img(m[0], '', m[1], true) + '</div>'; }).join('') +
+    var MATV = innerWidth < 761 ? MAT.slice(0, 3) : MAT; /* 10/12 : trois matières au téléphone */
+    var matiere = '<section class="matiere" style="--n:' + MATV.length + '"><div class="mat-colle">' +
+      MATV.map(function (m, i) { return '<div class="mat-img" data-i="' + i + '">' + img(m[0], '', m[1], true) + '</div>'; }).join('') +
       '<div class="mat-voile"></div><div class="mat-texte">' + petit('La matière') +
-      '<div class="mat-mots">' + MAT.map(function (m, i) { return '<div class="mat-mot" data-i="' + i + '"><p class="mat-titre">' + e(m[1]) + '</p><p class="mat-corps">' + e(m[2]) + '</p></div>'; }).join('') + '</div>' +
-      '<div class="mat-jauge">' + MAT.map(function (m, i) { return '<i data-i="' + i + '"></i>'; }).join('') + '</div></div></div></section>';
+      '<div class="mat-mots">' + MATV.map(function (m, i) { return '<div class="mat-mot" data-i="' + i + '"><p class="mat-titre">' + e(m[1]) + '</p><p class="mat-corps">' + e(m[2]) + '</p></div>'; }).join('') + '</div>' +
+      '<div class="mat-jauge">' + MATV.map(function (m, i) { return '<i data-i="' + i + '"></i>'; }).join('') + '</div></div></div></section>';
 
     var appel = '<section class="appel" data-sav="framboise"><div class="appel-in">' + petit('Sur commande') +
       titre('Un gâteau pour <em>un jour précis</em> ?', 'h2', 'grand') +
-      '<p class="corps">Anniversaire, baptême, mariage, pièce montée : composez-le ici, la demande part de votre téléphone. Comptez 48 heures.</p>' +
+      '<p class="corps">Anniversaire, baptême, mariage, pièce montée : composez-le ici, au moins 48 heures avant.</p>' +
       '<a class="bt plein" href="#commande" data-page="commande">Composer mon gâteau</a></div>' +
       '<div class="appel-rond">' + rond(COLL.length > 1 && CAD[P[(RONDS[(empreinte + 1) % RONDS.length] || VED).ph]] ? (RONDS[(empreinte + 1) % RONDS.length] || VED).ph : 'rond-framboise', '', '', true) + '</div></section>';
 
@@ -330,7 +331,7 @@
     var s = statut(), n = auj();
     if (!HOR) return 'Ici, vos horaires du jour. <em>Ouvert ou fermé</em>, le site le dira tout seul.';
     var j = n.getDay();
-    if (s && s.ouvert) return 'Ouvert ' + (HOR[j].length ? 'de ' + e(plages(j)) : '') + '. <em>Ferme dans ' + duree(s.reste) + '.</em>';
+    if (s && s.ouvert) return (HOR[j].length ? 'De ' + e(plages(j)) + '. ' : '') + '<em>Ferme dans ' + duree(s.reste) + '.</em>';
     if (s && s.dans != null) return 'Fermé pour l’instant. <em>Rouvre ' + e(s.quand) + '.</em>';
     if (s) return 'Fermé aujourd’hui. <em>On rouvre ' + e(s.quand) + '.</em>';
     return 'Fermé.';
@@ -346,8 +347,8 @@
       '<div class="vitrine-rond">' + rond(photoDe(premier), '', premier) + '</div>' +
       '<p class="vitrine-nom js-vnom">' + e(premier) + '</p><p class="vitrine-sav js-vsav">' + e(SAV[saveurDe(premier)]) + '</p>' +
       '<p class="illus">photo d’illustration</p></div></div>' +
-      '<div class="carte-liste">' + petit(CHOCO ? 'La carte de l’atelier' : 'La carte') +
-      titre(CHOCO ? 'Les <em>chocolats</em>' : 'Les <em>créations</em>', 'h1', 'grand') +
+      '<div class="carte-liste">' + petit(CHOCO ? 'La carte de l’atelier' : 'La carte de la maison') +
+      titre('Pièce <em>par pièce</em>', 'h1', 'grand') +
       '<p class="corps">' + (CARTE_FICHE ? 'Touchez une pièce : elle prend la vitrine.' : 'Touchez une pièce : elle prend la vitrine. La carte et les prix seront les vôtres.') + '</p>' +
       '<div class="rayons" role="tablist">' + RAYONS.map(function (r, i) { return '<button type="button" role="tab" aria-selected="' + (i ? 'false' : 'true') + '" data-r="' + i + '">' + e(r.titre) + '</button>'; }).join('') + '</div>' +
       RAYONS.map(function (r, i) {
@@ -380,7 +381,7 @@
       '<p class="compo-legende"><span class="js-diam">20 cm de diamètre</span><span class="js-parts">8 parts</span><span class="js-savs">Framboise</span></p>' +
       '</div></div>' +
       '<form class="compo-form" novalidate>' + petit('Sur commande') + titre('Composer <em>votre gâteau</em>', 'h1', 'grand') +
-      '<p class="corps">Choisissez, le gâteau se compose à côté. La demande part ensuite de votre téléphone, par SMS ou par mail : rien n’est payé ici.</p>' +
+      '<p class="corps">Choisissez, le gâteau se compose à côté, puis envoyez la commande par SMS ou par mail.</p>' +
       '<fieldset><legend>L’occasion</legend><div class="choix" data-champ="occ">' + OCC.map(function (o, i) { return '<button type="button" aria-pressed="' + (i ? 'false' : 'true') + '" data-v="' + o[0] + '">' + e(o[1]) + '</button>'; }).join('') + '</div>' +
       '<p class="aide js-occ-aide"></p></fieldset>' +
       '<fieldset><legend>Combien de parts ?</legend><div class="parts"><output class="parts-n">8</output><input type="range" min="4" max="40" step="2" value="8" aria-label="Nombre de parts"></div></fieldset>' +
@@ -451,6 +452,15 @@
   racine.innerHTML = entete() + '<main>' + pageCollection() + pageCreations() + pageCommande() + pageMaison() + '</main>' + pied() +
     '<div class="voile" aria-hidden="true"><div class="voile-in"><p class="voile-nom"></p></div></div>';
   B.appendChild(racine);
+  /* 10/12 : espaces insécables avant ? ! : ; et après « (aucun signe orphelin en début de ligne), y compris dans les textes qui changent */
+  (function () {
+    function fx(n) {
+      if (n.nodeType === 3) { var v = n.nodeValue, w = v.replace(/[ \u00a0]([?!;])/g, '\u202f$1').replace(/ ([:»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); if (w !== v) n.nodeValue = w; }
+      else if (n.nodeType === 1 && !/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(n.tagName)) for (var c = n.firstChild; c; c = c.nextSibling) fx(c);
+    }
+    fx(document.body);
+    if ('MutationObserver' in window) new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') fx(m.target); else m.addedNodes.forEach(fx); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  })();
   var tete = $('.tete');
 
   /* ---------------- défilement doux ---------------- */
@@ -515,7 +525,7 @@
   /* ---------------- arrivées, présentoirs en pause hors écran, fond de la collection ---------------- */
   var vus = new IntersectionObserver(function (es) {
     es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('vu'); vus.unobserve(en.target); } });
-  }, { rootMargin: '0px 0px -8% 0px' });
+  }, { rootMargin: '0px 0px -12% 0px' }); /* 10/12 : un peu plus haut dans l'écran */
   var tourne = new IntersectionObserver(function (es) {
     es.forEach(function (en) { en.target.classList.toggle('arret', !en.isIntersecting); });
   });

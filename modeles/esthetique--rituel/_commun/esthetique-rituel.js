@@ -22,7 +22,7 @@
   /* Un titre découpé en mots (chaque mot insécable, il ne se coupe jamais en deux), qui se dévoile mot à mot. */
   function mots(html) {
     var out = [], dans = false, i = 0;
-    String(html).split(/\s+/).forEach(function (w) {
+    String(html).replace(/ ([?!:;»])/g, "\u202f$1").split(/[ \t\n\r]+/).forEach(function (w) {
       if (!w) return;
       if (w.indexOf('<em>') === 0) { dans = true; w = w.slice(4); }
       var fin = w.match(/<\/em>([,.;:!?]*)$/), apres = '';
@@ -226,7 +226,7 @@
   var slotType = function (t) { return (regard ? 'r-' : 'diag-') + t; };
   var dteaser = '<section class="large sec"><div class="dteaser plaque"><div><p class="lab rv">' + (regard ? 'Votre regard' : 'Votre peau') + '</p>' +
     titre('h2', regard ? 'Cils droits, clairs <em>ou courts ?</em>' : 'Sèche, mixte, grasse <em>ou sensible ?</em>', '', 0.1) +
-    '<p class="sous rv" style="--d:.2s">Deux questions, et le soin de la carte qui vous irait. La demande de rendez-vous s’écrit toute seule.</p></div>' +
+    '<p class="sous rv" style="--d:.2s">Deux questions, et le soin de la carte qui vous irait.</p></div>' +
     '<ul class="dt-l">' + TYPES.map(function (t, i) { return '<li class="rv" style="--d:' + (0.1 + i * 0.1) + 's"><a href="#diagnostic" data-page-lien="diagnostic" data-type="' + t[0] + '">' + cadre(slotType(t[0]), 'rond', '', { petit: true }) + '<b>' + t[1] + '</b><small>' + t[2] + '</small></a></li>'; }).join('') + '</ul></div></section>';
   var infos = domicile
     ? '<dl><dt>Où</dt><dd>' + e(ville) + (communes.length ? ' et ' + e(liste(communes.slice(0, 4))) + (communes.length > 4 ? ', entre autres' : '') : ' et alentour') + '</dd>' +
@@ -239,12 +239,12 @@
     '</section>' +
     (instaUrl ? '<section class="large"><a class="insta-l rv" href="' + instaUrl + '" target="_blank" rel="noopener">' + cadre('insta', 'rond', '', { petit: true }) + '<span>Suivre ' + (domicile ? 'mon travail' : leLieu) + ' sur Instagram<small>@' + e(insta) + '</small></span></a></section>' : '');
   var galerie = VOS.length >= 4 ? '<section class="large sec"><div class="gal-tete"><div><p class="lab rv">En images</p>' + titre('h2', domicile ? 'Mes soins, <em>en photos</em>' : (estInstitut ? 'L’institut' : 'Le salon') + ' <em>en photos</em>', '', 0.1) + '</div></div>' +
-    '<div class="galerie" style="--col:' + Math.min(4, Math.ceil(VOS.length / 2)) + '">' + VOS.map(function (v, i) { return '<figure class="ph vos" style="aspect-ratio:' + v.l + ' / ' + v.h + '"><img src="' + v.f + '" alt="" loading="lazy" decoding="async"><span class="lum" aria-hidden="true"></span></figure>'; }).join('') + '</div></section>' : '';
+    '<div class="galerie" style="--col:' + Math.min(4, Math.ceil(VOS.length / 2)) + '">' + VOS.map(function (v, i) { return '<figure class="ph vos" style="flex-grow:' + Math.round(v.l / v.h * 100) + ';--fb:' + Math.round(v.l / v.h * 240) + 'px;--d:' + (i % 4 * 0.12).toFixed(2) + 's;aspect-ratio:' + v.l + ' / ' + v.h + '"><img src="' + v.f + '" alt="" loading="lazy" decoding="async"><span class="lum" aria-hidden="true"></span></figure>'; }).join('') + '</div></section>' : '';
   CONTENUS.accueil = heros + esprit + index + dteaser + galerie + duo;
 
   /* ---------- la carte ---------- */
   var TIT_CARTE = specCils ? 'Le regard, <em>au millimètre</em>' : fams.indexOf('visage') >= 0 && (fams.indexOf('mains') >= 0 || fams.indexOf('corps') >= 0) ? 'Du visage <em>au bout des doigts</em>' : 'Tous les soins, <em>un par un</em>';
-  CONTENUS.carte = '<section class="tete-p large"><p class="lab rv">La carte des soins</p>' + titre('h1', TIT_CARTE) + '<p class="chapo rv" style="--d:.2s">Choisissez une famille de soins. Les durées sont indicatives : chaque soin s’ajuste à votre peau le jour même.</p></section>' +
+  CONTENUS.carte = '<section class="tete-p large"><p class="lab rv">' + e(metierLigne) + ' ' + e(ouLigne) + '</p>' + titre('h1', TIT_CARTE) + '<p class="chapo rv" style="--d:.2s">Choisissez une famille de soins. Les durées sont indicatives : chaque soin s’ajuste à votre peau le jour même.</p></section>' +
     '<section class="carte large"><div class="ct-g"><div class="ct-tabs" role="tablist" aria-label="Familles de soins">' + fams.map(function (f, i) {
       return '<button class="ct-tab" type="button" role="tab" id="t-' + f + '" aria-controls="p-' + f + '" aria-selected="' + (i === 0) + '" data-fam="' + f + '">' + FAM[f].t + '<small>' + FAM[f].l.length + '</small></button>';
     }).join('') + '</div><div class="ct-ph" aria-hidden="true">' + fams.map(function (f, i) { return cadre('f-' + f, 'ct-f' + (i === 0 ? ' on' : ''), FAM[f].long, { sizes: '(max-width: 980px) 92vw, 36vw' }).replace('class="ph ', 'data-fam="' + f + '" class="ph '); }).join('') + '</div></div>' +
@@ -277,8 +277,8 @@
     for (var i = 0; i < c.length; i++) if (SOIN[c[i]]) return SOIN[c[i]];
     return null;
   }
-  CONTENUS.diagnostic = '<section class="tete-p large"><p class="lab rv">' + PAGES[2][1] + '</p>' + titre('h1', 'Deux questions, <em>un soin</em>') +
-    '<p class="chapo rv" style="--d:.2s">' + (regard ? 'Dites ce qui vous gêne, puis l’effet que vous aimeriez.' : 'Choisissez ce qui ressemble à votre peau, puis ce dont vous avez envie.') + ' Le soin de la carte qui vous irait s’affiche, et devient votre demande de rendez-vous.</p></section>' +
+  CONTENUS.diagnostic = '<section class="tete-p large"><p class="lab rv">' + 'Le soin qui vous va' + '</p>' + titre('h1', 'Deux questions, <em>un soin</em>') +
+    '<p class="chapo rv" style="--d:.2s">' + (regard ? 'Dites ce qui vous gêne, puis l’effet que vous aimeriez.' : 'Choisissez ce qui ressemble à votre peau, puis ce dont vous avez envie.') + ' Le soin de la carte qui vous irait s’affiche.</p></section>' +
     '<section class="diag large"><div class="dg-vis rv"><div class="dg-rond">' + cadre('h2', 'dg-f on', 'Texture de soin', { petit: true }).replace('class="ph ', 'data-type="" class="ph ') +
     TYPES.map(function (t) { return cadre(slotType(t[0]), 'dg-f', LEG[t[0]], { sizes: '(max-width: 980px) 78vw, 36vw' }).replace('class="ph ', 'data-type="' + t[0] + '" class="ph '); }).join('') + '</div><p class="dg-leg" id="dg-leg">' + (regard ? 'Votre regard, aujourd’hui' : 'Votre peau, aujourd’hui') + '</p></div>' +
     '<div class="dg-q"><fieldset class="q rv"><legend>' + (regard ? 'Ce qui vous gêne' : 'Votre peau, le plus souvent') + '</legend><div class="dg-ty">' + TYPES.map(function (t) {
@@ -306,7 +306,7 @@
   var cartes = adresse ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(adresse + ', ' + (F.cp || '') + ' ' + ville) : '';
   if (domicile) {
     var cm = communes.length ? [ville].concat(communes.filter(function (c) { return c !== ville; })) : [];
-    CONTENUS.lieu = '<section class="tete-p large"><p class="lab rv">À domicile</p>' + titre('h1', 'Je viens <em>chez vous</em>') +
+    CONTENUS.lieu = '<section class="tete-p large"><p class="lab rv">' + e(metierLigne) + ' ' + e(ouLigne) + '</p>' + titre('h1', 'Je viens <em>chez vous</em>') +
       '<p class="chapo rv" style="--d:.2s">Autour de ' + e(ville) + ', avec la table de soin, le linge et les produits. Vous n’avez qu’à ouvrir la porte.</p></section>' +
       '<section class="communes large"><p class="lab rv">Les communes</p>' + (cm.length ? '<p class="cm-l rv">' + cm.map(function (c, i) { return '<span class="' + (i === 0 ? 'c1' : '') + '">' + e(c) + '</span>'; }).join(', ') + '.</p>'
         : '<p class="cm-l rv"><span class="c1">' + e(ville) + '</span> <span>et ses environs.</span></p><p class="rv" style="margin-top:18px">' + ici('Ici, la liste des communes où vous vous déplacez') + '</p>') +
@@ -316,7 +316,7 @@
       '<div class="va-b plaque rv" style="--d:.15s">' + cadre('dom2', '', 'Crème et flacon de soin') + '<h2 class="t">Ce que <em>vous préparez</em></h2><ul>' +
       '<li><b>Un coin calme</b>un salon, une chambre : deux mètres autour de la table suffisent</li><li><b>Une prise électrique</b>pour chauffer la cire</li><li><b>C’est tout</b>le reste, je m’en occupe, et je repars en laissant tout propre</li></ul></div></section>' + temps;
   } else {
-    CONTENUS.lieu = '<section class="tete-p large"><p class="lab rv">' + PAGES[3][1] + '</p>' + titre('h1', adresse ? e(adresse) + ', <em>' + e(ville) + '</em>' : 'Au calme, <em>à ' + e(ville) + '</em>') +
+    CONTENUS.lieu = '<section class="tete-p large"><p class="lab rv">Nous trouver</p>' + titre('h1', adresse ? e(adresse) + ', <em>' + e(ville) + '</em>' : 'Au calme, <em>à ' + e(ville) + '</em>') +
       '<p class="chapo rv" style="--d:.2s">Une cabine au calme, des serviettes chaudes, une lumière douce : le soin commence dès la porte passée.</p></section>' +
       '<section class="lieu large"><div class="li-ph">' + cadre('lieu1', '', 'Cabine de soin à la lumière du jour') + cadre('lieu2', '', 'Table de soin et linge plié', { petit: true }) + cadre('lieu3', '', 'Flacons et pierres', { petit: true }) + '</div>' +
       '<div class="li-info plaque rv">' + (etatHtml('') || '') + '<h2 class="t">Les horaires</h2>' + horHtml +
@@ -327,8 +327,8 @@
   /* ---------- bons cadeaux ---------- */
   var optSoins = '<option value="">Le soin de son choix</option>' + fams.map(function (f) { return '<optgroup label="' + FAM[f].long + '">' + FAM[f].l.map(function (s) { return '<option value="' + s.k + '">' + s.t + '</option>'; }).join('') + '</optgroup>'; }).join('');
   var REMISE = domicile ? [['main', 'Remis en main propre'], ['mail', 'Envoyé par e-mail']] : [['passe', 'Je passe le chercher'], ['mail', 'Envoyé par e-mail']];
-  CONTENUS.cadeau = '<section class="tete-p large"><p class="lab rv">Bons cadeaux</p>' + titre('h1', 'Offrir <em>un moment</em>') +
-    '<p class="chapo rv" style="--d:.2s">Composez le bon : la carte se met à jour sous vos yeux, puis la demande part par SMS ou par e-mail. Rien ne part tout seul.</p></section>' +
+  CONTENUS.cadeau = '<section class="tete-p large"><p class="lab rv">' + e(nom) + '</p>' + titre('h1', 'Offrir <em>un moment</em>') +
+    '<p class="chapo rv" style="--d:.2s">Un soin ou un montant, un mot de votre main : ' + (domicile ? 'je prépare' : 'on prépare') + ' le bon pour vous.</p></section>' +
     '<section class="bc large"><div class="bc-vis rv"><div class="bc-carte" id="bc-carte"><span class="lum" aria-hidden="true"></span><span class="bc-pied" aria-hidden="true"></span>' +
     '<p class="bc-lab">Bon cadeau</p><p class="bc-nom t">' + e(nom) + '</p><p class="bc-pour">Pour <b id="bc-pour">la personne de votre choix</b></p><p class="bc-quoi t" id="bc-quoi">Le soin de son choix</p>' +
     '<p class="bc-mot" id="bc-mot"></p><p class="bc-de">De la part de <b id="bc-de">vous</b></p>' + cadre('pied', 'bc-tex', '', { petit: true }) + '</div><p class="leg">Le bon est imprimé ou envoyé par e-mail, au nom de ' + e(nom) + '.</p></div>' +
@@ -338,7 +338,7 @@
     '<div class="q"><label for="bc-i-mt">Ou un montant <small>facultatif, à la place du soin</small></label><div class="montant"><input id="bc-i-mt" type="number" min="10" max="1000" step="5" inputmode="numeric" placeholder="50"><span>euros</span></div></div>' +
     '<div class="q"><label for="bc-i-mot">Un mot sur la carte <small>facultatif</small></label><textarea id="bc-i-mot" maxlength="140" rows="2" placeholder="Pour souffler un peu, avec toute mon affection"></textarea></div>' +
     '<fieldset class="q"><legend>Le bon</legend><div class="q-l">' + REMISE.map(function (r, i) { return '<button type="button" class="ch-b bc-r" data-r="' + r[0] + '" aria-pressed="' + (i === 0) + '">' + r[1] + '</button>'; }).join('') + '</div></fieldset>' +
-    '<div class="env plaque"><p class="lab">Votre demande</p><p class="env-msg" id="bc-msg"></p><div class="bts" id="bc-bts"></div><p class="env-pt">Le message s’ouvre sur votre téléphone ou votre messagerie : vous le relisez, et vous l’envoyez. Le règlement se voit ensuite directement avec ' + (domicile ? 'moi' : leLieu) + '.</p></div></form></section>';
+    '<div class="env plaque"><p class="lab">Votre demande</p><p class="env-msg" id="bc-msg"></p><div class="bts" id="bc-bts"></div><p class="env-pt">Le message s’ouvre sur votre téléphone, prêt à être envoyé. Le règlement se voit ensuite avec ' + (domicile ? 'moi' : leLieu) + '.</p></div></form></section>';
 
   /* ---------- rendez-vous ---------- */
   var MOMENTS = ['Le matin', 'Le midi', 'L’après-midi', 'En fin de journée'];
@@ -358,9 +358,9 @@
   FAQ.push(['Je suis enceinte, puis-je venir ?', 'Dites-le au moment de prendre rendez-vous : certains soins sont adaptés, d’autres attendront un peu.']);
   FAQ.push(['Et si je dois annuler ?', 'Prévenez dès que possible, par SMS ou par téléphone : la place pourra être proposée à quelqu’un d’autre.']);
   if (domicile) FAQ.push(['Jusqu’où vous déplacez-vous ?', 'À ' + e(ville) + (communes.length ? ', ' + e(liste(communes.slice(0, 6))) : ' et dans les communes voisines') + '. Pour une adresse plus loin, demandez simplement.']);
-  var envoi = '<div class="env plaque"><p class="lab">Votre demande</p><p class="env-msg" id="rv-msg"></p><div class="bts" id="rv-bts"></div><p class="env-pt">Rien ne part tout seul : le message s’ouvre sur votre téléphone, vous le relisez et vous l’envoyez.</p></div>';
-  CONTENUS.rdv = '<section class="tete-p large"><p class="lab rv">Rendez-vous</p>' + titre('h1', 'Votre demande, <em>en quelques gestes</em>') +
-    '<p class="chapo rv" style="--d:.2s">Choisissez le soin et le moment. Le message s’écrit tout seul, et part depuis votre téléphone.</p></section>' +
+  var envoi = '<div class="env plaque"><p class="lab">Votre demande</p><p class="env-msg" id="rv-msg"></p><div class="bts" id="rv-bts"></div><p class="env-pt">Le message s’ouvre sur votre téléphone, prêt à être envoyé.</p></div>';
+  CONTENUS.rdv = '<section class="tete-p large"><p class="lab rv">' + e(nom) + '</p>' + titre('h1', 'Un soin, <em>un jour</em>') +
+    '<p class="chapo rv" style="--d:.2s">Le soin, le jour, le moment de la journée : ' + (domicile ? 'je vous réponds' : 'on vous répond') + ' pour fixer l’heure.</p></section>' +
     '<section class="rdv large"><form class="rv-f" id="rv-f" novalidate><fieldset class="q rv"><legend>Le soin <small>un ou plusieurs</small></legend><div class="rv-so">' + fams.map(function (f) {
       return '<div class="grp"><span>' + FAM[f].long + '</span><div class="q-l">' + FAM[f].l.map(function (s) { return '<button type="button" class="ch-b rv-s" data-s="' + s.k + '" aria-pressed="false">' + s.t + '</button>'; }).join('') + '</div></div>';
     }).join('') + '</div></fieldset>' +
@@ -822,4 +822,43 @@
   activer(ids.indexOf(depart) >= 0 ? depart : 'accueil', null);
   if (H.classList.contains('ouverture') && !calme && actuelle === 'accueil' && $('.page.active .heros .nom')) ouvrir();
   else { H.classList.remove('ouverture'); lancerHeros(); }
+})();
+
+/* 10/12 (passe qualité) : espace fine insécable devant ? ! : ; » et après « (jamais de signe seul en début de ligne),
+   et questions (details) qui s'ouvrent et se ferment en glissant au lieu de sauter. */
+(function () {
+  var re = / ([?!:;»])|« |\d (h|min)\b/;
+  function insec() {
+    var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, l = [];
+    while ((n = tw.nextNode())) if (re.test(n.data) && !(n.parentElement && n.parentElement.closest('script,style,textarea,input'))) l.push(n);
+    l.forEach(function (t) { t.data = t.data.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ').replace(/(\d) (h|min)\b/g, '$1 $2'); });
+  }
+  function glisse() {
+    document.querySelectorAll('details:not([data-glisse])').forEach(function (d) {
+      var s = d.querySelector('summary'); if (!s) return;
+      d.setAttribute('data-glisse', '');
+      s.addEventListener('click', function (ev) {
+        if (!d.animate) return;
+        ev.preventDefault();
+        var ouvrir = d._anim ? !d._ouvre : !d.open;
+        var h0 = d.getBoundingClientRect().height;
+        if (d._anim) d._anim.cancel();
+        d.style.overflow = 'hidden';
+        d.open = true;
+        var hs = s.getBoundingClientRect().height, cs = getComputedStyle(d);
+        var ferme = hs + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+        var ouvert = d.getBoundingClientRect().height;
+        d._ouvre = ouvrir; d.classList.toggle('se-ferme', !ouvrir);
+        var a = d.animate({ height: [h0 + 'px', (ouvrir ? ouvert : ferme) + 'px'] }, { duration: ouvrir ? 560 : 420, easing: 'cubic-bezier(.25,.8,.25,1)' });
+        d._anim = a;
+        Array.prototype.forEach.call(d.children, function (c) { if (c !== s) c.animate({ opacity: ouvrir ? [0, 1] : [1, 0], transform: ouvrir ? ['translateY(-6px)', 'none'] : ['none', 'translateY(-4px)'] }, { duration: ouvrir ? 560 : 300, easing: 'ease', fill: 'none' }); });
+        a.onfinish = function () { d._anim = null; d.open = ouvrir; d.style.overflow = ''; d.classList.remove('se-ferme'); };
+      });
+    });
+  }
+  var attente = 0;
+  function tout() { attente = 0; insec(); glisse(); }
+  function bientot() { if (!attente) attente = requestAnimationFrame(tout); }
+  function go() { tout(); new MutationObserver(bientot).observe(document.body, { childList: true, subtree: true, characterData: true }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

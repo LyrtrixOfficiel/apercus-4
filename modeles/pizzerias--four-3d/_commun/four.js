@@ -43,7 +43,7 @@
   function photo(cle, petit) {
     var k = PH[cle];
     if (!k) return null;
-    return { src: '../_commun/photos/' + k + (petit ? '-800' : '') + '.webp', pro: false };
+    return { src: '../_commun/photos/' + k + (petit || innerWidth < 700 ? '-800' : '') + '.webp', pro: false };
   }
   function photoPro(cle, petit) {
     if (proI < PRO.length) { var p = PRO[proI++]; return { src: p.f, pro: true, l: p.l, h: p.h }; }
@@ -148,7 +148,7 @@
   /* ================= la page Le four (accueil) ================= */
   var metierAff = maj(METIER) + (VILLE ? ' à ' + VILLE : '');
   function pFour() {
-    var phrase = F.description || (TYPE === 'camion' ? 'Un camion, un four, une pâte qui a pris son temps : chaque soir sa place, et les pizzas sortent pendant que la file se forme.' :
+    var phrase = (TYPE === 'camion' ? 'Un camion, un four, et chaque soir sa place.' :
       TYPE === 'emporter' ? 'Vous choisissez, elle part au four, et vous la récupérez encore brûlante' + (a_('livraison') ? ', ou elle vient jusqu’à vous.' : '.') :
         'Une pâte qui a pris son temps, un four qui chauffe fort, et une table qui vous attend' + (a_('emporter') ? ', ou une boîte pour l’emporter.' : '.'));
     var h = '';
@@ -263,7 +263,7 @@
     h += temps('sortir-c', COTE, eti('Sur la planche') + titre('Elle est à vous.') + '<div class="bts"><button type="button" class="bt bt-p" data-ajout-compo>Ajouter à ma commande</button></div>', 'long fin');
     // la carte
     var rub = [['tomate', 'Base tomate', 'Les rouges'], ['creme', 'Base crème', 'Les blanches'], ['huile', 'Huile d’olive', 'Sans sauce']];
-    h += '<section class="bande carte-l" id="la-carte"><div class="b-in">' + eti(VRAIE ? 'La carte' : 'La carte, en exemple') + titre(VRAIE ? 'Ce qui sort du four.' : 'Votre carte ici.') +
+    h += '<section class="bande carte-l" id="la-carte"><div class="b-in">' + eti(VRAIE ? 'Au menu' : 'En exemple') + titre(VRAIE ? 'Ce qui sort du four.' : 'Votre carte ici.') +
       (VRAIE ? '' : '<p class="note">' + nb('Des classiques pour l’exemple : vos pizzas, vos noms et vos prix les remplacent.') + '</p>') +
       rub.map(function (r) {
         var lst = PIZZAS.filter(function (p) { return p.base === r[0]; });
@@ -311,7 +311,7 @@
 
   /* ================= La salle / À emporter / Le camion ================= */
   function pSalle() {
-    var h = temps('salle', COTE, eti('La salle') + titre('Asseyez-vous près du four.') +
+    var h = temps('salle', COTE, eti('Sur place') + titre('Asseyez-vous près du four.') +
       '<p>' + nb('D’ici, on voit le feu, la pelle qui entre et sort, et les pizzas qui passent du four aux tables.') + '</p>' +
       (a_('terrasse') ? '<p class="mono">Une terrasse aux beaux jours</p>' : '') +
       '<div class="bts"><a class="bt bt-p" href="#resa" data-ancre="resa">Réserver une table</a></div>', 'long fin');
@@ -336,7 +336,7 @@
     return h;
   }
   function pEmporter() {
-    var h = temps('chaude', COTE, eti(a_('livraison') ? 'À emporter, en livraison' : 'À emporter') + titre('Encore chaude.') +
+    var h = temps('chaude', COTE, eti(a_('livraison') ? 'Au comptoir, ou chez vous' : 'Au comptoir') + titre('Encore chaude.') +
       '<p>' + nb('Vous composez votre commande sur le site, elle part en message depuis votre téléphone, et on vous dit quand passer.') + '</p>' +
       '<div class="bts">' + lienP('carte', 'Commander', 'bt bt-p') + appeler() + '</div>', 'long fin');
     var ph = [photoPro('emporter-1'), photoPro('emporter-2', true), photoPro('emporter-3', true)];
@@ -354,7 +354,7 @@
     return h;
   }
   function pCamion() {
-    var h = temps('nuit', COTE, eti('Le camion') + titre('Un four sur roues.') +
+    var h = temps('nuit', COTE, eti('Sur la route') + titre('Un four sur roues.') +
       '<p>' + nb('Le four voyage avec le camion. Chaque soir il s’allume sur une place, et les pizzas sortent pendant que la file se forme.') + '</p>' + pastille(), 'long fin');
     h += '<section class="bande semaine"><div class="b-in">' + eti('Où est le camion cette semaine') + titre('La semaine, place par place.') +
       '<ol class="sem">' + ORDRE.map(function (j) {
@@ -376,7 +376,7 @@
   /* ================= Venir ================= */
   function pVenir() {
     var st = ST;
-    var h = temps('repos', COTE, eti(TYPE === 'camion' ? 'Contact' : 'Venir') + titre(TYPE === 'camion' ? 'On se trouve ?' : st ? st.titre + '.' : 'Venir nous voir.') +
+    var h = temps('repos', COTE, eti(TYPE === 'camion' ? 'Nous joindre' : 'Nous trouver') + titre(TYPE === 'camion' ? 'On se trouve ?' : st ? st.titre + '.' : 'Venir nous voir.') +
       '<p>' + (st ? nb(st.sous + '.') : TYPE === 'camion' ? nb('Le camion change de place chaque soir : la semaine est sur la page du camion.') : ici('Ici, vos horaires : le site dira tout seul si le four est allumé.')) + '</p>' +
       '<div class="bts">' + appeler('bt-p') + '</div>', 'long fin');
     var adr = F.adresse || '';
@@ -426,6 +426,8 @@
   html += '</main>' + pied();
   html += '<div class="pelle-tr" aria-hidden="true"><div class="lame"><span class="lame-t"></span></div><div class="manche"></div></div>';
   B.insertAdjacentHTML('afterbegin', html);
+  // 10/12 : jamais de « ? » ou « : » seul en début de ligne (espace insécable devant)
+  (function () { var tw = D.createTreeWalker(B, 4), n; while ((n = tw.nextNode())) { if (/ [:?!;»]|« /.test(n.nodeValue) && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) n.nodeValue = n.nodeValue.replace(/ ([:?!;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); } })();
 
   /* ================= la scène 3D ================= */
   var S3 = window.Four3D || { ok: false };
@@ -517,7 +519,7 @@
     if (pageCourante && pageCourante.getAttribute('data-page') === p) { if (ancre) allerA($('#' + ancre)); else if (lenis) lenis.scrollTo(0, { duration: 1.2 }); else scrollTo(0, 0); return; }
     if (calme || enCours) { montrer(p, ancre); return; }
     enCours = true;
-    $('.lame-t', pelleTr).textContent = NOMS[p];
+    $('.lame-t', pelleTr).textContent = NOM;
     pelleTr.classList.remove('sort'); pelleTr.classList.add('entre');
     setTimeout(function () {
       montrer(p, ancre);
@@ -548,10 +550,15 @@
   var vigie = ('IntersectionObserver' in window && !calme && !fixe) ? new IntersectionObserver(function (es) {
     es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); vigie.unobserve(x.target); } });
   }, { rootMargin: '0px 0px -8% 0px' }) : null;
+  /* 10/12, seconde passe : après un saut (ancre, lien, retour), l'observateur ne voit pas ce qu'on a sauté ; on le montre au défilement suivant. */
+  var vAttente = new Set(), vRaf = 0;
+  function guetteEl(el) { vigie.observe(el); vAttente.add(el); }
+  function vRattrape() { vRaf = 0; var h = innerHeight * 0.94; vAttente.forEach(function (el) { var r = el.getBoundingClientRect(); if (!el.isConnected || el.classList.contains('vu')) { vAttente.delete(el); return; } if (r.height && r.top < h) { el.classList.add('vu'); vigie.unobserve(el); vAttente.delete(el); } }); }
+  addEventListener('scroll', function () { if (!vRaf && vAttente.size) vRaf = requestAnimationFrame(vRattrape); }, { passive: true });
   function reveler() {
     $$('.panneau, .bande .b-in > *, .ph, .lignes li, .prod, .rub li, .sem li', pageCourante).forEach(function (el) {
       if (!vigie) { el.classList.add('vu'); return; }
-      if (!el.classList.contains('vu')) vigie.observe(el);
+      if (!el.classList.contains('vu')) guetteEl(el);
     });
     var pied = $('.pied'); if (vigie) vigie.observe(pied); else pied.classList.add('vu');
   }
@@ -643,7 +650,7 @@
       $$('select[data-t]', ul).forEach(function (s) { s.addEventListener('change', function () { lignes[+s.getAttribute('data-t')].taille = s.value; majCommande(); }); });
     }
     var adrL = $('#co-adr-l'); if (adrL) adrL.hidden = mode !== 'livraison';
-    var msg = $('#co-msg'); if (msg) msg.textContent = texteCommande();
+    var msg = $('#co-msg'); if (msg) msg.textContent = texteCommande().replace(/ ([:?!;»])/g, '\u00a0$1');
     var sms = $('#co-sms'); if (sms) sms.href = smsLien(texteCommande());
     var tot = lignes.reduce(function (s, l) { return s + l.n; }, 0), nc = $('.n-cmd');
     nc.hidden = !tot; nc.textContent = tot;
@@ -668,7 +675,7 @@
     var j = reK == null ? null : new Date(MAINTENANT.getTime() + reK * 864e5), p = (($('#re-p') || {}).value || '').trim();
     var t = 'Bonjour, je voudrais réserver une table pour ' + (reN >= 9 ? '9 personnes ou plus' : reN + (reN > 1 ? ' personnes' : ' personne')) + ', ' +
       (j ? (reK === 0 ? 'aujourd’hui' : reK === 1 ? 'demain' : JOURS[j.getDay()] + ' ' + j.getDate() + ' ' + MOIS[j.getMonth()]) : '(le jour)') + (reH ? (/^\d/.test(reH) ? ' vers ' : ', ') + reH.toLowerCase() : '') + ', au nom de ' + (p || '(votre prénom)') + '. Merci !';
-    $('#re-msg').textContent = t;
+    $('#re-msg').textContent = t.replace(/ ([:?!;»])/g, '\u00a0$1');
     var s = $('#re-sms'); if (s) s.href = smsLien(t);
   }
   $$('#re-n button').forEach(function (b) { b.addEventListener('click', function () { reN = +b.getAttribute('data-v'); $$('#re-n button').forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); }); majResa(); }); });
@@ -693,7 +700,7 @@
     var t = 'Bonjour, je voudrais le camion pizza pour ' + (choixDe('cv-o') || 'une fête').toLowerCase().replace('autre', 'une occasion') + ', ' + choixDe('cv-n').toLowerCase() + ' personnes' +
       (dt && !isNaN(dt) ? ', le ' + dt.getDate() + ' ' + MOIS[dt.getMonth()] + ' ' + dt.getFullYear() : '') + ((($('#cv-c') || {}).value || '').trim() ? ', à ' + $('#cv-c').value.trim() : '') + '. ' +
       'Je m’appelle ' + ((($('#cv-p') || {}).value || '').trim() || '(votre prénom)') + '. Merci !';
-    m.textContent = t; var s = $('#cv-sms'); if (s) s.href = smsLien(t);
+    m.textContent = t.replace(/ ([:?!;»])/g, '\u00a0$1'); var s = $('#cv-sms'); if (s) s.href = smsLien(t);
   }
   ['cv-o', 'cv-n'].forEach(function (id) { $$('#' + id + ' button').forEach(function (b) { b.addEventListener('click', function () { $$('#' + id + ' button').forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); }); majCv(); }); }); });
   ['#cv-d', '#cv-c', '#cv-p'].forEach(function (s) { var el = $(s); if (el) el.addEventListener('input', majCv); });
@@ -794,4 +801,27 @@
   })();
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { mesurer(); positionScene(); });
   window.FOUR = { aller: aller, etat: function () { return { page: pageCourante && pageCourante.getAttribute('data-page'), a3d: a3d }; }, commande: texteCommande };
+})();
+
+/* 10/12 : les questions (details) s'ouvrent et se ferment en douceur, la hauteur glisse au lieu de sauter. */
+(function () {
+  if (window.__accordeonDoux) return; window.__accordeonDoux = 1;
+  function nb(v) { return parseFloat(v) || 0; }
+  document.addEventListener('click', function (ev) {
+    var s = ev.target.closest && ev.target.closest('details > summary');
+    if (!s || ev.defaultPrevented) return;
+    var d = s.parentNode;
+    if (!d.animate || document.documentElement.classList.contains('calme')) return;
+    ev.preventDefault();
+    if (d._anim) { d._anim.cancel(); d._anim = null; }
+    var cs = getComputedStyle(d), bord = d.offsetHeight - d.clientHeight, pad = nb(cs.paddingTop) + nb(cs.paddingBottom);
+    var k = cs.boxSizing === 'border-box' ? 0 : bord + pad;
+    var ouvrir = !d.open, de = d.offsetHeight;
+    if (ouvrir) d.open = true;
+    var vers = ouvrir ? d.offsetHeight : s.offsetHeight + nb(getComputedStyle(s).marginTop) + nb(getComputedStyle(s).marginBottom) + bord + pad;
+    d.style.overflow = 'hidden';
+    var a = d.animate([{ height: (de - k) + 'px' }, { height: (vers - k) + 'px' }], { duration: ouvrir ? 520 : 420, easing: 'cubic-bezier(.25,.7,.2,1)' });
+    d._anim = a;
+    a.onfinish = a.oncancel = function () { if (d._anim !== a && d._anim) return; if (!ouvrir && a.playState === 'finished') d.open = false; d.style.overflow = ''; d._anim = null; };
+  });
 })();

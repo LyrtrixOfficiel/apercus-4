@@ -137,7 +137,7 @@
   /* ---- Tourner ---- */
   html += '<section class="page" id="p-tourner" data-page="tourner" hidden>' +
     '<div class="temps jeu" data-plan="tour"><div class="feuille"><div class="f-in">' +
-    '<p class="sur">À vous</p><h2 class="grand">Tournez <em>votre pièce.</em></h2>' +
+    '<p class="sur">À vous</p><h2 class="grand">Votre forme, <em>du bout des doigts.</em></h2>' +
     '<p class="aide">' + nb('Posez le doigt ou la souris sur la terre et tirez : vers l’extérieur elle s’évase, vers l’axe elle se resserre. Prise par le haut, elle monte.') + '</p>' +
     '<div class="gestes" role="group" aria-label="Façonner la pièce">' +
     [['haut', 'Monter'], ['bas', 'Baisser'], ['evaser', 'Évaser'], ['serrer', 'Resserrer'], ['col', 'Un col'], ['panse', 'Une panse']].map(function (g) { return '<button type="button" data-g="' + g[0] + '">' + g[1] + '</button>'; }).join('') +
@@ -184,7 +184,7 @@
   html += '<section class="page" id="p-offrir" data-page="offrir" hidden>' +
     '<div class="temps" data-plan="offrir"><div class="feuille"><div class="f-in">' +
     (avantNoel ? '<p class="compte"><span>' + noelTxt + '</span></p>' : '') +
-    '<p class="sur">Un cadeau qui se vit</p><h2 class="grand">Offrir <em>de la terre.</em></h2>' +
+    '<p class="sur">Bon cadeau</p><h2 class="grand">De la terre, <em>en cadeau.</em></h2>' +
     '<p>' + nb('Une séance au tour, un cours, un stage : le bon s’écrit au prénom de la personne, et c’est elle qui choisit sa date. Rien à emballer, tout à raconter.') + '</p>' +
     '<div class="bts"><a class="bt plein" href="#bon" data-va="bon">Écrire le bon</a></div>' +
     '</div></div></div>' +
@@ -194,8 +194,8 @@
   /* ---- Venir ---- */
   html += '<section class="page" id="p-venir" data-page="venir" hidden>' +
     '<div class="temps" data-plan="venir"><div class="feuille"><div class="f-in">' +
-    '<p class="sur">' + e(ville) + '</p><h2 class="grand">Venir <em>à l’atelier.</em></h2>' +
-    '<p>' + nb('Dites ce qui vous ferait plaisir : la demande s’écrit toute seule, avec votre pièce, et part depuis votre téléphone. Rien n’est envoyé sans vous.') + '</p>' +
+    '<p class="sur">' + e(ville) + '</p><h2 class="grand">Réserver <em>une séance.</em></h2>' +
+    '<p>' + nb('Une découverte, des cours, un stage ou un bon cadeau : choisissez, et l’atelier vous répond pour fixer la date.') + '</p>' +
     '<p class="ma-piece-txt"></p><div class="bts"><a class="bt plein" href="#demande" data-va="demande">Écrire ma demande</a></div>' +
     '</div></div></div>' +
     bandeDemande() + bandeCoord() +
@@ -317,7 +317,7 @@
       '<div class="dm-msg"><div class="msg-tete">' + silh + '<span>' + (mobile ? 'Votre SMS à ' + e(nom) : 'Votre message à ' + e(nom)) + '</span></div><p class="msg" id="dm-msg"></p>' +
       '<div class="bts">' + (mobile ? '<a class="bt plein" id="dm-sms" href="#">Envoyer par SMS</a>' : '') + (F.mail ? '<a class="bt' + (mobile ? '' : ' plein') + '" id="dm-mail" href="#">Par mail</a>' : '') +
       (tel ? '<a class="bt" href="tel:' + telUrl(tel) + '">Appeler</a>' : '') + '<button class="bt" type="button" id="dm-copier">Copier</button></div>' +
-      '<p class="note">Le message s’ouvre dans votre téléphone : rien ne part sans vous.</p></div></div></section>';
+      '<p class="note">Le message s’ouvre dans votre téléphone, prêt à partir.</p></div></div></section>';
   }
   function bandeCoord() {
     var l = [];
@@ -766,4 +766,47 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(mesurer);
   requestAnimationFrame(boucle);
   window.__tour3d = { aller: aller, etat: function () { return { t: tLisse, reperes: reperes.length, a3d: a3d }; } };
+})();
+
+/* 10/12 (passe qualité) : espaces insécables devant ? ! : ; » et après « (jamais de signe seul en début de ligne),
+   et questions (details) qui s'ouvrent et se ferment en glissant au lieu de sauter. */
+(function () {
+  var re = / ([?!:;»])|« /;
+  function insec(racine) {
+    var tw = document.createTreeWalker(racine || document.body, NodeFilter.SHOW_TEXT, null), n, l = [];
+    while ((n = tw.nextNode())) if (re.test(n.data) && !(n.parentElement && n.parentElement.closest('script,style,textarea'))) l.push(n);
+    l.forEach(function (t) { t.data = t.data.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« '); });
+  }
+  function glisse() {
+    document.querySelectorAll('details:not([data-glisse])').forEach(function (d) {
+      var s = d.querySelector('summary'); if (!s) return;
+      d.setAttribute('data-glisse', '');
+      s.addEventListener('click', function (ev) {
+        if (!d.animate) return;
+        ev.preventDefault();
+        var ouvrir = d._anim ? !d._ouvre : !d.open;
+        var h0 = d.getBoundingClientRect().height;
+        if (d._anim) { d._anim.cancel(); }
+        d.style.overflow = 'hidden'; d.style.boxSizing = 'border-box';
+        d.open = true;
+        var cs = getComputedStyle(d);
+        var ferme = s.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+        d.style.height = 'auto';
+        var ouvert = d.getBoundingClientRect().height;
+        d.style.height = '';
+        var h1 = ouvrir ? ouvert : ferme;
+        d._ouvre = ouvrir;
+        var a = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: ouvrir ? 520 : 380, easing: 'cubic-bezier(.25,.8,.25,1)' });
+        d._anim = a;
+        var corps = Array.prototype.filter.call(d.children, function (c) { return c !== s; });
+        corps.forEach(function (c) { c.animate({ opacity: ouvrir ? [0, 1] : [1, 0] }, { duration: ouvrir ? 520 : 260, easing: 'ease' }); });
+        a.onfinish = function () { d._anim = null; d.open = ouvrir; d.style.overflow = ''; d.style.boxSizing = ''; };
+      });
+    });
+  }
+  var attente = 0;
+  function tout() { attente = 0; insec(); glisse(); }
+  function bientot() { if (!attente) attente = requestAnimationFrame(tout); }
+  function go() { tout(); new MutationObserver(bientot).observe(document.body, { childList: true, subtree: true, characterData: true }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

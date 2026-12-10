@@ -471,3 +471,34 @@ html.calme [data-rev] { opacity: 1 !important; transform: none !important; }
 html.calme .mot-i, html.calme .pt, html.calme .lame, html.calme .ph img, html.calme .ph .ongles { transform: none !important; opacity: 1 !important; }
 html.calme .vx .ongles { -webkit-mask-image: none; mask-image: none; }
 .nobr { white-space: nowrap; }
+
+/* 10/12 : la feuille de changement de page ne répète plus le nom de l'onglet : seulement un point de vernis */
+.fe-pt { display: block; width: 22px; height: 22px; border-radius: 50%; background: var(--v); transform: scale(0); transition: transform .5s cubic-bezier(.3, 1.8, .5, 1) .18s; }
+.feuille.entre .fe-pt, .feuille.sort .fe-pt { transform: none; }
+/* 10/12 : au téléphone, le métier sous le nom ne se coupe plus (« à domicile » est dit dans la page) */
+@media (max-width: 480px) { .m-dom { display: none; } }
+
+/* 10/12, seconde passe : présentation */
+/* Changement de page : la goutte de vernis éclot au centre de la feuille, puis s'étire en un coup de pinceau */
+.feuille.entre .fe-pt { animation: fe-coup .9s cubic-bezier(.3, .7, .2, 1) .12s both; transition: none; }
+.feuille.sort .fe-pt { transform: none; width: 120px; height: 7px; border-radius: 6px; transition: opacity .3s ease; opacity: 0; }
+@keyframes fe-coup {
+  0% { transform: scale(0); width: 22px; height: 22px; border-radius: 50%; }
+  38% { transform: scale(1.15); width: 22px; height: 22px; border-radius: 50%; }
+  52% { transform: scale(1); width: 22px; height: 22px; border-radius: 50%; }
+  100% { transform: none; width: 120px; height: 7px; border-radius: 6px; }
+}
+/* Apparitions au défilement : les listes (sommaire, carte, lexique, hygiène) arrivent l'une après l'autre, pas d'un bloc */
+li[data-rev]:nth-child(2), dl > div[data-rev]:nth-child(2) { transition-delay: .09s; }
+li[data-rev]:nth-child(3), dl > div[data-rev]:nth-child(3) { transition-delay: .18s; }
+li[data-rev]:nth-child(4), dl > div[data-rev]:nth-child(4) { transition-delay: .27s; }
+li[data-rev]:nth-child(5), dl > div[data-rev]:nth-child(5) { transition-delay: .36s; }
+li[data-rev]:nth-child(n+6), dl > div[data-rev]:nth-child(n+6) { transition-delay: .44s; }
+html.calme .fe-pt { animation: none; }
+/* Photos : les petites prennent la forme d'un ongle (bout arrondi), la galerie alterne ongle et rectangle */
+.sp-ph2, .hc-2, .hc-3, .li-ph2, .gal:nth-child(3n+2) { border-radius: 50% 50% 4px 4px / 30% 30% 4px 4px; }
+/* Les photos se dévoilent de bas en haut, comme un vernis qu'on pose, au lieu d'un simple fondu */
+.ph:not(.cv) img { clip-path: inset(100% 0 0 0); transition: opacity .9s ease, transform 2s cubic-bezier(.2, .7, .1, 1), clip-path 1.4s cubic-bezier(.7, 0, .2, 1); }
+.ph.vu:not(.cv) img { clip-path: inset(0 0 0 0); }
+html.ouv-tient .heros .ph img { clip-path: inset(100% 0 0 0) !important; }
+html.calme .ph img { clip-path: none !important; }

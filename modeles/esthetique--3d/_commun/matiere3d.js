@@ -651,9 +651,9 @@ const PRISES = {
   epilation: { c: [0.95, 1.75, 3.25], v: [0.2, 0.4, 0.25], f: 30, l: 2.6 },
   corps: { c: [3.0, 1.55, 3.6], v: [3.55, 0.12, 0.0], f: 30, l: 3.4 },
   mains: { c: [6.95, 1.95, 2.55], v: [6.5, 0.08, 0.1], f: 30, l: 2.7 },
-  lieu: { c: [0.8, 13.5, 3.2], v: [0.8, 0, 0], f: 34, l: 20.5, haut: true },
+  lieu: { c: [-10.5, 8.5, 9.5], v: [1.2, 0, 0], f: 32, l: 12, haut: true }, // 10/12 : la dalle en diagonale, plus grande
   cadeau: { c: [9.55, 2.2, 2.35], v: [9.05, 0.0, 0.1], f: 30, l: 2.3 },
-  rdv: { c: [0.8, 11, 7.4], v: [0.8, 0, 0.2], f: 34, l: 20.5, haut: true },
+  rdv: { c: [0.8, 11.5, 7.8], v: [0.8, 0, 0.2], f: 32, l: 18.5, haut: true }, // 10/12 : un peu plus grande à côté du formulaire
 };
 const vC = new THREE.Vector3(), vV = new THREE.Vector3(), tmp = new THREE.Vector3();
 let W = 1, H = 1, portrait = false;
@@ -668,7 +668,8 @@ function prise(cle, sortie) {
   // reculer si la largeur utile ne tient pas dans le cadre (texte à côté ou au-dessous)
   const utile = portrait ? 0.96 : (cle === 'lieu' ? 0.94 : p.haut ? 0.44 : 0.56);
   const hf = Math.atan(Math.tan(THREE.MathUtils.degToRad(sortie.f) / 2) * aspect * utile);
-  const voulu = (p.l / 2) / Math.tan(hf);
+  const L = portrait && p.haut ? 8.6 : p.l; // 10/12 : au téléphone, la dalle vue dans sa longueur n'a besoin que de sa largeur
+  const voulu = (L / 2) / Math.tan(hf);
   tmp.subVectors(sortie.c, sortie.v); const d = tmp.length();
   if (voulu > d) sortie.c.copy(sortie.v).addScaledVector(tmp.normalize(), voulu);
   sortie.dx = portrait ? 0 : ((cle === 'accueil' && M.dispo === 'b') || cle === 'lieu' ? 0 : (p.haut ? -0.25 : -0.19));

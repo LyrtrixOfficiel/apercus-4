@@ -281,7 +281,7 @@
     }).join('') + '</nav>' + (NUM ? '<a class="btn plein mn-tel" href="' + TEL + '">' + IC.tel + '<span>' + e(NUM) + '</span></a>' : '') + '</div>';
 
   /* ---------- ACCUEIL ---------- */
-  var statutPill = ST ? '<p class="statut ' + (ST.ouvert ? 'ouv' : 'fer') + '"><i aria-hidden="true"></i><b>' + ST.txt + '</b>' + (ST.sous ? '<span>, ' + ST.sous + '</span>' : '') + '</p>' : '';
+  var statutPill = ST ? '<p class="statut ' + (ST.ouvert ? 'ouvert' : 'fer') + '"><i aria-hidden="true"></i><b>' + ST.txt + '</b>' + (ST.sous ? '<span>, ' + ST.sous + '</span>' : '') + '</p>' : '';
   var LEAD = LIGNE_P + ' : on vous explique, vous décidez.';
   var promesse = '<p class="promesse ap"><span class="pr-ok" aria-hidden="true">' + IC.ok + '</span>Rien n’est fait sans votre accord.</p>';
   var suiviMini = '<div class="smini ap" aria-label="Exemple de suivi d’une réparation"><div class="sm-h"><span class="sm-t">Votre voiture</span><span class="sm-ex">Exemple de suivi</span></div>' +
@@ -357,7 +357,7 @@
   var REP = KEYS.map(function (k) { return { k: k, n: PREST[k].n, tag: PREST[k].tag, t: PREST[k].t, v: PREST[k].v, q: PREST[k].q, ph: 'p-' + k }; });
   LIBRES.slice(0, 4).forEach(function (s, i) { REP.push({ k: '', n: s, tag: 'Sur demande', t: ici('Ici, quelques mots sur cette prestation.'), v: [], q: '', ph: 'p-libre' + (i % 2) }); });
   function enTete(titreP, kickP, chapo, cote) {
-    return '<section class="ptete"><div class="pt-g"><div>' + kick(kickP) + titre('h1', titreP, 'pt-titre') + '<p class="pt-chapo ap">' + chapo + '</p></div>' + (cote || '') + '</div></section>';
+    return '<section class="ptete"><div class="pt-g"><div>' + kick(titreP) + titre('h1', kickP, 'pt-titre') /* 10/12 : le volet affiche déjà le nom de l'onglet en grand, le titre dit autre chose */ + '<p class="pt-chapo ap">' + chapo + '</p></div>' + (cote || '') + '</div></section>';
   }
   function pageRep() {
     var cote = '<ul class="pt-chiffres ap"><li><b>' + REP.length + '</b><span>prestations</span></li><li><b>1</b><span>devis avant les travaux</span></li><li><b>0</b><span>travaux sans votre accord</span></li></ul>';
@@ -491,12 +491,12 @@
       '<p class="vn-l">' + (ADR ? e(ADR) : ici('Ici, votre adresse')) + '<br>' + (F.cp ? e(F.cp) + ' ' : '') + e(VILLE) + '</p>' +
       '<div class="vn-btns"><a class="btn plein" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + dest + '" target="_blank" rel="noopener">Itinéraire' + IC.fleche + '</a>' + boutonTel() + '</div>' +
       (F.communes && F.communes.length ? '<p class="vn-c">On vient aussi de</p><ul class="vn-com">' + F.communes.map(function (c) { return '<li>' + e(c) + '</li>'; }).join('') + '</ul>' : '') + '</div>' +
-      '<div class="vn-hor ap"><div class="vh-h"><p class="vh-t">Horaires</p>' + (ST ? '<p class="statut ' + (ST.ouvert ? 'ouv' : 'fer') + '"><i aria-hidden="true"></i><b>' + ST.txt + '</b>' + (ST.sous ? '<span>, ' + ST.sous + '</span>' : '') + '</p>' : '') + '</div><ul class="vh-l">' + jours + '</ul></div>' +
+      '<div class="vn-hor ap"><div class="vh-h"><p class="vh-t">Horaires</p>' + (ST ? '<p class="statut ' + (ST.ouvert ? 'ouvert' : 'fer') + '"><i aria-hidden="true"></i><b>' + ST.txt + '</b>' + (ST.sous ? '<span>, ' + ST.sous + '</span>' : '') + '</p>' : '') + '</div><ul class="vh-l">' + jours + '</ul></div>' +
       '<div class="vn-ph">' + volet('venir', '', 'Le garage', '(max-width: 900px) 100vw, 30vw') + '<p class="vn-phl">' + ici('Ici, la photo de votre façade') + '</p></div></div></section>';
     var faq = '<section class="faq bloc"><div class="fq-g"><div>' + kick('Au comptoir') + titre('h2', 'Les questions qu’on nous pose.', 'fq-titre') + '</div><div class="fq-l">' +
       Q.map(function (q) { return '<details class="ap"><summary><span>' + q[0] + '</span><i aria-hidden="true"></i></summary><p>' + q[1] + '</p></details>'; }).join('') + '</div></div></section>';
     var gros = NUM ? '<section class="gros bloc"><p class="kick ap">Le plus simple</p><a class="gros-tel" href="' + TEL + '">' + IC.tel + '<span>' + e(NUM) + '</span></a><p class="ap">Un souci, une question : appelez, on vous répond entre deux voitures.</p></section>' : '';
-    return enTete('Nous trouver', METIER_L, (ADR ? e(ADR) + ', ' : '') + (F.cp ? e(F.cp) + ' ' : '') + e(VILLE) + '. Les horaires, l’itinéraire et les réponses aux questions qu’on nous pose.') + carte + faq + gros;
+    return enTete('Nous trouver', 'Au garage', (ADR ? e(ADR) + ', ' : '') + (F.cp ? e(F.cp) + ' ' : '') + e(VILLE) + '. Les horaires, l’itinéraire et les réponses aux questions qu’on nous pose.') + carte + faq + gros;
   }
 
   var CONSTR = { accueil: pageAccueil, reparations: pageRep, entretien: pageEnt, 'rendez-vous': pageRdv, venir: pageVenir };
@@ -990,4 +990,38 @@
       if (k === 1) finir(); else requestAnimationFrame(image);
     });
   }
+})();
+
+/* ===== Passe qualité du 10/12 =====
+   1. Espaces insécables avant ? ! : ; » et après « : plus de ponctuation seule en début de ligne au téléphone.
+   2. Questions (details / summary) : la hauteur glisse à l'ouverture comme à la fermeture, jamais d'à-coup. */
+(function () {
+  var D = document, R = / ([?!:;»])/g;
+  function passe() {
+    if (!D.body) return;
+    var w = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT), n, l = [];
+    while ((n = w.nextNode())) { if ((/ [?!:;»]|« /).test(n.nodeValue) && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) l.push(n); }
+    l.forEach(function (x) { x.nodeValue = x.nodeValue.replace(R, '\u00a0$1').replace(/« /g, '«\u00a0'); });
+  }
+  var prevu = 0;
+  function plus() { if (!prevu) prevu = setTimeout(function () { prevu = 0; passe(); }, 250); }
+  function go() { passe(); new MutationObserver(plus).observe(D.body, { childList: true, subtree: true, characterData: true }); }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', go); else go();
+
+  D.addEventListener('click', function (ev) {
+    var s = ev.target.closest && ev.target.closest('details > summary');
+    if (!s || ev.defaultPrevented) return;
+    var d = s.parentNode;
+    if (!d.animate || D.documentElement.classList.contains('calme')) return;
+    ev.preventDefault();
+    if (d._anim) { d._anim.cancel(); d._anim = null; }
+    var ouvre = !d.open, h0 = d.getBoundingClientRect().height, h1;
+    d.style.overflow = 'hidden';
+    if (ouvre) { d.open = true; h1 = d.getBoundingClientRect().height; }
+    else { d.open = false; h1 = d.getBoundingClientRect().height; d.open = true; }
+    var a = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: ouvre ? 520 : 420, easing: 'cubic-bezier(.3,.7,.2,1)' });
+    d._anim = a;
+    a.onfinish = function () { if (!ouvre) d.open = false; d.style.overflow = ''; d._anim = null; };
+    a.oncancel = function () { d.style.overflow = ''; };
+  });
 })();

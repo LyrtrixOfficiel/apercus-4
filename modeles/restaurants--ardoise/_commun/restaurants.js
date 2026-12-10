@@ -410,7 +410,7 @@
       traditionnel: ['Le menu du dimanche.', 'Le rôti, le gratin, la tarte : le dimanche a son menu. Écrivez-le ici, avec ses prix et ses jours.', ph('extra')],
       monde: ['Nos spécialités.', 'Les recettes de famille, les épices, les plats à partager : votre carte complète se présente ici.', ph('extra')]
     }[TYPE];
-    return '<section class="p-tete"><p class="surtitre">' + e(lieu) + '</p><h1>L’ardoise<br>de la semaine.</h1><p class="p-chapo">Elle change avec le marché. Touchez un plat : il sort de la cuisine.</p></section>' +
+    return '<section class="p-tete"><p class="surtitre">' + e(lieu) + '</p><h1>Ce qu’on cuisine<br>cette semaine.</h1><p class="p-chapo">Elle change avec le marché. Touchez un plat : il sort de la cuisine.</p></section>' +
       '<section class="semaine"><div class="cadre-bois"><div class="ardoise semaine-a"><div class="surface"><p class="cr-titre centre">' + craie('Semaine du ' + jourPlus(-NOW.j).jour + ' ' + MOIS[jourPlus(-NOW.j).mois]) + '</p>' +
       '<div class="rubriques">' + rub('Entrées', s.e, 'e') + rub('Plats', s.p, 'p') + rub('Desserts', s.d, 'd') + '</div>' +
       '<p class="formule centre">' + craie('Le midi : entrée, plat, dessert') + '<span class="prix vide">€</span></p></div></div></div>' +
@@ -431,7 +431,7 @@
     if (a('terrasse')) bandes.push(['La terrasse', 'Aux beaux jours, les tables sortent : un plat du jour au soleil, un verre en fin d’après-midi.', ph('terrasse'), false, 'Au soleil']);
     if (a('emporter')) bandes.push(['À emporter', 'Le plat du jour, à emporter : on appelle, on passe le prendre, on le mange chez soi.', ph('emporter'), false, 'Pour ce soir, chez vous']);
     if (a('groupes') || a('privatisation')) bandes.push([a('privatisation') ? 'Groupes et privatisation' : 'Les groupes', 'Un anniversaire, un repas d’équipe, une fête de famille : ' + (a('privatisation') ? 'la salle peut être à vous. ' : 'on vous prépare une grande tablée. ') + 'Parlons-en au téléphone.', ph('groupes'), false, 'Toute la tablée']);
-    var html = '<section class="p-tete"><p class="surtitre">' + e(lieu) + '</p><h1>La maison.</h1><p class="p-chapo">' + e(T.salle) + '</p></section>';
+    var html = '<section class="p-tete"><p class="surtitre">' + e(lieu) + '</p><h1>' + e(NOM) + '.</h1><p class="p-chapo">' + e(T.salle) + '</p></section>';
     html += '<section class="bandes">' + bandes.map(function (b, i) {
       return '<article class="bande' + (i % 2 ? ' inv' : '') + '"><figure data-rv>' + img(b[2], b[0], '60vw') + '<figcaption class="etiquette">' + craie(b[4] || 'À table') + '</figcaption></figure><div class="bande-txt" data-rv><h2>' + e(b[0]) + '</h2>' +
         (b[1] === DESCR ? '<blockquote class="mot">' + e(b[1]) + '</blockquote>' : '<p>' + e(b[1]) + '</p>') + (b[3] ? '<p class="a-remplir">Ici, vos mots sur votre salle.</p>' : '') + '</div></article>';
@@ -454,7 +454,7 @@
       jours += '<button type="button" class="jour-r' + (ok ? '' : ' ferme') + '" data-n="' + n + '"' + (ok ? '' : ' disabled') + ' aria-pressed="false"><b>' + (n === 0 ? 'Aujourd’hui' : n === 1 ? 'Demain' : JOURS_C[d.j] + '.') + '</b><span>' + d.jour + ' ' + MOIS_C[d.mois] + '</span>' + (ok ? '' : '<em>fermé</em>') + '</button>';
       vus++;
     }
-    return '<section class="p-tete"><p class="surtitre">' + e(lieu) + '</p><h1>Une table<br>pour vous.</h1><p class="p-chapo">Choisissez le jour, le service et le nombre de couverts : votre demande s’écrit dans le carnet, puis elle part de votre téléphone.</p></section>' +
+    return '<section class="p-tete"><p class="surtitre">' + e(lieu) + '</p><h1>Une table<br>pour vous.</h1><p class="p-chapo">Choisissez le jour, le service et le nombre de couverts, puis envoyez la demande ' + (MOBILE ? 'par SMS ou par un appel.' : (TEL ? 'par un appel' + (F.mail ? ' ou par mail.' : '.') : 'par mail.')) + '</p></section>' +
       '<section class="resa"><form class="compo" id="compo" onsubmit="return false">' +
       '<fieldset><legend>Quel jour ?</legend><div class="jours-r">' + jours + '</div></fieldset>' +
       '<fieldset><legend>Midi ou soir ?</legend><div class="services-r"><button type="button" class="sv-r" data-s="midi" aria-pressed="false">Le midi</button><button type="button" class="sv-r" data-s="soir" aria-pressed="false">Le soir</button></div><p class="sv-info" id="sv-info"></p></fieldset>' +
@@ -474,7 +474,7 @@
       return '<li class="' + (i === NOW.j ? 'auj' : '') + (HOR && !HOR[i].length ? ' ferme' : '') + '">' + craie(maj(j)) + (HOR ? '<span class="hs">' + (HOR[i].length ? HOR[i].map(function (x) { return craie(plage(x), 'h'); }).join('') : craie('fermé', 'h')) + '</span>' : '<span class="h-vide" aria-label="à remplir"></span>') + '</li>';
     }).join('');
     var plan = F.adresse ? '<a class="bt clair" href="https://www.openstreetmap.org/search?query=' + encodeURIComponent(F.adresse) + '" target="_blank" rel="noopener">Ouvrir le plan</a>' : '';
-    return '<section class="p-tete"><p class="surtitre">' + e(lieu) + '</p><h1>Venir.</h1>' + etatHtml('grand') + '</section>' +
+    return '<section class="p-tete"><p class="surtitre">' + e(lieu) + '</p><h1>Nous trouver.</h1>' + etatHtml('grand') + '</section>' +
       '<section class="venir"><div class="v-adresse" data-rv><h2>' + (F.adresse ? e(F.adresse) : '<span class="a-remplir">Ici, votre adresse</span>') + '</h2><p class="v-ville">' + e(VILLE) + (F.dans ? ', ' + e(F.dans) : '') + '</p>' +
       '<div class="actions">' + plan + (TEL ? '<a class="bt plein" href="tel:' + telLien(TEL) + '">Appeler le ' + nbsp(TEL) + '</a>' : '') + '</div>' +
       '<ul class="contacts">' + (MOBILE && FIXE ? '<li>Fixe : <a href="tel:' + telLien(FIXE) + '">' + nbsp(FIXE) + '</a></li>' : '') + (F.mail ? '<li><a href="mailto:' + e(F.mail) + '">' + e(F.mail) + '</a></li>' : '') +
@@ -513,6 +513,17 @@
   };
   D.body.insertAdjacentHTML('beforeend', ouv + rideau + tete + '<main id="contenu">' +
     PAGES.map(function (p) { return '<div class="page" data-page="' + p[0] + '" hidden>' + contenus[p[0]] + '</div>'; }).join('') + '</main>' + pied());
+  /* 10/12 : espaces insécables devant ? : ! ; » et après « (aucun signe seul en début de ligne au téléphone), aussi sur ce qui s'écrit plus tard */
+  (function () {
+    function passe(r) {
+      if (!r || r.nodeType === 3) { if (r && / [?:!;»]|« /.test(r.nodeValue)) r.nodeValue = r.nodeValue.replace(/ ([?:!;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); return; }
+      if (r.nodeType !== 1) return;
+      var w = D.createTreeWalker(r, NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) { var t = n.nodeValue; if (/ [?:!;»]|« /.test(t)) n.nodeValue = t.replace(/ ([?:!;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); }
+    }
+    passe(D.body);
+    if (window.MutationObserver) new MutationObserver(function (l) { l.forEach(function (m) { for (var i = 0; i < m.addedNodes.length; i++) passe(m.addedNodes[i]); }); }).observe(D.body, { childList: true, subtree: true });
+  })();
 
   /* ---------------- le mouvement ---------------- */
   var lenis = null;
@@ -653,7 +664,7 @@
   function premierJourOuvert() { for (var n = 0; n < 14; n++) if (ouvertLe(jourPlus(n).j)) return n; return 0; }
   function servicesDu(n) {
     var j = jourPlus(n).j;
-    if (!HOR) return { midi: true, soir: true };
+    if (!HOR) return { midi: !(n === 0 && NOW.min > 14 * 60 + 30), soir: true };   /* 10/12 : sans horaires, plus de « le midi » proposé l'après-midi */
     var r = { midi: false, soir: false };
     HOR[j].forEach(function (x) { r[service(x)] = true; });
     if (n === 0) HOR[j].forEach(function (x) { if (NOW.min > x[1] - 30) r[service(x)] = false; });

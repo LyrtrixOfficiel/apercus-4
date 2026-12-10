@@ -344,7 +344,7 @@
       var p = PREST[k];
       return '<article class="rang ap' + (i % 2 ? ' inv' : '') + '"><div class="rg-t"><h3 class="rg-n">' + e(p.n) + '</h3><p>' + p.t + '</p><p class="repere"><b>' + e(p.r[0]) + '</b><span>' + e(p.r[1]) + '</span></p>' +
         '<a class="btn petit" href="#carnet" data-ajoute="' + k + '">Ajouter à ma demande' + FLECHE + '</a></div>' +
-        '<figure class="rg-ph">' + img((ph2 ? 'q-' : 'p-') + k, '', p.n, '(max-width: 800px) 100vw, 42vw') + illus((ph2 ? 'q-' : 'p-') + k) + '</figure></article>';
+        '<figure class="rg-ph ap">' + img((ph2 ? 'q-' : 'p-') + k, '', p.n, '(max-width: 800px) 100vw, 42vw') + illus((ph2 ? 'q-' : 'p-') + k) + '</figure></article>';
     }).join('') + '</div>';
   }
   function bandeRdv(t) {
@@ -354,7 +354,7 @@
   /* ---------- page mécanique ---------- */
   function pageMeca() {
     var k = MECA.length ? MECA : KEYS;
-    return (PAGE_PONT === 'mecanique' ? pont(k, ['Mécanique', 'Le pont<br>monte.', 'Mécanique'], 'Dessous, tout ce qui s’use : freins, distribution, échappement, suspension. On lève, on regarde, on vous explique.') : '') +
+    return (PAGE_PONT === 'mecanique' ? pont(k, ['Mécanique', 'Le pont<br>monte.', '4 colonnes'], 'Dessous, tout ce qui s’use : freins, distribution, échappement, suspension. On lève, on regarde, on vous explique.') : '') +
       '<section class="bloc s-fond"><div class="l">' + kick('Sous le capot, sous la caisse') + titre('h2', 'Ce qu’on répare.', 'h2 gros') + rangees(k, true) +
       (DEFAUT ? '<p class="note ap">Prestations courantes d’un garage, à confirmer avec vous. ' + ici('Ici, vos autres prestations.') + '</p>' : '') + '</div></section>' +
       '<section class="bloc s-clair garantie"><div class="l g2"><div>' + kick('Bon à savoir') + titre('h2', 'Votre garantie reste valable.', 'h2') + '</div>' +
@@ -384,7 +384,7 @@
   ];
   function pagePneus() {
     var k = PNEU.length ? PNEU : ['pneus'];
-    var html = (PAGE_PONT === 'pneus' ? pont(KEYS, ['Pneus', 'Le pont<br>monte.', 'Pneus'], 'Roues en l’air, on voit tout : l’usure, les freins, le train avant.') : '') +
+    var html = (PAGE_PONT === 'pneus' ? pont(KEYS, ['Pneus', 'Le pont<br>monte.', '4 colonnes'], 'Roues en l’air, on voit tout : l’usure, les freins, le train avant.') : '') +
       '<section class="cle-s" id="cle-s"><div class="cle-v">' +
       '<div class="cle-txt"><p class="kick">Pneus' + (KEYS.indexOf('geometrie') >= 0 ? ' et géométrie' : '') + '</p><h2 class="titre-page">Serré au couple.<br>En étoile.</h2>' +
       '<p class="chapo">Le dernier serrage d’une roue se donne à la main, à la clé dynamométrique, dans un ordre précis : en étoile, pour que la jante porte bien à plat.</p>' +
@@ -415,7 +415,7 @@
   var GRAINS = [['P80', 'Mise à nu', 'On retire la peinture abîmée, on redresse la tôle.'], ['P180', 'Mastic', 'On comble, on ponce, on retrouve la ligne.'], ['P320', 'Apprêt', 'Une couche qui protège et prépare.'], ['P800', 'Teinte', 'La couleur d’origine, posée en cabine.'], ['P1500', 'Vernis', 'Le brillant, puis le polish.']];
   function pageCarro() {
     var k = CARRO.length ? CARRO : ['carrosserie'];
-    return (PAGE_PONT === 'carrosserie' ? pont(KEYS, ['Carrosserie', 'Le pont<br>monte.', 'Carrosserie'], 'On lève, on regarde la tôle, les fixations, le dessous.') : '') +
+    return (PAGE_PONT === 'carrosserie' ? pont(KEYS, ['Carrosserie', 'Le pont<br>monte.', '4 colonnes'], 'On lève, on regarde la tôle, les fixations, le dessous.') : '') +
       '<section class="bloc s-fond carro-h"><div class="l carro-g"><div class="carro-t"><p class="kick ap">Carrosserie</p>' + titre('h2', 'La ligne revient.', 'titre-page') +
       '<p class="chapo ap">Un choc, une rayure, un impact : on redresse, on prépare, on peint, et ça ne se voit plus.</p>' + boutonRdv('Demander un devis', '') + '</div>' +
       '<figure class="carro-ph ap"><i class="scotch s1" aria-hidden="true"></i><i class="scotch s2" aria-hidden="true"></i><i class="scotch s3" aria-hidden="true"></i>' + img('carro-h', '', 'Préparation d’une carrosserie', '(max-width: 800px) 100vw, 50vw') + illus('carro-h') + '</figure></div></section>' +
@@ -839,10 +839,10 @@
      moteur l'enroule d'un trait : il découvre l'accueil, le vrai nom à la place du nom peint. Aucun écran intermédiaire.
      Tout est calculé à partir du temps ; ?ouverture=x fige une image (0 à 1 : le chargement, 1 à 2 : la transition). */
   var ouvEl = D.getElementById('ouv');
-  if (ouvEl && depart === 'atelier') ouvrir();
+  if (ouvEl && depart === 'atelier') ouvrirRideau(); /* 10/12 : renommé, il écrasait ouvrir() des tiroirs de la servante (plus aucun tiroir ne s'ouvrait) */
   else { H.classList.remove('ouverture'); if (ouvEl) ouvEl.remove(); }
 
-  function ouvrir() {
+  function ouvrirRideau() {
     var T_MIN = 950, T_MAX = 2500, T_TR = 900;
     var m = /[?&]ouverture=([\d.]+)/.exec(location.search), fige = m ? parseFloat(m[1]) : null;
     if (lenis) lenis.stop();
@@ -944,4 +944,38 @@
       if (k === 1) finir(); else requestAnimationFrame(image);
     });
   }
+})();
+
+/* ===== Passe qualité du 10/12 =====
+   1. Espaces insécables avant ? ! : ; » et après « : plus de ponctuation seule en début de ligne au téléphone.
+   2. Questions (details / summary) : la hauteur glisse à l'ouverture comme à la fermeture, jamais d'à-coup. */
+(function () {
+  var D = document, R = / ([?!:;»])/g;
+  function passe() {
+    if (!D.body) return;
+    var w = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT), n, l = [];
+    while ((n = w.nextNode())) { if ((/ [?!:;»]|« /).test(n.nodeValue) && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) l.push(n); }
+    l.forEach(function (x) { x.nodeValue = x.nodeValue.replace(R, '\u00a0$1').replace(/« /g, '«\u00a0'); });
+  }
+  var prevu = 0;
+  function plus() { if (!prevu) prevu = setTimeout(function () { prevu = 0; passe(); }, 250); }
+  function go() { passe(); new MutationObserver(plus).observe(D.body, { childList: true, subtree: true, characterData: true }); }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', go); else go();
+
+  D.addEventListener('click', function (ev) {
+    var s = ev.target.closest && ev.target.closest('details > summary');
+    if (!s || ev.defaultPrevented) return;
+    var d = s.parentNode;
+    if (!d.animate || D.documentElement.classList.contains('calme')) return;
+    ev.preventDefault();
+    if (d._anim) { d._anim.cancel(); d._anim = null; }
+    var ouvre = !d.open, h0 = d.getBoundingClientRect().height, h1;
+    d.style.overflow = 'hidden';
+    if (ouvre) { d.open = true; h1 = d.getBoundingClientRect().height; }
+    else { d.open = false; h1 = d.getBoundingClientRect().height; d.open = true; }
+    var a = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: ouvre ? 520 : 420, easing: 'cubic-bezier(.3,.7,.2,1)' });
+    d._anim = a;
+    a.onfinish = function () { if (!ouvre) d.open = false; d.style.overflow = ''; d._anim = null; };
+    a.oncancel = function () { d.style.overflow = ''; };
+  });
 })();

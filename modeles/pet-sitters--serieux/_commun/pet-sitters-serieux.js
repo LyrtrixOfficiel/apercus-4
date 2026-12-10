@@ -287,7 +287,7 @@
     ['g-veto', 'Son vétérinaire, noté.', 'Le nom, l’adresse et le téléphone de son vétérinaire, avec votre accord écrit pour l’y emmener si besoin. Et une personne de confiance, joignable si vous ne l’êtes pas.', '<b>Noté</b> dans le dossier de garde', 'Le vétérinaire'],
     ['g-consignes', 'Vos consignes, écrites.', 'Ses repas et leurs quantités, ses médicaments, ses sorties, ses peurs, ce qu’il ne faut surtout pas faire. Rien n’est laissé à la mémoire : la fiche est relue à chaque passage.', '<b>Relues</b> à chaque passage', 'Les consignes']
   ];
-  A.push('<section class="garanties" id="garanties"><div class="scene" aria-hidden="true">' + GAR.map(function (g, i) { return '<div class="plan' + (i === 0 ? ' actif' : '') + '">' + cadre(PH[g[0]], { sizes: '60vw' }) + '</div>'; }).join('') +
+  A.push('<section class="garanties" id="garanties"><div class="scene" aria-hidden="true">' + GAR.map(function (g, i) { return '<div class="plan' + (i === 0 ? ' actif' : '') + '">' + cadre(PH[g[0]], { sizes: '60vw' }) + '<b class="gar-n">' + (i + 1) + '<small>/' + GAR.length + '</small></b></div>'; }).join('') +
     '<span class="legende">' + GAR[0][4] + '</span></div><div class="blocs"><div class="intro"><p class="sur" data-r>Ce qui est prévu</p><h2 class="t2 fondu-mots">' + mots('Partir l’esprit tranquille, ça se prépare.') + '</h2>' +
     '<p class="chapo" data-r="2">Une garde sérieuse ne repose pas sur la bonne volonté : elle s’écrit. Avant votre départ, quatre choses sont réglées.</p></div>' +
     GAR.map(function (g, i) { return '<div class="garantie" data-g="' + i + '"><div class="photo-tel">' + cadre(PH[g[0]], { sizes: '100vw', recadre: true }) + '</div><h3 class="t2" data-r>' + e(g[1]) + '</h3><p data-r="2">' + e(g[2]) + '</p><p class="detail" data-r="3">' + g[3] + '</p></div>'; }).join('') +
@@ -363,7 +363,7 @@
   var R = [];
   function motC(groupe, val, txt, actif) { return '<button class="mot-c" type="button" data-' + groupe + '="' + val + '" aria-pressed="' + (actif ? 'true' : 'false') + '">' + e(txt) + '</button>'; }
   R.push('<section class="bloc premier deroule-haut fond2"><div class="large grille"><div><p class="sur" data-r>Votre garde, jour par jour</p><h1 class="t1 fondu-mots">' + mots('Dites-moi tout,') + ' <em>' + mots('je vous montre.') + '</em></h1>' +
-    '<p class="chapo" data-r="2">Vos dates, votre animal, la garde qui vous convient : le déroulé s’écrit tout de suite, de la rencontre chez vous à votre retour. Touchez un jour pour lire les nouvelles que vous recevriez.</p>' +
+    '<p class="chapo" data-r="2">Vos dates et votre animal : voici sa garde, de la rencontre à votre retour. Touchez un jour pour lire ses nouvelles.</p>' +
     '<div class="bilan" data-r="3"><div><b class="num" id="b-jours">8</b><span id="b-jours-l">jours</span></div><div><b class="num" id="b-pass">14</b><span id="b-pass-l">passages</span></div><div><b class="num" id="b-nouv">7</b><span>jours de nouvelles</span></div></div>' +
     '<p class="saison" id="saison" role="status"></p></div>' +
     '<form class="phrase" id="phrase" data-r="2" onsubmit="return false"><span class="ligne">Je pars le <label class="cache-a11y" for="du">Date de départ</label><input type="date" id="du"> et je rentre le <label class="cache-a11y" for="au">Date de retour</label><input type="date" id="au">.</span>' +
@@ -427,7 +427,7 @@
   var QUAND = ['En semaine', 'Le week-end', 'En soirée'];
   Rv.push('<section class="rdv premier"><div class="photo-r">' + cadre(P[3] ? P[3].f : PH.rdv, { sizes: '50vw' }) + '<p class="legende-r">La rencontre se fait chez vous, avec lui. Elle dure le temps qu’il faut.</p></div>' +
     '<div class="formulaire"><p class="sur" data-r>Demander une rencontre</p><h1 class="t1 fondu-mots">' + mots('Faisons') + ' <em>' + mots('connaissance.') + '</em></h1>' +
-    '<p class="chapo" data-r="2">' + (GRATUIT ? 'La rencontre est offerte et ne vous engage à rien. ' : 'Avant toute garde, on se rencontre chez vous. ') + 'Composez votre demande : elle part de votre téléphone.</p>' +
+    '<p class="chapo" data-r="2">' + (GRATUIT ? 'La rencontre est offerte et ne vous engage à rien.' : 'Avant toute garde, on se rencontre chez vous.') + ' ' + e(PRENOM || F.nom) + ' vous répond pour fixer le jour.</p>' +
     '<div class="recap" data-r="3"><div class="rl"><span>Animal</span><b id="r-animal"></b></div><div class="rl"><span>Dates</span><b id="r-dates"></b></div><div class="rl"><span>Garde</span><b id="r-garde"></b></div><a class="lien" href="#deroule" data-aller="deroule">Modifier le déroulé</a></div>' +
     '<div class="champs" data-r="3"><label>Votre prénom<input id="v-prenom" autocomplete="given-name"></label><label>Votre commune<input id="v-commune" autocomplete="address-level2"></label>' +
     '<label>Son nom<input id="v-nom" autocomplete="off"></label><label>Son âge, sa race<input id="v-race" autocomplete="off"></label>' +
@@ -437,7 +437,7 @@
     '<div class="message" data-r><p class="sur">Votre message</p><pre id="msg"></pre></div>' +
     '<div class="envoyer">' + (F.mobile ? '<a class="bt" id="env-sms" href="#">Envoyer par SMS</a>' : '') + (F.mail ? '<a class="bt' + (F.mobile ? ' creux' : '') + '" id="env-mail" href="#">Envoyer par mail</a>' : '') +
     '<button class="bt creux" type="button" id="env-copie">Copier le message</button></div><p class="copie-ok" id="copie-ok" role="status"></p>' +
-    '<p class="rien">Rien ne part de ce site : le message s’ouvre sur votre téléphone ou dans votre messagerie, et c’est vous qui l’envoyez.</p>' +
+    '<p class="rien">Aucun paiement en ligne.</p>' +
     '<div class="coord">' + (F.mobile ? '<a href="tel:' + chiffres(F.mobile) + '">' + e(F.mobile) + '</a>' : '') + (F.fixe ? '<a href="tel:' + chiffres(F.fixe) + '">' + e(F.fixe) + '</a>' : '') + (F.mail ? '<a href="mailto:' + e(F.mail) + '">' + e(F.mail) + '</a>' : '') + '</div>' +
     '</div></section>');
 
@@ -499,6 +499,7 @@
       p = Math.max(0, Math.min(1, p));
       var q = 1 - (1 - p) * (1 - p) * (1 - p);
       var v = Math.round(q * 400) / 400;
+      if (v > 0.96) v = 1; // 10/12 : pas de fin liseré sombre au bord d'une photo presque découverte
       if (v === o.v) continue;
       o.v = v;
       var a = (1 - v) * (TEL ? 5 : 11), b = (1 - v) * (TEL ? 4 : 9);
@@ -579,8 +580,9 @@
     if (CALME) { montrer(p); versHaut(); return; }
     enCours = true;
     var i = PAGES.map(function (x) { return x[0]; }).indexOf(p);
-    $('small', fondu).textContent = 'Chapitre ' + (i + 1) + ' sur ' + PAGES.length;
-    $('b', fondu).textContent = PAGES[i][2];
+    // 10/12 : le carton ne répète plus le titre que la page affiche juste après, il dit seulement le chapitre
+    $('small', fondu).textContent = (i + 1) + ' sur ' + PAGES.length;
+    $('b', fondu).textContent = 'Chapitre ' + ['un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept'][i];
     fondu.classList.add('on');
     setTimeout(function () {
       setTimeout(function () { fondu.classList.remove('on'); }, 380);
@@ -852,4 +854,20 @@
       }
     });
   })();
+})();
+
+/* 10/12 (passe qualité) : typographie française partout, même dans les textes écrits plus tard par le script :
+   espace insécable devant : ; ! ? » et après «, pour qu'aucun signe ne reste seul en début de ligne. */
+(function () {
+  var RX = / ([:;!?»])/g, RX2 = /« /g;
+  function fix(n) {
+    if (n.nodeType === 3) { var v = n.nodeValue; if (v.indexOf(' ') >= 0) { var w = v.replace(RX, ' $1').replace(RX2, '« '); if (w !== v) n.nodeValue = w; } }
+    else if (n.nodeType === 1 && !/^(SCRIPT|STYLE|TEXTAREA|INPUT|PRE)$/.test(n.nodeName)) { for (var c = n.firstChild; c; c = c.nextSibling) fix(c); }
+  }
+  function go() {
+    fix(document.body);
+    new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') fix(m.target); else m.addedNodes.forEach(fix); }); })
+      .observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
 })();

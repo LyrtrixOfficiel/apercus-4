@@ -208,7 +208,7 @@
       pas.map(function (p, i) { return '<div class="pas' + (i ? '' : ' actif') + '" data-pas="' + i + '">' + photo(R.seance[i], 'tel') + '<p class="quand">' + p[0] + '</p><h2 class="t2">' + p[1] + '</h2><p>' + p[2] + '</p>' + (p[3] ? '<p class="duree">' + p[3] + '</p>' : '') + '</div>'; }).join('') +
       '</div></section>';
     h += '<section class="bloc" data-teinte="' + teinte(R.seance[5]) + '"><div class="mesure viser"><div><p class="etiq apparait">Ce que l’on peut viser</p><h2 class="t2 apparait">Touchez ce qui compte pour vous.</h2><p class="mots-choix apparait">' +
-      OBJ.map(function (o, i) { return '<button type="button" data-obj="' + i + '" aria-pressed="false">' + o[0] + '</button>' + (i < OBJ.length - 1 ? '<span class="virg">, </span>' : '<span class="virg">.</span>'); }).join('') +
+      OBJ.map(function (o, i) { return '<span class="mot-v"><button type="button" data-obj="' + i + '" aria-pressed="false">' + o[0] + '</button>' + (i < OBJ.length - 1 ? '<span class="virg">,</span></span> ' : '<span class="virg">.</span></span>'); }).join('') +
       '</p></div><div class="explique apparait" aria-live="polite"><p class="t3">' + OBJ[0][1] + '</p><p>' + OBJ[0][2] + '</p><p class="garde doux">Ce que vous touchez ici est repris dans votre demande de projet. Aucun résultat n’est promis : on observe, on note, on ajuste.</p></div></div></section>';
     h += '<section class="plein cartel-photo" data-teinte="' + teinte(R.prepare) + '">' + photo(R.prepare, 'travelling', ' data-sombre') +
       '<div class="boite apparait"><p class="etiq">De votre côté</p><h2 class="t2">Ce que l’établissement <em>prépare</em>.</h2><ul class="reperes">' +
@@ -262,8 +262,8 @@
     var td = typeDefaut();
     var h = '<section class="projet" id="composer" data-teinte="' + teinte(R.etab[td]) + '"><div class="ecran" data-sombre>' + TYPES.map(function (t) { return photo(R.etab[t], t === td ? 'actif' : '', ' data-type="' + t + '"'); }).join('') +
       '<div class="legende"><p class="etiq">Votre établissement</p><p class="t3" id="leg-type">' + ETAB[td].leg + '</p></div></div>' +
-      '<div class="compose"><p class="etiq">Composer votre projet</p><h1 class="t2">Dites-nous qui vous êtes, <em>la demande s’écrit toute seule</em>.</h1>' +
-      '<p class="lead">Rien ne part sans vous : à la fin, le message s’ouvre dans votre téléphone (SMS) ou votre messagerie, prêt à envoyer.</p><div style="height:2.2em"></div>' +
+      '<div class="compose"><p class="etiq">Composer votre projet</p><h1 class="t2">Parlons de <em>votre projet</em>.</h1>' +
+      '<p class="lead">Quelques choix, vos coordonnées : votre demande est prête à envoyer à ' + e(prenom || nom) + '.</p><div style="height:2.2em"></div>' +
       q('type', 'Vous êtes', TYPES.map(function (t) { return [t, ETAB[t].nom]; }), false, td) +
       q('groupe', 'Pour combien de personnes', [['un', 'Une personne'], ['petit', '2 à 4'], ['moyen', '5 à 8'], ['plus', 'Plus, à voir ensemble']], false, 'moyen') +
       q('rythme', 'À quel rythme', [['decouverte', 'Une séance pour découvrir'], ['cycle', 'Un cycle de quelques séances'], ['semaine', 'Chaque semaine'], ['avoir', 'À définir ensemble']], false, 'decouverte') +
@@ -278,7 +278,7 @@
       '<div class="boutons">' + (F.mobile ? '<a class="bt fort" id="envoi-sms" href="#">Envoyer par SMS <span class="fl" aria-hidden="true">→</span></a>' : '') +
       (F.mail ? '<a class="bt' + (F.mobile ? '' : ' fort') + '" id="envoi-mail" href="#">Envoyer par mail <span class="fl" aria-hidden="true">→</span></a>' : '') +
       '<button class="bt" type="button" id="copier">Copier le message</button></div>' +
-      '<p class="note">Le message part depuis votre téléphone ou votre messagerie, vers ' + e(prenom || nom) + '. Rien n’est envoyé par ce site.</p></div></div></section>';
+      '</div></div></section>';
 
     h += '<section class="bloc" data-teinte="' + teinte(R.questions) + '"><div class="mesure deux-col"><div><p class="etiq apparait">Questions des établissements</p><h2 class="t2 apparait">Ce que l’on nous <em>demande souvent</em>.</h2></div><div class="questions apparait">' +
       [['Et les allergies, les peurs ?', 'On les connaît avant la première séance. Une personne allergique ou qui a peur ne participe pas, ou regarde de loin si elle le souhaite. Personne n’est jamais obligé de toucher.'],
@@ -318,6 +318,24 @@
     '<main>' + PAGES.map(function (p) { return '<div class="page" id="page-' + p.id + '" data-nom="' + p.id + '">' + corps[p.id]() + '</div>'; }).join('') + '</main>' + pied() +
     '<div class="agrand" role="dialog" aria-modal="true" aria-label="Agrandissement"></div>';
   document.body.insertAdjacentHTML('beforeend', html);
+  // typographie : jamais de « ? » ou de « : » seul en début de ligne (espace insécable)
+  function insecables(racine) {
+    var tw = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT), n;
+    while ((n = tw.nextNode())) { var t = n.nodeValue; if (/ [?!:;»]|« /.test(t) && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) n.nodeValue = t.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« '); }
+  }
+  insecables(document.body);
+  // questions : ouverture et fermeture qui glissent (hauteur animée), jamais brutales
+  Array.prototype.forEach.call(document.querySelectorAll('.questions details'), function (d) {
+    var s = d.querySelector('summary');
+    s.addEventListener('click', function (ev) {
+      ev.preventDefault(); if (d.__anim) return;
+      var debut = d.offsetHeight, fin;
+      if (d.open) { d.classList.add('ferme'); fin = s.offsetHeight + 1; } else { d.open = true; fin = d.offsetHeight; }
+      d.__anim = 1; d.style.overflow = 'hidden'; d.style.height = debut + 'px'; d.offsetHeight;
+      d.style.transition = 'height .65s cubic-bezier(.4, 0, .2, 1)'; d.style.height = fin + 'px';
+      setTimeout(function () { if (d.classList.contains('ferme')) { d.open = false; d.classList.remove('ferme'); } d.style.height = d.style.overflow = d.style.transition = ''; d.__anim = 0; if (lenis) lenis.resize(); }, 680);
+    });
+  });
 
   var lumiere = $('.lumiere'), tete = $('.tete'), barre = $('.barre'), rideau = $('.rideau');
   var PAPIER = getComputedStyle(H).getPropertyValue('--papier').trim() || '#f4efe7';
@@ -380,16 +398,22 @@
   // l'en-tête est « sur photo » quand le milieu de sa barre passe au-dessus d'une photo sombre
   function verifierTete() {
     if (!sombres || !barre) return;
-    var rb = barre.getBoundingClientRect(), y = Math.round(rb.top + rb.height / 2), W = innerWidth, sur = sombres.size > 0;
+    var rb = barre.getBoundingClientRect(), y = Math.round(rb.top + rb.height / 2), W = innerWidth, sur = sombres.size > 0, texte = false;
     // trois points sous la barre : il suffit qu'un seul tombe sur un cartel clair pour que la barre reprenne son fond
     if (sur) [0.12, 0.55, 0.86].forEach(function (k) {
       if (!sur) return;
       var pile = document.elementsFromPoint(Math.round(W * k), y), el = null;
       for (var i = 0; i < pile.length; i++) { if (!pile[i].closest('.tete, .lumiere, .rideau, .ouv-nom') && pile[i] !== H && pile[i] !== document.body) { el = pile[i]; break; } }
       if (!el || el.closest('.boite, .cartel, .disp-b .ouverture .texte-photo, .disp-c .ouverture .texte-photo') || !el.closest('[data-sombre], .photo, .plein')) sur = false;
+      // du texte (titre, lien, paragraphe) sous la barre : elle prend un fond plein pour ne pas s'y mêler
+      if (sur && !texte) [y, Math.round(rb.bottom - 3)].forEach(function (yy) {
+        var p2 = document.elementsFromPoint(Math.round(W * k), yy);
+        for (var j = 0; j < p2.length; j++) { var x = p2[j]; if (x.closest('.tete, .lumiere, .rideau, .ouv-nom') || x === H || x === document.body) continue; if (!x.closest('.photo') && x.matches('h1, h2, h3, h4, p, a, li, dt, dd, button, label, blockquote, em, b, span')) texte = true; break; }
+      });
     });
     if (sur !== tete.classList.contains('sur-photo')) tete.classList.toggle('sur-photo', sur);
-    barre.style.backgroundColor = sur ? 'transparent' : (lumiere.style.backgroundColor || '');
+    tete.classList.toggle('sur-texte', sur && texte);
+    barre.style.backgroundColor = sur ? (texte ? 'var(--profond)' : 'transparent') : (lumiere.style.backgroundColor || '');
   }
   function observerSombres() {
     $$('[data-sombre]').forEach(function (el) {
@@ -587,12 +611,12 @@
   }
   function aller(id, ancre) {
     if (enCours) return;
-    fermerMenu();
+    fermerMenu(); if (ag && ag.classList.contains('ouvert')) agFermer();
     if (id === pageActive) { if (ancre) allerA(document.getElementById(ancre)); else if (lenis) lenis.scrollTo(0, { duration: 1.2 }); else window.scrollTo(0, 0); return; }
     if (calme) { afficher(id); enHaut(); if (ancre) setTimeout(function () { allerA(document.getElementById(ancre)); }, 60); return; }
     enCours = true;
     var pid = premiere(id), p = PAGES.filter(function (x) { return x.id === id; })[0];
-    rideau.innerHTML = photo(pid).replace(/<span class="illu">.*?<\/span>/, '') + '<div class="dans"><p class="etiq">' + e(nom) + '</p><p class="t1">' + p.titre + '</p></div>';
+    rideau.innerHTML = photo(pid).replace(/<span class="illu">.*?<\/span>/, '') + '';
     var f = rideau.querySelector('.photo'); charger(f, true);
     rideau.classList.add('visible');
     setTimeout(function () {
@@ -613,6 +637,7 @@
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest('[data-page]');
+    if (a && rideau) { if (ev.clientX || ev.clientY) { rideau.style.setProperty('--cx', ev.clientX + 'px'); rideau.style.setProperty('--cy', ev.clientY + 'px'); } else { rideau.style.removeProperty('--cx'); rideau.style.removeProperty('--cy'); } }
     if (a) { ev.preventDefault(); aller(a.getAttribute('data-page'), a.getAttribute('data-ancre')); return; }
     var d = ev.target.closest('[data-dans]');
     if (d) { ev.preventDefault(); allerA(document.getElementById(d.getAttribute('data-dans'))); }

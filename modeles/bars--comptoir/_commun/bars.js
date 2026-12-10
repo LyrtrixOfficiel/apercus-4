@@ -332,7 +332,7 @@
       '<div class="ca-detail"><p>' + nb(c.texte) + '</p><ul class="ca-items">' + items + '</ul>' + (vraie ? '' : '<p class="ca-prix">Exemple de carte : vos boissons et vos prix ici.</p>') + '</div></li>';
   }).join('');
   var carteImgs = CATS.map(function (k, i) { return '<figure class="ca-img' + (i === 0 ? ' on' : '') + '" data-cat="' + k + '">' + img(ph('carte-' + k), CARTE[k].titre, '50vw') + '</figure>'; }).join('');
-  var pCarte = '<section class="tete-page tp-carte" style="--fond:url(\'' + fond(ph('carte-tete')) + '\')">' + lampes(6, 'l-page') + '<div class="tp-int"><p class="surtitre">La carte</p><h1 class="titre-p">' + mots('Au comptoir') + '</h1><p class="tp-lead">' + nb(T.accroche) + '</p></div><div class="comptoir-bord" aria-hidden="true"></div></section>' +
+  var pCarte = '<section class="tete-page tp-carte" style="--fond:url(\'' + fond(ph('carte-tete')) + '\')">' + lampes(6, 'l-page') + '<div class="tp-int"><p class="surtitre">La carte</p><h1 class="titre-p">' + mots('Ce qu’on sert') + '</h1><p class="tp-lead">' + nb(T.accroche) + '</p></div><div class="comptoir-bord" aria-hidden="true"></div></section>' +
     '<section class="carte"><ol class="ca-liste">' + carteIndex + '</ol><div class="ca-cadre">' + carteImgs + '<p class="ca-leg">Photos d’illustration</p></div></section>' +
     (HAP ? '<section class="happy"><div class="hp-int"><p class="surtitre">Happy hour</p><p class="hp-heures">' + mots(joursTxt(HAP.filter(function (r) { return r.length; })[0] || [])) + '</p><p>' + (typeof F.happyhour === 'object' ? 'Les jours et les heures sont sur l’ardoise.' : 'Chaque jour d’ouverture.') + ' Les prix doux de la happy hour s’affichent ici, et les boissons sans alcool en font partie.</p></div>' +
       '<div class="hp-jours">' + JOURS_C.map(function (c, i) { return '<span class="' + (HAP[i].length ? 'oui' : 'non') + (i === NOW.j ? ' auj' : '') + '">' + c + '</span>'; }).join('') +
@@ -347,7 +347,7 @@
     '<ul class="billets">' + [3, 10, 17].map(function (n) { var x = jourPlus(((4 - NOW.j + 7) % 7) + n - 3); return '<li><b>' + maj(JOURS[x.j]) + ' ' + x.jour + ' ' + MOIS[x.mois] + '</b><span>Ici, le nom du groupe</span></li>'; }).join('') + '</ul></div></section>';
   if (a('jeux') || a('matchs')) blocs += '<section class="jeux"><figure class="je-photo photo">' + img(ph('jeux'), '', '40vw') + '</figure><div class="je-texte"><p class="surtitre">' + (a('jeux') ? 'Fléchettes, baby-foot' : 'Les matchs') + '</p><h2 class="titre-s">' + (a('jeux') ? 'On joue <em>entre deux verres</em>.' : 'Les grands matchs, <em>sur grand écran</em>.') + '</h2><p>' + (a('jeux') ? 'Une partie de fléchettes, un baby-foot, les revanches qui s’enchaînent : le bar est aussi une salle de jeux.' : 'Les soirs de match, la salle vibre ensemble. Le calendrier des retransmissions s’affiche ici.') + '</p></div></section>';
   if (!blocs) blocs = '<section class="scene sans-scene"><figure class="sc-photo photo">' + img(ph('scene'), '', '60vw') + '</figure><div class="sc-texte"><p class="surtitre">Les rendez-vous</p><h2 class="titre-s">Des soirées <em>qui reviennent</em>.</h2><p>' + nb(Object.keys(T.semaine).slice(0, 3).map(function (j) { return T.semaine[j]; }).join(', ')) + ' : les rendez-vous de la semaine donnent une raison de revenir. Les vôtres s’écrivent sur l’ardoise.</p></div></section>';
-  var pProgramme = '<section class="tete-ardoise">' + lampes(5, 'l-page') + '<div class="ta-texte"><p class="surtitre">Le programme</p><h1 class="titre-p">' + mots('L’ardoise') + '</h1><p class="tp-lead">Ce qui se passe au comptoir cette semaine' + (HOR ? ', avec les horaires de chaque jour' : '') + '.</p></div>' + ardoise(true) + '</section>' + blocs +
+  var pProgramme = '<section class="tete-ardoise">' + lampes(5, 'l-page') + '<div class="ta-texte"><p class="surtitre">Le programme</p><h1 class="titre-p">' + mots('Les soirées') + '</h1><p class="tp-lead">Ce qui se passe au bar cette semaine' + (HOR ? ', avec les horaires de chaque jour' : '') + '.</p></div>' + ardoise(true) + '</section>' + blocs +
     '<section class="cta-fin petite" style="--fond:url(\'' + fond(ph('cta')) + '\')"><div class="cf-int"><p class="cf-grand">' + mots('Une soirée vous tente ?') + '</p><div class="actions">' + resaLien + '</div></div></section>';
 
   /* ---- 4. réserver ---- */
@@ -363,7 +363,7 @@
     '<fieldset><legend>Pour quelle occasion&nbsp;?</legend><div class="puces" id="rz-occ">' + occasions.map(function (o, i) { return '<button type="button" data-v="' + e(o) + '"' + (i === 0 ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + e(o) + '</button>'; }).join('') + '</div></fieldset>' +
     '<div class="rz-ligne"><label>Votre prénom <input type="text" id="rz-prenom" autocomplete="given-name" maxlength="40"></label><label>Un mot <input type="text" id="rz-mot" maxlength="140" placeholder="une table en terrasse, un gâteau…"></label></div>' +
     '</form><aside class="ticket-zone"><div class="ticket" aria-live="polite"><p class="tk-nom">' + e(NOM) + '</p><p class="tk-sous">' + e(METIER) + ', ' + e(VILLE) + '</p><div class="tk-lignes" id="tk-lignes"></div><p class="tk-msg" id="tk-msg"></p></div>' +
-    '<div class="tk-actions" id="tk-actions"></div><p class="tk-note">Rien ne part tout seul : le message s’ouvre sur votre téléphone, vous l’envoyez vous-même.</p></aside></section>';
+    '<div class="tk-actions" id="tk-actions"></div><p class="tk-note">Le bar vous répond pour confirmer.</p></aside></section>';
 
   /* ---- 5. venir ---- */
   var adr = F.adresse || '';
@@ -400,6 +400,12 @@
     (credits ? '<p class="pi-credits">Photos d’illustration (Pexels) : ' + e(credits) + '. À remplacer par les vôtres.</p>' : '') +
     '<div class="pi-bas"><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura</span></a><p>Cette maquette vous plaît&nbsp;? Répondez simplement au message.</p></div></footer>';
   D.body.insertAdjacentHTML('afterbegin', corps);
+  /* 10/12 : espaces insécables avant ? : ! ; et après « (jamais de ponctuation seule en début de ligne) */
+  (function () {
+    var tw = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT), n, l = [];
+    while ((n = tw.nextNode())) if (/ [?:!;»]|« /.test(n.nodeValue) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) l.push(n);
+    l.forEach(function (x) { x.nodeValue = x.nodeValue.replace(/ ([?:!;»])/g, ' $1').replace(/« /g, '« '); });
+  })();
 
   /* ================= les mouvements ================= */
   var lenis = null;
@@ -418,7 +424,7 @@
   /* apparitions au défilement */
   var vus = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); vus.unobserve(x.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }) : null;
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.1 }) /* 10/12 : un peu plus haut dans l'écran */ : null;
   /* animations sans fin : en pause hors de l'écran */
   var dehors = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (x) { x.target.classList.toggle('hors', !x.isIntersecting); });
@@ -530,10 +536,15 @@
   cesoirMaj();
 
   /* ---------------- la carte : un rayon à la fois ---------------- */
+  /* 10/12 : la hauteur ouverte suit le contenu (avant : 520 px fixes, une vraie carte longue aurait été coupée) */
+  function hauteurRayon(x) { var d = $('.ca-detail', x); if (d) d.style.maxHeight = x.classList.contains('on') ? (d.scrollHeight + 40) + 'px' : '0px'; }
+  $$('.ca-cat').forEach(hauteurRayon);
+  window.addEventListener('load', function () { $$('.ca-cat').forEach(hauteurRayon); });
+  if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { $$('.ca-cat').forEach(hauteurRayon); });
   $$('.ca-nom').forEach(function (b) {
     function ouvrir() {
       var li = b.parentNode, k = li.getAttribute('data-cat');
-      $$('.ca-cat').forEach(function (x) { var on = x === li; x.classList.toggle('on', on); $('.ca-nom', x).setAttribute('aria-expanded', on); });
+      $$('.ca-cat').forEach(function (x) { var on = x === li; x.classList.toggle('on', on); $('.ca-nom', x).setAttribute('aria-expanded', on); hauteurRayon(x); });
       $$('.ca-img').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-cat') === k); });
       if (lenis) setTimeout(function () { lenis.resize(); }, 500);
     }
@@ -640,7 +651,7 @@
       : 'Bonjour, je voudrais réserver une table pour ' + R.n + (R.n > 1 ? ' personnes ' : ' personne ') + quandT + occ + '.';
     if (R.mot) m += ' ' + R.mot.charAt(0).toUpperCase() + R.mot.slice(1) + (/[.!?]$/.test(R.mot) ? '' : '.');
     m += R.prenom ? ' Merci, ' + R.prenom + '.' : ' Merci !';
-    return m;
+    return m.replace(/ ([!?;:])/g, ' $1');
   }
   function ticket() {
     var l = [[R.mode === 'privat' ? 'Privatisation' : 'Table', R.n + ' pers.'], ['Jour', R.jour ? jourTxt(R.jour) : 'à choisir'], ['Heure', R.heure || 'à choisir'], ['Occasion', R.occ || '']];

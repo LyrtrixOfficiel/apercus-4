@@ -22,7 +22,7 @@
   /* Un titre découpé en mots : chaque mot est insécable (il ne se coupe jamais) et monte de derrière sa ligne. */
   function mots(html) {
     var out = [], dans = false, i = 0;
-    String(html).split(/\s+/).forEach(function (w) {
+    String(html).replace(/ ([?!:;»])/g, "\u202f$1").split(/[ \t\n\r]+/).forEach(function (w) {
       if (!w) return;
       if (w.indexOf('<em>') === 0) { dans = true; w = w.slice(4); }
       var fin = w.match(/<\/em>([,.;:!?]*)$/), apres = '';
@@ -238,7 +238,7 @@
     var m = auj.getMonth(), d = auj.getDate();
     if ((m === 10 && d >= 10) || (m === 11 && d <= 24)) {
       var noel = new Date(auj.getFullYear(), 11, 25), n = Math.ceil((noel - new Date(auj.getFullYear(), m, d)) / 864e5);
-      return { mois: m === 11 ? 'Décembre' : 'Avant Noël', t: 'Offrez un <em>moment</em> pour Noël.', c: n === 1 ? 'Noël, c’est demain : le bon cadeau se prépare en quelques minutes.' : 'Noël dans ' + n + ' jours : il est encore temps, et rien ne se perd dans le courrier.', occ: 'Noël' };
+      return { mois: m === 11 ? 'Décembre' : 'Avant Noël', t: 'Offrez un <em>moment</em> pour Noël.', c: n === 1 ? 'Noël, c’est demain : le bon cadeau se prépare en quelques minutes.' : 'Noël dans ' + n + ' jours : il est encore temps.', occ: 'Noël' };
     }
     if (m === 11 || (m === 0 && d <= 10)) return { mois: 'Pour la nouvelle année', t: 'Commencez l’année <em>en douceur</em>.', c: 'Un soin à offrir, ou à vous offrir, pour bien commencer.', occ: 'La nouvelle année' };
     if (m === 1 && d <= 14) return { mois: 'Février', t: 'Pour la <em>Saint-Valentin</em>.', c: 'Un soin à deux, ou un bon cadeau glissé dans une enveloppe.', occ: 'La Saint-Valentin' };
@@ -336,8 +336,8 @@
       '<span class="so-m">' + dur(s.m) + '</span><span class="so-p">' + ici('votre tarif') + '</span>' +
       '<button type="button" class="so-b" data-ajout="' + s.k + '" aria-pressed="false"><span class="so-b1">Ajouter</span><span class="so-b2">Ajouté</span></button></li>';
   }
-  var carteH = '<header class="p-tete cadre-l"><div>' + lab('La carte des soins') + titre('h1', 'Prenez le temps <em>de choisir</em>.', 'enorme') + '</div>' +
-    '<p class="p-intro rv">' + maj(NOMBRES[fams.length] || fams.length) + ' familles de soins, ' + nbSoins + ' soins, leurs durées. Ajoutez ceux qui vous tentent : ' + (tel ? 'votre demande de rendez-vous s’écrit toute seule, et part par SMS depuis votre téléphone.' : 'votre demande de rendez-vous s’écrit toute seule.') + '</p></header>' +
+  var carteH = '<header class="p-tete cadre-l"><div>' + lab(fams.length === 1 ? nbSoins + ' soins' : e(maj(NOMBRES[fams.length] || String(fams.length))) + ' familles, ' + nbSoins + ' soins') + titre('h1', 'Prenez le temps <em>de choisir</em>.', 'enorme') + '</div>' +
+    '<p class="p-intro rv">Chaque soin avec sa durée. Ajoutez ceux qui vous tentent, puis demandez votre rendez-vous.</p></header>' +
     '<div class="carte cadre-l"><nav class="sommaire" aria-label="Familles de soins"><p class="lab">Sommaire</p><ol>' + fams.map(function (f) {
       return '<li><a href="#carte" data-fam-ancre="' + f + '"><span class="t">' + FAM[f].t + '</span><small>' + FAM[f].l.length + '</small></a></li>';
     }).join('') + '</ol><p class="som-n">Durées indicatives. ' + ici('Vos tarifs') + ' prendront place en face de chaque soin.</p></nav>' +
@@ -361,7 +361,7 @@
     ['Faut-il venir démaquillée ?', 'Ce n’est pas nécessaire : le soin commence toujours par un démaquillage doux.'],
     ['Et si ma peau est sensible, ou réagit vite ?', 'Dites-le au moment de prendre rendez-vous. Les produits sont choisis en conséquence, et l’on vous demande votre avis à chaque étape.'],
     ['Peut-on venir à deux ?', 'Oui, il suffit de le préciser : les rendez-vous sont organisés pour que vous soyez prises au même moment, ou l’une après l’autre.']];
-  var maisonH = '<header class="p-tete p-tete-m cadre-l"><div>' + lab(domicile ? 'À domicile' : nomMaison) + titre('h1', domicile ? 'L’institut <em>vient à vous</em>.' : 'La maison, <em>de l’intérieur</em>.', 'enorme') + '</div></header>' +
+  var maisonH = '<header class="p-tete p-tete-m cadre-l"><div>' + lab(e(metierLigne) + ' ' + e(ouLigne)) + titre('h1', domicile ? 'L’institut <em>vient à vous</em>.' : 'La maison, <em>de l’intérieur</em>.', 'enorme') + '</div></header>' +
     cadre(domicile ? 'dom1' : 'maison1', 'm-bande px cadre-l', domicile ? 'Le linge et les produits du soin' : 'La cabine de soin', { sizes: '100vw', leg: 'Photo d’illustration' }) +
     '<section class="m-texte cadre-l"><div class="m-col">' + titre('h2', domicile ? 'Tout arrive <em>avec moi</em>.' : 'Un lieu <em>calme</em>, tenu avec soin.', 'moyen') +
     '<p class="lettrine rv">' + (domicile
@@ -376,7 +376,7 @@
   /* ---------- les bons cadeaux ---------- */
   var optSoins = fams.map(function (f) { return '<optgroup label="' + FAM[f].t + '">' + FAM[f].l.map(function (s) { return '<option value="' + s.k + '">' + s.t + ' (' + dur(s.m) + ')</option>'; }).join('') + '</optgroup>'; }).join('');
   var cadeauxH = '<header class="p-tete cadre-l"><div>' + lab(e(S.mois)) + titre('h1', 'Offrir <em>un moment</em>.', 'enorme') + '</div>' +
-    '<p class="p-intro rv">' + S.c + ' Composez le bon ci-dessous : la carte se remplit sous vos yeux, retournez-la pour lire le mot, puis envoyez la demande.</p></header>' +
+    '<p class="p-intro rv">' + S.c + ' Un soin ou un montant, un mot de votre main : ' + (domicile ? 'je prépare' : 'on prépare') + ' le bon pour vous.</p></header>' +
     '<section class="bc cadre-l"><div class="bc-vis"><div class="bc-colle">' + carteBon('bon-p') + '<button type="button" class="bt trait bc-tourne" id="bc-tourne"><span>Retourner la carte</span></button></div></div>' +
     '<form class="bc-f form" id="bc-f" autocomplete="off" novalidate>' +
     '<fieldset><legend class="lab">Pour qui ?</legend><div class="ch2"><label class="champ"><span>Son prénom</span><input name="pour" maxlength="30" placeholder="Marie"></label><label class="champ"><span>De la part de</span><input name="de" maxlength="30" placeholder="Paul et les enfants"></label></div></fieldset>' +
@@ -391,7 +391,7 @@
       return '<label class="opt"><input type="radio" name="rec" value="' + e(o) + '"' + (i === 0 ? ' checked' : '') + '><span>' + e(o) + '</span></label>';
     }).join('') + '</div></fieldset>' +
     '<label class="champ"><span>Un mot, écrit au dos du bon</span><textarea name="mot" rows="3" maxlength="160" placeholder="Prenez ce temps pour vous. Vous le méritez."></textarea></label>' +
-    '<div class="envoi"><p class="lab">Votre demande</p><p class="msg" id="bc-msg"></p><div class="bts" id="bc-bts"></div><p class="note">Rien ne part tout seul : le message s’ouvre sur votre téléphone, vous le relisez et vous l’envoyez. ' + ici('Ici, vos moyens de règlement') + '.</p></div></form></section>' +
+    '<div class="envoi"><p class="lab">Votre demande</p><p class="msg" id="bc-msg"></p><div class="bts" id="bc-bts"></div><p class="note">Le message s’ouvre sur votre téléphone, prêt à être envoyé. ' + ici('Ici, vos moyens de règlement') + '.</p></div></form></section>' +
     '<section class="bc-bas cadre-l">' + cadre('cadeau2', 'bc-ph px', 'Des cadeaux emballés', { sizes: '100vw', leg: 'Photo d’illustration' }) + '</section>';
   C.cadeaux = cadeauxH;
 
@@ -407,8 +407,8 @@
     return out;
   }
   var JP = prochainsJours();
-  var rdvH = '<header class="p-tete cadre-l"><div>' + lab('Rendez-vous') + titre('h1', 'Votre <em>rendez-vous</em>.', 'enorme') + '</div>' +
-    '<p class="p-intro rv">Choisissez vos soins, deux ou trois jours qui vous arrangent, un moment de la journée. La carte de rendez-vous se remplit ; ' + (tel ? 'elle part par SMS depuis votre téléphone, et ' + (domicile ? 'je vous réponds' : 'l’on vous répond') + ' pour fixer l’heure.' : 'il ne reste qu’à l’envoyer.') + '</p></header>' +
+  var rdvH = '<header class="p-tete cadre-l"><div>' + lab(e(nom)) + titre('h1', 'Choisir <em>son moment</em>.', 'enorme') + '</div>' +
+    '<p class="p-intro rv">Vos soins, deux ou trois jours qui vous arrangent, un moment de la journée : ' + (domicile ? 'je vous réponds' : 'on vous répond') + ' pour fixer l’heure.</p></header>' +
     '<section class="rdv cadre-l"><form class="rdv-f form" id="rdv-f" autocomplete="off" novalidate>' +
     '<fieldset><legend class="lab">Vos soins</legend><div class="rdv-soins" id="rdv-soins"></div><p class="rdv-vide note" id="rdv-vide">Aucun soin choisi pour l’instant. <a class="lien" href="#carte" data-page-lien="carte">Choisir dans la carte</a>, ou en ajouter un ici :</p>' +
     '<label class="champ"><span>Ajouter un soin</span><select id="rdv-ajout"><option value="">Choisir un soin</option>' + optSoins + '</select></label></fieldset>' +
@@ -423,7 +423,7 @@
     '<aside class="rdv-vis"><div class="rdv-colle"><div class="carton" id="carton"><span class="bon-cadre" aria-hidden="true"></span><div class="ca-tete">' + monogramme('ca-mono') + '<p><b class="t">' + e(nom) + '</b><small>' + e(metierLigne) + ' ' + e(ouLigne) + '</small></p></div>' +
     '<p class="lab">Carte de rendez-vous</p><dl class="ca-l"><div><dt>Pour</dt><dd data-ca="qui">' + ici('votre nom') + '</dd></div><div><dt>Soins</dt><dd data-ca="soins">' + ici('à choisir') + '</dd></div>' +
     '<div><dt>Le</dt><dd data-ca="jours">' + ici('les jours qui vous arrangent') + '</dd></div><div><dt>À</dt><dd data-ca="moment">le matin</dd></div></dl><p class="ca-dur" data-ca="duree"></p></div>' +
-    '<div class="envoi"><p class="lab">Le message</p><p class="msg" id="rdv-msg"></p><div class="bts" id="rdv-bts"></div><p class="note">Rien ne part tout seul : le message s’ouvre sur votre téléphone, vous le relisez et vous l’envoyez.</p></div></div></aside></section>' +
+    '<div class="envoi"><p class="lab">Le message</p><p class="msg" id="rdv-msg"></p><div class="bts" id="rdv-bts"></div><p class="note">Le message s’ouvre sur votre téléphone, prêt à être envoyé.</p></div></div></aside></section>' +
     '<section class="faq cadre-l"><div class="vi-tete">' + lab('Bon à savoir') + titre('h2', 'Avant de <em>venir</em>.', 'moyen') + '</div><div class="faq-l">' +
     [['Je suis en retard, ou je ne peux plus venir.', 'Prévenez simplement par SMS ou par téléphone, le plus tôt possible : le créneau pourra être proposé à quelqu’un d’autre. ' + ici('Ici, vos conditions d’annulation')],
       ['Peut-on offrir un rendez-vous ?', 'Oui, avec un bon cadeau : un soin de la carte ou un montant, et un mot de votre main. <a class="lien" href="#cadeaux" data-page-lien="cadeaux">Composer un bon cadeau</a>.'],
@@ -669,7 +669,7 @@
     var set = function (k, v) { $$('[data-bon="' + k + '"]').forEach(function (el) { if (el.closest('#bon-p') || !el.closest('.bon')) el.textContent = v; }); };
     set('quoi', quoi); set('pour', pour || 'vous'); set('de', de || 'quelqu’un qui vous aime'); set('mot', mot || 'Prenez ce temps pour vous. Vous le méritez.'); set('occ', occ);
     var t = 'Bonjour, je souhaite offrir un bon cadeau : ' + (type === 'soin' && s ? s.a : type === 'montant' ? (mt ? 'un montant de ' + mt + ' euros' : 'un montant') : 'un soin au choix de la personne') +
-      (pour ? ', pour ' + pour : '') + (de ? ', de la part de ' + de : '') + ' (' + minus(occ) + '). Réception : ' + minus(rec) + '.' + (mot ? ' Le mot à écrire au dos : « ' + mot + ' ».' : '') + ' Comment puis-je le régler ? (demande préparée sur votre site)';
+      (pour ? ', pour ' + pour : '') + (de ? ', de la part de ' + de : '') + ' (' + (/^(Noël|Saint)/.test(occ) ? occ : minus(occ)) + '). Réception : ' + minus(rec) + '.' + (mot ? ' Le mot à écrire au dos : « ' + mot + ' ».' : '') + ' Comment puis-je le régler ? (demande préparée sur votre site)';
     $('#bc-msg').textContent = t;
     $('#bc-bts').innerHTML = liensEnvoi(t, 'Bon cadeau');
     if (tourner != null && bonP) bonP.classList.toggle('dos', tourner);
@@ -860,4 +860,43 @@
   activer(ids.indexOf(depart) >= 0 ? depart : 'accueil');
   if (H.classList.contains('ouverture') && !calme && actuelle === 'accueil' && $('.page.active .heros .nom')) ouvrir();
   else { H.classList.remove('ouverture'); lancerHeros(); }
+})();
+
+/* 10/12 (passe qualité) : espace fine insécable devant ? ! : ; » et après « (jamais de signe seul en début de ligne),
+   et questions (details) qui s'ouvrent et se ferment en glissant au lieu de sauter. */
+(function () {
+  var re = / ([?!:;»])|« |\d (h|min)\b/;
+  function insec() {
+    var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, l = [];
+    while ((n = tw.nextNode())) if (re.test(n.data) && !(n.parentElement && n.parentElement.closest('script,style,textarea,input'))) l.push(n);
+    l.forEach(function (t) { t.data = t.data.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ').replace(/(\d) (h|min)\b/g, '$1 $2'); });
+  }
+  function glisse() {
+    document.querySelectorAll('details:not([data-glisse])').forEach(function (d) {
+      var s = d.querySelector('summary'); if (!s) return;
+      d.setAttribute('data-glisse', '');
+      s.addEventListener('click', function (ev) {
+        if (!d.animate) return;
+        ev.preventDefault();
+        var ouvrir = d._anim ? !d._ouvre : !d.open;
+        var h0 = d.getBoundingClientRect().height;
+        if (d._anim) d._anim.cancel();
+        d.style.overflow = 'hidden';
+        d.open = true;
+        var hs = s.getBoundingClientRect().height, cs = getComputedStyle(d);
+        var ferme = hs + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+        var ouvert = d.getBoundingClientRect().height;
+        d._ouvre = ouvrir; d.classList.toggle('se-ferme', !ouvrir);
+        var a = d.animate({ height: [h0 + 'px', (ouvrir ? ouvert : ferme) + 'px'] }, { duration: ouvrir ? 560 : 420, easing: 'cubic-bezier(.25,.8,.25,1)' });
+        d._anim = a;
+        Array.prototype.forEach.call(d.children, function (c) { if (c !== s) c.animate({ opacity: ouvrir ? [0, 1] : [1, 0], transform: ouvrir ? ['translateY(-6px)', 'none'] : ['none', 'translateY(-4px)'] }, { duration: ouvrir ? 560 : 300, easing: 'ease', fill: 'none' }); });
+        a.onfinish = function () { d._anim = null; d.open = ouvrir; d.style.overflow = ''; d.classList.remove('se-ferme'); };
+      });
+    });
+  }
+  var attente = 0;
+  function tout() { attente = 0; insec(); glisse(); }
+  function bientot() { if (!attente) attente = requestAnimationFrame(tout); }
+  function go() { tout(); new MutationObserver(bientot).observe(document.body, { childList: true, subtree: true, characterData: true }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

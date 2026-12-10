@@ -357,7 +357,7 @@
     var pdj = menuDu(NOW.j);
     var vins = TYPE === 'creperie' ? null : [{ n: 'Le vin du moment, au verre' }, { n: 'Une bouteille à partager' }, { n: 'Les softs, les jus, l’eau pétillante' }, { n: 'Le café, le thé, l’infusion' }];
     var feuilles = [
-      { r: '<div class="pg couv"><p class="etiq">' + e(lieu) + '</p>' + imp(NOM, 'p', 'couv-nom') + '<p class="couv-sous">La carte de ' + MOIS[NOW.mois] + '</p>' + forme('rosace', 'm', 'couv-forme') + '<p class="couv-aide">Touchez le coin de la page pour la tourner.</p></div>', v: ph('heros') },
+      { r: '<div class="pg couv">' + riso(ph('carte-p') || ph('heros2'), '', 'disque couv-ph') + '<p class="etiq">' + e(lieu) + '</p>' + imp(NOM, 'p', 'couv-nom') + '<p class="couv-sous">La carte de ' + MOIS[NOW.mois] + '</p>' + forme('rosace', 'm', 'couv-forme') + '<p class="couv-aide">Touchez le coin de la page pour la tourner.</p></div>', v: ph('heros') },
       { r: '<div class="pg">' + rubrique(RUB[0], LE, 'e') + '</div>', v: (LE.filter(function (x) { return x.p; })[0] || {}).p || PHOTO_DEF.e },
       { r: '<div class="pg">' + rubrique(RUB[1], LP, 'p') + '</div>', v: (LP.filter(function (x) { return x.p; })[1] || LP.filter(function (x) { return x.p; })[0] || {}).p || PHOTO_DEF.p },
       { r: '<div class="pg">' + rubrique(RUB[2], LD, 'd') + '</div>', v: (LD.filter(function (x) { return x.p; })[0] || {}).p || PHOTO_DEF.d }
@@ -405,7 +405,7 @@
       jours += '<button type="button" class="rj' + (ok ? '' : ' ferme') + '" data-n="' + n + '"' + (ok ? '' : ' disabled') + ' aria-pressed="false"><b>' + (n === 0 ? 'Aujourd’hui' : n === 1 ? 'Demain' : JOURS_C[d.j]) + '</b><span>' + d.jour + ' ' + MOIS_C[d.mois] + '</span>' + (ok ? '' : '<em>fermé</em>') + '</button>';
       vus++;
     }
-    return '<section class="p-tete"><p class="etiq">Réserver</p>' + imp('On réserve ?', 'h1', 'titre-page') + '<p class="chapo">Le jour, l’heure, combien de couverts : votre ticket s’imprime, puis il part de votre téléphone, par SMS ou par un appel.</p></section>' +
+    return '<section class="p-tete"><p class="etiq">Réserver</p>' + imp('Votre table.', 'h1', 'titre-page') + '<p class="chapo">Choisissez le jour, l’heure et le nombre de couverts, puis envoyez la demande ' + (MOBILE ? 'par SMS ou par un appel.' : (TEL ? 'par un appel' + (F.mail ? ' ou par mail.' : '.') : 'par mail.')) + '</p></section>' +
       '<section class="resa"><form class="compo" id="compo" onsubmit="return false">' +
       '<fieldset><legend><span>1</span>Quel jour ?</legend><div class="rjours">' + jours + '</div></fieldset>' +
       '<fieldset><legend><span>2</span>Midi ou soir ?</legend><div class="rserv"><button type="button" class="rs" data-s="midi" aria-pressed="false">Le midi</button><button type="button" class="rs" data-s="soir" aria-pressed="false">Le soir</button></div><div class="rheures" id="rheures"></div></fieldset>' +
@@ -459,6 +459,13 @@
     '<div class="menu-bas">' + (TEL ? '<a class="bt vif" href="tel:' + telLien(TEL) + '">Appeler le ' + nbsp(TEL) + '</a>' : '') + '<p>' + e(etatTexte()) + '</p></div><button type="button" class="fermer" id="menu-fermer">Fermer</button></div></div>' +
     '<main id="contenu">' + PAGES.map(function (p) { return '<div class="page" data-page="' + p[0] + '" hidden>' + contenus[p[0]] + '</div>'; }).join('') + '</main>' + pied() +
     '<div class="machine" id="machine" aria-hidden="true"><div class="mb mb-j"></div><div class="mb mb-m"></div><div class="mb mb-p"><p class="mb-titre"></p></div></div>');
+
+  /* 10/12 : espaces insécables devant ? : ! ; et après « (aucun signe seul en début de ligne au téléphone) */
+  function insecables(r) {
+    var w = D.createTreeWalker(r || D.body, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) { var t = n.nodeValue; if (/ [?:!;»]|« /.test(t)) n.nodeValue = t.replace(/ ([?:!;»])/g, ' $1').replace(/« /g, '« '); }
+  }
+  insecables();
 
   /* ================================================================ LE MOUVEMENT ================================================================ */
   var lenis = null;
@@ -523,6 +530,7 @@
     surveiller(pg); surveiller($('.pied'));
     requestAnimationFrame(murs);
     if (nom === 'reserver') majResa();
+    insecables(pg);
     if (nom === 'accueil' && typeof ajusterNom === 'function') ajusterNom();
     if (lenis) lenis.resize();
   }
@@ -533,7 +541,8 @@
     if (enCours) { cible = nom; return; }
     if (sans || CALME) { montrer(nom); enHaut(); return; }
     enCours = true; cible = nom;
-    $('.mb-titre', mach).innerHTML = imp(PAGES.filter(function (p) { return p[0] === nom; })[0][1], 'span', 'mb-imp');
+    /* 10/12 : la feuille imprime le nom de la maison, pas le mot de l'onglet qu'on vient de toucher (il ne se répète plus) */
+    $('.mb-titre', mach).innerHTML = imp(NOM, 'span', 'mb-imp');
     mach.classList.remove('sort'); void mach.offsetWidth; mach.classList.add('entre');
     setTimeout(function () {
       montrer(cible); enHaut();
@@ -580,6 +589,7 @@
     zone.classList.remove('reimprime'); void zone.offsetWidth; zone.classList.add('reimprime');
     setTimeout(function () {
       dj.innerHTML = jourHtml(j);
+      insecables(dj);
       var p = $('#dj-ph'); p.innerHTML = riso(photoDuJour(j), 'Le plat du jour', 'disque');
       $$('img', p).forEach(function (i) { i.loading = 'eager'; });
       calerTout(p);

@@ -45,7 +45,7 @@
     if (o.pro) { pro = true; g = o.pro; s = o.pro.replace(/\.webp$/, '-800.webp'); }
     else if (cle) { g = '../_commun/photos/' + cle + '.webp'; s = '../_commun/photos/' + cle + '-800.webp'; }
     else return '';
-    var img = '<img src="' + e(s) + '" srcset="' + e(s) + ' 800w, ' + e(g) + ' 1600w" sizes="' + (o.sizes || '(max-width: 1023px) 92vw, 46vw') + '" alt="' + e(o.alt || '') + '"' + (o.eager ? '' : ' loading="lazy"') + ' decoding="async">';
+    var img = '<img src="' + e(s) + '" srcset="' + e(s) + ' 800w, ' + e(g) + ' 1600w" sizes="(max-width: 600px) 266px, ' + (o.sizes || '(max-width: 1023px) 92vw, 46vw') + '" alt="' + e(o.alt || '') + '"' + (o.eager ? '' : ' loading="lazy"') + ' decoding="async">';
     return '<figure class="ph rv-p ' + (o.cls || '') + (o.px ? ' a-px' : '') + '"' + (o.style ? ' style="' + o.style + '"' : '') + '>' + (o.px ? '<div class="px">' + img + '</div>' : img) +
       (!pro && o.illus !== false ? '<span class="illus">photo d’illustration</span>' : '') + '</figure>';
   }
@@ -388,7 +388,7 @@
     if (!MOB && !MAIL && !TEL) envoi = '<div class="emplacement"><b>Ici, votre numéro et votre adresse mail</b>Pour que la notice parte d’un geste vers l’atelier.</div>';
     var com = (F.communes || []).slice(0, 8);
     var reseaux = (F.facebook ? '<p><a href="' + e(F.facebook) + '" rel="noopener">Facebook</a></p>' : '') + (F.instagram ? '<p><a href="' + e(F.instagram) + '" rel="noopener">Instagram</a></p>' : '');
-    return '<section class="sec cadre">' + entete('Votre siège', 'La notice <em>de votre siège</em>', 'Décrivez-le comme le ferait un antiquaire : la notice s’écrit à mesure, puis part par SMS ou par mail depuis votre téléphone. Ajoutez-y une photo, de face et de dessous si possible.') +
+    return '<section class="sec cadre">' + entete('La demande', 'Une notice <em>d’antiquaire</em>', 'Décrivez votre siège comme le ferait un antiquaire : la notice s’écrit à mesure, puis part par SMS ou par mail depuis votre téléphone. Ajoutez-y une photo, de face et de dessous si possible.') +
       '<div class="notice-grille"><form class="formulaire" id="form-notice" onsubmit="return false">' +
       '<div class="champ rv"><span class="cap">Le siège</span>' + boutons('type', TYPES.map(function (t) { return [t[0], t[1]]; }), false, 'fauteuil') + '</div>' +
       '<div class="champ rv"><span class="cap">Combien</span>' + boutons('nombre', NOMBRES, false, '1') + '</div>' +
@@ -451,6 +451,16 @@
     '<div class="page" id="p-notice">' + pageNotice() + '</div>' +
     '</main>' + pied();
   document.body.insertAdjacentHTML('afterbegin', html);
+  // 10/12 : espaces insécables avant ? ! : ; et dans les guillemets (jamais de signe seul en début de ligne)
+  function insecables(racine) {
+    var w = document.createTreeWalker(racine || document.body, NodeFilter.SHOW_TEXT, null), t;
+    while ((t = w.nextNode())) {
+      if (/^(SCRIPT|STYLE)$/.test(t.parentNode.nodeName)) continue;
+      var v = t.nodeValue, n = v.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ');
+      if (n !== v) t.nodeValue = n;
+    }
+  }
+  insecables();
   // le titre se découvre dans une enveloppe : l'observateur regarde le titre, jamais la partie rognée
   $$('.rv-t').forEach(function (el) { el.innerHTML = '<span class="rv-in">' + el.innerHTML + '</span>'; });
 
@@ -567,7 +577,7 @@
     if (!d || !d.classList.contains('def-ouverte')) { d = document.createElement('div'); d.className = 'def-ouverte'; d.hidden = true; p.parentNode.insertBefore(d, p.nextSibling); }
     var k = t.dataset.t;
     if (!d.hidden && d.dataset.t === k) { d.hidden = true; return; }
-    d.dataset.t = k; d.innerHTML = '<b>' + DEF[k][0] + '</b>' + DEF[k][1]; d.hidden = false;
+    d.dataset.t = k; d.innerHTML = '<b>' + DEF[k][0] + '</b>' + DEF[k][1]; insecables(d); d.hidden = false;
     if (lenis) lenis.resize();
   });
 
@@ -601,6 +611,7 @@
     $$('[data-pieds]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pieds === choixP); });
     $$('[data-dos]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.dos === choixD); });
     $('#vers-notice').addEventListener('click', function () { choisir('epoque', cle); });
+    insecables(v);
   }
   $$('[data-pieds]').forEach(function (b) { b.addEventListener('click', function () { choixP = b.dataset.pieds; deduire(); }); });
   $$('[data-dos]').forEach(function (b) { b.addEventListener('click', function () { choixD = b.dataset.dos; deduire(); }); });
@@ -616,6 +627,7 @@
     var n = TOURS[piece] + ((vies.enfants || vies.animaux) ? 10000 : 0);
     $('#jauge-txt').innerHTML = 'Visez une étoffe d’au moins <b>' + n.toLocaleString('fr-FR') + ' tours</b> au test ' + termes('[[martindale|Martindale]]') + ', indiqué par l’éditeur du tissu.';
     $('#jauge-barre').style.width = Math.min(100, n / 400) + '%';
+    insecables($('#reco')); insecables($('#jauge-txt'));
   }
   $$('#q-piece .choix-l').forEach(function (b) { b.addEventListener('click', function () { piece = b.dataset.piece; $$('#q-piece .choix-l').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); conseiller(); }); });
   $$('#q-vie .choix-l').forEach(function (b) { b.addEventListener('click', function () { vies[b.dataset.vie] = !vies[b.dataset.vie]; b.setAttribute('aria-pressed', !!vies[b.dataset.vie]); conseiller(); }); });
@@ -661,7 +673,7 @@
       return '<span class="' + (avant && avant.split('|').indexOf(x) < 0 ? 'neuf' : '') + '">' + c + '</span>';
     }).join(' ');
     if (!r.pr) h += ' <span class="vide">Votre prénom, votre commune…</span>';
-    $('#notice-texte').innerHTML = h;
+    $('#notice-texte').innerHTML = h; insecables($('#notice-texte'));
     avant = r.l.join('|');
     $('#notice-carte').classList.toggle('signee', !!r.pr);
     var corps = (PRENOM ? 'Bonjour ' + PRENOM + ',' : 'Bonjour,') + '\nJe vous écris depuis votre site, pour mon siège :\n\n' + r.l.join('\n') + '\n\nPourriez-vous me dire ce que vous en pensez ?' + (r.pr ? '\n' + r.pr : '');

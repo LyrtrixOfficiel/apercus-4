@@ -507,6 +507,8 @@ html.chargement body { background: var(--nuit); }
   .tete { height: 64px; margin-bottom: -64px; padding: 0 16px; }
   .marque b { font-size: 1rem; }
   .bloc { padding: 64px 16px; }
+  .feuille-tete .ref { text-align: left; }
+  .bloc.deroule-haut { padding-top: 132px; } /* 10/12 : le haut de « Jour par jour » ne colle plus à l'en-tête */
   .heros { min-height: 600px; }
   .disp-a .heros-texte { left: 16px; right: 16px; bottom: 64px; }
   .disp-a .heros .voile { background: linear-gradient(0deg, rgba(var(--voile), 0.9) 0%, rgba(var(--voile), 0.6) 45%, rgba(var(--voile), 0) 78%), linear-gradient(rgba(var(--voile), 0.35), rgba(var(--voile), 0) 20%); }
@@ -554,3 +556,12 @@ html.chargement body { background: var(--nuit); }
   .generique .fin-photo { height: 52vh; }
   .recap .rl { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* 10/12, seconde passe : un très grand numéro posé dans la photo des garanties, qui monte quand le plan change */
+.garanties .scene .gar-n { position: absolute; z-index: 2; right: clamp(16px, 3vw, 48px); bottom: clamp(-10px, -1vw, 0px); font-family: var(--f-titre); font-weight: var(--p-fort, 600); font-size: clamp(9rem, 24vw, 26rem); line-height: .8; letter-spacing: -0.04em; color: #fff; mix-blend-mode: overlay; opacity: .9; transform: translate3d(0, 18%, 0); transition: transform 1.8s cubic-bezier(.2, .7, .2, 1); pointer-events: none; }
+.garanties .scene .gar-n small { font-size: .22em; letter-spacing: 0; margin-left: .12em; vertical-align: top; opacity: .8; }
+.garanties .scene .plan.actif .gar-n { transform: none; }
+.calme .garanties .scene .gar-n { transform: none; transition: none; }
+.garantie .photo-tel { position: relative; }
+.garantie .photo-tel .gar-n { position: absolute; z-index: 2; right: 14px; bottom: -6px; font-family: var(--f-titre); font-weight: var(--p-fort, 600); font-size: 7.5rem; line-height: .8; letter-spacing: -0.04em; color: #fff; mix-blend-mode: overlay; pointer-events: none; }
+.garantie .photo-tel .gar-n small { font-size: .24em; letter-spacing: 0; margin-left: .1em; vertical-align: top; }

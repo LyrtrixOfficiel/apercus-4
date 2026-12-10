@@ -99,7 +99,7 @@
     if (f === 'carree') return 'M-50,0 L-50,' + (T + 14) + ' Q-50,' + T + ' -36,' + T + ' L36,' + T + ' Q50,' + T + ' 50,' + (T + 14) + base;
     if (f === 'ronde') return 'M-50,0 L-50,' + (T + 48) + ' C-50,' + (T + 18) + ' -28,' + T + ' 0,' + T + ' C28,' + T + ' 50,' + (T + 18) + ' 50,' + (T + 48) + base;
     if (f === 'ballerine') return 'M-50,0 L-50,' + (T * .42) + ' L-27,' + (T + 6) + ' Q-26,' + T + ' -20,' + T + ' L20,' + T + ' Q26,' + T + ' 27,' + (T + 6) + ' L50,' + (T * .42) + base;
-    return 'M-50,0 C-50,' + (T * .45) + ' -40,' + (T + 34) + ' -9,' + (T + 3) + ' Q0,' + (T - 2) + ' 9,' + (T + 3) + ' C40,' + (T + 34) + ' 50,' + (T * .45) + base;
+    return 'M-50,0 C-50,' + (T * .45) + ' -40,' + (T + 34) + ' -9,' + (T + 3) + ' Q0,' + (T - 2) + ' 9,' + (T + 3) + ' C40,' + (T + 34) + ' 50,' + (T * .45) + ' 50,0' + base; /* 10/12 : il manquait le point d'arrivée, l'amande ne se dessinait qu'à moitié */
   }
   /* La main du studio (main-09 détourée avec son liseré, 940 x 788) : cuticule (x, y), pointe (x, y), largeur, mesurées sur la photo. */
   var ONGLES = [[129.7, 622.5, 46, 585.3, 40], [282.2, 224.6, 272.9, 145.5, 55], [470.9, 133.4, 472.8, 52.5, 66], [629, 193.9, 633.7, 114.8, 60], [861.5, 375.2, 875.4, 308.2, 49]];
@@ -135,7 +135,7 @@
   CONTENUS.accueil =
     '<section class="heros dom">' +
     '<div class="h-fond" aria-hidden="true"><span class="h-am a1"></span><span class="h-am a2"></span></div>' +
-    '<figure class="h-cadre" id="h-cadre">' + photo('h1', '', 'Des ongles laqués, en gros plan') + '<span class="reflet" aria-hidden="true"></span></figure>' +
+    '<figure class="h-cadre" id="h-cadre">' + photo('h1', '', 'Des ongles laqués, en gros plan', window.innerWidth < 760) + '<span class="reflet" aria-hidden="true"></span></figure>' +
     '<div class="h-txt">' + pastille + nomH + '<p class="acc">' + e(accroche) + '</p>' + boutons + '</div>' +
     '<div class="h-stk" aria-hidden="true">' + sticker('st1', 's1') + sticker('st2', 's2') + '<figure class="mini">' + photo('h2', '', '', true) + '</figure></div>' +
     '</section>' +
@@ -145,7 +145,7 @@
     '<section class="poses dom">' + lab('La carte') + '<ul class="poses-l">' + presta.map(function (k, i) {
       return '<li class="rv"><a href="#carte" data-page-lien="carte" data-ouvre="' + k + '" style="--c:var(--' + COUL[i % 4] + ')"><span class="dsp">' + P[k].t + '</span><small>' + P[k].tenue + '</small><figure>' + photo('p-' + k, '', '', true) + '</figure></a></li>';
     }).join('') + '</ul></section>' +
-    '<section class="rem-b dom"><div>' + lab('Le prochain remplissage') + '<p class="rem-q rv">Posée aujourd’hui ? On se revoit le</p><p class="dsp rem-d rv" id="rem-acc"></p>' +
+    '<section class="rem-b dom"><div>' + lab('Le prochain remplissage') + '<p class="rem-q rv">Posée aujourd’hui ? On se revoit le</p><p class="dsp rem-d rv" id="rem-acc"></p>' +
     bt('Calculer le mien', 'rdv', 'plein rv') + '</div></section>' +
     '<section class="vitrine dom">' + lab(VOS.length ? 'Mes réalisations' : 'La vitrine') + titre(insta ? '@' + insta : 'Les poses', 'vt-t') +
     '<div class="planche">' + galerie.slice(0, 9).map(function (g, i) { var fo = ['amande', 'ronde', 'ballerine', ''][i % 4]; return '<figure class="pl rv fo-' + (fo || 'carre') + '" style="--r:' + ((rnd() * 10 - 5).toFixed(1)) + 'deg"><img src="' + g.f + '" alt="Une pose d’ongles" loading="lazy" decoding="async"></figure>'; }).join('') + '</div>' +
@@ -224,7 +224,7 @@
   ];
   var ILYA = [['Aujourd’hui', 0], ['Il y a 1 semaine', 7], ['Il y a 2 semaines', 14], ['Il y a 3 semaines', 21]];
   CONTENUS.rdv = '<section class="tete-p dom">' + lab('Rendez-vous') + '<h1 class="dsp geant">' + mots('On se voit ?') + '</h1>' +
-    '<p class="intro">Le remplissage se calcule tout seul, la demande s’écrit en direct et part de votre téléphone.</p></section>' +
+    '<p class="intro">Calculez votre prochain remplissage, puis envoyez votre demande : ' + (domicile ? 'je vous confirme' : 'on vous confirme') + ' l’heure.</p></section>' +
     '<section class="remp dom"><div class="rp-t">' + lab('Le prochain remplissage') + '<p class="rp-q">Votre dernière pose date de :</p><div class="puces" id="ilya">' +
     ILYA.map(function (x, i) { return '<button type="button" class="pu" data-ilya="' + x[1] + '" aria-pressed="' + (i === 0) + '">' + x[0] + '</button>'; }).join('') + '</div>' +
     '<label class="rp-dt">ou le <input type="date" id="rp-date"></label>' +
@@ -232,7 +232,7 @@
     '<button type="button" class="bt plein" id="rp-ok">Demander ce jour-là</button></div>' +
     '<div class="rp-vis" aria-hidden="true"><svg viewBox="-70 -230 140 260"><path class="rp-o" d="' + cheminOngle('amande', 2) + '"/><path class="rp-rep" id="rp-rep" d="M-52,2 L-52,-20 C-20,-30 20,-30 52,-20 L52,2 Z"/><path class="rp-gl" d="M-30,-40 C-36,-90 -30,-150 -14,-185"/></svg>' +
     '<ol class="rp-sem"><li>sem. 1</li><li>sem. 2</li><li>sem. 3</li></ol></div></section>' +
-    '<section class="dem dom" id="dem">' + lab('La demande') + titre('Votre demande') +
+    '<section class="dem dom" id="dem">' + lab('Prestation, jour, moment') + titre('Votre demande') +
     '<form class="dem-f" id="dem-f" novalidate>' +
     '<fieldset><legend>La prestation</legend><div class="puces">' + presta.map(function (k) { return '<button type="button" class="pu" data-p="' + k + '" aria-pressed="false">' + P[k].t + '</button>'; }).join('') + '</div></fieldset>' +
     '<fieldset><legend>Le jour souhaité</legend><div class="jours" id="jours"></div></fieldset>' +
@@ -309,7 +309,7 @@
     enPassage = true;
     var ps = $('#passe'), i = PAGES.map(function (p) { return p[0]; }).indexOf(id);
     ps.style.setProperty('--c', 'var(--' + COUL[(i + 1) % 4] + ')');
-    $('.ps-t', ps).innerHTML = mots((PAGES[i] || [0, ''])[1]);
+    /* 10/12 : le bonbon qui tombe porte le nom de l'onglerie (plus le mot de l'onglet qu'on vient de cliquer), réduit s'il dépasse */ var pst = $('.ps-t', ps); pst.innerHTML = mots(nom); pst.style.fontSize = ''; for (var k = 0; k < 10 && (pst.scrollWidth > innerWidth * 0.9 || pst.offsetHeight > innerHeight * 0.55); k++) pst.style.fontSize = (parseFloat(getComputedStyle(pst).fontSize) * 0.88) + 'px';
     ps.classList.remove('sort'); ps.classList.add('entre');
     setTimeout(function () { montre(id); history.replaceState(null, '', '#' + id); ps.classList.add('sort'); }, 620);
     setTimeout(function () { ps.classList.remove('entre', 'sort'); enPassage = false; }, 1350);
@@ -407,7 +407,7 @@
   /* ---------------- la demande ---------------- */
   function joursHTML() {
     var h = jours.map(function (d, i) { return '<button type="button" class="jr" data-j="' + i + '" aria-pressed="' + (choix.j === i) + '"><small>' + JC[d.getDay()] + '</small><b>' + d.getDate() + '</b></button>'; }).join('');
-    h += '<button type="button" class="jr rj" data-j="-3" aria-pressed="' + (choix.j === -3) + '"><small>remplissage</small><b>' + remDate.getDate() + ' ' + MOIS[remDate.getMonth()].slice(0, 4) + '.</b></button>';
+    h += '<button type="button" class="jr rj" data-j="-3" aria-pressed="' + (choix.j === -3) + '"><small>remplissage</small><b>' + remDate.getDate() + ' ' + ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'][remDate.getMonth()] + '</b></button>';
     h += '<button type="button" class="jr pi" data-j="-1" aria-pressed="' + (choix.j === -1) + '"><small>jour</small><b>Peu importe</b></button>';
     $('#jours').innerHTML = h;
   }
@@ -493,4 +493,61 @@
   window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (CONTENUS[h] && h !== courante) va(h); });
   var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(ajuste, 150); });
   if (H.classList.contains('ouverture-active') && $('#ouv')) requestAnimationFrame(ouverture); else { H.classList.remove('ouverture-active'); H.classList.add('pose', 'colle'); }
+})();
+
+/* ===== Passe qualité du 10/12 : questions qui s'ouvrent en douceur, espaces insécables (pas de « ? » ou « : » seul en début de ligne) ===== */
+(function () {
+  var calme = document.documentElement.classList.contains('calme');
+  function doux(d) {
+    if (d.__doux) return; d.__doux = 1;
+    var s = d.querySelector('summary'); if (!s) return;
+    s.addEventListener('click', function (ev) {
+      if (calme || !d.animate) return;
+      ev.preventDefault();
+      var c = getComputedStyle(d), bord = parseFloat(c.borderTopWidth) + parseFloat(c.borderBottomWidth) + parseFloat(c.paddingTop) + parseFloat(c.paddingBottom);
+      var ferme = s.offsetHeight + bord, debut = d.offsetHeight, ouvrir = !d.open || d.__fermeture;
+      if (d.__anim) d.__anim.cancel();
+      d.style.overflowY = 'clip';
+      if (ouvrir) { d.__fermeture = false; d.open = true; }
+      else d.__fermeture = true;
+      var fin = ouvrir ? d.scrollHeight + parseFloat(c.borderTopWidth) + parseFloat(c.borderBottomWidth) : ferme;
+      var a = d.animate({ height: [debut + 'px', fin + 'px'] }, { duration: ouvrir ? 520 : 420, easing: 'cubic-bezier(.25,.8,.25,1)' });
+      d.__anim = a;
+      a.onfinish = function () { d.__anim = null; if (d.__fermeture) { d.open = false; d.__fermeture = false; } d.style.overflowY = ''; };
+      a.oncancel = function () { d.style.overflowY = ''; };
+    });
+  }
+  var NB = ' ', ESP = ' ';
+  function insec(racine) {
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT), t, liste = [];
+    while ((t = w.nextNode())) { var p = t.parentElement; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName) || p.isContentEditable) continue; liste.push(t); }
+    liste.forEach(function (t) {
+      var v = t.data, n = v.replace(/[ \t\n]+([?!:;»])/g, NB + '$1').replace(/«[ \t\n]+/g, '«' + NB).replace(/(\d)[ \t\n]+(h|min|€|%|km|ans?\b)/g, '$1' + ESP + '$2').replace(/(\d)[ \t\n]+(\d{2}\b)/g, '$1' + ESP + '$2');
+      if (n !== v) t.data = n;
+    });
+  }
+  function tout() { document.querySelectorAll('details').forEach(doux); insec(document.body); }
+  tout();
+  var minu, mo = new MutationObserver(function () { clearTimeout(minu); minu = setTimeout(tout, 60); });
+  mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+})();
+
+/* 10/12 seconde passe : dans une liste ou une grille, les éléments apparaissent l'un après l'autre (cascade douce) */
+(function () {
+  function cascade() {
+    var vus = [];
+    document.querySelectorAll('.rv:not([data-cascade])').forEach(function (el) {
+      var p = el.parentElement; if (!p || vus.indexOf(p) >= 0) return; vus.push(p);
+      var fr = [].filter.call(p.children, function (c) { return c.classList.contains('rv'); });
+      fr.forEach(function (c, i) {
+        c.setAttribute('data-cascade', '');
+        if (fr.length < 3 || c.classList.contains('vu') || getComputedStyle(c).transitionDelay !== '0s') return;
+        c.style.transitionDelay = (Math.min(i, 5) * 0.09).toFixed(2) + 's';
+        c.addEventListener('transitionend', function f() { c.style.transitionDelay = ''; c.removeEventListener('transitionend', f); });
+      });
+    });
+  }
+  cascade();
+  var mc, mo = new MutationObserver(function () { clearTimeout(mc); mc = setTimeout(cascade, 30); });
+  mo.observe(document.body, { childList: true, subtree: true });
 })();

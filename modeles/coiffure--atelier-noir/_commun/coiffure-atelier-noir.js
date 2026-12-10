@@ -202,7 +202,7 @@
     mecheSection + sommaire + pratique + rdvTeaser;
 
   /* ---------------- la carte ---------------- */
-  var CARTE = '<section class="p-tete dom"><div class="pt-g">' + lab('N° ' + num('carte') + ', les prestations') + titre('La carte', 'geant', 1) +
+  var CARTE = '<section class="p-tete dom"><div class="pt-g">' + lab('N° ' + num('carte') + ', les prestations') + titre('Sur mesure', 'geant', 1) +
     '<p class="pt-intro rv">' + (domicile ? 'Tout ce que je fais chez vous.' : 'Tout ce que le salon propose.') + ' Les tarifs dépendent de la longueur et de l’épaisseur des cheveux : ils s’afficheront ici, ligne par ligne.</p></div>' +
     '<nav class="ct-nav rv" aria-label="Les rubriques">' + presta.map(function (k) { return '<a href="#carte" data-cible="c-' + k + '">' + P[k].t + '</a>'; }).join('') + '</nav></section>' +
     '<section class="ct dom"><div class="ct-g"><div class="ct-l">' + presta.map(function (k, i) {
@@ -223,10 +223,10 @@
   if (aBarbe) GESTES.push({ v: 'Tailler', t: 'La barbe', ph: 'g-barbe', p: 'Une barbe se taille comme une coupe : on dessine la ligne des joues et du cou, on égalise à la tondeuse, puis on finit aux ciseaux et au rasoir pour des contours nets.', c: 'Entre deux passages, un peigne et quelques gouttes d’huile suffisent.' });
   GESTES.push({ v: 'Coiffer', t: 'Le coiffage', ph: 'g-coiffage', p: 'Brushing, ondulations, cheveux lissés ou laissés au naturel : on finit toujours par le coiffage, et on vous montre les gestes pour le refaire chez vous, avec ce que vous avez déjà dans la salle de bain.', c: 'Demandez quel produit utiliser, et surtout quelle quantité : c’est souvent là que tout se joue.' });
 
-  var GESTE = '<section class="p-tete g-tete inv"><div class="pt-g">' + lab('N° ' + num('geste') + ', le savoir-faire') + titre('Le geste', 'geant', 1) +
+  var GESTE = '<section class="p-tete g-tete inv"><div class="pt-g">' + lab('N° ' + num('geste') + ', le savoir-faire') + titre('Au fauteuil', 'geant', 1) +
     '<p class="pt-intro rv">' + GESTES.map(function (g, i) { return i ? g.v.toLowerCase() : g.v; }).join(', ').replace(/, ([^,]*)$/, ' et $1') + '. ' + (domicile ? 'Le même métier qu’au salon, chez vous.' : 'Ce qui se passe dans le fauteuil, sans le jargon.') + '</p></div></section>' +
     GESTES.map(function (g, i) {
-      var coul = g.coul ? '<figure class="ph g-ph coul-ph masque m-g"><img class="nb" src="' + src(g.ph) + '" alt="" loading="lazy" decoding="async"><img class="cl" src="' + src(g.ph) + '" alt="Coloration en cours" loading="lazy" decoding="async"><figcaption>Sur ce site, la couleur n’arrive qu’ici.</figcaption></figure>' : photo(g.ph, 'g-ph', '(max-width: 760px) 100vw, 46vw', '', i % 2 ? 'g' : 'd');
+      var coul = g.coul ? '<figure class="ph g-ph coul-ph masque m-g"><img class="nb" src="' + src(g.ph, window.innerWidth < 760) + '" alt="" loading="lazy" decoding="async"><img class="cl" src="' + src(g.ph, window.innerWidth < 760) + '" alt="Coloration en cours" loading="lazy" decoding="async"><figcaption>Sur ce site, la couleur n’arrive qu’ici.</figcaption></figure>' : photo(g.ph, 'g-ph', '(max-width: 760px) 100vw, 46vw', '', i % 2 ? 'g' : 'd');
       return '<section class="gs ' + (i % 2 ? 'inv gs-droite' : 'dom gs-gauche') + (g.coul ? ' gs-coul' : '') + '"><div class="gs-g">' +
         '<p class="gs-v" aria-hidden="true">' + g.v + '</p>' + coul +
         '<div class="gs-txt"><p class="lab rv">' + (i + 1) + ' sur ' + GESTES.length + '</p>' + titre(g.t) + '<p class="rv">' + g.p + '</p><p class="gs-c rv"><b>Le conseil</b> ' + g.c + '</p></div></div></section>';
@@ -236,7 +236,7 @@
   /* ---------------- le jour J ---------------- */
   var MARIAGE = !aMariage ? '' :
     '<section class="mj-tete dom"><div class="mj-g">' + photo('mar1', 'mj-ph', '(max-width: 760px) 100vw, 50vw', '', 'h', false) +
-    '<div class="mj-txt">' + lab('N° ' + num('mariage') + ', mariages et chignons') + titre('Le jour J', 'geant', 1) +
+    '<div class="mj-txt">' + lab('N° ' + num('mariage') + ', mariages et chignons') + titre('Le grand jour', 'geant', 1) +
     '<p class="pt-intro rv">Chignons, attaches, coiffures de mariée et d’invitées. Essayés avant, tenus jusqu’à la dernière danse.</p></div></div></section>' +
     '<section class="mj-trio inv"><div class="mt-g">' +
     [['L’essai', 'mar2', 'Quelques semaines avant, on essaie la coiffure ensemble, avec vos accessoires et une photo de la robe. On teste deux versions s’il le faut, et on note tout pour le jour J.'],
@@ -244,7 +244,7 @@
       ['Les invitées', 'mar4', 'Mère, témoins, demoiselles d’honneur : on organise le passage de chacune pour que personne ne soit pressé, et que les photos du matin soient belles aussi.']].map(function (b, i) {
       return '<article class="mt-b mt-' + i + '">' + photo(b[1], 'mt-ph', '(max-width: 760px) 100vw, 30vw', '', ['b', 'h', 'g'][i]) + '<h2 class="mt-t rv">' + b[0] + '</h2><p class="rv">' + b[2] + '</p></article>';
     }).join('') + '</div></section>' +
-    '<section class="mj-liste dom"><div class="ml-g">' + titre('À apporter <em>à l’essai.</em>') + '<ul class="ml-l">' +
+    '<section class="mj-liste dom"><div class="ml-g">' + titre('Dans votre sac <em>pour l’essai.</em>') + '<ul class="ml-l">' +
     ['Deux ou trois photos de coiffures qui vous plaisent', 'Vos accessoires : peigne, fleurs, voile, épingles', 'Une photo de la robe, de dos surtout', 'Des cheveux lavés la veille, sauf avis contraire'].map(function (t, i) { return '<li class="rv"><span></span>' + t + '</li>'; }).join('') + '</ul>' +
     photo('mar5', 'ml-ph', '(max-width: 760px) 100vw, 30vw', '', 'd') + '</div></section>' +
     '<section class="ct-bas acc"><div class="cb-g"><p class="cb-t rv">Les dates de mariage partent vite au printemps et en été.</p>' + bt('Demander un essai', 'rendez-vous', 'noir', ' data-presta="chignon"') + '</div></section>';
@@ -263,7 +263,7 @@
     : '<p class="ig-h">' + ici('@votre.compte') + '</p><p class="rv">Si vous avez un compte Instagram, il s’affichera ici, en grand, avec un lien direct.</p>') + '</div></section>';
 
   var SALON = domicile
-    ? '<section class="p-tete dom"><div class="pt-g">' + lab('N° ' + num('salon') + ', où et comment') + titre('À domicile', 'geant', 1) +
+    ? '<section class="p-tete dom"><div class="pt-g">' + lab('N° ' + num('salon') + ', où et comment') + titre('Chez vous', 'geant', 1) +
       '<p class="pt-intro rv">' + (communes.length ? 'À ' + e(ville) + ' et à ' + e(communes.slice(0, 6).join(', ').replace(/, ([^,]*)$/, ' et $1')) + '.' : 'À ' + e(ville) + ' et dans les communes autour.') + ' Le même travail qu’au salon, sans bouger de chez vous.</p></div></section>' +
       '<section class="dm inv"><div class="dm-g">' + photo('dom1', 'dm-ph', '(max-width: 760px) 100vw, 44vw', '', 'g') +
       '<div class="dm-txt">' + titre('J’apporte <em>tout le salon.</em>') + '<ul class="dm-l">' +
@@ -273,7 +273,7 @@
       ['Une chaise, près d’une fenêtre si possible', 'Une prise électrique', 'Un point d’eau pas trop loin, pour une couleur'].map(function (t) { return '<li class="rv">' + t + '</li>'; }).join('') + '</ul>' +
       '<p class="rv">Pour vous seule, pour toute la famille le même jour, pour une personne âgée ou alitée, pour une mariée et ses invitées.</p></div>' + photo('dom2', 'dm-ph', '(max-width: 760px) 100vw, 44vw', '', 'd') + '</div></section>' +
       '<section class="hor inv"><div class="hor-g">' + titre('Mes jours <em>de passage.</em>') + horairesBloc + '</div></section>' + gal + instaBloc
-    : '<section class="sl-tete dom"><div class="sl-g"><div class="sl-txt">' + lab('N° ' + num('salon') + ', adresse et horaires') + titre('Le salon', 'geant', 1) +
+    : '<section class="sl-tete dom"><div class="sl-g"><div class="sl-txt">' + lab('N° ' + num('salon') + ', adresse et horaires') + titre('L’adresse', 'geant', 1) +
       '<p class="sl-adr rv">' + (adresse ? e(adresse) : ici('Ici, votre adresse')) + '<br><b>' + e(ville) + '</b></p>' +
       '<div class="bts rv">' + (adresse ? '<a class="bt ligne" href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(adresse + ' ' + ville) + '" target="_blank" rel="noopener">Ouvrir l’itinéraire</a>' : '') + telLien + '</div></div>' +
       photo('sal1', 'sl-ph', '(max-width: 760px) 100vw, 50vw', '', 'd', false) + '</div></section>' +
@@ -291,7 +291,7 @@
     if (dt.getDay() === 0 && !domicile) continue;
     jours.push(dt);
   }
-  var RDV = '<section class="rv-tete dom"><div class="pt-g">' + lab('N° ' + num('rendez-vous') + ', votre demande') + titre('Rendez-vous', 'geant', 1) +
+  var RDV = '<section class="rv-tete dom"><div class="pt-g">' + lab('N° ' + num('rendez-vous') + ', votre demande') + titre('Votre heure', 'geant', 1) +
     '<p class="pt-intro rv">Quatre choix, et le message part de votre téléphone. ' + (domicile ? 'Je vous réponds' : 'Le salon vous répond') + ' pour fixer l’heure exacte.</p></div></section>' +
     '<section class="rdv inv"><div class="rdv-g"><form class="rdv-f" id="rdv" novalidate onsubmit="return false">' +
     '<fieldset class="q"><legend>La prestation <small>une ou plusieurs</small></legend><div class="puces">' + presta.map(function (k) { return '<button type="button" class="pu" data-presta="' + k + '" aria-pressed="false">' + P[k].titre + '</button>'; }).join('') + '</div></fieldset>' +
@@ -526,7 +526,7 @@
     if (sansVolet || calme) { activer(id, cible); return; }
     enCours = true;
     var p = PAGES[ids.indexOf(id)];
-    voletN.textContent = 'N° ' + num(id); voletT.textContent = p[1]; voletS.textContent = p[2];
+    /* 10/12 : le volet porte le nom du salon (plus le mot de l'onglet qu'on vient de cliquer), réduit s'il dépasse */ voletN.textContent = 'N° ' + num(id) + ', ' + p[2].charAt(0).toLowerCase() + p[2].slice(1); voletT.textContent = nom; voletS.textContent = ''; voletT.style.fontSize = ''; var lv = voletT.scrollWidth, dispo = window.innerWidth * 0.88; if (lv > dispo) voletT.style.fontSize = (parseFloat(getComputedStyle(voletT).fontSize) * dispo / lv) + 'px';
     volet.classList.remove('sort'); volet.classList.add('entre');
     setTimeout(function () {
       activer(id, cible);
@@ -726,4 +726,61 @@
       requestAnimationFrame(pas);
     });
   }
+})();
+
+/* ===== Passe qualité du 10/12 : questions qui s'ouvrent en douceur, espaces insécables (pas de « ? » ou « : » seul en début de ligne) ===== */
+(function () {
+  var calme = document.documentElement.classList.contains('calme');
+  function doux(d) {
+    if (d.__doux) return; d.__doux = 1;
+    var s = d.querySelector('summary'); if (!s) return;
+    s.addEventListener('click', function (ev) {
+      if (calme || !d.animate) return;
+      ev.preventDefault();
+      var c = getComputedStyle(d), bord = parseFloat(c.borderTopWidth) + parseFloat(c.borderBottomWidth) + parseFloat(c.paddingTop) + parseFloat(c.paddingBottom);
+      var ferme = s.offsetHeight + bord, debut = d.offsetHeight, ouvrir = !d.open || d.__fermeture;
+      if (d.__anim) d.__anim.cancel();
+      d.style.overflowY = 'clip';
+      if (ouvrir) { d.__fermeture = false; d.open = true; }
+      else d.__fermeture = true;
+      var fin = ouvrir ? d.scrollHeight + parseFloat(c.borderTopWidth) + parseFloat(c.borderBottomWidth) : ferme;
+      var a = d.animate({ height: [debut + 'px', fin + 'px'] }, { duration: ouvrir ? 520 : 420, easing: 'cubic-bezier(.25,.8,.25,1)' });
+      d.__anim = a;
+      a.onfinish = function () { d.__anim = null; if (d.__fermeture) { d.open = false; d.__fermeture = false; } d.style.overflowY = ''; };
+      a.oncancel = function () { d.style.overflowY = ''; };
+    });
+  }
+  var NB = ' ', ESP = ' ';
+  function insec(racine) {
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT), t, liste = [];
+    while ((t = w.nextNode())) { var p = t.parentElement; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName) || p.isContentEditable) continue; liste.push(t); }
+    liste.forEach(function (t) {
+      var v = t.data, n = v.replace(/[ \t\n]+([?!:;»])/g, NB + '$1').replace(/«[ \t\n]+/g, '«' + NB).replace(/(\d)[ \t\n]+(h|min|€|%|km|ans?\b)/g, '$1' + ESP + '$2').replace(/(\d)[ \t\n]+(\d{2}\b)/g, '$1' + ESP + '$2');
+      if (n !== v) t.data = n;
+    });
+  }
+  function tout() { document.querySelectorAll('details').forEach(doux); insec(document.body); }
+  tout();
+  var minu, mo = new MutationObserver(function () { clearTimeout(minu); minu = setTimeout(tout, 60); });
+  mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+})();
+
+/* 10/12 seconde passe : dans une liste ou une grille, les éléments apparaissent l'un après l'autre (cascade douce) */
+(function () {
+  function cascade() {
+    var vus = [];
+    document.querySelectorAll('.rv:not([data-cascade])').forEach(function (el) {
+      var p = el.parentElement; if (!p || vus.indexOf(p) >= 0) return; vus.push(p);
+      var fr = [].filter.call(p.children, function (c) { return c.classList.contains('rv'); });
+      fr.forEach(function (c, i) {
+        c.setAttribute('data-cascade', '');
+        if (fr.length < 3 || c.classList.contains('vu') || getComputedStyle(c).transitionDelay !== '0s') return;
+        c.style.transitionDelay = (Math.min(i, 5) * 0.09).toFixed(2) + 's';
+        c.addEventListener('transitionend', function f() { c.style.transitionDelay = ''; c.removeEventListener('transitionend', f); });
+      });
+    });
+  }
+  cascade();
+  var mc, mo = new MutationObserver(function () { clearTimeout(mc); mc = setTimeout(cascade, 30); });
+  mo.observe(document.body, { childList: true, subtree: true });
 })();

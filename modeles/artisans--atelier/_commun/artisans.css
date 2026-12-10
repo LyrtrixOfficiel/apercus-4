@@ -550,3 +550,11 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
 
 /* ---------- calme ---------- */
 .calme *, .calme *::before, .calme *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; }
+
+/* 10/12 : « S0 » ne touche plus le curseur du planning */
+.g-ech span:first-child { padding-left: 7px; }
+
+/* 10/12 seconde passe : apparitions un peu plus lentes, qu'on en profite */
+.t1 .ln, .t2 .ln { transition: transform 1.25s cubic-bezier(.2, .8, .2, 1), opacity .9s; }
+.t1 .ln + .ln, .t2 .ln + .ln { transition-delay: .16s; }
+.rv { transition: opacity 1s, transform 1.25s cubic-bezier(.2, .8, .2, 1); }

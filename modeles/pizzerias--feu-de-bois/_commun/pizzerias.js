@@ -69,11 +69,11 @@
   function src(k) { return '../_commun/photos/' + k; }
   function img(cle, cls, alt, tailles) {
     var p = PRISES[cle];
-    if (p) return '<img class="' + (cls || '') + '" src="' + e(p.f) + '" alt="' + e(alt || 'Photo de ' + NOM) + '" decoding="async" width="' + (p.l || 1200) + '" height="' + (p.h || 800) + '">';
+    if (p) return '<img class="' + (cls || '') + '" src="' + e(p.f) + '" alt="' + e(alt || 'Photo de ' + NOM) + '" decoding="async" loading="lazy" width="' + (p.l || 1200) + '" height="' + (p.h || 800) + '">';
     var k = PH[cle] || cle;
     if (!k) return '';
     var st = CAD[k] ? ' style="object-position:' + CAD[k] + '"' : '';
-    return '<img class="' + (cls || '') + '" src="' + src(k) + '.webp" srcset="' + src(k) + '-800.webp 800w, ' + src(k) + '.webp 1600w" sizes="' + (tailles || '100vw') + '" alt="' + e(alt || '') + '" decoding="async"' + st + '>';
+    return '<img class="' + (cls || '') + '" src="' + src(k) + '.webp" srcset="' + src(k) + '-800.webp 800w, ' + src(k) + '.webp 1600w" sizes="' + (tailles || '100vw') + '" alt="' + e(alt || '') + '" decoding="async" loading="lazy"' + st + '>';
   }
   function estPro(cle) { return !!PRISES[cle]; }
   function illus(cle) { return estPro(cle) ? '' : '<small class="illus">Photo d’illustration</small>'; }
@@ -84,7 +84,7 @@
   }
   function rond(cls) {
     var k = PH.rond || 'rond-01';
-    return '<img class="' + (cls || '') + '" src="' + src(k) + '.webp" alt="Une pizza entière, vue de dessus" decoding="async" draggable="false">';
+    return '<img class="' + (cls || '') + '" src="' + src(k) + (innerWidth < 700 ? '-800' : '') + '.webp" alt="Une pizza entière, vue de dessus" decoding="async" draggable="false">';
   }
   function pelle(id) {
     return '<div class="pelle" id="' + id + '" role="img" aria-label="Une pizza qui tourne sur une pelle en bois">' +
@@ -243,7 +243,7 @@
       (MUR_PRO.length ? '' : '<p class="note">Ici, vos photos : le four, la salle, les pizzas de la semaine. Celles-ci sont des photos d’illustration.</p>') + '</div>' +
       '<div class="mur-g" data-n="' + lst.length + '">' + lst.map(function (x, i) {
         var l = x.p ? x.p.l : (CRED_DIM[x.k] ? CRED_DIM[x.k][0] : 3), h = x.p ? x.p.h : (CRED_DIM[x.k] ? CRED_DIM[x.k][1] : 2), r = Math.max(.62, Math.min(1.8, l / h));
-        var im = x.p ? '<img class="ph-i" src="' + e(x.p.f) + '" alt="Photo de ' + e(NOM) + '" decoding="async" width="' + l + '" height="' + h + '">' : img(x.k, 'ph-i', 'Photo d’illustration', '(max-width: 900px) 50vw, 25vw');
+        var im = x.p ? '<img class="ph-i" src="' + e(x.p.f) + '" alt="Photo de ' + e(NOM) + '" decoding="async" loading="lazy" width="' + l + '" height="' + h + '">' : img(x.k, 'ph-i', 'Photo d’illustration', '(max-width: 900px) 50vw, 25vw');
         return '<figure class="ph mur-ph" style="--r:' + r.toFixed(3) + ';--i:' + i + '">' + im + '</figure>';
       }).join('') + '</div>' + (tout || !lst.some(function (x) { return x.p; }) ? '' : '<p class="note">Les premières photos sont les vôtres ; les suivantes, des photos d’illustration.</p>') + '</section>';
   }
@@ -273,8 +273,8 @@
   }
   var rouges = PIZZAS.filter(function (p) { return p.base === 'tomate'; }), blanches = PIZZAS.filter(function (p) { return p.base === 'creme'; });
   function pCarte() {
-    return '<section class="carte-tete">' + ph('carte', 'ct-ph', 'Une pizza tout juste sortie du four', '100vw', true) + '<div class="ct-voile"></div><div class="ct-txt"><p class="kicker">La carte</p><h2 class="t1">' + titreMots('Choisissez, on enfourne.') + '</h2>' +
-      '<p>Touchez une pizza pour l’ajouter : le ticket s’imprime à côté. ' + (SMS_OK ? 'Il part ensuite par SMS depuis votre téléphone, ou vous le lisez en appelant.' : 'Vous le lisez ensuite en appelant.') + ' Aucun paiement en ligne.</p>' +
+    return '<section class="carte-tete">' + ph('carte', 'ct-ph', 'Une pizza tout juste sortie du four', '100vw', true) + '<div class="ct-voile"></div><div class="ct-txt"><p class="kicker">Au menu</p><h2 class="t1">' + titreMots('Choisissez, on enfourne.') + '</h2>' +
+      '<p>Touchez une pizza pour l’ajouter : le ticket s’imprime. ' + (SMS_OK ? 'Il part ensuite par SMS depuis votre téléphone, ou vous le lisez en appelant.' : 'Vous le lisez ensuite en appelant.') + ' Aucun paiement en ligne.</p>' +
       (VRAIE ? '' : '<p class="note">Ici, votre carte : vos pizzas, vos prix, vos tailles. Les noms ci-dessous sont des exemples.</p>') + '</div></section>' +
       '<section class="bloc commande"><div class="cm-carte">' +
       (rouges.length ? '<div class="famille"><h3 class="fam-t"><span>Base tomate</span><em>Les rouges</em></h3><ol class="pzl">' + rouges.map(pizzaLigne).join('') + '</ol></div>' : '') +
@@ -291,7 +291,7 @@
       '</div>' +
       '<aside class="cm-ticket" id="ticket-zone" aria-label="Votre ticket"><div class="imprimante"><i class="led"></i><span>Votre ticket</span></div>' +
       '<div class="ticket" id="ticket"><div class="tk-in" data-lenis-prevent><p class="tk-nom">' + e(NOM) + '</p><p class="tk-sous">' + e(VILLE) + (TEL_N ? '<br>' + e(TEL_N) : '') + '</p>' +
-      '<p class="tk-date" id="tk-date"></p><ol class="tk-l" id="tk-l"><li class="tk-vide">Touchez « Ajouter » sur une pizza : elle s’imprime ici.</li></ol>' +
+      '<p class="tk-date" id="tk-date"></p><ol class="tk-l" id="tk-l"><li class="tk-vide">Touchez «&nbsp;Ajouter&nbsp;» sur une pizza&nbsp;: elle s’imprime ici.</li></ol>' +
       '<p class="tk-tot" id="tk-tot"></p>' +
       '<div class="tk-opt" id="tk-opt" hidden>' +
       '<div class="tk-mode" role="radiogroup" aria-label="Comment">' + modes().map(function (m, k) { return '<button type="button" role="radio" class="tm-b' + (k === 0 ? ' on' : '') + '" aria-checked="' + (k === 0) + '" data-m="' + k + '">' + e(m[0]) + '</button>'; }).join('') + '</div>' +
@@ -330,7 +330,7 @@
     }
     return '<section class="sa-tete"><div class="sa-g">' + ph('salle-1', 'sa-1', 'Des amis attablés autour de pizzas', '(max-width: 900px) 100vw, 50vw', false) +
       ph('salle-2', 'sa-2', 'Une table dressée avec des pizzas', '(max-width: 900px) 50vw, 25vw') + ph('salle-3', 'sa-3', 'Des mains qui partagent une pizza', '(max-width: 900px) 50vw, 25vw') + '</div>' +
-      '<div class="sa-txt"><p class="kicker">La salle</p><h2 class="t1">' + titreMots('À table.') + '</h2><p>La pizza arrive entière, brûlante, sur la table. On la coupe soi-même, on se passe les parts, on en recommande une pour finir.</p>' +
+      '<div class="sa-txt"><p class="kicker">Sur place</p><h2 class="t1">' + titreMots('À table.') + '</h2><p>La pizza arrive entière, brûlante, sur la table. On la coupe soi-même, on se passe les parts, on en recommande une pour finir.</p>' +
       (a_('terrasse') ? '<p class="pastille">Et dès les beaux jours, en terrasse.</p>' : '') + '</div></section>' +
       '<section class="bloc resa"><div class="re-in"><p class="kicker">Réserver une table</p><h2 class="t2">' + titreMots('Combien serez-vous ?') + '</h2>' +
       '<div class="re-nb"><button type="button" class="re-m" aria-label="Une personne de moins">−</button><output id="re-n">2</output><span>personnes</span><button type="button" class="re-p" aria-label="Une personne de plus">+</button></div>' +
@@ -344,7 +344,7 @@
   function pLivraison() {
     var com = (F.communes && F.communes.length ? F.communes.slice() : []);
     if (VILLE && com.indexOf(VILLE) < 0) com.unshift(VILLE);
-    return '<section class="li-tete">' + ph('boite-1', 'li-ph', 'Une pizza dans sa boîte en carton', '100vw', true) + '<div class="ct-voile"></div><div class="ct-txt"><p class="kicker">' + (LIVRE ? 'Livraison et à emporter' : 'À emporter') + '</p>' +
+    return '<section class="li-tete">' + ph('boite-1', 'li-ph', 'Une pizza dans sa boîte en carton', '100vw', true) + '<div class="ct-voile"></div><div class="ct-txt"><p class="kicker">' + (LIVRE ? 'Au comptoir, ou chez vous' : 'Au comptoir') + '</p>' +
       '<h2 class="t1">' + titreMots(LIVRE ? 'Chez vous, encore chaude.' : 'Prête quand vous arrivez.') + '</h2>' +
       '<p>' + (LIVRE ? 'Vous commandez, elle part au four, puis dans sa boîte, et dans la voiture. Le carton garde la chaleur jusqu’à votre porte.' : 'Vous commandez, on lance la cuisson pour l’heure que vous avez dite : vous arrivez, elle sort du four.') + '</p></div></section>' +
       (LIVRE ? '<section class="bloc zone"><div class="zo-txt"><p class="kicker">Où l’on livre</p><h2 class="t2">' + titreMots('Votre commune est-elle sur la route ?') + '</h2></div>' +
@@ -375,7 +375,7 @@
 
   /* ---------- page 4 : la pâte et le feu ---------- */
   function pFeu() {
-    return '<section class="fe-tete"><p class="kicker">La pâte et le feu</p><h2 class="t1">' + titreMots('Farine, eau, sel, et du temps.') + '</h2>' +
+    return '<section class="fe-tete"><p class="kicker">Ce qui fait la pizza</p><h2 class="t1">' + titreMots('Farine, eau, sel, et du temps.') + '</h2>' +
       '<p>Rien de compliqué dans une pizza. C’est le temps qu’on donne à la pâte et la chaleur du four qui font tout.</p></section>' +
       '<section class="bloc ch ch-1">' + ph('feu-1', 'ch-ph', 'Des mains dans la farine', '100vw') + '<div class="ch-txt"><p class="ch-mot">Farine.</p><p>Une farine choisie, de l’eau, du sel, un peu de levure. Pétrie, puis laissée tranquille.</p></div></section>' +
       '<section class="bloc ch ch-2"><div class="ch-txt"><p class="ch-mot">Patience.</p><p>Une bonne pâte repose longtemps : plusieurs heures, souvent une nuit ou plus. Elle devient légère, et plus facile à digérer.</p>' +
@@ -408,7 +408,7 @@
       [TYPE === 'camion' ? 'Le camion vient-il pour une fête ?' : 'Et pour un groupe ?', TYPE === 'camion' ? (a_('evenements') ? 'Oui : anniversaires, mariages, soirées d’entreprise. Écrivez la date et le nombre de convives.' : ici('Ici, votre réponse : privatisation, événements, conditions.')) : 'Prévenez quelques jours avant : le nombre de personnes, l’heure, et on s’organise.'],
       ['Une pizza sans gluten, sans lactose ?', ici('Ici, votre réponse : ce que vous pouvez adapter, et ce que vous ne pouvez pas garantir.')]
     ];
-    return '<section class="ve-tete"><div class="ve-txt"><p class="kicker">' + (TYPE === 'camion' ? 'Contact' : 'Venir') + '</p><h2 class="t1">' + titreMots(TYPE === 'camion' ? 'Un message, et on se trouve.' : 'La porte est là.') + '</h2>' +
+    return '<section class="ve-tete"><div class="ve-txt"><p class="kicker">' + (TYPE === 'camion' ? 'Nous joindre' : 'Nous trouver') + '</p><h2 class="t1">' + titreMots(TYPE === 'camion' ? 'Un message, et on se trouve.' : 'La porte est là.') + '</h2>' +
       '<div class="ve-g">' +
       (TYPE === 'camion' ? '<p class="ve-adr"><b>Le camion</b><span>' + (EMPL.length ? 'Une place par soir : ' + a('#semaine', 'voir la semaine', 'lien') : ici('Ici, vos emplacements') + ' ' + a('#semaine', 'voir la semaine', 'lien')) + '</span></p>'
         : '<p class="ve-adr"><b>L’adresse</b><span>' + (adr ? e(adr) : ici('Ici, votre adresse') + (VILLE ? ', ' + e(VILLE) : '')) + '</span></p>') +
@@ -447,6 +447,10 @@
     return '<div class="page p-' + p[0] + '" data-page="' + p[0] + '" hidden>' + CONSTR[p[0]]() + '</div>';
   }).join('') + '</main>' + pied + iris));
 
+  // 10/12 : l'accueil se charge tout de suite, le reste à l'approche ; jamais de « ? » ou « ! » seul en début de ligne
+  Array.prototype.forEach.call(D.querySelectorAll('.heros img'), function (i) { i.loading = 'eager'; });
+  (function () { var tw = D.createTreeWalker(B, 4), n; while ((n = tw.nextNode())) { if (/ [:?!;»]|« /.test(n.nodeValue) && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) n.nodeValue = n.nodeValue.replace(/ ([:?!;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); } })();
+
   /* ---------- défilement doux ---------- */
   var lenis = null;
   if (window.Lenis && !CALME) {
@@ -461,6 +465,11 @@
   var vigie = new IntersectionObserver(function (es) {
     es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); vigie.unobserve(x.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  /* 10/12, seconde passe : après un saut (ancre, lien, retour), l'observateur ne voit pas ce qu'on a sauté ; on le montre au défilement suivant. */
+  var vAttente = new Set(), vRaf = 0;
+  function guetteEl(el) { vigie.observe(el); vAttente.add(el); }
+  function vRattrape() { vRaf = 0; var h = innerHeight * 0.94; vAttente.forEach(function (el) { var r = el.getBoundingClientRect(); if (!el.isConnected || el.classList.contains('vu')) { vAttente.delete(el); return; } if (r.height && r.top < h) { el.classList.add('vu'); vigie.unobserve(el); vAttente.delete(el); } }); }
+  addEventListener('scroll', function () { if (!vRaf && vAttente.size) vRaf = requestAnimationFrame(vRattrape); }, { passive: true });
   var chauds = new Map();
   function souffle(f) {
     if (CALME || f.classList.contains('souffle')) return;
@@ -476,7 +485,7 @@
   }, { threshold: .35 });
   var veille = new IntersectionObserver(function (es) { es.forEach(function (x) { x.target.classList.toggle('hors', !x.isIntersecting); }); });
   function observer(page) {
-    $$('.tm, .kicker, .ph, .monte, .trois li, .semaine li, .ho-l li, .zo-l li, .pz', page).forEach(function (el) { if (!el.classList.contains('vu')) { if (FIXE) el.classList.add('vu'); else vigie.observe(el); } });
+    $$('.tm, .kicker, .ph, .monte, .trois li, .semaine li, .ho-l li, .zo-l li, .pz', page).forEach(function (el) { if (!el.classList.contains('vu')) { if (FIXE) el.classList.add('vu'); else guetteEl(el); } });
     $$('.chaud', page).forEach(function (f) { veilleChaud.observe(f); f.addEventListener('pointerenter', function () { souffle(f); }); });
     $$('.pelle, .heros, .ch-4', page).forEach(function (s) { veille.observe(s); });
   }
@@ -541,7 +550,7 @@
     if (direct || CALME) { montrer(id); return; }
     if (enCours) return;
     enCours = true;
-    irisT.textContent = NOMS[id];
+    irisT.textContent = NOM;
     iris.className = 'iris ferme';
     setTimeout(function () { montrer(id); iris.className = 'iris ferme tient'; }, 640);
     setTimeout(function () { iris.className = 'iris rouvre'; }, 900);
@@ -636,7 +645,7 @@
       if (l.prix == null) connu = false; else tot += l.prix * l.n;
       return '<li class="' + (l === nouvelle ? 'imprime' : l === plus ? 'tape' : '') + '"><span class="tk-q">' + l.n + ' x</span><span class="tk-d"><b>' + e(l.nom) + '</b>' + (l.compo ? '<i>' + e(l.compo) + '</i>' : '') + '<i>' + e(l.taille) + '</i></span>' +
         '<span class="tk-p">' + (l.prix != null ? euros(l.prix * l.n) : '') + '</span><span class="tk-mod"><button type="button" data-m="-1" data-i="' + i + '" aria-label="Une de moins">−</button><button type="button" data-m="1" data-i="' + i + '" aria-label="Une de plus">+</button></span></li>';
-    }).join('') : '<li class="tk-vide">Touchez « Ajouter » sur une pizza : elle s’imprime ici.</li>';
+    }).join('') : '<li class="tk-vide">Touchez «&nbsp;Ajouter&nbsp;» sur une pizza&nbsp;: elle s’imprime ici.</li>';
     tkTot.innerHTML = lignes.length ? (connu ? '<span>Total</span><b>' + euros(tot) + '</b>' : '<span>Total</span><b class="tk-a">' + (tot ? euros(tot) + ' + le reste, ' : '') + 'confirmé ' + (SMS_OK ? 'en retour' : 'au téléphone') + '</b>') : '';
     tkOpt.hidden = !lignes.length;
     $('#tk-nb').textContent = nb;
@@ -698,7 +707,7 @@
     var jour = j ? (+j.dataset.j === 0 ? 'ce soir' : +j.dataset.j === 1 ? 'demain' : $('b', j).textContent.toLowerCase() + ' ' + $('span', j).textContent) : '';
     var srv = s ? s.textContent.toLowerCase() : '';
     var txt = 'Bonjour, je voudrais réserver une table pour ' + n + ' personne' + (n > 1 ? 's' : '') + (jour ? ', ' + (jour === 'ce soir' ? (srv === 'le midi' ? 'ce midi' : 'ce soir') : jour + ', ' + srv) : '') + '.' + (pr ? '\nPrénom : ' + pr : '') + '\nMerci !';
-    $('#re-msg').textContent = txt.replace(/\n/g, ' ');
+    $('#re-msg').textContent = txt.replace(/\n/g, ' ').replace(/ ([:?!;»])/g, '\u00a0$1');
     var b = $('#re-sms'); if (b) b.href = smsLien(txt);
   }
   if (reN) {
@@ -844,4 +853,27 @@
     return { fige: figer, TL: TL, TT: TT };
   })();
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { ajuster(); });
+})();
+
+/* 10/12 : les questions (details) s'ouvrent et se ferment en douceur, la hauteur glisse au lieu de sauter. */
+(function () {
+  if (window.__accordeonDoux) return; window.__accordeonDoux = 1;
+  function nb(v) { return parseFloat(v) || 0; }
+  document.addEventListener('click', function (ev) {
+    var s = ev.target.closest && ev.target.closest('details > summary');
+    if (!s || ev.defaultPrevented) return;
+    var d = s.parentNode;
+    if (!d.animate || document.documentElement.classList.contains('calme')) return;
+    ev.preventDefault();
+    if (d._anim) { d._anim.cancel(); d._anim = null; }
+    var cs = getComputedStyle(d), bord = d.offsetHeight - d.clientHeight, pad = nb(cs.paddingTop) + nb(cs.paddingBottom);
+    var k = cs.boxSizing === 'border-box' ? 0 : bord + pad;
+    var ouvrir = !d.open, de = d.offsetHeight;
+    if (ouvrir) d.open = true;
+    var vers = ouvrir ? d.offsetHeight : s.offsetHeight + nb(getComputedStyle(s).marginTop) + nb(getComputedStyle(s).marginBottom) + bord + pad;
+    d.style.overflow = 'hidden';
+    var a = d.animate([{ height: (de - k) + 'px' }, { height: (vers - k) + 'px' }], { duration: ouvrir ? 520 : 420, easing: 'cubic-bezier(.25,.7,.2,1)' });
+    d._anim = a;
+    a.onfinish = a.oncancel = function () { if (d._anim !== a && d._anim) return; if (!ouvrir && a.playState === 'finished') d.open = false; d.style.overflow = ''; d._anim = null; };
+  });
 })();

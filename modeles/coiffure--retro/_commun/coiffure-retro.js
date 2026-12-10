@@ -327,8 +327,8 @@
 
   /* ---------- la carte ---------- */
   function pageCarte() {
-    var tete = '<section class="ptete" data-ton="c2"><div class="pt-in">' + lab(domicile ? 'Les prestations, chez vous' : 'Les prestations') + t('La *carte*', 1, 'xxl') +
-      '<p class="rv">' + (domicile ? 'Tout ce que ' + (je ? 'je fais' : 'nous faisons') + ' chez vous, avec le matériel du salon.' : 'Tout ce qui se fait au salon, des coupes aux couleurs.') + ' Les tarifs s’affichent ici dès qu’ils sont donnés : en attendant, demandez, la réponse vient vite.</p></div>' +
+    var tete = '<section class="ptete" data-ton="c2"><div class="pt-in">' + lab(domicile ? 'Les prestations, chez vous' : 'Les prestations') + t('Coupes et *couleurs*', 1, 'xxl') +
+      '<p class="rv">' + (domicile ? 'Tout ce que ' + (je ? 'je fais' : 'nous faisons') + ' chez vous, avec le matériel du salon.' : 'Tout ce qui se fait au salon, de la coupe au chignon.') + '</p></div>' +
       '<div class="pt-p">' + pochette(true) + '</div></section>';
     var tons = ['fond', 'c3', 'fonce', 'c4'];
     var blocs = presta.map(function (k, i) {
@@ -432,14 +432,14 @@
     var ticket = '<div class="tk"><div class="tk-in"><p class="tk-lab">Votre demande</p><p class="tk-msg"></p>' +
       '<div class="tk-bts">' + (mobile ? '<a class="bt plein r-sms" href="#"><span>Envoyer par SMS</span></a>' : '') + (mail ? '<a class="bt r-mail" href="#"><span>Envoyer par e-mail</span></a>' : '') +
       (tel ? '<a class="bt r-tel" href="tel:' + telUrl(tel) + '"><span>Appeler</span></a>' : '') + (!mobile && !mail && !tel ? '<p>' + ici('Ici, votre numéro et votre e-mail') + '</p>' : '') + '</div>' +
-      '<p class="tk-note">Le message part de votre téléphone, rien n’est envoyé sans vous.</p></div></div>';
+      '</div></div>';
     var faq = [[domicile ? 'Jusqu’où vous déplacez-vous ?' : 'Faut-il prendre rendez-vous ?', domicile ? (communes.length ? e([ville].concat(communes).join(', ')) + ', et alentours sur demande.' : e(ville) + ' et alentours : dites votre commune dans la demande.') : 'C’est plus sûr : une couleur ou un balayage prennent du temps. Pour une coupe rapide, appelez, il y a parfois une place dans l’heure.'],
       ['Je viens les cheveux lavés ?', 'Ce n’est pas nécessaire : le shampoing fait partie de la prestation. Pour une couleur, des cheveux lavés la veille sont parfaits.'],
       ['Combien de temps dure une couleur ?', 'Comptez une heure et demie à deux heures selon la longueur et la nuance, diagnostic compris. Un balayage peut demander un peu plus.'],
       ['Et si je dois annuler ?', 'Prévenez dès que possible par SMS ou par téléphone : la place servira à quelqu’un d’autre.'],
       ['Vous coiffez les enfants ?', aEnfant ? 'Oui, avec plaisir, petits et ados. Le matin est souvent le meilleur moment.' : 'Demandez : la réponse vient vite.']];
     return '<section class="ptete rd" data-ton="c4"><div class="pt-in">' + lab(domicile ? 'Demander un passage' : 'Rendez-vous') + t('Votre *demande,* sur mesure', 1, 'xxl') +
-      '<p class="rv">Choisissez, le message s’écrit tout seul, puis il part de votre téléphone. ' + (prenom || nom) + ' vous répond pour confirmer l’heure.</p></div></section>' +
+      '<p class="rv">Choisissez la prestation, le jour et le moment : ' + (prenom || nom) + ' vous répond pour confirmer l’heure.</p></div></section>' +
       '<section class="rdv" data-ton="fond"><div class="rdv-in">' + form + ticket + '</div></section>' +
       '<section class="faq" data-ton="c2">' + ruban('r-haut', 1) + '<div class="faq-in">' + t('Les *questions* qu’on nous pose', 2, 'l') + '<div class="qs">' + faq.map(function (q, i) {
         return '<details class="qf rv"' + (i === 0 ? ' open' : '') + '><summary><span>' + q[0] + '</span><i aria-hidden="true"></i></summary><p>' + q[1] + '</p></details>';
@@ -474,6 +474,13 @@
     '<div class="page" id="pg-salon" data-page="salon" hidden>' + pageSalon() + '</div>' +
     '<div class="page" id="pg-rdv" data-page="rdv" hidden>' + pageRdv() + '</div>' +
     '</main>' + pied() + '<div class="trans" aria-hidden="true"><svg class="soleil"></svg><p class="trans-t"></p></div>';
+
+  /* 10/12 : espaces insécables avant ? : ! ; et après « (jamais de ponctuation seule en début de ligne) */
+  (function () {
+    var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, l = [];
+    while ((n = tw.nextNode())) if (/ [?:!;»]|« /.test(n.nodeValue) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) l.push(n);
+    l.forEach(function (x) { x.nodeValue = x.nodeValue.replace(/ ([?:!;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); });
+  })();
 
   /* le grain : une petite tuile de bruit faite une fois, posée sur les photos */
   (function () {
@@ -552,10 +559,36 @@
   function hautDePage() { if (lenis) lenis.scrollTo(0, { immediate: true, force: true }); else window.scrollTo(0, 0); }
   function defilerVers(el) { var y = el.getBoundingClientRect().top + window.scrollY - 90; if (lenis) lenis.scrollTo(y, { duration: 1.1 }); else window.scrollTo({ top: y, behavior: calme ? 'auto' : 'smooth' }); }
 
+  /* 10/12 : questions fréquentes, ouverture et fermeture qui glissent (avant : <details> natif, brutal) */
+  $$('details.qf').forEach(function (d) {
+    var sm = $('summary', d);
+    sm.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      if (d.classList.contains('anime')) return;
+      if (calme) { d.open = !d.open; if (lenis) lenis.resize(); return; }
+      var debut = d.offsetHeight, ouvrir = !d.open, fin;
+      if (ouvrir) { d.open = true; fin = d.offsetHeight; } else { fin = sm.offsetHeight; d.classList.add('ferme'); }
+      d.classList.add('anime');
+      d.style.height = debut + 'px';
+      void d.offsetHeight;
+      d.style.transition = 'height .5s cubic-bezier(.3, .7, .2, 1)';
+      d.style.height = fin + 'px';
+      var fini = false;
+      function finir() {
+        if (fini) return; fini = true;
+        if (!ouvrir) d.open = false;
+        d.classList.remove('anime', 'ferme'); d.style.height = ''; d.style.transition = '';
+        if (lenis) lenis.resize();
+      }
+      d.addEventListener('transitionend', function te(e) { if (e.target === d && e.propertyName === 'height') { d.removeEventListener('transitionend', te); finir(); } });
+      setTimeout(finir, 700);
+    });
+  });
+
   /* ================= apparitions au défilement ================= */
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('vu'); io.unobserve(en.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.01 }); /* 10/12 : un peu plus haut dans l'écran */
   function observer(racine) { $$('.rv, .tt, .arc, .pil, .ruban, .gi, .pch, .egal, .mo, .sem', racine).forEach(function (el) { if (!el.classList.contains('vu')) io.observe(el); }); }
   /* les arches visibles ondulent ; les autres se reposent */
   var ioA = new IntersectionObserver(function (es) {
@@ -696,8 +729,8 @@
     if (!res) return;
     var lg = LONG.filter(function (l) { return l[0] === choix.long; })[0];
     if (!choix.long || !choix.env) {
-      $('.res-t', res).textContent = choix.long ? 'Et votre envie ?' : 'Choisissez votre longueur';
-      $('.res-p', res).textContent = choix.long ? 'Cheveux ' + lg[1].toLowerCase() + ' : dites maintenant ce qui vous ferait plaisir.' : 'Puis votre envie : la proposition s’écrit ici, avec ce qu’il faut prévoir.';
+      $('.res-t', res).textContent = choix.long ? 'Et votre envie ?' : 'Choisissez votre longueur';
+      $('.res-p', res).textContent = choix.long ? 'Cheveux ' + lg[1].toLowerCase() + ' : dites maintenant ce qui vous ferait plaisir.' : 'Puis votre envie : la proposition s’écrit ici, avec ce qu’il faut prévoir.';
       res.classList.remove('pret'); propActuelle = null;
       return;
     }
@@ -711,7 +744,7 @@
     var im = $('.res-arc img', res), slot = 'j-' + p[1];
     var s = PH[slot] ? '../_commun/photos/' + PH[slot] + '.webp' : (PH['p-' + p[1]] ? '../_commun/photos/' + PH['p-' + p[1]] + '.webp' : null);
     if (im && s && im.getAttribute('src') !== s) { im.removeAttribute('srcset'); im.src = s; im.alt = p[0]; }
-    var msg = 'Bonjour' + (prenom ? ' ' + prenom : '') + ', j’ai les cheveux ' + lg[1].toLowerCase() + (choix.qui === 'enfant' ? ' (pour mon enfant)' : '') + ' et j’aimerais : ' + p[0].toLowerCase() + ' (proposé par votre site). Quand pourriez-vous ' + (domicile ? 'passer' : 'me prendre') + ' ? Merci !';
+    var msg = 'Bonjour' + (prenom ? ' ' + prenom : '') + ', j’ai les cheveux ' + lg[1].toLowerCase() + (choix.qui === 'enfant' ? ' (pour mon enfant)' : '') + ' et j’aimerais : ' + p[0].toLowerCase() + ' (proposé par votre site). Quand pourriez-vous ' + (domicile ? 'passer' : 'me prendre') + ' ? Merci !';
     var sms = $('.res-sms', res); if (sms) sms.href = lienSms(msg);
     res.classList.remove('pret'); void res.offsetWidth; res.classList.add('pret');
     if (defile && window.innerWidth < 900) defilerVers(res);
@@ -747,7 +780,7 @@
     var s = 'Bonjour' + (prenom ? ' ' + prenom : '') + ', je voudrais ' + (domicile ? 'un passage' : 'un rendez-vous') +
       (quoi.length ? ' pour : ' + quoi.join(', ') : '') + (rdv.note && !quoi.length ? ' pour : ' + rdv.note.toLowerCase() : '') +
       (qui && qui[0] === 'enfant' ? ' (pour mon enfant)' : qui && qui[0] === 'homme' && aFemme ? ' (coupe homme)' : '') +
-      (j ? ', ' + j.long : '') + (mom ? ', ' + min1(mom[1]) : '') + '.' + (mot ? ' ' + mot.trim() : '') + (pn ? ' ' + pn.trim() : '') + ' Merci !';
+      (j ? ', ' + j.long : '') + (mom ? ', ' + min1(mom[1]) : '') + '.' + (mot ? ' ' + mot.trim() : '') + (pn ? ' ' + pn.trim() : '') + ' Merci !';
     var m = $('.tk-msg'); if (m) m.textContent = s;
     var a = $('.r-sms'); if (a) a.href = lienSms(s);
     var ml = $('.r-mail'); if (ml) ml.href = 'mailto:' + mail + '?subject=' + encodeURIComponent((domicile ? 'Demande de passage' : 'Demande de rendez-vous') + ' (site)') + '&body=' + encodeURIComponent(s);

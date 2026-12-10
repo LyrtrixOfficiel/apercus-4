@@ -401,7 +401,7 @@
 
   function bandeCommande() {
     return '<section class="bande"><div class="bd-in"><p class="bd-k rv">Pour le week-end, pour une fête</p>' + titre('On vous le <em>met de côté</em>', 'h2', 'sur-peint') +
-      '<p class="bd-p rv">Choisissez vos pains et vos gâteaux, le jour et l’heure : la commande part de votre téléphone, par SMS ou par un appel.</p>' + bouton('commander', 'Commander pour ' + POUR, true) + '</div></section>';
+      '<p class="bd-p rv">Vos pains et vos gâteaux, le jour et l’heure : on vous les met de côté.</p>' + bouton('commander', 'Commander pour ' + POUR, true) + '</div></section>';
   }
 
   function pAccueil() { var h = heros(); HERO_N = PRO_I; return h + motMaison() + horloge() + troisMetiers() + blocSaison() + albumMaison() + bandeCommande(); }
@@ -412,7 +412,7 @@
   }
   function prix(x) { return x.prix ? '<b class="prix">' + e(x.prix) + '</b>' : '<b class="prix vide">votre prix</b>'; }
   function pPain() {
-    var tete = enTetePage('pain', 'Le pain', 'La première fournée', photoMaison('fournee', 'l'), 'Le pain du jour');
+    var tete = enTetePage('pain', 'La première fournée', 'Le pain', photoMaison('fournee', 'l'), 'Le pain du jour');
     var premier = L_PAINS[0];
     var miroir = '<section class="miroir-s"><div class="mi-tete">' + surtitre('Au comptoir') + titre('Les pains <em>du jour</em>') +
       '<p class="mi-aide rv">' + (CARTE_DONNEE ? 'Survolez un pain, ou touchez-le, pour le voir.' : 'Une liste d’exemple : vos pains et vos prix prendront leur place. Touchez un pain pour le voir.') + '</p></div>' +
@@ -441,7 +441,7 @@
       '<ul class="ry-l" role="list">' + l.map(function (x) { return '<li class="rv"><span class="ry-n">' + e(x.nom) + '</span><span class="ry-pts" aria-hidden="true"></span>' + prix(x) + (x.texte ? '<span class="ry-d">' + e(x.texte) + '</span>' : '') + '</li>'; }).join('') + '</ul></div></section>';
   }
   function pVitrine() {
-    var s = enTetePage('vitrine', 'La vitrine', 'Du matin au goûter', prendre('boutique', 'l'), 'La vitrine');
+    var s = enTetePage('vitrine', 'Du matin au goûter', 'La vitrine', prendre('boutique', 'l'), 'La vitrine');
     var i = 0;
     s += rayon('vienno', 'Le matin', 'Les viennoiseries', 'Pur beurre, feuilletées la veille, cuites le matin.', L_VIENN, prendre('vienno', 'p'), i++ % 2);
     if (DOUCEURS) s += rayon('patis', 'Toute la journée', PATISSERIE ? 'Les pâtisseries' : 'Quelques douceurs', 'Choux, tartes, feuilletages : la vitrine change avec les saisons.', L_PATIS, prendre('patisserie', 'p'), i++ % 2);
@@ -490,7 +490,7 @@
       '<div class="cm-etape cm-qui"><label><span class="cm-h">À quel nom</span><input id="cm-nom" type="text" autocomplete="given-name" placeholder="Votre prénom"></label><label><span class="cm-h">Un mot</span><textarea id="cm-mot" rows="2" placeholder="Bien cuite, tranché, un message sur le gâteau..."></textarea></label></div></div>' +
       '<aside class="cm-paquet" aria-label="Votre commande"><div class="boite" id="boite" aria-hidden="true"><span class="b-couv"></span><span class="b-soie"></span><span class="b-face"><span class="b-nom">' + e(NOM) + '</span></span><span class="b-ruban v"></span><span class="b-ruban h"></span><span class="b-noeud"><i></i><i></i></span></div>' +
       '<div class="etiquette"><p class="et-titre">Commande pour ' + e(NOM) + '</p><p class="et-quand" id="cm-quand"></p><ul class="et-l" id="cm-liste" role="list"></ul><p class="et-msg" id="cm-msg"></p></div>' +
-      '<div class="cm-envoi">' + envoi + '</div><p class="cm-petit">Rien ne part tout seul : le message s’ouvre sur votre téléphone, vous l’envoyez vous-même. La maison vous confirme la commande et le prix.</p></aside></section>';
+      '<div class="cm-envoi">' + envoi + '</div><p class="cm-petit">La maison vous confirme la commande et le prix.</p></aside></section>';
   }
 
   /* ===== La boutique ===== */
@@ -505,7 +505,7 @@
     var tels = (MOBILE ? '<a href="tel:' + intl(MOBILE) + '">' + e(MOBILE) + '</a>' : '') + (FIXE_T ? '<a href="tel:' + intl(FIXE_T) + '">' + e(FIXE_T) + '</a>' : '') + (MAIL ? '<a href="mailto:' + e(MAIL) + '">' + e(MAIL) + '</a>' : '');
     var reseaux = (F.facebook ? '<a href="' + e(F.facebook) + '" target="_blank" rel="noopener">Facebook</a>' : '') + (F.instagram ? '<a href="' + e(F.instagram) + '" target="_blank" rel="noopener">Instagram</a>' : '');
     var gal = PRO.length > PRO_I ? PRO.slice(PRO_I, PRO_I + 4) : [prendre('boutique', 'p'), prendre('papier', 'p'), prendre('boutique', 'p')];
-    return enTetePage('boutique', 'La boutique', 'Venir, appeler, passer prendre', ph, 'La boutique') +
+    return enTetePage('boutique', 'Passer nous voir', 'La boutique, l’adresse, les heures', ph, 'La boutique') +
       '<section class="venir"><div class="vn-adr"><p class="surtitre rv"><span>L’adresse</span></p><p class="vn-a rv">' + adr + '</p><p class="vn-v rv">' + e((F.cp ? F.cp + ' ' : '') + VILLE) + (F.dans ? ', ' + e(F.dans) : '') + '</p>' + etat('rv') +
       '<div class="vn-bt rv">' + plan + (TEL ? '<a class="bt plein" ' + telLien + '>Appeler</a>' : '') + '</div>' +
       (tels ? '<p class="vn-tels rv">' + tels + '</p>' : '<p class="vn-tels vide rv">Ici, votre téléphone</p>') + (reseaux ? '<p class="vn-res rv">' + reseaux + '</p>' : '') +
@@ -536,6 +536,16 @@
     '<div class="pd-bas"><a class="kzp" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura<small>Site imaginé par Kazura, créateur de sites</small></span></a>' +
     '<p class="pd-ap">Aperçu préparé pour ' + e(NOM) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p><p class="pd-rep">Cette maquette vous plaît ? Répondez simplement au message.</p></div></footer>');
 
+  /* 10/12 : espaces insécables avant ? ! : ; et après « (aucun signe orphelin en début de ligne), y compris dans les textes qui changent */
+  (function () {
+    function fx(n) {
+      if (n.nodeType === 3) { var v = n.nodeValue, w = v.replace(/[ \u00a0]([?!;])/g, '\u202f$1').replace(/ ([:»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); if (w !== v) n.nodeValue = w; }
+      else if (n.nodeType === 1 && !/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(n.tagName)) for (var c = n.firstChild; c; c = c.nextSibling) fx(c);
+    }
+    fx(document.body);
+    if ('MutationObserver' in window) new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') fx(m.target); else m.addedNodes.forEach(fx); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  })();
+
   /* ================= les mouvements ================= */
   var lenis = null;
   if (!CALME && window.Lenis) {
@@ -550,7 +560,7 @@
   function observer(r) {
     var el = $$('.rv, .ph, .jr-scene, .garde, .boite', r || D);
     if (CALME || FIXE || !('IntersectionObserver' in window)) { el.forEach(function (x) { x.classList.add('vu'); }); return; }
-    if (!io) io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    if (!io) io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
     el.forEach(function (x) { if (!x.classList.contains('vu')) io.observe(x); });
   }
   observer();

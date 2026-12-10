@@ -246,16 +246,17 @@
     ' else { ao=mix(0.55,1.0,smoothstep(0.0,0.4,y)); }',
     ' float ndl=dot(N,uL); float dif=max((ndl+0.15)/1.15,0.0);',
     ' vec3 amb=mix(uGnd,uSky,N.y*0.5+0.5);',
-    ' float rTer=mix(0.9,0.4,uWet); float rGl=mix(0.88,0.17,uFired); float rough=mix(rTer,rGl,gm);',
+    ' float rTer=mix(0.9,0.56,uWet); float rGl=mix(0.88,0.17,uFired); float rough=mix(rTer,rGl,gm);',
     ' float f0=mix(mix(0.02,0.035,uWet),0.05,gm); float nv=max(dot(N,V),0.0); float F=fres(nv,f0);',
     ' float spec=ggx(N,V,uL,rough)*fres(max(dot(normalize(uL+V),V),0.0),f0)*max(ndl,0.0);',
     ' float brille=mix(mix(0.15,0.55,uWet),mix(0.2,1.0,uFired),gm);',
-    ' vec3 R=reflect(-V,N); float win=smoothstep(0.92,0.985,dot(R,uWin));',
+    ' vec3 R=reflect(-V,N); float dW=dot(R,uWin); float win=mix(smoothstep(0.78,0.995,dW),smoothstep(0.92,0.985,dW),gm);',
+    // 10/12 : reflets de la fenêtre et pic spéculaire adoucis sur la terre crue (des taches crème en colonne), l'émail cuit garde les siens
     // la terre mouillée reflète surtout le jour de l'atelier, pas le sol sombre : des reflets clairs et doux
     ' float mou=uWet*(1.0-gm);',
-    ' vec3 env=mix(mix(uGnd,uSky,0.65*mou),uSky,R.y*0.5+0.5)*0.5+uLc*win*0.4;',
+    ' vec3 env=mix(mix(uGnd,uSky,0.65*mou),uSky,R.y*0.5+0.5)*0.5+uLc*win*mix(0.12,0.4,gm);',
     ' float gloss=(1.0-rough)*(1.0-rough);',
-    ' vec3 col=alb*(uLc*dif*sh+amb*ao*mix(1.0,1.3,mou))+uLc*min(spec,6.0)*sh*brille*mix(0.7,0.35,gm)+env*F*gloss*ao*brille;',
+    ' vec3 col=alb*(uLc*dif*sh+amb*ao*mix(1.0,1.3,mou))+uLc*min(spec,mix(2.2,6.0,gm))*sh*brille*mix(0.7,0.35,gm)+env*F*gloss*ao*brille;',
     // le lustre de l'eau : une lumière douce qui glisse sur les flancs, jamais une tache
     ' col+=mix(uSky*1.6,uLc,0.35)*0.08*mou*pow(1.0-nv,2.2)*ao;',
     ' vec3 chaud=mix(vec3(0.45,0.03,0.0),vec3(1.0,0.4,0.09),uHeat)*(uHeat*uHeat*2.0);',

@@ -65,7 +65,7 @@
   function ici(t) { return '<span class="ici">' + t + '</span>'; }
   function titre(t, cls, tag) {
     // chaque mot dans son masque : il monte de derrière sa ligne ; un mot n'est jamais coupé
-    var mots = t.split(' ').map(function (m) { return '<span class="m"><span>' + m + '</span></span>'; }).join(' ');
+    var mots = t.replace(/ ([:;!?»])/g, ' $1').replace(/« /g, '« ').split(' ').map(function (m) { return '<span class="m"><span>' + m + '</span></span>'; }).join(' ');
     return '<' + (tag || 'h2') + ' class="t-rev ' + (cls || '') + '">' + mots + '</' + (tag || 'h2') + '>';
   }
 
@@ -401,7 +401,7 @@
       var extrait = planMaison({ cls: 'trace-vu extrait', petit: true }).replace('viewBox="-40 -48 1090 820"', 'viewBox="' + vb + '"').replace('<g class="nom" data-z="' + k + '"', '<g class="nom actif" data-z="' + k + '"');
       return '<section class="bloc planche-piece pp' + (j % 2) + '"><div class="pp-entete"><span class="fn">Planche 2.' + (j + 1) + '</span>' + titre(p.nom + '.', 'grand') + '</div>' +
         '<div class="pp-extrait">' + extrait + '<p class="pp-notes">' + REGARD[k].notes.map(function (n) { return '<span>' + e(n) + '</span>'; }).join('') + '</p></div>' +
-        fig('p-' + k, p.nom + ' : ' + REGARD[k].notes[0] + '.', 'pp-photo', '(max-width: 900px) 90vw, 42vw') + '<p class="pp-txt rev">' + REGARD[k].t + '</p></section>';
+        fig('p-' + k, p.nom + ' : ' + REGARD[k].notes[0] + (/[?!.]$/.test(REGARD[k].notes[0]) ? '' : '.'), 'pp-photo', '(max-width: 900px) 90vw, 42vw') + '<p class="pp-txt rev">' + REGARD[k].t + '</p></section>';
     }).join('');
     var pro = '';
     if (spe.indexOf('commerce') >= 0 || spe.indexOf('bureau') >= 0) {
@@ -474,7 +474,7 @@
   /* ---------- 05 Votre projet ---------- */
   function pageProjet() {
     var o = '<section class="ouverture court"><p class="rubrique"><span>05</span> Votre projet</p>' + titre('Dites-moi ce que vous préparez.', 'geant-t', 'h1') +
-      '<p class="lede rev">Choisissez votre projet et votre lieu : le plan se redessine et montre ce que je regarderai. La demande part ensuite de votre téléphone, par SMS ou par mail.</p></section>';
+      '<p class="lede rev">Choisissez votre projet et votre lieu : le plan montre ce que je regarderai, et je vous réponds pour fixer la visite.</p></section>';
     var f = '<section class="bloc demande"><form class="formulaire" id="form-projet" novalidate>' +
       '<fieldset class="f-projet"><legend><span class="fn">A</span> Le projet</legend><div class="choix-mots">' + PROJETS.map(function (p, j) { return '<label><input type="radio" name="projet" value="' + p[0] + '"' + (j ? '' : ' checked') + '><span>' + p[1] + '</span></label>'; }).join('') + '</div></fieldset>' +
       '<fieldset class="f-lieu"><legend><span class="fn">B</span> Le lieu</legend><div class="choix-mots petits">' + LIEUX.map(function (l, j) { return '<label><input type="radio" name="lieu" value="' + l[0] + '"' + (j ? '' : ' checked') + '><span>' + l[1] + '</span></label>'; }).join('') + '</div></fieldset>' +
@@ -488,7 +488,7 @@
       '<div class="f-envoi"><p class="fn">La demande</p><pre class="message" id="message" aria-live="polite"></pre><p class="boutons">' +
       (mobile ? '<a class="bt plein" id="e-sms" href="sms:' + telUrl(mobile) + '">Envoyer par SMS</a>' : (tel ? '<a class="bt plein" href="tel:' + telUrl(tel) + '">Appeler le ' + e(telFr(tel)) + '</a>' : '')) +
       (mail ? '<a class="bt' + (mobile ? '' : ' plein') + '" id="e-mail" href="mailto:' + e(mail) + '">Envoyer par mail</a>' : '') +
-      '<button type="button" class="bt" id="e-copie">Copier le message</button></p><p class="petit">Rien ne part tout seul : votre application de messages s’ouvre avec le texte, vous relisez, vous envoyez.</p></div></form></section>';
+      '<button type="button" class="bt" id="e-copie">Copier le message</button></p><p class="petit">Le message s’ouvre sur votre téléphone, prêt à partir.</p></div></form></section>';
     return o + f;
   }
 
@@ -965,4 +965,47 @@
   // les SVG tracés au défilement : la classe « vu » déclenche aussi le tracé
   var moTrace = new MutationObserver(function (ms) { ms.forEach(function (m) { var t = m.target; if (t.classList.contains('vu') && !t.classList.contains('trace')) t.classList.add('trace'); }); });
   $$('.trace-vu').forEach(function (s) { moTrace.observe(s, { attributes: true, attributeFilter: ['class'] }); });
+})();
+
+/* 10/12 (passe qualité) : espaces insécables devant ? ! : ; » et après « (jamais de signe seul en début de ligne),
+   et questions (details) qui s'ouvrent et se ferment en glissant au lieu de sauter. */
+(function () {
+  var re = / ([?!:;»])|« /;
+  function insec(racine) {
+    var tw = document.createTreeWalker(racine || document.body, NodeFilter.SHOW_TEXT, null), n, l = [];
+    while ((n = tw.nextNode())) if (re.test(n.data) && !(n.parentElement && n.parentElement.closest('script,style,textarea'))) l.push(n);
+    l.forEach(function (t) { t.data = t.data.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« '); });
+  }
+  function glisse() {
+    document.querySelectorAll('details:not([data-glisse])').forEach(function (d) {
+      var s = d.querySelector('summary'); if (!s) return;
+      d.setAttribute('data-glisse', '');
+      s.addEventListener('click', function (ev) {
+        if (!d.animate) return;
+        ev.preventDefault();
+        var ouvrir = d._anim ? !d._ouvre : !d.open;
+        var h0 = d.getBoundingClientRect().height;
+        if (d._anim) { d._anim.cancel(); }
+        d.style.overflow = 'hidden'; d.style.boxSizing = 'border-box';
+        d.open = true;
+        var cs = getComputedStyle(d);
+        var ferme = s.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+        d.style.height = 'auto';
+        var ouvert = d.getBoundingClientRect().height;
+        d.style.height = '';
+        var h1 = ouvrir ? ouvert : ferme;
+        d._ouvre = ouvrir;
+        var a = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: ouvrir ? 520 : 380, easing: 'cubic-bezier(.25,.8,.25,1)' });
+        d._anim = a;
+        var corps = Array.prototype.filter.call(d.children, function (c) { return c !== s; });
+        corps.forEach(function (c) { c.animate({ opacity: ouvrir ? [0, 1] : [1, 0] }, { duration: ouvrir ? 520 : 260, easing: 'ease' }); });
+        a.onfinish = function () { d._anim = null; d.open = ouvrir; d.style.overflow = ''; d.style.boxSizing = ''; };
+      });
+    });
+  }
+  var attente = 0;
+  function tout() { attente = 0; insec(); glisse(); }
+  function bientot() { if (!attente) attente = requestAnimationFrame(tout); }
+  function go() { tout(); new MutationObserver(bientot).observe(document.body, { childList: true, subtree: true, characterData: true }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

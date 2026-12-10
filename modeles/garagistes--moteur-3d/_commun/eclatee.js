@@ -265,7 +265,7 @@
   var pAccueil = heros + etapes + mur + mot + appel;
 
   /* ---------- ce qu'on répare : la nomenclature ---------- */
-  var nomenc = '<section class="sec scene-sec nomenc" data-z="nomenc"><div class="nm-liste col"><p class="lbl">Nomenclature</p><h1 class="t2">Ce qu’on répare</h1>' +
+  var nomenc = '<section class="sec scene-sec nomenc" data-z="nomenc"><div class="nm-liste col"><p class="lbl">Nomenclature</p><h1 class="t2">Pièce par pièce</h1>' +
     (A_CONFIRMER ? '<p class="attente">Prestations courantes, à confirmer avec vous.</p>' : '') +
     '<ol class="nm" role="listbox" aria-label="Prestations">' + NOMENC.map(function (n) {
       return '<li><button type="button" class="nm-l" data-sel="' + n.k + '" aria-selected="false"><b class="repere">' + n.l + '</b><span class="nm-n">' + e(n.p.nom) + '</span><span class="nm-c">' + e(n.p.court) + '</span></button></li>';
@@ -277,14 +277,14 @@
   var pAtelier = nomenc + tarifs;
 
   /* ---------- qu'est-ce qui ne va pas ? ---------- */
-  var panne = '<section class="sec scene-sec panne" data-z="panne"><div class="pn-g col"><p class="lbl">Diagnostic</p><h1 class="t2">Qu’est-ce qui<br>ne va pas ?</h1><p class="pn-aide">' + (mob() ? 'Touchez' : 'Cliquez sur') + ' la pièce qui vous inquiète, ou choisissez :</p>' +
+  var panne = '<section class="sec scene-sec panne" data-z="panne"><div class="pn-g col"><p class="lbl">Diagnostic</p><h1 class="t2">Un bruit,<br>un voyant ?</h1><p class="pn-aide">' + (mob() ? 'Touchez' : 'Cliquez sur') + ' la pièce qui vous inquiète, ou choisissez :</p>' +
     '<div class="sy" role="group" aria-label="Symptômes">' + SYMPT.map(function (s) { return '<button type="button" class="chip" data-sy="' + s.k + '" aria-pressed="false">' + e(s.t) + '</button>'; }).join('') + '</div></div>' +
     '<div class="pn-d col" aria-live="polite"><p class="pn-rien">Rien de choisi pour l’instant. La voiture est à moitié démontée : chaque pièce se touche.</p></div></section>';
   function composeur(id) {
     var quand = ['Dès que possible', 'Cette semaine', 'La semaine prochaine', 'Je suis souple'];
     return '<form class="demande" id="dm-' + id + '" onsubmit="return false">' +
       '<div class="dm-champs">' +
-      '<label class="ch"><span>Votre voiture</span><input name="voiture" autocomplete="off" placeholder="Marque et modèle, par exemple Clio diesel"></label>' +
+      '<label class="ch"><span>Votre voiture</span><input name="voiture" autocomplete="off" placeholder="Par exemple Clio diesel 2017"></label>' +
       '<label class="ch court"><span>Kilométrage</span><input name="km" inputmode="numeric" autocomplete="off" placeholder="85 000"></label>' +
       '<div class="ch"><span>Ce que vous demandez</span><div class="dm-objets"></div></div>' +
       '<label class="ch"><span>En quelques mots <small>(facultatif)</small></span><textarea name="mots" rows="2" placeholder="Depuis quand, à quel moment, ce que vous entendez..."></textarea></label>' +
@@ -311,7 +311,7 @@
   var adr = F.adresse ? e(F.adresse) + '<br>' : '';
   var itin = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((F.adresse ? F.adresse + ', ' : '') + (F.cp ? F.cp + ' ' : '') + ville);
   var communes = (F.communes || []).length ? '<p class="communes"><span class="lbl">On vient aussi de</span>' + F.communes.map(e).join(', ') + '</p>' : '';
-  var venir = '<section class="sec scene-sec venir" data-z="venir"><div class="vn-g col"><p class="lbl">Vue de dessus</p><h1 class="t2">Nous trouver</h1>' +
+  var venir = '<section class="sec scene-sec venir" data-z="venir"><div class="vn-g col"><p class="lbl">Vue de dessus</p><h1 class="t2">Au garage</h1>' +
     '<p class="adr">' + adr + e((F.cp ? F.cp + ' ' : '') + ville) + (F.dans ? '<small>' + e(F.dans) + '</small>' : '') + '</p>' +
     '<div class="bts"><a class="bt plein" href="' + e(itin) + '" target="_blank" rel="noopener">Itinéraire' + FL + '</a>' + (tel ? '<a class="bt" href="tel:' + e(telNu) + '">' + e(tel) + '</a>' : '') + '</div>' + communes + '</div>' +
     '<div class="vn-d col"><p class="lbl">Horaires</p>' + (st ? '<p class="statut' + (st.ouvert ? ' ouvert' : '') + '">' + e(st.t) + '</p>' : '') + hor + '</div></section>';
@@ -692,4 +692,38 @@
       if (k === 1) finir(); else requestAnimationFrame(image);
     });
   }
+})();
+
+/* ===== Passe qualité du 10/12 =====
+   1. Espaces insécables avant ? ! : ; » et après « : plus de ponctuation seule en début de ligne au téléphone.
+   2. Questions (details / summary) : la hauteur glisse à l'ouverture comme à la fermeture, jamais d'à-coup. */
+(function () {
+  var D = document, R = / ([?!:;»])/g;
+  function passe() {
+    if (!D.body) return;
+    var w = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT), n, l = [];
+    while ((n = w.nextNode())) { if ((/ [?!:;»]|« /).test(n.nodeValue) && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) l.push(n); }
+    l.forEach(function (x) { x.nodeValue = x.nodeValue.replace(R, '\u00a0$1').replace(/« /g, '«\u00a0'); });
+  }
+  var prevu = 0;
+  function plus() { if (!prevu) prevu = setTimeout(function () { prevu = 0; passe(); }, 250); }
+  function go() { passe(); new MutationObserver(plus).observe(D.body, { childList: true, subtree: true, characterData: true }); }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', go); else go();
+
+  D.addEventListener('click', function (ev) {
+    var s = ev.target.closest && ev.target.closest('details > summary');
+    if (!s || ev.defaultPrevented) return;
+    var d = s.parentNode;
+    if (!d.animate || D.documentElement.classList.contains('calme')) return;
+    ev.preventDefault();
+    if (d._anim) { d._anim.cancel(); d._anim = null; }
+    var ouvre = !d.open, h0 = d.getBoundingClientRect().height, h1;
+    d.style.overflow = 'hidden';
+    if (ouvre) { d.open = true; h1 = d.getBoundingClientRect().height; }
+    else { d.open = false; h1 = d.getBoundingClientRect().height; d.open = true; }
+    var a = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: ouvre ? 520 : 420, easing: 'cubic-bezier(.3,.7,.2,1)' });
+    d._anim = a;
+    a.onfinish = function () { if (!ouvre) d.open = false; d.style.overflow = ''; d._anim = null; };
+    a.oncancel = function () { d.style.overflow = ''; };
+  });
 })();

@@ -317,6 +317,7 @@ main { position: relative; }
 .questions summary::-webkit-details-marker { display: none; }
 .questions summary::after { content: '+'; font-family: var(--f-l); color: var(--accent-t); font-size: 1.4rem; transition: transform .4s var(--ease); }
 .questions details[open] summary::after { transform: rotate(45deg); }
+.questions details.ferme summary::after { transform: none; } /* 10/12 : la croix revient dès qu'on referme */
 .questions details p { margin: 0 0 1.2rem; max-width: 62ch; color: var(--gris); }
 
 /* ---------- votre animal : la phrase à composer ---------- */
@@ -470,7 +471,7 @@ main { position: relative; }
   .reponse-g { grid-template-columns: 1fr; }
   .reponse-g .tirage { aspect-ratio: 3 / 2; }
   .reponse-c.veto { margin-top: 0; }
-  .epreuve { position: relative; top: 0; order: -1; }
+  .epreuve { position: relative; top: 0; margin-top: 30px; } /* 10/12 : au téléphone la demande se relit après le formulaire, les boutons d'envoi ne passent plus avant les champs */
   .colo-h { grid-template-columns: 1fr; }
   .acheve { grid-template-columns: 1fr; }
   .kz-bas { align-items: flex-start; text-align: left; }
@@ -499,4 +500,13 @@ main { position: relative; }
   .citation::before { position: static; display: block; }
   .tarifs dl div { flex-direction: column; gap: 2px; }
   .tarifs dd { white-space: normal; }
+}
+
+/* 10/12, seconde passe : la ville de la tournée en très grand, qui déborde sur le tirage et s'y inverse (noir sur le papier, clair sur la photo) */
+.tournee .ville { font-size: clamp(4rem, min(12vw, 22vh), 13rem); line-height: .86; margin-right: -38%; color: #fff; mix-blend-mode: difference; position: relative; z-index: 3; }
+.tournee .tirage { z-index: 1; }
+.tournee > .fig { margin-left: -10vw; position: relative; z-index: 1; }
+@media (max-width: 960px) {
+  .tournee .ville { font-size: clamp(3.4rem, 17vw, 6rem); margin-right: 0; }
+  .tournee > .fig { margin-left: 0; }
 }

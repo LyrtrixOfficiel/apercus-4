@@ -76,10 +76,10 @@
   /* ---------------- les pages ---------------- */
   var PAGES = [
     ['accueil', 'Accueil', '', ''],
-    ['grossesse', 'Pendant la grossesse', 'Première saison', 'Pendant la <em>grossesse</em>'],
-    ['naissance', 'Autour de la naissance', 'Deuxième saison', 'Autour de la <em>naissance</em>'],
-    ['semaines', 'Les premières semaines', 'Troisième et quatrième saisons', 'Les premières <em>semaines</em>'],
-    ['contact', 'Faire connaissance', 'Et maintenant', 'Faire <em>connaissance</em>']
+    ['grossesse', 'Pendant la grossesse', 'Première saison', 'Pendant la <em>grossesse</em>', 'Le temps <em>de l’attente</em>'],
+    ['naissance', 'Autour de la naissance', 'Deuxième saison', 'Autour de la <em>naissance</em>', 'Le grand <em>jour</em>'],
+    ['semaines', 'Les premières semaines', 'Troisième et quatrième saisons', 'Les premières <em>semaines</em>', 'Bébé est <em>là</em>'],
+    ['contact', 'Faire connaissance', 'Et maintenant', 'Faire <em>connaissance</em>', 'Parlons <em>de vous</em>']
   ];
   var ids = PAGES.map(function (p) { return p[0]; });
   function suite(n, quand, txt, k) {
@@ -177,7 +177,7 @@
   accueil += suite(1, 'la première saison', 'Neuf mois pour attendre, se questionner, se préparer, à votre rythme.', ph('pano'));
 
   /* ================= PENDANT LA GROSSESSE ================= */
-  var grossesse = '<section class="chap chap-pano"><div class="large haut"><div><span class="kick ap">Première saison</span><h1 class="mots">' + T(PAGES[1][3]) + '</h1><span class="main ap" style="--d:500ms">du premier mois au dernier</span></div>' +
+  var grossesse = '<section class="chap chap-pano"><div class="large haut"><div><span class="kick ap">Première saison</span><h1 class="mots">' + T(PAGES[1][4]) + '</h1><span class="main ap" style="--d:500ms">du premier mois au dernier</span></div>' +
     '<p class="chapo ap" style="--d:400ms">Neuf mois pour attendre, se questionner, se préparer. Je viens chez vous, aussi souvent que vous le souhaitez, pour en parler à votre rythme.</p></div>' +
     '<div class="pano">' + fig(ph('pano'), 'respire', '100vw', { para: true, jour: true }) + '</div><div class="large pano-l">' + (illus(ph('pano')) || '<span></span>') + '<span class="main">la lumière du matin</span></div></section>';
   grossesse += '<section class="sec serre"><div class="large"><span class="kick ap">Ce que nous faisons ensemble</span><h2 class="mots">' + T('Des rencontres, <em>chez vous.</em>') + '</h2>' +
@@ -200,7 +200,7 @@
   grossesse += suite(2, 'la deuxième saison', jourJ ? 'Le jour venu : une présence calme, aux côtés de l’équipe médicale.' : 'Se préparer au jour venu, et le raconter ensuite.', ph('duo1'));
 
   /* ================= AUTOUR DE LA NAISSANCE ================= */
-  var naissance = '<section class="chap chap-duo"><div class="large"><span class="kick ap">Deuxième saison</span><h1 class="mots">' + T(PAGES[2][3]) + '</h1><span class="main ap" style="--d:500ms">le jour venu, et juste après</span>' +
+  var naissance = '<section class="chap chap-duo"><div class="large"><span class="kick ap">Deuxième saison</span><h1 class="mots">' + T(PAGES[2][4]) + '</h1><span class="main ap" style="--d:500ms">avant, pendant, et juste après</span>' +
     '<p class="chapo ap" style="--d:400ms">Une naissance ne se prévoit jamais tout à fait. On peut pourtant s’y préparer, et ne pas l’attendre seule.</p>' +
     '<div class="duo">' + fig(ph('duo1'), '', '(max-width: 900px) 90vw, 32vw', { d: 200 }) + fig(P.duo2, 'respire', '(max-width: 900px) 90vw, 56vw', { d: 400, para: true }) + '</div>' + illus(ph('duo1'), P.duo2) + '</div></section>';
   naissance += '<section class="sec serre jour-v"><div class="large"><div><span class="kick ap">Le jour venu</span><h2 class="mots">' + T('Une présence <em>calme.</em>') + '</h2>' +
@@ -233,7 +233,7 @@
 
   /* ================= LES PREMIÈRES SEMAINES ================= */
   var trio = [ph('trio0'), P.trio1, P.trio2];
-  var semaines = '<section class="chap chap-trio"><div class="large"><div><span class="kick ap">Troisième et quatrième saisons</span><h1 class="mots">' + T(PAGES[3][3]) + '</h1>' +
+  var semaines = '<section class="chap chap-trio"><div class="large"><div><span class="kick ap">Troisième et quatrième saisons</span><h1 class="mots">' + T(PAGES[3][4]) + '</h1>' +
     '<span class="main ap" style="--d:500ms">le retour à la maison, puis le quatrième trimestre</span>' +
     '<p class="chapo ap" style="--d:400ms">Bébé est là. La maison change de rythme, et vous aussi. C’est souvent là qu’on a le plus besoin de bras, et le moins le temps de les demander.</p></div>' +
     '<div><div class="trio">' + trio.map(function (k, n) { return fig(k, '', '(max-width: 980px) 30vw, 15vw', { d: 200 + n * 180 }); }).join('') + '</div>' + illus(trio[0], trio[1]) + '</div></div></section>';
@@ -267,7 +267,7 @@
   /* ================= FAIRE CONNAISSANCE ================= */
   var ENVIES = ['Être écoutée', 'Préparer la naissance'].concat(jourJ ? ['Le jour de la naissance'] : []).concat(['Le retour à la maison', 'Nourrir bébé', 'Raconter ma naissance'])
     .concat(a('deuil') ? ['Le deuil périnatal'] : []).concat(a('ateliers') ? ['Les ateliers'] : []);
-  var contact = '<section class="chap chap-arche"><div class="large"><div><span class="kick ap">Et maintenant</span><h1 class="mots">' + T(PAGES[4][3]) + '</h1><span class="main ap" style="--d:500ms">un premier échange, pour se rencontrer</span>' +
+  var contact = '<section class="chap chap-arche"><div class="large"><div><span class="kick ap">Et maintenant</span><h1 class="mots">' + T(PAGES[4][4]) + '</h1><span class="main ap" style="--d:500ms">un premier échange, pour se rencontrer</span>' +
     '<p class="chapo ap" style="--d:400ms">Vous me racontez où vous en êtes, je vous dis comment je travaille, et l’on voit ensemble si l’on s’accorde. Rien ne vous engage.</p>' +
     (F.echange_offert ? '<p class="offert ap" style="--d:600ms"><span class="main">offert</span>Le premier échange est gratuit.</p>' : '') + '</div>' +
     fig(ph('arche_c'), 'arche', '(max-width: 980px) 80vw, 28vw', { d: 300 }) + '</div></section>';
@@ -284,7 +284,7 @@
     '<div class="carte-w ap"><div class="faire-part" id="fp"><span class="fp-a">Pour ' + e(qui) + '</span><p class="fp-salut" id="fp-salut"></p><p class="fp-corps" id="fp-corps"></p><span class="fp-signe" id="fp-signe"></span><div class="fp-f"></div></div>' +
     '<div class="envoi">' + (mobile ? '<a class="bt" id="e-sms" href="#">' + ICO_SMS + 'Envoyer par SMS</a>' : '') + (mail ? '<a class="bt' + (mobile ? ' clair' : '') + '" id="e-mail" href="#">' + ICO_MAIL + 'Par mail</a>' : '') +
     '<button type="button" class="bt clair" id="e-copie">Copier le message</button></div>' +
-    '<p class="legende envoi-n" id="e-note">Rien ne part tout seul : le message s’ouvre dans votre téléphone, vous l’envoyez si vous voulez.</p></div></div></section>';
+    '<p class="legende envoi-n" id="e-note">Le message s’ouvre dans votre téléphone, prêt à partir.</p></div></div></section>';
   var QUESTIONS = [
     ['Une ' + metierMin + ', qu’est-ce que c’est ?', 'Une personne qui accompagne les futurs et jeunes parents, avec de l’écoute, des informations et une présence. Ce n’est pas une profession de santé : aucun examen, aucun soin, et toujours en complément de votre sage-femme et de votre médecin.'],
     ['À partir de quand faire appel à vous ?', 'Quand vous le souhaitez : dès le début de la grossesse, à quelques semaines du terme, ou une fois bébé arrivé. Il n’est jamais trop tôt, ni trop tard.'],
@@ -778,4 +778,47 @@
     if (vigie) vigie.disconnect(); // l'accueil attend la fin du chargement pour apparaître
     ouvrir();
   } else H.classList.remove('ouverture');
+})();
+
+/* 10/12 (passe qualité) : espaces insécables devant ? ! : ; » et après « (jamais de signe seul en début de ligne),
+   et questions (details) qui s'ouvrent et se ferment en glissant au lieu de sauter. */
+(function () {
+  var re = / ([?!:;»])|« /;
+  function insec(racine) {
+    var tw = document.createTreeWalker(racine || document.body, NodeFilter.SHOW_TEXT, null), n, l = [];
+    while ((n = tw.nextNode())) if (re.test(n.data) && !(n.parentElement && n.parentElement.closest('script,style,textarea'))) l.push(n);
+    l.forEach(function (t) { t.data = t.data.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« '); });
+  }
+  function glisse() {
+    document.querySelectorAll('details:not([data-glisse])').forEach(function (d) {
+      var s = d.querySelector('summary'); if (!s) return;
+      d.setAttribute('data-glisse', '');
+      s.addEventListener('click', function (ev) {
+        if (!d.animate) return;
+        ev.preventDefault();
+        var ouvrir = d._anim ? !d._ouvre : !d.open;
+        var h0 = d.getBoundingClientRect().height;
+        if (d._anim) { d._anim.cancel(); }
+        d.style.overflow = 'hidden'; d.style.boxSizing = 'border-box';
+        d.open = true;
+        var cs = getComputedStyle(d);
+        var ferme = s.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+        d.style.height = 'auto';
+        var ouvert = d.getBoundingClientRect().height;
+        d.style.height = '';
+        var h1 = ouvrir ? ouvert : ferme;
+        d._ouvre = ouvrir;
+        var a = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: ouvrir ? 520 : 380, easing: 'cubic-bezier(.25,.8,.25,1)' });
+        d._anim = a;
+        var corps = Array.prototype.filter.call(d.children, function (c) { return c !== s; });
+        corps.forEach(function (c) { c.animate({ opacity: ouvrir ? [0, 1] : [1, 0] }, { duration: ouvrir ? 520 : 260, easing: 'ease' }); });
+        a.onfinish = function () { d._anim = null; d.open = ouvrir; d.style.overflow = ''; d.style.boxSizing = ''; };
+      });
+    });
+  }
+  var attente = 0;
+  function tout() { attente = 0; insec(); glisse(); }
+  function bientot() { if (!attente) attente = requestAnimationFrame(tout); }
+  function go() { tout(); new MutationObserver(bientot).observe(document.body, { childList: true, subtree: true, characterData: true }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

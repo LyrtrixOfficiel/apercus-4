@@ -89,7 +89,7 @@ em { font-style: italic; font-weight: var(--w-ital); }
 .barre { height: 76px; display: flex; align-items: center; gap: 28px; padding: 0 var(--gout); position: relative; }
 .barre::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)); transition: opacity .6s; z-index: -1; }
 .tete.defile { transform: translateY(-30px); }
-.tete.defile .barre::before { background: color-mix(in srgb, var(--fond) 92%, transparent); box-shadow: 0 1px 0 color-mix(in srgb, var(--or) 22%, transparent); }
+.tete.defile .barre::before { background: color-mix(in srgb, var(--fond) 97%, transparent); box-shadow: 0 1px 0 color-mix(in srgb, var(--or) 22%, transparent); }
 .marque { display: flex; flex-direction: column; text-decoration: none; margin-right: auto; min-width: 0; }
 .marque-n { font-family: var(--f-titre); font-weight: var(--w-titre); font-size: 1.6rem; line-height: 1; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .marque-m { font-family: var(--f-caps); font-size: .6rem; letter-spacing: .26em; text-transform: uppercase; color: var(--or); margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -247,7 +247,7 @@ html.ouverture .heros .voile::after { transform: none !important; }
 .six-t { font-family: var(--f-caps); font-size: .64rem; letter-spacing: .22em; text-transform: uppercase; margin-top: 6px; color: var(--doux); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 900px) {
   .s-six-tete { grid-template-columns: 1fr; } .s-six-tete .texte { text-align: left; }
-  .six { overflow-x: auto; scroll-snap-type: x mandatory; height: 64vh; scrollbar-width: none; padding-right: 16px; }
+  .six { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gout); height: 64vh; scrollbar-width: none; padding-right: 16px; }
   .six::-webkit-scrollbar { display: none; }
   .six-m { flex: 0 0 70vw; scroll-snap-align: start; }
   .six-m:hover, .six-m:focus-visible { flex-grow: 0; }
@@ -295,6 +295,7 @@ html.ouverture .heros .voile::after { transform: none !important; }
   .mur { grid-template-columns: 1fr 1fr; grid-auto-rows: 38vw; }
   .mur-f, .mur-f:nth-child(n) { grid-column: span 1; grid-row: span 1; }
   .mur-f:nth-child(1), .mur-f:nth-child(5) { grid-column: span 2; grid-row: span 2; }
+  .mur-f:last-child:nth-child(odd):not(:nth-child(5)) { grid-column: span 2; } /* 10/12 : plus de photo seule dans un coin */
 }
 
 /* ---------- accueil : la date ---------- */
@@ -562,7 +563,23 @@ img.pro { filter: saturate(.92) !important; }
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--or) 45%, transparent); clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); }
   .plan-liste button.actif { background: var(--or); color: var(--sur-or); }
   .s-date { min-height: 0; padding: 90px 16px; }
-  .s-qui { padding-top: 70px; }
+  .s-qui { padding-top: 70px; padding-bottom: 56px; } .s-mur { padding-top: 56px; }
   .s-fais { padding-bottom: 60px; }
 }
 @media (max-width: 560px) { .ca-prog li { grid-template-columns: 1fr; gap: 0; } .ca-prog li > :first-child, .ca-prog li > :last-child { text-align: center; } .ca-t { white-space: normal; } }
+
+/* 10/12 : FAQ, la hauteur glisse a l'ouverture et a la fermeture (voir passe 10/12 dans dj-soiree.js) */
+.faq details { overflow: hidden; }
+
+/* ================= 10/12, seconde passe : présentation ================= */
+/* Le rideau de velours qui découvre chaque photo porte une frange d'or : un fil doré suit son bord en remontant, puis s'éteint. */
+.voile::before { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 2px); height: 2px; z-index: 3; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--or) 18%, var(--or2) 50%, var(--or) 82%, transparent); box-shadow: 0 0 12px color-mix(in srgb, var(--or2) 40%, transparent);
+  transition: top 1.3s cubic-bezier(.65, 0, .25, 1), opacity .5s ease; transition-delay: var(--d, 0s), calc(var(--d, 0s) + 1.05s); }
+.voile.vu::before { top: -2px; opacity: 0; }
+/* Le mot doré des titres reçoit un reflet qui passe une fois, comme la lumière sur une coupe de champagne. */
+.js .t2.monte em { background: linear-gradient(100deg, var(--or2) 0 40%, #fffaf0 50%, var(--or2) 60% 100%) 100% 0 / 260% 100% no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.js .t2.monte.vu em { animation: reflet-or 2.2s cubic-bezier(.45, 0, .2, 1) .8s both; }
+@keyframes reflet-or { from { background-position: 100% 0; } to { background-position: 0 0; } }
+/* Plan de salle (ordinateur) : les étiquettes de la table et du micro passent juste sous eux, au lieu de mordre sur le mur du haut. */
+@media (min-width: 701px) { .point[data-z="honneur"], .point[data-z="micro"] { top: 19.5% !important; } }

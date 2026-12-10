@@ -617,3 +617,16 @@ html.calme .cadre-ap img, html.calme .chap .cadre img { transform: none !importa
   .salles .legende { min-height: 9em; }
   .suivant { height: 52vh; }
 }
+/* 10/12, passe qualité : plus de liseré crème entre le pied et « Cette maquette vous plaît ? » ; en-tête opaque (encre) quand on a défilé sur une partie sombre, pour que les titres ne passent plus sous le nom en transparence */
+.hors-site { margin: 0; }
+.tete.plie:not(.pleine) .barre::before { inset: 0; background: rgba(12, 12, 11, .94); }
+/* les liens « Demander un cocktail » des formules : la mention en dessous mordait sur leur moitié basse (clic perdu) */
+a.lien.etiq { display: inline-block; }
+a.lien.etiq + .mention { margin-top: 10px; }
+footer.generique { display: flow-root; }
+/* 10/12, seconde passe présentation : le rideau de changement de page ne passe plus au noir puis au clair.
+   Deux pans de papier plus soutenu qui se rejoignent sur un filet de la couleur d'accent, le nom de la maison écrit à l'encre. */
+.rideau i { background: var(--papier2); }
+.rideau i:first-child { box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+.rideau b { color: var(--encre); }
+.rideau small { color: var(--accent); }

@@ -197,7 +197,7 @@
   // le projet
   var bandeProjet = '<section class="bloc projet-b"><div class="l"><div class="pb-in rv"><p class="mono pb-k">Devis gratuit, sans engagement</p>' +
     '<h2 class="t2"><span class="ln">Votre projet,</span> <span class="ln acc">coté en 3 questions.</span></h2>' +
-    '<p class="p">Quel travail, quelle surface, pour quand. Votre demande s’écrit toute seule et part de votre téléphone, par SMS ou par mail.</p>' +
+    '<p class="p">Quel travail, quelle surface, pour quand. Trois réponses, et votre devis gratuit est demandé.</p>' +
     '<div class="h-bt">' + btnProjet + btnTel + '</div></div>' + plan(P.plan, { cls: 'pb-ph', cotes: { haut: 'Votre maison', droite: 'Vos mesures' }, alt: 'Un plan de maison sur la table' }) + '</div></section>';
 
   // la description de l'artisan (ses mots), sinon sa place
@@ -208,7 +208,7 @@
   C.accueil = heros + nomen + desc + photosPerso + bandeRge + bandeProjet;
 
   /* ---------- A2 les travaux ---------- */
-  C.travaux = '<section class="p-tete"><div class="l">' + kicker('A2', e(metier)) + '<h1 class="t1"><span class="ln">Les travaux,</span> <span class="ln acc">cotés.</span></h1>' +
+  C.travaux = '<section class="p-tete"><div class="l">' + kicker('A2', e(metier)) + '<h1 class="t1"><span class="ln">Du métré</span> <span class="ln acc">à la pose.</span></h1>' +
     '<p class="chapo">' + (travaux.length ? 'Les travaux pour lesquels ' + e(nom) + ' est qualifié' + (F.sexe === 'F' && F.ei ? 'e' : '') + ' RGE, avec les repères techniques qui comptent pour vous.' : 'Les travaux courants du métier, avec les repères qui comptent. La liste exacte se règle avec vous.') + '</p></div></section>' +
     LISTE.map(function (t, i) {
       var R = reperes(t.lib);
@@ -251,7 +251,7 @@
     .concat(illus.map(function (k, i) { return plan(k, { cls: 'ms', leg: '<b>' + ['Le métré', 'La pose', 'Le détail', 'La matière', 'La finition', 'Le geste'][i % 6] + '</b>', tailles: '(max-width: 820px) 50vw, 30vw' }); }));
   var vides = nbPerso ? 0 : 2;
   for (var v = 0; v < vides; v++) mosa.push('<figure class="pl ms vide"><div class="pl-in"><span class="hach on"></span><span class="vide-t">Ici, vos chantiers</span></div></figure>');
-  C.chantier = '<section class="p-tete"><div class="l">' + kicker('A3', 'du premier appel à la réception') + '<h1 class="t1"><span class="ln">Un chantier,</span> <span class="ln acc">coté comme un plan.</span></h1>' +
+  C.chantier = '<section class="p-tete"><div class="l">' + kicker('A3', 'le déroulé, semaine par semaine') + '<h1 class="t1"><span class="ln">Du premier appel</span> <span class="ln acc">à la réception.</span></h1>' +
     '<p class="chapo">Glissez le curseur : chaque phase, qui fait quoi, et ce que vous avez à faire. Durées indicatives, chaque chantier a les siennes.</p></div></section>' +
     '<section class="bloc"><div class="l">' + gantt + gPanneau + '</div></section>' +
     '<section class="bloc"><div class="l"><div class="tit-bloc rv">' + kicker('Réalisations', nbPerso ? 'les chantiers ' + deNom(nom) : 'à remplir avec les vôtres') + '<h2 class="t2"><span class="ln">Planches</span> <span class="ln acc">de chantier.</span></h2></div>' +
@@ -270,7 +270,7 @@
       '<div class="large"><dt>Qualifications</dt><dd>' + (c.qualifs || []).map(e).join('<br>') + '</dd></div></dl></div>';
   }).join('') : '<div class="cert vide rv"><div class="tampon" aria-hidden="true"><span>Votre</span><b>RGE</b><span>ici</span></div><dl><div class="large"><dt>Qualifications</dt><dd>' + ici('Vos qualifications et votre assurance décennale, recopiées ici.') + '</dd></div></dl></div>';
   C.rge = '<section class="p-tete"><div class="l">' + kicker('A4', rge ? 'Reconnu garant de l’environnement' : 'les aides à la rénovation') +
-    '<h1 class="t1"><span class="ln">' + (rge ? 'RGE :' : 'Les aides :') + '</span> <span class="ln acc">ce que ça change pour vous.</span></h1>' +
+    '<h1 class="t1"><span class="ln">Ce que ça change</span> <span class="ln acc">sur votre facture.</span></h1>' +
     '<p class="chapo">Pour la plupart des aides à la rénovation énergétique, les travaux doivent être faits par une entreprise RGE. ' + (rge ? e(nom) + ' l’est' + (depuis ? ' depuis le ' + e(date(depuis)) : '') + '. Voici sa qualification, telle qu’elle figure dans l’annuaire officiel.' : 'La qualification de l’entreprise se pose ici.') + '</p></div></section>' +
     '<section class="bloc"><div class="l rge-def">' + [['R', 'Reconnu'], ['G', 'Garant de'], ['E', 'l’Environnement']].map(function (x, i) { return '<p class="rv d' + i + '"><b>' + x[0] + '</b><span>' + x[1] + '</span></p>'; }).join('') + '</div></section>' +
     '<section class="bloc"><div class="l">' + certHtml + '<p class="note">' + (rge ? 'Source : annuaire des professionnels RGE (France Rénov’, ADEME). ' : '') + 'Assurance décennale : ' + ici('à recopier ici') + '</p></div></section>' +
@@ -282,7 +282,7 @@
   /* ---------- A5 zone ---------- */
   var rayonDef = borne(Math.ceil((kmMax || 15) / 5) * 5 + 5, 10, 40);
   C.zone = '<section class="p-tete"><div class="l">' + kicker('A5', 'zone d’intervention') + '<h1 class="t1"><span class="ln">' + (ville ? e(ville) : 'Votre ville') + '</span> <span class="ln acc">et autour.</span></h1>' +
-    '<p class="chapo">Réglez le rayon, cherchez votre commune. Rayon indicatif, emplacements approximatifs : le plus simple reste de demander.</p></div></section>' +
+    '<p class="chapo">Réglez le rayon, cherchez votre commune. Au moindre doute, demandez.</p></div></section>' +
     '<section class="bloc"><div class="l zone-g"><div class="z-plan rv" id="zPlan"><svg viewBox="-50 -50 100 100" id="zSvg" role="img" aria-label="Plan de la zone d’intervention autour ' + e(deVille || 'de la ville') + '"></svg></div>' +
     '<div class="z-cmd rv"><label class="z-l mono" for="zR">Rayon <b id="zRv">' + rayonDef + ' km</b></label><input type="range" id="zR" min="5" max="50" step="5" value="' + rayonDef + '">' +
     '<label class="z-l mono" for="zC">Votre commune</label><div class="z-in"><input id="zC" type="text" autocomplete="off" placeholder="ex. ' + e((communes[0] || [ville || 'votre commune'])[0]) + '" list="zListe"><datalist id="zListe">' + communes.map(function (c) { return '<option value="' + e(c[0]) + '">'; }).join('') + '</datalist></div>' +
@@ -293,7 +293,7 @@
   /* ---------- A6 devis : « Votre projet » en 3 questions ---------- */
   var QUAND = ['Dès que possible', 'Dans 1 à 3 mois', 'Dans l’année', 'Je me renseigne'];
   C.devis = '<section class="p-tete"><div class="l">' + kicker('A6', 'devis gratuit') + '<h1 class="t1"><span class="ln">Votre projet,</span> <span class="ln acc">en 3 questions.</span></h1>' +
-    '<p class="chapo">Votre demande s’écrit au fur et à mesure, puis part de votre téléphone, par SMS ou par mail. Rien n’est envoyé tout seul.</p></div></section>' +
+    '<p class="chapo">Trois questions pour un devis gratuit. La demande part par SMS ou par mail.</p></div></section>' +
     '<section class="bloc"><div class="l dv-g"><form class="dv" id="dv" onsubmit="return false">' +
     '<fieldset class="q"><legend><b class="mono">Q1</b> Quel travail ?</legend><div class="puces" id="dTrav">' + LISTE.map(function (t, i) { return '<button type="button" data-v="' + e(t.lib) + '" aria-pressed="' + (i === 0) + '">' + e(t.lib) + '</button>'; }).join('') + '<button type="button" data-v="Autre chose" aria-pressed="false">Autre chose</button></div></fieldset>' +
     '<fieldset class="q"><legend><b class="mono">Q2</b> ' + (CO.compte ? 'Quoi, et combien ?' : 'Quelle pièce, quelle surface ?') + '</legend><div class="puces" id="dZone">' + CO.zones.map(function (z, i) { return '<button type="button" data-v="' + e(z) + '" aria-pressed="' + (i === 0) + '">' + e(z) + '</button>'; }).join('') + '</div>' +
@@ -305,7 +305,7 @@
     '<aside class="bon" id="bon"><div class="bon-t mono"><span>Demande de devis</span><span>' + e(nom) + '</span></div><p class="bon-m" id="bonM"></p>' +
     '<div class="bon-bt">' + (smsNum ? '<a class="bt plein" id="bSms" href="#">Envoyer par SMS</a>' : '') + (mail ? '<a class="bt' + (smsNum ? '' : ' plein') + '" id="bMail" href="#">Envoyer par mail</a>' : '') +
     (!smsNum && !mail && telBrut ? '<a class="bt plein" href="' + telHref + '">Appeler, ' + e(telTxt) + '</a>' : '') + (!smsNum && !mail && !telBrut ? '<p class="p">' + ici('Ici, votre numéro et votre mail') + '</p>' : '') + '</div>' +
-    '<p class="bon-n">Le message s’ouvre dans votre application, prêt à partir : vous le relisez, vous l’envoyez. ' + (telBrut ? 'Ou appelez directement le <a href="' + telHref + '">' + e(telTxt) + '</a>.' : '') + '</p></aside></div></section>';
+    '<p class="bon-n">Le message s’ouvre prêt à envoyer. ' + (telBrut ? 'Ou appelez directement le <a href="' + telHref + '">' + e(telTxt) + '</a>.' : '') + '</p></aside></div></section>';
 
   /* ---------------- la page entière ---------------- */
   var navHtml = PAGES.slice(1, 5).map(function (p) { return '<a href="#' + p.id + '" data-lien="' + p.id + '">' + e(p.nom) + '</a>'; }).join('');
@@ -332,6 +332,15 @@
     (telBrut ? '<a class="m-tel bt plein" href="' + telHref + '">Appeler, ' + e(telTxt) + '</a>' : '') + '</div></nav>' +
     '<div class="feuille" id="feuille" aria-hidden="true"><div class="f-grille"></div><div class="f-c"><b class="f-code mono"></b><span class="f-nom"></span><span class="f-ech mono"></span></div></div>' +
     '<main id="contenu">' + PAGES.map(function (p) { return '<div class="page" data-page="' + p.id + '">' + C[p.id] + '</div>'; }).join('') + '</main>' + CARTOUCHE;
+  /* 10/12 : espaces insécables avant ? ! : ; et après « (aucun signe orphelin en début de ligne), y compris dans les textes qui changent */
+  (function () {
+    function fx(n) {
+      if (n.nodeType === 3) { var v = n.nodeValue, w = v.replace(/[ \u00a0]([?!;])/g, '\u202f$1').replace(/ ([:»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); if (w !== v) n.nodeValue = w; }
+      else if (n.nodeType === 1 && !/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(n.tagName)) for (var c = n.firstChild; c; c = c.nextSibling) fx(c);
+    }
+    fx(document.body);
+    if ('MutationObserver' in window) new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') fx(m.target); else m.addedNodes.forEach(fx); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  })();
 
   /* ---------------- le nom, composé comme un logotype ---------------- */
   var mesure = document.createElement('span'); mesure.className = 'nom-mesure'; document.body.appendChild(mesure);
@@ -379,7 +388,7 @@
   }
   var vigie = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); vigie.unobserve(x.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: .08 }) : null;
+  }, { rootMargin: '0px 0px -12% 0px', threshold: .08 }) : null; /* 10/12 : un peu plus haut dans l'écran, qu'on voie l'arrivée */
   function observer(page) {
     $$('.rv, .pl, .t1, .t2', page).forEach(function (el) {
       if (el.closest('.heros')) return;

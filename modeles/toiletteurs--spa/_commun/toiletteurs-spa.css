@@ -608,3 +608,15 @@ main { position: relative; z-index: 0; overflow-x: clip; }
 
 /* mode calme : plus rien ne bouge tout seul */
 html.calme *, html.calme *::before, html.calme *::after { animation: none !important; transition-duration: 0s !important; }
+
+/* 10/12, seconde passe : la grande phrase s'allume plus lentement, puis ses deux photos s'ouvrent entre les mots */
+.manif-t.lit .mot { transition: opacity 1s; transition-delay: calc(var(--i, 0) * 75ms); }
+.manif-t .pil { width: 0; transition: width 1.3s cubic-bezier(.6, 0, .2, 1) .9s; }
+.manif-t .pil img { transform: scale(1.35); transition: transform 2.2s cubic-bezier(.2, .7, .2, 1) .9s; }
+.manif-t .pil { height: 1.05em; }
+.manif-t.vu .pil { width: 2.5em; }
+.manif-t.vu .pil.rond { width: 1.05em; }
+.manif-t.vu .pil img { transform: none; }
+html.fixe .manif-t .pil, html.calme .manif-t .pil { width: 2.5em; transition: none; }
+html.fixe .manif-t .pil.rond, html.calme .manif-t .pil.rond { width: 1.05em; }
+html.fixe .manif-t .pil img, html.calme .manif-t .pil img { transform: none; transition: none; }

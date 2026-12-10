@@ -61,9 +61,9 @@ h1, h2, h3 { margin: 0; font-weight: var(--fw); }
 .t em, .geant em { font-family: var(--fa); font-style: var(--fa-st); text-transform: none; letter-spacing: -.01em; color: var(--at); font-size: calc(1em * var(--ek)); }
 .t.geant { font-size: calc(clamp(72px, 11.5vw, 232px) * var(--k)); line-height: var(--lh); margin-bottom: .18em; }
 .mot { display: inline-block; overflow: hidden; vertical-align: bottom; white-space: nowrap; padding: .06em .02em .1em; margin: -.06em -.02em -.1em; }
-.mi { display: inline-block; transform: translate3d(0, 108%, 0); transition: transform 1s cubic-bezier(.2, .8, .15, 1); }
+.mi { display: inline-block; transform: translate3d(0, 108%, 0); transition: transform 1.3s cubic-bezier(.2, .8, .15, 1); }
 .vu .mi, .vu.t .mi { transform: none; }
-.rv:not(.t) { opacity: 0; transform: translate3d(0, 26px, 0); transition: opacity .9s ease, transform 1s cubic-bezier(.2, .8, .15, 1); }
+.rv:not(.t) { opacity: 0; transform: translate3d(0, 34px, 0); transition: opacity 1.2s ease, transform 1.4s cubic-bezier(.2, .8, .15, 1); }
 .rv.vu:not(.t) { opacity: 1; transform: none; }
 
 /* ---------------- photos dévoilées par masques ---------------- */
@@ -71,7 +71,7 @@ h1, h2, h3 { margin: 0; font-weight: var(--fw); }
 .ph img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.07); }
 /* le masque est posé sur l'image et non sur le cadre observé (un cadre entièrement masqué n'est jamais « vu ») */
 .masque { background: transparent; }
-.masque img { transform: scale(1.16); transition: clip-path 1.15s cubic-bezier(.75, 0, .2, 1), transform 1.7s cubic-bezier(.2, .7, .15, 1); }
+.masque img { transform: scale(1.16); transition: clip-path 1.45s cubic-bezier(.75, 0, .2, 1), transform 2.1s cubic-bezier(.2, .7, .15, 1); }
 .masque.m-b img { clip-path: inset(100% 0 0 0); }
 .masque.m-h img { clip-path: inset(0 0 100% 0); }
 .masque.m-g img { clip-path: inset(0 100% 0 0); }
@@ -571,3 +571,12 @@ html.calme *, html.calme *::before, html.calme *::after { transition-duration: 0
 html.calme .mi, html.calme .nli, html.calme .rv { transform: none !important; opacity: 1 !important; }
 html.calme .masque img { clip-path: none !important; }
 html.calme .masque img { transform: none !important; }
+
+/* 10/12 passe qualité : au téléphone le texte d'introduction ne colle plus au grand titre de la page */
+@media (max-width: 759px) { .pt-g .t.geant + .pt-intro, .pt-g .t.geant + * .pt-intro { margin-top: .9em; } }
+/* 10/12 seconde passe : sur ordinateur, le grand mot de l'édito descend sur la photo de la mèche (la typo joue avec la photo) */
+@media (min-width: 761px) {
+  .edito:has(+ .ms) { overflow: visible; position: relative; z-index: 3; }
+  .edito:has(+ .ms) .ed-geant { margin-bottom: -.4em; position: relative; pointer-events: none; }
+  .edito + .ms { padding-top: 0; }
+}

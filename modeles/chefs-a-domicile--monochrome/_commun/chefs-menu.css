@@ -590,3 +590,27 @@ main { padding-top: var(--tete); }
 .calme .ma-col li, .calme .rg-l li, .calme .sac li, .calme .ex, .calme .sommaire li, .calme .rv { opacity: 1 !important; transform: none !important; }
 .calme .ph-c, .calme .im-l { clip-path: none !important; }
 .calme .ph img { transform: none !important; }
+/* 10/12, passe qualité : en capitales, les accents (À, É) touchaient la ligne du dessus dans les grands titres : interligne un peu moins serré */
+[data-polices="archivo"] .geant { line-height: .94; }
+[data-polices="anton"] .geant { line-height: .96; }
+
+/* 10/12, passe qualité : en bas de « Votre menu », plus d'alternance noir, blanc, noir.
+   L'envoi, le numéro et le pied forment un seul bloc sombre, séparés par de simples filets ; en palette nuit, le bloc prend le voile du pied. */
+.envoi + .contact { background: var(--encre); color: var(--papier); border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+.envoi + .contact .etiq { color: color-mix(in srgb, currentColor 70%, transparent); }
+.envoi + .contact .ct-zone { color: color-mix(in srgb, currentColor 62%, transparent); }
+[data-palette="encre"] .envoi + .contact .etiq::before { background: var(--papier); }
+body:has(#p-menu:not([hidden]) .envoi + .contact) .pied { border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+[data-palette="nuit"] .envoi, [data-palette="nuit"] .envoi + .contact { background: var(--voile); color: var(--encre); }
+[data-palette="nuit"] .envoi .champ > span { color: var(--encre); }
+[data-palette="nuit"] .envoi .champ textarea { background: var(--papier); color: var(--encre); border-color: var(--filet); }
+[data-palette="nuit"] .envoi .vers { border-color: var(--encre); color: var(--encre); }
+[data-palette="nuit"] .envoi .vers.plein { background: var(--encre); color: var(--papier); }
+/* 10/12, seconde passe présentation : les apparitions au défilement, un peu plus lentes pour qu'on en profite */
+.etiq.vu, .une-desc.vu, .une-lignes.vu, .sv-p.vu, .sv-qui.vu, .px-l.vu, .so-som.vu, .bande.vu, .pr-fin.vu, .rv.vu { transition: opacity .95s ease .12s, transform 1.3s var(--doux) .12s; }
+.ph.vu .ph-c { transition: clip-path 1.45s var(--ease); }
+.ph.vu img { transition: transform 2.1s var(--doux), filter 1.6s ease; }
+.compose.vu .l { transition: opacity .65s ease calc(var(--i) * 30ms), transform 1.05s var(--doux) calc(var(--i) * 30ms); }
+.pr-i.vu .mot { transition: opacity .8s ease, transform 1.25s var(--doux); }
+.ma-cols.vu li { transition: opacity .6s ease calc(var(--n) * 50ms), transform .95s var(--doux) calc(var(--n) * 50ms); }
+.rg-l.vu li { transition: opacity .65s ease calc(var(--n) * 140ms), transform 1s var(--doux) calc(var(--n) * 140ms); }

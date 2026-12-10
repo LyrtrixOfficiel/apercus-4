@@ -64,7 +64,7 @@
     });
     if (!HOR.some(function (r) { return r.length; })) HOR = null;
   }
-  function hm(min) { var h = Math.floor(min / 60), m = min % 60; return h + ' h' + (m ? ' ' + (m < 10 ? '0' : '') + m : ''); }
+  function hm(min) { var h = Math.floor(min / 60), m = min % 60; return h + ' h' + (m ? ' ' + (m < 10 ? '0' : '') + m : ''); } // 10/12 : insécables, « 15 h 30 » ne se coupe plus
   function joliJour(d) { return JOURS[d.getDay()] + ' ' + (d.getDate() === 1 ? '1er' : d.getDate()) + ' ' + MOIS[d.getMonth()]; }
   function plages(j) { return HOR[j].map(function (r) { return hm(r[0]) + ' à ' + hm(r[1]); }).join(', '); }
   function statut() {
@@ -81,7 +81,7 @@
   }
   function statutTexte() {
     var s = statut();
-    if (!s) return { cls: 'inconnu', mot: 'Ouvert ?', court: 'Vos horaires ici', long: 'Ouvert ou fermé : le site le dira tout seul, à la minute près, dès que vos horaires seront là.' };
+    if (!s) return { cls: 'inconnu', mot: 'Ouvert ?', court: 'Vos horaires ici', long: 'Ouvert ou fermé, affiché en direct.' };
     if (s.ouvert) return { cls: s.bientot ? 'bientot' : 'ouvert', mot: 'Ouvert', court: s.bientot ? 'Ouvert, mais plus pour longtemps' : 'Ouvert maintenant', long: (s.bientot ? 'On ferme à ' : 'Jusqu’à ') + hm(s.fin) };
     return { cls: 'ferme', mot: 'Fermé', court: s.pause ? 'C’est la pause' : 'Fermé pour l’instant', long: 'On rouvre ' + s.quand };
   }
@@ -292,7 +292,7 @@
       '<p class="ov-j monte">' + (HOR ? 'Aujourd’hui, ' + JOURS[auj0] + ' : <b>' + (HOR[auj0].length ? plages(auj0) : 'fermé') + '</b>. ' + fermetures() + '.' : 'Vos horaires ici : la pancarte se retournera toute seule.') + '</p>' +
       '<p class="ov-a monte"><b>' + (F.adresse ? e(F.adresse) : 'Ici, votre adresse') + '</b>' + (VILLE ? ', ' + (F.cp ? e(F.cp) + ' ' : '') + e(VILLE) : '') + '</p>' +
       '<div class="h-bts monte">' + bouton('boutique', 'Toute la semaine', false) + (TEL ? '<a class="bt" href="tel:' + intl(TEL) + '">Appeler</a>' : '') + '</div></div>' +
-      '<div class="ov-p"><div class="pancarte ' + s.cls + '" id="pancarte" data-statut-p><span class="pc-v"><span class="pc-f pc-o"><small>Entrez,</small>Ouvert</span><span class="pc-f pc-x"><small>Désolé,</small>Fermé</span></span></div>' +
+      '<div class="ov-p"><div class="pancarte ' + s.cls + '" id="pancarte" data-statut-p><span class="pc-v"><span class="pc-f pc-o"><small>Entrez,</small>Ouvert</span><span class="pc-f pc-x">' + (s.cls === 'inconnu' ? '<small>Selon l’heure,</small>' + s.mot : '<small>Désolé,</small>Fermé') + '</span></span></div>' + // 10/12 : sans horaires, la pancarte ne dit plus « Fermé »
       '<p class="pc-c" data-statut-c>' + s.court + '</p></div></div></section>';
   }
   function blocSaison() {
@@ -316,7 +316,7 @@
   function pPain() {
     var camp = L_PAINS.filter(function (x) { return x.k === 'campagne'; })[0] || article('campagne');
     var mots = LEVAIN ? ['Farine', 'Eau', 'Sel', 'Levain'] : ['Farine', 'Eau', 'Sel', 'Le temps'];
-    return '<section class="pn-tete s"><div class="enveloppe pt-g"><div class="pt-t"><p class="kicker monte">Le pain</p>' + titre(LEVAIN ? 'Le pain <em>au levain</em>.' : 'Le pain <em>du jour</em>.', 'h1') +
+    return '<section class="pn-tete s"><div class="enveloppe pt-g"><div class="pt-t"><p class="kicker monte">Le pain</p>' + titre(LEVAIN ? 'Levain naturel, <em>longue pousse</em>.' : 'Croûte dorée, <em>mie tendre</em>.', 'h1') +
       '<p class="monte">' + (LEVAIN ? 'Des pains de garde, au levain naturel, qui gardent leur goût plusieurs jours.' : 'La tradition, la baguette, les pains de campagne et de seigle : tout sort du four avant l’ouverture.') + '</p>' +
       '<p class="pt-mots">' + mots.map(function (m, i) { return '<span style="--i:' + i + '">' + m + '</span>'; }).join('') + '</p></div>' +
       '<div class="pt-p"><span class="marbre bloc" aria-hidden="true"></span>' + produit(camp, 'pt-i') + '</div></div></section>' +
@@ -371,8 +371,8 @@
     if (PATISSERIE) groupes.push(['Les gâteaux', L_GAT]);
     if (MIDI) groupes.push(['Le midi', L_MIDI]);
     groupes.push(['En ce moment', [SAI]]);
-    return '<section class="rs s"><div class="enveloppe rs-g"><div class="rs-f"><p class="kicker monte">Je réserve</p>' + titre('Je réserve <em>pour demain</em>.', 'h1') +
-      '<p class="monte">Choisissez, le plateau se remplit, et votre message part depuis votre téléphone. ' + e(NOM) + ' vous met tout de côté.</p>' +
+    return '<section class="rs s"><div class="enveloppe rs-g"><div class="rs-f"><p class="kicker monte">Je réserve</p>' + titre('Votre pain, <em>mis de côté</em>.', 'h1') +
+      '<p class="monte">Choisissez le jour, l’heure et ce qu’il vous faut : ' + e(NOM) + ' vous le met de côté.</p>' +
       '<fieldset class="rs-b"><legend>Quel jour ?</legend><div class="puces" id="rs-j"></div></fieldset>' +
       '<fieldset class="rs-b"><legend>Vers quelle heure ?</legend><label class="rs-h" for="rs-hr"><output id="rs-ho">8 h</output><span id="rs-hl"></span></label>' +
       '<input type="range" id="rs-hr" min="0" max="10" value="0" aria-label="Heure de passage"></fieldset>' +
@@ -390,7 +390,7 @@
       (TEL ? '<a class="bt" href="tel:' + intl(TEL) + '">Appeler, ' + e(TEL) + '</a>' : '') +
       (MAIL ? '<a class="bt eteint" id="rs-mail" href="#">Par mail</a>' : '') +
       (!TEL && !MAIL ? '<p class="vide-l">Ici, votre portable : le message partira vers lui.</p>' : '') + '</div>' +
-      '<p class="rs-n2">Le message s’ouvre sur votre téléphone, déjà écrit. Rien n’est envoyé tant que vous ne l’avez pas décidé, et rien n’est payé en ligne.</p></div></div></div></section>';
+      '<p class="rs-n2">Le message s’ouvre déjà écrit. On règle en boutique.</p></div></div></div></section>';
   }
 
   /* ----- la boutique ----- */
@@ -441,13 +441,22 @@
     '<p class="pd-cr">Photos d’illustration' + (credits ? ' : ' + e(credits) + ', sur Pexels' : '') + '. À remplacer par les vôtres.' + (PRO.length ? ' Les photos de la boutique sont celles de ' + e(NOM) + '.' : '') + '</p>' +
     '<div class="pd-bas"><p class="pd-ap">Aperçu préparé pour ' + e(NOM) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.<br><b>Cette maquette vous plaît ? Répondez simplement au message.</b></p>' +
     '<a class="kzp" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura<small>Site imaginé par Kazura</small></span></a></div></div></footer>';
-  var passage = '<div class="passage" id="passage" aria-hidden="true"><span class="ps-mur"></span><span class="ps-et"><small>Rayon</small><b id="ps-t"></b></span></div>';
+  var passage = '<div class="passage" id="passage" aria-hidden="true"><span class="ps-mur"></span><span class="ps-et" id="ps-t"></span></div>'; // 10/12 : plus d'étiquette qui répète l'onglet, trois produits de la page suivante sur l'étagère
 
   var CONSTR = { vitrine: pVitrine, pain: pPain, douceurs: pDouceurs, reserver: pReserver, boutique: pBoutique };
   function typo(h) { return h.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ').replace(/(\d) (h|€|parts|jours)\b/g, '$1 $2').replace(/(\d\d) (\d\d) (\d\d) (\d\d) (\d\d)/g, '$1 $2 $3 $4 $5'); }
   B.insertAdjacentHTML('afterbegin', typo(tete + '<main id="contenu">' + PAGES.map(function (p) {
     return '<div class="page p-' + p[0] + '" data-page="' + p[0] + '" hidden>' + CONSTR[p[0]]() + '</div>';
   }).join('') + '</main>' + pied + passage));
+  /* 10/12 : espaces insécables avant ? ! : ; et après « (aucun signe orphelin en début de ligne), y compris dans les textes qui changent */
+  (function () {
+    function fx(n) {
+      if (n.nodeType === 3) { var v = n.nodeValue, w = v.replace(/[ \u00a0]([?!;])/g, '\u202f$1').replace(/ ([:»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); if (w !== v) n.nodeValue = w; }
+      else if (n.nodeType === 1 && !/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(n.tagName)) for (var c = n.firstChild; c; c = c.nextSibling) fx(c);
+    }
+    fx(document.body);
+    if ('MutationObserver' in window) new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') fx(m.target); else m.addedNodes.forEach(fx); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  })();
 
   /* ---------------- défilement doux ---------------- */
   var lenis = null;
@@ -461,7 +470,17 @@
 
   /* ---------------- arrivées au défilement ---------------- */
   var vigie = new IntersectionObserver(function (es) {
-    es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); vigie.unobserve(x.target); } });
+    // 10/12 : ce qui arrive ensemble arrive l'un après l'autre (0,11 s d'écart, 0,55 s au plus)
+    var k = 0;
+    es.forEach(function (x) {
+      if (!x.isIntersecting) return;
+      var t = x.target;
+      if (/\b(monte|kicker|ph|rs-i)\b/.test(t.className) && !t.closest('.heros')) {
+        t.style.transitionDelay = Math.min(k * 0.11, 0.55) + 's'; k++;
+        setTimeout(function () { t.style.transitionDelay = ''; }, 2200);
+      }
+      t.classList.add('vu'); vigie.unobserve(t);
+    });
   }, { rootMargin: '0px 0px -6% 0px', threshold: .05 });
   function observer(page) {
     $$('.tm, .kicker, .ph, .monte, .prod, .sm-l li, .pt-mots, .tb-pile, .pancarte, .sa-p, .pt-p, .rs-i', page).forEach(function (el) {
@@ -549,6 +568,12 @@
     if (ancre) { var cible = $('#' + ancre, pg); if (cible) { var y = cible.getBoundingClientRect().top + posY() - 60; if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y); } }
     D.title = NOM + (id === 'vitrine' ? ', ' + COURT.toLowerCase() + (VILLE ? ' à ' + VILLE : '') : ', ' + NOMS[id].toLowerCase());
   }
+  function trioPassage(id) {
+    var V = L_VIENN.concat(L_PATIS), l = id === 'pain' ? L_PAINS : id === 'douceurs' ? V : id === 'boutique' ? [L_PAINS[1], V[0], L_PATIS[1], L_PAINS[0]] : [V[0], L_PAINS[0], L_PATIS[0], L_PAINS[2]];
+    return l.filter(function (x) { return x && x.img; }).slice(0, 3).map(function (x, i) {
+      return '<img src="' + src(x.img, true) + '" alt="" decoding="async" style="--i:' + i + ';--t:' + x.t + '">';
+    }).join('');
+  }
   function aller(id, direct, ancre) {
     if (!NOMS[id]) id = 'vitrine';
     if (id === courante && !direct) {
@@ -559,7 +584,7 @@
     if (direct || CALME) { montrer(id, ancre); return; }
     if (enCours) return;
     enCours = true;
-    passT.textContent = NOMS[id];
+    passT.innerHTML = trioPassage(id);
     passEl.style.setProperty('--rc', 'var(--r' + RAYONC[id] + ')');
     passEl.classList.remove('sort'); passEl.classList.remove('entre'); void passEl.offsetWidth; passEl.classList.add('entre');
     setTimeout(function () { montrer(id, ancre); passEl.classList.add('sort'); }, 620);
@@ -676,7 +701,7 @@
       while (deja < voulu) {
         var s = D.createElement('span'); s.className = 'tb-b'; s.style.setProperty('--k', deja);
         s.style.setProperty('--x', ((deja % 2 ? 1 : -1) * (8 + (deja * 37) % 22)) + 'px'); s.style.setProperty('--a', ((deja % 2 ? 1 : -1) * (1 + (deja * 53) % 4)) + 'deg');
-        s.innerHTML = img ? '<img src="' + img + '" alt="">' : '<i></i>';
+        s.innerHTML = img ? '<img src="' + img + '" alt="" loading="lazy" decoding="async">' : '<i></i>';
         pile.appendChild(s); deja++;
       }
       while (pile.children.length > voulu) pile.removeChild(pile.lastChild);
@@ -753,10 +778,10 @@
       $('#rs-ho').textContent = hm(heure);
       var lignes = [];
       Object.keys(TOUS).forEach(function (k) { if (QTE[k]) lignes.push(nomQ(TOUS[k], QTE[k])); });
-      if (GATEAU) lignes.push('un ' + GATEAU.nom.charAt(0).toLowerCase() + GATEAU.nom.slice(1) + ' pour ' + GATEAU.parts + ' parts' + (GATEAU.mot ? ', avec écrit dessus « ' + GATEAU.mot + ' »' : ''));
+      if (GATEAU) lignes.push((/^(grande|tarte|pyramide|b[ûu]che|galette|brioche|charlotte|couronne)/i.test(GATEAU.nom) ? 'une ' : 'un ') + GATEAU.nom.charAt(0).toLowerCase() + GATEAU.nom.slice(1) + ' pour ' + GATEAU.parts + ' parts' + (GATEAU.mot ? ', avec écrit dessus « ' + GATEAU.mot + ' »' : ''));
       var j = jours(auj(), jour), quand = (j === 1 ? 'demain, ' : '') + joliJour(jour);
       var nom = $('#rs-nom').value.trim(), mot = $('#rs-mot').value.trim();
-      var t = 'Bonjour ' + NOM + ', je voudrais réserver pour ' + quand + ', vers ' + hm(heure) + ' : ' + (lignes.length ? lignes.join(', ') : '…') + '.' +
+      var t = 'Bonjour ' + NOM + ', je voudrais réserver pour ' + quand + ', vers ' + hm(heure) + (lignes.length ? ' : ' + lignes.join(', ') : '') + '.' +
         (mot ? ' ' + mot.replace(/\s+/g, ' ') + (/[.!?]$/.test(mot) ? '' : '.') : '') + (nom ? ' Au nom de ' + nom + '.' : '') + ' Merci !';
       txt.textContent = t;
       // le plateau : une petite photo par produit (trois au plus par produit)

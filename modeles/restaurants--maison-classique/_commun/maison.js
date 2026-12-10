@@ -20,6 +20,8 @@
   function e(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function $(s, r) { return (r || D).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || D).querySelectorAll(s)); }
+  /* 10/12 : « Chez Les Deux Tabliers », « Chez Brasserie du... » sonnaient faux : « Chez » seulement devant un nom propre */
+  function chez(leg) { var n = String(F.nom || ''); return /^(chez|le|la|les|l['’]|au|aux|brasserie|restaurant|bistrot|auberge|café|hôtel|maison|table|crêperie)(?=[ '’])/i.test(n) || /^l['’]/i.test(n) ? e(n) + (leg ? '' : ', en&nbsp;images') : 'Chez ' + e(n); }
   function nbsp(s) { return e(s).replace(/(\d) (h|€)/g, '$1&nbsp;$2').replace(/h (\d)/g, 'h&nbsp;$1').replace(/ (:|\?|!|;)/g, '&nbsp;$1').replace(/(\d\d) (?=\d\d)/g, '$1&nbsp;'); }
   function telLien(n) { var c = String(n || '').replace(/[^\d+]/g, ''); if (c.charAt(0) === '0') c = '+33' + c.slice(1); return c; }
   function maj(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -59,7 +61,7 @@
   function fig(k, alt, leg, cls, tailles, tot, par) {
     if (!k) return '';
     nFig++;
-    if (estPro(k) && leg) leg = 'Chez ' + e(NOM) + '.';
+    if (estPro(k) && leg) leg = chez(true) + '.';
     var ill = estPro(k) ? '' : '<span class="ill">illustration</span>';
     return '<figure class="ph ' + (cls || '') + '"' + (par === 0 ? '' : ' data-par="' + (par || 0.07) + '"') + '><div class="ph-c"><div class="ph-p">' + img(k, alt, tailles, tot) + '</div></div>' +
       (leg !== false ? '<figcaption><span class="fn">fig. ' + nFig + '</span>' + (leg ? '<span class="lg">' + leg + '</span>' : '') + ill + '</figcaption>' : '') + '</figure>';
@@ -285,7 +287,7 @@
 
     /* les photos du restaurant, s'il y en a au moins trois */
     if (PRO.length >= 3) {
-      h += '<div class="chez"><p class="petites ap">Chez ' + e(NOM) + '</p><div class="chez-m">' + PRO.slice(0, 9).map(function (p, i) {
+      h += '<div class="chez"><p class="petites ap">' + chez() + '</p><div class="chez-m">' + PRO.slice(0, 9).map(function (p, i) {
         return '<figure class="chez-f ap" style="--d:' + (i % 3) + ';--r:' + (p.l / p.h).toFixed(3) + '"><img src="' + e(p.f) + '" alt="' + e(NOM) + ', photo ' + (i + 1) + '" loading="lazy" decoding="async"></figure>';
       }).join('') + '</div></div>';
     }
@@ -393,7 +395,7 @@
     h += '<div class="serv grille"><div class="serv-t ap"><p class="petites">Le service</p><h3 class="titre-mots">' + mots('Être reçu') + '</h3><p>' + nbsp(TXT.service) + '</p></div>' + fig(PH.service, 'Le service en salle', 'Le service en salle.', 'serv-ph', '40vw') + '</div>';
     /* l'histoire : l'année de la fiche, sinon un emplacement honnête */
     h += '<div class="histoire ap">' + (F.creation ? '<p class="petites">La maison</p><p class="h-an"><span>depuis</span> ' + e(F.creation) + '</p><p>' + (NOW.an - (+F.creation) > 1 ? 'Plus de ' + (NOW.an - (+F.creation)) + ' ans de services, de fidèles et de recettes transmises.' : 'Une maison toute jeune, déjà pleine d’habitués.') + '</p>'
-      : '<p class="petites">L’histoire</p><p class="h-an vide"><span>depuis</span> <b class="an-vide"></b></p><p class="note">Ici, l’histoire de la maison : l’année d’ouverture, les générations, ce qui n’a pas changé.</p>') + '</div>';
+      : '<p class="petites">L’histoire</p><p class="h-phrase">Une adresse qu’on se transmet, des habitués qui reviennent, et des recettes qui ne changent pas.</p><p class="note">Avec votre année d’ouverture, elle s’affiche ici en grand.</p>') + '</div>'; /* 10/12 : sans date, une phrase au lieu d'un « depuis ___ » vide */
     /* les grandes tablées */
     var occ = [['Les repas de famille', 'Les dimanches, les retrouvailles, les anniversaires des grands-parents.'], ['Les baptêmes et communions', 'Un menu choisi ensemble, une table dressée pour l’occasion.'],
       ['Les anniversaires', 'Le gâteau, la bougie, et la salle qui chante.'], ['Les repas d’affaires', 'Un déjeuner tenu, un service attentif et discret.']];
@@ -490,6 +492,17 @@
   var ouv = H.classList.contains('chargement') ? '<svg class="ouv-cadre" id="ouv-cadre" aria-hidden="true"><path class="o1" pathLength="1"/><path class="o1" pathLength="1"/><path class="o2" pathLength="1"/><path class="o2" pathLength="1"/></svg>' +
     FLEURON.replace('class="fleuron"', 'class="ouv-fleuron" id="ouv-fleuron"') : '';
   D.body.insertAdjacentHTML('afterbegin', corps + ouv);
+  /* 10/12 : espaces insécables devant ? : ! ; » et après « (aucun signe seul en début de ligne au téléphone), aussi sur ce qui s'écrit plus tard */
+  (function () {
+    function passe(r) {
+      if (!r || r.nodeType === 3) { if (r && / [?:!;»]|« /.test(r.nodeValue)) r.nodeValue = r.nodeValue.replace(/ ([?:!;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); return; }
+      if (r.nodeType !== 1) return;
+      var w = D.createTreeWalker(r, NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) { var t = n.nodeValue; if (/ [?:!;»]|« /.test(t)) n.nodeValue = t.replace(/ ([?:!;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); }
+    }
+    passe(D.body);
+    if (window.MutationObserver) new MutationObserver(function (l) { l.forEach(function (m) { for (var i = 0; i < m.addedNodes.length; i++) passe(m.addedNodes[i]); }); }).observe(D.body, { childList: true, subtree: true });
+  })();
   /* le nom en très grand : taille réglée sur sa longueur */
   var lg = NOM.length;
   H.style.setProperty('--nom-k', String(clamp(14 / Math.max(lg, 8), 0.42, 1.2).toFixed(3)));
@@ -589,7 +602,8 @@
     if (CALME || !FEUILLE || occupe) { aller(id); return; }
     occupe = true;
     $('.f-n', TOURNE).textContent = ROM[i];
-    $('.f-t', TOURNE).textContent = PAGES[i][1];
+    /* 10/12 : la feuille ne répète plus le mot de l'onglet touché (le chapitre l'affiche juste après) : le numéro et le nom de la maison suffisent */
+    $('.f-t', TOURNE).textContent = '';
     TOURNE.style.perspective = Math.max(2400, VW * 2.6) + 'px';
     TOURNE.classList.remove('b'); TOURNE.classList.add('on', 'a');
     if (lenis) lenis.stop();

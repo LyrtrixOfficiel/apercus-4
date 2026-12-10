@@ -594,3 +594,9 @@ fieldset.champ legend{margin-bottom:10px}
 .calme .ph.rev .pi{clip-path:none!important}
 .calme .ph img{transform:none!important}
 .calme .filet.ap{opacity:.22!important;transform:none!important}
+
+/* 10/12 : au téléphone, le métier sous le nom passe sur deux lignes au lieu d etre coupé par des points de suspension */
+@media (max-width:700px){.marque small{white-space:normal;overflow:visible;text-overflow:clip;letter-spacing:.14em;line-height:1.35}}
+
+/* 10/12 : frise au téléphone, un peu plus d air pour les saisons courtes (« La naissance » touchait le filet) */
+@media (max-width:700px){.frise-l{grid-template-columns:4.2fr 2fr 1.7fr 2.6fr}}

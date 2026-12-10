@@ -400,10 +400,10 @@
     '<div class="champ"><span class="label pc">Le vétérinaire</span><div class="choix-l" data-choix="d-veto"><button type="button" data-v="vu">Il l’a déjà vu</button><button type="button" data-v="pas">Pas encore</button><button type="button" data-v="rien">Pas besoin, il va bien</button></div></div>' +
     '<div class="duo"><div class="champ"><label class="pc" for="d-commune">Votre commune</label><input id="d-commune" autocomplete="address-level2" placeholder="' + e((F.communes && F.communes[1]) || ville) + '"></div><div class="champ"><label class="pc" for="d-prenom">Votre prénom</label><input id="d-prenom" autocomplete="given-name" placeholder="Camille"></div></div>' +
     '<div class="champ"><label class="pc" for="d-mot">Un mot de plus (facultatif)</label><textarea id="d-mot" rows="2" placeholder="Ce que vous avez remarqué"></textarea></div></form>' +
-    '<div class="epreuve"><figure class="fig"><div class="ep-photo"></div><figcaption class="legende"><span class="pl">Votre demande</span><span>' + nb('Elle s’écrit comme la légende d’un tirage.') + '</span></figcaption></figure><p class="epreuve-txt" aria-live="polite"></p>' +
+    '<div class="epreuve"><figure class="fig"><div class="ep-photo"></div><figcaption class="legende"><span class="pl">Votre demande</span><span>' + nb('Relisez-la, puis envoyez-la.') + '</span></figcaption></figure><p class="epreuve-txt" aria-live="polite"></p>' +
     '<div class="envois">' + (SMSN ? '<a class="lien plein" id="d-sms" href="#">Envoyer par SMS <span class="fleche"></span></a>' : '') + (F.mail ? '<a class="lien" id="d-mail" href="#">Par mail</a>' : '') + (TEL ? '<a class="lien" href="tel:' + TELN + '">Appeler</a>' : '') +
     (!SMSN && !F.mail && !TEL ? '<p class="titre">Ici, votre numéro et votre adresse</p>' : '') +
-    '<p class="petit">' + nb('Le message s’ouvre dans votre téléphone, prêt à partir : vous pouvez encore le corriger. Rien n’est envoyé tout seul.') + '</p></div></div></div></div>');
+    '<p class="petit">' + nb('Je vous rappelle pour fixer le jour. Aucun paiement en ligne.') + '</p></div></div></div></div>');
   h.push(tournee('Où je me déplace'));
   h.push('</section>');
   h.push('</main>');
@@ -515,7 +515,8 @@
     enCours = true;
     var b = $('.bain'), p = PAGES[IDS.indexOf(id)];
     $('.bain-n', b).textContent = p.n || '';
-    $('.bain-t', b).textContent = p.titre;
+    // 10/12 : le bain ne répète plus le titre de la page qui arrive (on vient de lire ce mot dans le menu)
+    $('.bain-t', b).textContent = '';
     $('.pc', b).textContent = nom;
     b.classList.remove('sort'); b.classList.add('on');
     setTimeout(function () {
@@ -786,4 +787,49 @@
       requestAnimationFrame(pas);
     });
   }
+})();
+
+/* 10/12 (passe qualité) : les questions (<details>) s'ouvrent et se ferment en douceur, la hauteur glisse au lieu de sauter. */
+(function () {
+  function basculer(d) {
+    var s = d.querySelector('summary');
+    var ouvrir = d.getAttribute('data-ouvert') !== '1';
+    if (d._a) { d._a.cancel(); d._a = null; }
+    var h0 = d.offsetHeight;
+    d.open = true; var hO = d.offsetHeight;
+    d.open = false; var hF = d.offsetHeight;
+    d.open = true;
+    d.setAttribute('data-ouvert', ouvrir ? '1' : '0');
+    d.classList.toggle('ferme', !ouvrir);
+    if (document.documentElement.classList.contains('calme') || !d.animate) { d.open = ouvrir; d.classList.remove('ferme'); return; }
+    d.style.overflow = 'hidden';
+    var a = d._a = d.animate({ height: [h0 + 'px', (ouvrir ? hO : hF) + 'px'] }, { duration: ouvrir ? 620 : 480, easing: 'cubic-bezier(.45,0,.2,1)' });
+    var p = d.querySelector('summary ~ *');
+    if (p && ouvrir && p.animate) p.animate({ opacity: [0, 1], transform: ['translateY(-6px)', 'none'] }, { duration: 520, easing: 'ease-out' });
+    a.onfinish = function () { d.style.overflow = ''; d._a = null; if (!ouvrir) { d.open = false; d.classList.remove('ferme'); } };
+  }
+  document.addEventListener('click', function (ev) {
+    var s = ev.target.closest && ev.target.closest('.questions summary');
+    if (!s) return;
+    ev.preventDefault();
+    var d = s.parentNode;
+    if (!d.hasAttribute('data-ouvert')) d.setAttribute('data-ouvert', d.open ? '1' : '0');
+    basculer(d);
+  });
+})();
+
+/* 10/12 (passe qualité) : typographie française partout, même dans les textes écrits plus tard par le script :
+   espace insécable devant : ; ! ? » et après «, pour qu'aucun signe ne reste seul en début de ligne. */
+(function () {
+  var RX = / ([:;!?»])/g, RX2 = /« /g;
+  function fix(n) {
+    if (n.nodeType === 3) { var v = n.nodeValue; if (v.indexOf(' ') >= 0) { var w = v.replace(RX, ' $1').replace(RX2, '« '); if (w !== v) n.nodeValue = w; } }
+    else if (n.nodeType === 1 && !/^(SCRIPT|STYLE|TEXTAREA|INPUT|PRE)$/.test(n.nodeName)) { for (var c = n.firstChild; c; c = c.nextSibling) fix(c); }
+  }
+  function go() {
+    fix(document.body);
+    new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') fix(m.target); else m.addedNodes.forEach(fix); }); })
+      .observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
 })();

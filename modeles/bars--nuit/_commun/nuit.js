@@ -383,7 +383,7 @@
   }
   var dernier = '<section class="dernier">' + figure('dernier', 'Le bar en fin de soirée', '100vw', 'de-photo') + '<div class="de-voile"></div>' +
     '<div class="de-texte"><p class="cap moment">' + e(CHAP[4]) + '</p><h2 class="titre">' + mots('Le dernier verre') + '</h2><p class="de-heure">' + fermetureTxt() + '</p>' +
-    '<p>Une table pour ce soir, un anniversaire, un afterwork, tout le bar pour vous : la demande part de votre téléphone.</p>' +
+    '<p>Une table pour ce soir, un anniversaire, un afterwork, ou tout le bar pour vous.</p>' +
     '<div class="actions"><a class="bt bt-or" href="#reserver">Réserver une table</a><a class="bt" href="#reserver" data-mode="privat">Privatiser le bar</a></div></div></section>';
 
   var pAccueil = heros + cesoir + apero + humeur + grignoter + soireesAcc + galerie + dernier;
@@ -395,15 +395,16 @@
   }
 
   /* ---- 2. la carte ---- */
+  var noteVue = 0; /* 10/12 : la note « exemples » une seule fois */
   var rayons = CATS.map(function (k, i) {
     var c = CARTE[k], vraie = F.carte && F.carte[k] && F.carte[k].length;
     var l = vraie ? F.carte[k].map(function (x) { return [x.nom || '', x.desc || '', x.prix || '']; }) : c.ex.map(function (x) { return [x[0], x[1], '']; });
     return '<section class="rayon' + (i % 2 ? ' inverse' : '') + '" id="carte-' + k + '"><div class="ra-tete"><p class="cap">' + (i + 1 < 10 ? 'Chapitre ' : '') + ['un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept'][i] + '</p><h2 class="titre">' + mots(maj(c.titre.replace(/^(Les|La|Le) /, ''))) + '</h2><p>' + nb(c.texte) + '</p>' +
-      (vraie ? '' : '<p class="vide">Exemples : votre carte et vos prix ici.</p>') + '</div>' +
+      (vraie || noteVue++ ? '' : '<p class="vide">Exemples : votre carte et vos prix ici.</p>') + '</div>' +
       '<ul class="ra-liste">' + l.map(function (x) { return '<li><span class="ra-nom">' + e(x[0]) + '</span>' + (x[1] ? '<span class="ra-desc">' + e(x[1]) + '</span>' : '') + '<span class="ra-prix' + (x[2] ? '' : ' attente') + '">' + (x[2] ? nb(x[2]) : 'votre prix') + '</span></li>'; }).join('') + '</ul>' +
       figure('carte-' + k, c.titre, '(min-width: 900px) 30vw, 100vw', 'ra-photo') + '</section>';
   }).join('');
-  var pCarte = tete('carte-tete', CHAP[1], 'La carte', TYPE === 'vins' ? 'Au verre ou à la bouteille, ce qui s’ouvre ce soir, et de quoi grignoter autour.' : 'Ce qui se prépare ce soir derrière le comptoir, et de quoi grignoter autour.') +
+  var pCarte = tete('carte-tete', CHAP[1], TYPE === 'vins' ? 'Au verre, à la bouteille' : 'Derrière le comptoir', TYPE === 'vins' ? 'Ce qui s’ouvre ce soir, et de quoi grignoter autour.' : 'Ce qui se prépare ce soir, et de quoi grignoter autour.') +
     '<nav class="ca-sommaire" aria-label="Chapitres de la carte">' + CATS.map(function (k) { return '<a href="#carte-' + k + '">' + e(CARTE[k].titre) + '</a>'; }).join('') + '<a href="#humeur">Le verre de votre humeur</a></nav>' + rayons +
     '<section class="ca-fin"><p class="titre">' + mots('Vous hésitez ?') + '</p><p>Dites votre humeur au comptoir, ou essayez ici.</p><a class="bt bt-or" href="#humeur">Le verre de votre humeur</a></section>';
 
@@ -419,7 +420,7 @@
     ['soirees-degust', T.degust[0], T.degust[1], 'Les prochaines dates sont annoncées au programme, et l’on peut en organiser une pour votre groupe.'],
     ['soirees-privat', 'Privatiser le bar', 'Un anniversaire, un pot de départ, une soirée d’entreprise : le bar pour vous et vos invités, avec une carte pensée pour l’occasion.', 'Dites-nous la date, le nombre d’invités et l’envie : on vous répond avec une proposition.']
   ];
-  var pSoirees = tete('soirees-tete', CHAP[3], 'Les soirées', 'Ce qui se passe au bar cette semaine, et les soirées qu’on peut vous préparer.') +
+  var pSoirees = tete('soirees-tete', CHAP[3], 'Cette semaine au bar', 'Les prochains soirs, et ceux qu’on peut vous préparer.') +
     '<section class="programme"><div class="pg-tete"><p class="cap">Les sept prochains soirs</p><h2 class="titre">' + mots('Au programme') + '</h2>' + '<p class="pg-texte">Ce soir est souligné. Une soirée vous tente : réservez votre table, ou demandez le bar pour vous.</p>' + (EXEMPLE ? '<p class="vide">Une semaine d’exemple, propre aux bars comme le vôtre : ici, vos vraies soirées.</p>' : '') + '<div class="actions"><a class="bt bt-or" href="#reserver">Réserver une table</a></div></div><ol class="pg-liste">' + programme + '</ol></section>' +
     '<section class="formats">' + formats.map(function (f, i) {
       return '<article class="format' + (i % 2 ? ' inverse' : '') + '" id="' + (f[0] === 'soirees-privat' ? 'privatiser' : f[0]) + '">' + figure(f[0], f[1], '(min-width: 900px) 50vw, 100vw', 'fo-photo') +
@@ -429,7 +430,7 @@
   /* ---- 4. réserver ---- */
   var occasions = ['Juste un verre', 'Un anniversaire', 'Un afterwork', 'Un pot de départ', 'Un rendez-vous', 'Une soirée d’entreprise'];
   var pReserver = '<section class="resa">' + figure('resa-fond', 'Le bar le soir', '100vw', 'rs-fond') + '<div class="rs-voile"></div>' +
-    '<div class="rs-tete"><p class="cap moment">Réserver ou privatiser</p><h1 class="titre">' + mots('Une table pour ce soir ?') + '</h1><p>Composez votre demande : elle s’écrit sur le carton, puis part de votre téléphone. Rien n’est envoyé tout seul.</p></div>' +
+    '<div class="rs-tete"><p class="cap moment">Réserver ou privatiser</p><h1 class="titre">' + mots('Une table pour ce soir ?') + '</h1><p>Choisissez le soir, l’heure et le nombre : le bar vous répond pour confirmer.</p></div>' +
     '<div class="rs-corps"><form class="rz" onsubmit="return false">' +
     '<fieldset><legend class="cap">Vous voulez</legend><div class="choix rz-mode"><button type="button" data-mode="table" class="on" aria-pressed="true">Une table</button><button type="button" data-mode="privat" aria-pressed="false">Privatiser le bar</button></div></fieldset>' +
     '<fieldset><legend class="cap">Quel soir</legend><div class="choix" id="rz-jours"></div><label class="rz-date">Une autre date <input type="date" id="rz-date"></label></fieldset>' +
@@ -437,7 +438,7 @@
     '<fieldset><legend class="cap">Combien serez-vous</legend><div class="rz-nombre"><button type="button" id="rz-moins" aria-label="Une personne de moins">−</button><output id="rz-n" aria-live="polite">4</output><button type="button" id="rz-plus" aria-label="Une personne de plus">+</button><span class="rz-mot-n"></span></div><p class="rz-astuce" id="rz-astuce"></p></fieldset>' +
     '<fieldset><legend class="cap">L’occasion</legend><div class="choix" id="rz-occ">' + occasions.map(function (o, i) { return '<button type="button" data-v="' + e(o) + '"' + (i === 0 ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + e(o) + '</button>'; }).join('') + '</div></fieldset>' +
     '<fieldset class="rz-libre"><label><span class="cap">Votre prénom</span><input id="rz-prenom" type="text" autocomplete="given-name" maxlength="40"></label><label><span class="cap">Un mot</span><input id="rz-mot" type="text" maxlength="140" placeholder="une table au calme, un gâteau…"></label></fieldset>' +
-    '</form><aside class="carton-zone"><div class="carton"><p class="ct-nom">' + e(NOM) + '</p><p class="ct-titre" id="ct-titre"></p><p class="ct-msg" id="ct-msg"></p><div class="ct-actions" id="ct-actions"></div></div><p class="ct-note">Le message s’ouvre dans votre application, vous le relisez avant de l’envoyer.</p></aside></div></section>';
+    '</form><aside class="carton-zone"><div class="carton"><p class="ct-nom">' + e(NOM) + '</p><p class="ct-titre" id="ct-titre"></p><p class="ct-msg" id="ct-msg"></p><div class="ct-actions" id="ct-actions"></div></div></aside></div></section>';
 
   /* ---- 5. venir ---- */
   var adr = F.adresse || '';
@@ -478,6 +479,12 @@
     (credits ? '<p class="pi-credits">Photos d’illustration (Pexels) : ' + e(credits) + '. À remplacer par les vôtres.</p>' : '') +
     '<div class="pi-bas"><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura</span></a><p>Cette maquette vous plaît&nbsp;? Répondez simplement au message.</p></div></footer>';
   D.body.insertAdjacentHTML('afterbegin', corps);
+  /* 10/12 : espaces insécables avant ? : ! ; et après « (jamais de ponctuation seule en début de ligne) */
+  (function () {
+    var tw = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT), n, l = [];
+    while ((n = tw.nextNode())) if (/ [?:!;»]|« /.test(n.nodeValue) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) l.push(n);
+    l.forEach(function (x) { x.nodeValue = x.nodeValue.replace(/ ([?:!;»])/g, ' $1').replace(/« /g, '« '); });
+  })();
 
   /* ================= les mouvements ================= */
   var lenis = null;
@@ -496,7 +503,7 @@
   /* apparitions au défilement : la lumière monte sur ce qui arrive */
   var vus = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); vus.unobserve(x.target); } });
-  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 }) : null;
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.1 }) : null; /* 10/12 : un peu plus haut dans l'écran */
   /* animations sans fin (néon, aiguille) : en pause hors de l'écran */
   var dehors = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (x) { x.target.classList.toggle('hors', !x.isIntersecting); });

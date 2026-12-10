@@ -190,8 +190,8 @@
 
   /* ================= LA CARTE ================= */
   function pageCarte() {
-    var tete = '<header class="page-tete">' + '<p class="kick">La carte</p>' + titre('La carte s’écrit *avec vous.*', 'h1', 'h1p') +
-      '<p class="sous">Chaque réception a son menu. Voici sa forme : les mets, eux, s’écriront à partir de ce que propose ' + e(nom) + '.</p></header>';
+    var tete = '<header class="page-tete">' + '<p class="kick">La carte</p>' + titre('Un menu qui *s’écrit avec vous.*', 'h1', 'h1p') +
+      '<p class="sous">Voici la forme d’un menu de réception. Les plats se choisissent ensemble, avec ' + e(nom) + '.</p></header>';
     var plats = [['Le cocktail', 'ici, vos pièces froides et chaudes'], ['L’entrée', 'ici, votre entrée de saison'], ['Le plat', 'ici, votre plat signature, et sa sauce'],
       ['Les fromages', 'ici, votre plateau'], ['Le dessert', 'ici, votre pièce montée ou vos mignardises']];
     if (spe.indexOf('monde') >= 0) plats[0] = ['Les petites assiettes', 'ici, vos mezze, vos pains, vos sauces'];
@@ -225,7 +225,7 @@
 
   /* ================= LA SOIRÉE ================= */
   function pageSoiree() {
-    var tete = '<header class="page-tete">' + '<p class="kick">La soirée</p>' + titre('Une soirée, *heure par heure.*', 'h1', 'h1p') +
+    var tete = '<header class="page-tete">' + '<p class="kick">La soirée</p>' + titre('Heure par heure, *jusqu’au dernier invité.*', 'h1', 'h1p') +
       '<p class="sous">Une soirée de mariage, par exemple. Chaque réception a ses horaires, qui se fixent ensemble.</p></header>';
     var H_ = [['s-16', '16 h', 'Tout arrive', 'La cuisine s’installe dans l’office de la salle, les plats sont à l’abri, le froid reste froid.'],
       ['s-18', '18 h', 'La mise en place', 'Nappes, verres, buffets : la salle prend son air de fête avant l’arrivée des invités.'],
@@ -280,7 +280,7 @@
   /* ================= LE DEVIS ================= */
   function pageDevis() {
     var tete = '<header class="page-tete">' + '<p class="kick">Le devis</p>' + titre('Composez le menu *de votre réception.*', 'h1', 'h1p') +
-      '<p class="sous">Il s’écrit à mesure, sur la carte. Il part ensuite par SMS ou par mail, depuis votre téléphone : rien n’est envoyé sans vous.</p></header>';
+      '<p class="sous">Choisissez, puis envoyez la demande par SMS ou par mail. Le devis vient ensuite.</p></header>';
     var occs = OCC.filter(function (o) { return o !== 'monde'; }).map(function (o) { return [o, OCC_T[o].k]; });
     ['mariage', 'entreprise', 'famille'].forEach(function (o) { if (!occs.some(function (x) { return x[0] === o; })) occs.push([o, OCC_T[o].k]); });
     occs.push(['anniversaire', 'Anniversaire'], ['autre', 'Autre occasion']);
@@ -607,12 +607,13 @@
       ecl[0].style.left = lerp(4, 70, g).toFixed(2) + '%'; ecl[1].style.left = lerp(30, 88, g).toFixed(2) + '%';
       // l'assiette : couchée sur la table, puis elle se redresse et se pose sur la sienne
       var o = ease(dans(TL + TT * .1, TL + TT * .9, t)), R = cPh.getBoundingClientRect();
-      var s0 = Wt * .82, x0 = tl + Wt * .09, y0 = tb + Ht * .31 - s0 + 14 * (1 - a);
+      // 10/12 : au téléphone l'assiette dépasse un peu de la cloche (son marli et son filet d'or se devinent avant le lever)
+      var telOuv = vw < 820, s0 = Wt * (telOuv ? 1.1 : .82), x0 = tl + (Wt - s0) / 2, y0 = tb + Ht * .31 - Wt * .41 - s0 / 2 + 14 * (1 - a);
       var L = lerp(x0, R.left, o), T = lerp(y0, R.top, o), S = lerp(s0, R.width, o);
       plat.style.width = plat.style.height = S.toFixed(1) + 'px';
       plat.style.transform = 'translate(' + L.toFixed(1) + 'px,' + T.toFixed(1) + 'px) perspective(800px) rotateX(' + (67 * (1 - o)).toFixed(2) + 'deg)';
       // l'assiette reste cachée sous la cloche jusqu'à ce qu'elle se soulève
-      plat.style.opacity = dans(TL - 140, TL, t).toFixed(3);
+      plat.style.opacity = (telOuv ? a * (.92 + .08 * dans(TL - 140, TL, t)) : dans(TL - 140, TL, t)).toFixed(3);
       // la lueur dorée sous la cloche, et le filet d'or qui se trace avec le chargement
       lueur.style.transform = 'translate(' + (vw / 2).toFixed(1) + 'px,' + (tb - Ht * .4).toFixed(1) + 'px) translate(-50%,-50%)';
       lueur.style.width = (Wt * 1.7).toFixed(1) + 'px'; lueur.style.height = (Ht * 1.5).toFixed(1) + 'px';
@@ -658,4 +659,42 @@
     return { fige: figer, TL: TL, TT: TT };
   })();
   if (!window.OUVERTURE) H.classList.add('servir');
+})();
+
+/* 10/12 : les questions (details) s'ouvrent et se ferment en glissant, jamais d'un coup ; et les « ? : ! ; » ne partent
+   jamais seuls à la ligne (espace insécable fine avant, comme dans un livre). */
+(function () {
+  var calme = /[?&]calme=1/.test(location.search);
+  document.addEventListener('click', function (ev) {
+    var s = ev.target.closest && ev.target.closest('details > summary');
+    if (!s || calme || !s.parentElement.animate) return;
+    var d = s.parentElement;
+    ev.preventDefault();
+    var ouvrir = !(d.open && !d._ferme);
+    if (d._anim) d._anim.cancel();
+    var h0 = d.getBoundingClientRect().height;
+    d.open = true; d._ferme = !ouvrir;
+    var hPlein = d.scrollHeight + (d.offsetHeight - d.clientHeight);
+    var hFerme = s.getBoundingClientRect().height + (d.offsetHeight - d.clientHeight);
+    var h1 = ouvrir ? hPlein : hFerme;
+    d.style.overflow = 'hidden';
+    var a = d._anim = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: Math.min(820, 380 + Math.abs(h1 - h0) * 1.4), easing: 'cubic-bezier(.22,1,.36,1)' });
+    a.onfinish = function () { d._anim = null; d.style.overflow = ''; if (!ouvrir) d.open = false; d._ferme = false; };
+    a.oncancel = function () { d.style.overflow = ''; };
+  }, true);
+  var RE = /([^\s\u00a0\u202f]) ([?!:;\u00bb])|(\u00ab) |^ ([?!:;\u00bb])/g;
+  function fixer(n) {
+    var tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), t;
+    while ((t = tw.nextNode())) {
+      var p = t.parentElement; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)) continue;
+      var v = t.nodeValue; if (v.indexOf(' ') < 0) continue;
+      var w = v.replace(RE, function (m, a, b, c, d) { return d ? '\u202f' + d : c ? c + '\u202f' : a + '\u202f' + b; });
+      if (w !== v) t.nodeValue = w;
+    }
+  }
+  function lancer() {
+    fixer(document.body);
+    new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') { if (m.target.parentNode) fixer(m.target.parentNode); } else m.addedNodes.forEach(function (x) { if (x.nodeType === 1 || x.nodeType === 3) fixer(x.nodeType === 3 ? x.parentNode || document.body : x); }); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lancer); else lancer();
 })();

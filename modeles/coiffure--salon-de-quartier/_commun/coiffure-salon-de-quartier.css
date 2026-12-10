@@ -131,7 +131,7 @@ html.ouverture-active body { overflow: hidden; }
 .t.vu .mi { transform: none; }
 
 /* apparitions */
-.rv { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform 1s cubic-bezier(.2, .8, .2, 1); }
+.rv { opacity: 0; transform: translateY(34px); transition: opacity 1.2s ease, transform 1.4s cubic-bezier(.2, .8, .2, 1); }
 .rv.vu { opacity: 1; transform: none; }
 .t.rv { opacity: 1; transform: none; }
 
@@ -674,3 +674,5 @@ html.calme .tb-mi .miroir:not(.on) { opacity: 0; }
 .pc-txt:not(:empty) { background: var(--papier); padding: 3px 12px; border-radius: 999px; box-shadow: 0 6px 14px -10px rgba(0, 0, 0, .5); }
 .pc-porte .pc-txt:not(:empty) { background: rgba(0, 0, 0, .45); }
 .pc-dom .pc-txt { display: none; }
+/* 10/12 passe qualité : « à Ville » ne se coupe plus */
+.metier-clair span { white-space: nowrap; }

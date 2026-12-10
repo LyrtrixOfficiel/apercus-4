@@ -72,9 +72,9 @@ main { outline: none; }
 /* Les titres gonflés : la lettre, son relief, son reflet. */
 h1.dsp, h2.dsp, .rp-d, .rem-d { color: var(--p); text-shadow: 0 .045em 0 var(--p2), 0 .09em 0 color-mix(in srgb, var(--p2) 60%, var(--encre)), 0 .2em .25em color-mix(in srgb, var(--encre) 18%, transparent); }
 .dsp .l::after { content: attr(data-l); position: absolute; left: 0; top: 0; color: transparent; background: linear-gradient(170deg, rgba(255,255,255,.75) 0 20%, rgba(255,255,255,0) 34%); -webkit-background-clip: text; background-clip: text; text-shadow: none; pointer-events: none; }
-.dsp.rv .l { transform: translateY(.5em) scale(.7); opacity: 0; transition: transform .7s var(--rebond), opacity .3s; transition-delay: calc(var(--k) * 35ms); }
+.dsp.rv .l { transform: translateY(.5em) scale(.7); opacity: 0; transition: transform .9s var(--rebond), opacity .4s; transition-delay: calc(var(--k) * 45ms); }
 .dsp.rv.vu .l { transform: none; opacity: 1; }
-.rv:not(.dsp) { opacity: 0; transform: translateY(34px) scale(.96); transition: opacity .5s, transform .8s var(--rebond); }
+.rv:not(.dsp) { opacity: 0; transform: translateY(40px) scale(.96); transition: opacity .8s, transform 1.15s var(--rebond); }
 .rv.vu:not(.dsp) { opacity: 1; transform: none; }
 .calme .rv, .calme .dsp.rv .l { opacity: 1 !important; transform: none !important; transition: none !important; }
 
@@ -384,3 +384,11 @@ h1.dsp, h2.dsp, .rp-d, .rem-d { color: var(--p); text-shadow: 0 .045em 0 var(--p
 }
 [data-palette="pomme"] .remp, [data-palette="pomme"] .rem-b { background: var(--t); }
 [data-palette="glacier"] .remp, [data-palette="glacier"] .rem-b { background: var(--t); }
+
+/* 10/12 passe qualité : au téléphone, la main du studio (collée en haut) prend moins de place, les choix restent visibles dessous */
+@media (max-width: 900px) { .st-vis .st-scene { width: 68%; margin: 0 auto; } .st-vis .st-res { text-align: center; font-size: 19px; } }
+/* 10/12 : le « + » des questions reste sur la ligne de la question, même quand elle passe sur deux lignes */
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { float: none; flex: none; }
+@media (max-width: 900px) { .st-vis { box-shadow: -40px 0 0 var(--fond), 40px 0 0 var(--fond); } }

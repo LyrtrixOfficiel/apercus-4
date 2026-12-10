@@ -398,12 +398,12 @@
   }
   function pageMarche() {
     var i = MOIS_JOUR;
-    return '<section class="m-tete rv">' + marge('ce qui est beau ce jour-là', 'm-mt') + '<div class="mt-g"><p class="kicker main">Le marché du mois</p><h1 class="h-page">Au marché ' + deMois(i).replace(/^de /, 'en ').replace(/^d’/, 'en ') + '</h1>' +
+    return '<section class="m-tete rv">' + marge('ce qui est beau ce jour-là', 'm-mt') + '<div class="mt-g"><p class="kicker main">Ce mois-ci</p><h1 class="h-page">Le meilleur ' + deMois(i) + '</h1>' +
       '<p class="mt-mot main grand">' + MARCHE[i].mot + '</p><p class="chapo">Un chef à domicile cuisine ce que la saison donne. Le menu se décide avec ce qu’il y a au marché, chez les producteurs et au retour des bateaux : c’est meilleur, et c’est plus juste.</p></div>' +
       '<div class="mt-photos" id="m-photos">' + photosMois(i) + '</div></section>' +
       '<section class="almanach rv"><div class="am-tete"><h2>La liste ' + souligne('du marché') + '</h2><p class="chapo">Feuilletez l’année : chaque mois, ce qu’on trouve en France à ce moment-là.</p></div>' +
       '<div class="am-onglets" role="tablist" aria-label="Les mois de l’année">' + MOIS.map(function (x, j) { return '<button type="button" role="tab" class="am-o' + (j === i ? ' on' : '') + '" aria-selected="' + (j === i) + '" data-mois="' + j + '">' + MOIS_C[j] + '</button>'; }).join('') + '</div>' +
-      '<div class="am-feuille" id="am-feuille" role="tabpanel"><p class="am-mois main" id="am-mois">' + MOIS[i].charAt(0).toUpperCase() + MOIS[i].slice(1) + (i === MOIS_JOUR ? ', ce mois-ci' : '') + '</p>' +
+      '<div class="am-feuille" id="am-feuille" role="tabpanel"><p class="am-mois main" id="am-mois">' + MOIS[i].charAt(0).toUpperCase() + MOIS[i].slice(1) + (i === MOIS_JOUR ? ', <span style="white-space:nowrap">ce mois-ci</span>' : '') + '</p>' +
       '<div id="am-liste">' + listeMarche(i) + '</div><p class="am-d"><span class="main">Pour le dessert :</span> <span id="am-desserts">' + desserts(i) + '</span></p>' +
       '<a class="bt plein" href="#menu" data-page="menu">Composer un menu avec ce marché</a></div></section>' +
       '<section class="producteurs rv"><div class="pr-photo">' + collee('garde-05', 'pr-1', 'le bar, sur la glace', '', '(max-width: 760px) 80vw, 30vw') + collee('garde-07', 'pr-2', 'les herbes du jour', '', '(max-width: 760px) 60vw, 20vw') + '</div>' +
@@ -422,7 +422,7 @@
       'geste-10': ['Le velouté, bien chaud', 'Il part de la casserole à l’assiette, une pincée d’herbes dessus. Dans votre cuisine, on sert chaud ce qui doit l’être.'],
       'geste-06': ['La cuisson, sur vos feux', 'Le poisson saisi côté peau, la viande qui repose : tout cuit chez vous, au moment de servir, sur vos feux et dans votre four.']
     };
-    return '<section class="c-tete rv"><div class="ct-g"><p class="kicker main">Chez vous, en cuisine</p><h1 class="h-page">Votre cuisine, ' + souligne('mon atelier', 'rond') + ' pour un soir</h1>' +
+    return '<section class="c-tete rv"><div class="ct-g"><p class="kicker main">Le soir venu</p><h1 class="h-page">Chez vous, ' + souligne('mon atelier', 'rond') + ' pour un soir</h1>' +
       '<p class="chapo">Pas besoin d’une cuisine de restaurant : des feux, un four et un plan de travail suffisent. J’apporte le reste. Voici ce qui se passe derrière la porte pendant que vous êtes à table.</p></div>' +
       '<div class="ct-d">' + collee(VOS[3] || P.cuisine, 'ct-photo', VOS[3] ? '' : 'sur vos feux', '', '(max-width: 760px) 92vw, 40vw', true) + '</div></section>' +
       n.map(function (k, i) {
@@ -468,7 +468,7 @@
   }
   function pageTables() {
     var i = MOIS_JOUR;
-    return '<section class="t-tete rv"><p class="kicker main">Les occasions</p><h1 class="h-page">Les tables ' + souligne('où je cuisine') + '</h1><p class="chapo">' +
+    return '<section class="t-tete rv"><p class="kicker main">À chacun sa soirée</p><h1 class="h-page">Pour quelle ' + souligne('occasion ?') + '</h1><p class="chapo">' +
       (SPE.length > 1 ? 'Une page par occasion. Les menus sont des exemples de saison, pour donner l’idée : le vôtre se compose avec vous.' : 'Les menus sont des exemples de saison : le vôtre se compose avec vous.') + '</p></section>' +
       SPE.map(function (s, j) {
         var o = OCC[s] || ['', ''], k = VOS[4 + j] || P.spe[s];
@@ -487,8 +487,8 @@
 
   /* ---------- 5. Votre menu (la demande) ---------- */
   function pageMenu() {
-    return '<section class="compose rv" id="composer">' + marge('on ajuste tout ensemble, au téléphone', 'm-cp') + '<div class="cp-tete"><p class="kicker main">Votre menu</p><h1 class="h-page">Composez votre menu ' + souligne('de saison') + '</h1>' +
-      '<p class="chapo">Choisissez la date : le marché de ce mois-là s’ouvre. Touchez ce qui vous fait envie pour l’entrée, le plat et le dessert (ou laissez carte blanche). Le menu s’écrit à droite, et part en message depuis votre téléphone.</p></div>' +
+    return '<section class="compose rv" id="composer">' + marge('on ajuste tout ensemble, au téléphone', 'm-cp') + '<div class="cp-tete"><p class="kicker main">À vous de choisir</p><h1 class="h-page">Composez ' + souligne('votre soirée') + '</h1>' +
+      '<p class="chapo">Choisissez une date et ce qui vous fait envie (ou laissez carte blanche), puis envoyez la demande par SMS ou par mail.</p></div>' +
       '<div class="cp-double"><div class="cp-g">' +
       '<div class="cp-champ"><p class="cp-l main">Quand ?</p><div class="cp-dates" id="cp-dates"></div><label class="cp-date"><span>Une autre date</span><input type="date" id="cp-date"></label></div>' +
       '<div class="cp-champ"><p class="cp-l main">Combien ?</p><div class="cp-conv"><button type="button" class="pm" id="cp-moins" aria-label="Un convive de moins">−</button><output id="cp-n" aria-live="polite">6</output><span>convives</span><button type="button" class="pm" id="cp-plus" aria-label="Un convive de plus">+</button></div></div>' +
@@ -637,7 +637,7 @@
     $$('.am-o').forEach(function (b) { var on = +b.getAttribute('data-mois') === i; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
     fl.classList.remove('feuillette'); void fl.offsetWidth; fl.classList.add('feuillette');
     setTimeout(function () {
-      $('#am-mois').textContent = MOIS[i].charAt(0).toUpperCase() + MOIS[i].slice(1) + (i === MOIS_JOUR ? ', ce mois-ci' : '');
+      $('#am-mois').innerHTML = MOIS[i].charAt(0).toUpperCase() + MOIS[i].slice(1) + (i === MOIS_JOUR ? ', <span style="white-space:nowrap">ce mois-ci</span>' : '');
       $('#am-liste').innerHTML = listeMarche(i);
       $('#am-desserts').textContent = desserts(i);
       var l = $('.lm-cols', fl); if (l) l.classList.add('vu');
@@ -903,4 +903,56 @@
       if (k === 1) finir(); else requestAnimationFrame(image);
     });
   }
+})();
+
+/* 10/12 : les questions (details) s'ouvrent et se ferment en glissant, jamais d'un coup ; et les « ? : ! ; » ne partent
+   jamais seuls à la ligne (espace insécable fine avant, comme dans un livre). */
+(function () {
+  var calme = /[?&]calme=1/.test(location.search);
+  document.addEventListener('click', function (ev) {
+    var s = ev.target.closest && ev.target.closest('details > summary');
+    if (!s || calme || !s.parentElement.animate) return;
+    var d = s.parentElement;
+    ev.preventDefault();
+    var ouvrir = !(d.open && !d._ferme);
+    if (d._anim) d._anim.cancel();
+    var h0 = d.getBoundingClientRect().height;
+    d.open = true; d._ferme = !ouvrir;
+    var hPlein = d.scrollHeight + (d.offsetHeight - d.clientHeight);
+    var hFerme = s.getBoundingClientRect().height + (d.offsetHeight - d.clientHeight);
+    var h1 = ouvrir ? hPlein : hFerme;
+    d.style.overflow = 'hidden';
+    var a = d._anim = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: Math.min(820, 380 + Math.abs(h1 - h0) * 1.4), easing: 'cubic-bezier(.22,1,.36,1)' });
+    a.onfinish = function () { d._anim = null; d.style.overflow = ''; if (!ouvrir) d.open = false; d._ferme = false; };
+    a.oncancel = function () { d.style.overflow = ''; };
+  }, true);
+  var RE = /([^\s\u00a0\u202f]) ([?!:;\u00bb])|(\u00ab) |^ ([?!:;\u00bb])/g;
+  function fixer(n) {
+    var tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), t;
+    while ((t = tw.nextNode())) {
+      var p = t.parentElement; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)) continue;
+      var v = t.nodeValue; if (v.indexOf(' ') < 0) continue;
+      var w = v.replace(RE, function (m, a, b, c, d) { return d ? '\u202f' + d : c ? c + '\u202f' : a + '\u202f' + b; });
+      if (w !== v) t.nodeValue = w;
+    }
+  }
+  function lancer() {
+    fixer(document.body);
+    new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') { if (m.target.parentNode) fixer(m.target.parentNode); } else m.addedNodes.forEach(function (x) { if (x.nodeType === 1 || x.nodeType === 3) fixer(x.nodeType === 3 ? x.parentNode || document.body : x); }); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lancer); else lancer();
+})();
+
+/* 10/12 : le nom de l'en-tête rapetisse s'il est long, au lieu d'être coupé (« Zaatar et Fleur d'Or... »). */
+(function () {
+  function ajuster() {
+    document.querySelectorAll('.marque b').forEach(function (b) {
+      b.style.fontSize = '';
+      var s = parseFloat(getComputedStyle(b).fontSize);
+      while (b.scrollWidth > b.clientWidth + 1 && s > 12.5) { s -= 0.5; b.style.fontSize = s + 'px'; }
+    });
+  }
+  setTimeout(ajuster, 30);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajuster);
+  addEventListener('resize', ajuster);
 })();

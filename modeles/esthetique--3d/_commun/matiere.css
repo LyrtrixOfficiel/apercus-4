@@ -281,7 +281,7 @@ html.ouverture body { overflow: hidden; }
 html.ouverture .tete, html.ouverture .scene, html.ouverture .mot-fond, html.ouverture .accueil .acc-c { opacity: 0 !important; }
 html.ouverture .accueil .acc-p, html.ouverture .accueil .acc-b, html.ouverture .accueil .etat, html.ouverture .accueil .indice { opacity: 0 !important; transform: translateY(22px) !important; }
 html.ouverture .accueil .nom .m > span, html.ouverture .accueil .quoi { transition: none !important; }
-html.ouverture .accueil .repli .ph-i { clip-path: inset(100% 0 0 0) !important; transition: none !important; }
+html.ouverture .accueil .repli .ph-i { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%) !important; transition: none !important; }
 html.ouverture .accueil .repli figcaption { visibility: hidden; }
 html.ouverture .accueil .repli .ph-i img { transform: scale(1.14) !important; transition: none !important; }
 main, .tete { transition: opacity 1s ease; }
@@ -372,3 +372,19 @@ html.calme .ph-i img { transform: none; }
   .essai-o { display: none; }
   .essai-t { display: inline; }
 }
+.faq details.se-ferme summary::after { transform: none; }
+@media (max-width: 520px) { .marque-m { white-space: normal; line-height: 1.35; } }
+@media (max-width: 700px) { .lieu-leg { display: none; } }
+/* 10/12 : les photos comme des galets taillés (un coin largement arrondi), dévoilées en biais puis traversées par la lumière rasante de la scène */
+.ph-i { border-radius: clamp(36px, 5vw, 96px) 6px 6px 6px; clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); transition: clip-path 1.5s cubic-bezier(.6, 0, .15, 1) var(--d, 0s); }
+.ph:nth-child(even) .ph-i { border-radius: 6px clamp(36px, 5vw, 96px) 6px 6px; }
+.ph.vu .ph-i { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.ph-i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgba(255, 236, 214, .32) 48%, transparent 66%); transform: translateX(-110%); transition: transform 1.9s cubic-bezier(.3, .1, .2, 1) calc(var(--d, 0s) + .7s); pointer-events: none; }
+.ph.vu .ph-i::after { transform: translateX(110%); }
+.ph-i { position: relative; }
+html.calme .ph-i { clip-path: none; } html.calme .ph-i::after { display: none; }
+/* 10/12 : galerie en rangées justifiées, plus de colonne courte */
+.galerie { columns: auto !important; display: flex; flex-wrap: wrap; gap: 16px; }
+.galerie::after { content: ''; flex: 60 1 0; }
+.galerie .ph { margin: 0 !important; aspect-ratio: auto !important; height: clamp(200px, 25vw, 380px); flex-shrink: 1; flex-basis: var(--fb, 260px); }
+@media (max-width: 700px) { .galerie { gap: 10px; } .galerie .ph { height: 210px; flex-basis: calc(var(--fb, 260px) * .5); } }

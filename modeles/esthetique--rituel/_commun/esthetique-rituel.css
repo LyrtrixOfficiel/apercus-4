@@ -140,8 +140,8 @@ ul, ol { list-style: none; }
 
 /* menu du téléphone : une goutte qui s'étale depuis le bouton */
 .menu { position: fixed; inset: 0; z-index: 70; background: var(--fond2); display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--tete) + 30px) var(--g) 34px;
-  clip-path: circle(0 at calc(100% - 50px) 34px); transition: clip-path .9s cubic-bezier(.6, 0, .25, 1); }
-.menu.ouvert { clip-path: circle(150vmax at calc(100% - 50px) 34px); }
+  clip-path: circle(0 at calc(100% - 50px) 34px); transition: clip-path .9s cubic-bezier(.6, 0, .25, 1), visibility 0s linear .9s; visibility: hidden; pointer-events: none; }
+.menu.ouvert { clip-path: circle(150vmax at calc(100% - 50px) 34px); visibility: visible; pointer-events: auto; transition: clip-path .9s cubic-bezier(.6, 0, .25, 1), visibility 0s; }
 .menu-l { display: flex; flex-direction: column; gap: 4px; }
 .menu-l a { font: var(--tw) clamp(36px, 10vw, 60px)/1.15 var(--titre); letter-spacing: var(--ls); text-decoration: none; opacity: 0; transform: translateY(14px); filter: blur(6px);
   transition: opacity .8s ease, transform .9s cubic-bezier(.2, .7, .2, 1), filter .8s; transition-delay: calc(.25s + var(--i) * 60ms); }
@@ -485,7 +485,7 @@ input:focus, textarea:focus, select:focus { outline: none; box-shadow: inset 0 0
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: '+'; flex: none; font: 300 30px/1 var(--texte); color: var(--accent); transition: transform .6s cubic-bezier(.3, 1.4, .5, 1); }
 .faq details[open] summary::after { transform: rotate(45deg); }
-.faq details p { padding: 0 0 22px; color: var(--doux); max-width: 62ch; animation: penetre .8s cubic-bezier(.2, .7, .2, 1) both; }
+.faq details p { padding: 0 0 22px; color: var(--doux); max-width: 62ch; }
 
 /* ================= pied ================= */
 .pied { padding: var(--sec) 0 30px; }
@@ -551,3 +551,17 @@ html.ouverture .heros .nom { visibility: hidden; }
   .dg-ty { grid-template-columns: 1fr 1fr; }
   .dg-ty .ch-b b { font-size: 21px; }
 }
+.faq details.se-ferme summary::after { transform: none; }
+@media (max-width: 520px) { .marque small { white-space: normal; letter-spacing: .12em; } }
+/* 10/12 : la galerie en rangées justifiées (plus de colonne courte), formes de galet et d'arche, dévoilée comme une goutte */
+.galerie { columns: auto; display: flex; flex-wrap: wrap; gap: 14px; }
+.galerie::after { content: ''; flex: 60 1 0; }
+.galerie .ph { margin: 0; aspect-ratio: auto !important; height: clamp(190px, 26vw, 360px); flex-shrink: 1; flex-basis: var(--fb, 240px); border-radius: calc(var(--rad) * 2.4); overflow: hidden; }
+.galerie .ph img { width: 100%; height: 100%; object-fit: cover; }
+.galerie .ph:nth-child(5n + 1) { border-radius: 999px 999px calc(var(--rad) * 2.4) calc(var(--rad) * 2.4); }
+.galerie .ph:nth-child(5n + 4) { border-radius: 47% 53% 44% 56% / 55% 45% 55% 45%; }
+.galerie .ph img { clip-path: circle(0% at 50% 60%); transform: scale(1.12); transition: clip-path 1.6s cubic-bezier(.2, .7, .2, 1) var(--d, 0s), transform 2.2s cubic-bezier(.2, .7, .2, 1) var(--d, 0s), filter 1.6s ease var(--d, 0s), opacity 1.4s ease var(--d, 0s); }
+.galerie .ph.vu img { clip-path: circle(75% at 50% 50%); transform: none; }
+@media (max-width: 700px) { .galerie { gap: 10px; } .galerie .ph { height: 200px; flex-basis: calc(var(--fb, 240px) * .55); } }
+@media (min-width: 980px) { .galerie { gap: 18px; } }
+.calme .galerie .ph img, .fixe .galerie .ph img { clip-path: none !important; }

@@ -354,7 +354,7 @@
 
   /* ----- me contacter ----- */
   var contact = '<section class="p-tete"><div class="large pt-g"><div><p class="kicker ar">Me contacter</p>' + titre('Parlez-moi <em>de lui.</em>', '', 'h1') + '</div>' +
-    '<div><p class="chapo ar">Répondez à ce que vous voulez : le message s’écrit tout seul, puis part ' + (MOB ? 'par SMS' : F.mail ? 'par mail' : '') + ' depuis votre téléphone. Rien n’est envoyé sans vous.</p></div></div></section>' +
+    '<div><p class="chapo ar">Dites-moi qui il est et ce que vous avez remarqué. Je vous rappelle pour fixer le jour.</p></div></div></section>' +
     '<section class="dem"><div class="large dem-g"><form class="dem-q" id="dem" onsubmit="return false">' +
     '<fieldset class="q ar' + (animaux.length < 2 ? ' seul' : '') + '"><legend><span class="kicker">Qui est-ce ?</span></legend><div class="puces" id="d-esp">' + animaux.map(function (s) { return '<button type="button" class="pil" data-esp="' + s + '" aria-pressed="' + (s === ESP) + '">' + (s === 'autre' ? 'Un autre animal' : NOMS[s][0]) + '</button>'; }).join('') + '</div></fieldset>' +
     '<div class="q deux ar"><div><label for="d-nom">Son nom</label><input id="d-nom" type="text" maxlength="40" autocomplete="off" placeholder="Nougat"></div><div><label for="d-age">Son âge</label><input id="d-age" type="text" maxlength="20" autocomplete="off" placeholder="12 ans"></div></div>' +
@@ -365,7 +365,7 @@
     '<div class="dem-m"><div class="lettre ar"><div class="lettre-ph" id="lettre-ph"></div><p class="kicker">Votre message</p><p id="msg" class="msg" aria-live="polite"></p>' +
     '<div class="actions">' + (MOB ? '<a class="bt plein" id="d-sms" href="sms:' + MOB + '">Envoyer par SMS' + FL + '</a>' : '') + (F.mail ? '<a class="bt' + (MOB ? '' : ' plein') + '" id="d-mail" href="mailto:' + e(F.mail) + '">Envoyer par mail' + FL + '</a>' : '') + (TEL ? '<a class="bt" ' + telLien + '>Appeler</a>' : '') +
     (!MOB && !F.mail && !TEL ? emp('Votre numéro ou votre adresse mail') : '') + '</div>' +
-    '<p class="legende">Le message s’ouvre dans votre téléphone, prêt à partir. Vous pouvez encore le corriger.</p></div></div></div></section>' + tournee('tournee-c', PH.contact);
+    '<p class="legende">Aucun paiement en ligne.</p></div></div></div></section>' + tournee('tournee-c', PH.contact);
 
   /* ----- le site ----- */
   var navH = PAGES.map(function (p) { return lien(p[0], e(p[1])); }).join('');
@@ -402,9 +402,9 @@
       Array.prototype.slice.call(n.childNodes).forEach(function (c) {
         if (c.nodeType === 3) {
           var frag = document.createDocumentFragment();
-          c.textContent.replace(/ ([?!:;»])/g, ' $1').replace(/(«) /g, '$1 ').split(/(\s+)/).forEach(function (w) {
+          c.textContent.replace(/ ([?!:;»])/g, ' $1').replace(/(«) /g, '$1 ').split(/([ \t\n\r]+)/).forEach(function (w) { // 10/12 : \s coupait aussi l'espace insécable, le « ? » partait seul à la ligne
             if (!w) return;
-            if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(' ')); return; }
+            if (/^[ \t\n\r]+$/.test(w)) { frag.appendChild(document.createTextNode(' ')); return; }
             var m = document.createElement('span'); m.className = 'm'; var s = document.createElement('span'); s.textContent = w; s.style.transitionDelay = (0.06 * i++) + 's'; m.appendChild(s); frag.appendChild(m);
           });
           n.replaceChild(frag, c);
@@ -459,7 +459,8 @@
     if (p === courante) { if (lenis) lenis.scrollTo(0, { duration: 1.1 }); else window.scrollTo(0, 0); return; }
     if (CALME || !courante) { montrer(p); return; }
     enCours = true;
-    $('.pa-t', passage).textContent = PAGES.filter(function (x) { return x[0] === p; })[0][1];
+    // 10/12 : la bande de lumière ne répète plus le nom de la page (on vient de le lire dans le menu, la page le redit)
+    $('.pa-t', passage).textContent = '';
     passage.classList.remove('sort'); passage.classList.add('entre');
     setTimeout(function () {
       montrer(p);
@@ -807,4 +808,41 @@
       requestAnimationFrame(pas);
     });
   }
+})();
+
+/* 10/12 (passe qualité) : typographie française partout, même dans les textes écrits plus tard par le script :
+   espace insécable devant : ; ! ? » et après «, pour qu'aucun signe ne reste seul en début de ligne. */
+(function () {
+  var RX = / ([:;!?»])/g, RX2 = /« /g;
+  function fix(n) {
+    if (n.nodeType === 3) { var v = n.nodeValue; if (v.indexOf(' ') >= 0) { var w = v.replace(RX, ' $1').replace(RX2, '« '); if (w !== v) n.nodeValue = w; } }
+    else if (n.nodeType === 1 && !/^(SCRIPT|STYLE|TEXTAREA|INPUT|PRE)$/.test(n.nodeName)) { for (var c = n.firstChild; c; c = c.nextSibling) fix(c); }
+  }
+  function go() {
+    fix(document.body);
+    new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') fix(m.target); else m.addedNodes.forEach(fix); }); })
+      .observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+})();
+
+/* 10/12, seconde passe : la phrase du panorama glisse plus lentement que la photo */
+(function () {
+  var cal = /[?&]calme=1/.test(location.search);
+  if (cal) return;
+  var att = false;
+  function maj() {
+    att = false;
+    var t = document.querySelectorAll('.panorama');
+    for (var i = 0; i < t.length; i++) {
+      var r = t[i].getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) continue;
+      var p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      var n = t[i].querySelector('.pano-t');
+      if (n) n.style.setProperty('--pt', Math.max(-90, Math.min(90, p * 110)).toFixed(1) + 'px');
+    }
+  }
+  addEventListener('scroll', function () { if (!att) { att = true; requestAnimationFrame(maj); } }, { passive: true });
+  addEventListener('resize', maj);
+  setInterval(maj, 700);
 })();

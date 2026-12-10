@@ -408,3 +408,6 @@ html[data-palette="tenmoku"] .pi-plus li { border-color: rgba(239, 230, 218, 0.2
   .pi-bas { grid-template-columns: 1fr; }
   .carte-in { transform: none; }
 }
+
+/* 10/12 : apparitions au défilement un peu plus lentes, pour qu on en profite */
+.arrive { transition: opacity 1.25s var(--dur), transform 1.45s var(--dur); }

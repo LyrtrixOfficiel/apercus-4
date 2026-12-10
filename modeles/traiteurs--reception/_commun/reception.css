@@ -537,3 +537,7 @@ html.servir .hero-texte>:nth-child(2){animation-delay:.1s}html.servir .hero-text
   .carte-scene .mc-plat p{font-size:18px}
   .carte-scene .mc-prix{padding-top:10px}
 }
+/* 10/12, passe qualité : plus de filet entre le pied et la dernière ligne (le changement de fond suffit) */
+.dernier{border-top:0}
+/* 10/12, seconde passe présentation : les assiettes servies au défilement, un peu plus lentes */
+.servi{transition:opacity .95s ease,transform 1.4s cubic-bezier(.16,.84,.24,1)}

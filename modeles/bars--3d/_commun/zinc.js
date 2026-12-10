@@ -298,11 +298,12 @@
 
   /* ---- page 2 : la carte ---- */
   var verresBt = T.verres.map(function (v, i) { return '<button type="button" class="pastille' + (i ? '' : ' on') + '" data-v="' + v + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + e(VERRES[v][0]) + '</button>'; }).join('');
+  var noteVue = 0; /* 10/12 : la note « exemples » une seule fois, pas sous chaque rubrique */
   function carteCat(k) {
     var c = CARTE[k], vraie = F.carte && F.carte[k] && F.carte[k].length;
     var l = vraie ? F.carte[k].map(function (x) { return [x.nom || '', x.desc || '', x.prix || '']; }) : c.ex.map(function (x) { return [x[0], x[1], '']; });
     return '<article class="ca-cat" id="carte-' + k + '">' + figure('carte-' + k, c.titre, '(min-width: 900px) 22vw, 40vw', 'ca-photo') +
-      '<div class="ca-texte"><h3 class="titre">' + mots(c.titre) + '</h3><p>' + nb(c.texte) + '</p>' + (vraie ? '' : '<p class="vide-note">Exemples : votre carte et vos prix ici.</p>') +
+      '<div class="ca-texte"><h3 class="titre">' + mots(c.titre) + '</h3><p>' + nb(c.texte) + '</p>' + (vraie || noteVue++ ? '' : '<p class="vide-note">Exemples : votre carte et vos prix ici.</p>') +
       '<ul class="ca-liste">' + l.map(function (x) { return '<li><span class="ca-nom">' + e(x[0]) + '</span><span class="ca-points" aria-hidden="true"></span><span class="ca-prix' + (x[2] ? '' : ' vide') + '">' + (x[2] ? nb(x[2]) : 'ici, vos prix') + '</span>' + (x[1] ? '<span class="ca-desc">' + e(x[1]) + '</span>' : '') + '</li>'; }).join('') + '</ul></div></article>';
   }
   var pCarte =
@@ -351,7 +352,7 @@
 
   /* ---- page 5 : réserver ---- */
   var pReserver =
-    fenetre('reserver', 'reserver2', 'g', cap('Réserver') + titre('Le carton s’écrit sur le zinc.') +
+    fenetre('reserver', 'reserver2', 'g', cap('Réserver') + titre('Votre table, ce soir ou un autre jour.') +
       '<div class="rz" id="rz">' +
       '<div class="rz-mode pastilles" role="group" aria-label="Votre demande"><button type="button" class="pastille on" data-mode="table" aria-pressed="true">Une table</button><button type="button" class="pastille" data-mode="privat" aria-pressed="false">Tout le bar</button></div>' +
       '<fieldset><legend>Quel jour</legend><div class="pastilles" id="rz-jours"></div><label class="rz-autre">Une autre date <input type="date" id="rz-date"></label></fieldset>' +
@@ -360,7 +361,7 @@
       '<label class="rz-champ">Votre prénom <input type="text" id="rz-prenom" maxlength="24" autocomplete="given-name" placeholder="Julie"></label>' +
       '<label class="rz-champ">Un mot <input type="text" id="rz-mot" maxlength="90" placeholder="Une table en terrasse, si possible"></label>' +
       '<p class="rz-msg" id="rz-msg"></p><div class="boutons" id="rz-actions"></div>' +
-      '<p class="rz-note">La demande part depuis votre téléphone, par SMS' + (F.mail ? ' ou par mail' : '') + ' : rien n’est envoyé sans vous.</p></div>', 'premiere') +
+      '<p class="rz-note">Le bar vous répond pour confirmer.</p></div>', 'premiere') +
     '<section class="bande resa-infos"><div class="store-bord" aria-hidden="true"></div><div class="ri-grille">' +
     '<div>' + cap('Bon à savoir') + titre('Pour un verre, la porte est ouverte.') + '<p>On réserve pour une tablée, une date à fêter, ou pour être sûr d’avoir sa place un soir de concert. Pour un verre en passant, venez simplement.</p></div>' +
     '<div>' + cap('Grand groupe') + '<p>À partir de quinze, on parle plutôt de privatiser : le bar, la salle' + (a('terrasse') ? ', la terrasse' : '') + ', un service rien que pour vous.</p><a class="lien" href="#reserver" data-mode="privat">Demander tout le bar</a></div>' +
@@ -408,6 +409,12 @@
     (credits ? '<p class="pi-credits">Photos d’illustration (Pexels) : ' + e(credits) + '. À remplacer par les vôtres. Le comptoir en 3D est calculé en direct dans votre navigateur.</p>' : '') +
     '<div class="pi-bas"><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a><p>Cette maquette vous plaît&nbsp;? Répondez simplement au message.</p></div></footer>';
   D.body.insertAdjacentHTML('afterbegin', corps);
+  /* 10/12 : espaces insécables avant ? : ! ; et après « (jamais de ponctuation seule en début de ligne) */
+  (function () {
+    var tw = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT), n, l = [];
+    while ((n = tw.nextNode())) if (/ [?:!;»]|« /.test(n.nodeValue) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) l.push(n);
+    l.forEach(function (x) { x.nodeValue = x.nodeValue.replace(/ ([?:!;»])/g, ' $1').replace(/« /g, '« '); });
+  })();
 
   /* ================= la scène ================= */
   var Z = window.Zinc3D, troisD = false;
@@ -449,7 +456,7 @@
   }
   var vus = 'IntersectionObserver' in window && !FIXE ? new IntersectionObserver(function (es) {
     es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); vus.unobserve(x.target); } });
-  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }) : null;
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.1 }) : null; /* 10/12 : un peu plus haut dans l'écran, qu'on voie l'arrivée */
   function observer(page) {
     $$('.photo, .bande .titre, .bande .cap, .bande p, .jo-liste li, .ca-cat, .se-liste li, .feuillet, .vi-horaires li', page).forEach(function (el) {
       if (vus && !el.classList.contains('vu')) vus.observe(el); else el.classList.add('vu');

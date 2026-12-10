@@ -71,14 +71,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------------- les titres composés lettre à lettre ---------------- */
 .compo { font-family: var(--titre); font-weight: var(--t-poids); font-stretch: var(--t-large); letter-spacing: var(--t-espace); line-height: var(--t-ligne); text-transform: var(--t-casse); margin: 0; }
 .compo .mot { display: inline-block; white-space: nowrap; overflow: hidden; vertical-align: top; padding: .14em .03em .12em; margin: -.14em -.03em -.12em; }
-.compo .l { display: inline-block; transform: translate3d(0, 112%, 0); transition: transform .95s var(--courbe); transition-delay: calc(var(--d, 0ms) + var(--retard, 0s)); }
+.compo .l { display: inline-block; transform: translate3d(0, 112%, 0); transition: transform 1.15s var(--courbe); transition-delay: calc(var(--d, 0ms) + var(--retard, 0s)); }
 .compo.vu .l { transform: none; }
 .geant { font-size: clamp(46px, 8.6vw, 188px); }
 .grand { font-size: clamp(36px, 5vw, 108px); }
 .titre-page { font-size: clamp(54px, 11vw, 236px); }
 
 /* ce qui arrive au défilement */
-[data-rv]:not(.compo):not(.assiette) { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity .9s ease, transform 1.1s var(--courbe); transition-delay: var(--retard, 0s); }
+[data-rv]:not(.compo):not(.assiette) { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 1.1s ease, transform 1.35s var(--courbe); transition-delay: var(--retard, 0s); }
 [data-rv].vu:not(.compo):not(.assiette) { opacity: 1; transform: none; }
 
 /* ---------------- les photos en bandes ---------------- */
@@ -393,6 +393,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .rideau.ferme > span { transform: scaleY(1.002); }
 .rideau.ouvre > span { transform-origin: bottom; transform: scaleY(0); }
 .ri-mot { position: absolute; left: var(--marge); right: var(--marge); top: 50%; transform: translateY(-50%); color: var(--fond); font-size: clamp(52px, 10vw, 200px); text-align: center; opacity: 0; transition: opacity .2s; }
+.ri-mot { font-size: clamp(40px, 6.4vw, 120px); line-height: 1.05; } /* 10/12 : le nom de la maison, plus long que le mot de l'onglet */
 .rideau.ferme .ri-mot { opacity: 1; transition-delay: .2s; }
 .ri-mot .l { transition-duration: .6s; }
 
@@ -487,7 +488,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .pb { margin-top: 8vh; }
   .pr-liste li { grid-template-columns: 1fr 1fr; }
   .pr-liste i { grid-column: 1 / -1; }
-  .re-jours { display: flex; overflow-x: auto; margin: 0 calc(var(--marge) * -1); padding: 0 var(--marge) 4px; scroll-snap-type: x mandatory; }
+  .re-jours { display: flex; overflow-x: auto; margin: 0 calc(var(--marge) * -1); padding: 0 var(--marge) 4px; scroll-snap-type: x mandatory; scroll-padding-inline: var(--marge); } /* 10/12 : le premier jour ne colle plus au bord */
   .jour { flex: 0 0 64px; scroll-snap-align: start; }
   .rp .b-int, .vp .b-int { aspect-ratio: 4 / 3; }
   .pi-grille { grid-template-columns: 1fr; gap: 30px; }

@@ -22,7 +22,7 @@
   // un titre découpé en mots qui montent un à un (un mot ne se coupe jamais)
   function mots(html) {
     var out = [], i = 0;
-    String(html).split(/\s+/).forEach(function (w) {
+    String(html).replace(/ ([?!:;»])/g, "\u202f$1").split(/[ \t\n\r]+/).forEach(function (w) {
       if (!w) return;
       out.push('<span class="m"><span style="--i:' + (i++) + '">' + w + '</span></span>');
     });
@@ -117,11 +117,11 @@
   function src(slot, petit) {
     if (AUX_VOS[slot]) return { f: '' + AUX_VOS[slot].f, vos: true, l: AUX_VOS[slot].l, h: AUX_VOS[slot].h };
     var k = PH[slot]; if (!k) return null;
-    return { f: '../_commun/photos/' + k + (petit ? '-800' : '') + '.webp', vos: false };
+    return { f: '../_commun/photos/' + k + (petit ? '-800' : '') + '.webp', vos: false, jeu: petit ? '' : ' srcset="../_commun/photos/' + k + '-800.webp 800w, ../_commun/photos/' + k + '.webp 1600w" sizes="(max-width: 700px) 92vw, 45vw"' };
   }
   function cadre(slot, cls, alt, petit) {
     var s = src(slot, petit); if (!s) return '';
-    return '<figure class="ph rv-ph ' + (cls || '') + (s.vos ? ' vos' : '') + '" data-solide><span class="ph-i"><img src="' + s.f + '" alt="' + e(alt || '') + '" loading="lazy" decoding="async"></span>' +
+    return '<figure class="ph rv-ph ' + (cls || '') + (s.vos ? ' vos' : '') + '" data-solide><span class="ph-i"><img src="' + s.f + '"' + (s.jeu || '') + ' alt="' + e(alt || '') + '" loading="lazy" decoding="async"></span>' +
       (s.vos ? '' : '<figcaption>photo d’illustration</figcaption>') + '</figure>';
   }
 
@@ -269,7 +269,7 @@
       '<div class="l-col">' + lab('Ce que j’apporte') + '<p class="rv">La table de soin, le linge propre, les produits, la cire et son chauffe-cire, une lampe douce.</p>' + lab('Ce que vous préparez') + '<p class="rv">Une pièce calme et chauffée, un peu de place autour de la table, une prise électrique à côté.</p></div>'
     : '<div class="l-col">' + lab('L’adresse') + '<p class="l-g rv">' + adresse + '</p>' + (itin ? '<p class="rv">' + itin + '</p>' : '') + etatHtml() + '</div>' +
       '<div class="l-col">' + lab('Les horaires') + '<div class="rv">' + tableHoraires() + '</div></div>';
-  var galerie = VOS.length >= 4 ? '<div class="galerie">' + VOS.map(function (v, i) { return '<figure class="ph rv-ph vos" style="aspect-ratio:' + v.l + '/' + v.h + '" data-solide><span class="ph-i"><img src="' + v.f + '" alt="Photo de ' + e(nom) + '" loading="lazy" decoding="async"></span></figure>'; }).join('') + '</div>' : '';
+  var galerie = VOS.length >= 4 ? '<div class="galerie">' + VOS.map(function (v, i) { return '<figure class="ph rv-ph vos" style="flex-grow:' + Math.round(v.l / v.h * 100) + ';--fb:' + Math.round(v.l / v.h * 235) + 'px;aspect-ratio:' + v.l + '/' + v.h + '" data-solide><span class="ph-i"><img src="' + v.f + '" alt="Photo de ' + e(nom) + '" loading="lazy" decoding="async"></span></figure>'; }).join('') + '</div>' : '';
   var lieu = '<section class="partie lieu" id="lieu" data-partie="lieu">' +
     '<div class="lieu-vide"><p class="lieu-leg rv">' + (domicile ? 'Le plan de soin, tel qu’il s’installe chez vous' : 'Le plan de soin, vu d’en haut') + '</p></div>' +
     '<div class="lieu-b" data-solide><div class="lieu-in">' +
@@ -290,7 +290,7 @@
   var cadeau = '<section class="partie cadeau" id="cadeau" data-partie="cadeau"><div class="chap-vide"></div>' +
     '<div class="col" data-solide>' + lab('<b>Bons cadeaux</b><span>Imprimé sur la carte</span>') +
     titre('h2', 'Offrir une heure, <em>pas un objet</em>.', 'grand') +
-    '<p class="intro rv">Composez le bon : il s’imprime en direct sur la carte posée sur la pierre. La demande part ensuite par message, ' + (domicile ? 'je vous réponds' : 'l’institut vous répond') + ' pour le régler et le recevoir.</p>' +
+    '<p class="intro rv">Un soin ou un montant, un mot de votre main : le bon s’imprime sur la carte posée sur la pierre, ' + (domicile ? 'je le prépare' : 'l’institut le prépare') + ' pour vous.</p>' +
     '<form class="form" id="f-cadeau" autocomplete="off" novalidate>' +
     '<div class="deux"><label class="champ rv"><span>Pour</span><input name="pour" maxlength="40" placeholder="Son prénom"></label>' +
     '<label class="champ rv"><span>De la part de</span><input name="de" maxlength="40" placeholder="Votre prénom"></label></div>' +
@@ -299,7 +299,7 @@
     '<label class="champ rv"><span>Un mot sur la carte</span><input name="mot" maxlength="90" placeholder="Pour souffler un peu"></label>' +
     '<div class="carte-dom" aria-hidden="true"><div class="cd-in"><p class="cd-l">Bon cadeau</p><p class="cd-n">' + e(nom) + '</p><p class="cd-s"></p><p class="cd-p"></p><p class="cd-d"></p><p class="cd-m"></p></div></div>' +
     '<div class="envoi rv"><a class="bt plein" id="cad-sms" href="#"><span>Demander par SMS</span></a>' + (mail ? '<a class="bt creux" id="cad-mail" href="#"><span>Par e-mail</span></a>' : '') + '</div>' +
-    '<p class="note rv">' + ici('Ici, la durée de validité du bon') + '. Rien ne part tout seul : le message s’ouvre sur votre téléphone, vous le relisez et l’envoyez.</p>' +
+    '<p class="note rv">' + ici('Ici, la durée de validité du bon') + '. Le message s’ouvre sur votre téléphone, prêt à être envoyé.</p>' +
     '</form>' + cadre('cadeau1', 'p-cad', 'Un moment offert', true) + '</div></section>';
 
   /* ---------- le rendez-vous ---------- */
@@ -322,8 +322,8 @@
   ];
   var rdv = '<section class="partie rdv" id="rdv" data-partie="rdv"><div class="chap-vide"></div>' +
     '<div class="col" data-solide>' + lab('<b>Rendez-vous</b><span>Les matières s’allument</span>') +
-    titre('h2', 'Composez votre <em>rendez-vous</em>.', 'grand') +
-    '<p class="intro rv">Choisissez vos soins : leurs matières s’allument sur la pierre. Puis deux ou trois jours qui vous arrangent et un moment de la journée. ' + (tel ? 'Le message part depuis votre téléphone, et ' + (domicile ? 'je vous réponds' : 'l’on vous répond') + ' pour fixer l’heure.' : '') + '</p>' +
+    titre('h2', 'Votre <em>créneau</em>.', 'grand') +
+    '<p class="intro rv">Vos soins (leurs matières s’allument sur la pierre), deux ou trois jours qui vous arrangent, un moment de la journée : ' + (domicile ? 'je vous réponds' : 'on vous répond') + ' pour fixer l’heure.</p>' +
     '<form class="form" id="f-rdv" autocomplete="off" novalidate>' +
     '<fieldset class="rv"><legend>Vos soins</legend><div class="rdv-soins">' + fams.map(function (f) {
       return '<div class="rs-f"><p class="rs-t">' + FAM[f].c + '</p><div class="choix">' + FAM[f].l.map(function (s) { return '<label class="opt"><input type="checkbox" name="soin" value="' + s.k + '"><span>' + s.t + '</span></label>'; }).join('') + '</div></div>';
@@ -338,7 +338,7 @@
     '<div class="apercu-msg rv"><p class="lab">Votre message</p><p id="rdv-msg"></p></div>' +
     '<div class="envoi rv">' + (tel ? '<a class="bt plein" id="rdv-sms" href="#"><span>Envoyer par SMS</span></a>' : '') + (mail ? '<a class="bt creux" id="rdv-mail" href="#"><span>Par e-mail</span></a>' : '') +
     (tel ? '<a class="bt creux" ' + telLien + '><span>Appeler</span></a>' : '') + (!tel && !mail ? '<p class="note">' + ici('Ici, votre téléphone et votre e-mail') + '</p>' : '') + '</div>' +
-    '<p class="note rv">Rien ne part tout seul : le message s’ouvre sur votre téléphone, vous le relisez et vous l’envoyez.</p></form>' +
+    '<p class="note rv">Le message s’ouvre sur votre téléphone, prêt à être envoyé.</p></form>' +
     '<div class="faq">' + lab('Avant de venir') + QR.map(function (q) { return '<details class="rv"><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>'; }).join('') + '</div>' +
     '</div></section>';
 
@@ -596,4 +596,43 @@
   if (OUV && !hashO && $('.accueil .nom')) ouvrir();
   else { H.classList.remove('ouverture'); MAT.ouverture = false; }
   if (hashO) setTimeout(function () { aller(location.hash.slice(1)); }, 200);
+})();
+
+/* 10/12 (passe qualité) : espace fine insécable devant ? ! : ; » et après « (jamais de signe seul en début de ligne),
+   et questions (details) qui s'ouvrent et se ferment en glissant au lieu de sauter. */
+(function () {
+  var re = / ([?!:;»])|« |\d (h|min)\b/;
+  function insec() {
+    var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, l = [];
+    while ((n = tw.nextNode())) if (re.test(n.data) && !(n.parentElement && n.parentElement.closest('script,style,textarea,input'))) l.push(n);
+    l.forEach(function (t) { t.data = t.data.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ').replace(/(\d) (h|min)\b/g, '$1 $2'); });
+  }
+  function glisse() {
+    document.querySelectorAll('details:not([data-glisse])').forEach(function (d) {
+      var s = d.querySelector('summary'); if (!s) return;
+      d.setAttribute('data-glisse', '');
+      s.addEventListener('click', function (ev) {
+        if (!d.animate) return;
+        ev.preventDefault();
+        var ouvrir = d._anim ? !d._ouvre : !d.open;
+        var h0 = d.getBoundingClientRect().height;
+        if (d._anim) d._anim.cancel();
+        d.style.overflow = 'hidden';
+        d.open = true;
+        var hs = s.getBoundingClientRect().height, cs = getComputedStyle(d);
+        var ferme = hs + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+        var ouvert = d.getBoundingClientRect().height;
+        d._ouvre = ouvrir; d.classList.toggle('se-ferme', !ouvrir);
+        var a = d.animate({ height: [h0 + 'px', (ouvrir ? ouvert : ferme) + 'px'] }, { duration: ouvrir ? 560 : 420, easing: 'cubic-bezier(.25,.8,.25,1)' });
+        d._anim = a;
+        Array.prototype.forEach.call(d.children, function (c) { if (c !== s) c.animate({ opacity: ouvrir ? [0, 1] : [1, 0], transform: ouvrir ? ['translateY(-6px)', 'none'] : ['none', 'translateY(-4px)'] }, { duration: ouvrir ? 560 : 300, easing: 'ease', fill: 'none' }); });
+        a.onfinish = function () { d._anim = null; d.open = ouvrir; d.style.overflow = ''; d.classList.remove('se-ferme'); };
+      });
+    });
+  }
+  var attente = 0;
+  function tout() { attente = 0; insec(); glisse(); }
+  function bientot() { if (!attente) attente = requestAnimationFrame(tout); }
+  function go() { tout(); new MutationObserver(bientot).observe(document.body, { childList: true, subtree: true, characterData: true }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

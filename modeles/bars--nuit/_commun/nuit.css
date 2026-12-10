@@ -319,7 +319,8 @@ html.js .page .heros .titre { opacity: 1; transform: none; }
 /* ---------------- les têtes de page ---------------- */
 .tete-page { min-height: clamp(480px, 84svh, 820px); display: flex; align-items: flex-end; padding: 150px clamp(20px, 6vw, 110px) clamp(50px, 9vh, 100px); overflow: hidden; }
 .tp-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 66%; }
-.tp-voile { position: absolute; inset: 0; background: linear-gradient(90deg, var(--fond) 32%, rgba(var(--fond3-rgb), .55) 55%, rgba(var(--fond3-rgb), .15) 80%), linear-gradient(0deg, var(--fond) 0%, transparent 35%); }
+/* 10/12 : voile dans la couleur exacte du fond (avant : fond3 plus sombre, d'où un bord visible sous la photo et à sa gauche) */
+.tp-voile { position: absolute; inset: 0; background: linear-gradient(0deg, var(--fond) 0%, transparent 35%), linear-gradient(90deg, var(--fond) 32%, color-mix(in srgb, var(--fond) 55%, transparent) 55%, color-mix(in srgb, var(--fond) 15%, transparent) 80%); }
 .tp-texte { position: relative; z-index: 2; max-width: 760px; }
 .tp-texte .titre { font-size: calc(var(--t-taille) * clamp(52px, min(8vw, 16vh), 160px)); margin-bottom: 22px; }
 .tp-texte p:not(.cap) { color: var(--doux); font-size: 19px; max-width: 30em; }
@@ -436,7 +437,7 @@ html.js .page .heros .titre { opacity: 1; transform: none; }
 .se-liste .b-ouvert.attente em { font-size: 12px; }
 
 /* ---------------- le pied ---------------- */
-.pied { padding: clamp(70px, 12vh, 120px) clamp(20px, 6vw, 110px) 34px; background: var(--fond3); border-top: 1px solid rgba(var(--laiton-rgb), .25); }
+.pied { padding: clamp(70px, 12vh, 120px) clamp(20px, 6vw, 110px) 34px; background: var(--fond3); /* 10/12 : plus de liseré au passage vers le pied */ }
 .pi-haut { display: grid; grid-template-columns: 1fr 1.2fr; gap: 50px; align-items: start; margin-bottom: 60px; }
 .pi-grand { font-size: calc(var(--t-taille) * clamp(32px, 3.2vw, 56px)); }
 .pi-pages { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 40px; }
@@ -486,7 +487,10 @@ html.js .page .heros .titre { opacity: 1; transform: none; }
 .ouv-nom .l.on { color: var(--neon-blanc); -webkit-text-stroke: 0; text-shadow: 0 0 4px rgba(var(--neon-rgb), .95), 0 0 16px rgba(var(--neon-rgb), .7), 0 0 42px rgba(var(--neon-rgb), .42), 0 0 90px rgba(var(--neon-rgb), .22); }
 /* ---------------- le menu du téléphone ---------------- */
 .menu { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; justify-content: center; gap: 30px; padding: 90px 28px 34px; background: radial-gradient(80% 60% at 50% 30%, rgba(var(--laiton-rgb), .1), transparent 70%), var(--fond3); opacity: 0; transition: opacity .45s ease; }
-.menu.ouvert { opacity: 1; }
+.menu.ouvert { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .45s ease, visibility 0s; }
+/* 10/12 : fermé, le menu (posé en fixed par-dessus la page) ne doit plus prendre les clics */
+.menu:not(.ouvert) { visibility: hidden; pointer-events: none; transition: opacity .45s ease, visibility 0s .45s; }
+.menu[hidden] { display: none; }
 .menu-liens { display: flex; flex-direction: column; gap: 16px; }
 .menu-liens a { text-decoration: none; display: block; opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .7s ease; }
 .menu.ouvert .menu-liens a { opacity: 1; transform: none; }
@@ -595,3 +599,29 @@ html.calme .page :is(.titre, .cap, .ch-texte > p, .tp-texte > p, .fo-texte > p, 
 html.calme .h-nom .l, html.calme .b-ouvert { opacity: 1; transform: none; }
 html.calme .hu-ph:not(.on) { opacity: 0; }
 html.calme .hu-baisse { opacity: 0; }
+
+/* ================= 10/12, seconde passe : présentation ================= */
+/* Les titres s'allument mot à mot, comme une lumière qu'on monte : du flou à net, avec une lueur qui retombe. */
+html.js .page .titre:not(.vu) { opacity: 1; transform: none; }
+html.js .page .titre .mot { transition: opacity 1.1s ease, filter 1.3s ease, text-shadow 1.8s ease; }
+html.js .page .titre:not(.vu) .mot { opacity: 0; filter: blur(9px); text-shadow: 0 0 26px rgba(var(--laiton-rgb), .9); }
+html.js .page .heros .titre .mot { opacity: 1; filter: none; text-shadow: none; }
+.page .titre .mot:nth-child(2) { transition-delay: .1s; } .page .titre .mot:nth-child(3) { transition-delay: .2s; }
+.page .titre .mot:nth-child(4) { transition-delay: .3s; } .page .titre .mot:nth-child(5) { transition-delay: .4s; }
+.page .titre .mot:nth-child(n+6) { transition-delay: .5s; }
+/* La galerie en quinconce : formats alternés et décalés, plus une grille de cartes. */
+@media (min-width: 700px) {
+  .ga-rang { align-items: start; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .ga-rang .photo:nth-child(3n+1) { aspect-ratio: 3 / 4; }
+  .ga-rang .photo:nth-child(3n+2) { aspect-ratio: 4 / 5; margin-top: 70px; }
+  .ga-rang .photo:nth-child(3n) { aspect-ratio: 1 / 1; margin-top: 24px; }
+  .ga-rang .photo:nth-child(2) { transition-delay: .15s; } .ga-rang .photo:nth-child(3) { transition-delay: .3s; }
+}
+@media (max-width: 699px) {
+  .ga-rang { grid-template-columns: 1fr 1fr; }
+  .ga-rang .photo:nth-child(3n+1) { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+  .ga-rang .photo:nth-child(3n+2), .ga-rang .photo:nth-child(3n) { aspect-ratio: 3 / 4; }
+  .ga-rang .photo:nth-child(3n) { margin-top: 36px; }
+}
+.ga-rang .photo::after { transition-delay: inherit; }
+html.calme .page .titre .mot { opacity: 1; filter: none; text-shadow: none; }

@@ -232,7 +232,7 @@
     { id: 'test', t: 'Le test', f: 24, d: 'Quelle une êtes-vous ? Trois questions' },
     { id: 'lieu', t: lieuMot, f: 38, d: domicile ? 'L’institut vient chez vous' : (adresse || 'L’adresse, les horaires') },
     { id: 'cadeau', t: 'Offrir', f: 46, d: 'Le bon cadeau en couverture' },
-    { id: 'rdv', t: 'Rendez-vous', f: 52, d: 'Votre demande, en un message' }
+    { id: 'rdv', t: 'Rendez-vous', f: 52, d: 'Les soins, le jour, un message' }
   ];
   var PG = {}; PAGES.forEach(function (p) { PG[p.id] = p; });
 
@@ -333,7 +333,7 @@
 
   /* ================= LES SOINS (le sommaire) ================= */
   var LBL = { tout: 'Tout' }; fams.forEach(function (f) { LBL[f] = FAM[f].t; });
-  var pageSoins = bande('b-soins', 'soins', 'Le sommaire <em>des soins</em>', 'Les durées sont indiquées pour vous repérer. Ajoutez les soins qui vous tentent : votre demande de rendez-vous se compose toute seule.', 'Texture de soin') +
+  var pageSoins = bande('b-soins', 'soins', 'Le sommaire <em>des soins</em>', 'Les durées sont indiquées pour vous repérer. Les soins ajoutés sont cochés dans votre demande de rendez-vous.', 'Texture de soin') +
     '<div class="filtres" role="toolbar" aria-label="Filtrer les soins"><div class="filtres-in">' +
       ['tout'].concat(fams).map(function (f, i) { return '<button type="button" class="filtre' + (i ? '' : ' actif') + '" data-filtre="' + f + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + e(LBL[f]) + '</button>'; }).join('') +
       '<a class="ma-sel" href="#rdv" data-p="rdv" hidden><span class="ms-n">0</span> <span class="ms-t">soin choisi</span> ' + fl + '</a>' +
@@ -427,11 +427,11 @@
   ].filter(Boolean);
   var courrier = '<section class="courrier"><div class="cour-t"><p class="kick rv">Le courrier</p><h2 class="titre-g rv">' + mots('Vos <em>questions</em>') + '</h2></div><div class="cour-l">' +
     FAQ.map(function (q, i) { return '<details class="q rv" style="--d:' + (i * 0.05) + 's"' + (i === 0 ? ' open' : '') + '><summary>' + e(q[0]) + '</summary><p>' + e(q[1]) + '</p></details>'; }).join('') + '</div></section>';
-  var pageLieu = bande(domicile ? 'b-dom' : 'b-lieu', 'lieu', domicile ? 'L’institut <em>chez vous</em>' : (estInstitut ? 'L’institut' : 'Le salon') + ' <em>' + e(ville) + '</em>', domicile ? 'Sur rendez-vous, à ' + e(ville) + ' et autour : les soins de l’institut, sans le trajet.' : 'L’adresse, les horaires, et ce qui se passe derrière la porte.', domicile ? 'Les soins à domicile' : 'La cabine') + lieuHaut + reportage + courrier;
+  var pageLieu = bande(domicile ? 'b-dom' : 'b-lieu', 'lieu', domicile ? 'L’institut <em>chez vous</em>' : 'Derrière <em>la porte</em>', domicile ? 'Sur rendez-vous, à ' + e(ville) + ' et autour : les soins de l’institut, sans le trajet.' : 'L’adresse, les horaires, et une heure en cabine.', domicile ? 'Les soins à domicile' : 'La cabine') + lieuHaut + reportage + courrier;
 
   /* ================= OFFRIR (le bon cadeau en couverture) ================= */
   var cadeauxSoins = fams.map(function (f) { return FAM[f].l[0]; }).concat([soinMois]).filter(function (s, i, a) { return a.indexOf(s) === i; }).slice(0, 5);
-  var pageCadeau = bande('b-cadeau', 'cadeau', 'Le bon cadeau <em>en couverture</em>', 'Un soin ou un montant, à son prénom, en une de magazine. La demande part de votre téléphone ; ' + e(prenom || nom) + ' vous répond pour le régler et le remettre.', 'Un cadeau') +
+  var pageCadeau = bande('b-cadeau', 'cadeau', 'Le bon cadeau <em>en couverture</em>', 'Un soin ou un montant, à son prénom, en une de magazine. ' + e(prenom || nom) + ' vous répond pour le régler et le remettre.', 'Un cadeau') +
     '<section class="jeu-cadeau">' +
       '<form class="cad-form" id="cad-form" autocomplete="off" onsubmit="return false">' +
         '<label class="champ"><span>Pour</span><input name="pour" maxlength="22" placeholder="Son prénom"></label>' +
@@ -441,7 +441,7 @@
         '<fieldset class="choix"><legend>La couverture</legend><div class="vignettes">' + ['cad1', 'cad2', 'cad3'].map(function (s, i) { return '<button type="button" class="vig' + (i ? '' : ' actif') + '" data-vig="' + s + '" aria-pressed="' + (i ? 'false' : 'true') + '" aria-label="Couverture ' + (i + 1) + '"><img src="' + src(s, true) + '" alt="" loading="lazy"></button>'; }).join('') + '</div></fieldset>' +
         '<label class="champ"><span>Un mot sur la couverture</span><input name="mot" maxlength="60" placeholder="Pour toi, une heure rien qu’à toi"></label>' +
         '<div class="envoi">' + (telBrut ? '<a class="bt plein" id="cad-sms" href="#">Demander par SMS ' + fl + '</a>' : '') + (mail ? '<a class="bt' + (telBrut ? '' : ' plein') + '" id="cad-mail" href="#">Par e-mail</a>' : '') + (!telBrut && !mail ? '<span class="vide">Ici, votre numéro ou votre e-mail</span>' : '') + '</div>' +
-        '<p class="petit">Rien n’est payé ici : la demande part de votre téléphone, le règlement se fait avec ' + e(prenom || nom) + '.</p>' +
+        '<p class="petit">Le règlement se fait avec ' + e(prenom || nom) + '.</p>' +
       '</form>' +
       '<div class="couv-zone"><div class="couv couv-cadeau" id="couv-cad">' +
         '<figure class="couv-ph"><img src="' + src('cad1', true) + '" alt="" data-ph></figure><div class="couv-voile" aria-hidden="true"></div>' +
@@ -464,7 +464,7 @@
     return l;
   }
   var JOURS_RDV = joursOuverts();
-  var pageRdv = bande('b-rdv', 'rdv', 'Rendez-<em>vous</em>', 'Choisissez, la lettre s’écrit toute seule, et elle part de votre téléphone. ' + e(prenom || nom) + ' vous répond pour confirmer.', 'Gros plan beauté') +
+  var pageRdv = bande('b-rdv', 'rdv', 'Votre <em>demande</em>', 'Choisissez vos soins et le moment, puis envoyez la demande. ' + e(prenom || nom) + ' vous répond pour confirmer.', 'Gros plan beauté') +
     '<section class="jeu-rdv">' +
       '<form class="rdv-form" id="rdv-form" autocomplete="off" onsubmit="return false">' +
         '<fieldset class="choix"><legend>Les soins</legend>' + fams.map(function (f) {
@@ -478,7 +478,7 @@
       '</form>' +
       '<div class="lettre-zone"><div class="lettre" id="lettre"><p class="lt-k">Votre message</p><div class="lt-txt" id="lt-txt"></div>' +
         '<div class="envoi">' + (telBrut ? '<a class="bt plein" id="rdv-sms" href="#">Envoyer par SMS ' + fl + '</a>' : '') + (mail ? '<a class="bt" id="rdv-mail" href="#">Par e-mail</a>' : '') + (telBrut ? '<a class="bt lien" ' + telLien + '>Appeler, ' + e(tel) + '</a>' : '') + (!telBrut && !mail ? '<span class="vide">Ici, votre numéro ou votre e-mail</span>' : '') + '</div>' +
-        '<p class="petit">Rien n’est envoyé tout seul : le message s’ouvre sur votre téléphone, vous le relisez, vous l’envoyez.</p></div></div>' +
+        '</div></div>' +
     '</section>';
 
   /* ================= en-tête, menu, pied ================= */
@@ -502,7 +502,7 @@
 
   var html = '<a class="evite" href="#contenu">Aller au contenu</a>' +
     '<div class="pour"><span>Aperçu préparé pour <b>' + e(nom) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</span><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura">' + SCEAU + '<span>Kazura</span></a></div>' +
-    '<header class="tete" id="tete"><a class="logo" href="#une" data-p="une"><span class="logo-n">' + e(nom) + '</span><span class="logo-m">' + e(metier) + ' ' + e(ouLigne) + '</span></a>' +
+    '<header class="tete" id="tete"><a class="logo" href="#une" data-p="une"><span class="logo-n">' + e(nom) + '</span><span class="logo-m">' + e(metier) + (domicile ? '<span class="logo-ou"> ' + e(ouLigne) + '</span>' : ' ' + e(ouLigne)) + '</span></a>' +
       '<nav class="nav" aria-label="Rubriques">' + nav + '</nav>' +
       '<button class="bt-menu" id="bt-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button></header>' +
     '<div class="menu" id="menu" aria-hidden="true"><div class="menu-in"><p class="kick">Sommaire, ' + e(edition) + '</p><nav aria-label="Menu">' +
@@ -569,8 +569,8 @@
     if (calme || enCours || !courante) { activer(id); return; }
     enCours = true;
     var p = PG[id], avant = ids.indexOf(id) < ids.indexOf(courante);
-    $('.tf-f', feuille).textContent = 'p. ' + p.f;
-    $('.tf-t', feuille).textContent = p.t;
+    $('.tf-f', feuille).textContent = 'Page';
+    $('.tf-t', feuille).textContent = p.f;
     tourne.classList.remove('sort', 'arriere'); if (avant) tourne.classList.add('arriere');
     void tourne.offsetWidth;
     tourne.classList.add('entre');
@@ -855,4 +855,48 @@
     requestAnimationFrame(tic);
   }
   requestAnimationFrame(tic);
+})();
+
+/* 10/12, passe qualité : FAQ qui s'ouvrent et se ferment en glissant (plus d'ouverture brutale),
+   et espaces insécables devant : ; ? ! » (plus de ponctuation seule en début de ligne au téléphone). */
+(function () {
+  var SEL = '.q summary';
+  function insecables() {
+    if (!document.body) return;
+    var tw = document.createTreeWalker(document.body, 4), n, l = [];
+    while ((n = tw.nextNode())) l.push(n);
+    l.forEach(function (t) {
+      if (!t.parentNode || /SCRIPT|STYLE|TEXTAREA/.test(t.parentNode.nodeName)) return;
+      var v = t.nodeValue, w = v.replace(/ ([:;?!»])/g, ' $1').replace(/« /g, '« ');
+      if (w !== v) t.nodeValue = w;
+    });
+  }
+  if (document.readyState === 'complete') insecables(); else window.addEventListener('load', insecables);
+  setTimeout(insecables, 1600);
+  document.addEventListener('click', function (ev) {
+    var s = ev.target.closest && ev.target.closest(SEL);
+    if (!s || !s.parentNode || s.parentNode.tagName !== 'DETAILS') return;
+    ev.preventDefault();
+    var d = s.parentNode;
+    if (d._glisse) return;
+    var r = d.querySelector(':scope > .acc-r');
+    if (!r) { r = document.createElement('div'); r.className = 'acc-r'; r.style.display = 'flow-root'; while (s.nextSibling) r.appendChild(s.nextSibling); d.appendChild(r); }
+    d._glisse = true;
+    r.style.overflow = 'hidden';
+    var fin = function () { r.style.height = ''; r.style.overflow = ''; r.style.transition = ''; r.style.opacity = ''; d.classList.remove('acc-ferme'); d._glisse = false; };
+    if (!d.open) {
+      d.open = true;
+      var h = r.scrollHeight;
+      r.style.height = '0px'; r.style.opacity = '0'; r.offsetHeight;
+      r.style.transition = 'height .55s cubic-bezier(.25,.8,.25,1), opacity .5s ease .08s';
+      r.style.height = h + 'px'; r.style.opacity = '1';
+      setTimeout(fin, 580);
+    } else {
+      d.classList.add('acc-ferme');
+      r.style.height = r.scrollHeight + 'px'; r.offsetHeight;
+      r.style.transition = 'height .45s cubic-bezier(.4,0,.2,1), opacity .3s ease';
+      r.style.height = '0px'; r.style.opacity = '0';
+      setTimeout(function () { d.open = false; fin(); }, 470);
+    }
+  });
 })();

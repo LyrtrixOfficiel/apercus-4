@@ -279,7 +279,7 @@
     var puces = function (nom, l, type) {
       return '<div class="puces">' + l.map(function (x) { return '<label class="puce"><input type="' + type + '" name="' + nom + '" value="' + x[0] + '"' + (x[2] != null ? ' data-couche="' + x[2] + '"' : '') + '>' + e(x[1]) + '</label>'; }).join('') + '</div>';
     };
-    var h = '<section class="chap" data-pose="demande" style="min-height:calc(100vh - var(--haut));align-items:flex-start"><div class="col"><p class="surt app">Votre siège</p><h1 class="titre app" style="--d:1">' + mots('Parlez-moi de votre siège.') + '</h1>' +
+    var h = '<section class="chap" data-pose="demande" style="min-height:calc(100vh - var(--haut));align-items:flex-start"><div class="col"><p class="surt app">Votre siège</p><h1 class="titre app" style="--d:1">' + mots('Un devis, en quelques choix.') + '</h1>' +
       '<form class="demande app" style="--d:2" onsubmit="return false">' +
       '<fieldset><legend>Quel siège ?</legend>' + puces('type', types, 'radio') + '</fieldset>' +
       '<fieldset><legend>Ce qui ne va plus</legend>' + puces('maux', maux, 'checkbox') + '</fieldset>' +
@@ -292,7 +292,7 @@
       '<div class="envoi">' + (MOB ? '<a class="bt plein" data-sms href="#">Envoyer par SMS ' + FL + '</a>' : '') + (MAIL ? '<a class="bt" data-mail href="#">Par mail</a>' : '') +
       (TEL ? '<a class="bt" href="tel:' + telBrut(TEL) + '">Appeler</a>' : '') + '</div>' +
       (!MOB && !MAIL ? '<div class="attente"><b>Ici, votre numéro et votre adresse mail.</b>La demande partira vers vous par SMS ou par mail.</div>' : '') +
-      '<p class="note">Rien ne part tout seul : votre téléphone ouvre le message déjà écrit, vous le relisez, vous l’envoyez.</p></form></div></section>';
+      '</form></div></section>';
     h += '<section class="plein-cadre" data-plein><p class="surt app">En pratique</p><h2 class="titre app" style="--d:1">' + mots(NOM) + '</h2><div class="infos">' + infos() + '</div></section>';
     return h;
   }
@@ -336,6 +336,22 @@
     '<div class="passage" aria-hidden="true"><div class="etiquette"><span class="num"></span><b></b></div></div>' +
     (H.classList.contains('ouverture') ? '<div class="ouv" id="ouv" aria-hidden="true"></div>' : '');
   D.body.insertAdjacentHTML('afterbegin', html);
+  // 10/12 : typographie (jamais de « ? » ou de « : » seul en début de ligne) et questions qui s'ouvrent en glissant
+  (function (racine) {
+    var tw = D.createTreeWalker(racine, NodeFilter.SHOW_TEXT), n;
+    while ((n = tw.nextNode())) { var t = n.nodeValue; if (/ [?!:;»]|« /.test(t) && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) n.nodeValue = t.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« '); }
+  })(D.body);
+  Array.prototype.forEach.call(D.querySelectorAll('.questions details'), function (d) {
+    var s = d.querySelector('summary');
+    s.addEventListener('click', function (ev) {
+      ev.preventDefault(); if (d.__anim) return;
+      var debut = d.offsetHeight, fin;
+      if (d.open) { d.classList.add('ferme'); fin = s.offsetHeight + 1; } else { d.open = true; fin = d.offsetHeight; }
+      d.__anim = 1; d.style.overflow = 'hidden'; d.style.height = debut + 'px'; d.offsetHeight;
+      d.style.transition = 'height .65s cubic-bezier(.4, 0, .2, 1)'; d.style.height = fin + 'px';
+      setTimeout(function () { if (d.classList.contains('ferme')) { d.open = false; d.classList.remove('ferme'); } d.style.height = d.style.overflow = d.style.transition = ''; d.__anim = 0; if (lenis) lenis.resize(); }, 680);
+    });
+  });
 
   /* ================================================================== le défilement et la caméra */
   var lenis = null;
@@ -362,6 +378,10 @@
     CHAMPS.forEach(function (k) { o[k] = p[k] == null ? DEF[k] : p[k]; });
     if (DISP === 'c') o.dx = -o.dx;
     if (PORTRAIT) { o.dx = 0; o.dy = p === POSES.heros ? 0.255 : 0.24; o.dist *= p === POSES.herosB ? 1.1 : p === POSES.heros ? 2.25 : 1.62; }
+    // 10/12 : au téléphone, la coupe vue de plein côté demandait une caméra derrière le mur de la verrière : on la prend de trois quarts
+    if (PORTRAIT && p === POSES.coupe) o.az = -62;
+    // sur ordinateur, la coupe recule un peu et descend : le haut du dossier ne frôle plus l'en-tête
+    if (!PORTRAIT && p === POSES.coupe) { o.dist = 1.9; o.y = 0.6; }
     return o;
   }
   function recit() {

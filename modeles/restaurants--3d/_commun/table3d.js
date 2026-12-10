@@ -152,13 +152,13 @@
     traditionnel: {
       mot: 'Une maison où l’on reçoit comme chez soi : des recettes qui ont fait leurs preuves, des produits choisis, et le temps qu’il faut pour bien faire.',
       cuisine: 'Les fonds frémissent depuis le matin, les viandes reposent, les légumes du jour attendent sur le billot. Une cuisine de tradition demande des heures : on les lui donne.',
-      soir: 'Le soir, la salle se fait plus douce. La bougie s’allume, on s’attarde sur un verre, un dessert, un dernier café.',
+      soir: 'Le soir, la salle se fait plus douce : on s’attarde sur un verre, un dessert, un dernier café.',
       salle: 'Des nappes repassées, de la vaisselle qui a de l’âge, une salle à taille humaine où l’on vous reçoit par votre nom.'
     },
     bistrot: {
       mot: 'Une cuisine de marché, des assiettes franches, et une salle où l’on se sent vite chez soi. La nappe est mise, la carafe est fraîche : il ne manque que vous.',
       cuisine: 'Le matin, les cagettes arrivent et les casseroles se mettent à chanter. On épluche, on taille, on goûte. À midi, tout est prêt pour le premier couvert.',
-      soir: 'Le soir, le bistrot baisse la lumière. La bougie s’allume, on partage une bouteille, et la cuisine envoie les derniers plats du jour.',
+      soir: 'Le soir, le bistrot baisse la lumière : on partage une bouteille, et la cuisine envoie les derniers plats du jour.',
       salle: 'Des tables serrées comme il faut, le bruit joyeux des couverts, le plat du jour annoncé de vive voix.'
     },
     brasserie: {
@@ -288,7 +288,7 @@
       (F.description && DISP !== 'c' ? '' : '') + '<p class="petit ap">' + e(NOM) + ', ' + e(NOM_TYPE) + (VILLE ? ' à ' + e(VILLE) : '') + (F.dans ? ', ' + e(F.dans) : '') + '.</p>');
     // les photos du restaurant d'abord, s'il y en a
     if (PRO.length >= 3) {
-      h += '<section class="plein chez"><div class="enveloppe"><p class="kick ap">Chez ' + e(NOM) + '</p><h2 class="t2 titre-mots">' + mots('La salle, la cuisine, la table') + '</h2><div class="mur">' +
+      h += '<section class="plein chez"><div class="enveloppe"><p class="kick ap">' + e(NOM) + '</p><h2 class="t2 titre-mots">' + mots('La salle, la cuisine, la table') + '</h2><div class="mur">' +
         PRO.slice(0, 9).map(function (p, i) { return '<figure class="mur-p ap" style="--r:' + (p.l / p.h).toFixed(3) + ';--d:' + (i % 3) + '"><img src="' + e(p.f) + '" alt="Chez ' + e(NOM) + '" loading="lazy" decoding="async"></figure>'; }).join('') +
         '</div></div></section>';
     }
@@ -316,7 +316,7 @@
     if (a('privatisation')) prest.push(['La salle pour vous', 'Toute la salle, rien que pour votre soirée.']);
     if (a('emporter')) prest.push(['À emporter', 'Les plats du jour, à emporter chez vous.']);
     if (a('fait-maison')) prest.push(['Fait maison', 'Tout est préparé ici, à partir de produits bruts.']);
-    h += '<section class="plein salle"><div class="enveloppe salle-g"><div class="salle-t"><p class="kick ap">La salle</p><h2 class="t2 titre-mots">' + mots('On vous attendait.') + '</h2><p class="texte ap">' + e(TXT.salle) + '</p>' +
+    h += '<section class="plein salle"><div class="enveloppe salle-g"><div class="salle-t"><p class="kick ap">La salle</p><h2 class="t2 titre-mots">' + mots('On vous attendait.') + '</h2><p class="texte ap">' + (DISP === 'c' && F.description ? e(TXT.salle) : 'Ici, quelques mots sur votre salle&nbsp;: le nombre de couverts, la terrasse, le coin au calme.') + '</p>' +
       (prest.length ? '<ul class="prest">' + prest.map(function (p, i) { return '<li class="ap" style="--d:' + i + '"><b>' + p[0] + '</b><span>' + p[1] + '</span></li>'; }).join('') + '</ul>' : '') + '</div>' +
       photo(pS, 'La salle', 'salle-p1 ap', '(max-width: 760px) 92vw, 46vw') + photo(pS2, 'Une table', 'salle-p2 ap', '(max-width: 760px) 60vw, 22vw') + '</div></section>';
     // l'appel
@@ -329,7 +329,7 @@
 
   /* ===================== II. La carte ===================== */
   function pageCarte() {
-    var h = plan('', 'dessus', { heure: 0.05, cls: 'entree-page' }, moment('12 h 40, on passe à table.') + '<h1 class="t1 titre-mots">' + mots('La carte') + '</h1>' +
+    var h = plan('', 'dessus', { heure: 0.05, cls: 'entree-page' }, moment('12 h 40, on passe à table.') + '<h1 class="t1 titre-mots">' + mots('De l’entrée au dessert.') + '</h1>' +
       '<p class="chapo ap">' + (CARTE_FICHE ? 'La carte de la maison, telle qu’elle est aujourd’hui.' : 'Elle suit le marché et la saison. Voici un exemple de ce qu’elle pourrait dire : ici, vos plats et vos prix.') + '</p>');
     h += '<section class="plein carte"><div class="enveloppe">';
     COURS.forEach(function (c, i) {
@@ -354,7 +354,7 @@
 
   /* ===================== III. La cuisine ===================== */
   function pageCuisine() {
-    var h = plan('', 'fenetre', { heure: 0, cls: 'entree-page' }, moment('Le matin, avant le premier couvert.') + '<h1 class="t1 titre-mots">' + mots('La cuisine') + '</h1><p class="chapo ap">' + e(TXT.cuisine) + '</p>');
+    var h = plan('', 'fenetre', { heure: 0, cls: 'entree-page' }, moment('Le matin, avant le premier couvert.') + '<h1 class="t1 titre-mots">' + mots('Les fourneaux.') + '</h1><p class="chapo ap">' + e(TXT.cuisine) + '</p>');
     var c1 = prendre('cuisineA', 'haut'), c2 = prendre('cuisineB'), c3 = prendre('cuisineC', 'haut');
     h += '<section class="plein cuisine"><div class="enveloppe cu-g">' + photo(c1, 'En cuisine', 'cu-p1 ap', '(max-width: 760px) 92vw, 34vw') +
       '<div class="cu-t"><p class="kick ap">Le geste</p><h2 class="t2 titre-mots">' + mots('Tout part d’ici.') + '</h2><p class="texte ap">' + (a('fait-maison') ? 'Tout est fait maison, à partir de produits bruts : ' : '') + 'les sauces, les fonds, les desserts. Une cuisine qui se prépare le matin pour être servie à midi, et qui recommence le soir.</p></div>' +
@@ -375,7 +375,7 @@
     var soir = null;
     if (HOR) HOR.forEach(function (j) { j.forEach(function (r) { if (service(r) === 'soir' && !soir) soir = r; }); });
     var h = plan('', 'soir', { heure: 0.25, h: '220vh', cls: 'entree-page soir-p', reperes: repere('bougie', { heure: 1, top: '62%' }) },
-      moment('19 h 30, on allume la bougie.') + '<h1 class="t1 titre-mots">' + mots('Le soir') + '</h1><p class="chapo ap">' + e(TXT.soir) + '</p>' +
+      moment('19 h 30, on allume la bougie.') + '<h1 class="t1 titre-mots">' + mots('Sans se presser.') + '</h1><p class="chapo ap">' + e(TXT.soir) + '</p>' +
       '<p class="petit ap">' + (HOR ? (soir ? 'Le dîner : ' + nbsp(plage(soir)) + '.' : 'Pas de service le soir : la maison vous reçoit à midi.') : 'Ici, vos horaires du soir.') + '</p>');
     var s1 = prendre('soirA', 'haut'), s2 = prendre('soirB'), s3 = prendre('soirC', 'haut');
     h += '<section class="plein soirees"><div class="enveloppe so-g">' + photo(s1, 'Un dîner', 'so-p1 ap', '(max-width: 760px) 92vw, 30vw') + photo(s2, 'La salle le soir', 'so-p2 ap', '(max-width: 760px) 92vw, 40vw') +
@@ -396,22 +396,22 @@
   /* ===================== V. Réserver ===================== */
   function pageReserver() {
     var h = '<section class="plan resa cote-' + COTE + '" data-pose="reserver" data-heure="0" data-n="2"><div class="voile" aria-hidden="true"></div><div class="resa-g"><div class="resa-f">' +
-      moment('Votre table.') + '<h1 class="t1 titre-mots">' + mots('Réserver') + '</h1>' +
-      '<p class="chapo ap">Choisissez, la table se dresse. La demande part de votre téléphone, par SMS' + (MAIL ? ' ou par courriel' : '') + ' ; ' + e(NOM) + ' vous répond pour confirmer.</p>' +
+      moment('Votre table.') + '<h1 class="t1 titre-mots">' + mots('Quand venez-vous ?') + '</h1>' +
+      '<p class="chapo ap">Le nombre de couverts, le jour, l’heure : envoyez la demande' + (MAIL ? ' par SMS ou par courriel' : ' par SMS') + ', ' + e(NOM) + ' vous confirme la table.</p>' +
       '<div class="champ ap"><p class="lab" id="l-cv">Combien serez-vous ?</p><div class="couverts" role="group" aria-labelledby="l-cv" id="r-cv"></div><p class="aide" id="r-cv-a"></p></div>' +
       '<div class="champ ap"><p class="lab" id="l-j">Quel jour ?</p><div class="jours" role="group" aria-labelledby="l-j" id="r-j"></div></div>' +
       '<div class="champ ap"><p class="lab" id="l-s">Le déjeuner ou le dîner ?</p><div class="servs" role="group" aria-labelledby="l-s" id="r-s"></div><div class="heures" role="group" aria-label="Vers quelle heure" id="r-h"></div></div>' +
       '<div class="champ ap duo"><label><span class="lab">Votre nom</span><input id="r-nom" type="text" autocomplete="family-name" placeholder="Martin"></label>' +
       '<label><span class="lab">Un mot (facultatif)</span><input id="r-mot" type="text" placeholder="une chaise haute, un anniversaire…"></label></div>' +
       '<div class="message ap"><p class="lab">Votre message</p><p class="msg" id="r-msg" aria-live="polite"></p></div>' +
-      '<div class="boutons envoi ap" id="r-env"></div><p class="petit ap">Rien ne part tout seul : le message s’ouvre sur votre téléphone, vous l’envoyez vous-même. La table est réservée quand ' + e(NOM) + ' vous a répondu.</p>' +
+      '<div class="boutons envoi ap" id="r-env"></div><p class="petit ap">Le message s’ouvre sur votre téléphone, vous l’envoyez vous-même.</p>' +
       '</div></div></section>';
     return h;
   }
 
   /* ===================== VI. Venir ===================== */
   function pageVenir() {
-    var h = plan('', 'venir', { heure: HEURE_REELLE, cls: 'entree-page' }, moment(HEURE_REELLE > 0.5 ? 'Ce soir, la bougie est allumée.' : 'La table vous attend.') + '<h1 class="t1 titre-mots">' + mots('Venir') + '</h1>' +
+    var h = plan('', 'venir', { heure: HEURE_REELLE, cls: 'entree-page' }, moment(HEURE_REELLE > 0.5 ? 'Ce soir, la bougie est allumée.' : 'La table vous attend.') + '<h1 class="t1 titre-mots">' + mots('Jusqu’à nous.') + '</h1>' +
       etatHtml('ap') + '<p class="chapo ap">' + (F.adresse ? e(F.adresse) : e(NOM) + (VILLE ? ', à ' + e(VILLE) : '') + '.') + '</p>');
     var com = (F.communes || []).filter(function (c) { return c !== VILLE; });
     h += '<section class="plein venir"><div class="enveloppe ve-g"><div class="ve-a"><p class="kick ap">L’adresse</p><p class="adresse ap">' + (F.adresse ? nbsp(F.adresse).replace(/, /, ',<br>') : '<span class="vide-t">Ici, votre adresse</span><br>' + e(VILLE)) + '</p>' +
@@ -461,6 +461,8 @@
     '<div class="serviette" id="serviette" aria-hidden="true"><div class="sv-lin"><p class="sv-m"></p><p class="sv-t"></p><span class="sv-mono">' + e(INITIALES) + '</span></div></div>' +
     (CHARGE ? '<div class="ouv-lin" id="ouv-lin" aria-hidden="true"></div>' : '');
   D.body.insertAdjacentHTML('afterbegin', corps);
+  // 10/12 : jamais de « ? » ou « : » seul en début de ligne (espace insécable devant)
+  (function () { var tw = D.createTreeWalker(D.body, 4), n; while ((n = tw.nextNode())) { if (/ [:?!;»]|« /.test(n.nodeValue) && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) n.nodeValue = n.nodeValue.replace(/ ([:?!;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); } })();
 
   /* ===================== la scène : window.TABLE ===================== */
   var TBL = window.TABLE = {
@@ -534,14 +536,26 @@
     TBL.visible = plansVus.size > 0 || !!TBL.attente;
   }, { rootMargin: '40px 0px' }) : null;
   var ioAp = 'IntersectionObserver' in window ? new IntersectionObserver(function (l) {
-    l.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); ioAp.unobserve(x.target); } });
+    l.forEach(function (x) { if (x.isIntersecting || x.boundingClientRect.bottom < 0) { x.target.classList.add('vu'); ioAp.unobserve(x.target); apAttente.delete(x.target); } });
   }, { rootMargin: '0px 0px -5% 0px' }) : null;
+  /* 10/12 : après un saut (ancre, scrollTo), l'observateur ne voit jamais passer ce qu'on a sauté ; on montre tout ce qui est déjà au-dessus du bas de l'écran. */
+  var apAttente = new Set(), apRaf = 0;
+  function rattraper() {
+    apRaf = 0; if (!apAttente.size) return;
+    var h = innerHeight * 0.95;
+    apAttente.forEach(function (el) { if (el.getBoundingClientRect().top < h) { el.classList.add('vu'); if (ioAp) ioAp.unobserve(el); apAttente.delete(el); } });
+  }
+  function rattraperBientot() { if (!apRaf) apRaf = requestAnimationFrame(rattraper); }
+  addEventListener('scroll', rattraperBientot, { passive: true });
+  addEventListener('hashchange', function () { setTimeout(rattraperBientot, 60); });
+  addEventListener('resize', rattraperBientot);
   function guetter(pg) {
+    apAttente.clear(); setTimeout(rattraperBientot, 450);
     // le premier plan de la page se montre d'emblée (ses lignes arrivent l'une après l'autre) ; le reste au défilement
     var prem = $('.plan', pg), k = 0;
     $$('.ap, .titre-mots, .ph', pg).forEach(function (el) {
       el.classList.remove('vu');
-      if (ioAp && !CALME && !FIXE && !(prem && prem.contains(el))) ioAp.observe(el);
+      if (ioAp && !CALME && !FIXE && !(prem && prem.contains(el))) { ioAp.observe(el); apAttente.add(el); }
       else if (CALME || FIXE) el.classList.add('vu');
       else {
         if (el.classList.contains('ap') && !el.style.getPropertyValue('--d')) el.style.setProperty('--d', String(2 + k++));
@@ -575,7 +589,7 @@
     if (CALME) { montrer(id); return; }
     occupe = true;
     $('.sv-m', SV).textContent = p[2];
-    $('.sv-t', SV).textContent = p[1];
+    $('.sv-t', SV).textContent = NOM;
     SV.classList.remove('sort'); SV.classList.add('on');
     setTimeout(function () {
       montrer(id);
@@ -689,7 +703,7 @@
       if (MOBILE) b += '<a class="bt plein-bt" href="sms:' + telLien(MOBILE) + '?body=' + encodeURIComponent(t) + '">Envoyer par SMS</a>';
       if (MAIL) b += '<a class="bt ' + (MOBILE ? 'creux' : 'plein-bt') + '" href="mailto:' + e(MAIL) + '?subject=' + encodeURIComponent('Réservation, ' + quand) + '&body=' + encodeURIComponent(t) + '">Écrire un courriel</a>';
       if (TEL) b += '<a class="bt creux" href="tel:' + telLien(TEL) + '">Appeler le ' + nbsp(TEL) + '</a>';
-      if (!b) b = '<p class="petit">Ici, votre numéro de portable : la demande partira par SMS.</p>';
+      if (!b) b = '<p class="petit">Ici, votre numéro de portable&nbsp;: la demande partira par SMS.</p>';
       ENV.innerHTML = b;
     }
     $$('.cv', CV).forEach(function (b) {
@@ -697,7 +711,7 @@
         R.n = +b.getAttribute('data-n');
         couverts = Math.min(8, R.n);
         $$('.cv', CV).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        CVA.textContent = R.n >= 9 ? 'Au-delà de huit, un coup de fil est plus sûr : on vous prépare la grande table.' : R.n === 1 ? 'Une table pour vous, près de la fenêtre.' : '';
+        CVA.textContent = R.n >= 9 ? 'Au-delà de huit, un coup de fil est plus sûr\u00a0: on vous prépare la grande table.' : R.n === 1 ? 'Une table pour vous, près de la fenêtre.' : '';
         phrase();
       });
     });

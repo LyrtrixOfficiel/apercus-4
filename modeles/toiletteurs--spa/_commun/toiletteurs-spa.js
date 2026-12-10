@@ -223,7 +223,7 @@
      ===================================================================================== */
   var h = [];
   // la ligne du prospect, hors du faux site
-  h.push('<div class="apercu"><p>Aperçu préparé pour ' + e(nom) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a></div>');
+  h.push('<div class="apercu"><p>Aperçu préparé pour ' + e(nom) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a></div>');
 
   // l'en-tête
   h.push('<header class="tete"><div class="tete-i"><a class="marque" href="#accueil" data-page="accueil"><b>' + t(nom) + '</b><span>' + t(metier) + (ville ? ', ' + t(ville) : '') + '</span></a>' +
@@ -314,7 +314,7 @@
       return '<div class="flacon monte f' + (i + 1) + '" style="--r:' + i + '"><span class="fl-bouchon" aria-hidden="true"></span><span class="fl-corps"><span class="fl-eau" aria-hidden="true"></span><span class="fl-et"><b>' + t(f[0]) + '</b><span>' + t(f[1]) + '</span></span></span></div>';
     }).join('') + '</div></div></section>';
   var apres = '<section class="apres"><div class="cont ap-g"><div class="ap-ph">' + photo(PH.apres, 'large', 'Un chien qui se repose, tout propre', '(max-width: 760px) 92vw, 50vw', { ill: true }) + '</div>' +
-    '<div class="ap-t"><p class="sur monte">Et après ?</p><h2 class="h2 monte">' + titre('Il rentre *léger*, il dort *bien*.') + '</h2>' +
+    '<div class="ap-t"><p class="sur monte">Et après ?</p><h2 class="h2 monte">' + titre('Il rentre *léger*, il dort *bien*.') + '</h2>' +
     '<ul class="conseils">' + [['Brossez-le entre deux', 'Cinq minutes, deux fois par semaine : les nœuds n’ont pas le temps de se former.'],
       ['Son shampooing, pas le vôtre', 'Si vous le lavez à la maison, avec un produit pour chien, et toujours brossé avant.'],
       ['Au bon rythme', 'Revenir au bon moment, c’est un soin plus court et plus doux pour lui.']].map(function (c, i) {
@@ -372,7 +372,7 @@
     return '<label class="pc"><input type="' + (type || 'radio') + '" name="' + groupe + '" value="' + val + '"><span>' + t(label) + '</span></label>';
   }
   var rdvTete = '<section class="ptete"><div class="cont pt-g"><div><p class="sur monte">Le rendez-vous</p><h1 class="h1 monte">' + titre('Un moment *pour* *lui*.') + '</h1></div>' +
-    '<p class="pt-p monte">' + t('Composez votre demande : elle s’écrit à droite, comme une carte de rendez-vous, puis part par SMS ou par mail depuis votre téléphone. Vous la relisez avant de l’envoyer.').replace('à droite', '<span class="o-ordi">à droite</span><span class="o-tel">juste dessous</span>') + '</p></div></section>';
+    '<p class="pt-p monte">' + t('Dites qui vient, pour quel soin et quand. ' + (prenom || nom) + ' vous répond pour fixer l’heure.') + '</p></div></section>';
   var form = '<form class="rdv-f" novalidate autocomplete="off">' +
     '<fieldset><legend>' + t('Qui vient ?') + '</legend><div class="pcs">' + ANIMAUX.map(function (a) { return puce('animal', a[0], a[1]); }).join('') + '</div>' +
     '<div class="champs"><label class="ch"><span>' + t('Son nom') + '</span><input type="text" name="nom" maxlength="30" placeholder="Biscotte"></label>' +
@@ -392,7 +392,7 @@
     '<p class="ct-sur">' + t('Demande de rendez-vous') + '</p><p class="ct-nom"><span class="ct-n">Votre compagnon</span></p><p class="ct-pour">' + t('chez ' + nom) + '</p>' +
     '<dl class="ct-l"><div><dt>Qui</dt><dd class="ct-qui"></dd></div><div><dt>Pelage</dt><dd class="ct-poil"></dd></div><div><dt>Soin</dt><dd class="ct-soin"></dd></div><div><dt>Quand</dt><dd class="ct-quand"></dd></div></dl>' +
     '<p class="ct-suite"></p></div>' + envois +
-    '<p class="rdv-note">' + t('Rien ne part tout seul : le message s’ouvre dans votre application, vous le relisez, et c’est vous qui l’envoyez. ' + (prenom || nom) + ' vous répond pour fixer l’heure.') + '</p>' +
+    '<p class="rdv-note">' + t('Aucun paiement en ligne.') + '</p>' +
     '<details class="rdv-txt"><summary>Voir le texte du message</summary><pre class="rdv-pre"></pre></details></aside>';
   var rdv = rdvTete + '<section class="rdv"><div class="cont rdv-g">' + form + carteRdv + '</div></section>';
 
@@ -578,7 +578,8 @@
     if (occupe) return;
     if (CALME) { montrer(id); enHaut(); return; }
     occupe = true;
-    $('.rd-nom', rideau).innerHTML = titre(nomPage(id));
+    // 10/12 : le rideau ne porte plus le nom de la page (la page le dit deja, Mathéo ne veut pas lire deux fois le même mot)
+    $('.rd-nom', rideau).innerHTML = '';
     rideau.classList.remove('sort'); void rideau.offsetWidth; rideau.classList.add('entre');
     setTimeout(function () {
       montrer(id); enHaut();

@@ -597,3 +597,12 @@ html.ouverture .heros .illus, html.ouvre .heros .illus { opacity: 0; }
   .tete.a-cmd .bt-cmd .nb{font-size:12px}
   .tete-d{gap:8px}
 }
+
+/* ---------- 10/12, seconde passe : des photos qui ont la forme de la pâte, plus seulement des rectangles ---------- */
+.heros .h-trois .h-p1.vu .ph-c{clip-path:inset(0 round 999px 999px 0 0)}
+.heros .h-trois .h-p2.vu .ph-c{clip-path:inset(0 round 50%)}
+.heros .h-trois .h-p3.vu .ph-c{clip-path:inset(0 round 0 0 999px 999px)}
+.heros.h-c > .ph.vu .ph-c{clip-path:inset(0 round clamp(90px,15vw,260px) 0 0 0)}
+.alb-f:nth-child(3n+2).vu .ph-c{clip-path:inset(0 round 999px 999px 0 0)}
+.monte{transition:opacity 1.05s .2s,transform 1.25s .2s cubic-bezier(.2,.75,.15,1)}
+.js .page .monte:not(.vu),.js .page .etat:not(.vu),.js .page .cit:not(.vu){transform:translateY(30px)}

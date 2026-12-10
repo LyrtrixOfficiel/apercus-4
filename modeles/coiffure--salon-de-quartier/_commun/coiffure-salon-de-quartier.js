@@ -31,7 +31,7 @@
   var domicile = !!F.domicile || /domicile/i.test(metier);
   var enfants = !domicile && /enfant/i.test(metier);
   var barbier = /barbi|barber/i.test(metier);
-  var aVille = ville ? 'à ' + ville : '';
+  var aVille = ville ? 'à ' + ville : '';
   var mobile = chiffres(F.mobile), fixe = chiffres(F.fixe), tel = mobile || fixe, mail = F.mail || '';
   var insta = String(F.instagram || '').trim().replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/[/?#].*$/, '');
   var adresse = F.adresse || '';
@@ -146,7 +146,7 @@
 
   /* ================= les pages ================= */
   var PAGES = [['accueil', 'Accueil', 'Bienvenue'], ['prestations', 'Prestations', 'Le tableau du salon'],
-    domicile ? ['salon', 'À domicile', 'Je viens chez vous'] : ['salon', 'Le salon', 'Entrez, installez-vous'],
+    domicile ? ['salon', 'À domicile', 'Le salon chez vous'] : ['salon', 'Le salon', 'Le moment au salon'],
     ['rendez-vous', 'Rendez-vous', 'Votre créneau'], ['infos', domicile ? 'Me joindre' : 'Nous trouver', domicile ? 'Horaires et contact' : 'Adresse et horaires']];
   var ids = PAGES.map(function (p) { return p[0]; });
   function titre(h, cls, niv) { niv = niv || 2; return '<h' + niv + ' class="t ' + (cls || '') + '">' + h + '</h' + niv + '>'; }
@@ -192,6 +192,7 @@
   var disp = (H.className.match(/disp-([abc])/) || [0, 'a'])[1];
   var boutons = '<div class="bts rv">' + bt(CTA, 'rendez-vous', 'plein') + telLien + '</div>';
   var arcTxt = domicile ? 'Coiffure à domicile' : enfants ? 'Coiffure enfants' : barbier ? 'Coiffeur barbier' : 'Salon de coiffure';
+  if (arcTxt.toLowerCase() === metier.toLowerCase()) arcTxt = 'Bienvenue'; /* 10/12 : pas deux fois le métier l'un sous l'autre */
   var heros;
   if (disp === 'a') {
     heros = '<section class="heros h-a"><div class="vitrine"><div class="vt-vitre vt-g"><span class="vt-depoli" aria-hidden="true">' + img('vitrine', '45vw', '', true) + '</span>' +
@@ -296,8 +297,8 @@
     '<p class="petit rv">' + ici('Ici, vos disponibilités pour les mariages de la saison') + '</p></div></div></div></section>';
   var produits = '<section class="produits"><div class="pd-g">' + photo('det2', 'rond', 'pd-ph', '(max-width: 760px) 60vw, 22vw', '') +
     '<div class="pd-t">' + sur('Les produits') + titre('Ce qu’on utilise <em>sur vos cheveux.</em>', 'moyen') + '<p class="txt rv">Shampoings, soins, couleurs : ' + ici('ici, les marques que vous utilisez et que vous conseillez à vos clients') + '.</p></div></div></section>';
-  var PRESTATIONS = '<section class="p-tete"><div class="pt-g"><div class="pt-t">' + sur(e(metier) + (ville ? ' ' + e(aVille) : '')) + titre('Les prestations', 'geant', 1) +
-    '<p class="txt rv">' + (domicile ? 'Tout ce que je fais chez vous, avec le temps qu’il faut compter.' : 'Tout ce qu’on fait au salon, avec le temps qu’il faut compter.') + '</p></div>' +
+  var PRESTATIONS = '<section class="p-tete"><div class="pt-g"><div class="pt-t">' + sur(e(metier) + (ville ? ' ' + e(aVille) : '')) + titre(domicile ? 'Ce que <em>je fais.</em>' : 'Ce qu’on <em>fait ici.</em>', 'geant', 1) +
+    '<p class="txt rv">' + (domicile ? 'Coupe, couleur, coiffage : chez vous, avec tout le matériel.' : 'Coupe, couleur, coiffage : pour toute la famille, au même fauteuil.') + '</p></div>' +
     photo('pt-ph', 'arche', 'pt-ph', '(max-width: 760px) 80vw, 30vw', '', true) + '</div></section>' + tableau + couleurBloc + mariageBloc + produits;
 
   /* ================= LE SALON / À DOMICILE ================= */
@@ -344,8 +345,8 @@
     ['À partir de quel âge pour les enfants ?', 'Dès que l’enfant tient assis, sur les genoux d’un parent s’il le faut. Le plus simple est de venir à un moment calme de la journée.'],
     [domicile ? 'De quoi avez-vous besoin chez moi ?' : 'Et si je suis en retard ?', domicile ? 'D’une chaise, d’un point d’eau et d’une prise électrique. J’apporte tout le reste, serviettes comprises.' : 'Prévenez par un appel ou un message : on décale si c’est possible, ou l’on trouve un autre moment.']
   ];
-  var RDV = '<section class="p-tete r-tete"><div class="pt-g"><div class="pt-t">' + sur(domicile ? 'Un passage chez vous' : 'Votre rendez-vous') + titre('Rendez-vous', 'geant', 1) +
-    '<p class="txt rv">Trois choix, et votre demande est prête à partir par ' + (mobile ? 'SMS ou par un appel' : 'un appel') + ', depuis votre téléphone. Rien n’est envoyé sans vous.</p></div>' + pancarte('pc-rdv') + '</div></section>' +
+  var RDV = '<section class="p-tete r-tete"><div class="pt-g"><div class="pt-t">' + sur(domicile ? 'Un passage chez vous' : 'Le carnet du salon') + titre('Choisissez <em>votre heure.</em>', 'geant', 1) +
+    '<p class="txt rv">La prestation, le jour, l’heure : votre demande part par ' + (mobile ? 'SMS' : 'téléphone') + ', ' + (domicile ? 'je vous confirme' : 'le salon vous confirme') + ' le créneau.</p></div>' + pancarte('pc-rdv') + '</div></section>' +
     '<section class="rdv" id="rdv"><div class="rd-g"><div class="rd-choix">' +
     '<fieldset class="rd-f"><legend><span class="rd-n lettrage">Pour qui ?</span></legend><div class="rd-qui">' + QUI.map(function (q, i) {
       return '<button type="button" class="qui" data-q="' + q[0] + '" aria-pressed="' + (i === 0) + '">' + miroir(QUI_PH[q[0]], 'qui-mi', '120px', '') + '<span>' + q[1] + '</span></button>';
@@ -380,7 +381,7 @@
   var porteVinyle = '<div class="porte-fixe"><div class="pf-store" aria-hidden="true"></div><div class="pf-cadre"><div class="pf-vitre">' + img('trouver', '(max-width: 760px) 80vw, 30vw', '') +
     '<div class="pf-vinyle"><p class="pf-nom">' + e(nom) + '</p><p class="pf-m">' + e(metier) + '</p>' + (horairesTxt.length ? '<ul>' + horairesTxt.map(function (l) { return '<li>' + e(l) + '</li>'; }).join('') + '</ul>' : '<p class="pf-ici">' + ici('Ici, vos horaires') + '</p>') + '</div></div><i class="pf-poignee" aria-hidden="true"></i></div>' + pancarte('pc-porte') + '</div>';
   if (domicile) porteVinyle = '<div class="dom-miroir">' + miroir('trouver', 'dm-mi', '(max-width: 760px) 70vw, 30vw', '') + pancarte('pc-dom') + '</div>';
-  var INFOS = '<section class="p-tete i-tete"><div class="it-g"><div class="it-t">' + sur(domicile ? 'Me joindre' : 'Nous trouver') + titre(domicile ? 'Un appel, <em>et j’arrive.</em>' : 'La porte <em>est ouverte.</em>', 'geant', 1) +
+  var INFOS = '<section class="p-tete i-tete"><div class="it-g"><div class="it-t">' + sur(domicile ? 'Horaires et contact' : 'Adresse et horaires') + titre(domicile ? 'Un appel, <em>et j’arrive.</em>' : 'La porte <em>est ouverte.</em>', 'geant', 1) +
     (domicile ? '<p class="it-ad">' + (communes.length ? e(communes.slice(0, 6).join(', ')) : (ville ? e(ville) + ' et ' : '') + ici('les communes autour')) + '</p>'
       : '<p class="it-ad">' + (adresse ? e(adresse) : ici('Ici, votre adresse')) + (ville ? '<br>' + e((F.cp ? F.cp + ' ' : '') + ville) : '') + '</p>') +
     '<div class="bts rv">' + (itin ? '<a class="bt plein" href="' + e(itin) + '" target="_blank" rel="noopener">Ouvrir l’itinéraire</a>' : bt(CTA, 'rendez-vous', 'plein')) + telLien + '</div>' +
@@ -563,7 +564,7 @@
     if (sansMiroir || calme) { activer(id, cible); return; }
     enCours = true;
     var p = PAGES[ids.indexOf(id)];
-    pvT.textContent = p[1]; pvS.textContent = p[2];
+    /* 10/12 : le miroir montre le nom du salon (plus le mot de l'onglet qu'on vient de cliquer), réduit s'il dépasse */ pvT.textContent = nom; pvS.textContent = p[2]; pvT.style.fontSize = ''; for (var k = 0; k < 8 && (pvT.scrollWidth > pvT.clientWidth + 1 || pvT.offsetHeight > pvT.parentNode.clientHeight * 0.62); k++) pvT.style.fontSize = (parseFloat(getComputedStyle(pvT).fontSize) * 0.88) + 'px';
     pivot.classList.remove('sort'); pivot.classList.add('entre');
     setTimeout(function () {
       activer(id, cible);
@@ -785,4 +786,72 @@
       requestAnimationFrame(pas);
     });
   }
+})();
+
+/* ===== Passe qualité du 10/12 : questions qui s'ouvrent en douceur, espaces insécables (pas de « ? » ou « : » seul en début de ligne) ===== */
+(function () {
+  var calme = document.documentElement.classList.contains('calme');
+  function doux(d) {
+    if (d.__doux) return; d.__doux = 1;
+    var s = d.querySelector('summary'); if (!s) return;
+    s.addEventListener('click', function (ev) {
+      if (calme || !d.animate) return;
+      ev.preventDefault();
+      var c = getComputedStyle(d), bord = parseFloat(c.borderTopWidth) + parseFloat(c.borderBottomWidth) + parseFloat(c.paddingTop) + parseFloat(c.paddingBottom);
+      var ferme = s.offsetHeight + bord, debut = d.offsetHeight, ouvrir = !d.open || d.__fermeture;
+      if (d.__anim) d.__anim.cancel();
+      d.style.overflowY = 'clip';
+      if (ouvrir) { d.__fermeture = false; d.open = true; }
+      else d.__fermeture = true;
+      var fin = ouvrir ? d.scrollHeight + parseFloat(c.borderTopWidth) + parseFloat(c.borderBottomWidth) : ferme;
+      var a = d.animate({ height: [debut + 'px', fin + 'px'] }, { duration: ouvrir ? 520 : 420, easing: 'cubic-bezier(.25,.8,.25,1)' });
+      d.__anim = a;
+      a.onfinish = function () { d.__anim = null; if (d.__fermeture) { d.open = false; d.__fermeture = false; } d.style.overflowY = ''; };
+      a.oncancel = function () { d.style.overflowY = ''; };
+    });
+  }
+  var NB = ' ', ESP = ' ';
+  function insec(racine) {
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT), t, liste = [];
+    while ((t = w.nextNode())) { var p = t.parentElement; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName) || p.isContentEditable) continue; liste.push(t); }
+    liste.forEach(function (t) {
+      var v = t.data, n = v.replace(/[ \t\n]+([?!:;»])/g, NB + '$1').replace(/«[ \t\n]+/g, '«' + NB).replace(/(\d)[ \t\n]+(h|min|€|%|km|ans?\b)/g, '$1' + ESP + '$2').replace(/(\d)[ \t\n]+(\d{2}\b)/g, '$1' + ESP + '$2');
+      if (n !== v) t.data = n;
+    });
+  }
+  function tout() { document.querySelectorAll('details').forEach(doux); insec(document.body); }
+  tout();
+  var minu, mo = new MutationObserver(function () { clearTimeout(minu); minu = setTimeout(tout, 60); });
+  mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+})();
+/* 10/12 passe qualité : le nom du salon tient dans l'en-tête du téléphone (plus de « ... ») */
+(function () {
+  function ajuste() {
+    var b = document.querySelector('.marque b'); if (!b) return;
+    b.style.fontSize = '';
+    var f = parseFloat(getComputedStyle(b).fontSize);
+    while (b.scrollWidth > b.clientWidth + 1 && f > 15) { f -= 1; b.style.fontSize = f + 'px'; }
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajuste);
+  ajuste(); var mr; addEventListener('resize', function () { clearTimeout(mr); mr = setTimeout(ajuste, 120); });
+})();
+
+/* 10/12 seconde passe : dans une liste ou une grille, les éléments apparaissent l'un après l'autre (cascade douce) */
+(function () {
+  function cascade() {
+    var vus = [];
+    document.querySelectorAll('.rv:not([data-cascade])').forEach(function (el) {
+      var p = el.parentElement; if (!p || vus.indexOf(p) >= 0) return; vus.push(p);
+      var fr = [].filter.call(p.children, function (c) { return c.classList.contains('rv'); });
+      fr.forEach(function (c, i) {
+        c.setAttribute('data-cascade', '');
+        if (fr.length < 3 || c.classList.contains('vu') || getComputedStyle(c).transitionDelay !== '0s') return;
+        c.style.transitionDelay = (Math.min(i, 5) * 0.09).toFixed(2) + 's';
+        c.addEventListener('transitionend', function f() { c.style.transitionDelay = ''; c.removeEventListener('transitionend', f); });
+      });
+    });
+  }
+  cascade();
+  var mc, mo = new MutationObserver(function () { clearTimeout(mc); mc = setTimeout(cascade, 30); });
+  mo.observe(document.body, { childList: true, subtree: true });
 })();

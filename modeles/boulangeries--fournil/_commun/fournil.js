@@ -107,7 +107,7 @@
   }
   function statutTexte() {
     var s = statut();
-    if (!s) return { cls: 'inconnu', court: 'Vos horaires ici', long: 'Ouvert ou fermé : le site le dira tout seul, à la minute près, dès que vos horaires sont là.' };
+    if (!s) return { cls: 'inconnu', court: 'Vos horaires ici', long: 'Ouvert ou fermé, affiché en direct.' };
     if (s.ouvert) return { cls: s.bientot ? 'bientot' : 'ouvert', court: s.bientot ? 'Ferme bientôt' : 'Ouvert maintenant', long: (s.bientot ? 'On ferme à ' : 'Ouvert jusqu’à ') + hm(s.fin) };
     return { cls: 'ferme', court: 'Fermé pour l’instant', long: 'On rouvre ' + s.quand };
   }
@@ -309,7 +309,7 @@
       blocSaison(false) +
       '<section class="demain s de-c a-c"><div class="enveloppe demain-g">' +
       '<div class="demain-t">' + kicker('6 h', 'Commander') + titre('Votre pain de demain, <em>mis de côté.</em>') +
-      '<p class="monte">Choisissez vos pains et vos viennoiseries, la cuisson, l’heure de passage. Le bon de commande s’écrit tout seul, et part de votre téléphone, par SMS ou par un appel.</p>' +
+      '<p class="monte">Vos pains, vos viennoiseries, la cuisson, l’heure de passage : on vous les met de côté.</p>' +
       '<div class="h-act monte">' + bouton('commander', 'Composer ma commande', true) + (TEL ? '<a class="bt" ' + TEL_L + '>Appeler, ' + e(TEL) + '</a>' : '') + '</div></div>' +
       '<div class="demain-bon monte" aria-hidden="true"><p class="bon-tt">Bon de commande</p><p class="bon-nom">' + e(NOM) + '</p><p class="bon-q">Pour demain, vers 7 h 30</p>' +
       '<p class="bon-l"><b>2</b>' + e(L_PAINS[0].nom) + (/baguette/i.test(L_PAINS[0].nom) ? ', pas trop cuite' : '') + '</p><p class="bon-l"><b>4</b>' + e(L_VIENN[0].nom) + '</p><p class="bon-l"><b>4</b>' + e(L_VIENN[1].nom) + '</p><p class="bon-a">Au nom de : vous</p></div>' +
@@ -340,7 +340,7 @@
       'Le levain, c’est de la farine et de l’eau qui fermentent toutes seules, nourries chaque jour. Il fait lever la pâte lentement : le pain y gagne du goût, une mie plus dense, et il se garde plusieurs jours.' :
       'La baguette de tradition française, c’est un décret de 1993 qui la définit : farine de blé, eau, sel, levain ou levure, et rien d’autre. Ni additif, ni congélation à aucun moment. Le reste, c’est le temps et la main.';
     return '<section class="ptete s de-f a-f"><div class="ptete-g">' +
-      '<div class="ptete-t">' + kicker('4 h', 'Le pain') + titre('Le pain du jour, <em>cuit cette nuit.</em>', 'h1') +
+      '<div class="ptete-t">' + kicker('4 h', 'Le pain') + titre('Cuit cette nuit, <em>vendu ce matin.</em>', 'h1') +
       '<p class="monte">' + (LEVAIN ? 'Des pains au levain naturel, à la croûte épaisse, qui se gardent.' : 'Des baguettes, des pains de campagne, des pains spéciaux : tout sort du four avant l’ouverture.') + '</p>' +
       '<p class="cuisson monte" aria-hidden="true"><span class="c0">Blanche</span><span class="c1">Dorée</span><span class="c2">Bien cuite</span></p></div>' +
       '<figure class="croute" id="croute"><span class="cr-in">' + img('croute', 'La croûte d’un pain en très gros plan', 'cr-d', { vite: true, sizes: '(min-width: 900px) 55vw, 100vw' }) +
@@ -426,7 +426,7 @@
       (MAIL ? '<a class="bt" id="cm-mail" href="#">Par mail</a>' : '') +
       (!TEL && !MAIL ? '<p class="vide-l">Ici, votre numéro : la commande partira vers lui.</p>' : '');
     return '<section class="ctete s de-a a-a"><div class="enveloppe ctete-g">' + '<div>' + kicker('6 h', 'Commander') + titre('Votre commande pour demain, <em>mise de côté.</em>', 'h1') + '</div>' +
-      '<p class="monte ctete-p">Composez-la ici : le bon de commande s’écrit à côté. Vous l’envoyez par SMS, ou vous appelez. Rien ne part tout seul, et on règle en passant.</p></div></section>' +
+      '<p class="monte ctete-p">Composez-la ici, envoyez-la par SMS ou appelez. On règle en passant.</p></div></section>' +
       '<section class="cmd s de-b a-c"><div class="enveloppe cmd-g">' +
       '<form class="cm-f" id="cm-f" onsubmit="return false">' +
       '<fieldset class="cm-g"><legend>Pour quand ?</legend><div class="puces" id="cm-j"></div><label class="cm-autre" id="cm-autre" hidden><span>Le</span><input type="date" id="cm-date"></label><p class="cm-note" id="cm-jn"></p></fieldset>' +
@@ -532,7 +532,7 @@
   /* ---------------- arrivées au défilement ---------------- */
   var vigie = new IntersectionObserver(function (es) {
     es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); vigie.unobserve(x.target); } });
-  }, { rootMargin: '0px 0px -7% 0px', threshold: .06 });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: .06 }); /* 10/12 : un peu plus haut dans l'écran */
   function observer(page) {
     $$('.tm, .kicker, .ph, .monte, .tuile, .et-i, .semaine li, .mot', page).forEach(function (el) {
       if (el.classList.contains('vu')) return;
@@ -807,7 +807,7 @@
       var quand = (jours(base, jour) === 1 ? 'demain, ' : '') + joliJour(jour) + ', vers ' + hm(heure);
       $('#bon-q').textContent = 'Pour ' + quand;
       var ls = $('#bon-ls');
-      if (!l.length) ls.innerHTML = '<p class="bon-vide">Ajoutez un pain, un croissant ou un gâteau : la ligne s’écrit ici.</p>';
+      if (!l.length) ls.innerHTML = '<p class="bon-vide">Ajoutez un pain, un croissant ou un gâteau.</p>';
       else ls.innerHTML = l.map(function (x) {
         var neuf = avant[x.k] !== x.n + x.t + (x.s || '');
         return '<p class="bon-l' + (neuf ? ' neuf' : '') + '"><b>' + x.n + '</b><span>' + e(x.t) + (x.s ? '<br><i>' + e(x.s) + '</i>' : '') + '</span></p>';

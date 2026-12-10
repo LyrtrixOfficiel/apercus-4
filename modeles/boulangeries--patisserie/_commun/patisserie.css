@@ -450,9 +450,9 @@ html.calme .attente-cit { opacity: .55; }
   .atelier { padding: 10vh 22px; }
   .atelier-photos { height: 110vw; }
   .compo-colle { position: relative; height: auto; padding: 96px 22px 12px; gap: 12px; }
-  .gateau { width: 66vw; }
+  .gateau { width: 50vw; }
   .plaque { top: 64%; }
-  .compo-visuel { position: sticky; top: calc(-96px - 20vw); z-index: 2; background: var(--c); transition: background-color .9s; box-shadow: 0 16px 24px -20px rgba(0,0,0,.35); }
+  .compo-visuel { position: sticky; top: calc(-96px - 24vw); z-index: 2; background: var(--c); transition: background-color .9s; box-shadow: 0 16px 24px -20px rgba(0,0,0,.35); }
   .compo-form { padding: 20px 22px 10vh; }
   .duo { grid-template-columns: 1fr; }
   .bon { padding: 24px; }
@@ -473,3 +473,25 @@ html.calme .attente-cit { opacity: .55; }
   .pied-cols { grid-template-columns: 1fr; gap: 40px; }
   .pied-bas { flex-direction: column; align-items: flex-start; }
 }
+
+/* 10/12 : accueil raccourci au téléphone (13 000 px avant). Les pièces passent en fiches compactes (photo à gauche,
+   nom à droite, les notes restent sur la page de la carte), la matière défile plus court, l'arche et l'appel rapetissent. */
+@media (max-width: 760px) {
+  .moment { padding: 8vh 22px; gap: 28px; }
+  .moment-photo { height: 46vh; }
+  .coll-tete { padding: 10vh 22px 2vh; }
+  .piece { grid-template-columns: 36vw minmax(0, 1fr); gap: 18px; align-items: center; padding: 5vh 22px; }
+  .piece-visuel .rond, .piece-cadre { width: 36vw; }
+  .piece .ref { font-size: 15px; margin-bottom: 6px; }
+  .piece .titre { font-size: 26px; }
+  .piece-sous { font-size: 17px; margin-top: 6px; }
+  .piece .notes { display: none; }
+  .piece-pied { grid-column: 1 / -1; margin-top: 4px; gap: 8px 20px; }
+  .matiere { height: calc(var(--n) * 50vh + 100vh); }
+  .appel { padding: 9vh 22px; }
+  .appel-rond .rond { width: 62vw; margin-right: -14vw; }
+}
+
+/* 10/12 seconde passe : apparitions un peu plus lentes, qu'on en profite */
+.titre .m > span { transition: transform 1.25s cubic-bezier(.2,.75,.2,1) calc(var(--i) * 85ms); }
+.corps { transition: opacity 1.1s .25s, transform 1.15s .25s cubic-bezier(.2,.7,.2,1); }

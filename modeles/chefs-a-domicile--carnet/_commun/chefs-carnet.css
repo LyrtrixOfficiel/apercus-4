@@ -539,3 +539,29 @@ html.ouverture .heros :is(.h-metier,.h-mots,.h-cuisine,.boutons,.h-marche,.h-jou
 @media (max-width:860px){
   .hb-photo{margin-bottom:2.2em}
 }
+/* 10/12, passe qualité : au téléphone, le cercle à la main ne déborde plus sur les mots voisins ; les légendes du collage du marché ne sont plus coupées par « ... » */
+@media (max-width:860px){
+  .trace.rond svg{left:-3%;width:106%;top:-6%;height:112%}
+  .mt-photos .collee figcaption{overflow:visible;text-overflow:clip;bottom:auto;top:calc(100% + 2px);left:-14px;right:-14px;font-size:calc(var(--mk) * 12px);line-height:1.1}
+  .mt-photos{aspect-ratio:.92}
+  .pm-0{height:40%}.pm-1{height:37%}.pm-2{top:53%;height:37%}.pm-3{top:51%;height:39%}
+}
+/* 10/12, passe qualité : la couverture n'est plus un aplat. Toile de reliure (trame serrée et fibres), dos plus sombre
+   avec ses nervures, filet estampé à froid autour de l'étiquette, lumière qui tombe du coin haut gauche, coins usés. */
+.ouv-recto{background-image:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .045' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E"),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='u'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045 .9' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23u)'/%3E%3C/svg%3E"),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px),
+  repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px),
+  linear-gradient(90deg,rgba(0,0,0,.38) 0,rgba(0,0,0,.22) 5.5%,rgba(255,255,255,.06) 6%,rgba(0,0,0,.18) 6.6%,transparent 8%),
+  radial-gradient(ellipse 90% 70% at 18% 12%,rgba(255,255,255,.16),transparent 62%),
+  radial-gradient(ellipse 120% 90% at 85% 100%,rgba(0,0,0,.32),transparent 60%);
+  background-size:180px 180px,180px 180px,auto,auto,auto,auto,auto}
+.ouv-recto::before{content:"";position:absolute;inset:clamp(18px,3.2vw,46px) clamp(18px,3.2vw,46px) clamp(18px,3.2vw,46px) calc(8% + clamp(14px,2vw,30px));border:1px solid rgba(0,0,0,.28);box-shadow:1px 1px 0 rgba(255,255,255,.09),inset 1px 1px 0 rgba(255,255,255,.07);border-radius:2px;pointer-events:none}
+.ouv-recto::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(circle at 100% 0,rgba(255,255,255,.14),transparent 34px),
+  radial-gradient(circle at 100% 100%,rgba(255,255,255,.12),transparent 40px);mix-blend-mode:soft-light}
+/* 10/12, seconde passe présentation : les apparitions au défilement, un peu plus lentes */
+.js .rv>*{transition:opacity 1.15s cubic-bezier(.2,.7,.2,1),transform 1.25s cubic-bezier(.2,.7,.2,1)}
+.js .rv>*:nth-child(2){transition-delay:.16s}.js .rv>*:nth-child(3){transition-delay:.32s}
+.js .rv>.marge{transition-delay:.7s}

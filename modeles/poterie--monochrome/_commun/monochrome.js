@@ -33,11 +33,11 @@
 
   var PAGES = [
     { id: 'exposition', r: 'I', t: 'L’exposition' },
-    { id: 'pieces', r: 'II', t: 'Les pièces' },
-    { id: 'apprendre', r: 'III', t: 'Apprendre' },
-    { id: 'atelier', r: 'IV', t: 'L’atelier' },
-    { id: 'offrir', r: 'V', t: 'Offrir' },
-    { id: 'venir', r: 'VI', t: 'Venir' }
+    { id: 'pieces', r: 'II', t: 'Les pièces', h: 'Catalogue' },
+    { id: 'apprendre', r: 'III', t: 'Apprendre', h: 'Les cours' },
+    { id: 'atelier', r: 'IV', t: 'L’atelier', h: 'Sur place' },
+    { id: 'offrir', r: 'V', t: 'Offrir', h: 'En cadeau' },
+    { id: 'venir', r: 'VI', t: 'Venir', h: 'Réserver' }
   ];
   var PAGE_DE = {}; PAGES.forEach(function (p) { PAGE_DE[p.id] = p; });
 
@@ -253,7 +253,7 @@
     return '<' + tag + ' class="geant' + (cls ? ' ' + cls : '') + '" data-r data-texte="' + e(texte) + '" data-fit="' + fit + '"' + (mobile ? ' data-fit-mobile="' + mobile + '"' : '') + '><span class="ligne"><span>' + e(texte) + '</span></span></' + tag + '>';
   }
   function titreSalle(p, droite) {
-    return '<header class="titre-salle"><div class="haut"><p class="etiq"><span class="n">Salle ' + p.r + '</span>' + e(NOM) + '</p><p class="etiq gris">' + (droite || e(VILLE)) + '</p></div>' + geant('h1', p.t, '1,.27', '', '1,.2') + '</header>';
+    return '<header class="titre-salle"><div class="haut"><p class="etiq"><span class="n">Salle ' + p.r + '</span>' + e(NOM) + '</p><p class="etiq gris">' + (droite || e(VILLE)) + '</p></div>' + geant('h1', p.h || p.t, '1,.27', '', '1,.2') + '</header>';
   }
 
   /* ---------- Coordonnées ---------- */
@@ -330,7 +330,7 @@
   var compte = {}; PIECES.forEach(function (p) { compte[p.forme] = (compte[p.forme] || 0) + 1; });
   var puces = '<button class="puce" type="button" data-filtre="" aria-pressed="true">Tout <span class="c">' + PIECES.length + '</span></button>' +
     Object.keys(FORMES_NOMS).filter(function (k) { return compte[k]; }).map(function (k) { return '<button class="puce" type="button" data-filtre="' + k + '" aria-pressed="false">' + FORMES_NOMS[k][0] + ' <span class="c">' + compte[k] + '</span></button>'; }).join('');
-  html += '<section class="salle" id="p-pieces" data-page="pieces">' + titreSalle(PAGE_DE.pieces, 'Catalogue, ' + PIECES.length + ' pièces') +
+  html += '<section class="salle" id="p-pieces" data-page="pieces">' + titreSalle(PAGE_DE.pieces, PIECES.length + ' pièces uniques') +
     '<div class="bloc serre"><div class="entete-bloc"><p class="chapeau" data-r>Chaque pièce a son numéro et son cartel : la forme, la terre, l’émail, la cuisson. Ici tout est en noir et blanc ; touchez une pièce pour la voir en couleur.</p></div>' +
     '<div class="filtres" role="group" aria-label="Trier par forme">' + puces + '</div>' +
     '<div class="catalogue" id="catalogue">' + PIECES.map(function (p) { return oeuvre(p, false); }).join('') + '</div></div>';
@@ -342,8 +342,8 @@
   html += '</section>';
 
   /* ----- III. Apprendre ----- */
-  html += '<section class="salle" id="p-apprendre" data-page="apprendre">' + titreSalle(PAGE_DE.apprendre, 'Cours et stages') +
-    '<div class="bloc serre"><div class="entete-bloc"><p class="chapeau" data-r>Pas besoin de savoir dessiner ni d’être « doué de ses mains ». La terre s’apprend en la touchant, et la première séance suffit pour comprendre si on y revient.</p></div>' +
+  html += '<section class="salle" id="p-apprendre" data-page="apprendre">' + titreSalle(PAGE_DE.apprendre, 'Initiation, cours, stages') +
+    '<div class="bloc serre"><div class="entete-bloc"><p class="chapeau" data-r>Une première séance pour essayer, des cours pour progresser, des stages pour aller plus loin.</p></div>' +
     '<div class="formules" role="table" aria-label="Les formules"><div class="entetes" role="row"><span>Formule</span><span>Ce qu’on y fait</span><span>Pour qui</span><span>Tarif</span><span></span></div>' +
     LISTE_FORMULES.map(function (k) {
       var f = FORMULES[k];
@@ -460,7 +460,7 @@
   /* ----- VI. Venir ----- */
   var QUOI = [['initiation', 'Une première séance'], ['cours', 'Des cours réguliers'], ['stage', 'Un stage'], ['enfant', 'Un atelier enfant'], ['groupe', 'Un atelier en groupe'], ['piece', 'Une pièce'], ['bon', 'Un carton cadeau']];
   html += '<section class="salle" id="p-venir" data-page="venir">' + titreSalle(PAGE_DE.venir, 'Faire une demande') +
-    '<div class="bloc serre"><div class="entete-bloc"><p class="chapeau" data-r>Composez votre billet : il devient un message, qui part de votre téléphone. Rien n’est réservé ni payé ici ; l’atelier vous répond.</p></div>' +
+    '<div class="bloc serre"><div class="entete-bloc"><p class="chapeau" data-r>Dites ce qui vous tente et quand : l’atelier vous répond pour fixer la séance.</p></div>' +
     '<div class="billet-zone"><div class="reglages">' +
     '<div class="champ"><span class="lbl">Je voudrais</span><div class="puces" id="d-quoi">' + QUOI.map(function (x, i) { return '<button class="puce" type="button" data-v="' + x[0] + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
     '<div class="champ" id="d-combien-z"><span class="lbl">Combien de personnes</span><div class="compteur"><button type="button" id="d-moins" aria-label="Une personne de moins">−</button><output id="d-n">1</output><button type="button" id="d-plus" aria-label="Une personne de plus">+</button></div></div>' +
@@ -721,7 +721,7 @@
     if (MAIL) h += '<a class="bt' + (MOB ? ' creux' : '') + '" href="mailto:' + e(MAIL) + '?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(msg) + '">Par mail</a>';
     if (!MOB && TEL) h += '<a class="bt sans" href="tel:' + telUrl(TEL) + '">Appeler</a>';
     h += '<button class="bt creux sans copier" type="button" data-msg="' + e(msg) + '">Copier le message</button>';
-    h += '<p class="note">Rien ne part tout seul : le message s’ouvre sur votre téléphone et c’est vous qui l’envoyez.</p>';
+    h += '<p class="note">Le message s’ouvre sur votre téléphone, prêt à partir.</p>';
     return h;
   }
   document.addEventListener('click', function (ev) {
@@ -865,4 +865,47 @@
   })();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ajusterTout(); tic(); });
   window.addEventListener('load', function () { ajusterTout(); if (lenis) lenis.resize(); });
+})();
+
+/* 10/12 (passe qualité) : espaces insécables devant ? ! : ; » et après « (jamais de signe seul en début de ligne),
+   et questions (details) qui s'ouvrent et se ferment en glissant au lieu de sauter. */
+(function () {
+  var re = / ([?!:;»])|« /;
+  function insec(racine) {
+    var tw = document.createTreeWalker(racine || document.body, NodeFilter.SHOW_TEXT, null), n, l = [];
+    while ((n = tw.nextNode())) if (re.test(n.data) && !(n.parentElement && n.parentElement.closest('script,style,textarea'))) l.push(n);
+    l.forEach(function (t) { t.data = t.data.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« '); });
+  }
+  function glisse() {
+    document.querySelectorAll('details:not([data-glisse])').forEach(function (d) {
+      var s = d.querySelector('summary'); if (!s) return;
+      d.setAttribute('data-glisse', '');
+      s.addEventListener('click', function (ev) {
+        if (!d.animate) return;
+        ev.preventDefault();
+        var ouvrir = d._anim ? !d._ouvre : !d.open;
+        var h0 = d.getBoundingClientRect().height;
+        if (d._anim) { d._anim.cancel(); }
+        d.style.overflow = 'hidden'; d.style.boxSizing = 'border-box';
+        d.open = true;
+        var cs = getComputedStyle(d);
+        var ferme = s.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+        d.style.height = 'auto';
+        var ouvert = d.getBoundingClientRect().height;
+        d.style.height = '';
+        var h1 = ouvrir ? ouvert : ferme;
+        d._ouvre = ouvrir;
+        var a = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: ouvrir ? 520 : 380, easing: 'cubic-bezier(.25,.8,.25,1)' });
+        d._anim = a;
+        var corps = Array.prototype.filter.call(d.children, function (c) { return c !== s; });
+        corps.forEach(function (c) { c.animate({ opacity: ouvrir ? [0, 1] : [1, 0] }, { duration: ouvrir ? 520 : 260, easing: 'ease' }); });
+        a.onfinish = function () { d._anim = null; d.open = ouvrir; d.style.overflow = ''; d.style.boxSizing = ''; };
+      });
+    });
+  }
+  var attente = 0;
+  function tout() { attente = 0; insec(); glisse(); }
+  function bientot() { if (!attente) attente = requestAnimationFrame(tout); }
+  function go() { tout(); new MutationObserver(bientot).observe(document.body, { childList: true, subtree: true, characterData: true }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

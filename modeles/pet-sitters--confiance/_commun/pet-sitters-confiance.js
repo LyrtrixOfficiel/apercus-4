@@ -231,7 +231,7 @@
 
   /* ----- 2. Les gardes : le tableau des clés ----- */
   h.push('<section class="page" id="page-gardes" data-page="gardes" aria-label="Les gardes">');
-  h.push('<div class="ep"><div class="cadre"><div><p class="sur" data-r>Les gardes</p><h2 class="t2" data-r>Le tableau <em>des clés.</em></h2></div><div><p class="chapo" data-r="2">Chaque garde a sa clé. Prenez celle qui correspond à votre absence : sa fiche s’ouvre à côté.</p>' + (formules ? '' : '<p data-r="3" style="margin:14px 0 0">' + emp('Ici, vos formules à vous') + '</p>') + '</div></div></div>');
+  h.push('<div class="ep"><div class="cadre"><div><p class="sur" data-r>Les gardes</p><h2 class="t2" data-r>Le tableau <em>des clés.</em></h2></div><div><p class="chapo" data-r="2">Chaque garde a sa clé. Prenez celle qui correspond à votre absence : sa fiche s’ouvre.</p>' + (formules ? '' : '<p data-r="3" style="margin:14px 0 0">' + emp('Ici, vos formules à vous') + '</p>') + '</div></div></div>');
   h.push('<div class="tableau-z"><div class="cadre"><div class="tableau" data-r><p class="tt">Tableau des clés</p><div class="barre"></div><div class="crochets" style="--n:' + FORM.length + '" role="group" aria-label="Choisir une garde">' +
     FORM.map(function (k, i) { return '<button class="crochet" type="button" data-garde="' + k + '" aria-pressed="' + (i === 0) + '"><span class="pique"></span><span class="pend">' + cle() + '<span class="tag">' + FORMULES[k].nom + '</span></span></button>'; }).join('') +
     '</div><p class="aide">Touchez une clé pour la prendre.</p><a class="rappel" href="#confiance" data-aller="confiance"><span class="case">' + I.ok + '</span><div><b>Toujours une rencontre d’abord</b><span>Quelle que soit la clé, la garde commence par une visite chez vous, avec votre animal.</span></div></a></div><div class="fiche-g" aria-live="polite"></div></div></div>');
@@ -284,7 +284,7 @@
   /* ----- 5. La demande : la fiche de garde ----- */
   var CONSIGNES = ['Un médicament à donner', 'Un régime particulier', 'Peur de l’orage ou des bruits', 'Ne s’entend pas avec les autres animaux', 'Plantes à arroser', 'Courrier à relever', 'Volets à ouvrir et fermer', 'Clés chez un voisin'];
   h.push('<section class="page" id="page-demande" data-page="demande" aria-label="Votre demande">');
-  h.push('<div class="ep"><div class="cadre"><div><p class="sur" data-r>Votre demande</p><h2 class="t2" data-r>La fiche <em>de garde.</em></h2></div><div><p class="chapo" data-r="2">Remplissez-la comme le mot que vous laisseriez sur la table de la cuisine. Elle part de votre téléphone, par SMS ou par mail : rien n’est envoyé sans vous.</p><p class="saison" data-r="3">' + I.cal + '<span>' + saison() + '</span></p></div></div></div>');
+  h.push('<div class="ep"><div class="cadre"><div><p class="sur" data-r>Votre demande</p><h2 class="t2" data-r>La fiche <em>de garde.</em></h2></div><div><p class="chapo" data-r="2">Votre animal, vos dates, la garde voulue : ' + e(prenom || F.nom) + ' vous répond pour fixer la rencontre.</p><p class="saison" data-r="3">' + I.cal + '<span>' + saison() + '</span></p></div></div></div>');
   h.push('<div class="demande-z"><div class="cadre"><form class="form" onsubmit="return false" novalidate>' +
     '<div class="bloc-f" data-r><h3><small>1</small>Votre animal</h3><div class="rang"><label class="chp">Son nom<input data-lie="nom" type="text" maxlength="24" autocomplete="off" placeholder="Oscar, Mimi..."></label><label class="chp">Race, âge<input data-lie="details" type="text" maxlength="60" autocomplete="off" placeholder="Labrador, 4 ans"></label></div>' +
     '<div class="puces" role="group" aria-label="Son espèce" style="margin-top:12px">' + especesC.map(function (a) { return '<button class="puce" type="button" data-esp="' + a + '">' + NOM_ESP[a] + '</button>'; }).join('') + '</div></div>' +
@@ -296,7 +296,7 @@
     '<div class="bloc-f" data-r><h3><small>5</small>Vous</h3><div class="rang"><label class="chp">Votre prénom<input data-lie="qui" type="text" maxlength="40" autocomplete="given-name"></label><label class="chp">Votre commune<input data-lie="ou" type="text" maxlength="40" autocomplete="address-level2"></label></div></div>' +
     '</form><div class="doc-z" data-r><div class="doc" aria-live="polite"><div class="dt"><div><b>Fiche de garde</b><small>Pour ' + e(prenom || F.nom) + ', ' + e(F.ville) + '</small></div>' + cle('cle-doc') + '</div><dl class="doc-l"></dl>' +
     '<div class="envoi">' + (MOB ? '<a class="bt" data-envoi="sms" href="#">' + I.sms + 'Par SMS</a>' : '') + (F.mail ? '<a class="bt' + (MOB ? ' clair' : '') + '" data-envoi="mail" href="#">' + I.mail + 'Par mail</a>' : '') +
-    '<button class="bt clair' + (MOB && F.mail ? ' large' : '') + '" type="button" data-envoi="copie">' + I.copie + '<span>Copier le texte</span></button></div><p class="envoi-note">Le message s’ouvre sur votre téléphone, prêt à partir : vous le relisez et vous l’envoyez vous-même.</p></div></div></div></div>');
+    '<button class="bt clair' + (MOB && F.mail ? ' large' : '') + '" type="button" data-envoi="copie">' + I.copie + '<span>Copier le texte</span></button></div><p class="envoi-note">Aucun paiement en ligne.</p></div></div></div></div>');
   h.push('</section>');
   h.push('</main>');
 
@@ -384,8 +384,8 @@
     if (CALME || !courante) { montrer(p); return; }
     enCours = true;
     var titre = PAGES.filter(function (x) { return x[0] === p; })[0][1];
-    $('.plaque-nom', portes).textContent = titre;
-    $('.plaque-sous', portes).textContent = F.nom;
+    // 10/12 : la plaque garde le nom de la maison ; elle ne répète plus le titre de la page qui s'ouvre juste après
+    void titre;
     portes.classList.add('sans-trans', 'transit', 'montree', 'ouverte');
     void portes.offsetWidth;
     portes.classList.remove('sans-trans');
@@ -634,4 +634,20 @@
       }
     });
   })();
+})();
+
+/* 10/12 (passe qualité) : typographie française partout, même dans les textes écrits plus tard par le script :
+   espace insécable devant : ; ! ? » et après «, pour qu'aucun signe ne reste seul en début de ligne. */
+(function () {
+  var RX = / ([:;!?»])/g, RX2 = /« /g;
+  function fix(n) {
+    if (n.nodeType === 3) { var v = n.nodeValue; if (v.indexOf(' ') >= 0) { var w = v.replace(RX, ' $1').replace(RX2, '« '); if (w !== v) n.nodeValue = w; } }
+    else if (n.nodeType === 1 && !/^(SCRIPT|STYLE|TEXTAREA|INPUT|PRE)$/.test(n.nodeName)) { for (var c = n.firstChild; c; c = c.nextSibling) fix(c); }
+  }
+  function go() {
+    fix(document.body);
+    new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') fix(m.target); else m.addedNodes.forEach(fix); }); })
+      .observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
 })();

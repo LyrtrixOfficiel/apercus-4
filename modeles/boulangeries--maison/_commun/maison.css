@@ -671,3 +671,11 @@ html.calme .ph .ph-in, .fixe .ph .ph-in { transform: none; }
 html.calme .ga-barre, .fixe .ga-barre { transform: none; }
 .fixe .ph-in img { transform: none; }
 .fixe .cm-paquet { position: static; }
+/* 10/12 : la légende de la saison (« Noël dans 15 jours ») passait à la ligne à cheval sur le cadre au téléphone : elle entre dans le cadre */
+.cm-saison > legend { float: left; width: 100%; margin-bottom: 10px; }
+.cm-saison > legend + * { clear: both; }
+.cm-g legend i { white-space: nowrap; }
+
+/* 10/12 seconde passe : apparitions un peu plus lentes, qu'on en profite */
+.js .rv { transition: opacity 1.2s var(--dur), transform 1.35s var(--dur); }
+.js .titre .m { transition: opacity 1s var(--dur), transform 1.25s var(--dur); transition-delay: calc(var(--i, 0) * 85ms); }

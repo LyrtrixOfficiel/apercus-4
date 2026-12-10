@@ -327,7 +327,7 @@ input[type=range] { width: 100%; accent-color: var(--vif); height: 34px; cursor:
 .tablee { background: var(--rc); }
 .tb-g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4vw; align-items: center; }
 .tb-r { display: flex; align-items: baseline; gap: 12px; font-weight: 700; margin-top: 12px; }
-.tb-r output { font-family: var(--titre); font-weight: var(--tg); font-size: 56px; line-height: 1; color: var(--vif); min-width: 1.4em; }
+.tb-r output { font-family: var(--titre); font-weight: var(--tg); font-size: 56px; line-height: 1; color: var(--vif); min-width: 1.4em; text-align: center; }
 .tb-res { font-size: 20px; margin: 10px 0 18px; }
 .tb-res b { font-family: var(--titre); font-weight: var(--tg); font-size: 46px; color: var(--vif); }
 .tb-pile { position: relative; height: min(56vh, 520px); }
@@ -377,7 +377,7 @@ input[type=range] { width: 100%; accent-color: var(--vif); height: 34px; cursor:
 .rs-b { border: 0; padding: 0; margin: 0 0 30px; }
 .rs-b legend { font-family: var(--titre); font-weight: var(--tg); font-size: clamp(26px, 2.4vw, 38px); margin-bottom: 12px; padding: 0; letter-spacing: var(--serre); }
 .rs-h { display: flex; align-items: baseline; gap: 14px; }
-.rs-h output { font-family: var(--titre); font-weight: var(--tg); font-size: 48px; line-height: 1; color: var(--vif); }
+.rs-h output { font-family: var(--titre); font-weight: var(--tg); font-size: clamp(34px, 10vw, 48px); line-height: 1; color: var(--vif); white-space: nowrap; flex: none; }
 .rs-h span { color: var(--doux); }
 .rs-l { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .rs-i { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 14px; background: rgba(255,255,255,.72); border-radius: 18px; padding: 8px 10px 8px 8px; transition: background .25s, transform .35s cubic-bezier(.2,.9,.3,1.3); }
@@ -385,6 +385,10 @@ input[type=range] { width: 100%; accent-color: var(--vif); height: 34px; cursor:
 .rs-v { height: 56px; display: flex; align-items: center; justify-content: center; }
 .rs-v img { max-height: 56px; width: auto; max-width: 64px; object-fit: contain; }
 .rs-v .vide-prod { width: 52px; height: 52px !important; font-size: 0; padding: 0; border-width: 2px; }
+/* 10/12 : sans photo, la vignette n'est plus un rond blanc vide, elle dit qu'une photo viendra là */
+.rs-v .vide-prod { aspect-ratio: auto; border-radius: 50%; background: color-mix(in srgb, var(--vif) 7%, #fff); border: 2px dashed color-mix(in srgb, var(--vif) 40%, transparent); box-shadow: none; }
+.rs-v .vide-prod i { display: none; }
+.rs-v .vide-prod::after { content: 'photo'; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--vif) 70%, var(--doux)); }
 .rs-n { font-weight: 700; line-height: 1.2; }
 .rs-n small { display: block; font-weight: 500; color: var(--doux); }
 .pas { display: flex; align-items: center; gap: 6px; }
@@ -566,3 +570,53 @@ html.ouvre.ouv-a .heros .nom .m { transition-delay: calc(.42s + var(--i) * 80ms)
   .ry-l { display: grid; grid-auto-flow: column; grid-template-rows: 1fr 1fr; align-items: end; }
   .ry-l .prod { height: 100%; }
 }
+/* 10/12 : « Ouvert maintenant ? », la pancarte « Ouvert », puis encore « Ouvert maintenant » dessous : la légende ne reste que sans horaires */
+.ov-p .pancarte:not(.inconnu) + .pc-c { display: none; }
+@media (max-width: 600px) { .mq-m { letter-spacing: .06em; font-size: 10px; } }
+
+/* ================= 10/12 fin d'après-midi : seconde passe présentation (même DA) ================= */
+
+/* arrivées au défilement : un peu plus lentes, pour qu'on les voie (l'écart entre voisins est posé par le script) */
+.js .monte, .js .kicker { transform: translateY(34px); transition: opacity .95s ease, transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.js .monte.vu, .js .kicker.vu { transform: none; }
+.js .prod { transition: opacity .7s, transform 1.05s cubic-bezier(.2,.9,.25,1.25); }
+.js .tm .m { transition: opacity .7s calc(var(--i) * 85ms), transform 1s cubic-bezier(.2,.9,.25,1.2) calc(var(--i) * 85ms); }
+.js .sm-l li { transition-duration: .9s; }
+
+/* photos : plus de rectangles, des formes de devanture
+   impaires : la baie en arc surbaissé ; paires : le store rayé festonné de la boutique */
+.ch-l .ph, .ga-g .ph { position: relative; isolation: isolate; box-shadow: none; }
+.ch-l .ph:nth-child(odd), .ga-g .ph:nth-child(odd) { border-radius: 50% 50% 20px 20px / 30% 30% 20px 20px; }
+.ch-l .ph:nth-child(even), .ga-g .ph:nth-child(even) { border-radius: 0 0 20px 20px;
+  -webkit-mask-image: radial-gradient(circle 12px at 50% 12px, #000 96%, transparent 100%), linear-gradient(#000, #000);
+  -webkit-mask-size: 24px 24px, 100% calc(100% - 12px); -webkit-mask-position: 0 0, 0 12px; -webkit-mask-repeat: round no-repeat, no-repeat;
+  mask-image: radial-gradient(circle 12px at 50% 12px, #000 96%, transparent 100%), linear-gradient(#000, #000);
+  mask-size: 24px 24px, 100% calc(100% - 12px); mask-position: 0 0, 0 12px; mask-repeat: round no-repeat, no-repeat; }
+.ch-l .ph:nth-child(even)::before, .ga-g .ph:nth-child(even)::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 34px; z-index: 3;
+  background: repeating-linear-gradient(90deg, var(--vif) 0 24px, #fffdf8 24px 48px); background-size: 48px 100%; background-position: 0 0;
+  box-shadow: 0 10px 14px -8px rgba(40,20,10,.35); }
+/* à l'arrivée, le rideau de la boutique remonte et découvre la photo */
+.ch-l .ph::after, .ga-g .ph::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--vif) 10%, #fbf8f3) 0 11px, color-mix(in srgb, var(--vif) 26%, #efe8df) 11px 13px);
+  border-bottom: 8px solid color-mix(in srgb, var(--vif) 55%, var(--encre)); transform: translateY(0);
+  transition: transform 1.35s cubic-bezier(.7,0,.2,1) .2s; }
+.js .ch-l .ph.vu::after, .js .ga-g .ph.vu::after, .calme .ph::after { transform: translateY(-104%); }
+html:not(.js) .ph::after { display: none; }
+.ch-l .ph img, .ga-g .ph img { transition: transform 1.6s cubic-bezier(.2,.8,.2,1) .25s; }
+.js .ch-l .ph:not(.vu) img, .js .ga-g .ph:not(.vu) img { transform: scale(1.12); }
+
+/* passage d'une page à l'autre : le pan de faïence arrive avec son étagère de verre et trois produits de la page suivante */
+.ps-et { position: absolute; left: 50%; top: 56%; transform: translate(-50%, -100%); background: none; box-shadow: none; padding: 0; border-radius: 0; rotate: 0deg;
+  display: flex; align-items: flex-end; justify-content: center; gap: clamp(14px, 3vw, 54px); width: min(92vw, 980px); }
+.ps-et::after { content: ''; position: absolute; left: -4%; right: -4%; bottom: -16px; height: 16px; border-radius: 3px;
+  background: linear-gradient(180deg, rgba(255,255,255,.97) 0 3px, rgba(255,255,255,.62) 4px, rgba(214,232,238,.7)); box-shadow: 0 16px 22px -10px rgba(40,20,10,.28); }
+.ps-et img { height: calc(clamp(140px, 36vh, 360px) * var(--t, .8)); width: auto; max-width: 30%; object-fit: contain; transform-origin: 50% 100%;
+  filter: drop-shadow(0 14px 12px rgba(60,30,10,.25)); }
+.passage.entre .ps-et img { animation: ps-pose .95s cubic-bezier(.2,.9,.25,1.15) calc(.06s + var(--i) * 80ms) both; }
+.passage.entre.sort .ps-et img { animation: ps-reste .72s cubic-bezier(.6,0,.2,1) both; }
+@keyframes ps-pose { from { transform: translateX(34vw) rotate(9deg); } 70% { transform: translateX(-6px) rotate(-2deg); } to { transform: none; } }
+@keyframes ps-reste { from { transform: none; } to { transform: translateX(16vw) rotate(-5deg); } }
+@media (max-width: 760px) { .ps-et { top: 58%; } .ps-et img { height: calc(clamp(90px, 20vh, 170px) * var(--t, .8)); } }
+
+/* 10/12 : « Aujourd'hui » ne passe plus sur les horaires du jour (il suit le texte au lieu d'être posé en bas) */
+.sm-l li i { position: static; margin-top: auto; padding-top: 8px; }

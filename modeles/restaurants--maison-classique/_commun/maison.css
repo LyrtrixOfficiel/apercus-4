@@ -304,6 +304,7 @@ h3{font-size:calc(clamp(34px,3.4vw,62px)*var(--titre-e));margin:.18em 0 .45em}
 .h-an span{font:italic .24em/1 var(--texte);color:var(--rehaut-t);vertical-align:.9em;margin-right:.1em}
 .h-an.vide{color:var(--encre2);font-size:calc(clamp(70px,7vw,120px)*var(--titre-e))}
 .an-vide{display:inline-block;width:2.2em;height:1px;background:var(--encre2);vertical-align:.04em}
+.h-phrase{font:italic 400 calc(clamp(26px,2.6vw,40px)*var(--titre-e))/1.3 var(--titre);color:var(--encre);margin:14px auto 16px;max-width:22em;text-wrap:balance}
 .tablees{padding-top:clamp(90px,16svh,190px);align-items:center}
 .tb-ph{grid-column:1/7}
 .tb-ph .ph-c{aspect-ratio:5/4}
@@ -414,6 +415,7 @@ h3{font-size:calc(clamp(34px,3.4vw,62px)*var(--titre-e));margin:.18em 0 .45em}
 .f-in{display:grid;justify-items:center;gap:10px;text-align:center}
 .f-n{font:400 calc(64px*var(--titre-e))/1 var(--titre);color:var(--rehaut)}
 .f-t{font:400 calc(clamp(56px,7vw,120px)*var(--titre-e))/1.05 var(--titre);margin-bottom:10px}
+.f-t:empty{display:none}
 .f-ombre{position:absolute;inset:0;pointer-events:none;opacity:0}
 .tourne.a .feuille{transform-origin:100% 50%;animation:tourneA .64s cubic-bezier(.45,.05,.3,1) both}
 .tourne.a .f-ombre{background:linear-gradient(90deg,rgba(20,12,4,.0),rgba(20,12,4,.32));animation:ombreA .64s both}
@@ -541,7 +543,9 @@ html.chargement #main,html.chargement .pied,html.chargement .tete,html.chargemen
   .jr-b b{font-size:20px}
   .jr-b small{font-size:8.5px;letter-spacing:.04em}
   .nb-couv{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .vins-col,.vins-l li{grid-template-columns:1fr 60px 60px}
+  .vins-col,.vins-l li{grid-template-columns:1fr 64px 74px}
+  .vins-col{font-size:9.5px;letter-spacing:.08em} /* 10/12 : « la bouteille » tient sur une ligne */
+  .chap h2{font-size:calc(46px*var(--titre-e))} /* 10/12 : titres de chapitre moins massifs au téléphone */
   .hor th,.hor td{padding:10px 5px}
   .hor td{font-size:14.5px;white-space:nowrap}
   .hor tbody th{width:27%;font-size:19px}

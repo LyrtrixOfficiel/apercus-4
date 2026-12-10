@@ -154,14 +154,14 @@
     : barbier ? 'Coupe femme et homme, barbe taillée net : un salon où chacun se retrouve dans le miroir, en mieux.'
     : aCouleur ? 'La coupe qui vous ressemble, la couleur qui vous éclaire : un salon où l’on prend le temps de vous regarder.'
     : 'La coupe qui vous ressemble, faite avec soin : un salon où l’on prend le temps de vous regarder.');
-  var kicker = e(metier) + (ville ? ' <em>à ' + e(ville) + '</em>' : '');
+  var kicker = e(metier) + (ville ? ' <em>à&nbsp;' + e(ville) + '</em>' : '');
 
   /* --- la ligne pour le prospect et l'en-tête --- */
   function apercu() {
     return '<div class="apercu"><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura">' + SCEAU + '</a><p>Aperçu préparé pour <b>' + e(nom) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p></div>';
   }
   function entete() {
-    return '<header class="tete"><a class="marque" href="#accueil" data-aller="accueil"><b>' + e(nom) + '</b><small>' + e(metier) + (ville ? ' à ' + e(ville) : '') + '</small></a>' +
+    return '<header class="tete"><a class="marque" href="#accueil" data-aller="accueil"><b>' + e(nom) + '</b><small>' + e(metier) + (ville ? ' à&nbsp;' + e(ville) : '') + '</small></a>' +
       '<nav class="nav" aria-label="Pages">' + PAGES.map(function (p) { return '<a href="#' + p[0] + '" data-aller="' + p[0] + '">' + p[1] + '</a>'; }).join('') + '</nav>' +
       '<div class="tete-d"><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a>' +
       aller('rendez-vous', 'plein petit', 'Rendez-vous') + '<button class="menu-bt" type="button" aria-expanded="false" aria-controls="menu">Menu</button></div></header>' +
@@ -314,8 +314,8 @@
     var qui = [['moi', 'Pour moi']];
     if (presta.indexOf('homme') >= 0 && femme !== null) qui.push(['homme', 'Pour un homme']);
     if (presta.indexOf('enfant') >= 0) qui.push(['enfant', 'Pour un enfant']);
-    var h = '<section class="rtete s-a">' + lab('Rendez-vous') + t(domicile ? 'Votre *passage*' : 'Votre *rendez-vous*', 1, 'gt geant ajuste', true, ' data-max="200" data-lignes="2"') +
-      '<p class="rv">Composez votre demande : elle part par SMS' + (mail ? ' ou par e-mail' : '') + ' depuis votre téléphone, et ' + (je ? 'je vous réponds' : 'on vous répond') + ' pour fixer le moment. Rien n’est envoyé sans vous.</p>' + miroir('rdv', 'arche', 'px', '(max-width: 900px) 90vw, 26vw', 'Cheveux en mouvement') + '</section>' +
+    var h = '<section class="rtete s-a">' + lab('Votre demande') + t(domicile ? 'Votre *passage*' : 'Votre place *au miroir*', 1, 'gt geant ajuste', true, ' data-max="200" data-lignes="2"') +
+      '<p class="rv">Dites ce que vous voulez et quand : la demande part par SMS' + (mail ? ' ou par e-mail' : '') + ', ' + (je ? 'je vous réponds' : 'on vous répond') + ' pour confirmer l’heure.</p>' + miroir('rdv', 'arche', 'px', '(max-width: 900px) 90vw, 26vw', 'Cheveux en mouvement') + '</section>' +
       '<section class="rdv s-c"><form class="rdv-f" onsubmit="return false">' +
       '<fieldset><legend>Pour qui</legend><div class="puces" data-champ="qui">' + qui.map(function (q, i) { return '<button type="button" class="puce" data-v="' + q[0] + '" aria-pressed="' + (i === 0) + '">' + q[1] + '</button>'; }).join('') + '</div></fieldset>' +
       '<fieldset><legend>Quoi</legend><div class="puces multi" data-champ="quoi">' + presta.map(function (k) { return '<button type="button" class="puce" data-v="' + k + '" aria-pressed="false">' + e(P[k].t) + '</button>'; }).join('') + '</div></fieldset>' +
@@ -355,7 +355,7 @@
   var ouvActive = H.classList.contains('ouverture-active');
   function ouvertureHtml() {
     if (!ouvActive) return '';
-    return '<div id="ouv" class="ouv s-a" aria-hidden="true"><canvas class="ouv-cv"></canvas><div class="ouv-nom"><p class="ouv-t">' + e(nom) + '</p><p class="ouv-k">' + e(metier) + (ville ? ' à ' + e(ville) : '') + '</p></div></div>';
+    return '<div id="ouv" class="ouv s-a" aria-hidden="true"><canvas class="ouv-cv"></canvas><div class="ouv-nom"><p class="ouv-t">' + e(nom) + '</p><p class="ouv-k">' + e(metier) + (ville ? ' à&nbsp;' + e(ville) : '') + '</p></div></div>';
   }
   /* --- le miroir qui passe entre deux pages --- */
   function passe() {
@@ -475,12 +475,12 @@
     enCours = true;
     var p = PAGES[ids.indexOf(id)];
     PS.className = 'passe s-' + TEINTE[id];
-    PST.textContent = p[1]; PSE.textContent = p[1]; PSK.textContent = p[2];
+    /* 10/12 : le miroir porte le nom du salon (plus le mot de l'onglet qu'on vient de cliquer), à sa taille */ PST.textContent = nom; PSE.textContent = nom; PSK.textContent = ''; $('.passe-t', PS).style.fontSize = Math.round(Math.max(30, Math.min(200, innerWidth * 0.84 / (nom.length * 0.56)))) + 'px';
     PS.style.visibility = 'visible';
     var ease = 'cubic-bezier(.7,0,.2,1)';
     PS.animate([{ transform: 'translate3d(101%,0,0)' }, { transform: 'translate3d(0,0,0)' }], { duration: 520, easing: ease, fill: 'forwards' });
     PSE.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 100% 0 0)', offset: 0.35 }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1000, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
-    PST.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 0)', offset: 0.35 }, { clipPath: 'inset(0 0 0 100%)' }], { duration: 1000, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
+    PST.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 0)', offset: 0.35 }, { clipPath: 'inset(0 100% 0 0)' }], { duration: 1000, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
     $('.reflet', PS).animate([{ transform: 'translate3d(-60%,0,0) skewX(-16deg)' }, { transform: 'translate3d(-60%,0,0) skewX(-16deg)', offset: 0.3 }, { transform: 'translate3d(160%,0,0) skewX(-16deg)' }], { duration: 1050, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
     PSK.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 0, offset: 0.45 }, { opacity: 1, transform: 'none' }], { duration: 1000, easing: 'ease-out', fill: 'forwards' });
     setTimeout(function () { montrer(id, cible); }, 760);
@@ -792,4 +792,73 @@
   window.addEventListener('resize', function () { clearTimeout(minuteur); minuteur = setTimeout(function () { mesurer(); auDefilement(window.scrollY); }, 150); });
   window.addEventListener('hashchange', function () { var id = location.hash.replace('#', ''); if (ids.indexOf(id) >= 0 && id !== courante) naviguer(id); });
   window.__miroir = { naviguer: naviguer, choisirNuance: choisirNuance };
+})();
+
+/* ===== Passe qualité du 10/12 : questions qui s'ouvrent en douceur, espaces insécables (pas de « ? » ou « : » seul en début de ligne) ===== */
+(function () {
+  var calme = document.documentElement.classList.contains('calme');
+  function doux(d) {
+    if (d.__doux) return; d.__doux = 1;
+    var s = d.querySelector('summary'); if (!s) return;
+    s.addEventListener('click', function (ev) {
+      if (calme || !d.animate) return;
+      ev.preventDefault();
+      var c = getComputedStyle(d), bord = parseFloat(c.borderTopWidth) + parseFloat(c.borderBottomWidth) + parseFloat(c.paddingTop) + parseFloat(c.paddingBottom);
+      var ferme = s.offsetHeight + bord, debut = d.offsetHeight, ouvrir = !d.open || d.__fermeture;
+      if (d.__anim) d.__anim.cancel();
+      d.style.overflowY = 'clip';
+      if (ouvrir) { d.__fermeture = false; d.open = true; }
+      else d.__fermeture = true;
+      var fin = ouvrir ? d.scrollHeight + parseFloat(c.borderTopWidth) + parseFloat(c.borderBottomWidth) : ferme;
+      var a = d.animate({ height: [debut + 'px', fin + 'px'] }, { duration: ouvrir ? 520 : 420, easing: 'cubic-bezier(.25,.8,.25,1)' });
+      d.__anim = a;
+      a.onfinish = function () { d.__anim = null; if (d.__fermeture) { d.open = false; d.__fermeture = false; } d.style.overflowY = ''; };
+      a.oncancel = function () { d.style.overflowY = ''; };
+    });
+  }
+  var NB = ' ', ESP = ' ';
+  function insec(racine) {
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT), t, liste = [];
+    while ((t = w.nextNode())) { var p = t.parentElement; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName) || p.isContentEditable) continue; liste.push(t); }
+    liste.forEach(function (t) {
+      var v = t.data, n = v.replace(/[ \t\n]+([?!:;»])/g, NB + '$1').replace(/«[ \t\n]+/g, '«' + NB).replace(/(\d)[ \t\n]+(h|min|€|%|km|ans?\b)/g, '$1' + ESP + '$2').replace(/(\d)[ \t\n]+(\d{2}\b)/g, '$1' + ESP + '$2');
+      if (n !== v) t.data = n;
+    });
+  }
+  function tout() { document.querySelectorAll('details').forEach(doux); insec(document.body); }
+  tout();
+  var minu, mo = new MutationObserver(function () { clearTimeout(minu); minu = setTimeout(tout, 60); });
+  mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+})();
+
+/* 10/12 passe qualité : le nom et le métier tiennent dans l'en-tête du téléphone (plus de « ... ») */
+(function () {
+  function fit(el, min) {
+    if (!el) return; el.style.fontSize = '';
+    var f = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth + 1 && f > min) { f -= .5; el.style.fontSize = f + 'px'; }
+  }
+  function ajuste() { fit(document.querySelector('.marque b'), 16); fit(document.querySelector('.marque small'), 9); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajuste);
+  ajuste(); var mr; addEventListener('resize', function () { clearTimeout(mr); mr = setTimeout(ajuste, 120); });
+})();
+
+/* 10/12 seconde passe : dans une liste ou une grille, les éléments apparaissent l'un après l'autre (cascade douce) */
+(function () {
+  function cascade() {
+    var vus = [];
+    document.querySelectorAll('.rv:not([data-cascade])').forEach(function (el) {
+      var p = el.parentElement; if (!p || vus.indexOf(p) >= 0) return; vus.push(p);
+      var fr = [].filter.call(p.children, function (c) { return c.classList.contains('rv'); });
+      fr.forEach(function (c, i) {
+        c.setAttribute('data-cascade', '');
+        if (fr.length < 3 || c.classList.contains('vu') || getComputedStyle(c).transitionDelay !== '0s') return;
+        c.style.transitionDelay = (Math.min(i, 5) * 0.09).toFixed(2) + 's';
+        c.addEventListener('transitionend', function f() { c.style.transitionDelay = ''; c.removeEventListener('transitionend', f); });
+      });
+    });
+  }
+  cascade();
+  var mc, mo = new MutationObserver(function () { clearTimeout(mc); mc = setTimeout(cascade, 30); });
+  mo.observe(document.body, { childList: true, subtree: true });
 })();

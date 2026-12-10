@@ -93,15 +93,15 @@
   function listeFr(l) { return l.length < 2 ? (l[0] || '') : l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1]; }
   var trois = presta.filter(function (k) { return !PRESTA[k].sans && k !== 'remplissage' && k !== 'manucure'; }).slice(0, 3).map(function (k) { return PRESTA[k].n.toLowerCase(); });
   trois[0] = trois[0] ? trois[0][0].toUpperCase() + trois[0].slice(1) : 'Semi-permanent';
-  var accroche = F.accroche || (listeFr(trois) + ' : des ongles nets, une couleur juste, ' + (domicile ? 'posés chez vous avec tout le matériel.' : 'et une heure rien que pour vous.'));
+  var accroche = F.accroche || (listeFr(trois) + ' : des ongles nets, une couleur juste, ' + (domicile ? 'posés chez vous, sans bouger.' : 'et une heure rien que pour vous.'));
 
   var PAGES = [
     { id: 'accueil', menu: 'Accueil', titre: nom },
-    { id: 'carte', menu: 'La carte', titre: 'La carte' },
-    { id: 'teintes', menu: 'Les teintes', titre: 'Les teintes' },
-    { id: 'detail', menu: nailart ? 'Nail art' : 'Inspirations', titre: nailart ? 'Le détail' : 'Les inspirations' },
-    { id: 'lieu', menu: domicile ? 'À domicile' : 'Le salon', titre: domicile ? 'À domicile' : 'Le salon' },
-    { id: 'rdv', menu: 'Rendez-vous', titre: 'Rendez-vous' }
+    { id: 'carte', menu: 'La carte', titre: 'Ce que je pose' },
+    { id: 'teintes', menu: 'Les teintes', titre: 'Essayez sur une main' },
+    { id: 'detail', menu: nailart ? 'Nail art' : 'Inspirations', titre: nailart ? 'Au pinceau' : 'Idées de pose' },
+    { id: 'lieu', menu: domicile ? 'À domicile' : 'Le salon', titre: domicile ? 'Chez vous' : 'Calme et lumineux' },
+    { id: 'rdv', menu: 'Rendez-vous', titre: 'Votre demande' }
   ];
   function page(id) { for (var i = 0; i < PAGES.length; i++) if (PAGES[i].id === id) return PAGES[i]; return PAGES[0]; }
 
@@ -145,7 +145,7 @@
   /* ---------------- l'en-tête ---------------- */
   var nav = PAGES.map(function (p) { return '<a href="#' + p.id + '" data-p="' + p.id + '"' + (p.id === 'rdv' ? ' class="nav-rdv"' : '') + '>' + e(p.menu) + '</a>'; }).join('');
   var tete = '<div class="apercu"><p>Aperçu préparé pour <b>' + e(nom) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a></div>' +
-    '<header class="tete"><a class="marque" href="#accueil"><span class="m-nom">' + e(nom) + '<span class="pt">.</span></span><span class="m-met">' + e(metierCourt) + (domicile ? ' à domicile' : '') + '</span></a>' +
+    '<header class="tete"><a class="marque" href="#accueil"><span class="m-nom">' + e(nom) + '<span class="pt">.</span></span><span class="m-met">' + e(metierCourt) + (domicile ? '<span class="m-dom"> à domicile</span>' : '') + '</span></a>' +
     '<nav class="nav" aria-label="Pages">' + nav + '</nav><button class="bt-menu" type="button" aria-expanded="false" aria-controls="menu-mob">Menu</button></header>' +
     '<div class="menu-mob" id="menu-mob" hidden><nav aria-label="Pages">' + PAGES.map(function (p) { return '<a href="#' + p.id + '" data-p="' + p.id + '">' + e(p.menu) + '<span class="pt">.</span></a>'; }).join('') + '</nav>' +
     '<div class="mm-bas">' + (tel ? '<a class="bt plein" href="' + telLien + '">' + telTxt + '</a>' : '') + '<a class="kz" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura</span></a></div></div>';
@@ -162,17 +162,17 @@
     return '<section class="heros heros-a"><div class="ha-tx">' + tx + '</div>' + photo('heros', { cls: 'h-ph', vite: true, sizes: '(max-width: 760px) 100vw, 40vw' }) + '</section>';
   }
   function manifeste() {
-    var grand = F.description ? '« ' + e(F.description) + ' »' : 'Des ongles nets, une couleur juste, <em class="it">posée avec précision</em>.';
+    var grand = F.description ? '« ' + e(F.description) + ' »' : 'Un geste précis, <em class="it">répété ongle par ongle</em>.';
     var signe = F.description ? (prenom ? e(prenom) + ', ' : '') + e(nom) : e(nom) + ', ' + e(lieuTxt);
     return '<section class="manif"><p class="etiq" data-rev>Le geste</p><p class="manif-t" data-rev>' + grand + '</p><p class="manif-s" data-rev>' + signe + '</p></section>';
   }
   function spread() {
     var p2 = domicile ? 'Je viens chez vous avec la lampe, des limes neuves et les teintes : il vous suffit d’une table et d’un peu de lumière.'
-      : 'Au salon, tout est prêt quand vous arrivez : la table, la lampe, les teintes, et une heure rien que pour vous.';
+      : 'Au salon, tout est prêt quand vous arrivez : la table, la lampe, les teintes.';
     return '<section class="spread">' + photo('spread', { cls: 'sp-ph', sizes: '(max-width: 760px) 100vw, 46vw' }) +
       '<div class="sp-tx">' + etiq('Avant la couleur') + titre('Le soin d’abord', 'h2', 'grand') +
       '<p class="lettrine" data-rev>Une belle pose commence bien avant le vernis. On repousse les cuticules, on lime à la forme choisie, on prépare l’ongle pour que la couleur accroche. Puis viennent les couches fines, chacune passée sous la lampe, jusqu’au brillant final.</p>' +
-      '<p data-rev>C’est ce geste, répété avec précision, qui garde un ongle net pendant des semaines. ' + p2 + '</p>' +
+      '<p data-rev>C’est ce soin qui garde un ongle net pendant des semaines. ' + p2 + '</p>' +
       photo('geste', { cls: 'sp-ph2', sizes: '(max-width: 760px) 60vw, 18vw' }) + '</div></section>';
   }
   function sommaire() {
@@ -181,7 +181,7 @@
       ['teintes', 'Quinze teintes, quatre finitions et six formes à essayer sur une main', 'teinte'],
       ['detail', nailart ? 'French, chrome, dessin fin : le détail en plus' : 'Des idées de couleurs et de formes pour votre prochaine pose', 'g1'],
       ['lieu', domicile ? 'Les communes, ce que j’apporte, l’hygiène' : 'L’adresse, les horaires, l’hygiène', 'lieu'],
-      ['rdv', 'Composez votre demande, elle part de votre téléphone', 'h2']
+      ['rdv', 'Choisissez la prestation et le moment', 'h2']
     ];
     return '<section class="somm"><div class="somm-g">' + etiq('Dans ce site') + titre('Sommaire', 'h2', 'grand') + '</div><ul class="somm-l">' + l.map(function (r) {
       return '<li data-rev><a href="#' + r[0] + '"><span class="s-t">' + e(page(r[0]).menu) + '</span><span class="s-x">' + e(r[1]) + '</span><span class="s-f" aria-hidden="true">→</span></a></li>';
@@ -214,7 +214,7 @@
         photo(slot, { cls: 'pr-ph', sizes: '100vw' }) + '</article>';
     }
     var slots = []; for (var i = 1; i <= 6; i++) slots.push('c' + i); if (pieds.length) slots.push('pieds');
-    return '<section class="pg" data-page="carte">' + pageTete('carte', 'Ce que je pose, ce que cela demande, combien de temps cela tient. Les durées sont celles du métier, à ajuster à vos ongles.') +
+    return '<section class="pg" data-page="carte">' + pageTete('carte', 'Chaque prestation, sa tenue et sa durée. Les durées sont celles du métier, à ajuster à vos ongles.') +
       '<div class="carte"><div class="carte-l"><p class="etiq cat">Les mains</p>' + mains.map(ligne).join('') + (pieds.length ? '<p class="etiq cat">Les pieds</p>' + pieds.map(ligne).join('') : '') +
       '<p class="carte-n" data-rev>Forfaits, cartes cadeaux, mains de mariée : tout ce que vous proposez peut s’ajouter à cette carte.</p></div>' +
       '<div class="carte-v" aria-hidden="true"><div class="cv-in">' + slots.map(function (s, j) { return photo(s, { cls: 'cv' + (j === 0 ? ' on' : ''), sizes: '36vw' }).replace('<figure ', '<figure data-s="' + s + '" '); }).join('') + '<p class="cv-l">Photo d’illustration</p></div></div></div>' +
@@ -226,7 +226,7 @@
     { k: 'carre', n: 'Carré', t: 'Net et graphique. Le bord droit tient bien sur un ongle court.', taper: 1, tip: 10, ex: 7 },
     { k: 'squoval', n: 'Carré arrondi', t: 'Le carré aux coins adoucis : la forme qui va à presque toutes les mains.', taper: 0.98, tip: 22, ex: 3.2 },
     { k: 'ovale', n: 'Ovale', t: 'Douce et classique, elle allonge un peu les doigts.', taper: 0.96, tip: 40, ex: 2 },
-    { k: 'amande', n: 'Amande', t: 'Fine vers la pointe, arrondie au bout : elle affine la main.', taper: 0.74, tip: 62, ex: 1.55 },
+    { k: 'amande', n: 'Amande', t: 'Fine vers la pointe, arrondie au bout : elle affine la main.', taper: 0.74, tip: 62, ex: 1.55 },
     { k: 'ballerine', n: 'Ballerine', t: 'Effilée puis coupée droite. Plutôt sur une longueur moyenne ou longue.', taper: 0.6, tip: 16, ex: 5 },
     { k: 'stiletto', n: 'Stiletto', t: 'En pointe, pour les poses longues et les envies affirmées.', taper: 0.5, tip: 96, ex: 1.12 }
   ];
@@ -308,7 +308,7 @@
   }
   function chemin(p) { return 'M' + p.map(function (q) { return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('L') + 'Z'; }
   function teintes() {
-    return '<section class="pg" data-page="teintes">' + pageTete('teintes', 'Une vraie main, en noir et blanc : seule la couleur des ongles change. Choisissez la teinte et la finition, puis la forme et la longueur. Votre choix part avec votre demande.') +
+    return '<section class="pg" data-page="teintes">' + pageTete('teintes', 'Une vraie main en noir et blanc, seuls les ongles changent. Choisissez la teinte, la finition, puis la forme.') +
       '<div class="nuancier"><div class="nu-ph">' + photo('macro', { cls: 'macro', filtre: 'vx-choix', sizes: '(max-width: 760px) 100vw, 52vw' }) + '<p class="cv-l">Photo d’illustration, recolorée en direct</p></div>' +
       '<div class="nu-d">' + etiq('La teinte') + '<p class="nu-nom" aria-live="polite"><span class="nu-n">' + e(ACCENT.n) + '</span></p>' + lames('lames-nu') +
       '<p class="etiq nu-fe">La finition</p><div class="choix-l fins" role="group" aria-label="Finition">' + FINITIONS.map(function (f, i) { return '<button type="button" class="ch' + (i === 0 ? ' on' : '') + '" data-f="' + f.k + '" aria-pressed="' + (i === 0) + '">' + f.n + '</button>'; }).join('') + '</div></div></div>' +
@@ -331,7 +331,7 @@
       ['Chrome', 'Une poudre polie sur la couleur : un reflet de miroir.'], ['Mat', 'Une finition sans brillance, douce au regard et au toucher.'],
       ['Nacré', 'Un reflet de perle, très léger, qui bouge avec la lumière.'], ['Aura', 'Une tache de couleur floue au centre de l’ongle.'],
       ['Dessin fin', 'Une ligne, un point, une petite fleur : au pinceau, ongle par ongle.']];
-    return '<section class="pg" data-page="detail">' + pageTete('detail', nailart ? 'Le nail art, c’est la précision au pinceau : une ligne, un fondu, un reflet. Les photos arrivent en noir et blanc et prennent leur couleur sous vos yeux.' : 'Des idées pour votre prochaine pose. Les photos arrivent en noir et blanc et prennent leur couleur sous vos yeux.') +
+    return '<section class="pg" data-page="detail">' + pageTete('detail', nailart ? 'Une ligne, un fondu, un reflet. Les photos prennent leur couleur sous vos yeux.' : 'Des idées pour votre prochaine pose. Les photos prennent leur couleur sous vos yeux.') +
       '<div class="galerie' + (aDesVos ? ' a-vos' : '') + '">' + fig.join('') + '</div>' + (aDesVos ? '' : '<p class="cv-l gal-l">Photos d’illustration, à remplacer par vos réalisations</p>') +
       '<section class="lexique"><div class="lx-g">' + etiq('Les mots') + titre('Petit lexique', 'h2', 'grand') + '</div><dl class="lx-l">' + LEX.map(function (l) { return '<div data-rev><dt>' + l[0] + '</dt><dd>' + l[1] + '</dd></div>'; }).join('') + '</dl></section>' +
       '<section class="insta"><p class="insta-t" data-rev>Une idée vue sur Instagram&nbsp;? <em class="it nobr">Montrez-la-moi.</em></p><p data-rev>Une photo de la forme, de la couleur ou du dessin qui vous plaît : on regarde ensemble ce qui ira à vos mains.</p>' +
@@ -356,7 +356,7 @@
         '<div class="plan"><div class="plan-c" data-rev><span class="plan-pt" aria-hidden="true"></span><p>Le plan s’affichera ici</p></div>' + photo('lieu2', { cls: 'li-ph2', sizes: '(max-width: 760px) 100vw, 30vw' }) + '</div>';
     }
     var REGLES = ['Limes et bâtonnets neufs, pour chaque cliente.', 'Pinces et repousse-cuticules nettoyés, puis stérilisés.', 'Mains désinfectées avant la pose, les vôtres et les miennes.', 'Table, lampe et coussin nettoyés entre deux rendez-vous.'];
-    return '<section class="pg" data-page="lieu">' + pageTete('lieu', domicile ? 'Je viens chez vous, ' + e(lieuTxt) + ', avec tout le matériel. Vous restez dans votre fauteuil, je m’occupe du reste.' : 'Un salon calme et lumineux, ' + e(lieuTxt) + '. Vous vous asseyez, je m’occupe du reste.') + h +
+    return '<section class="pg" data-page="lieu">' + pageTete('lieu', domicile ? 'Je viens ' + e(lieuTxt) + ' avec tout le matériel. Vous restez dans votre fauteuil, je m’occupe du reste.' : 'Le salon est ' + e(lieuTxt) + '. Vous vous asseyez, je m’occupe du reste.') + h +
       '<section class="hyg"><div class="hy-g">' + etiq('L’hygiène') + titre('Propre et précis', 'h2', 'grand') + '<p data-rev>Les règles d’hygiène du métier, à chaque rendez-vous.</p></div><ul class="hy-l">' + REGLES.map(function (r) { return '<li data-rev>' + r + '</li>'; }).join('') + '</ul></section>' +
       suite('lieu') + '</section>';
   }
@@ -409,10 +409,10 @@
     var prat = (tel ? '<div><dt>Téléphone</dt><dd><a href="' + telLien + '">' + telTxt + '</a></dd></div>' : '') + (F.mail ? '<div><dt>E-mail</dt><dd><a href="mailto:' + e(F.mail) + '">' + e(F.mail) + '</a></dd></div>' : '') +
       (insta ? '<div><dt>Instagram</dt><dd><a href="https://www.instagram.com/' + e(insta) + '/" target="_blank" rel="noopener">@' + e(insta) + '</a></dd></div>' : '') +
       '<div><dt>' + (domicile ? 'Secteur' : 'Adresse') + '</dt><dd>' + (domicile ? e(lieuTxt.replace(/^./, function (c) { return c.toUpperCase(); })) : (F.adresse ? e(F.adresse) + ', ' : '') + e(ville)) + '</dd></div>';
-    return '<section class="pg" data-page="rdv">' + pageTete('rdv', 'Touchez les mots soulignés pour composer votre demande. Elle s’ouvre ensuite dans les messages de votre téléphone : rien ne part tout seul.') +
+    return '<section class="pg" data-page="rdv">' + pageTete('rdv', 'Choisissez la prestation et le moment, puis envoyez la demande. Touchez un mot souligné pour le changer.') +
       '<div class="phrase-z"><p class="phrase">' + phraseHTML() + '</p><div class="panneau" hidden><p class="etiq pa-t"></p><div class="pa-l"></div></div>' +
       '<label class="mot-l"><span class="etiq">Un mot, si vous voulez</span><textarea class="in-mot" rows="2" placeholder="Une photo d’inspiration à vous montrer, une dépose à prévoir…"></textarea></label>' +
-      '<div class="envoi">' + envoi + '</div><p class="env-n">Le message s’ouvre sur votre téléphone, prêt à partir : vous le relisez et vous l’envoyez vous-même.</p></div>' +
+      '<div class="envoi">' + envoi + '</div></div>' +
       '<div class="prat"><div>' + etiq('Pratique') + '<dl class="prat-l">' + prat + '</dl></div>' +
       '<div class="faq">' + etiq('Les questions') + faq.map(function (q) { return '<div class="q" data-rev><h3>' + q[0] + '</h3><p>' + q[1] + '</p></div>'; }).join('') + '</div></div>' +
       '</section>';
@@ -499,7 +499,7 @@
     if (direct || CALME || courante === null) { montrer(id); return; }
     enCours = true;
     var fe = $('.feuille'), p = page(id);
-    $('.fe-t', fe).innerHTML = colle(mots(e(id === 'accueil' ? nom : p.titre)), '<span class="pt">.</span>');
+    $('.fe-t', fe).innerHTML = '<span class="fe-pt"></span>';
     fe.classList.remove('sort'); fe.classList.add('entre');
     setTimeout(function () {
       montrer(id);
@@ -599,7 +599,7 @@
   function majRecap() {
     var r = $('.recap-t'); if (!r) return;
     var t = teinte(etat.teinte === 'libre' ? VERNIS : etat.teinte);
-    r.innerHTML = 'Votre choix : <b style="--c:' + t.c + '"><i class="pastille"></i>' + e(t.n.toLowerCase()) + '</b>, ' + e(lib('fin')) + ', forme ' + e(lib('forme')) + ', ' + e(lib('lg')) + '.';
+    r.innerHTML = 'Votre choix : <b style="--c:' + t.c + '"><i class="pastille"></i>' + e(t.n.toLowerCase()) + '</b>, ' + e(lib('fin')) + ', forme ' + e(lib('forme')) + ', ' + e(lib('lg')) + '.';
   }
 
   /* ---------------- la phrase à trous ---------------- */

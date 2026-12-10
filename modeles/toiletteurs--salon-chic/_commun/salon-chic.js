@@ -158,6 +158,8 @@
   if (chatsSeuls) PELAGES = PELAGES.filter(function (p) { return p.chat; }).concat([{ id: 'court', nom: 'Le court', pour: 'européen, chartreux, british shorthair', fait: 'Un bain doux si besoin, un brossage qui retire le poil mort, les griffes.', rythme: 'deux fois par an, ou au moment de la mue', d: [1, 1, 1, 1], ph: 'p-ras', chat: true }]);
   var TAILLES = ['Petit', 'Moyen', 'Grand', 'Géant'];
 
+  // planche contact : autant de colonnes qu'il faut pour que les vues remplissent les rangées (pas de case vide)
+  function cpCol(choix, sinon) { for (var i = 0; i < choix.length; i++) if (CONTACT.length % choix[i] === 0) return choix[i]; return sinon; }
   var CONTACT = [
     ['r-bain', 'Le bain', 'L’eau tiède, d’abord sur les pattes, pour qu’il s’habitue.'],
     ['r-bain2', 'Le bain', 'Le shampooing, massé jusqu’à la peau, puis rincé longtemps.'],
@@ -186,7 +188,7 @@
   var tel = MOB || FIX;
   var telAff = F.mobile || F.fixe || '';
   var nav = PAGES.map(function (p) { return '<a href="#' + p[0] + '" data-lien="' + p[0] + '"><small>' + folio(p[0]) + '</small><span>' + e(p[1]) + '</span></a>'; }).join('');
-  var apercu = '<div class="apercu"><p>Aperçu préparé pour <b>' + e(nom) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p>' +
+  var apercu = '<div class="apercu"><p>Aperçu préparé pour <b>' + e(nom) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p>' +
     '<a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a></div>';
   var tete = '<header class="tete"><a class="logo" href="#couverture" aria-label="' + e(nom) + ', couverture"><span class="logo-n">' + e(nom) + '</span><small>' + e(met + ', ' + ville) + '</small></a>' +
     '<nav class="nav" aria-label="Rubriques">' + nav + '</nav>' +
@@ -227,10 +229,10 @@
   var edT = '<h2 class="t-mots r ed-t">' + mots(F.description ? '*Ses mots,* d’abord.' : 'Il ne marche plus *tout à fait pareil.*') + '</h2>';
   var edPh = photo(pro(1) || PH.edito, 'ed-ph', '', '(max-width: 760px) 100vw, 40vw', { px: true });
   var edito = '<section class="edito sec' + (F.description ? '' : ' sans') + '"><div class="ed-g">' + (F.description ? '<p class="sur">Édito</p>' + edT + edPh : edPh) + '</div>' +
-    '<div class="ed-d">' + (F.description ? '' : '<p class="sur">Édito</p>' + edT) + (F.description ? '<blockquote class="cit r"><p>« ' + t(F.description) + ' »</p><cite>' + t(signature) + '</cite></blockquote>' : '') +
+    '<div class="ed-d">' + (F.description ? '' : '<p class="sur">Édito</p>' + edT) + (F.description ? '<blockquote class="cit r"><p>« ' + t(F.description) + ' »</p><cite>' + t(signature) + '</cite></blockquote>' : '') +
     '<p class="lettrine r">' + t('Un ' + (chatsSeuls ? 'chat' : 'chien') + ' qui sort du toilettage ne marche plus tout à fait pareil. Il a le poil léger, les griffes courtes, les oreilles propres, et il le sait. Ce numéro raconte ce qui se passe entre le moment où vous nous le confiez et celui où vous le retrouvez : le bain, le séchage, le brossage, la coupe, et le temps qu’on prend pour qu’il soit bien.') + '</p>' +
     '<p class="r">' + t(je ? 'Chaque rubrique est une page du site. Tournez-les dans l’ordre, ou allez droit au rendez-vous.' : 'Chaque rubrique est une page du site : tournez-les dans l’ordre, ou allez droit au rendez-vous.') + '</p>' +
-    '<p class="sign r">' + t(signature) + '</p></div></section>';
+    (F.description ? '' : '<p class="sign r">' + t(signature) + '</p>') + '</div></section>';
 
   var SOMM_PH = { reportage: PH['r-coupe'], collection: PH['p-frise'] || PH['p-chat'], adresse: pro(2) || PH.lieu, 'rendez-vous': PH.fin };
   var sommaire = '<section class="sommaire sec"><div class="so-t"><p class="sur">Au sommaire</p><h2 class="t-mots r">' + mots('Dans *ce numéro*') + '</h2></div><div class="so-corps"><ul class="so-liste">' +
@@ -291,10 +293,10 @@
     // la planche contact
     '<section class="contact-p inv"><div class="cp-t"><p class="sur">La planche contact</p><h2 class="t-mots r">' + mots('Entourez une vue, *elle passe en grand.*') + '</h2>' +
     '<p class="r">' + t('Le photographe a tout gardé : dix vues de la séance. Touchez-en une, elle s’entoure au feutre et passe en grand tirage.') + '</p></div>' +
-    '<div class="cp-corps"><div class="cp-planche" role="listbox" aria-label="Les vues de la séance">' +
+    '<div class="cp-corps"><div class="cp-planche" style="--c:' + cpCol([5, 4, 6, 3], 4) + ';--cm:' + cpCol([2, 3], 2) + '" role="listbox" aria-label="Les vues de la séance">' +
     CONTACT.map(function (c, i) {
       return '<button class="cp-vue' + (i === 0 ? ' on' : '') + '" type="button" role="option" aria-selected="' + (i === 0) + '" data-i="' + i + '"><span class="cp-n">' + (i + 1) + 'A</span>' + img(PH[c[0]], c[1], '14vw') + CERCLE + '</button>';
-    }).join('') + [0, 1, 2].slice(0, (12 - CONTACT.length % 12) % 4).map(function (x, j) { return '<span class="cp-vide" aria-hidden="true"><span class="cp-n">' + (CONTACT.length + j + 1) + 'A</span></span>'; }).join('') + '</div><figure class="cp-tirage"><span class="cp-cadre"><span class="cp-im">' + img(PH[CONTACT[0][0]], CONTACT[0][1], '(max-width: 760px) 100vw, 40vw') + '</span></span>' +
+    }).join('') + [0, 1, 2, 3, 4].slice(0, (cpCol([5, 4, 6, 3], 4) - CONTACT.length % cpCol([5, 4, 6, 3], 4)) % cpCol([5, 4, 6, 3], 4)).map(function (x, j) { return '<span class="cp-vide" aria-hidden="true"><span class="cp-n">' + (CONTACT.length + j + 1) + 'A</span></span>'; }).join('') + '</div><figure class="cp-tirage"><span class="cp-cadre"><span class="cp-im">' + img(PH[CONTACT[0][0]], CONTACT[0][1], '(max-width: 760px) 100vw, 40vw') + '</span></span>' +
     '<figcaption><small class="cp-num">Vue 1A · ' + e(CONTACT[0][1]) + '</small><span class="cp-leg">' + t(CONTACT[0][2]) + '</span><i>Photos d’illustration</i></figcaption></figure></div></section>';
 
   /* ================= LA COLLECTION ================= */
@@ -348,7 +350,7 @@
     // le portrait de la personne
     '<section class="qui sec inv"><div class="qui-cadre r">' + (pro(4) ? '<span class="ph-i">' + img(pro(4), 'Photo de ' + nom, '(max-width: 760px) 100vw, 30vw') + '</span>' : '<span class="qui-vide">' + emp('Ici, votre portrait') + '</span>') + '</div>' +
     '<div class="qui-txt"><p class="sur">Le portrait</p><h2 class="qui-nom t-mots r">' + mots(prenom ? prenom : 'Derrière ' + nom) + '</h2><p class="qui-met r">' + t(metier + ', ' + ville) + '</p>' +
-    (F.description ? '<blockquote class="pull r">« ' + t(F.description) + ' »</blockquote>' : '<p class="r">' + emp('Ici, quelques mots sur vous : votre parcours, ce que vous aimez dans ce métier, les animaux de la maison.') + '</p>') +
+    ('<p class="r">' + emp('Ici, quelques mots sur vous : votre parcours, ce que vous aimez dans ce métier, les animaux de la maison.') + '</p>') +
     (F.creation ? '<p class="sur r">Depuis ' + e(F.creation) + '</p>' : '') + '</div></section>' +
     // le courrier des lecteurs
     '<section class="courrier sec"><div class="cou-t"><p class="sur">Courrier des lecteurs</p><h2 class="t-mots r">' + mots('Vous nous *écrivez.*') + '</h2><p class="r">' + t('Les questions qu’on nous pose le plus souvent, et nos réponses.') + '</p></div><div class="cou-liste">' +
@@ -364,14 +366,14 @@
   }
   var pRdv = '<section class="rdv"><p class="kick"><b>En couverture</b><span>' + folio('rendez-vous') + '</span><span>' + e(nom) + '</span></p>' +
     '<h1 class="rdv-t t-mots">' + mots('Votre ' + (chatsSeuls ? 'chat' : 'chien') + ' *en couverture.*') + '</h1>' +
-    '<p class="chapo">' + t('Remplissez sa fiche : sa couverture se compose en même temps, et elle devient votre demande. Elle part par SMS ou par mail depuis votre téléphone, rien n’est envoyé tout seul.') + '</p>' +
+    '<p class="chapo">' + t('Demandez un rendez-vous en remplissant sa fiche : sa couverture se compose en même temps.') + '</p>' +
     '<div class="rdv-g"><form class="rdv-f" autocomplete="off" onsubmit="return false">' +
-    (ESPECES.length > 1 ? '<fieldset><legend>Qui vient ?</legend>' + choix('esp', ESPECES) + '</fieldset>' : '<input type="hidden" name="esp" value="' + e(ESPECES[0]) + '">') +
+    (ESPECES.length > 1 ? '<fieldset><legend>Qui vient ?</legend>' + choix('esp', ESPECES) + '</fieldset>' : '<input type="hidden" name="esp" value="' + e(ESPECES[0]) + '">') +
     '<div class="champs2"><label class="champ"><span>Son nom</span><input name="anom" maxlength="24" placeholder="Praline"></label><label class="champ"><span>Sa race</span><input name="race" maxlength="40" placeholder="Caniche, croisé..."></label></div>' +
     '<fieldset class="f-pel"><legend>Son pelage</legend>' + choix('pel', PELAGES.map(function (p) { return p.nom; }), Math.min(2, PELAGES.length - 1)) + '</fieldset>' +
     (chatsSeuls ? '' : '<fieldset class="f-taille"><legend>Sa taille</legend>' + choix('taille', TAILLES, 1) + '</fieldset>') +
     '<fieldset><legend>Ce qu’il lui faut</legend>' + choix('soin', SOINS) + '</fieldset>' +
-    '<fieldset><legend>Quand ?</legend>' + choix('quand', QUAND) + '<div class="ch-opts mom">' + ['Le matin', 'L’après-midi', 'Peu importe'].map(function (o, i) { return '<label><input type="radio" name="mom" value="' + e(o) + '"' + (i === 2 ? ' checked' : '') + '><span>' + e(o) + '</span></label>'; }).join('') + '</div></fieldset>' +
+    '<fieldset><legend>Quand ?</legend>' + choix('quand', QUAND) + '<div class="ch-opts mom">' + ['Le matin', 'L’après-midi', 'Peu importe'].map(function (o, i) { return '<label><input type="radio" name="mom" value="' + e(o) + '"' + (i === 2 ? ' checked' : '') + '><span>' + e(o) + '</span></label>'; }).join('') + '</div></fieldset>' +
     '<div class="champs2"><label class="champ"><span>Votre prénom</span><input name="vnom" maxlength="30" autocomplete="given-name"></label><label class="champ"><span>Un mot (facultatif)</span><input name="mot" maxlength="140" placeholder="Il a peur du séchoir..."></label></div>' +
     '<label class="champ fichier"><span>Sa photo, pour la couverture (facultatif)</span><input type="file" name="photo" accept="image/*"><em>' + t('Elle reste sur votre téléphone : elle n’est pas envoyée.') + '</em></label>' +
     '</form>' +
@@ -384,7 +386,7 @@
     '<div class="rdv-envoi"><div class="rdv-bts">' + (MOB ? '<a class="bt plein env-sms" href="#">' + I.sms + 'Envoyer par SMS</a>' : '') +
     (F.mail ? '<a class="bt env-mail" href="#">' + I.mail + 'Par mail</a>' : '') + (tel ? '<a class="bt" href="tel:' + tel + '">' + I.tel + 'Appeler</a>' : '') +
     '<button class="bt env-copie" type="button">' + I.copie + 'Copier le texte</button></div>' +
-    '<p class="rdv-note">' + t('Rien ne part tout seul : le message s’ouvre dans votre application, vous le relisez, et c’est vous qui l’envoyez.') + '</p>' +
+    '<p class="rdv-note">' + t('Le message s’ouvre dans votre application, prêt à envoyer.') + '</p>' +
     '<p class="rdv-apres"></p></div></div></div></section>';
 
   /* ================= LE PIED : L'OURS ================= */
@@ -398,8 +400,8 @@
     (tel ? '<div><dt>Contact</dt><dd><a href="tel:' + tel + '">' + e(telAff) + '</a></dd></div>' : '') +
     '<div><dt>Photographies</dt><dd>' + e((F.credits || []).join(', ')) + (F.credits && F.credits.length ? ' (Pexels). ' : '') + 'Photos d’illustration, à remplacer par les vôtres.</dd></div>' +
     (F.siret ? '<div><dt>Siret</dt><dd>' + e(F.siret) + '</dd></div>' : '') + '</dl></div></div>' +
-    '<div class="ours-bas"><p>Aperçu préparé pour ' + e(nom) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p>' +
-    '<p class="plait">Cette maquette vous plaît ? Répondez simplement au message.</p>' +
+    '<div class="ours-bas"><p>Aperçu préparé pour ' + e(nom) + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p>' +
+    '<p class="plait">Cette maquette vous plaît ? Répondez simplement au message.</p>' +
     '<a class="kzp" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura<small>Site imaginé par Kazura, créateur de sites pour les indépendants</small></span></a></div></footer>';
 
   /* ---------- assemblage ---------- */
@@ -427,6 +429,20 @@
   /* ================= LES MOUVEMENTS ================= */
   var lenis = null;
   if (!CALME && window.Lenis) lenis = new window.Lenis({ duration: 1.15, smoothWheel: true, wheelMultiplier: 0.95, touchMultiplier: 1.1 });
+  /* 10/12 : les questions s'ouvrent et se ferment en glissant (plus de saut brutal) */
+  document.addEventListener('click', function (ev) {
+    var s = ev.target.closest && ev.target.closest('details > summary');
+    if (!s || CALME) return;
+    var d = s.parentElement;
+    ev.preventDefault();
+    if (d._anim) return;
+    var ouvrir = !d.open, h0 = d.offsetHeight;
+    d.open = ouvrir; var h1 = d.offsetHeight; d.open = true;
+    d.style.overflow = 'hidden';
+    var a = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: ouvrir ? 480 : 380, easing: 'cubic-bezier(.33,.8,.25,1)' });
+    d._anim = a;
+    a.onfinish = a.oncancel = function () { d._anim = null; d.open = ouvrir; d.style.overflow = ''; if (lenis) lenis.resize(); };
+  });
   function enHaut() { if (lenis) lenis.scrollTo(0, { immediate: true }); window.scrollTo(0, 0); }
 
   // les grands titres s'ajustent à la largeur (mesurés une fois, jamais pendant le défilement)
@@ -610,8 +626,8 @@
     $('.mag-nom').classList.toggle('long', nomA.length > 11);
     var desc = [race, estChien && taille ? taille.toLowerCase() + ' gabarit' : '', /lapin/i.test(esp) ? '' : 'poil ' + p.nom.replace(/^Le /, '').toLowerCase()].filter(Boolean).join(', ');
     $('.mag-l1').textContent = desc.charAt(0).toUpperCase() + desc.slice(1);
-    $('.mag-l2').textContent = 'Au programme : ' + soin.charAt(0).toLowerCase() + soin.slice(1);
-    $('.mag-l3').textContent = 'Rendez-vous : ' + quand.toLowerCase() + (mom !== 'Peu importe' ? ', ' + mom.toLowerCase() : '');
+    $('.mag-l2').textContent = 'Au programme : ' + soin.charAt(0).toLowerCase() + soin.slice(1);
+    $('.mag-l3').textContent = 'Rendez-vous : ' + quand.toLowerCase() + (mom !== 'Peu importe' ? ', ' + mom.toLowerCase() : '');
     $('.mag-par').textContent = vnom ? 'Une demande de ' + vnom : 'Une demande à ' + nom;
     if (!photoPerso) { var im = $('.mag-im'); var s = src(PH[p.ph]); if (im.getAttribute('src') !== s) im.setAttribute('src', s); }
     var qui = prenom || nom;
@@ -650,7 +666,7 @@
   var depart = location.hash.slice(1);
   if (depart === 'top' || !CONTENUS[depart]) depart = 'couverture';
   montre(depart);
-  if (!ouv) observe();
+  if (!ouv) observe(); else observe($('.ours')); // 10/12 : sans ouverture (iframe, ?sansbonjour), le titre du pied restait invisible
   marqueNav(depart);
   if (ouv && H.classList.contains('ouverture-active')) {
     if (lenis) lenis.stop();

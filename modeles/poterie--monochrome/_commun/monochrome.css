@@ -622,3 +622,6 @@ html.ouv-tient .couv-txt, html.ouv-tient .couv-meta { opacity: 0 !important; tra
   .compteur output { font-size: 38px; }
   .billet .corps { padding: 20px 18px; }
 }
+
+/* 10/12 : apparitions au défilement un peu plus lentes, pour qu on en profite */
+html.js:not(.calme) [data-r] { transition: opacity 1.25s var(--courbe), transform 1.4s var(--courbe); }

@@ -175,8 +175,8 @@
     evenement: ['Vous recevez : un anniversaire, une soirée d’entreprise, un dîner de gala.', 'Je m’occupe de la musique, du micro et de la lumière, de l’accueil au dernier morceau.', 'Vous, vous profitez de vos invités.'],
     soiree: ['Une soirée habillée mérite mieux qu’une liste de lecture.', 'Je m’occupe de la musique, du micro et de la lumière, du premier verre au dernier morceau.', 'Vous, vous recevez.']
   }[GENRE];
-  var PAGES = [['invitation', 'L’invitation', 'Bienvenue'], ['deroule', 'Le déroulé', 'de ' + heureL(MOMENTS[0].h) + ' au dernier morceau'], ['salle', 'La salle', 'le son, le micro, la lumière'],
-    ['soirees', 'Les soirées', SPES.slice(0, 3).map(function (s) { return SPE[s][0].replace(/^Les? |^La /, '').toLowerCase(); }).join(', ')], ['votre-soiree', 'Votre soirée', 'composez-la, puis envoyez-la']];
+  var PAGES = [['invitation', 'L’invitation', 'Bienvenue'], ['deroule', 'Le déroulé', 'six moments, heure par heure'], ['salle', 'La salle', 'le plan, au dîner puis au bal'],
+    ['soirees', 'Les soirées', 'et les questions qu’on me pose'], ['votre-soiree', 'Votre soirée', 'le programme, sur un carton']];
   var IDS = PAGES.map(function (p) { return p[0]; });
 
   /* ---------- petits morceaux ---------- */
@@ -359,7 +359,7 @@
   var TYPES = [['mariage', 'Un mariage'], ['anniversaire', 'Un anniversaire'], ['entreprise', 'Une soirée d’entreprise'], ['autre', 'Une autre soirée']];
   var ETAT = { type: GENRE === 'mariage' ? 'mariage' : (GENRE === 'evenement' ? 'anniversaire' : 'mariage'), moments: {}, date: '', lieu: '', invites: 120, prenoms: '', mot: '' };
   function pageCompo() {
-    return tetePage('compo', 'Votre soirée', 'Composez votre soirée,<br><em>je vous dis si je suis libre</em>', 'Gardez les moments que vous voulez et réglez l’ambiance de chacun. Votre programme s’écrit à côté, puis il part par SMS ou par mail, depuis votre téléphone.', null) +
+    return tetePage('compo', 'Votre soirée', 'Composez-la,<br><em>je vous dis si je suis libre</em>', 'Gardez les moments que vous voulez et réglez l’ambiance de chacun. Votre programme s’écrit à côté, puis il part par SMS ou par mail, depuis votre téléphone.', null) +
       '<section class="compo"><form class="c-form" id="cForm" novalidate>' +
       '<fieldset class="c-bloc"><legend>Votre fête</legend><div class="c-types" role="radiogroup" aria-label="Votre fête">' + TYPES.map(function (t) {
         return '<button type="button" role="radio" data-type="' + t[0] + '" aria-checked="' + (t[0] === ETAT.type) + '">' + t[1] + '</button>';
@@ -491,7 +491,7 @@
   window.addEventListener('load', relever);
 
   /* apparitions, et animations sans fin mises en pause hors de l'écran */
-  var vigie = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); vigie.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  var vigie = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); vigie.unobserve(x.target); } }); }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 }); /* 10/12 : un peu plus haut dans l'écran */
   var veille = new IntersectionObserver(function (es) { es.forEach(function (x) { x.target.classList.toggle('hors', !x.isIntersecting); }); });
   function observer() { $$('.page:not([hidden]) .monte:not(.vu), .page:not([hidden]) .voile:not(.vu), .page:not([hidden]) .six-m:not(.vu)').forEach(function (el) { vigie.observe(el); }); }
   $$('.veille').forEach(function (el) { veille.observe(el); });
@@ -578,6 +578,10 @@
       OUV.classList.add('ouv-scene');
     }
     var pleine = vw * 0.505;
+    /* 10/12 : au téléphone, le rideau de scène est étroit ; étiré à scaleX(6 ou 7), le velours avait des plis énormes.
+       Au-delà d'un rapport 2,5, les pans changent de largeur au lieu d'être étirés : les plis gardent leur taille. */
+    var parLargeur = !!(scene && larg > 4 && pleine / larg > 2.5);
+    function largeurPans(w) { G.style.width = Dr.style.width = w.toFixed(1) + 'px'; G.style.transform = Dr.style.transform = 'none'; }
     // le nom : un double du vrai, posé exactement sur lui
     var nom = null, L = [], cs = null;
     if (vrai) {
@@ -614,12 +618,14 @@
         nom.style.textShadow = (ombreFin ? ombreFin + ', ' : '') + '0 0 ' + (0.5 * lu).toFixed(3) + 'em color-mix(in srgb, var(--or) ' + Math.round(55 * lu) + '%, transparent)';
       }
       if (k == null) {
-        G.style.transform = Dr.style.transform = OUV.classList.contains('ouv-scene') ? 'scaleX(' + (pleine / larg).toFixed(4) + ')' : 'none';
+        if (parLargeur) largeurPans(pleine);
+        else G.style.transform = Dr.style.transform = OUV.classList.contains('ouv-scene') ? 'scaleX(' + (pleine / larg).toFixed(4) + ')' : 'none';
         return;
       }
       // l'ouverture : le velours se fronce vers les bords, puis s'efface sur les côtés
       if (OUV.classList.contains('ouv-scene')) {
         var u = ease3(k), sx = pleine / larg + (1 - pleine / larg) * u;
+        if (parLargeur) largeurPans(pleine + (larg - pleine) * u); else
         G.style.transform = Dr.style.transform = 'scaleX(' + sx.toFixed(4) + ')';
       } else {
         var a = lisse(0, 0.58, k), b = ease3(lisse(0.45, 1, k));
@@ -768,4 +774,38 @@
     var c = $$('#cMoments input[type=checkbox]'); if (c[2]) { c[2].checked = false; c[2].dispatchEvent(new Event('change', { bubbles: true })); }
     majCarton(); return message();
   };
+})();
+
+/* ===== Passe qualité du 10/12 =====
+   1. Espaces insécables avant ? ! : ; » et après « : plus de ponctuation seule en début de ligne au téléphone.
+   2. Questions (details / summary) : la hauteur glisse à l'ouverture comme à la fermeture, jamais d'à-coup. */
+(function () {
+  var D = document, R = / ([?!:;»])/g;
+  function passe() {
+    if (!D.body) return;
+    var w = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT), n, l = [];
+    while ((n = w.nextNode())) { if ((/ [?!:;»]|« /).test(n.nodeValue) && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) l.push(n); }
+    l.forEach(function (x) { x.nodeValue = x.nodeValue.replace(R, '\u00a0$1').replace(/« /g, '«\u00a0'); });
+  }
+  var prevu = 0;
+  function plus() { if (!prevu) prevu = setTimeout(function () { prevu = 0; passe(); }, 250); }
+  function go() { passe(); new MutationObserver(plus).observe(D.body, { childList: true, subtree: true, characterData: true }); }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', go); else go();
+
+  D.addEventListener('click', function (ev) {
+    var s = ev.target.closest && ev.target.closest('details > summary');
+    if (!s || ev.defaultPrevented) return;
+    var d = s.parentNode;
+    if (!d.animate || D.documentElement.classList.contains('calme')) return;
+    ev.preventDefault();
+    if (d._anim) { d._anim.cancel(); d._anim = null; }
+    var ouvre = !d.open, h0 = d.getBoundingClientRect().height, h1;
+    d.style.overflow = 'hidden';
+    if (ouvre) { d.open = true; h1 = d.getBoundingClientRect().height; }
+    else { d.open = false; h1 = d.getBoundingClientRect().height; d.open = true; }
+    var a = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: ouvre ? 520 : 420, easing: 'cubic-bezier(.3,.7,.2,1)' });
+    d._anim = a;
+    a.onfinish = function () { if (!ouvre) d.open = false; d.style.overflow = ''; d._anim = null; };
+    a.oncancel = function () { d.style.overflow = ''; };
+  });
 })();

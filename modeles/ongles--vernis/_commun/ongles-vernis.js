@@ -242,7 +242,7 @@
     }).join('') + '</ul></section>';
 
   var nuancierAcc = '<section class="nu-acc laque dom">' + coulure('nu-coul', 9, 120) + '<div class="nu-acc-g"><div class="nu-acc-t">' + lab('Le nuancier', 'sur') +
-    '<h2 class="t rv">Choisissez la teinte, <em>la main se vernit</em>.</h2><p class="rv">Teinte, forme, finition : composez vos ongles, et votre choix devient votre demande de rendez-vous, envoyée depuis votre téléphone.</p>' +
+    '<h2 class="t rv">Choisissez la teinte, <em>la main se vernit</em>.</h2><p class="rv">Teinte, forme, finition : composez vos ongles avant le rendez-vous.</p>' +
     bt('Ouvrir le nuancier', 'rdv', 'clair rv') + '</div><div class="nu-acc-c" aria-hidden="true">' +
     [0, 1, 2, 3, 4].map(function (i) { return '<span class="nc" style="--i:' + i + '">' + capsule(teinteDe(i), ORDRE_F[i % 4], ['brillant', 'french', 'chrome', 'mat', 'brillant'][i]) + '<i>' + teinteDe(i).n + '</i></span>'; }).join('') +
     '</div></div></section>';
@@ -264,7 +264,7 @@
 
   /* ---------------- la carte : chaque prestation est un coup de pinceau ---------------- */
   var formesCarte = ['amande', 'ballerine', 'carre', 'rond'];
-  CONTENUS.carte = '<section class="tete-p dom">' + lab('La carte') + '<h1 class="t geant brille rv">' + titreMots('La carte') + '</h1>' +
+  CONTENUS.carte = '<section class="tete-p dom">' + lab('La carte') + '<h1 class="t geant brille rv">' + titreMots('Ce que je pose') + '</h1>' +
     '<p class="intro rv">' + presta.length + ' prestations, ' + (domicile ? 'à domicile.' : 'au salon.') + ' Les durées sont celles d’une séance habituelle ; le temps exact dépend de vos ongles et de ce que vous choisissez.</p>' +
     '<nav class="ct-nav rv" aria-label="Les prestations">' + presta.map(function (k, i) { return '<a href="#carte" data-cible="c-' + k + '" style="--c:' + teinteDe(i).c + '">' + P[k].t + '</a>'; }).join('') + '</nav></section>' +
     presta.map(function (k, i) {
@@ -296,7 +296,7 @@
     if (f === 'aura') return capsule({ c: '#F4E6F0', s: '#E2CBE0' }, 'amande', 'brillant').replace('<ellipse', '<ellipse cx="0" cy="-58" rx="34" ry="46" fill="' + t.c + '" opacity=".8" style="filter:blur(10px)"/><ellipse');
     return capsule(t, 'amande', f);
   }
-  CONTENUS.nailart = '<section class="tete-p dom">' + lab(aNailart ? 'Nail art' : 'Inspirations') + '<h1 class="t geant brille rv">' + titreMots(aNailart ? 'Nail art' : 'Inspirations') + '</h1>' +
+  CONTENUS.nailart = '<section class="tete-p dom">' + lab(aNailart ? 'Nail art' : 'Inspirations') + '<h1 class="t geant brille rv">' + titreMots(aNailart ? 'Au pinceau' : 'Idées de pose') + '</h1>' +
     '<p class="intro rv">' + (aNailart ? 'Un détail sur un ongle ou un motif sur les dix : on choisit ensemble, à partir d’une photo, d’une couleur, d’une envie.' : 'Teintes, formes, finitions : de quoi trouver ce qui vous ressemble avant le rendez-vous.') + '</p></section>' +
     '<section class="pres dom"><div class="pres-t">' + lab('Les finitions') + '<h2 class="t rv">Six manières de <em>briller</em>, ou pas.</h2></div><ul class="pres-l">' +
     FIN_P.map(function (f, i) { return '<li class="rv" style="--i:' + i + ';--d:' + (i * 0.07) + 's">' + capsuleSpeciale(f[1], teinteDe(i)) + '<b>' + f[0] + '</b><span>' + f[2] + '</span></li>'; }).join('') + '</ul></section>' +
@@ -335,7 +335,7 @@
     '<rect x="-62" y="-140" width="124" height="160" fill="url(#g-bord)"/></g></g>' +
     '<path d="M-56,10 C-40,24 40,24 56,10" stroke="#C98B76" stroke-opacity=".5" stroke-width="5" fill="none" stroke-linecap="round"/></svg>';
   var tPrinc = teinteDe(0);
-  CONTENUS.tenue = '<section class="tete-p dom">' + lab('Tenue et soin') + '<h1 class="t geant brille rv">' + titreMots('Tenue et soin') + '</h1>' +
+  CONTENUS.tenue = '<section class="tete-p dom">' + lab('Tenue et soin') + '<h1 class="t geant brille rv">' + titreMots('Faire durer la couleur') + '</h1>' +
     '<p class="intro rv">Ce que tient une pose, pourquoi on revient, et les petits gestes qui font durer la couleur.</p></section>' +
     '<section class="po dom" style="--n1:' + tPrinc.c + ';--n2:' + tPrinc.s + '"><div class="po-vis">' + pousseSvg + '<p class="po-sem" aria-hidden="true"><b>0</b> semaine</p></div><div class="po-t">' + lab('L’ongle pousse') +
     '<h2 class="t rv">L’ongle pousse, <em>le vernis le suit</em>.</h2><p class="rv">Un ongle de main pousse d’environ 3 mm par mois. La couleur monte avec lui, et laisse peu à peu un espace à la base. Faites glisser les semaines.</p>' +
@@ -370,7 +370,7 @@
       ['Une table et deux chaises', 'Une prise électrique pour la lampe', 'De la lumière, près d’une fenêtre si possible', 'Une heure à une heure et demie au calme'].map(function (t) { return '<li class="rv">' + t + '</li>'; }).join('') + '</ul></div></section>' +
       '<section class="ho dom"><div>' + lab('Les disponibilités') + '<h2 class="t rv">Quand passer <em>chez vous</em>.</h2>' + horBloc + '</div><div>' + lab('Me joindre') + contact + bt('Composer ma demande', 'rdv', 'plein') + '</div></section>';
   } else {
-    CONTENUS.lieu = '<section class="tete-p dom">' + lab('Le salon') + '<h1 class="t geant brille rv">' + titreMots('Le salon') + '</h1>' +
+    CONTENUS.lieu = '<section class="tete-p dom">' + lab('Le salon') + '<h1 class="t geant brille rv">' + titreMots('L’adresse') + '</h1>' +
       '<p class="intro rv">Une table, une lampe, des flacons rangés par couleur : on s’assoit, on pose les mains, et on prend son temps.</p></section>' +
       '<section class="sa dom">' + ongle('sal1', 'rond', 'sa-ph1 rv', 'Le salon') + '<div class="sa-i">' + lab('Venir') + '<p class="sa-adr t rv">' + (F.adresse ? e(F.adresse) : ici('Ici, votre adresse')) + '</p><p class="rv">' + e((F.cp ? F.cp + ' ' : '') + ville) + '</p>' +
       contact + '<div class="plan rv" aria-label="Plan d’accès à venir">' + coulure('plan-coul', 5, 60) + '<span>' + ici('Ici, le plan d’accès') + '</span></div></div></section>' +
@@ -411,7 +411,7 @@
     ['Comment annuler ou déplacer ?', 'Par message ou par téléphone, dès que possible : le créneau pourra servir à quelqu’un d’autre.']
   ];
   CONTENUS.rdv = '<section class="tete-p dom">' + lab('Rendez-vous') + '<h1 class="t geant brille rv">' + titreMots('Le nuancier') + '</h1>' +
-    '<p class="intro rv">Choisissez la teinte, la forme et la finition : la main se vernit. Ajoutez la prestation et le jour, et votre demande part par message, depuis votre téléphone.</p></section>' +
+    '<p class="intro rv">Choisissez la teinte, la forme et la finition : la main se vernit. Puis la prestation et le jour, et envoyez la demande.</p></section>' +
     '<section class="nu dom"><div class="nu-vis"><div class="nu-cadre">' + main + '<div class="nu-reflet" aria-hidden="true"></div></div>' +
     '<p class="nu-res" aria-live="polite"><b id="nu-nom">' + TEINTES[t0].n + '</b><span id="nu-det">amande, ' + (PAL === 'chrome' ? 'chrome' : 'brillant') + '</span></p><p class="note">Photo d’illustration.</p></div>' +
     '<form class="nu-f" id="nu-f" novalidate>' +
@@ -427,7 +427,7 @@
     '<div class="nu-env laque"><p class="lab sur">Votre demande</p><p class="nu-msg" id="nu-msg"></p><div class="nu-bts">' +
     (mobile ? '<a class="bt clair" id="nu-sms" href="#">Envoyer par SMS</a>' : '') + (mail ? '<a class="bt ' + (mobile ? 'trait' : 'clair') + '" id="nu-mail" href="#">Envoyer par e-mail</a>' : '') +
     (!mobile && !mail ? (fixe ? '<a class="bt clair" href="tel:' + telUrl(fixe) + '">Appeler le ' + telFr(fixe) + '</a>' : '<span class="ici">Ici, votre numéro ou votre e-mail</span>') : '') +
-    '</div><p class="nu-pt">Rien ne part tout seul : le message s’ouvre sur votre téléphone, vous le relisez et vous l’envoyez.</p></div></form></section>' +
+    '</div></div></form></section>' +
     '<section class="faq dom">' + lab('Questions fréquentes') + '<div class="faq-l">' + FAQ.map(function (q) { return '<details class="rv"><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>'; }).join('') + '</div></section>';
 
   /* ================= la page entière ================= */
@@ -509,7 +509,7 @@
     if (id === actuelle && cible) { var el = document.getElementById(cible); if (el) versY(el.getBoundingClientRect().top + window.scrollY - 90); return; }
     if (sansVolet || calme || enCours) { activer(id, cible); return; }
     enCours = true;
-    $('.vt', volet).textContent = PAGES[ids.indexOf(id)][1];
+    $('.vt', volet).textContent = '';
     volet.classList.remove('sort'); volet.classList.add('entre');
     setTimeout(function () {
       activer(id, cible);
@@ -782,4 +782,48 @@
       requestAnimationFrame(pas);
     });
   }
+})();
+
+/* 10/12, passe qualité : FAQ qui s'ouvrent et se ferment en glissant (plus d'ouverture brutale),
+   et espaces insécables devant : ; ? ! » (plus de ponctuation seule en début de ligne au téléphone). */
+(function () {
+  var SEL = '.faq summary';
+  function insecables() {
+    if (!document.body) return;
+    var tw = document.createTreeWalker(document.body, 4), n, l = [];
+    while ((n = tw.nextNode())) l.push(n);
+    l.forEach(function (t) {
+      if (!t.parentNode || /SCRIPT|STYLE|TEXTAREA/.test(t.parentNode.nodeName)) return;
+      var v = t.nodeValue, w = v.replace(/ ([:;?!»])/g, ' $1').replace(/« /g, '« ');
+      if (w !== v) t.nodeValue = w;
+    });
+  }
+  if (document.readyState === 'complete') insecables(); else window.addEventListener('load', insecables);
+  setTimeout(insecables, 1600);
+  document.addEventListener('click', function (ev) {
+    var s = ev.target.closest && ev.target.closest(SEL);
+    if (!s || !s.parentNode || s.parentNode.tagName !== 'DETAILS') return;
+    ev.preventDefault();
+    var d = s.parentNode;
+    if (d._glisse) return;
+    var r = d.querySelector(':scope > .acc-r');
+    if (!r) { r = document.createElement('div'); r.className = 'acc-r'; r.style.display = 'flow-root'; while (s.nextSibling) r.appendChild(s.nextSibling); d.appendChild(r); }
+    d._glisse = true;
+    r.style.overflow = 'hidden';
+    var fin = function () { r.style.height = ''; r.style.overflow = ''; r.style.transition = ''; r.style.opacity = ''; d.classList.remove('acc-ferme'); d._glisse = false; };
+    if (!d.open) {
+      d.open = true;
+      var h = r.scrollHeight;
+      r.style.height = '0px'; r.style.opacity = '0'; r.offsetHeight;
+      r.style.transition = 'height .55s cubic-bezier(.25,.8,.25,1), opacity .5s ease .08s';
+      r.style.height = h + 'px'; r.style.opacity = '1';
+      setTimeout(fin, 580);
+    } else {
+      d.classList.add('acc-ferme');
+      r.style.height = r.scrollHeight + 'px'; r.offsetHeight;
+      r.style.transition = 'height .45s cubic-bezier(.4,0,.2,1), opacity .3s ease';
+      r.style.height = '0px'; r.style.opacity = '0';
+      setTimeout(function () { d.open = false; fin(); }, 470);
+    }
+  });
 })();

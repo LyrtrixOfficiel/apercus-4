@@ -600,3 +600,9 @@ html.ouvre .heros :is(.hb, .soir, .pelle-note) { transition-delay: .62s; }
 
 /* mode calme : ?calme=1 */
 .calme *, .calme *::before, .calme *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; }
+
+/* ---------- 10/12, seconde passe : plus de bouches de four parmi les photos, et des photos qui montent comme la flamme ---------- */
+.ge-2 .ph, .ch-trio .ph:nth-child(2), .em-g .ph:nth-child(3n+2), .sa-g .ph:nth-child(3n+2) { border-radius: 50% 50% 26px 26px / 34% 34% 26px 26px; }
+.ge-3 .ph, .ca-ph .ph { border-radius: 26px 26px 26px clamp(70px, 10vw, 160px); }
+.ge .ph, .sa-g .ph, .em-g .ph, .ca-ph .ph, .ch-2 .ph, .ch-trio .ph, .co-ph .ph, .re-ph .ph, .ve-ph .ph { clip-path: inset(22% 4% 0 4% round 26px); transition: clip-path 1.5s cubic-bezier(.2, .8, .2, 1); }
+.ge .ph.vu, .sa-g .ph.vu, .em-g .ph.vu, .ca-ph .ph.vu, .ch-2 .ph.vu, .ch-trio .ph.vu, .co-ph .ph.vu, .re-ph .ph.vu, .ve-ph .ph.vu, .calme .ph { clip-path: inset(0 0 0 0); }

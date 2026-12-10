@@ -338,7 +338,7 @@
   function sectionAppel() {
     var js = prochainsJours(3);
     return '<section class="bloc appel"><p class="etiq">Une table ?</p>' + compo('Réserver', 'h2', 'enorme', ' data-fitl') +
-      '<div class="ap-bas"><p data-rv>Choisissez le jour, le service et le nombre de couverts : la demande part depuis votre téléphone, par SMS ou par appel.</p>' +
+      '<div class="ap-bas"><p data-rv>Touchez un jour, la demande part ensuite ' + (MOBILE ? 'par SMS ou par un appel' : 'par un appel') + '.</p>' +
       '<div class="ap-jours" data-rv>' + js.map(function (d) { return '<a href="#reserver" data-jour="' + d.n + '">' + nomJour(d) + '</a>'; }).join('') + '</div></div></section>';
   }
 
@@ -347,7 +347,7 @@
     return '<section class="tete-page"><p class="etiq">' + etiq + '</p>' + compo(titre, 'h1', 'titre-page') + (chapo ? '<p class="chapo" data-rv>' + chapo + '</p>' : '') + '</section>';
   }
   function pageMenu() {
-    var s = tetePage('Le menu', 'Le menu du moment', 'Entrée, plat, dessert : un exemple de menu, composé avec ce que le marché donne ce mois-ci. Choisissez un autre mois pour voir la carte suivre la saison.');
+    var s = tetePage('Le menu', 'La saison dans l’assiette', 'Entrée, plat, dessert : un exemple de menu composé avec le marché du mois. Changez de mois pour voir la carte suivre la saison.');
     s += moment(true);
     var rub = ['Entrées', 'Plats', 'Desserts'];
     s += '<section class="bloc carte"><div class="bloc-tete"><p class="etiq">' + (CARTE ? 'La carte' : 'La carte, en exemple') + '</p>' + compo('La carte', 'h2', 'grand') +
@@ -367,7 +367,7 @@
 
   /* ---------------- page : La maison ---------------- */
   function pageMaison() {
-    var s = tetePage('La maison', 'La maison', 'Une cuisine, une salle, et les gens qui font pousser, pêcher, élever ce qui arrive dans l’assiette.');
+    var s = tetePage('La maison', NOM, 'Une cuisine, une salle, et les gens qui font pousser, pêcher, élever ce qui arrive dans l’assiette.');
     s += '<section class="bloc en-cuisine">' + assiette(PH.assiette2, 'moyenne') +
       '<div class="ec-txt"><p class="etiq">En cuisine</p>' + compo('Tout part du produit.', 'h2', 'grand') +
       '<p data-rv>' + nbsp(DESCR) + '</p><p data-rv>Ici, quelques mots sur le chef et son équipe : d’où ils viennent, ce qu’ils aiment cuisiner, ce qui les fait courir au marché.</p></div></section>';
@@ -396,7 +396,7 @@
   function pageReserver() {
     var jours = [];
     for (var i = 0; i < 14; i++) jours.push(jourPlus(i));
-    var s = tetePage('Réserver', 'Réserver une table', 'Le jour, le service, le nombre de couverts. La demande part depuis votre téléphone : ' + (MOBILE ? 'par SMS ou par appel' : 'par appel') + '. Le restaurant vous confirme.');
+    var s = tetePage('Réserver', 'Une table pour vous', 'Choisissez le jour, le service et le nombre de couverts, puis envoyez la demande ' + (MOBILE ? 'par SMS ou par un appel' : 'par un appel') + '. Le restaurant vous confirme.');
     s += '<section class="bloc resa" data-resa><div class="re-form">' +
       '<fieldset class="re-champ"><legend>Le jour</legend><div class="re-jours">' + jours.map(function (d) {
         var ok = ouvertLe(d.j);
@@ -422,7 +422,7 @@
       var h = HOR ? (HOR[i].length ? HOR[i].map(plage).map(nbsp).join('<br>') : 'Fermé') : '<i>à remplir</i>';
       return '<li class="' + (i === NOW.j ? 'auj' : '') + (HOR && !HOR[i].length ? ' ferme' : '') + '"><span>' + maj(j) + (i === NOW.j ? ' <small>aujourd’hui</small>' : '') + '</span><b>' + h + '</b></li>';
     }).join('');
-    var s = tetePage('Venir', 'Venir', null);
+    var s = tetePage('Venir', 'Nous trouver', null);
     s += '<section class="bloc venir"><div class="ve-adr"><p class="etiq">L’adresse</p>' +
       (adr ? compo(adr.replace(/,\s*\d{5}.*/, ''), 'p', 'adresse') + '<p class="ve-ville" data-rv>' + e(adr.indexOf(',') > 0 ? adr.slice(adr.indexOf(',') + 1).trim() : VILLE) + '</p>' +
         '<a class="bt ligne" href="https://www.openstreetmap.org/search?query=' + encodeURIComponent(adr) + '" target="_blank" rel="noopener">Ouvrir le plan</a>'
@@ -468,6 +468,17 @@
     etatHtml() + (TEL ? '<a class="bt ligne" href="tel:' + telLien(TEL) + '">Appeler, ' + nbsp(TEL) + '</a>' : '') + '<button type="button" class="mt-fermer">Fermer</button></div>' +
     '<main id="contenu">' + PAGES.map(function (p) { return '<div class="page" data-page="' + p[0] + '" hidden>' + contenus[p[0]] + '</div>'; }).join('') + '</main>' + pied() +
     '<div class="rideau" aria-hidden="true">' + [0, 1, 2, 3, 4, 5].map(function (i) { return '<span style="--i:' + i + '"></span>'; }).join('') + '<p class="ri-mot compo"><span class="cp"></span></p></div>');
+  /* 10/12 : espaces insécables devant ? : ! ; » et après « (aucun signe seul en début de ligne au téléphone), aussi sur ce qui s'écrit plus tard */
+  (function () {
+    function passe(r) {
+      if (!r || r.nodeType === 3) { if (r && / [?:!;»]|« /.test(r.nodeValue)) r.nodeValue = r.nodeValue.replace(/ ([?:!;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); return; }
+      if (r.nodeType !== 1) return;
+      var w = D.createTreeWalker(r, NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) { var t = n.nodeValue; if (/ [?:!;»]|« /.test(t)) n.nodeValue = t.replace(/ ([?:!;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); }
+    }
+    passe(D.body);
+    if (window.MutationObserver) new MutationObserver(function (l) { l.forEach(function (m) { for (var i = 0; i < m.addedNodes.length; i++) passe(m.addedNodes[i]); }); }).observe(D.body, { childList: true, subtree: true });
+  })();
 
   /* ---------------- défilement doux ---------------- */
   var lenis = null;
@@ -480,7 +491,7 @@
   /* ---------------- apparitions ---------------- */
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (l) {
     l.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); io.unobserve(x.target); } });
-  }, { rootMargin: '0px 0px -3% 0px', threshold: 0 }) : null;
+  }, { rootMargin: '0px 0px -9% 0px', threshold: 0 }) : null;
   function surveiller(r) { $$('[data-rv]', r).forEach(function (el) { if (el.classList.contains('vu')) return; if (io && !CALME) io.observe(el); else el.classList.add('vu'); }); }
 
   /* ---------------- bandes et assiettes : une seule boucle, sans lecture de mise en page au défilement ---------------- */
@@ -513,7 +524,7 @@
   function avancement(o, y) {
     if (FIXE) return 1;
     var t = o.top - y, fin = o.top - Math.max(0, DOC - VH);
-    var den = Math.max(60, Math.min(VH * 0.62, VH - fin));
+    var den = Math.max(60, Math.min(VH * 0.34, VH - fin)); /* 10/12 : en place dès que la bande est bien entrée (un tiers d écran), plus à mi-écran */
     return (VH - t) / den;
   }
   function boucle(now) {
@@ -549,7 +560,7 @@
     $$('[data-fit]').forEach(function (el) {
       if (!el.offsetParent) return;
       var haut = window.innerHeight * (petit ? 0.34 : { a: 0.5, b: 0.3, c: 0.36 }[DISP]);
-      var max = petit ? 120 : { a: 230, b: 260, c: 320 }[DISP], min = 28, lo = min, hi = max;
+      var max = petit ? 96 : { a: 230, b: 260, c: 320 }[DISP], min = 28, lo = min, hi = max;
       for (var i = 0; i < 14; i++) {
         var m = (lo + hi) / 2; el.style.fontSize = m + 'px';
         if (el.scrollWidth <= el.clientWidth + 1 && el.offsetHeight <= haut) lo = m; else hi = m;
@@ -560,7 +571,7 @@
       if (!el.offsetParent) return;
       var cp = $('.cp', el); el.style.fontSize = '100px';
       var w = cp.scrollWidth || cp.offsetWidth;
-      if (w) el.style.fontSize = Math.min(window.innerWidth * 0.42, 100 * el.clientWidth / w * 0.99) + 'px';
+      if (w) el.style.fontSize = Math.min(window.innerWidth * 0.42, 100 * el.clientWidth / w * 0.99, window.innerWidth < 760 ? 72 : 1e4) + 'px'; /* 10/12 : plus de « Réserver » de 125 px au téléphone */
     });
     /* garde-fou : aucun titre composé ne dépasse sa colonne */
     $$('.compo').forEach(function (el) {
@@ -699,8 +710,8 @@
     if (nom === PAGE) { enHaut(); return; }
     if (sans || CALME || enCours) { montrer(nom); return; }
     enCours = true;
-    var mot = PAGES.filter(function (p) { return p[0] === nom; })[0][1];
-    recomposer($('.ri-mot', rideau), mot);
+    /* 10/12 : le rideau compose le nom de la maison, plus le mot de l'onglet qu'on vient de toucher (il se répétait) */
+    recomposer($('.ri-mot', rideau), NOM);
     rideau.classList.remove('ouvre'); rideau.classList.add('ferme');
     setTimeout(function () {
       montrer(nom);

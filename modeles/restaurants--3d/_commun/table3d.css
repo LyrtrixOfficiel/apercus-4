@@ -478,3 +478,18 @@ html.chargement .tete, html.chargement .apercu, html.chargement #p-table .nom { 
 .calme .ap, .calme .titre-mots .mo > span { opacity: 1; transform: none; }
 .calme .ph-c { clip-path: none; }
 .calme .ph-c img, .calme .mur-p img { transform: none; }
+
+/* ---------------- 10/12, seconde passe : des photos qui ne sont plus toutes des rectangles, des apparitions plus posées ---------------- */
+.ap { transform: translateY(34px); transition: opacity 1.1s ease calc(var(--d, 0) * 110ms + 140ms), transform 1.3s cubic-bezier(.2, .8, .2, 1) calc(var(--d, 0) * 110ms + 140ms); }
+.ap.vu { transform: none; }
+/* arches, comme l'encadrement d'une porte de salle */
+.tr1 .ph-c, .cu-p1 .ph-c, .so-p1 .ph-c, .ve-p .ph-c { border-radius: 999px 999px 4px 4px; }
+/* la photo du plat devient une assiette ronde sur ordinateur */
+@media (min-width: 761px) { .cours-ph .ph-c { aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 10px var(--fond), 0 0 0 11px color-mix(in srgb, var(--t) 14%, transparent), 0 40px 70px -40px rgba(0, 0, 0, 0.45); } }
+/* les petites photos posées de travers, comme des tirages sur la nappe */
+.ma-p2, .tb-p2 { rotate: -2.2deg; }
+.salle-p2, .cu-p3, .so-p3 { rotate: 1.6deg; }
+.ph-c { clip-path: inset(16% 5% 0 5%); transition: clip-path 1.5s cubic-bezier(.2, .8, .2, 1); }
+.ph.vu .ph-c, .vu > .ph-c { clip-path: inset(0 0 0 0); }
+.calme .ap { transform: none; }
+.calme .ph-c { clip-path: none; }

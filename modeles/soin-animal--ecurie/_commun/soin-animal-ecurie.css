@@ -155,7 +155,8 @@ em{font-style:italic}
 /* ---------- les blocs ---------- */
 .bloc{padding:clamp(4.5rem,10vw,10rem) 0;position:relative}
 /* le jour qui baisse puis revient : un long fondu, jamais une couture */
-.fonce{color:var(--sur-sombre);padding:clamp(8rem,16vw,15rem) 0;background:linear-gradient(to bottom,var(--fond) 0,color-mix(in srgb,var(--sombre) 18%,var(--fond)) 5%,color-mix(in srgb,var(--sombre) 55%,var(--fond)) 12%,color-mix(in srgb,var(--sombre) 86%,var(--fond)) 19%,var(--sombre) 26%,var(--sombre) 74%,color-mix(in srgb,var(--sombre) 86%,var(--fond)) 81%,color-mix(in srgb,var(--sombre) 55%,var(--fond)) 88%,color-mix(in srgb,var(--sombre) 18%,var(--fond)) 95%,var(--fond) 100%)}
+/* 10/12 : plus de fondu du clair au très foncé (jugé inutile) : un panneau sombre net aux coins arrondis, posé sur le fond */
+.fonce{color:var(--sur-sombre);padding:clamp(5rem,10vw,9rem) 0;background:var(--sombre);margin:0 clamp(8px,1.4vw,22px);border-radius:clamp(18px,3vw,40px)}
 .fonce .chapo,.fonce .kicker{color:var(--doux-sombre)}
 .veto{background:var(--fond2)}
 .veto .t em{color:var(--accent)}
@@ -452,7 +453,7 @@ textarea{margin-top:.8rem}
   .ls-g{grid-template-columns:1fr;width:100%}
   .mo-t{padding-left:1.6rem}
   .pano{height:auto;aspect-ratio:4/3.6;width:100%}
-  .fonce{padding:9rem 0}
+  .fonce{padding:4.5rem 0}
   .ls-fixe{top:60px;height:auto;z-index:3;background:var(--fond);padding:.5rem .8rem .8rem}
   .ls-cadre{max-height:none}
   .ls-zones{padding:6vh 1.25rem 18vh}
@@ -472,4 +473,16 @@ textarea{margin-top:.8rem}
   .sous{font-size:clamp(.98rem,min(1.2vw,2.3vh),1.28rem);margin-top:1rem}
   .heros .actions{margin-top:1.4rem}
   .h-c .trio{margin-top:1.6rem}
+}
+
+/* 10/12, seconde passe : la phrase du panorama passe en grand sur la photo et glisse plus lentement qu'elle */
+.panorama{position:relative}
+.panorama .pano .ph-in{position:relative}
+.panorama .pano .ph-in::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(15,12,8,.62) 0,rgba(15,12,8,.25) 38%,rgba(15,12,8,0) 62%);pointer-events:none}
+.panorama .pano-t{position:absolute;left:0;right:0;bottom:clamp(4rem,8vw,8rem);z-index:2;pointer-events:none;padding-left:clamp(2rem,5vw,6rem);transform:translate3d(0,var(--pt,0px),0);will-change:transform}
+.panorama .pano-t p{color:#fbf6ec;font-size:clamp(2.4rem,6.6vw,7.4rem);line-height:.98;max-width:11em;margin:0 0 clamp(1.4rem,3vw,3rem);text-shadow:0 2px 40px rgba(0,0,0,.25)}
+.panorama .pano-t em{color:var(--lumiere)}
+@media (max-width:760px){
+  .panorama .pano-t{padding-left:1.4rem;padding-right:1.4rem}
+  .panorama .pano-t p{font-size:clamp(2rem,9.6vw,2.9rem);margin-bottom:2.6rem}
 }

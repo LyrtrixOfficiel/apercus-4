@@ -90,7 +90,10 @@ h3.titre { font-size: clamp(24px, 2.2vw, 32px); }
 .bt-resa { min-height: 42px; padding: 8px 18px; }
 .bt-menu { display: none; margin-left: auto; flex: none; min-height: 44px; padding: 8px 20px; border: 2px solid var(--encre); border-radius: 5px; background: var(--encre); color: var(--papier); font-weight: 650; cursor: pointer; }
 .menu { position: fixed; inset: 0; z-index: 70; background: var(--papier); display: flex; flex-direction: column; padding: 76px 24px 28px; opacity: 0; transform: translateY(-14px); transition: opacity .35s, transform .35s; overflow: auto; }
-.menu.ouvert { opacity: 1; transform: none; }
+.menu.ouvert { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity .35s, transform .35s, visibility 0s; }
+/* 10/12 : fermé, le menu (posé en fixed par-dessus la page) ne doit plus prendre les clics */
+.menu:not(.ouvert) { visibility: hidden; pointer-events: none; transition: opacity .35s, transform .35s, visibility 0s .35s; }
+.menu[hidden] { display: none; }
 .menu-liens { display: flex; flex-direction: column; }
 .menu-liens a { display: flex; flex-direction: column; padding: 12px 0; border-bottom: 1px solid var(--ligne); text-decoration: none; }
 .menu-liens small { font-size: 13px; color: var(--doux); }
@@ -332,3 +335,33 @@ html.en-passage main, html.en-passage .pied { opacity: 0; }
   .marque .titre { font-size: 19px; }
   .apercu { font-size: 11.5px; padding: 6px 12px; }
 }
+/* 10/12 : au téléphone, la liste de la carte prend toute la largeur sous la photo et le titre (avant : une colonne étroite) */
+@media (max-width: 600px) {
+  .ca-cat { grid-template-columns: 84px 1fr; gap: 0 16px; }
+  .ca-texte { display: contents; }
+  .ca-photo { grid-column: 1; grid-row: 1 / span 3; align-self: start; }
+  .ca-texte > * { grid-column: 2; }
+  .ca-texte > .ca-liste { grid-column: 1 / -1; }
+}
+
+/* ================= 10/12, seconde passe : présentation ================= */
+/* Les photos se déroulent comme le store du café (de haut en bas), l'image se pose en dézoomant doucement. */
+.js .photo:not(.vu) { opacity: 1; transform: none; background: transparent; }
+.photo img { clip-path: inset(0 0 0 0); transition: clip-path 1.25s cubic-bezier(.65, 0, .25, 1), transform 2s cubic-bezier(.2, .7, .2, 1); }
+.js .photo:not(.vu) img { clip-path: inset(0 0 100% 0); transform: scale(1.16); }
+.ga-2 img, .vp-grille .photo:nth-child(2) img { transition-delay: .12s; }
+.ga-3 img, .vp-grille .photo:nth-child(3) img { transition-delay: .24s; }
+.ga-4 img, .vp-grille .photo:nth-child(4) img { transition-delay: .36s; }
+/* La galerie porte le feston du store en tête : plus des carrés, des petits stores. */
+.ga-grille .photo { --f: 11px; border-radius: 0 0 6px 6px;
+  -webkit-mask: radial-gradient(var(--f) at 50% var(--f), #000 97%, transparent) 50% 0 / calc(var(--f) * 2) calc(var(--f) * 2) repeat-x, linear-gradient(#000 0 0) 0 var(--f) / 100% 100% no-repeat;
+          mask: radial-gradient(var(--f) at 50% var(--f), #000 97%, transparent) 50% 0 / calc(var(--f) * 2) calc(var(--f) * 2) repeat-x, linear-gradient(#000 0 0) 0 var(--f) / 100% 100% no-repeat; }
+/* Les titres des bandes montent mot à mot. */
+.js .bande .titre:not(.vu) { opacity: 1; transform: none; }
+.bande .titre .mot { transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform 1s cubic-bezier(.2, .7, .2, 1); }
+.js .bande .titre:not(.vu) .mot { opacity: 0; transform: translateY(.55em); }
+.bande .titre .mot:nth-child(2) { transition-delay: .07s; } .bande .titre .mot:nth-child(3) { transition-delay: .14s; }
+.bande .titre .mot:nth-child(4) { transition-delay: .21s; } .bande .titre .mot:nth-child(5) { transition-delay: .28s; }
+.bande .titre .mot:nth-child(6) { transition-delay: .35s; } .bande .titre .mot:nth-child(n+7) { transition-delay: .42s; }
+.fixe .photo img, .calme .photo img { clip-path: none !important; }
+.fixe .bande .titre .mot, .calme .bande .titre .mot { opacity: 1 !important; transform: none !important; transition: none !important; }

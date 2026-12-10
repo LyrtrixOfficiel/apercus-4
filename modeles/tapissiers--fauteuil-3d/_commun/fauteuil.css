@@ -373,3 +373,9 @@ main { transition: opacity .5s, transform .5s; }
   .chap .col { max-width: 620px; }
   .heros .col { max-width: 640px; }
 }
+
+/* 10/12, passe qualité */
+.maquette-plait { margin: 0; }
+.questions details.ferme summary::after { transform: none; }
+.questions details[open]:not(.ferme) p { animation: q-monte .6s ease both; }
+@keyframes q-monte { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

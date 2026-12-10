@@ -441,7 +441,7 @@
   ];
   function pageSoiree() {
     var ph = { arrivee: P.arrivee, mains0: P.mains && P.mains[0], mains1: P.mains && P.mains[1], mains2: P.mains && P.mains[2] };
-    return '<section class="so-tete">' + etiq('02, La soirée') + geant('h1', 'Une soirée, *servie comme un menu.*', 'so-t') +
+    return '<section class="so-tete">' + etiq('02, La soirée') + geant('h1', 'Un service *après l’autre.*', 'so-t') +
       '<p class="so-intro">Un dîner chez vous avec ' + unChef + ' à domicile se déroule comme un menu dégustation : un service après l’autre, à votre rythme, et rien à faire pour vous entre deux. Voici comment ça se passe, service par service.</p>' +
       '<p class="so-som">Au menu : ' + SOIREE.map(function (s) { return '<a href="#sv-' + s.n + '" data-ancre="#sv-' + s.n + '">' + s.e.toLowerCase() + '</a>'; }).join(', ') + ', et pour finir, <a href="#sv-05" data-ancre="#sv-05">la cuisine rangée</a>.</p></section>' +
       SOIREE.map(function (s, i) {
@@ -467,7 +467,7 @@
   }
   function pageTables() {
     var liste = SPE.slice(0);
-    return '<section class="ta-tete">' + etiq('03, Les tables') + geant('h1', 'Pour quelle *table ?*', 'ta-t') +
+    return '<section class="ta-tete">' + etiq('03, Les tables') + geant('h1', 'Pour quelle *occasion ?*', 'ta-t') +
       '<p class="ta-intro">Un dîner à deux ou une tablée de vingt, un anniversaire ou un mardi soir : le menu se compose pour l’occasion, avec le marché du moment.</p></section>' +
       '<section class="occs">' + liste.map(function (s, i) {
         var o = OCC[s];
@@ -500,13 +500,13 @@
   function pageCuisine() {
     var g = (P.gestes || []).concat((P.mains || []).slice(3, 5));
     var leg = ['Les produits arrivent le jour même', 'Tout est taillé sur place', 'Les cuissons, sur vos feux', 'Le dressage, assiette par assiette', 'Rien ne part sans être goûté'];
-    return '<section class="cu-tete">' + etiq('04, En cuisine') + geant('h1', 'Votre cuisine *suffit.*', 'cu-t') +
+    return '<section class="cu-tete">' + etiq('04, En cuisine') + geant('h1', 'Rien à prévoir, *ou presque.*', 'cu-t') +
       '<p class="cu-intro">Pas besoin d’un piano de chef ni d’une cuisine d’exposition. ' + maj1(leChef) + ' arrive avec son matériel et repart avec. Reportage, en cinq images.</p></section>' +
       '<section class="reportage">' + g.map(function (k, i) { return '<div class="rp rp-' + i + '">' + photo(k, '', '<b>' + (i + 1) + '.</b> ' + leg[i], leg[i], '(max-width: 820px) 92vw, ' + (i ? '24vw' : '44vw')) + '</div>'; }).join('') +
       '<p class="rp-ill">Photos d’illustration, à remplacer par les vôtres.</p></section>' +
       '<section class="sacs"><div class="sac">' + etiq('Ce que j’apporte') + '<ol>' + ['Les produits, choisis le matin', 'Mes couteaux et mes casseroles', 'Les fonds et les sauces préparés', 'Le tablier, et l’envie'].map(function (x, i) { return '<li style="--n:' + i + '"><b>' + (i + 1) + '</b>' + x + '</li>'; }).join('') + '</ol></div>' +
       '<div class="sac">' + etiq('Ce que vous prêtez') + '<ol>' + ['Votre cuisine, telle qu’elle est', 'Votre table et votre vaisselle', 'Un coin de réfrigérateur', 'Vos invités, de bonne humeur'].map(function (x, i) { return '<li style="--n:' + (i + 4) + '"><b>' + (i + 1) + '</b>' + x + '</li>'; }).join('') + '</ol></div></section>' +
-      '<section class="entretien"><div class="en-tete">' + etiq('L’entretien') + geant('h2', 'Questions *au chef*', 'en-t') + '</div><div class="en-l">' +
+      '<section class="entretien"><div class="en-tete">' + etiq('L’entretien') + geant('h2', 'Questions *' + (fem ? 'à la cheffe' : 'au chef') + '*', 'en-t') + '</div><div class="en-l">' +
       QR.map(function (q, i) { return '<details class="q"' + (i ? '' : ' open') + '><summary><span class="q-q">Q.</span><span class="q-t">' + q[0] + '</span><i aria-hidden="true"></i></summary><div class="q-r"><span class="q-q">R.</span><p>' + q[1] + '</p></div></details>'; }).join('') +
       '</div></section>' + suite('menu', 'Votre menu', '05');
   }
@@ -520,8 +520,8 @@
   }
   function pageMenu() {
     var occs = SPE.slice(0); ['diner', 'fete'].forEach(function (x) { if (occs.indexOf(x) < 0) occs.push(x); });
-    return '<section class="me-tete">' + etiq('05, Votre menu') + geant('h1', 'Votre menu, *imprimé pour vous.*', 'me-t') +
-      '<p class="me-intro">Choisissez l’occasion, le nombre de convives, vos envies et ce qu’il faut éviter : un menu d’exemple s’imprime avec le marché du mois. Ensuite, la demande part de votre téléphone.</p></section>' +
+    return '<section class="me-tete">' + etiq('05, Votre menu') + geant('h1', 'Composez *votre soirée.*', 'me-t') +
+      '<p class="me-intro">L’occasion, les convives, vos envies : un menu d’exemple s’imprime. Puis envoyez la demande par SMS ou par mail.</p></section>' +
       '<section class="compo"><div class="co-g">' +
       '<div class="co-bloc"><p class="co-l"><b>A.</b> L’occasion</p>' + puces('co-occ', occs.map(function (s) { return [s, OCC[s].t]; }), 'un', ['diner']) + '</div>' +
       '<div class="co-bloc"><p class="co-l"><b>B.</b> Combien serez-vous ?</p><div class="convives"><button type="button" class="cv-b" data-d="-1" aria-label="Un convive de moins">−</button>' +
@@ -899,6 +899,7 @@
     function ease3(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
     var bande = $('.bande', hr), cases = bande ? $$('span', bande) : [], nomT = $('.tete-nom', hr), titre = $('.une-t', hr);
     var LT = titre ? $$('.l', titre) : [];
+    var ouvTel = !!(window.matchMedia && matchMedia('(max-width: 820px)').matches);
     // ce qui s'imprime ensuite, dans l'ordre de lecture ; les photos à part
     var PH = $$('.ph', hr), PHC = PH.map(function (x) { return $('.ph-c', x); }), PHI = PH.map(function (x) { return $('img', x); });
     var SUITE = $$('.une-desc, .une-cuisine, .boutons, .une-lignes, .etiq', hr);
@@ -916,7 +917,8 @@
         l.style.transform = 'translate3d(0,' + ((1 - s) * .34).toFixed(3) + 'em,0)';
       });
       // l'impression : la photo glisse, puis le reste, ligne après ligne
-      var u = ease3(lisse(0, .85, kk));
+      // 10/12 : au téléphone la photo est sous le titre ; elle glisse déjà pendant la composition (sinon la moitié basse reste du papier blanc)
+      var u = Math.max(ouvTel ? ease3(lisse(.3, 1, p)) : 0, ease3(lisse(0, .85, kk)));
       PHC.forEach(function (c) { if (c) c.style.clipPath = 'inset(0 0 0 ' + ((1 - u) * 100).toFixed(2) + '%)'; });
       PHI.forEach(function (im) { if (im) im.style.transform = 'scale(' + (1.16 - .16 * ease3(lisse(0, 1, kk))).toFixed(4) + ')'; });
       SUITE.forEach(function (el, i) {
@@ -960,4 +962,42 @@
       if (k === 1) finir(); else requestAnimationFrame(image);
     });
   }
+})();
+
+/* 10/12 : les questions (details) s'ouvrent et se ferment en glissant, jamais d'un coup ; et les « ? : ! ; » ne partent
+   jamais seuls à la ligne (espace insécable fine avant, comme dans un livre). */
+(function () {
+  var calme = /[?&]calme=1/.test(location.search);
+  document.addEventListener('click', function (ev) {
+    var s = ev.target.closest && ev.target.closest('details > summary');
+    if (!s || calme || !s.parentElement.animate) return;
+    var d = s.parentElement;
+    ev.preventDefault();
+    var ouvrir = !(d.open && !d._ferme);
+    if (d._anim) d._anim.cancel();
+    var h0 = d.getBoundingClientRect().height;
+    d.open = true; d._ferme = !ouvrir;
+    var hPlein = d.scrollHeight + (d.offsetHeight - d.clientHeight);
+    var hFerme = s.getBoundingClientRect().height + (d.offsetHeight - d.clientHeight);
+    var h1 = ouvrir ? hPlein : hFerme;
+    d.style.overflow = 'hidden';
+    var a = d._anim = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: Math.min(820, 380 + Math.abs(h1 - h0) * 1.4), easing: 'cubic-bezier(.22,1,.36,1)' });
+    a.onfinish = function () { d._anim = null; d.style.overflow = ''; if (!ouvrir) d.open = false; d._ferme = false; };
+    a.oncancel = function () { d.style.overflow = ''; };
+  }, true);
+  var RE = /([^\s\u00a0\u202f]) ([?!:;\u00bb])|(\u00ab) |^ ([?!:;\u00bb])/g;
+  function fixer(n) {
+    var tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), t;
+    while ((t = tw.nextNode())) {
+      var p = t.parentElement; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)) continue;
+      var v = t.nodeValue; if (v.indexOf(' ') < 0) continue;
+      var w = v.replace(RE, function (m, a, b, c, d) { return d ? '\u202f' + d : c ? c + '\u202f' : a + '\u202f' + b; });
+      if (w !== v) t.nodeValue = w;
+    }
+  }
+  function lancer() {
+    fixer(document.body);
+    new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') { if (m.target.parentNode) fixer(m.target.parentNode); } else m.addedNodes.forEach(function (x) { if (x.nodeType === 1 || x.nodeType === 3) fixer(x.nodeType === 3 ? x.parentNode || document.body : x); }); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lancer); else lancer();
 })();

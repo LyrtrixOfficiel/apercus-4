@@ -408,3 +408,16 @@ html.chargement { overflow: hidden; }
   dl, .pr-d dl { grid-template-columns: 1fr; gap: 2px; }
   .pied-bas { flex-direction: column; align-items: flex-start; }
 }
+
+/* 10/12, passe qualité */
+.tete { background: var(--fond); }
+.qr details.ferme summary::after { transform: translateY(-50%); }
+.qr details[open]:not(.ferme) p { animation: qr-monte .6s ease both; }
+@keyframes qr-monte { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.menu:not([hidden]) { animation: menu-fondu .35s ease both; }
+@keyframes menu-fondu { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 760px) { .entete h1 { font-size: clamp(2.3rem, 10.5vw, 2.9rem); } }
+
+/* 10/12, seconde passe présentation : apparitions un peu plus posées, photos qui se dévoilent depuis leur forme */
+.js .monte { transition-duration: 1.15s, 1.3s; }
+.js .ph img { transition-duration: 1.2s, 1.9s; }

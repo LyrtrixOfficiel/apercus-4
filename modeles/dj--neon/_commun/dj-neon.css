@@ -107,7 +107,7 @@ figure { margin: 0; }
 .hors .lasers b, .hors .spectre .sg, .hors .bat, .hors .bat::after, .hors .hp-defile, .hors .tp-tete, .hors .vinyle, .hors .rg-fumee i, .hors .rg-eclats, .hors .hp-led, .hors .ec-scan, .hors .an-scan, .hors .su-k i { animation-play-state: paused !important; }
 
 /* apparitions */
-.js .monte, .js .t2, .js .kicker, .js .tb-l { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .9s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+.js .monte, .js .t2, .js .kicker, .js .tb-l { opacity: 0; transform: translateY(26px); transition: opacity 1s ease, transform 1.15s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 90ms); } /* 10/12 : un peu plus lent */
 .js .vu { opacity: 1 !important; transform: none !important; }
 .js .mur-ph { opacity: 0; transform: translateY(40px) scale(.97); transition: opacity .8s ease, transform 1s cubic-bezier(.2, .7, .2, 1); }
 
@@ -676,8 +676,8 @@ html.ouverture { overflow: hidden; }
   .faders { gap: 5px; }
   .fader { width: 44px; }
   .f-bouton { width: 38px; margin-left: -19px; }
-  .hp-bpm { display: none; }
-  .hp-led { right: var(--gout); }
+  .hp-bpm { padding: 5px 8px; font-size: 10px; letter-spacing: .1em; } .hp-bpm b { font-size: 12px; } /* 10/12 : visible au téléphone aussi, compact (le BPM se compte pendant l ouverture) */
+  .hp-led { right: calc(var(--gout) + 76px); }
   .menu nav a { min-height: 84px; }
   .cu-mk b { min-width: 18px; font-size: 10px; }
   .pads { gap: 6px; padding: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -690,3 +690,26 @@ html.ouverture { overflow: hidden; }
 /* ================= MODE CALME (?calme=1) ================= */
 .calme *, .calme *::before, .calme *::after { animation: none !important; transition: none !important; }
 .calme .monte, .calme .t2, .calme .kicker, .calme .mur-ph, .calme .tb-l { opacity: 1 !important; transform: none !important; }
+
+/* 10/12 : au téléphone, les bacs « À passer / À bannir » ne débordent plus ; champs à 16 px (pas de zoom forcé sur iPhone) */
+.bac { min-width: 0; }
+.bac-f button { flex: none; }
+@media (max-width: 760px) { .bacs-g { grid-template-columns: minmax(0, 1fr); } input, select, textarea { font-size: 16px !important; } }
+
+/* 10/12 : plus de liseré entre les parties (Mathéo ne veut aucune petite ligne aux changements de partie) */
+.appel, .coord { border-top: 0; }
+
+/* ================= 10/12, seconde passe : présentation ================= */
+/* Le mur s'allume comme un écran : un trait de néon se tend au milieu, puis l'image s'ouvre depuis ce trait,
+   d'abord surexposée comme sous un flash, puis à sa vraie couleur. Le découpage est sur l'image (l'observateur suit la figure). */
+.mur-ph img { clip-path: inset(0); transition: clip-path .85s cubic-bezier(.7, 0, .2, 1) .3s, transform 1.2s cubic-bezier(.2, .7, .2, 1), filter 1s ease .5s; }
+.js .mur-ph:not(.vu) img { clip-path: inset(49.6% 0 49.6% 0); filter: brightness(2.6) saturate(0); transform: scale(1.08); }
+.mur-ph::before { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; z-index: 2; background: var(--neon); box-shadow: 0 0 14px var(--neon), 0 0 3px var(--clair); transform: scaleX(0); opacity: 0; pointer-events: none; }
+.js .mur-ph.vu::before { animation: mur-trait 1.2s cubic-bezier(.7, 0, .2, 1) both; }
+@keyframes mur-trait { 0% { transform: scaleX(0); opacity: 1; } 30% { transform: scaleX(1); opacity: 1; } 55% { opacity: .9; } 100% { transform: scaleX(1); opacity: 0; } }
+.mur-ph:nth-child(3n+2) img { transition-delay: .42s, 0s, .62s; } .mur-ph:nth-child(3n+2)::before { animation-delay: .12s; }
+.mur-ph:nth-child(3n) img { transition-delay: .54s, 0s, .74s; } .mur-ph:nth-child(3n)::before { animation-delay: .24s; }
+/* Le mot en néon du titre s'allume en grésillant, comme un tube qu'on vient de brancher. */
+.js .t2.vu em { animation: neon-allume 1.3s steps(1, end) .45s both; }
+@keyframes neon-allume { 0% { opacity: .12; } 9% { opacity: 1; } 13% { opacity: .2; } 24% { opacity: 1; } 28% { opacity: .35; } 42% { opacity: 1; } 100% { opacity: 1; } }
+.calme .mur-ph img { clip-path: none; filter: saturate(1.08); transform: none; }

@@ -112,7 +112,7 @@
     '<h1 class="heros-titre ajuste"><span class="l1">' + mots(titreMetier) + '</span><span class="l2">' + mots(sousMetier + aVille) + '</span></h1>' +
     '<p class="chapo monte">' + (AN === 'cheval' ? 'Une main, un cheval, et le temps qu’il faut. ' : AN === 'ferme' ? 'Une main, un animal de la ferme, et le temps qu’il faut. ' : 'Une main, un chien, et le temps qu’il faut. ') +
     'Des séances pour les enfants, les aînés et les établissements, <b>en complément des soins.</b></p>' +
-    '<div class="actions monte"><a class="bt plein" href="#pourqui">Pour qui ? Composer ma demande</a>' + (tel ? '<a class="bt" href="tel:' + tel + '">' + e(telTxt) + '</a>' : '') + '</div></div>';
+    '<div class="actions monte"><a class="bt plein" href="#pourqui">Composer ma demande</a>' + (tel ? '<a class="bt" href="tel:' + tel + '">' + e(telTxt) + '</a>' : '') + '</div></div>';
   var heroPh = dispo === 'b' ? '<div class="heros-duo">' + photo(heros, 'heros h1p ombre', true, '(max-width: 760px) 100vw, 34vw') + photo(animalPh, 'heros h2p', true, '(max-width: 760px) 60vw, 26vw') + '<p class="duo-mot" aria-hidden="true">le lien</p></div>' :
     photo(heros, 'heros h1p ombre', true, dispo === 'c' ? '100vw' : '(max-width: 760px) 100vw, 55vw');
   var accueil = '<section class="heros-zone">' + (dispo === 'c' ? heroTxt + heroPh : heroPh + heroTxt) + '</section>' +
@@ -153,7 +153,7 @@
     ['Ensemble', 'On fait ensemble.', A.faire.charAt(0).toUpperCase() + A.faire.slice(1) + '. Chacun trouve son rôle, à sa mesure.'],
     ['Avant de partir', 'On se dit au revoir.', 'On remercie l’animal, on raconte ce qu’on a vécu. ' + (prenom ? e(prenom) : 'Le praticien') + ' note ce qui s’est passé, pour la fois suivante, et en parle avec la famille ou l’équipe.']
   ];
-  var seance = entete('Une séance, *simplement.*', 'Ce qui se passe, du premier bonjour à l’au revoir' + (prenom ? ', expliqué par ' + e(prenom) : '') + '. Chaque séance est différente, mais elle suit souvent ce chemin.', P.bref && P.bref[2]) +
+  var seance = entete('Comment ça *se passe.*', 'Du premier bonjour à l’au revoir' + (prenom ? ', expliqué par ' + e(prenom) : '') + '. Chaque séance est différente, mais elle suit souvent ce chemin.', P.bref && P.bref[2]) +
     '<section class="moments">' +
     MOM.map(function (m, i) {
       return '<article class="moment m' + i + '">' + photo(P.seance && P.seance[i], 'mom-ph ombre o' + (i % 3 + 1), true, '(max-width: 760px) 100vw, 46vw') +
@@ -171,7 +171,7 @@
     suite('seance', pubs.indexOf('enfants') >= 0 ? 'Vous venez pour un enfant ?' : 'Chacun son chemin.');
 
   /* ================= LES ENFANTS ================= */
-  var enfants = entete('Pour *les enfants.*', 'Pour les familles d’abord : ce que votre enfant vit pendant une séance. Puis quelques mots à lire avec lui.', P.enfants && P.enfants[0], 'ent-b') +
+  var enfants = entete('À hauteur *d’enfant.*', 'Pour les familles d’abord : ce que votre enfant vit pendant une séance. Puis quelques mots à lire avec lui.', P.enfants && P.enfants[0], 'ent-b') +
     '<section class="duo-txt"><div class="dt-ph">' + photo(P.enfants && P.enfants[1], 'grand-ph ombre o3', true, '(max-width: 760px) 100vw, 45vw') + '</div><div class="dt-txt"><p class="kicker monte">Ce qu’il vit</p><h2 class="ajuste">' + mots('Pas besoin de mots *pour être compris.*') + '</h2>' +
     '<p class="grand-p monte">Avec ' + e(A.un) + ', un enfant découvre qu’il peut rassurer plus grand ou plus petit que lui. Il apprend la douceur des gestes, la patience, et la fierté d’avoir réussi quelque chose de vrai.</p>' +
     '<p class="monte">Timide, agité, fâché avec l’école, en situation de handicap, avec des troubles du spectre de l’autisme : la séance s’adapte à l’enfant, jamais l’inverse.</p></div></section>' +
@@ -190,7 +190,7 @@
     ]) + '</section>' + suite('enfants', 'Et pour les plus âgés ?');
 
   /* ================= LES AÎNÉS ================= */
-  var aines = entete('Pour *les aînés.*', 'À domicile, en résidence, en EHPAD, ou ' + e(A.lieu) + '. Un moment doux, attendu dans la semaine.', null, 'ent-c') +
+  var aines = entete('Un moment *bien à eux.*', 'À domicile, en résidence, en EHPAD, ou ' + e(A.lieu) + '. Un moment doux, attendu dans la semaine.', null, 'ent-c') +
     '<section class="bande">' + photo(P.aines && P.aines[0], 'bande-ph', true, '100vw') + '<p class="bande-mot ajuste">' + mots('Une main qui se pose *sur ' + A.poil + '.*') + '</p></section>' +
     '<section class="lent"><div><p class="kicker monte">Ce qui se passe</p><p class="tres-grand monte">' +
     (AN === 'cheval' ? 'On approche le poney ou le cheval, on le caresse, on le brosse, assis si besoin. ' : AN === 'ferme' ? 'Un lapin sur les genoux, une poule à nourrir, l’âne qui pose la tête. ' : 'Le chien vient s’asseoir contre la jambe, pose la tête sur les genoux. ') +
@@ -204,7 +204,7 @@
     '<a class="bt plein monte" href="#pourqui" data-choix="aines">Demander pour un parent âgé</a></div></section>' + suite('aines', pubs.indexOf('etablissements') >= 0 ? 'Vous travaillez dans un établissement ?' : 'Pour qui cherchez-vous ?');
 
   /* ================= LES ÉTABLISSEMENTS ================= */
-  var etab = entete('Pour *les établissements.*', 'EHPAD, IME, MAS, FAM, écoles, crèches, foyers, hôpitaux de jour : ' + (AN === 'cheval' ? 'votre groupe vient au pré' : 'les animaux viennent jusqu’à vous') + ', et le projet se construit avec vos équipes.', P.etab && P.etab[0], 'ent-d') +
+  var etab = entete(AN === 'cheval' ? 'Votre groupe *au pré.*' : 'Les animaux *viennent à vous.*', 'EHPAD, IME, MAS, FAM, écoles, crèches, foyers, hôpitaux de jour : le projet se construit avec vos équipes.', P.etab && P.etab[0], 'ent-d') +
     '<section class="types"><ul>' + ['EHPAD', 'IME', 'MAS', 'FAM', 'Écoles', 'Crèches', 'Foyers', 'Hôpitaux de jour', 'Centres sociaux'].map(function (t, i) {
       return '<li class="monte" style="--d:' + (i * 0.05).toFixed(2) + 's">' + e(t) + '</li>'; }).join('') + '</ul></section>' +
     '<section class="projet"><div class="pj-titre"><p class="kicker monte">Comment ça se construit</p><h2 class="ajuste">' + mots('Un projet, *avec votre équipe.*') + '</h2>' + photo(P.etab && P.etab[1], 'pj-ph ombre', true, '(max-width: 760px) 100vw, 36vw') + '</div><div class="pj-liste">' +
@@ -243,14 +243,14 @@
     return '<div class="qr">' + l.map(function (q) { return '<details class="monte"><summary>' + e(q[0]) + '</summary><p>' + (q[0] === 'Combien ça coûte ?' ? EX(q[1]) : e(q[1])) + '</p></details>'; }).join('') + '</div>';
   }
   var cas0 = pubs[0];
-  var pourqui = '<header class="entete pq-entete"><div class="entete-txt"><h1 class="ajuste">' + mots('Pour *qui ?*') + '</h1><p class="chapo monte">Choisissez, et voyez à quoi ressemblerait la séance. Elle devient votre demande, envoyée depuis votre téléphone.</p></div></header>' +
+  var pourqui = '<header class="entete pq-entete"><div class="entete-txt"><h1 class="ajuste">' + mots('À chacun *sa séance.*') + '</h1><p class="chapo monte">Choisissez pour qui, voyez comment se passerait la séance, puis envoyez votre demande.</p></div></header>' +
     '<section class="choix-zone"><div class="choix"><p class="phrase">Je cherche une séance pour</p><div class="cas" role="radiogroup" aria-label="Pour qui ?">' +
     pubs.map(function (k) { return '<button type="button" role="radio" aria-checked="' + (k === cas0) + '" data-cas="' + k + '">' + photo(P.pourqui && P.pourqui[k], 'rond', false, '120px') + '<span>' + e(CAS[k].t) + '</span></button>'; }).join('') + '</div></div>' +
     '<div class="vue" aria-live="polite">' + pubs.map(function (k) {
       var c = CAS[k];
       return '<article class="vue-cas' + (k === cas0 ? ' la' : '') + '" data-vue="' + k + '">' + photo(P.pourqui && P.pourqui[k], 'vue-ph ancre-pq', false, '(max-width: 760px) 100vw, 40vw') +
         '<div class="vue-txt"><h2>' + mots(c.titre) + '</h2><dl><dt>Durée habituelle</dt><dd>' + e(c.duree) + ', à ajuster ensemble.</dd><dt>Le cadre</dt><dd>' + e(c.cadre) + '</dd>' +
-        '<dt>Ce qu’on peut viser</dt><dd>' + e(c.obj.join(', ')) + '. Sans promesse : chacun avance à son rythme.</dd></dl></div></article>';
+        '<dt>Ce qu’on peut viser</dt><dd>' + e(c.obj.map(function (o, i) { return i ? o.charAt(0).toLowerCase() + o.slice(1) : o; }).join(', ')) + '. Sans promesse : chacun avance à son rythme.</dd></dl></div></article>';
     }).join('') + '</div></section>' +
     '<section class="demande" id="demande"><div class="dem-form"><p class="kicker">Votre demande</p><h2 class="ajuste">' + mots('On la compose *ensemble.*') + '</h2>' +
     '<fieldset class="q1"><legend></legend><div class="puces"></div></fieldset>' +
@@ -260,7 +260,7 @@
     '<label class="champ"><span>Votre prénom</span><input id="d-prenom" type="text" autocomplete="given-name" placeholder="Votre prénom"></label></div>' +
     '<div class="lettre"><p class="lettre-a">Pour ' + e(prenom || nom) + '</p><p class="lettre-txt" id="lettre" aria-live="polite"></p>' +
     '<div class="envois">' + (F.mobile ? '<a class="bt plein" id="env-sms" href="#">Envoyer par SMS</a>' : '') + (mail ? '<a class="bt' + (F.mobile ? '' : ' plein') + '" id="env-mail" href="#">Envoyer par mail</a>' : '') +
-    (tel ? '<a class="bt" href="tel:' + tel + '">Appeler ' + e(telTxt) + '</a>' : '') + '</div><p class="petit">Le message s’ouvre dans votre téléphone ou votre messagerie : rien ne part sans vous.</p></div></section>' +
+    (tel ? '<a class="bt" href="tel:' + tel + '">Appeler ' + e(telTxt) + '</a>' : '') + '</div></div></section>' +
     '<section class="pratique"><div class="pr-g"><p class="kicker monte">En pratique</p><h2 class="ajuste">' + mots('Les questions *qu’on se pose.*') + '</h2>' + qr(QR) + '</div>' +
     '<div class="pr-d">' + photo(pratiquePh, 'pr-ph2 ombre o3', true, '(max-width: 760px) 100vw, 36vw') + '<dl class="monte"><dt>Où</dt><dd>' + e(ville) + (COMM.length ? ', ' + e(COMM.slice(0, 4).join(', ')) : '') + '</dd>' +
     (F.creation ? '<dt>Depuis</dt><dd>' + e(F.creation) + '</dd>' : '') + '<dt>Téléphone</dt><dd>' + (tel ? '<a href="tel:' + tel + '">' + e(telTxt) + '</a>' : EX('à compléter')) + '</dd>' + (mail ? '<dt>Mail</dt><dd><a href="mailto:' + e(mail) + '">' + e(mail) + '</a></dd>' : '') +
@@ -289,6 +289,23 @@
     '<div class="pied-bas"><p class="credits">' + (PRO.length ? 'Photos du prospect en tête, ' : '') + 'photos d’illustration, à remplacer par les vôtres : ' + e((F.credits || []).join(', ')) + ' (Pexels).</p>' +
     '<p class="apercu-bas">Cette maquette vous plaît ? Répondez simplement au message.</p><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Site imaginé par Kazura</span></a></div></footer>';
   document.body.insertAdjacentHTML('beforeend', html);
+  // typographie : jamais de « ? » ou de « : » seul en début de ligne (espace insécable)
+  (function insecables(racine) {
+    var tw = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT), n;
+    while ((n = tw.nextNode())) { var t = n.nodeValue; if (/ [?!:;»]|« /.test(t) && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) n.nodeValue = t.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« '); }
+  })(document.body);
+  // questions : ouverture et fermeture qui glissent (hauteur animée), jamais brutales
+  Array.prototype.forEach.call(document.querySelectorAll('.qr details'), function (d) {
+    var s = d.querySelector('summary');
+    s.addEventListener('click', function (ev) {
+      ev.preventDefault(); if (d.__anim) return;
+      var debut = d.offsetHeight, fin;
+      if (d.open) { d.classList.add('ferme'); fin = s.offsetHeight + 8; } else { d.open = true; fin = d.offsetHeight; }
+      d.__anim = 1; d.style.overflow = 'hidden'; d.style.height = debut + 'px'; d.offsetHeight;
+      d.style.transition = 'height .65s cubic-bezier(.4, 0, .2, 1)'; d.style.height = fin + 'px';
+      setTimeout(function () { if (d.classList.contains('ferme')) { d.open = false; d.classList.remove('ferme'); } d.style.height = d.style.overflow = d.style.transition = ''; d.__anim = 0; if (lenis) lenis.resize(); }, 680);
+    });
+  });
 
   /* ================= LE MOUVEMENT ================= */
   var lenis = null;
@@ -451,7 +468,7 @@
     if (sansRuban || calme || enCours || act === cible) { bascule(); return; }
     enCours = true;
     var t = PAGES.filter(function (p) { return p.id === cible.dataset.page; })[0];
-    rbT.textContent = t ? t.t : '';
+    rbT.textContent = nom;
     var W = innerWidth, Hh = innerHeight, X = function (v) { return (v * W / 100).toFixed(1); }, Y = function (v) { return (v * Hh / 100).toFixed(1); };
     var dR = 'M' + X(-30) + ' ' + Y(18) + ' C' + X(30) + ' ' + Y(-20) + ' ' + X(70) + ' ' + Y(40) + ' ' + X(40) + ' ' + Y(52) + ' C' + X(10) + ' ' + Y(64) + ' ' + X(40) + ' ' + Y(112) + ' ' + X(130) + ' ' + Y(78);
     var svR = $('svg', ruban); svR.setAttribute('viewBox', '0 0 ' + W + ' ' + Hh);

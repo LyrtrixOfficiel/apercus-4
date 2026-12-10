@@ -182,7 +182,7 @@ main { padding-top: var(--tete); }
 @keyframes lampe { 50% { box-shadow: 0 0 0 .4em color-mix(in srgb, var(--ok) 8%, transparent); } }
 
 /* ---------------- apparitions ---------------- */
-[data-rv] { opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform 1s cubic-bezier(.2, .7, .2, 1); }
+[data-rv] { opacity: 0; transform: translateY(30px); transition: opacity 1.1s cubic-bezier(.2, .7, .2, 1), transform 1.3s cubic-bezier(.2, .7, .2, 1); } /* 10/12 : rythme ralenti */
 [data-rv].vu { opacity: 1; transform: none; }
 figure[data-rv] img, .cs-a img, .cs-b img, .cs-c img, .cs-d img { transform: scale(1.08); transition: transform 1.6s cubic-bezier(.2, .7, .2, 1); }
 figure[data-rv].vu img, .vu img { transform: none; }
@@ -248,7 +248,7 @@ html.calme [data-rv] { opacity: 1; transform: none; transition: none; }
 .plat { display: grid; grid-template-columns: auto; position: relative; }
 .plat .rub { font: 600 .72rem/1 var(--f-info); letter-spacing: .2em; text-transform: uppercase; color: rgba(242, 239, 230, .55); margin-bottom: .15em; }
 .plat .nom-plat { font-size: calc(clamp(1.7rem, min(2.3vw, 4.6vh), 2.8rem) * var(--k)); line-height: 1.12; }
-.plat .prix { justify-self: end; margin-top: -.3em; }
+.plat .prix { justify-self: end; margin-top: 0; } /* 10/12 : le prix ne mord plus sur les noms longs */
 .formule { margin: 1.1em 0 0; padding-top: .9em; border-top: 2px solid rgba(242, 239, 230, .2); font-size: calc(clamp(1.3rem, 1.6vw, 1.9rem) * var(--k)); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4em 1em; }
 .formule .prix.vide { font-size: 1.1em; }
 .relache { display: grid; gap: .4em; }
@@ -492,7 +492,9 @@ html.calme [data-rv] { opacity: 1; transform: none; transition: none; }
   .ss-carte { margin: -14vh auto 0; }
   .at-grille { grid-template-columns: 1fr; }
   .semaine { grid-template-columns: 1fr; }
-  .sem-ph { position: relative; top: 0; aspect-ratio: 4 / 3; order: -1; }
+  /* 10/12 : au téléphone la photo reste en haut de l'écran pendant qu'on parcourt l'ardoise : toucher un plat la change sous les yeux */
+  .semaine { display: flex; flex-direction: column; }
+  .sem-ph { position: sticky; top: calc(var(--tete) + 6px); z-index: 3; aspect-ratio: 16 / 9; order: -1; box-shadow: 0 14px 30px -16px rgba(0, 0, 0, .7); }
   .vin, .extra, .bande, .bande.inv, .resa, .venir { grid-template-columns: 1fr; }
   .bande.inv figure { order: 0; }
   .vin-ph, .extra figure, .bande figure { height: 54vh; }

@@ -148,8 +148,8 @@ h1, h2, .grand, .geant, .geant-t, .citation, .mot-g, .fp-nom, .pied-grand { font
 /* ---------- l'ouverture (07/12, remplace le volet Bonjour) : le relevé ----------
    Le plan de l'accueil se trace au rythme du chargement, le grand mot monte de sa ligne ; puis le plan rejoint sa place
    (ou le calque posé sur la photo) et le mot se pose dans l'accueil. Classe « chargement » sur html. */
-.ouv { position: fixed; inset: 0; z-index: 120; pointer-events: none; }
-html.chargement .ouv { pointer-events: auto; }
+#ouv { position: fixed; inset: 0; z-index: 120; pointer-events: none; } /* 10/12 : #ouv et pas .ouv (les ouvertures des plans portent aussi la classe ouv) */
+html.chargement #ouv { pointer-events: auto; }
 .ouv-fond { position: absolute; inset: 0; background: var(--fond); }
 .ouv-vol { position: absolute !important; right: auto !important; bottom: auto !important; margin: 0 !important; max-width: none !important; max-height: none !important; height: auto; }
 .ouv-vol, .ouv-vol * { transition: none !important; animation: none !important; }
@@ -541,3 +541,10 @@ html.calme .f-main li { opacity: 1; transform: none; }
   .pp-entete { flex-direction: column; gap: 6px; }
   .une-c .geant { order: -1; margin: 4px 0 14px; }
 }
+
+/* 10/12 (passe qualité) : au téléphone, le métier sous le nom passe sur deux lignes au lieu d etre coupé ; les adresses mail longues se coupent au lieu de déborder de l écran */
+@media (max-width: 700px) { .mh-sous { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; letter-spacing: .06em; } }
+a[href^="mailto:"] { overflow-wrap: anywhere; }
+
+/* 10/12 : apparitions au défilement un peu plus lentes, pour qu on en profite */
+.rev { transition: opacity 1.2s ease, transform 1.35s var(--courbe); }

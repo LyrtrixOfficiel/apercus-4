@@ -332,7 +332,7 @@
   var pContact =
     '<section class="ouv ouv-contact">' + label('Contact') +
     '<h1 class="t enorme">Composez <em>votre demande.</em></h1>' +
-    '<p class="chapo rv">Remplissez le carton comme une invitation : votre téléphone prépare le message, vous n’avez plus qu’à l’envoyer. Rien ne part tout seul.</p></section>' +
+    '<p class="chapo rv">La date, le lieu, vos invités : dites-moi l’essentiel, je vous réponds pour en parler.</p></section>' +
 
     '<section class="faire" aria-label="Votre demande">' +
     '<div class="fp-g"><form class="carte-fp rv" id="carte" autocomplete="off" onsubmit="return false">' +
@@ -351,7 +351,7 @@
     (mobile ? '<a class="bt plein" id="bt-sms" href="#">Envoyer par SMS</a>' : '') +
     (mail ? '<a class="bt ' + (mobile ? 'lien' : 'plein') + '" id="bt-mail" href="#">Envoyer par e-mail</a>' : '') +
     '<button type="button" class="bt lien" id="bt-copie">Copier le message</button></div>' +
-    '<p class="petit">Votre téléphone ouvre le message déjà écrit : vous le relisez, et c’est vous qui l’envoyez.</p></div></div></section>' +
+    '<p class="petit">Le message s’ouvre sur votre téléphone, prêt à partir.</p></div></div></section>' +
 
     '<section class="coord sombre" aria-label="Coordonnées">' +
     '<div class="co-g"><div>' + label('Ou plus simplement') + titre(tel ? '<a href="tel:' + telUrl(tel) + '">' + telFr(tel) + '</a>' : ici('Ici, votre numéro')) +
@@ -818,4 +818,47 @@
   else { H.classList.remove('ouverture'); requestAnimationFrame(pret); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(remesurer);
   window.addEventListener('load', remesurer);
+})();
+
+/* 10/12 (passe qualité) : espaces insécables devant ? ! : ; » et après « (jamais de signe seul en début de ligne),
+   et questions (details) qui s'ouvrent et se ferment en glissant au lieu de sauter. */
+(function () {
+  var re = / ([?!:;»])|« |-(?=(t-)?(il|elle|on|ils|elles|nous|vous|je|tu)\b)/; /* + inversions (dure-t-elle, faut-il) soudées : pas de coupure au trait d'union */
+  function insec(racine) {
+    var tw = document.createTreeWalker(racine || document.body, NodeFilter.SHOW_TEXT, null), n, l = [];
+    while ((n = tw.nextNode())) if (re.test(n.data) && !(n.parentElement && n.parentElement.closest('script,style,textarea'))) l.push(n);
+    l.forEach(function (t) { t.data = t.data.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ').replace(/-(?=(t-)?(il|elle|on|ils|elles|nous|vous|je|tu)\b)/g, '-⁠'); });
+  }
+  function glisse() {
+    document.querySelectorAll('details:not([data-glisse])').forEach(function (d) {
+      var s = d.querySelector('summary'); if (!s) return;
+      d.setAttribute('data-glisse', '');
+      s.addEventListener('click', function (ev) {
+        if (!d.animate) return;
+        ev.preventDefault();
+        var ouvrir = d._anim ? !d._ouvre : !d.open;
+        var h0 = d.getBoundingClientRect().height;
+        if (d._anim) { d._anim.cancel(); }
+        d.style.overflow = 'hidden'; d.style.boxSizing = 'border-box';
+        d.open = true;
+        var cs = getComputedStyle(d);
+        var ferme = s.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+        d.style.height = 'auto';
+        var ouvert = d.getBoundingClientRect().height;
+        d.style.height = '';
+        var h1 = ouvrir ? ouvert : ferme;
+        d._ouvre = ouvrir;
+        var a = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: ouvrir ? 520 : 380, easing: 'cubic-bezier(.25,.8,.25,1)' });
+        d._anim = a;
+        var corps = Array.prototype.filter.call(d.children, function (c) { return c !== s; });
+        corps.forEach(function (c) { c.animate({ opacity: ouvrir ? [0, 1] : [1, 0] }, { duration: ouvrir ? 520 : 260, easing: 'ease' }); });
+        a.onfinish = function () { d._anim = null; d.open = ouvrir; d.style.overflow = ''; d.style.boxSizing = ''; };
+      });
+    });
+  }
+  var attente = 0;
+  function tout() { attente = 0; insec(); glisse(); }
+  function bientot() { if (!attente) attente = requestAnimationFrame(tout); }
+  function go() { tout(); new MutationObserver(bientot).observe(document.body, { childList: true, subtree: true, characterData: true }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

@@ -241,7 +241,7 @@
     '</div></section>';
   var seances = '<section class="bloc seances contre"><div class="large"><div class="tete-bloc">' + rep('Séance par séance') + consigne('Ce qu’on travaille. Ce que vous emportez.') +
     '<p class="chapo rv" id="sc-chapo">Le programme d’exemple. Cochez ce qui coince plus haut : il change tout de suite.</p></div><ol class="sc-liste" id="sc-liste"></ol></div></section>';
-  var programme = enTete(1, 'Votre programme', 'Cochez ce qui coince avec votre chien : le parcours se dessine sur le terrain, séance après séance. Il devient votre demande, en un geste.', PH.programme) + tableau + seances;
+  var programme = enTete(1, 'On trace la route.', 'Cochez ce qui coince avec votre chien : le parcours se dessine sur le terrain, séance après séance, et devient votre demande.', PH.programme) + tableau + seances;
 
   /* =====================================================================================================
      FORMULES : les couloirs
@@ -282,7 +282,7 @@
       return '<div class="q rv" style="--i:' + i + '"><h3><button type="button" aria-expanded="false" aria-controls="fq-' + i + '"><small>' + idx(i) + '</small><span>' + e(q[0]) + '</span><i aria-hidden="true"></i></button></h3>' +
         '<div class="rep-q" id="fq-' + i + '"><div><p>' + e(q[1]) + '</p></div></div></div>';
     }).join('') + '</div></div></section>';
-  var formules = enTete(2, 'Les formules', 'À la séance, en groupe, chez vous ou sur le terrain : une formule par besoin, et un programme qui les relie.', PH.formules, 'et-inv') + couloirs + uneSeance + lieu + extra + faq;
+  var formules = enTete(2, 'Plusieurs façons d’avancer.', 'À la séance, en groupe, chez vous ou sur le terrain : une formule par besoin, et un programme qui les relie.', PH.formules, 'et-inv') + couloirs + uneSeance + lieu + extra + faq;
 
   /* =====================================================================================================
      MÉTHODE : consignes, fiche, jeu du rappel
@@ -325,7 +325,7 @@
     '<p class="rp-bouts" aria-hidden="true"><span>Vous</span><span>50 m</span></p></div></div></section>';
   var francs = '<section class="bloc francs accent-fond"><div class="large fr-g">' + rep('Soyons francs') + consigne('Pas de baguette magique.', 'h2', 'geant') +
     '<p class="chapo rv">Aucun éducateur sérieux ne promet un résultat. Ce que vous trouverez ici : une explication claire, des exercices simples, un regard extérieur. Le reste se joue entre vous deux, quelques minutes par jour.</p></div></section>';
-  var methode = enTete(3, 'La méthode', 'Des consignes simples, répétées souvent, dans la vraie vie de votre chien. Et un maître qui sait quoi faire.', PH.methode, 'et-plein') + consignes + qui + jeuRappel + francs;
+  var methode = enTete(3, 'Simple. Répété. Dehors.', 'Des consignes simples, répétées souvent, dans la vraie vie de votre chien. Et un maître qui sait quoi faire.', PH.methode, 'et-plein') + consignes + qui + jeuRappel + francs;
 
   /* =====================================================================================================
      CONTACT : la fiche d'inscription
@@ -349,7 +349,7 @@
     '<p class="bi-msg-t">' + (F.mobile ? 'Le SMS pour le ' + e(telTxt) : 'Votre message') + '</p><p class="bi-msg" id="msg" aria-live="polite"></p></div>' +
     '<div class="actions">' + (F.mobile ? '<a class="bt plein gros" id="c-sms" href="#">Envoyer par SMS</a>' : '') + (F.mail ? '<a class="bt' + (F.mobile ? '' : ' plein gros') + '" id="c-mail" href="#">Par mail</a>' : '') +
     (tel ? '<a class="bt" ' + telLien + '>Appeler</a>' : '') + '<button type="button" class="bt" id="c-copie">Copier le message</button></div>' +
-    '<p class="c-note">Rien ne part d’ici : votre application s’ouvre avec le message, vous relisez, vous envoyez.</p></div></div></section>' +
+    '<p class="c-note">Le message s’ouvre dans votre application, prêt à envoyer.</p></div></div></section>' +
     '<section class="bloc infos contre"><div class="large inf-g">' +
     '<div class="inf"><small>Téléphone</small>' + (tel ? '<a class="inf-gros" ' + telLien + '>' + e(telTxt) + '</a>' : ici('Ici, votre numéro')) + '</div>' +
     '<div class="inf"><small>Mail</small>' + (F.mail ? '<a href="mailto:' + e(F.mail) + '">' + e(F.mail) + '</a>' : ici('Ici, votre adresse mail')) + '</div>' +
@@ -543,9 +543,9 @@
       var et = ETAPES[k];
       return '<li class="sc' + (i % 2 ? ' inv' : '') + '" style="--i:' + i + '"><div class="sc-num"><small>Séance</small><b>' + (i + 1) + '</b><span>/ ' + sel.cles.length + '</span></div>' +
         photo(pex(EP[k]), '', 'sc-ph', '(max-width: 900px) 100vw, 30vw') +
-        '<div class="sc-t"><h3>' + e(et[0]) + '</h3><dl><div><dt>On travaille</dt><dd>' + e(et[2]) + '</dd></div><div><dt>Vous repartez avec</dt><dd>' + e(et[3]) + '</dd></div></dl></div></li>';
+        '<div class="sc-t"><h3>' + e(et[0]) + '</h3><dl><div><dt>On travaille</dt><dd>' + e(et[2]).replace(/ ([?!:;])/g, '&nbsp;$1') + '</dd></div><div><dt>Vous repartez avec</dt><dd>' + e(et[3]).replace(/ ([?!:;])/g, '&nbsp;$1') + '</dd></div></dl></div></li>';
     }).join('');
-    $('#sc-chapo').textContent = sel.exemple ? 'Le programme d’exemple. Cochez ce qui coince plus haut : il change tout de suite.' : 'Votre programme, tel que vous l’avez coché. On l’ajuste ensemble dès la première rencontre.';
+    $('#sc-chapo').textContent = sel.exemple ? 'Le programme d’exemple. Cochez ce qui coince plus haut : il change tout de suite.' : 'Votre programme, tel que vous l’avez coché. On l’ajuste ensemble dès la première rencontre.';
     observer(ol);
   }
   function majCoches() {
@@ -598,9 +598,9 @@
     var m = 'Bonjour, je vous écris depuis votre site.';
     if (cn || ag) m += ' ' + (cn ? 'Mon chien s’appelle ' + cn + (ag ? ', c’est ' + ag[1] : '') : 'C’est ' + ag[1]) + '.';
     if (so.length) m += ' Ce qui coince : ' + so.map(function (s) { return s[2]; }).join(', ') + '.';
-    if (rappelTouche) m += ' Il revient quand je l’appelle ' + (rappelM <= 0 ? 'pas encore du tout' : 'jusqu’à environ ' + rappelM + ' m') + '.';
+    if (rappelTouche) m += ' Il revient quand je l’appelle ' + (rappelM <= 0 ? 'pas encore du tout' : 'jusqu’à environ ' + rappelM + ' m') + '.';
     if (cv) m += ' Nous habitons à ' + cv + '.';
-    m += ' Pourrions-nous prévoir une première rencontre ?';
+    m += ' Pourrions-nous prévoir une première rencontre ?';
     if (cm) m += ' ' + cm;
     texteMsg = m;
     $('#msg').textContent = m;
