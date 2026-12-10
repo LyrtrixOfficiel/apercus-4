@@ -566,7 +566,7 @@ html[data-polices="sixcaps"] .edito.sans .ed-t { max-width: none; }
   .trip .ph:nth-child(2) { margin-top: 0; }
   .trip-txt { grid-template-columns: 1fr; }
   .co-ph { padding-bottom: 20%; }
-  .cp-planche { grid-template-columns: repeat(var(--cm, 2), 1fr); padding: 18px 10px; }
+  .cp-planche { grid-template-columns: repeat(var(--cm, 3), 1fr); padding: 18px 10px; gap: 16px 6px; }
   .cp-vide { display: none; }
   .cp-tirage { transform: none; }
   .ca-liste { grid-template-columns: 1fr; }
@@ -589,3 +589,9 @@ html[data-polices="sixcaps"] .edito.sans .ed-t { max-width: none; }
 .fichier input { font: 400 13px/1.4 var(--f-txt); color: var(--gris); padding: 8px 0 4px; max-width: 100%; }
 .fichier input::file-selector-button { font: 600 11px/1 var(--f-txt); letter-spacing: .14em; text-transform: uppercase; background: transparent; color: var(--encre); border: 1.5px solid var(--encre); padding: 11px 16px; margin-right: 14px; cursor: pointer; transition: background .25s, color .25s; }
 .fichier input:hover::file-selector-button { background: var(--encre); color: var(--fond); }
+
+/* passe 10/12 (2) : la planche contact (2 rangées pleines) reste en vue pendant qu'on regarde le grand tirage */
+@media (min-width: 981px) { .cp-planche { position: sticky; top: 110px; } }
+
+/* passe 10/12 (2) : apparitions au défilement un peu plus lentes */
+.r { transition: opacity 1.15s var(--ease) var(--d, 0ms), transform 1.25s var(--ease) var(--d, 0ms); }

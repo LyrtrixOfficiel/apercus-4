@@ -659,7 +659,7 @@
     if (mail) h += '<a class="btn' + (smsOk ? ' clair' : '') + '" href="mailto:' + e(mail) + '?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(msg) + '">Envoyer par mail</a>';
     if (!smsOk && !mail) h += '<button class="btn" type="button" data-copie>Copier le message</button>';
     if (telLien) h += '<a class="btn clair" href="' + e(telLien) + '">Appeler</a>';
-    box.innerHTML = '<div class="btns">' + h + '</div><p class="note">' + e(quoi) + ' part de votre téléphone : rien n’est envoyé tout seul, rien n’est payé ici.</p>';
+    box.innerHTML = '<div class="btns">' + h + '</div><p class="note">' + e(quoi) + ' part de votre téléphone202f: rien n’est envoyé tout seul, rien n’est payé ici.</p>';
     var c = $('[data-copie]', box);
     if (c) c.addEventListener('click', function () { try { navigator.clipboard.writeText(msg); c.textContent = 'Message copié'; } catch (x) { c.textContent = 'Copie impossible'; } });
   }
@@ -778,4 +778,24 @@
   window.addEventListener('load', function () { cache = {}; nomCle = ''; ajusterNom(); ajusterTitres(); });
   polices.then(ajusterTitres);
   if (/[?&]essai/.test(Q)) window.__cocon = { connues: connues, RUBS: RUBS, DISPO: DISPO, PROCHAINES: PROCHAINES, get pause() { return pEtat; } };
+})();
+
+/* 10/12 : la FAQ glisse en douceur à l'ouverture et à la fermeture (avant, elle sautait d'un coup) */
+(function () {
+  document.addEventListener('click', function (ev) {
+    var s = ev.target.closest ? ev.target.closest('details > summary') : null;
+    if (!s) return;
+    var d = s.parentElement;
+    if (!d.animate) return;
+    ev.preventDefault();
+    if (d.dataset.glisse) return;
+    var ouvrir = !d.open, h0 = d.offsetHeight, h1;
+    if (ouvrir) { d.open = true; h1 = d.offsetHeight; }
+    else { d.open = false; h1 = d.offsetHeight; d.open = true; d.classList.add('ferme'); }
+    d.dataset.glisse = '1';
+    var p = d.querySelector('summary ~ *');
+    var a = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: ouvrir ? 520 : 420, easing: 'cubic-bezier(.25,.8,.25,1)' });
+    var b = p && p.animate ? p.animate({ opacity: ouvrir ? [0, 1] : [1, 0], transform: ouvrir ? ['translateY(-8px)', 'none'] : ['none', 'translateY(-8px)'] }, { duration: ouvrir ? 520 : 320, easing: 'ease', fill: 'forwards' }) : null;
+    a.onfinish = function () { if (!ouvrir) d.open = false; d.classList.remove('ferme'); delete d.dataset.glisse; if (b) b.cancel(); };
+  });
 })();

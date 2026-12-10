@@ -145,9 +145,11 @@
     return '<a class="suite vigie" href="#' + o.id + '">' + photo(PH_PAGE[o.id], 'su-ph', '', '100vw', true) +
       '<span class="su-t"><span class="sur">L’allée suivante</span><span class="su-n">' + e(o.nom) + FLECHE + '</span><span class="su-d">' + e(o.dit) + '</span></span></a>';
   }
+  /* 10/12 : le titre d'une page ne répète plus l'onglet qu'on vient de toucher */
+  var TITRES = { entretien: 'Toute l\u2019année, le jardin tenu.', creation: 'Un jardin dessiné pour vous.', arbres: 'Chaque arbre, à sa hauteur.', annee: 'Douze mois au jardin.', demande: 'Vos travaux, en quelques mots.' };
   function tete(id, sur, dit, k) {
     var o = pg(id) || { nom: '' };
-    return '<header class="p-tete vigie"><div class="p-tete-t"><p class="sur monte">' + sur + '</p>' + titre(2, o.nom, 'p-titre') +
+    return '<header class="p-tete vigie"><div class="p-tete-t"><p class="sur monte">' + sur + '</p>' + titre(2, TITRES[id] || o.nom, 'p-titre') +
       '<p class="p-dit monte">' + dit + '</p></div>' + (typeof k === 'string' && k.charAt(0) === '<' ? k : photo(k || PH_PAGE[id], 'p-ph', '', '(max-width: 900px) 100vw, 60vw', true)) + '</header>';
   }
 
@@ -646,6 +648,29 @@
   bMenu.addEventListener('click', function () { menu.classList.add('ouvert'); menu.setAttribute('aria-hidden', 'false'); bMenu.setAttribute('aria-expanded', 'true'); if (lenis) lenis.stop(); });
   $('#me-f').addEventListener('click', fermerMenu);
   addEventListener('keydown', function (ev) { if (ev.key === 'Escape') fermerMenu(); });
+
+  /* 10/12 : FAQ qui glisse à l'ouverture comme à la fermeture (avant : d'un coup) */
+  $$('.faq details').forEach(function (d) {
+    var s = d.querySelector('summary'), p = d.querySelector('p');
+    s.addEventListener('click', function (ev) {
+      if (calme || !p.animate) return;
+      ev.preventDefault();
+      if (d.getAttribute('data-anim')) return;
+      var ouvre = !d.open;
+      d.setAttribute('data-anim', '1');
+      if (ouvre) d.open = true;
+      var h = p.scrollHeight;
+      p.style.overflow = 'hidden';
+      var pb = getComputedStyle(p).paddingBottom, f = { height: '0px', paddingBottom: '0px', opacity: 0 }, o = { height: h + 'px', paddingBottom: pb, opacity: 1 };
+      var a = p.animate(ouvre ? [f, o] : [o, f], { duration: ouvre ? 560 : 440, easing: 'cubic-bezier(.22,.8,.25,1)' });
+      a.onfinish = function () { if (!ouvre) d.open = false; p.style.overflow = ''; d.removeAttribute('data-anim'); };
+    });
+  });
+  /* 10/12 : pas de « ? » ni de « : » seul en début de ligne */
+  (function insecables(r) {
+    var w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) if (/ [?:!;\u00BB]|\u00AB /.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/ ([?:!;\u00BB])/g, '\u202F$1').replace(/\u00AB /g, '\u00AB\u202F');
+  })(document.body);
 
   /* ---------- démarrage ---------- */
   brancher(); index(); lAnnee(); laDemande();

@@ -223,7 +223,7 @@
   function choix(q, l, multi) {
     return '<div class="choix" data-q="' + q + '"' + (multi ? ' data-multi="1"' : '') + '>' + l.map(function (x) { return '<button type="button" data-v="' + e(x[0]) + '" aria-pressed="' + (x[2] ? 'true' : 'false') + '">' + ef(x[1]) + '</button>'; }).join('') + '</div>';
   }
-  var V = tetePage('Prendre rendez-vous', 'Quelques touches, <em>et c’est écrit</em>', 'Le message se compose à côté. Il part de votre téléphone, par SMS ou par mail : rien n’est envoyé sans vous.', null);
+  var V = tetePage('Prendre rendez-vous', 'Quelques touches, <em>et c’est écrit</em>', 'Le message se compose tout seul. Il part de votre téléphone, par SMS ou par mail : rien n’est envoyé sans vous.', null);
   V += '<section class="rv"><div class="env rv-in"><form class="rv-f" id="form" onsubmit="return false">' +
     '<fieldset><legend>Ce qui m’amène</legend>' + choix('motif', MOTIFS.map(function (m) { return [m.k, m.le]; }).concat([['autre', 'Autre chose']]), true) + '</fieldset>' +
     '<fieldset><legend>C’est</legend>' + choix('premier', [['oui', 'Un premier rendez-vous', 1], ['non', 'Un suivi']]) + '</fieldset>' +
@@ -513,4 +513,27 @@
   H.classList.add('pret');
 
   if (/[?&]essai/.test(Q)) window.__yeux = { aller: aller, yMaj: yMaj, P: P, PRAT: PRAT };
+})();
+
+/* ===== passe 10/12 ===== */
+
+/* 10/12 : pas de « ? » ni de « : » seul en début de ligne (espace insécable, aussi dans les textes écrits à la volée) */
+(function () {
+  var re = / ([?!:;\u00bb])/g, re2 = /\u00ab /g;
+  function fixe(racine) {
+    var tw = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = tw.nextNode())) {
+      var p = n.parentNode && n.parentNode.nodeName;
+      if (p === 'SCRIPT' || p === 'STYLE' || p === 'TEXTAREA') continue;
+      var v = n.nodeValue;
+      if (re.test(v) || re2.test(v)) { re.lastIndex = 0; re2.lastIndex = 0; n.nodeValue = v.replace(re, '\u00a0$1').replace(re2, '\u00ab\u00a0'); }
+      re.lastIndex = 0; re2.lastIndex = 0;
+    }
+  }
+  function go() {
+    fixe(document.body);
+    var t = 0;
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { fixe(document.body); }, 60); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

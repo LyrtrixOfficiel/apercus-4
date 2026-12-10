@@ -641,7 +641,7 @@
   function texteGrille(id) {
     var s = PAGES.filter(function (x) { return x.id === id; })[0];
     $('.gr-n', grille).innerHTML = lettres(s.n);
-    $('.gr-t', grille).innerHTML = lettres(s.t);
+    $('.gr-t', grille).innerHTML = lettres(nom); // 10/12 : plus le mot de l'onglet qu'on vient de lire
   }
   function aller(id, cible) {
     if (!corps[id] || enCours) return;

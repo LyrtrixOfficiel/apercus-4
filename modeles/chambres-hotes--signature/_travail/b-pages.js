@@ -29,7 +29,12 @@
       (A.couv && A.couv.illu ? '<span class="eti h-eti">Photo d’illustration</span>' : '') + '</section>';
   }
 
+  /* l'accueil : chaque photo une seule fois quand il y en a assez (photo d'accueil, maison en mots, façade, galerie) */
+  var VUS = {};
+  function vu(p) { if (p && p.s) VUS[p.s] = 1; return p; }
+  function neuves(liste) { return liste.filter(function (p) { return p && !VUS[p.s]; }); }
   function blocMaison() {
+    vu(A.couv); vu(A.mots);
     var grand, suite = [], attente = '';
     if (DESC.length) {
       var tout = DESC.join(' ');
@@ -61,14 +66,16 @@
     if (CH) {
       t = '<p class="lab rv">' + (NCH ? pl(NCH, 'chambre') : 'Les chambres') + '</p><h2 class="t rvl">' + lignes('Où l’on <em>dort</em>') + '</h2>';
       fen = CHAMBRES.slice(0, 3).map(function (c, i) {
-        var p = (A.chambres[i] || [])[0];
-        var sous = c.d.lits ? e(c.d.lits) : (c.d.pour ? 'Pour ' + e(c.d.pour) : 'Petit-déjeuner compris');
+        var p = vu((A.chambres[i] || [])[0]);
+        var sous = c.d.lits ? e(c.d.lits) : (c.d.pour ? 'Pour ' + e(c.d.pour) : 'Voir la chambre');
         return '<a class="f-ch" href="#chambres" data-page="chambres" data-ancre="ch-' + i + '">' + fenetre(p, { sizes: '(min-width: 900px) 30vw, 72vw', alt: c.nom }) +
           '<span class="f-nom">' + e(c.nom) + '</span><span class="f-sous">' + sous + '</span></a>';
       }).join('');
     } else {
-      t = '<p class="lab rv">' + (CAPA ? 'Pour ' + CAPA + ' personnes' : 'Une maison entière') + '</p><h2 class="t rvl">' + lignes('Toute la <em>maison</em>') + '</h2>';
-      var ps = A.galerie.filter(function (p) { return p !== A.couv; }).slice(0, 3);
+      t = '<p class="lab rv">Faites le tour</p><h2 class="t rvl">' + lignes('Toute la <em>maison</em>') + '</h2>';
+      var ps = neuves(A.galerie).slice(0, 3);
+      if (ps.length < 3) ps = A.galerie.filter(function (p) { return !A.couv || p.s !== A.couv.s; }).slice(0, 3);
+      ps.forEach(vu);
       fen = ps.map(function (p, i) { return '<a class="f-ch" href="#chambres" data-page="chambres">' + fenetre(p, { sizes: '(min-width: 900px) 30vw, 72vw', alt: 'La maison' }) + '</a>'; }).join('');
     }
     var n = CH ? Math.min(CHAMBRES.length, 3) : 3;
@@ -77,8 +84,10 @@
   }
 
   function blocGalerie() {
-    var ps = A.galerie; if (ps.length < 3) return '';
-    var titre = A.illuGal ? 'La maison en <em>images</em>' : 'La maison en <em>' + ps.length + '</em> photos';
+    var ps = A.galerie, tri = neuves(ps); if (tri.length >= 3) ps = tri;
+    else if (NP >= 4 && tri.length < ps.length) return ''; // toutes déjà vues sur l'accueil : elles sont en entier sur l'onglet des chambres (« Chaque recoin »)
+    if (ps.length < 3) return '';
+    var titre = A.illuGal || ps !== A.galerie ? 'La maison en <em>images</em>' : 'La maison en <em>' + ps.length + '</em> photos';
     var note = A.illuGal ? 'Photos d’illustration, remplacées par les vôtres.' : 'Touchez une photo pour l’agrandir.';
     var formes = ['g-a', 'g-b', 'g-c', 'g-d', 'g-b', 'g-a', 'g-e'];
     return '<section class="galerie" data-galerie><div class="g-colle"><div class="g-tete"><p class="lab">En images</p><h2 class="t">' + titre + '</h2><p class="g-note">' + note + '</p></div>' +
@@ -133,11 +142,16 @@
     var conf = '<section class="s confort"><div class="cf-tete"><p class="lab rv">Dans la maison</p><h2 class="t rvl">' + lignes('Le <em>confort</em>') + '</h2></div>' +
       (EQ.length ? '<ul class="cf-liste rv">' + EQ.map(function (q) { return '<li>' + e(q) + '</li>'; }).join('') + '</ul>' : '<p class="rv">' + vide('Wifi, jardin, terrasse, cheminée : la liste de votre maison ici.') + '</p>') + '</section>';
     var toutes = '';
-    if (NP >= 4) {
-      toutes = '<section class="s toutes"><div class="cf-tete"><p class="lab rv">' + NP + ' photos</p><h2 class="t rvl">' + lignes('Chaque <em>recoin</em>') + '</h2></div><div class="mur-ph">' +
-        PROPRES.map(function (p) { return '<figure class="rvp"' + ouvre('toutes', p) + '>' + img(p, { sizes: '(min-width: 900px) 30vw, 50vw', alt: '' }) + '</figure>'; }).join('') + '</div></section>';
+    /* les photos de la maison qui ne sont ni sur l'accueil ni dans une chambre : une seule fois chacune */
+    var dansCh = {}; A.chambres.forEach(function (l) { (l || []).forEach(function (p) { if (p) dansCh[p.s] = 1; }); });
+    var mur = PROPRES.filter(function (p) { return !dansCh[p.s] && !VUS[p.s]; });
+    /* une seule photo restante : elle illustre la carte de la page Réserver, pour qu'aucune photo de la maison ne soit perdue */
+    if (mur.length === 1) A.resa = mur[0];
+    if (mur.length >= 2) {
+      toutes = '<section class="s toutes"><div class="cf-tete"><p class="lab rv">' + pl(mur.length, 'photo') + ' de plus</p><h2 class="t rvl">' + lignes('Chaque <em>recoin</em>') + '</h2></div><div class="mur-ph">' +
+        mur.map(function (p) { return '<figure class="rvp"' + ouvre('toutes', p) + '>' + img(p, { sizes: '(min-width: 900px) 30vw, 50vw', alt: '' }) + '</figure>'; }).join('') + '</div></section>';
     }
-    return t + ch + conf + blocAppel(); // la maison en images est sur l’accueil : pas deux fois
+    return t + ch + conf + toutes + blocAppel(); // seulement les photos qu’on n’a pas encore vues
   }
 
   /* ---------- autour ---------- */
@@ -152,7 +166,7 @@
       (liste ? '<ol class="lieux">' + liste + '</ol>' : '<p class="rv">' + vide('Les lieux à voir autour de la maison, avec leurs distances.') + '</p>') + '</section>';
     var adr = '<section class="s adresses-s"><div class="cf-tete"><p class="lab rv">Les adresses ' + e(DE_HOTE) + '</p><h2 class="t rvl">' + lignes('Celles qu’on ne trouve <em>pas dans les guides</em>') + '</h2></div>' +
       '<div class="adresses">' + [['Le marché', 'Le jour, l’endroit, ce qu’on y achète.'], ['Une table pour le soir', 'Le restaurant que vous conseillez.'], ['La balade du matin', 'Le chemin à prendre en sortant de la maison.']].map(function (a, i) {
-        return '<div class="rv"><span class="n">' + (i + 1) + '</span><b>' + a[0] + '</b><span>' + vide(a[1]) + '</span></div>';
+        return '<div class="rv"><b>' + a[0] + '</b><span>' + vide(a[1]) + '</span></div>';
       }).join('') + '</div></section>';
     return tete + lieux + adr + blocAppel();
   }

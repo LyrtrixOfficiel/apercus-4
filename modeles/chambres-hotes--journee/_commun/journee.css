@@ -539,3 +539,7 @@ html.js:not(.calme) .rvp.vu.para img { transition: clip-path 1.7s cubic-bezier(.
 .h2-devant.detoure { background: none; }
 .h2-devant.detoure::before, .h2-devant.detoure::after { content: none; display: none; }
 .h2-devant.detoure img { --g: saturate(.7) contrast(1.05) brightness(.93) sepia(.16) hue-rotate(-10deg); }@media (max-width: 999px) { .a-detoure .h2-titre { bottom: 51%; } }
+/* téléphone : le nom de la maison tient en deux lignes dans sa pastille au lieu d'être coupé par des points */
+@media (max-width: 999px) { .tete .marque { padding: 0 14px; } .tete .marque b { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 13.5px; line-height: 1.05; } }
+/* téléphone, Infos pratiques : les trois parties se suivent sur le même fond, sans grands vides entre elles */
+@media (max-width: 999px) { .s.prat-s { padding-top: 6px; padding-bottom: 26px; } .s.faq-s { padding-top: 26px; padding-bottom: 26px; } .s.venir { padding-top: 40px; } }

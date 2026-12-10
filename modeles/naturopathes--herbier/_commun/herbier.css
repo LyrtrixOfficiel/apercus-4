@@ -610,3 +610,10 @@ html.calme .tt.monte .m > span { transform: none; }
   .rideau .festons { --sw: 40px; --fh: 16px; }
   .rideau p { padding: 14px 24px; }
 }
+
+/* 10/12 passe : au telephone le meuble a tiroirs et la fiche debordaient a droite (colonnes 1fr elargies par un mot long) */
+.meuble { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tiroir .ti-et { max-width: 100%; }
+@media (max-width: 899px) { .qui-in, .ss-in, .tp-in, .tarif-in, .meuble-in, .s-corps, .cure-in, .rdv-in, .cab-in, .pied-in { grid-template-columns: minmax(0, 1fr); } .qui-in > *, .ss-in > *, .tp-in > *, .tarif-in > *, .meuble-in > *, .s-corps > *, .cure-in > *, .rdv-in > *, .cab-in > *, .pied-in > * { min-width: 0; } }
+/* 10/12 : « rendez-vous » ne se coupe plus au trait d'union dans les boutons */
+.insec { white-space: nowrap; }

@@ -103,8 +103,9 @@
     if (!MIR) return s;
     var etq = '';
     s = s.replace(/<g class="etq[^"]*">[\s\S]*?<\/g>/g, function (g) {
-      etq += g.replace(/(<text[^>]*?x=")(-?\d+(?:\.\d+)?)/g, function (m, a, x) { return a + (1200 - x); })
-        .replace(/rotate\((-?\d+) (\d+(?:\.\d+)?) /g, function (m, r, x) { return 'rotate(' + r + ' ' + (1200 - x) + ' '; });
+      etq += g.replace(/(<text[^>]*? x=")(-?\d+(?:\.\d+)?)/g, function (m, a, x) { return a + (1200 - x); })
+        .replace(/rotate\((-?\d+) (\d+(?:\.\d+)?) /g, function (m, r, x) { return 'rotate(' + r + ' ' + (1200 - x) + ' '; })
+        .replace(/text-anchor="(start|end)"/g, function (m, a) { return 'text-anchor="' + (a === 'end' ? 'start' : 'end') + '"'; });
       return '';
     });
     return '<g transform="matrix(-1 0 0 1 1200 0)">' + s + '</g>' + etq;
@@ -351,7 +352,7 @@
   var RELEVE = '<path pathLength="1" class="tr fort" d="' + Z.limite.t + '"/><path pathLength="1" class="tr" d="' + Z.maison.t + '"/>' +
     '<path pathLength="1" class="tr" d="' + ARB.slice(0, 2).map(function (t) { return Ci(t[0], t[1], t[2]) + 'M' + (t[0] - 6) + ' ' + t[1] + 'h12M' + t[0] + ' ' + (t[1] - 6) + 'v12'; }).join('') + '"/>' +
     '<path pathLength="1" class="tr fin" d="' + courbes + '"/><path pathLength="1" class="tr" d="M780 560l120 70M900 630l-24 -2M900 630l-12 -20"/>' +
-    '<g class="etq"><text x="250" y="186" text-anchor="middle">MAISON</text><text x="940" y="610" text-anchor="middle">PENTE 4 %</text><text x="600" y="420" text-anchor="middle">SOL LIMONEUX</text><text x="1010" y="300" text-anchor="middle">CHÊNE</text><text x="600" y="258" text-anchor="middle">TILLEUL</text><text x="330" y="560" text-anchor="middle">VUE À GARDER</text><text x="1180" y="32" text-anchor="end">+0,00</text></g>';
+    '<g class="etq"><text x="250" y="186" text-anchor="middle">MAISON</text><text x="940" y="610" text-anchor="middle">PENTE 4 %</text><text x="600" y="420" text-anchor="middle">SOL LIMONEUX</text><text x="' + (ARB[1][0] - 55) + '" y="' + (ARB[1][1] - ARB[1][2] - 22) + '" text-anchor="middle">CHÊNE</text><text x="' + (ARB[0][0] + 10) + '" y="' + (ARB[0][1] + ARB[0][2] + 28) + '" text-anchor="middle">TILLEUL</text><text x="330" y="560" text-anchor="middle">VUE À GARDER</text><text x="1180" y="32" text-anchor="end">+0,00</text></g>';
   var ESQ = '<path class="esq" d="' + Rc(70, 300, 400, 130) + '"/><path class="esq" d="' + Rc(520, 290, 480, 320) + '"/><path class="esq" d="' + Rc(760, 80, 340, 150) + '"/><path class="esq" d="' + Rc(80, 480, 250, 140) + '"/><path class="esq" d="' + Rc(540, 650, 460, 86) + '"/><path class="esq" d="M1128 58h28v694h-28z"/>' +
     '<g class="etq gros"><text x="270" y="376" text-anchor="middle">RECEVOIR</text><text x="760" y="462" text-anchor="middle">JOUER</text><text x="930" y="168" text-anchor="middle">SE BAIGNER</text><text x="205" y="560" text-anchor="middle">CULTIVER</text><text x="770" y="706" text-anchor="middle">FLEURIR</text><text x="1112" y="420" text-anchor="middle" transform="rotate(90 1112 420)">S’ISOLER</text></g>';
   var piq = ''; [[70, 300], [470, 300], [70, 430], [470, 430], [520, 290], [1000, 290], [520, 610], [1000, 610], [760, 80], [1100, 80], [760, 230], [1100, 230], [540, 650], [1000, 650]].forEach(function (p) { piq += Xx(p[0], p[1], 8); });

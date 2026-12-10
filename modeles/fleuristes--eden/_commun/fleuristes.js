@@ -220,7 +220,7 @@
     '<section class="bloc mois" data-massif="mois">' +
       '<div class="bloc-l mo-g">' +
         '<div class="mo-txt"><p class="kicker">En ce moment</p><h2 class="monte">Les fleurs <em>de ' + MOIS_NOMS[AUJ.getMonth()] + '.</em></h2>' +
-          '<p class="chapo monte">Ce qui arrive de saison ce mois-ci. La liste du jour, c’est ' + e(qui || 'la boutique') + ' qui la fait.</p></div>' +
+          '<p class="chapo monte">Ce qui arrive de saison ce <span class="nobr">mois-ci</span>. La liste du jour, c’est ' + e(qui || 'la boutique') + ' qui la fait.</p></div>' +
         '<ul class="mo-fleurs" id="moFleurs">' + MOIS_ICI.map(function (x, i) { return '<li style="--n:' + i + '"><button type="button" data-esp="' + x[1] + '" data-t="' + x[2] + '"><span class="mo-f"></span><span class="mo-n">' + e(x[0]) + '</span></button></li>'; }).join('') + '</ul>' +
       '</div>' +
     '</section>' +

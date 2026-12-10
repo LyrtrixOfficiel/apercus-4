@@ -614,3 +614,10 @@ body:has(#p-menu:not([hidden]) .envoi + .contact) .pied { border-top: 1px solid 
 .pr-i.vu .mot { transition: opacity .8s ease, transform 1.25s var(--doux); }
 .ma-cols.vu li { transition: opacity .6s ease calc(var(--n) * 50ms), transform .95s var(--doux) calc(var(--n) * 50ms); }
 .rg-l.vu li { transition: opacity .65s ease calc(var(--n) * 140ms), transform 1s var(--doux) calc(var(--n) * 140ms); }
+
+/* 10/12, seconde passe présentation : les colonnes du changement de page passent dans le gris de papier (voile),
+   plus de passage au noir puis au clair ; le grand numéro garde l'accent, le nom s'écrit à l'encre. */
+.grille > i { background: var(--voile); }
+.gr-txt { color: var(--encre); }
+.gr-t { font-size: min(7vw, 11vh); }
+[data-palette="encre"] .gr-n { color: var(--encre); }

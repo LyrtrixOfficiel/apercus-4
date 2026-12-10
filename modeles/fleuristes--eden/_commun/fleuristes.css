@@ -669,3 +669,4 @@ h1 em,h2 em,.adr em{font-family:var(--acc);font-style:var(--acc-style);font-weig
 .nom .le.amp{font-size:.8em}
 /* 10/12 : au téléphone, le couvercle du cadeau monte plus haut (loin des fleurs) et la scène grandit avec la boîte, pour qu'il ne touche jamais le texte du haut, même sur un grand téléphone */
 @media(max-width:759px){.ca-scene{padding-top:calc(min(64vw,270px)*.92*1.5 + 20px)}.boite.ouverte .b-couv{transform:translate(4%,-560%) rotate(-9deg)}}
+.nobr{white-space:nowrap}

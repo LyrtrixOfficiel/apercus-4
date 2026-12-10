@@ -520,3 +520,8 @@ html.ouv-b .apercu, html.ouv-b .tete { animation: o-tete .7s cubic-bezier(.22,1,
 }
 
 .btn[hidden] { display: none; }
+
+/* 10/12 : la FAQ glisse (hauteur animée en JS), sans saut de marge */
+.faq details { overflow: hidden; }
+.faq details.ferme summary i { transform: none; background: var(--a); }
+.faq details.ferme summary i::after { transform: translate(-50%, -50%) rotate(90deg); }

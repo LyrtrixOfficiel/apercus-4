@@ -364,7 +364,7 @@
     '<section class="ou"><div class="large ou-g"><div class="ou-txt"><p class="sur monte">Où</p><h2 class="grand mots">' + e(ville || 'Ici, votre ville') + '.</h2>' +
     '<p class="monte">' + e(F.rdv || 'Sur rendez-vous') + '.' + (F.cp ? ' ' + e(F.cp) + ' ' + e(ville) + '.' : '') + '</p>' +
     (communes.length ? '<ul class="ou-communes">' + communes.map(function (c, i) { return '<li style="--k:' + i + '">' + e(c) + '</li>'; }).join('') + '</ul>' : '<p class="monte">' + ici('Ici, votre adresse, l’accès, le stationnement') + '</p>') +
-    '</div><div class="ou-ill">' + photoForme(PH.ou, 'ou-pf', '', '(max-width: 900px) 80vw, 34vw') + '<p class="ou-dit">À bientôt' + (qui ? ', de la part de ' + e(qui) : '') + '.</p></div></div></section>';
+    '</div><div class="ou-ill">' + photoForme(PH.ou, 'ou-pf', '', '(max-width: 900px) 80vw, 34vw') + '<p class="ou-dit">À bientôt' + (qui ? ', de la part ' + (/^[aeiouyhâàéèêîïôœ]/i.test(qui) ? 'd’' : 'de ') + e(qui) : '') + '.</p></div></div></section>';
 
   /* ================= les illustrations (formes pleines, très stylisées) ================= */
   function main(x, y, r, s, cls) {

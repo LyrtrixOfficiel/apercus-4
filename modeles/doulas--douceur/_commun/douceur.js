@@ -272,7 +272,7 @@
     (F.echange_offert ? '<p class="offert ap" style="--d:600ms"><span class="main">offert</span>Le premier échange est gratuit.</p>' : '') + '</div>' +
     fig(ph('arche_c'), 'arche', '(max-width: 980px) 80vw, 28vw', { d: 300 }) + '</div></section>';
   contact += '<section class="sec p2 demande" id="demande"><div class="large"><div><span class="kick ap">Votre message</span><h2 class="mots">' + T('Quelques mots, <em>et c’est écrit.</em>') + '</h2>' +
-    '<p class="txt ap" style="margin:24px 0 40px">Répondez à ce qui vous parle : le message se compose à côté, comme une carte. Il part ensuite depuis votre téléphone, par SMS ou par mail, et seulement si vous le décidez.</p>' +
+    '<p class="txt ap" style="margin:24px 0 40px">Dites-moi où vous en êtes et ce qui vous aiderait : je vous réponds pour un premier échange.</p>' +
     '<div class="champs">' +
     '<label class="champ ap"><span>Votre prénom</span><input id="d-prenom" autocomplete="given-name" placeholder="Camille"></label>' +
     '<fieldset class="champ ap"><legend>Où en êtes-vous</legend><div class="puces" id="d-sit">' + [['attend', 'J’attends un bébé'], ['ne', 'Bébé est né'], ['renseigne', 'Je me renseigne']].map(function (s) { return '<button type="button" class="puce" data-sit="' + s[0] + '" aria-pressed="false">' + s[1] + '</button>'; }).join('') + '</div></fieldset>' +

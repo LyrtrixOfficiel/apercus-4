@@ -372,3 +372,7 @@ div.mots { font-family: var(--ft); font-style: normal; font-size: 18px; }
   .p-cols { grid-template-columns: 1fr; gap: 6vh; }
   .envoi .bt { flex: 1 1 auto; }
 }
+
+/* 10/12 : la FAQ glisse (hauteur animée en JS), sans saut de marge */
+.fl details { overflow: hidden; }
+.fl details.ferme summary::before { transform: none; }

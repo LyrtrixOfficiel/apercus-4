@@ -158,7 +158,7 @@
       '<div class="porte" id="porte"><div class="imposte"><span>' + ef(metier) + '</span></div><div class="baie" id="baie">' + vantail('g', false) + vantail('d', true) + '</div><i class="seuil"></i></div>' +
       '<i class="pil"></i>' + vitrine('d', tire('mortier', 7), vitD) + '<i class="pil"></i></div></div>' +
       '<div class="trottoir" aria-hidden="true"></div>' +
-      '<div class="dev-bas"><p class="dev-met">' + ef(metier) + (aVille ? ' ' + ef(aVille) : '') + '</p><div class="dev-act"><a class="btn" href="#rendez-vous">Prendre rendez-vous</a>' + telA + '</div>' +
+      '<div class="dev-bas"><p class="dev-met">' + ef(metier) + (aVille ? ' ' + ef(aVille) : '') + '</p><div class="dev-act"><a class="btn" href="#rendez-vous">Prendre <span class="insec">rendez-vous</span></a>' + telA + '</div>' +
       '<p class="entrez" aria-hidden="true"><span>Descendez, la porte s’ouvre</span><i></i></p></div>' +
       '<div class="dev-dedans" id="devDedans"><p class="dd-sur">Bienvenue chez ' + ef(nom) + '</p><p class="dd-t">' + ef(PR.quoi) + '</p></div>' +
       '</div></section>';
@@ -177,7 +177,7 @@
         '<dl class="pg-l"><div><dt>On cueille</dt><dd>' + ef(p.p) + '</dd></div><div><dt>Quand</dt><dd>' + ef(p.s) + '</dd></div></dl>' +
         '<p class="pg-u">' + ef(p.u) + '</p><p class="pg-pied">Un usage d’autrefois, pas un conseil.</p></div>';
     };
-    var fin = '<div class="pg-in fin"><span class="pg-no">Fin</span><p class="pg-nom">Les autres plantes ? <em>Au cabinet.</em></p><a class="btn" href="#rendez-vous">Prendre rendez-vous</a><a class="lien" href="#plantes">Ouvrir les tiroirs</a></div>';
+    var fin = '<div class="pg-in fin"><span class="pg-no">Fin</span><p class="pg-nom">Les autres plantes ? <em>Au cabinet.</em></p><a class="btn" href="#rendez-vous">Prendre <span class="insec">rendez-vous</span></a><a class="lien" href="#plantes">Ouvrir les tiroirs</a></div>';
     var feuillets = LVL.map(function (x, i) {
       var p = x.p;
       return '<div class="ft" data-i="' + i + '"><div class="ft-f pg recto"><span class="pg-no">N° ' + (i + 1) + '</span><div class="pg-ph">' + img(x.k, p.n, '(max-width: 900px) 80vw, 30vw') + '</div>' +
@@ -645,4 +645,27 @@
   window.addEventListener('load', function () { ajusterEnseigne(); });
 
   if (/[?&]essai/.test(Q)) window.__herbier = { S: S, SN: SN, aller: aller, ouvrirTiroir: ouvrirTiroir, montrerSaison: montrerSaison };
+})();
+
+/* ===== passe 10/12 ===== */
+
+/* 10/12 : pas de « ? » ni de « : » seul en début de ligne (espace insécable, aussi dans les textes écrits à la volée) */
+(function () {
+  var re = / ([?!:;\u00bb])/g, re2 = /\u00ab /g;
+  function fixe(racine) {
+    var tw = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = tw.nextNode())) {
+      var p = n.parentNode && n.parentNode.nodeName;
+      if (p === 'SCRIPT' || p === 'STYLE' || p === 'TEXTAREA') continue;
+      var v = n.nodeValue;
+      if (re.test(v) || re2.test(v)) { re.lastIndex = 0; re2.lastIndex = 0; n.nodeValue = v.replace(re, '\u00a0$1').replace(re2, '\u00ab\u00a0'); }
+      re.lastIndex = 0; re2.lastIndex = 0;
+    }
+  }
+  function go() {
+    fixe(document.body);
+    var t = 0;
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { fixe(document.body); }, 60); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

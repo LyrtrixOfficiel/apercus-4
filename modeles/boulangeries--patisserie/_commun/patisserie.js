@@ -305,7 +305,7 @@
           '<div class="piece-texte"><p class="ref">N° ' + (i < 9 ? '0' : '') + (i + 1) + ', ' + e(SAV[c.s] || '') + '</p>' + titre(c.nom, 'h3', 'moyen') + '<p class="piece-sous">' + e(c.sous) + '</p>' +
           '<dl class="notes"><div><dt>En tête</dt><dd>' + e(c.n[0]) + '</dd></div><div><dt>Au cœur</dt><dd>' + e(c.n[1]) + '</dd></div><div><dt>En fond</dt><dd>' + e(c.n[2]) + '</dd></div></dl>' +
           '<p class="piece-pied"><span class="prix attente">Ici, votre prix</span><a class="lien" href="#commande" data-page="commande" data-sav-choix="' + c.s + '">En grand format, sur commande</a></p></div></article>';
-      }).join('') + '<p class="coll-note">Créations et photos d’illustration : la collection se remplit de vos pièces, de vos noms et de vos prix.</p></section>';
+      }).join('') + '<p class="coll-suite"><a class="lien" href="#creations" data-page="creations">Toute la carte</a></p><p class="coll-note">Créations et photos d’illustration : la collection se remplit de vos pièces, de vos noms et de vos prix.</p></section>';
 
     var MAT = [['macro-glacage', 'Le glaçage miroir', 'Coulé à la bonne température, pour qu’il reflète la lumière.'],
       ['macro-feuilletage', 'Le feuilletage', 'Le beurre et la pâte, pliés et repliés, jusqu’à des centaines de feuillets.'],

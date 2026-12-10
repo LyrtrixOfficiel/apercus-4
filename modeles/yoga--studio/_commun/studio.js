@@ -314,7 +314,7 @@
     (communes.length ? '<p class="ou-com">Et aussi : ' + communes.map(e).join(', ') + '.</p>' : '') +
     (telJoli ? '<a class="ou-tel" href="tel:' + e(telIntl) + '">' + e(telJoli) + '</a>' : '') + (mail ? '<a class="ou-mail" href="mailto:' + e(mail) + '">' + e(mail) + '</a>' : '') + '</div></section>';
 
-  var pPremier = '<main class="page" data-page="premier" id="p-premier">' + tete('premier', 'Venir|essayer', 'Choisissez, la demande s’écrit à côté. ' + e(cap(qui)) + ' vous répond avec l’horaire et la marche à suivre.') + demande + ou + '</main>';
+  var pPremier = '<main class="page" data-page="premier" id="p-premier">' + tete('premier', 'Venir|essayer', 'Choisissez, la demande s’écrit toute seule. ' + e(cap(qui)) + ' vous répond avec l’horaire et la marche à suivre.') + demande + ou + '</main>';
 
   /* ===== l'en-tête, le menu, le pied de page, le voile ===== */
   var apercu = '<div class="apercu"><p>Aperçu préparé pour <b>' + e(nom) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p>' + KZ + '</div>';
@@ -827,4 +827,49 @@
     }, 160);
   });
   if (/[?&]essai/.test(Q)) window.__studio = { PAL: PAL, POL: POL, DISPO: DISPO, STYLES: STYLES, LIEUX: LIEUX, PLAN: PLAN, S: S, QZ: QZ };
+})();
+
+/* ===== passe 10/12 ===== */
+/* 10/12 : les questions s'ouvrent et se ferment en douceur (la hauteur glisse), sauf avec ?calme=1 */
+(function () {
+  if (/[?&]calme=1/.test(location.search)) return;
+  document.addEventListener('click', function (ev) {
+    var s = ev.target && ev.target.closest ? ev.target.closest('summary') : null;
+    var d = s && s.parentNode;
+    if (!d || d.tagName !== 'DETAILS' || !d.animate) return;
+    ev.preventDefault();
+    if (d.getAttribute('data-glisse')) return;
+    d.setAttribute('data-glisse', '1');
+    var cs = getComputedStyle(d), ouvrir = !d.open, h0 = d.offsetHeight;
+    var bords = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0) + (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    d.style.overflow = 'hidden';
+    if (ouvrir) d.open = true;
+    var h1 = ouvrir ? d.offsetHeight : s.offsetHeight + bords;
+    var a = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: ouvrir ? 560 : 440, easing: 'cubic-bezier(.22,.7,.2,1)' });
+    Array.prototype.forEach.call(d.children, function (c) {
+      if (c !== s && c.animate) c.animate(ouvrir ? { opacity: [0, 1], transform: ['translateY(-6px)', 'none'] } : { opacity: [1, 0] }, { duration: ouvrir ? 560 : 300, easing: 'ease', fill: 'none' });
+    });
+    a.onfinish = function () { if (!ouvrir) d.open = false; d.style.overflow = ''; d.removeAttribute('data-glisse'); };
+  });
+})();
+
+/* 10/12 : pas de « ? » ni de « : » seul en début de ligne (espace insécable, aussi dans les textes écrits à la volée) */
+(function () {
+  var re = / ([?!:;\u00bb])/g, re2 = /\u00ab /g;
+  function fixe(racine) {
+    var tw = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = tw.nextNode())) {
+      var p = n.parentNode && n.parentNode.nodeName;
+      if (p === 'SCRIPT' || p === 'STYLE' || p === 'TEXTAREA') continue;
+      var v = n.nodeValue;
+      if (re.test(v) || re2.test(v)) { re.lastIndex = 0; re2.lastIndex = 0; n.nodeValue = v.replace(re, '\u00a0$1').replace(re2, '\u00ab\u00a0'); }
+      re.lastIndex = 0; re2.lastIndex = 0;
+    }
+  }
+  function go() {
+    fixe(document.body);
+    var t = 0;
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { fixe(document.body); }, 60); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

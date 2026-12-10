@@ -310,7 +310,7 @@
   ];
   var demande =
     '<section class="demande"><div class="bloc-in">' + panneau(
-      etiq('Votre jardin') + '<h1 class="titre mots">Décrivez <em>votre jardin</em></h1>' +
+      etiq('Votre demande') + '<h1 class="titre mots">Décrivez <em>votre jardin</em></h1>' +
       '<p class="p doux ap">Ce qu’il y a chez vous, ce qu’il faudrait reprendre : le jardin ci-dessus se compose pareil, et votre demande s’écrit toute seule. Elle part de votre téléphone, vous la relisez avant.</p>' +
       '<div class="elems">' + ELEMS.map(function (x) {
         return '<fieldset class="el" data-el="' + x.k + '"><legend>' + x.n + '</legend><div class="segs">' + x.o.map(function (o) { return '<button type="button" class="seg" data-v="' + o[0] + '" aria-pressed="' + (o[0] === x.d) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
@@ -693,6 +693,29 @@
     if (IDS.indexOf(id) >= 0) { ev.preventDefault(); aller(id); }
   });
   window.addEventListener('popstate', function () { aller((location.hash || '#accueil').slice(1), true); });
+
+  /* 10/12 : FAQ qui glisse à l'ouverture comme à la fermeture (avant : d'un coup) */
+  $$('.faq details').forEach(function (d) {
+    var s = d.querySelector('summary'), p = d.querySelector('p');
+    s.addEventListener('click', function (ev) {
+      if (calme || !p.animate) return;
+      ev.preventDefault();
+      if (d.getAttribute('data-anim')) return;
+      var ouvre = !d.open;
+      d.setAttribute('data-anim', '1');
+      if (ouvre) d.open = true;
+      var c = getComputedStyle(p), h = p.offsetHeight;
+      var f = { height: '0px', marginTop: '0px', marginBottom: '0px', opacity: 0 }, o = { height: h + 'px', marginTop: c.marginTop, marginBottom: c.marginBottom, opacity: 1 };
+      p.style.overflow = 'hidden';
+      var a = p.animate(ouvre ? [f, o] : [o, f], { duration: ouvre ? 560 : 440, easing: 'cubic-bezier(.22,.8,.25,1)' });
+      a.onfinish = function () { if (!ouvre) d.open = false; p.style.overflow = ''; d.removeAttribute('data-anim'); };
+    });
+  });
+  /* 10/12 : pas de « ? » ni de « : » seul en début de ligne */
+  (function (r) {
+    var w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) if (/ [?:!;\u00BB]|\u00AB /.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/ ([?:!;\u00BB])/g, '\u202F$1').replace(/\u00AB /g, '\u00AB\u202F');
+  })(document.body);
 
   /* ---------- le menu du téléphone ---------- */
   var burger = $('.burger'), tiroir = $('#tiroir');

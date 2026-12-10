@@ -633,3 +633,14 @@ html.chargement { overflow: hidden; }
 @media (max-width: 980px) { .tableau .rappel { margin-top: 20px; } }
 .marque > span:last-child { min-width: 0; overflow: hidden; }
 .disp-b .heros-photo .photo img { object-position: 50% 40%; }
+
+/* 10/12, seconde passe : « Partez tranquille », la photo devient une porte en arche qui s'ouvre et se rapproche au défilement */
+.partez .photo { margin: clamp(16px, 2.6vw, 40px) clamp(16px, 2.6vw, 40px) clamp(16px, 2.6vw, 40px) 0; height: auto; min-height: 0; align-self: stretch; border-radius: 999px 999px calc(var(--r) - 2px) calc(var(--r) - 2px); overflow: hidden; }
+@media (max-width: 980px) { .partez .photo { margin: 14px 14px 0; } }
+@supports (animation-timeline: view()) {
+  html:not(.calme) .partez .photo { animation: partez-porte linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
+  html:not(.calme) .partez .photo img { animation: partez-zoom linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+}
+@keyframes partez-porte { from { clip-path: inset(22% 14% 0 14% round 999px 999px 0 0); } to { clip-path: inset(0 0 0 0 round 999px 999px 0 0); } }
+@keyframes partez-zoom { from { transform: scale(1.22); } to { transform: scale(1.02); } }
+.confies .lignes .colle { white-space: nowrap; }

@@ -231,7 +231,7 @@
     '<section class="grandit" id="grandit"><div class="g-colle">' +
       '<div class="g-txt"><p class="sur">Comment naît un bouquet</p><h2 class="gt g-t">Fleur après fleur.</h2>' +
         '<p class="p g-p">Chez ' + e(nom) + ', un bouquet se compose à la main, tige par tige, avec les fleurs du moment. On l’équilibre, on le lie, on le protège. Il ne ressemble qu’au vôtre.</p>' +
-        '<ol class="g-noms" aria-hidden="true">' + GRANDIT.map(function (p) { return '<li>' + e(p.f ? p.f.e : '') + '</li>'; }).join('') + '</ol>' +
+        '<ol class="g-noms" aria-hidden="true">' + (function () { var vus = {}; return GRANDIT.map(function (p) { var t = p.f ? p.f.e : '', dbl = t && vus[t]; vus[t] = 1; return '<li' + (dbl ? ' class="dbl"' : '') + '>' + e(t) + '</li>'; }).join(''); })() + '</ol>' +
         '<a class="btn" href="#commander">Composer le mien</a></div>' +
       '<div class="g-scene">' + bouquet(GRANDIT, 'g-bq', { grand: true }) + '</div>' +
     '</div></section>';
@@ -556,6 +556,13 @@
     })(t);
   });
 
+  // 10/12 : espaces insécables avant ? ! : ; » et après «, pour qu'aucun signe ne se retrouve seul en début de ligne
+  (function () {
+    var tw = document.createTreeWalker(document.body, 4), n, l = [];
+    while ((n = tw.nextNode())) { var t = n.parentElement && n.parentElement.tagName; if (t !== 'SCRIPT' && t !== 'STYLE' && t !== 'TEXTAREA' && / [?!:;»]|« /.test(n.nodeValue)) l.push(n); }
+    l.forEach(function (x) { x.nodeValue = x.nodeValue.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« '); });
+  })();
+
   /* ================= apparitions : les fleurs entrent dans le cadre et se posent ================= */
   var vigie = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (x) {
@@ -609,7 +616,7 @@
     gDernier = p;
     var n = gFl.length, compte = 0;
     for (var i = 0; i < n; i++) {
-      var a = i / n * .82, t = doux((p - a) / .2), d = gDep[i];
+      var a = i / n * .74, t = doux((p - a) / .26), d = gDep[i]; // 10/12 : chaque fleur se pose plus doucement
       if (t > .98) compte++;
       var fe = gFl[i].firstChild;
       fe.style.transform = t >= 1 ? 'none' : 'translate3d(' + (d.dx * (1 - t)).toFixed(2) + d.ux + ',' + (d.dy * (1 - t)).toFixed(2) + d.uy + ',0) rotate(' + (d.dr * (1 - t)).toFixed(2) + 'deg)';

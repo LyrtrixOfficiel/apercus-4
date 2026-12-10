@@ -189,7 +189,7 @@
 
   /* ---------- les photos : celles de la maison d'abord, l'illustration seulement pour combler ---------- */
   var ILL = '../_commun/photos/';
-  function illu(k) { if (!k) return null; var d = (M.pd || {})[k] || [1600, 1067, 128, 0]; return { s: ILL + k + '.webp', m: ILL + k + '-800.webp', l: d[0], h: d[1], lum: d[2], chaud: d[3], illu: true }; }
+  function illu(k) { if (!k) return null; var d = (M.pd || {})[k] || [1600, 1067, 128, 0]; return { s: ILL + k + '.webp', m: ILL + k + '-800.webp', l: d[0], h: d[1], lum: d[2], chaud: d[3], illu: true, d: (M.dv || []).indexOf(k) >= 0 ? ILL + k + '-devant.webp' : '' }; }
   var PROPRES = (M.photos || []).map(function (p, i) { return { s: p.s, m: p.m, l: p.l, h: p.h, f: p.f || '', petit: p.petit, lum: p.lum || 128, chaud: p.chaud || 0, dehors: p.dehors || 0, d: p.d || '', n: i + 1 }; });
   var NP = PROPRES.length;
   var PH = M.ph || {};
@@ -437,8 +437,7 @@
     function ligne(lab, val, vide, txt) { return '<div class="ligne rv"><h3 class="lab">' + lab + '</h3><div><p class="val' + (vide ? ' vide' : '') + '">' + val + '</p>' + (txt ? '<p>' + txt + '</p>' : '') + '</div></div>'; }
     var p = sect('dore', 'prat-s', '<div class="prat">' +
       ligne('Tarifs', PRIX ? 'Dès ' + PRIX + ' €' : 'Vos tarifs ici', !PRIX, PRIX ? 'La nuit, ' + (CH ? 'petit-déjeuner compris' : 'pour la maison') + '. Le prix exact dépend des dates : ' + e(HOTE) + ' vous le confirme.' : 'Le prix de la nuit, selon la saison et le nombre de voyageurs.') +
-      ligne('Arrivée', 'À partir de … h', true, 'L’heure à laquelle vous accueillez vos voyageurs.') +
-      ligne('Départ', 'Avant … h', true, 'L’heure à laquelle on rend les clés.') +
+      ligne('Horaires', 'À convenir', false, 'Donnez votre heure d’arrivée dans la demande, ' + e(HOTE) + ' s’organise.') +
       ligne('Compris', CH ? 'Petit-déjeuner et linge' : 'À préciser', !CH, CH ? 'Dans une chambre d’hôtes, le petit-déjeuner et le linge de maison sont compris dans le prix de la nuit.' : 'Draps, linge de toilette, ménage de fin de séjour : ce qui est compris, et ce qui se demande.') +
       (M.classement ? ligne('Classement', e(M.classement), false, '') : '') + '</div>');
     var faq = [
@@ -502,6 +501,8 @@
     '<div class="passage" aria-hidden="true"><div class="ciel-p"></div><p class="grande"></p><p class="lab"></p></div>' +
     '<div class="vis" role="dialog" aria-label="Photo"><img alt=""><button class="fx" type="button" aria-label="Fermer">✕</button><button class="pr" type="button" aria-label="Photo précédente">←</button><button class="sv" type="button" aria-label="Photo suivante">→</button><p class="cpt"></p></div>';
   var hote = D.createElement('div'); hote.innerHTML = corps;
+  // espaces insécables à la française : jamais de « ? », « : », « ! » ou « ; » seul en début de ligne
+  (function () { var w = D.createTreeWalker(hote, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) { if (/ [?:!;»]|« /.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/ ([?:!;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); } })();
   while (hote.firstChild) D.body.appendChild(hote.firstChild);
   D.title = M.titre || NOM;
 
@@ -804,7 +805,7 @@
     if (!etat.arr) { z.innerHTML = '<p>Choisissez le jour d’arrivée.</p>'; return; }
     if (!etat.dep) { z.innerHTML = '<p>Arrivée le <b>' + jourTxt(etat.arr) + '</b>. Choisissez le jour du départ.</p>'; return; }
     var n = nuits();
-    z.innerHTML = '<p>Arrivée le <b>' + jourTxt(etat.arr) + '</b>, départ le <b>' + jourTxt(etat.dep) + '</b> : ' + n + ' nuit' + (n > 1 ? 's' : '') + '.</p>';
+    z.innerHTML = '<p>Arrivée le <b>' + jourTxt(etat.arr) + '</b>, départ le <b>' + jourTxt(etat.dep) + '</b>\u00a0: ' + n + ' nuit' + (n > 1 ? 's' : '') + '.</p>';
   }
   function phrase() {
     var n = nuits(), s;

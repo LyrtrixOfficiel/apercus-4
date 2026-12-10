@@ -314,3 +314,7 @@ html.ouverture #nom .mot > span { transition: none !important; }
   .demande .bloc-in { padding-top: 36svh; }
   .cta .btn { flex: 1 1 auto; }
 }
+
+/* 10/12 : le tiroir du téléphone, fermé, restait posé invisible sous la barre (display:flex l emportait sur hidden) et prenait les clics */
+.tiroir[hidden] { display: none !important; }
+.tiroir:not(.ouvert) { pointer-events: none; }

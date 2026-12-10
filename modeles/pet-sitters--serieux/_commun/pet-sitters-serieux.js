@@ -290,7 +290,7 @@
   A.push('<section class="garanties" id="garanties"><div class="scene" aria-hidden="true">' + GAR.map(function (g, i) { return '<div class="plan' + (i === 0 ? ' actif' : '') + '">' + cadre(PH[g[0]], { sizes: '60vw' }) + '<b class="gar-n">' + (i + 1) + '<small>/' + GAR.length + '</small></b></div>'; }).join('') +
     '<span class="legende">' + GAR[0][4] + '</span></div><div class="blocs"><div class="intro"><p class="sur" data-r>Ce qui est prévu</p><h2 class="t2 fondu-mots">' + mots('Partir l’esprit tranquille, ça se prépare.') + '</h2>' +
     '<p class="chapo" data-r="2">Une garde sérieuse ne repose pas sur la bonne volonté : elle s’écrit. Avant votre départ, quatre choses sont réglées.</p></div>' +
-    GAR.map(function (g, i) { return '<div class="garantie" data-g="' + i + '"><div class="photo-tel">' + cadre(PH[g[0]], { sizes: '100vw', recadre: true }) + '</div><h3 class="t2" data-r>' + e(g[1]) + '</h3><p data-r="2">' + e(g[2]) + '</p><p class="detail" data-r="3">' + g[3] + '</p></div>'; }).join('') +
+    GAR.map(function (g, i) { return '<div class="garantie" data-g="' + i + '"><div class="photo-tel">' + cadre(PH[g[0]], { sizes: '100vw', recadre: true }) + '<b class="gar-n" aria-hidden="true">' + (i + 1) + '<small>/' + GAR.length + '</small></b></div><h3 class="t2" data-r>' + e(g[1]) + '</h3><p data-r="2">' + e(g[2]) + '</p><p class="detail" data-r="3">' + g[3] + '</p></div>'; }).join('') +
     '</div></section>');
   // Qui vous garde
   var reg = [

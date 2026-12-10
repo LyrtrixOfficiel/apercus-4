@@ -392,3 +392,6 @@ h1.dsp, h2.dsp, .rp-d, .rem-d { color: var(--p); text-shadow: 0 .045em 0 var(--p
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { float: none; flex: none; }
 @media (max-width: 900px) { .st-vis { box-shadow: -40px 0 0 var(--fond), 40px 0 0 var(--fond); } }
+/* 10/12 seconde passe : au téléphone, un nom de pose long (« Semi-permanent ») ne fait plus déborder la carte sur le côté */
+@media (max-width: 900px) { .ouvert { grid-template-columns: minmax(0, 1fr); } .ouvert > * { min-width: 0; } }
+@media (max-width: 600px) { .ov-t h2.dsp { font-size: clamp(28px, 9.4vw, 44px); } }

@@ -413,7 +413,7 @@
     if (calme || !('IntersectionObserver' in window)) { els.forEach(function (x) { x.classList.add('vu'); }); return; }
     if (!io) io = new IntersectionObserver(function (en) {
       en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); io.unobserve(x.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
     els.forEach(function (x) { if (!x.classList.contains('vu')) io.observe(x); });
   }
 
@@ -456,6 +456,7 @@
     if (id === 'programme') dessiner(true);
   }
   var ePass = $('#passage'), enCours = false;
+  var ORDRES = { accueil: 'Au pied.', programme: 'En avant !', formules: 'Assis.', methode: 'Regarde.', contact: 'Viens !' };
   function aller(id, pousser) {
     if (!contenus[id]) id = 'accueil';
     fermerMenu();
@@ -464,10 +465,12 @@
     if (calme) { montrer(id); return; }
     if (enCours) return; enCours = true;
     var i = PAGES.map(function (p) { return p.id; }).indexOf(id);
-    $('.pa-mot b', ePass).textContent = PAGES[i].mot; $('.pa-mot small', ePass).textContent = idx(i) + ' / 0' + PAGES.length;
+    // passe 10/12 (2) : le passage ne répète plus le nom de l'onglet en grand ; il lance une consigne de terrain, le nom de la page reste en petit
+    $('.pa-mot b', ePass).textContent = ORDRES[id] || PAGES[i].mot; $('.pa-mot small', ePass).textContent = idx(i) + ' / 0' + PAGES.length + ' · ' + PAGES[i].court;
     ePass.className = 'passage entre';
-    setTimeout(function () { montrer(id); ePass.className = 'passage sort'; }, 520);
-    setTimeout(function () { ePass.className = 'passage'; enCours = false; }, 1050);
+    setTimeout(function () { montrer(id); }, 520);
+    setTimeout(function () { ePass.className = 'passage sort'; }, 820);
+    setTimeout(function () { ePass.className = 'passage'; enCours = false; }, 1400);
   }
   document.addEventListener('click', function (ev) {
     var l = ev.target.closest && ev.target.closest('a[href^="#"]');

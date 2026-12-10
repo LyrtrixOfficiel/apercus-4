@@ -437,3 +437,12 @@ html.calme .col, html.calme .ph, html.calme .faits > div, html.calme details { o
 @media (max-width: 760px) {
   html.ouverture .heros .h-txt { opacity: 1; translate: 0 0; }
 }
+
+/* 10/12 soir : les photos se découvrent de gauche à droite, comme un tracé de plan, avec un trait orange qui balaie */
+html.js .ph:not(.vide) img { clip-path: inset(0 100% 0 0); transform: scale(1.08); transition: clip-path 1.3s cubic-bezier(.65,0,.25,1) .15s, transform 1.8s cubic-bezier(.2,.7,.2,1) .15s; }
+html.js .ph.vu img { clip-path: inset(0 0 0 0); transform: none; }
+html.js .ph:not(.vide)::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 3px; z-index: 2; background: var(--acc); transform: translateX(-4px); opacity: 0; pointer-events: none; }
+html.js .ph.vu:not(.vide)::before { animation: ph-trace 1.3s cubic-bezier(.65,0,.25,1) .15s; }
+@keyframes ph-trace { 0% { opacity: 1; left: 0; } 92% { opacity: 1; left: calc(100% - 3px); } 100% { opacity: 0; left: calc(100% - 3px); } }
+html.calme .ph img { clip-path: none !important; transform: none !important; transition: none !important; }
+html.calme .ph::before { display: none; }

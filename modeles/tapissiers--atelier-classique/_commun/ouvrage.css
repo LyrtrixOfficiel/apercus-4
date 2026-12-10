@@ -565,3 +565,14 @@ html.ouv-tient .estampille.rv-s { opacity: 0 !important; transform: rotate(-1.2d
   .heros .actions .bt { flex: 1 1 auto; }
   .suivant { text-align: left; justify-self: start; }
 }
+
+/* 10/12, seconde passe présentation */
+/* un filet clair à l'intérieur des photos, comme le passe-partout d'une planche ; quelques photos en plein cintre et en médaillon */
+.ph img { outline: 1px solid rgba(255, 255, 255, .5); outline-offset: -12px; border-radius: inherit; }
+.ouvrage.o2 .ph, .en-vrai .ph:nth-child(3n+2) { border-radius: 999px 999px 0 0; }
+.maison .ph.m2 { border-radius: 50%; }
+.geste:nth-of-type(even) .ph { border-radius: 0 0 0 120px; }
+/* apparitions un peu plus posées */
+.js .rv { transition-duration: 1.15s, 1.25s; }
+.js .ph.rv-p::before, .js .ph.rv-p::after { transition-duration: 1.4s; }
+.etoffe .ph img, .reco-l .ph img, .heros-ph .ph img { outline: none; }

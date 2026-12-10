@@ -545,3 +545,6 @@ html.chargement { overflow: hidden; }
 .cx-r:has(> .rp-vide) { min-height: 0; background: rgba(var(--ombre), .42); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: inherit; box-shadow: none; border: 2px dashed rgba(255,255,255,.38); padding: 1.1rem 1.3rem; }
 .cx-r:has(> .rp-vide) .sur { color: inherit; opacity: .72; margin-bottom: .35rem; }
 .rp-vide .rp-attente { font-size: 1.02rem; color: inherit; opacity: .85; margin: 0; }
+
+/* passe 10/12 (2) : apparitions au défilement un peu plus lentes et plus amples */
+.js .rv { transform: translateY(34px); transition: opacity 1.1s ease, transform 1.25s cubic-bezier(.2,.7,.15,1); }

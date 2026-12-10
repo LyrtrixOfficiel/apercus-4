@@ -120,7 +120,8 @@
     var mots = prend('p', libres) || prend(null, libres) || illu((PH.maison || [])[0]);
     var galerie = PROPRES.slice();
     var illuGal = NP < 4;
-    if (illuGal) galerie = PROPRES.concat((PH.maison || []).map(illu).filter(Boolean)).slice(0, 7);
+    /* peu de photos : on complète avec des illustrations, assez pour qu'aucune ne revienne deux fois sur l'accueil */
+    if (illuGal) { var vus0 = {}; galerie = PROPRES.concat((PH.maison || []).concat([PH.petitdej, PH.soir]).map(illu)).filter(function (p) { if (!p || vus0[p.s]) return false; vus0[p.s] = 1; return true; }).slice(0, 9); }
     return { couv: couv, chambres: pChambres, mots: mots, galerie: galerie, illuGal: illuGal,
       autour: illu((PH.paysage || [])[0]), autour2: illu((PH.paysage || [])[1] || (PH.paysage || [])[0]),
       resa: (pChambres[0] || [])[0] || couv, fin: libres[0] || illu(PH.soir) || couv };

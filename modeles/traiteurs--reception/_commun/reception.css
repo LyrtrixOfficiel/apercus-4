@@ -541,3 +541,5 @@ html.servir .hero-texte>:nth-child(2){animation-delay:.1s}html.servir .hero-text
 .dernier{border-top:0}
 /* 10/12, seconde passe présentation : les assiettes servies au défilement, un peu plus lentes */
 .servi{transition:opacity .95s ease,transform 1.4s cubic-bezier(.16,.84,.24,1)}
+/* 10/12 : au téléphone, le nom de la maison sur le voile ne touche plus les bords */
+@media (max-width:640px){.voile-nom{padding:0 22px;font-size:clamp(30px,8.6vw,42px);line-height:1.1}}

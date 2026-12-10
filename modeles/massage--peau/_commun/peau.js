@@ -682,3 +682,30 @@
   requestAnimationFrame(boucle);
   if (/[?&]essai/.test(Q)) window.__peau = { ST: ST, PRA: PRA, DISPO: DISPO, POLICE: POLICE, aller: aller, msg: messageSeance, msgK: messageCadeau, zone: basculer, CH: CH };
 })();
+
+/* 10/12 : la FAQ glisse en douceur à l'ouverture et à la fermeture (avant, elle sautait d'un coup) */
+(function () {
+  document.addEventListener('click', function (ev) {
+    var s = ev.target.closest ? ev.target.closest('details > summary') : null;
+    if (!s) return;
+    var d = s.parentElement;
+    if (!d.animate) return;
+    ev.preventDefault();
+    if (d.dataset.glisse) return;
+    var ouvrir = !d.open, h0 = d.offsetHeight, h1;
+    if (ouvrir) { d.open = true; h1 = d.offsetHeight; }
+    else { d.open = false; h1 = d.offsetHeight; d.open = true; d.classList.add('ferme'); }
+    d.dataset.glisse = '1';
+    var p = d.querySelector('summary ~ *');
+    var a = d.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: ouvrir ? 520 : 420, easing: 'cubic-bezier(.25,.8,.25,1)' });
+    var b = p && p.animate ? p.animate({ opacity: ouvrir ? [0, 1] : [1, 0], transform: ouvrir ? ['translateY(-8px)', 'none'] : ['none', 'translateY(-8px)'] }, { duration: ouvrir ? 520 : 320, easing: 'ease', fill: 'forwards' }) : null;
+    a.onfinish = function () { if (!ouvrir) d.open = false; d.classList.remove('ferme'); delete d.dataset.glisse; if (b) b.cancel(); };
+  });
+})();
+
+/* 10/12 : les « ? : ! ; » restants ne partent plus seuls à la ligne (espace insécable posée après le rendu) */
+(function () {
+  var tw = document.createTreeWalker(document.body, 4), n, l = [];
+  while ((n = tw.nextNode())) if (/ [?!:;»]|« /.test(n.nodeValue) && n.parentElement && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentElement.tagName)) l.push(n);
+  l.forEach(function (t) { t.nodeValue = t.nodeValue.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« '); });
+})();

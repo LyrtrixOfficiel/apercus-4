@@ -293,7 +293,7 @@
     // la planche contact
     '<section class="contact-p inv"><div class="cp-t"><p class="sur">La planche contact</p><h2 class="t-mots r">' + mots('Entourez une vue, *elle passe en grand.*') + '</h2>' +
     '<p class="r">' + t('Le photographe a tout gardé : dix vues de la séance. Touchez-en une, elle s’entoure au feutre et passe en grand tirage.') + '</p></div>' +
-    '<div class="cp-corps"><div class="cp-planche" style="--c:' + cpCol([5, 4, 6, 3], 4) + ';--cm:' + cpCol([2, 3], 2) + '" role="listbox" aria-label="Les vues de la séance">' +
+    '<div class="cp-corps"><div class="cp-planche" style="--c:' + cpCol([5, 4, 6, 3], 4) + ';--cm:' + cpCol([5, 4, 3], 3) + '" role="listbox" aria-label="Les vues de la séance">' +
     CONTACT.map(function (c, i) {
       return '<button class="cp-vue' + (i === 0 ? ' on' : '') + '" type="button" role="option" aria-selected="' + (i === 0) + '" data-i="' + i + '"><span class="cp-n">' + (i + 1) + 'A</span>' + img(PH[c[0]], c[1], '14vw') + CERCLE + '</button>';
     }).join('') + [0, 1, 2, 3, 4].slice(0, (cpCol([5, 4, 6, 3], 4) - CONTACT.length % cpCol([5, 4, 6, 3], 4)) % cpCol([5, 4, 6, 3], 4)).map(function (x, j) { return '<span class="cp-vide" aria-hidden="true"><span class="cp-n">' + (CONTACT.length + j + 1) + 'A</span></span>'; }).join('') + '</div><figure class="cp-tirage"><span class="cp-cadre"><span class="cp-im">' + img(PH[CONTACT[0][0]], CONTACT[0][1], '(max-width: 760px) 100vw, 40vw') + '</span></span>' +

@@ -769,3 +769,13 @@ html.calme .cg { transform: translate3d(var(--x), 0, 0) rotate(var(--r)) !import
   .gl-txt { left: 10%; right: 10%; font-size: calc(15px * (1 - var(--k) * .03)); }
   html.js .cg { transform: translate3d(0, -45vh, 0) rotate(calc(var(--r) * 4)); transition-duration: 1s, .3s; }
 }
+
+/* 10/12 : la marge du bas glisse avec la réponse (plus de petit saut) */
+.qq-r > p { transition: padding .6s var(--sin); }
+/* 10/12 : sur ordinateur, un titre long passe à la ligne avant la grande forme (« Une heure rien que » touchait la vague) */
+@media (min-width: 981px) { .tp-titre { max-width: 9.5em; } }
+/* 10/12 : les galets encore en l’air (invisibles, au-dessus de l’accueil) prenaient le clic du bouton téléphone */
+html.js .cg:not(.pose) { pointer-events: none; }
+/* 10/12 : la grande vague du haut des pages n'est plus coupée net par le bas du cadre : son bas se fond dans le fond, bien avant le bord */
+@media (min-width: 981px) { .tp-forme { -webkit-mask-image: linear-gradient(to bottom, #000 46%, transparent 74%); mask-image: linear-gradient(to bottom, #000 46%, transparent 74%); } }
+@media (min-width: 561px) and (max-width: 980px) { .tp-forme { -webkit-mask-image: linear-gradient(to bottom, #000 38%, transparent 64%); mask-image: linear-gradient(to bottom, #000 38%, transparent 64%); } }

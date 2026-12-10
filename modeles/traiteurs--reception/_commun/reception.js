@@ -411,7 +411,7 @@
     var nomP = (PAGES.filter(function (p) { return p[0] === id; })[0] || ['', ''])[1];
     if (calme || !voile.animate || enCours) { montrer(id, ancre); return; }
     enCours = true;
-    $('.voile-nom', voile).textContent = nomP;
+    $('.voile-nom', voile).textContent = nom; // 10/12 : le nom de la maison, plus le mot de l'onglet qu'on vient de lire
     voile.classList.add('passe');
     var a = voile.animate([{ transform: 'translate3d(104%,0,0) skewX(-7deg)' }, { transform: 'translate3d(0,0,0) skewX(0deg)' }], { duration: 620, easing: 'cubic-bezier(.65,.05,.36,1)', fill: 'forwards' });
     a.onfinish = function () {

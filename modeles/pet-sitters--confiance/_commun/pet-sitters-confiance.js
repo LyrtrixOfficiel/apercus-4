@@ -192,9 +192,9 @@
   // Ce que vous me confiez
   var pasAnimal = pro(1) || PH['p-animal'];
   h.push('<div class="confies"><div class="cadre"><p class="sur" data-r>Ce que vous me confiez</p><h2 class="lignes">' +
-    '<span class="l" data-r>Vos clés, <span class="pastille">' + img(PH['p-cles'], '', '20vw') + '</span></span>' +
-    '<span class="l" data-r>votre <em>animal</em> <span class="pastille">' + img(pasAnimal, '', '20vw') + '</span></span>' +
-    '<span class="l" data-r>et votre maison. <span class="pastille">' + img(PH['p-maison'], '', '20vw') + '</span></span></h2>' +
+    '<span class="l" data-r>Vos <span class="colle">clés, <span class="pastille">' + img(PH['p-cles'], '', '20vw') + '</span></span></span>' +
+    '<span class="l" data-r>votre <span class="colle"><em>animal</em> <span class="pastille">' + img(pasAnimal, '', '20vw') + '</span></span></span>' +
+    '<span class="l" data-r>et votre <span class="colle">maison. <span class="pastille">' + img(PH['p-maison'], '', '20vw') + '</span></span></span></h2>' +
     '<div class="bas"><p class="chapo" data-r>Confier ses clés, c’est confier sa maison. Tout ce qui suit est pensé pour que vous partiez l’esprit libre : on se rencontre d’abord, rien ne se fait sans être noté, et vous avez des nouvelles après chaque passage.</p>' +
     '<ul class="promesses" data-r>' + [['La rencontre d’abord', 'Chez vous, avec lui, avant la première garde.'], ['Le carnet de visite', 'L’heure, le repas, la promenade ou la litière, et ce qui sort de l’ordinaire.'], ['Une photo pour vous', 'Après chaque passage, par message.'], ['Un plan si ça ne va pas', 'Votre vétérinaire et une personne de confiance, notés dès le départ.']].map(function (p) { return '<li><span class="case">' + I.ok + '</span><div><b>' + p[0] + '</b><span>' + p[1] + '</span></div></li>'; }).join('') + '</ul></div></div></div>');
 

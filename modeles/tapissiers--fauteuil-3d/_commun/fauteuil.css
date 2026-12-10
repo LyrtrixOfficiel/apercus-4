@@ -379,3 +379,18 @@ main { transition: opacity .5s, transform .5s; }
 .questions details.ferme summary::after { transform: none; }
 .questions details[open]:not(.ferme) p { animation: q-monte .6s ease both; }
 @keyframes q-monte { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* 10/12, seconde passe présentation */
+/* les photos prennent la forme d'un dossier : médaillon arrondi en haut, une sur deux décalée */
+.galerie { align-items: start; }
+.galerie figure:nth-child(odd) { border-radius: 50% 50% 4px 4px / 34% 34% 4px 4px; }
+.galerie figure:nth-child(odd) img { aspect-ratio: 3 / 4; }
+.galerie figure:nth-child(even) { margin-top: 48px; }
+.galerie figure:nth-child(even) img { aspect-ratio: 4 / 5; }
+.mosaique figure:first-child { border-radius: 50% 50% 4px 4px / 26% 26% 4px 4px; }
+@media (max-width: 760px) { .galerie figure:nth-child(even) { margin-top: 32px; } }
+/* apparitions un peu plus posées */
+.app { transition-duration: 1.1s, 1.15s; transition-delay: calc(var(--d, 0) * 110ms); }
+.app-ph img { transition-duration: 1.35s, 1.7s; }
+/* au téléphone, l'étiquette « photo d'illustration » couvrait presque toute la vignette des sièges */
+@media (max-width: 760px) { .liste-sieges .illus { display: none; } }

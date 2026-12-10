@@ -845,12 +845,15 @@
       var vw = window.innerWidth, vh = window.innerHeight, pad = Math.min(44, vw * .07), gap = 10;
       var maxW = Math.max.apply(null, L.map(function (x) { return x.w; }).concat([120]));
       s0 = Math.max(1, Math.min(2, (vw < 760 ? vw * .64 : vw * .4) / maxW));
-      var W = Math.min(vw - 24, maxW * s0 + 2 * pad);
+      // 10/12 : au téléphone l'étiquette se pose à gauche de l'élastique (right 8 %, 12 px), sans passer dessous
+      var tel = vw <= 860, z0 = tel ? vw * .08 + 6 : 0, zw = tel ? vw * .92 - 12 - 14 - z0 : vw;
+      var W = Math.min(zw - (tel ? 16 : 24), maxW * s0 + 2 * pad);
+      s0 = Math.max(.6, Math.min(s0, (W - 2 * pad) / maxW));
       var Ht = L.reduce(function (s, x) { return s + x.h * s0; }, 0) + gap * (L.length - 1) + 2 * pad * .8;
-      var ex = (vw - W) / 2, ey = (vh - Ht) / 2 - vh * .04;
+      var ex = z0 + (zw - W) / 2, ey = (vh - Ht) / 2 - vh * .04;
       etiq.style.left = ex + 'px'; etiq.style.top = ey + 'px'; etiq.style.width = W + 'px'; etiq.style.height = Ht + 'px';
       var y = ey + pad * .8;
-      L.forEach(function (x) { x.x0 = (vw - x.w * s0) / 2; x.y0 = y; y += x.h * s0 + gap; });
+      L.forEach(function (x) { x.x0 = ex + (W - x.w * s0) / 2; x.y0 = y; y += x.h * s0 + gap; });
     }
     poser();
     var revele = false;

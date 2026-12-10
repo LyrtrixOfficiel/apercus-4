@@ -523,3 +523,8 @@ html.calme *, html.calme *::before, html.calme *::after { transition: none !impo
 html.calme .rv, html.calme .le { opacity: 1 !important; transform: none !important; }
 html.calme .ph { clip-path: none !important; }
 html.calme .ph img { transform: none !important; }
+
+/* 10/12 passe : au telephone, la colonne du petit jeu ne s'elargit plus (titre et bouton « Mon enfant » coupes a droite) */
+@media (max-width: 899px) { .quiz { grid-template-columns: minmax(0, 1fr); } .quiz > * { min-width: 0; } }
+/* 10/12 passe : meme garde-fou pour toutes les sections a une colonne du telephone (un grand mot ne doit plus elargir la colonne et couper le texte) */
+@media (max-width: 899px) { .db-bas, .aujourdhui, .prof, .appel, .tarifs, .pourquoi, .demande, .ou, .pd-g, .et-coll, .st-c, .se-grille { grid-template-columns: minmax(0, 1fr); } .heros { grid-template-columns: minmax(0, 1fr) !important; } .db-bas > *, .aujourdhui > *, .prof > *, .appel > *, .tarifs > *, .pourquoi > *, .demande > *, .ou > *, .pd-g > *, .heros > *, .et-coll > *, .st-c > *, .se-grille > * { min-width: 0; } }

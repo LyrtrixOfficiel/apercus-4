@@ -772,3 +772,6 @@ html.ouverture body { overflow: hidden; }
 /* 10/12 passe qualité : le numéro du cartouche ne se coupe plus en deux lignes */
 .pc b a[href^="tel:"] { white-space: nowrap; }
 @media (max-width: 520px) { .pc b:has(a[href^="tel:"]) { font-size: 16px; letter-spacing: -.01em; } }
+
+/* passe 10/12 (2) : apparitions au défilement un peu plus lentes */
+.monte { transition: opacity 1s, transform 1.2s var(--sortie); }
