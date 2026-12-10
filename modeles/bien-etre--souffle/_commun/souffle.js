@@ -134,6 +134,9 @@
   PH.saison = pexels(CATS[3], null);
   PH.revenir = pexels(CATS[1], null);
   PH.fin = pexels('nature', false);
+  PH.pratique = pexels(CATS[1], true);
+  PH.moments = [pexels(CATS[2], false), pexels('mains', false), pexels(CATS[1], false), pexels('the', false)];
+  PH.ou = pexels(CATS[3], true);
 
   /* ================= les formes ================= */
   var FORMES = {
@@ -181,15 +184,15 @@
 
   /* ================= les pages ================= */
   var PAGES = [
-    { id: 'arriver', mot: 'Arriver', quoi: 'Bienvenue', t: 'clair' },
-    { id: 'se-poser', mot: 'Se poser', quoi: T.nom, t: 'doux' },
-    { id: 'relacher', mot: 'Relâcher', quoi: 'La séance', t: 'profond' },
-    { id: 'revenir', mot: 'Revenir', quoi: 'Rendez-vous', t: 'clair' }
+    { id: 'arriver', mot: 'Accueil', t: 'clair' },
+    { id: 'se-poser', mot: T.nom, t: 'doux', titre: 'Comprendre, puis essayer.' },
+    { id: 'relacher', mot: 'Les séances', t: 'profond', titre: 'Une heure rien que pour vous.' },
+    { id: 'revenir', mot: 'Rendez-vous', t: 'mer', titre: 'Prenons le temps ensemble.' }
   ];
-  function titrePage(i, sous) {
+  /* le haut de page : une phrase à elle, jamais le mot de l'onglet qu'on vient de toucher (10/12) */
+  function titrePage(i) {
     var p = PAGES[i];
-    return '<header class="tp"><span class="tp-forme respire" data-amp="1.3">' + svgForme('tp-f', true) + '</span><p class="tp-temps monte"><span class="tp-n">' + ['Premier', 'Deuxième', 'Troisième', 'Quatrième'][i] + ' temps de la séance</span></p>' +
-      '<h2 class="tp-mot respire-txt" aria-label="' + e(p.mot) + '">' + lettres(p.mot) + '</h2><p class="tp-sous mots">' + e(sous) + '</p></header>';
+    return '<header class="tp"><span class="tp-forme respire" data-amp="1.3">' + svgForme('tp-f', true) + '</span><h2 class="tp-titre mots">' + e(p.titre) + '</h2></header>';
   }
   function lettres(m) {
     var n = 0;
@@ -198,7 +201,7 @@
   function suite(i) {
     var p = PAGES[i];
     return '<a class="suite" href="#' + p.id + '"><span class="su-forme respire" data-amp="1.4">' + svgForme('su-f', true) + '</span>' +
-      '<span class="su-txt"><small class="monte">' + (i === 3 ? 'Dernier temps' : 'Temps suivant') + '</small><b class="mots">' + e(p.mot) + '</b><span class="monte">' + e(p.quoi) + '</span></span>' +
+      '<span class="su-txt"><small class="monte">Page suivante</small><b class="mots">' + e(p.mot) + '</b></span>' +
       '<span class="su-fleche" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M8 17h17l-6-6 3-3 11 12-11 12-3-3 6-6H8z"/></svg></span></a>';
   }
   /* le galet de respiration : « inspirez » puis « soufflez », synchronisé sur l'horloge */
@@ -217,28 +220,58 @@
     '<p class="h-metier monte"><span>' + e(metier) + '</span>' + (aVille ? ' <span class="h-ville">' + e(aVille) + '</span>' : '') + '</p>' +
     '<h1 class="h-nom" id="h-nom">' + nom.split(/\s+/).map(function (w) { return '<span class="hw"><span>' + e(w) + '</span></span>'; }).join(' ') + '</h1>' +
     '<p class="h-promesse monte">' + e(T.promesse) + '</p>' +
-    indice('h-indice monte', true) +
     '<p class="h-actions monte"><a class="bt plein" href="#revenir">Prendre rendez-vous</a>' + (chif ? '<a class="bt" ' + telLien + '>' + e(telTxt) + '</a>' : '') + '</p></div>';
   var heroForme = '<div class="h-forme" id="h-forme">' + photoForme(PH.heros, 'h-pf', '', '(max-width: 900px) 90vw, 46vw', 'eager') +
     (dispo === 'c' ? photoForme(PH.heros2, 'h-pf2', '', '30vw') : '') +
     (PH.heros && PH.heros.pexels ? '<span class="pastille-ill">Photo d’illustration</span>' : '') + '</div>';
-  var cairn = T.raisons.map(function (r, i) {
-    return '<li class="cg cg' + i + '" style="--k:' + i + '"><span class="cg-in respire" data-amp="' + (0.5 + (i % 3) * 0.25) + '" data-decal="' + (i * 0.06) + '"><span>' + e(r) + '</span></span></li>';
+  /* la houle : trois vagues qui montent à l'inspiration (4 s) et redescendent à l'expiration (6 s), les mots écrits sur la crête */
+  var VAGUE = 'M0 100C200 40 400 40 600 100S1000 160 1200 100S1600 40 1800 100S2200 160 2400 100V320H0Z';
+  var HOULE = '<div class="h-houle" aria-hidden="true"><div class="hh-anim respire-houle"><p class="hh-mot"><span class="hh-in">inspirez…</span><span class="hh-out">soufflez…</span></p>' +
+    ['hh-v3', 'hh-v2', 'hh-v1'].map(function (c) { return '<svg class="hh-v ' + c + '" viewBox="0 0 2400 320" preserveAspectRatio="none"><path d="' + VAGUE + '"/></svg>'; }).join('') + '</div></div>';
+  /* le cairn : de vrais galets (dessinés en SVG, grain de pierre, ombre), le plus gros en bas, le plus petit en haut */
+  var PIERRES = [['#9b968d', '#6f6a62', '#4a4640', 1], ['#c9bba5', '#a8977e', '#7b6c58', 0], ['#6b6f72', '#4c5053', '#2f3335', 1], ['#d6d0c4', '#b4ad9f', '#8a8478', 0], ['#a9927a', '#866f58', '#5c4a39', 1]];
+  function bord(k) {
+    /* un contour de galet plat, un peu irrégulier, différent pour chaque pierre (toujours le même pour un praticien) */
+    var n = 28, pts = [], ph = (HS % 97) / 97 * 6.28 + k * 1.7;
+    for (var i = 0; i < n; i++) {
+      var t = i / n * Math.PI * 2;
+      var r = 1 + .045 * Math.cos(2 * t + ph) + .03 * Math.cos(3 * t + ph * 1.3) + .02 * Math.sin(5 * t + k);
+      var y = Math.sin(t) * r * (Math.sin(t) > 0 ? 1 : .92);
+      pts.push([100 + Math.cos(t) * r * 96, 50 + y * 34]);
+    }
+    var d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+    for (var j = 0; j < n; j++) {
+      var p0 = pts[(j - 1 + n) % n], p1 = pts[j], p2 = pts[(j + 1) % n], p3 = pts[(j + 2) % n];
+      d += 'C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ' ' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+    }
+    return d + 'Z';
+  }
+  function galet(k, txt) {
+    var c = PIERRES[k % PIERRES.length], d = bord(k);
+    return '<svg class="gl-svg" viewBox="-6 8 212 88" aria-hidden="true"><defs><radialGradient id="gl-g' + k + '" cx="36%" cy="22%" r="85%"><stop offset="0" stop-color="' + c[0] + '"/><stop offset=".55" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[2] + '"/></radialGradient></defs>' +
+      '<ellipse class="gl-ombre" cx="100" cy="86" rx="88" ry="6"/>' +
+      '<path d="' + d + '" fill="url(#gl-g' + k + ')"/><path class="gl-grain" d="' + d + '"/>' +
+      '<path class="gl-lustre" d="M42 30C64 20 112 17 148 25C116 24 76 27 48 38C42 40 37 33 42 30Z"/></svg>' +
+      '<span class="gl-txt' + (c[3] ? ' clair' : '') + '">' + e(txt) + '</span>';
+  }
+  var cairn = T.raisons.slice(0, 5).map(function (r, i) {
+    return '<li class="cg cg' + i + '" style="--k:' + i + ';--d:' + (i * .42).toFixed(2) + 's;--r:' + ((i % 2 ? 1 : -1) * (1 + i * .5)).toFixed(1) + 'deg;--x:' + ((i % 2 ? 1 : -1) * (i ? 2.5 : 0)) + '%">' + galet(i, r) + '</li>';
   }).reverse().join('');
-  var gue = PAGES.map(function (p, i) {
-    var dit = ['On pose ses affaires, on se dit bonjour.', 'On découvre ' + T.le + ', on respire une minute.', 'La séance, du début à la fin.', 'On choisit un moment, ensemble.'][i];
+  var gue = PAGES.slice(1).map(function (p, j) {
+    var i = j + 1;
+    var dit = ['', 'Ce que c’est, et une minute pour respirer.', 'Une séance, du début à la fin.', 'Choisir un moment, en deux minutes.'][i];
     return '<a class="gu gu' + i + '" href="#' + p.id + '"><span class="gu-pierre respire" data-amp="1" data-decal="' + (i * 0.1) + '">' + svgForme('gu-f') +
       '<span class="gu-photo">' + img(PH.gue[i], '', '(max-width: 900px) 46vw, 22vw') + '</span></span><span class="gu-mot">' + e(p.mot) + '</span><span class="gu-dit">' + e(dit) + '</span></a>';
   }).join('');
   var pArriver = '<section class="hero" id="hero"><div class="large h-grille">' + heroTxt + heroForme + '</div>' +
-    '<svg class="h-sol" viewBox="0 0 1600 140" preserveAspectRatio="none" aria-hidden="true"><path class="respire-sol" d="M0 80C220 30 430 30 640 66C860 104 1060 112 1260 72C1400 44 1510 40 1600 52V140H0Z"/></svg></section>' +
+    HOULE + '</section>' +
     '<section class="cairn" id="cairn"><div class="large cairn-g"><div class="cairn-txt"><p class="sur monte">Ce qui vous amène</p>' +
-    '<h2 class="grand mots">On arrive souvent avec un poids.</h2><p class="monte">Le corps le sait avant la tête. Posez-le ici, galet après galet : c’est déjà moins lourd.</p>' +
+    '<h2 class="grand mots">On arrive souvent avec un poids.</h2><p class="monte">Le corps le sait avant la tête. On le pose ici, une pierre après l’autre.</p>' +
     '<p class="cairn-fin monte">Le reste, on le dépose pendant la séance.</p></div>' +
-    '<div class="cairn-tas"><ol class="cairn-pile" aria-label="Ce qui amène souvent les gens">' + cairn + '</ol><span class="cairn-sol"></span></div></div></section>' +
-    '<section class="gue" id="gue"><div class="large"><p class="sur monte">Le site se visite comme une séance</p><h2 class="grand mots">Quatre temps, à votre rythme.</h2></div>' +
+    '<div class="cairn-tas" id="cairn-tas"><svg class="gl-defs" width="0" height="0" aria-hidden="true"><filter id="gl-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="' + (HS % 50) + '"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.05"/><feComposite in2="SourceGraphic" operator="in"/></filter><filter id="gl-flou" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4"/></filter></svg><span class="cairn-fond" id="cairn-fond"></span><ol class="cairn-pile" aria-label="Ce qui amène souvent les gens">' + cairn + '</ol></div></div></section>' +
+    '<section class="gue" id="gue"><div class="large"><p class="sur monte">Pour continuer</p><h2 class="grand mots">Par où commencer ?</h2></div>' +
     '<div class="gue-riviere"><svg class="gue-eau" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C200 70 380 70 560 110C760 155 960 160 1160 112C1330 72 1470 70 1600 92V230C1450 250 1300 262 1120 236C920 206 760 214 560 244C380 270 190 262 0 230Z"/></svg>' +
-    '<nav class="gue-pierres large" aria-label="Les quatre temps">' + gue + '</nav></div></section>' +
+    '<nav class="gue-pierres large" aria-label="Les autres pages">' + gue + '</nav></div></section>' +
     '<section class="saison"><div class="large saison-g"><div class="saison-photo">' + photoForme(PH.saison, 'sa-pf', '', '(max-width: 900px) 80vw, 34vw') + '</div>' +
     '<div class="saison-txt"><p class="sur monte">' + e(new Date(2026, mois, 1).toLocaleDateString('fr-FR', { month: 'long' })) + ', en ce moment</p><h2 class="grand mots">' + e(SA[0]) + '</h2><p class="monte">' + e(SA[1]) + '</p>' +
     '<p class="monte">' + ici(mois >= 10 ? 'Ici, vos bons cadeaux pour les fêtes' : 'Ici, ce que vous proposez ce mois-ci') + '</p></div></div></section>' +
@@ -263,13 +296,13 @@
   var MINUTE_MOTS = [['Par le nez, doucement', 'Par la bouche, lentement'], ['Le ventre se gonfle', 'Les épaules descendent'], ['Encore, doucement', 'La mâchoire se desserre'],
     ['Plein d’air', 'Le front se détend'], ['Tout s’ouvre', 'Tout se pose'], ['Une dernière fois', 'Et voilà.']];
   var pSePoser = titrePage(1, quoiSeance + ', en quelques mots.') +
-    '<section class="pratique"><div class="large pr-g"><div class="pr-txt"><p class="sur monte">' + e(T.nom) + '</p><h2 class="grand mots">C’est quoi, ' + e(T.le) + ' ?</h2>' + defTxt + '</div>' +
-    '<div class="pr-ill monte">' + illMains() + '</div></div></section>' +
+    '<section class="pratique"><div class="large pr-g"><div class="pr-txt"><p class="sur monte">En deux mots</p><h2 class="grand mots">C’est quoi, ' + e(T.le) + ' ?</h2>' + defTxt + '</div>' +
+    '<div class="pr-ill">' + photoForme(PH.pratique, 'pr-pf', '', '(max-width: 900px) 80vw, 38vw') + '</div></div></section>' +
     '<section class="minute" id="minute" aria-labelledby="mn-titre"><div class="mn-fond">' + img(PH.minute, '', '100vw') + '</div><div class="mn-voile"></div>' +
     '<div class="large mn-g"><div class="mn-txt"><p class="sur">Une minute, maintenant</p><h2 class="grand" id="mn-titre">Respirons ensemble.</h2>' +
     '<p>Six souffles : quatre secondes pour inspirer, six pour souffler. Suivez la forme, rien d’autre.</p>' +
     '<p class="mn-actions"><button class="bt plein" id="mn-go" type="button">Commencer la minute</button><button class="bt" id="mn-stop" type="button" hidden>Arrêter</button></p>' +
-    '<p class="mn-fin" id="mn-fin" hidden><b>Une minute, c’est déjà ça.</b> Et si on prenait le temps ensemble ? <a class="bt plein" href="#revenir" data-premier="1">Demander un rendez-vous</a></p></div>' +
+    '<p class="mn-fin" id="mn-fin" hidden><b>Une minute, c’est déjà ça.</b> Imaginez une heure. <a class="bt plein" href="#revenir" data-premier="1">Demander un rendez-vous</a></p></div>' +
     '<div class="mn-scene" id="mn-scene"><svg class="mn-anneau" viewBox="0 0 200 200" aria-hidden="true"><circle class="mn-a0" cx="100" cy="100" r="88"/><circle class="mn-a1" id="mn-a1" cx="100" cy="100" r="88"/></svg>' +
     '<div class="mn-cercle" id="mn-cercle">' + svgForme('mn-f') + '<span class="mn-photo">' + img(PH.minute, '', '(max-width: 900px) 80vw, 40vw') + '</span></div>' +
     '<p class="mn-dit" id="mn-dit" aria-live="polite"><b>Prêt ?</b><span>Appuyez sur « Commencer »</span></p><p class="mn-compte" id="mn-compte"><b>0</b> / 6</p></div></div></section>' +
@@ -288,14 +321,14 @@
   var ZONES = [['tete', 'La tête', 1], ['nuque', 'La nuque', 0], ['epaules', 'Les épaules', 1], ['dos', 'Le dos', 0], ['ventre', 'Le ventre', 1], ['jambes', 'Les jambes', 0], ['pieds', 'Les pieds', 1]];
   var questions = T.q.concat((window.SOUFFLE_QUESTIONS || []).map(function (q) { return q[1] ? q : [q[0], null]; }));
   var pRelacher = titrePage(2, 'Une séance, du début à la fin, sans se presser.') +
-    '<section class="scene" id="scene"><div class="large sc-g"><div class="sc-coll"><div class="sc-cadre" id="sc-cadre" data-m="0">' + illScene() + '</div></div>' +
+    '<section class="scene" id="scene"><div class="large sc-g"><div class="sc-coll"><div class="sc-cadre" id="sc-cadre" data-m="0">' + PH.moments.map(function (ph, i) { return '<span class="sc-ph sc-ph' + i + '">' + img(ph, '', '(max-width: 900px) 90vw, 46vw') + '</span>'; }).join('') + '<span class="sc-n" aria-hidden="true"><b>1</b> / 4</span></div></div>' +
     '<ol class="sc-moments">' + MOMENTS.map(function (m, i) {
       return '<li class="mo" data-m="' + i + '"><p class="mo-quand">' + e(m[0]) + '</p><h3 class="mo-t">' + e(m[1]) + '</h3><p class="mo-x">' + (m[2] ? e(m[2]) : ici('Ici, le cœur de votre séance, avec vos mots : ce que vous faites, comment, à quel rythme.')) + '</p></li>';
     }).join('') + '</ol></div></section>' +
     '<section class="zones" id="zones"><div class="large zo-g"><div class="zo-txt"><p class="sur monte">Avant de venir</p><h2 class="grand mots">Où ça tire, en ce moment ?</h2>' +
-    '<p class="monte">Touchez les endroits du corps où ça se crispe. Chaque galet chaud posé part avec votre demande de rendez-vous.</p>' +
+    '<p class="monte">Touchez ce qui se crispe. Ce que vous choisissez part avec votre demande de rendez-vous.</p>' +
     '<p class="zo-liste" id="zo-liste" aria-live="polite">Rien de posé pour l’instant.</p></div>' +
-    '<div class="zo-corps"><div class="zo-ill">' + illCorps() + '</div><div class="zo-boutons">' + ZONES.map(function (z) {
+    '<div class="zo-corps"><div class="zo-boutons">' + ZONES.map(function (z) {
       return '<button type="button" class="zb zb-' + z[0] + (z[2] ? ' haut' : '') + '" data-zone="' + z[0] + '" aria-pressed="false"><span class="zb-galet respire" data-amp="1.6">' + svgForme('zb-f') + '</span><span class="zb-mot">' + e(z[1]) + '</span></button>';
     }).join('') + '</div></div></div></section>' +
     '<section class="tarifs"><div class="large ta-g"><div class="ta-txt"><p class="sur monte">En pratique</p><h2 class="grand mots">Le temps, et ce qu’il coûte.</h2>' +
@@ -331,7 +364,7 @@
     '<section class="ou"><div class="large ou-g"><div class="ou-txt"><p class="sur monte">Où</p><h2 class="grand mots">' + e(ville || 'Ici, votre ville') + '.</h2>' +
     '<p class="monte">' + e(F.rdv || 'Sur rendez-vous') + '.' + (F.cp ? ' ' + e(F.cp) + ' ' + e(ville) + '.' : '') + '</p>' +
     (communes.length ? '<ul class="ou-communes">' + communes.map(function (c, i) { return '<li style="--k:' + i + '">' + e(c) + '</li>'; }).join('') + '</ul>' : '<p class="monte">' + ici('Ici, votre adresse, l’accès, le stationnement') + '</p>') +
-    '</div><div class="ou-ill monte">' + illMainsGalet() + '<p class="ou-dit">À bientôt' + (qui ? ', de la part de ' + e(qui) : '') + '.</p></div></div></section>';
+    '</div><div class="ou-ill">' + photoForme(PH.ou, 'ou-pf', '', '(max-width: 900px) 80vw, 34vw') + '<p class="ou-dit">À bientôt' + (qui ? ', de la part de ' + e(qui) : '') + '.</p></div></div></section>';
 
   /* ================= les illustrations (formes pleines, très stylisées) ================= */
   function main(x, y, r, s, cls) {
@@ -398,7 +431,7 @@
   }
 
   /* ================= la page entière ================= */
-  var NAV = PAGES.map(function (p) { return '<a href="#' + p.id + '" data-lien="' + p.id + '"><b>' + e(p.mot) + '</b><small>' + e(p.quoi) + '</small></a>'; }).join('');
+  var NAV = PAGES.map(function (p) { return '<a href="#' + p.id + '" data-lien="' + p.id + '"><b>' + e(p.mot) + '</b></a>'; }).join('');
   var plus = T.pages;
   var pages = [['arriver', pArriver], ['se-poser', pSePoser], ['relacher', pRelacher], ['revenir', pRevenir]];
   var listeCredits = Object.keys(credits).sort();
@@ -410,11 +443,11 @@
     '<a class="bt plein petit t-rdv" href="#revenir">Rendez-vous</a><button class="bt-menu" id="bt-menu" type="button" aria-controls="menu" aria-expanded="false">Menu</button></div></header>' +
     '<nav class="menu" id="menu" aria-hidden="true" aria-label="Menu"><span class="menu-forme">' + svgForme('menu-f') + '</span><button class="fermer" id="fermer-menu" type="button">Fermer</button><div class="menu-l">' + NAV + '</div>' +
     '<div class="menu-bas">' + (chif ? '<a class="bt plein" ' + telLien + '>' + e(telTxt) + '</a>' : '') + '</div></nav>' +
-    '<div class="passage" id="passage" aria-hidden="true"><div class="pa-forme" id="pa-forme">' + svgForme('pa-f', true) + '</div><p class="pa-mot"><small></small><b></b></p></div>' +
+    '<div class="passage" id="passage" aria-hidden="true"><div class="pa-vague" id="pa-vague"><svg class="pa-crete" viewBox="0 0 2400 320" preserveAspectRatio="none"><path d="' + VAGUE + '"/></svg><div class="pa-plein"></div><svg class="pa-creux" viewBox="0 0 2400 320" preserveAspectRatio="none"><path d="' + VAGUE + '"/></svg></div></div>' +
     '<main id="contenu">' + pages.map(function (p) { return '<div class="page" data-page="' + p[0] + '">' + p[1] + '</div>'; }).join('') + '</main>' +
     '<footer class="pied"><svg class="pied-vague" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C260 10 520 10 800 50C1080 90 1340 92 1600 44V120H0Z"/></svg>' +
-    '<div class="large pied-g"><div class="pied-a"><p class="sur">Fin de la séance</p><p class="pied-grand">Votre site peut avoir <em>autant de pages</em> que vous voulez.</p>' + indice('pied-indice') + '</div>' +
-    '<div class="pied-b"><ul class="pages-liste">' + PAGES.map(function (p) { return '<li><a href="#' + p.id + '">' + e(p.mot) + '<small>' + e(p.quoi) + '</small></a></li>'; }).join('') +
+    '<div class="large pied-g"><div class="pied-a"><p class="sur">' + e(metier) + '</p><p class="pied-grand">Votre site peut avoir <em>autant de pages</em> que vous voulez.</p>' + indice('pied-indice') + '</div>' +
+    '<div class="pied-b"><ul class="pages-liste">' + PAGES.map(function (p) { return '<li><a href="#' + p.id + '">' + e(p.mot) + '</a></li>'; }).join('') +
     plus.map(function (t) { return '<li class="plus">+ ' + e(t) + '</li>'; }).join('') + '</ul>' +
     '<p class="pied-nom"><b>' + e(nom) + '</b> ' + e(metierVille) + (F.cp ? ' (' + e(F.cp) + ')' : '') + (telTxt ? ', ' + e(telTxt) : '') + (F.siret ? ', SIRET ' + e(F.siret) : '') + '</p>' +
     '<p class="pied-avert">' + e(avert) + '</p>' +
@@ -435,6 +468,7 @@
     var cls = el.classList;
     if (cls.contains('respire-lum')) return [{ opacity: 0.05, easing: SIN }, { opacity: 0.16, offset: 0.4, easing: SIN }, { opacity: 0.05 }];
     if (cls.contains('respire-clair')) return [{ opacity: 0.5, easing: SIN }, { opacity: 1, offset: 0.4, easing: SIN }, { opacity: 0.5 }];
+    if (cls.contains('respire-houle')) return [{ transform: 'translate3d(0,0,0)', easing: SIN }, { transform: 'translate3d(0,-4.5vh,0)', offset: 0.4, easing: SIN }, { transform: 'translate3d(0,0,0)' }];
     if (cls.contains('respire-sol')) return [{ transform: 'translateY(0) scaleY(1)', easing: SIN }, { transform: 'translateY(-10px) scaleY(1.12)', offset: 0.4, easing: SIN }, { transform: 'translateY(0) scaleY(1)' }];
     var a = 0.045 * amp;
     return [{ transform: 'scale(' + (1 - a) + ')', easing: SIN }, { transform: 'scale(' + (1 + a * 0.6) + ')', offset: 0.4, easing: SIN }, { transform: 'scale(' + (1 - a) + ')' }];
@@ -447,12 +481,12 @@
     a.pause();
   }
   function caler() { souffles.forEach(function (a) { if (a.playState !== 'paused') a.startTime = T0 + a.__dec; }); }
-  $$('.respire, .respire-lum, .respire-sol, .respire-clair, .couv-g').forEach(function (el) { if (el.classList.contains('couv-g')) el.setAttribute('data-amp', '1.3'); brancher(el); });
+  $$('.respire, .respire-lum, .respire-sol, .respire-clair, .respire-houle, .couv-g').forEach(function (el) { if (el.classList.contains('couv-g')) el.setAttribute('data-amp', '1.3'); brancher(el); });
   /* hors de l'écran : en pause ; de retour : recalée sur l'horloge */
   var vigieSouffle = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
     es.forEach(function (x) { var a = x.target.__souffle; if (!a) return; if (x.isIntersecting) { a.play(); a.startTime = T0 + a.__dec; } else a.pause(); });
   }, { rootMargin: '80px' }) : null;
-  souffles.length && $$('.respire, .respire-lum, .respire-sol, .respire-clair, .couv-g').forEach(function (el) { if (el.__souffle) { if (vigieSouffle) vigieSouffle.observe(el); else el.__souffle.play(); } });
+  souffles.length && $$('.respire, .respire-lum, .respire-sol, .respire-clair, .respire-houle, .couv-g').forEach(function (el) { if (el.__souffle) { if (vigieSouffle) vigieSouffle.observe(el); else el.__souffle.play(); } });
 
   /* les mots du souffle (« inspirez… », « soufflez… ») : changés deux fois par cycle, jamais à chaque image */
   var cues = $$('[data-cue]'), cueEtat = '';
@@ -461,7 +495,7 @@
     if (ph === cueEtat) return;
     cueEtat = ph;
     cues.forEach(function (c) { c.textContent = ph === 'in' ? 'inspirez…' : 'soufflez…'; });
-    $$('.indice, .t-souffle').forEach(function (i) { i.classList.toggle('ph-in', ph === 'in'); i.classList.toggle('ph-out', ph !== 'in'); });
+    $$('.indice, .t-souffle, .h-houle').forEach(function (i) { i.classList.toggle('ph-in', ph === 'in'); i.classList.toggle('ph-out', ph !== 'in'); });
   }
 
   /* les titres montent mot par mot */
@@ -480,7 +514,7 @@
   /* ce qui arrive avec le défilement : une seule vigie */
   var vigie = null;
   function observer() {
-    var els = $$('.page.active .monte, .page.active .mots, .page.active .pf, .page.active .tp, .page.active .suite, .page.active .gu, .page.active .lg, .page.active .tg, .page.active .ig, .page.active .qq, .page.active .ou-communes li, .page.active .cg, .page.active .mo, .pied .pied-grand');
+    var els = $$('.page.active .monte, .page.active .mots, .page.active .pf, .page.active .tp, .page.active .suite, .page.active .gu, .page.active .lg, .page.active .tg, .page.active .ig, .page.active .qq, .page.active .ou-communes li, .page.active .mo, .pied .pied-grand');
     if (calme || !('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('vu'); }); return; }
     if (!vigie) vigie = new IntersectionObserver(function (es) {
       es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); vigie.unobserve(x.target); } });
@@ -488,25 +522,24 @@
     els.forEach(function (el) { if (!el.classList.contains('vu')) vigie.observe(el); });
   }
 
-  /* le cairn : les galets se posent un à un quand on descend (repères invisibles, pas de calcul au défilement) */
-  var cgs = $$('.cg').reverse(); /* du bas vers le haut */
-  var vigieCairn = ('IntersectionObserver' in window) && !calme ? new IntersectionObserver(function (es) {
-    es.forEach(function (x) { if (x.isIntersecting) { var n = +x.target.getAttribute('data-n'); cgs.forEach(function (c, i) { if (i <= n) c.classList.add('pose'); }); } });
-  }, { rootMargin: '0px 0px -30% 0px' }) : null;
+  /* le cairn : quand il arrive à l'écran, les galets se posent un à un, du plus gros au plus petit ;
+     quand on remonte au-dessus, ils se retirent sans bruit, pour se reposer la fois d'après (plus de défilement dans le vide) */
   (function () {
-    var cairnEl = $('#cairn'); if (!cairnEl) return;
-    var tas = $('.cairn-tas', cairnEl);
-    cgs.forEach(function (c, i) {
-      var r = document.createElement('span'); r.className = 'cairn-rep'; r.setAttribute('data-n', i); r.style.top = (8 + i * 15) + '%';
-      cairnEl.appendChild(r); if (vigieCairn) vigieCairn.observe(r);
-    });
-    if (!vigieCairn) cgs.forEach(function (c) { c.classList.add('pose'); });
+    var tas = $('#cairn-tas'); if (!tas) return;
+    var cgs = $$('.cg', tas), fond = $('#cairn-fond');
+    if (calme || !('IntersectionObserver' in window)) { cgs.forEach(function (c) { c.classList.add('pose'); }); return; }
+    new IntersectionObserver(function (es) {
+      es.forEach(function (x) {
+        if (x.isIntersecting) cgs.forEach(function (c) { c.classList.add('pose'); });
+        else if (x.boundingClientRect.top > innerHeight * .5) cgs.forEach(function (c) { c.classList.remove('pose'); });
+      });
+    }, { rootMargin: '0px 0px -12% 0px' }).observe(fond);
   })();
 
   /* la scène de la séance : le moment au milieu de l'écran règle la scène (mains, couverture, lumière) */
   var cadre = $('#sc-cadre');
   var vigieMoments = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
-    es.forEach(function (x) { if (x.isIntersecting) { var m = x.target.getAttribute('data-m'); cadre.setAttribute('data-m', m); $$('.mo').forEach(function (o) { o.classList.toggle('ici-m', o === x.target); }); } });
+    es.forEach(function (x) { if (x.isIntersecting) { var m = x.target.getAttribute('data-m'); cadre.setAttribute('data-m', m); $$('.mo').forEach(function (o) { o.classList.toggle('ici-m', o === x.target); }); var nb = $('.sc-n b', cadre); if (nb) nb.textContent = +m + 1; } });
   }, { rootMargin: '-45% 0px -45% 0px' }) : null;
   $$('.mo').forEach(function (o) { if (vigieMoments) vigieMoments.observe(o); else o.classList.add('ici-m'); });
 
@@ -517,7 +550,7 @@
     h1.style.fontSize = '100px';
     var large = 0; $$('.hw', h1).forEach(function (w) { large = Math.max(large, w.offsetWidth); });
     var lignes = 1;
-    var cap = Math.min(vh * (vw > 900 ? (dispo === 'c' ? 0.155 : 0.19) : 0.13), vw > 900 ? 170 : 96);
+    var cap = Math.min(vh * (vw > 900 ? (dispo === 'c' ? 0.135 : 0.15) : 0.11), vw > 900 ? 150 : 84);
     var taille = Math.max(34, Math.min(cap, Math.floor(100 * box / (large || 1) * 0.98)));
     h1.style.fontSize = taille + 'px';
     if (h1.offsetHeight > taille * 2.6 && taille > 40) h1.style.fontSize = Math.floor(taille * 0.8) + 'px';
@@ -531,44 +564,35 @@
     $$('a[data-lien]').forEach(function (l) { if (l.dataset.lien === id) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current'); });
     var P = PAGES[ids.indexOf(id)];
     document.body.className = 'sur-' + id + ' fond-' + P.t;
-    document.title = (id === 'arriver' ? '' : P.mot + ', ' + P.quoi.toLowerCase() + ' : ') + nom + ', ' + metier.charAt(0).toLowerCase() + metier.slice(1) + (aVille ? ' ' + aVille : '');
+    document.title = (id === 'arriver' ? '' : P.mot + ' : ') + nom + ', ' + metier.charAt(0).toLowerCase() + metier.slice(1) + (aVille ? ' ' + aVille : '');
     enHaut(); ajuster(); if (lenis) lenis.resize(); observer();
     if (id === 'revenir') ecrire();
   }
   var ids = PAGES.map(function (p) { return p.id; });
 
   /* ---------------- le passage de page : un souffle (inspirer 0,8 s, souffler 1,2 s : le rapport 4 / 6) ---------------- */
-  var passage = $('#passage'), paForme = $('#pa-forme'), enPassage = false, dernierClic = null;
+  var passage = $('#passage'), paV = $('#pa-vague'), enPassage = false, dernierClic = null;
   function aller(id, ancre) {
     if (ids.indexOf(id) < 0) id = 'arriver';
     var P = PAGES[ids.indexOf(id)];
     var fini = function () { if (ancre) { var a = document.getElementById(ancre); if (a) setTimeout(function () { if (lenis) lenis.scrollTo(a, { offset: -90, duration: 1.4 }); else a.scrollIntoView(); }, 60); } };
-    if (calme || enPassage || !paForme.animate) { montrerPage(id); fini(); return; }
+    if (calme || enPassage || !paV.animate) { montrerPage(id); fini(); return; }
     enPassage = true; if (lenis) lenis.stop();
     passage.className = 'passage actif t-' + P.t;
-    $('.pa-mot small', passage).textContent = ['Premier', 'Deuxième', 'Troisième', 'Quatrième'][ids.indexOf(id)] + ' temps';
-    $('.pa-mot b', passage).textContent = P.mot;
-    var x = dernierClic ? dernierClic[0] : vw / 2, y = dernierClic ? dernierClic[1] : vh / 2;
-    var D = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) * 3.2 / 100;
-    paForme.style.left = x + 'px'; paForme.style.top = y + 'px';
-    var mot = $('.pa-mot', passage);
-    var a1 = paForme.animate([{ transform: 'translate(-50%,-50%) scale(.05) rotate(-20deg)' }, { transform: 'translate(-50%,-50%) scale(' + D + ') rotate(0deg)' }], { duration: 800, easing: 'cubic-bezier(.45,0,.3,1)', fill: 'forwards' });
-    mot.animate([{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 500, delay: 380, fill: 'forwards', easing: 'ease-out' });
+    paV.style.setProperty('--vh', innerHeight + 'px');
+    var h = paV.offsetHeight, W = (h - innerHeight) / 2;
+    /* elle monte du bas (0,8 s, l'inspiration), couvre tout, la page change dessous, puis elle sort par le haut (1,1 s, l'expiration) */
+    var a1 = paV.animate([{ transform: 'translate3d(0,' + innerHeight + 'px,0)' }, { transform: 'translate3d(0,' + (-W) + 'px,0)' }], { duration: 800, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
     a1.onfinish = function () {
       montrerPage(id);
       setTimeout(function () {
-        var c = $('.t-souffle'), r = c ? c.getBoundingClientRect() : null;
-        if (!r || !r.width) { c = $('.t-forme'); r = c.getBoundingClientRect(); }
-        var a2 = paForme.animate([{ transform: 'translate(-50%,-50%) scale(' + D + ')', left: x + 'px', top: y + 'px' }, { transform: 'translate(-50%,-50%) scale(.2) rotate(30deg)', left: (r.left + r.width / 2) + 'px', top: (r.top + r.height / 2) + 'px' }],
-          { duration: 1200, easing: 'cubic-bezier(.55,0,.25,1)', fill: 'forwards' });
-        mot.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' });
-        paForme.animate([{ opacity: 1 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }], { duration: 1200, fill: 'forwards' });
-        a2.onfinish = function () { passage.className = 'passage'; paForme.getAnimations().forEach(function (a) { a.cancel(); }); mot.getAnimations().forEach(function (a) { a.cancel(); }); enPassage = false; if (lenis) lenis.start(); fini(); };
-      }, 120);
+        var a2 = paV.animate([{ transform: 'translate3d(0,' + (-W) + 'px,0)' }, { transform: 'translate3d(0,' + (-h) + 'px,0)' }], { duration: 1100, easing: 'cubic-bezier(.55,0,.35,1)', fill: 'forwards' });
+        a2.onfinish = function () { passage.className = 'passage'; paV.getAnimations().forEach(function (a) { a.cancel(); }); enPassage = false; if (lenis) lenis.start(); fini(); };
+      }, 90);
     };
   }
   function lireHash() { var h = decodeURIComponent((location.hash || '#arriver').slice(1)).split('?')[0]; return h; }
-  function cible(h) { if (ids.indexOf(h) >= 0) return [h, null]; if (h === 'minute') return ['se-poser', 'minute']; if (h === 'zones') return ['relacher', 'zones']; if (h === 'demande') return ['revenir', 'demande']; return ['arriver', null]; }
+  function cible(h) { if (ids.indexOf(h) >= 0) return [h, null]; if (h === 'minute') return ['se-poser', 'minute']; if (h === 'cairn' || h === 'gue') return ['arriver', h]; if (h === 'zones') return ['relacher', 'zones']; if (h === 'demande') return ['revenir', 'demande']; return ['arriver', null]; }
   window.addEventListener('hashchange', function () { var c = cible(lireHash()); fermerMenu(); if (c[0] === active && c[1]) { var a = document.getElementById(c[1]); if (a && lenis) lenis.scrollTo(a, { offset: -90, duration: 1.4 }); else if (a) a.scrollIntoView(); return; } aller(c[0], c[1]); });
   document.addEventListener('pointerdown', function (ev) { dernierClic = [ev.clientX, ev.clientY]; }, true);
   document.addEventListener('keydown', function () { dernierClic = null; }, true);

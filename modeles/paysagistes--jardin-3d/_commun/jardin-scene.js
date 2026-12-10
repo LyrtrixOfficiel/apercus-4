@@ -448,8 +448,17 @@
     D.boite(-14, 0, -12.5, 14, 6.6, -9.5, CREPI, [0, 0, 1, 0]);
     D.boite(-14, 0, -9.5, 14, 0.42, -9.42, PIERRE, [0, 0, 3, 0]);
     D.boite(-14.2, 6.5, -9.75, 14.2, 6.72, -9.2, [0.5, 0.42, 0.33], [0, 0, 1, 0]);
-    // le toit (tuiles), en pente vers l'arrière
-    (function () { var g = new T.BoxGeometry(28.6, 0.18, 4.6); _m.makeRotationX(-0.52).setPosition(0, 7.82, -11.1); D.geo(g, _m, TUILE, [0, 0, 6, 0]); })();
+    // le toit (tuiles) : l'égout au-dessus de la façade, il monte vers le faîtage à l'arrière (corrigé le 10/12 : il était à l'envers)
+    (function () {
+      var g = new T.BoxGeometry(28.9, 0.2, 4.9); _m.makeRotationX(0.52).setPosition(0, 7.86, -11.25); D.geo(g, _m, TUILE, [0, 0, 6, 0]);
+      g = new T.BoxGeometry(28.9, 0.12, 0.22); _m.makeRotationX(0.52).setPosition(0, 6.66, -9.12); D.geo(g, _m, [0.22, 0.09, 0.05], [0, 0, 0, 0]);
+      g = new T.CylinderGeometry(0.16, 0.16, 28.9, 10, 1, false); g.rotateZ(PI / 2); _m.makeTranslation(0, 9.06, -13.3); D.geo(g, _m, [0.3, 0.11, 0.06], [0, 0, 6, 0]);
+      [[-6.2, -12.4], [8.6, -12.0]].forEach(function (c) {
+        D.boite(c[0] - 0.42, 7.4, c[1] - 0.32, c[0] + 0.42, 10.0, c[1] + 0.32, CREPI, [0, 0, 1, 0]);
+        D.boite(c[0] - 0.5, 10.0, c[1] - 0.4, c[0] + 0.5, 10.14, c[1] + 0.4, [0.42, 0.39, 0.34], [0, 0, 3, 0]);
+        D.boite(c[0] - 0.12, 10.14, c[1] - 0.12, c[0] + 0.12, 10.42, c[1] + 0.12, [0.38, 0.15, 0.08], [0, 0, 0, 0]);
+      });
+    })();
     // fenêtres, porte-fenêtre, volets à la couleur de la palette
     function fenetre(cx, y0, l, ht, volets) {
       var z = -9.5;
@@ -648,7 +657,7 @@
         if (dansMassif(x, z)) zone = 1; else if (z < L.terrasse.z1 && x > L.terrasse.x0 - 0.05 && x < L.terrasse.x1 + 0.05) zone = 2; else if (dansFriche(x, z)) zone = 3; else if (dansSouche(x, z)) zone = 4;
         if (z < -8.9 && zone !== 2) continue;
         if (x < L.haie.x1 + 0.08) continue;
-        var haut = (0.17 + Math.pow(h(), 1.3) * 0.2) * (sp ? 0.6 : 1), larg = 0.011 + h() * 0.01;
+        var haut = (0.17 + Math.pow(h(), 1.3) * 0.2) * (sp ? 0.6 : 1), larg = 0.014 + h() * 0.012;
         brin(x, z, haut, larg, 0, zone);
         n++;
       }
@@ -734,6 +743,8 @@
           '  }',
           // l'ouverture : l'herbe pousse en vague, du premier plan vers le fond (uPousse de 0 à 1 ; à 1, rien ne change)
           '  if (uPousse < 1.0) { float gp = clamp((uPousse * 27.0 - length(aRacine.xz - vec2(0.4, 9.0)) - aRacine.w * 1.5) / 5.0, 0.0, 1.0); hb *= gp * gp * (3.0 - 2.0 * gp); }',
+          // tout près de la caméra, les brins deviendraient de longs fils (« des cheveux ») : ils s'effacent
+          '  hb *= smoothstep(0.8, 2.6, length(aRacine.xyz - cameraPosition));',
           '  if (hb < 0.004) { gl_Position = vec4(0.0, 0.0, -2.0, 1.0); return; }',
           '  vec2 v = vent(aRacine.xz, 0.8 + aRacine.w) * (0.4 + 0.6 * aRacine.w) * min(1.0, hb * 3.5) * souple;',
           '  vec2 uvM = (aRacine.xz - vec2(-9.0, -10.0)) / vec2(18.0, 20.0);',
@@ -790,7 +801,7 @@
         A.push(x, y, z, taille); B.push(nx, ny, nz, h()); C.push(wx, wy, wz, genre); Dd.push(ordre, h() * PI * 2, cellule, h());
       }
       // la haie : face intérieure, dessus, bout ; position nette + désordre de la haie qui n'a pas été taillée
-      var nH = mobile ? 4200 : 9500;
+      var nH = mobile ? 6000 : 15000;
       for (var i = 0; i < nH; i++) {
         var r = h(), x, y, z, nx = 0, ny = 0, nz = 0;
         z = mel(H.z0, H.z1, h());
@@ -892,15 +903,15 @@
           '  vec3 v = normalize(vPos - cameraPosition); vec3 n = normalize(vN); if (dot(n, v) > 0.0) n = -n;',
           '  float lum = t.r, rnd = t.g;',
           '  vec3 alb;',
-          '  if (vGenre < 0.5) alb = mix(vec3(0.025, 0.07, 0.025), vec3(0.06, 0.13, 0.035), rnd) * (0.55 + lum * 0.7);',
+          '  if (vGenre < 0.5) alb = mix(vec3(0.035, 0.1, 0.03), vec3(0.09, 0.19, 0.045), rnd) * (0.55 + lum * 0.75);',
           '  else if (vGenre > 3.5) alb = mix(vec3(0.015, 0.05, 0.02), vec3(0.03, 0.08, 0.03), rnd) * (0.6 + lum * 0.7);',
           '  else if (vGenre < 1.5 || vGenre > 2.5) alb = mix(vec3(0.05, 0.13, 0.03), vec3(0.09, 0.19, 0.04), rnd) * (0.6 + lum * 0.6);',
-          '  if (baie > 0.5) alb = vec3(0.55, 0.015, 0.02);',
           '  else alb = mix(vec3(0.05, 0.07, 0.02), vec3(0.12, 0.06, 0.04), rnd * rnd) * (0.6 + lum * 0.6);',
+          '  if (baie > 0.5) alb = vec3(0.55, 0.015, 0.02);',
           '  alb = mix(alb, vec3(0.6, 0.66, 0.72), uGivre * 0.08 * smoothstep(0.2, 1.0, n.y));',
           '  float om = ombre(vPos + n * 0.05);',
           '  vec3 c = eclairer(alb, n, v, vAo, 0.7, om, 0.3);',
-          '  vec3 hh = normalize(uSoleil - v); c += uSoleilC * pow(max(dot(n, hh), 0.0), 30.0) * (vGenre < 0.5 ? 0.12 : 0.04) * om * lum;',
+          '  vec3 hh = normalize(uSoleil - v); c += uSoleilC * pow(max(dot(n, hh), 0.0), 30.0) * (vGenre < 0.5 ? 0.22 : 0.05) * om * lum;',
           '  gl_FragColor = vec4(sortie(brumer(c, vPos)), a);',
           '}'].join('\n')
       });
@@ -921,14 +932,14 @@
     var couronne = (function () {
       var h = alea(33), A = [], B = [], C = [], P = [], X = [];
       var ctr = new V3(L.arbre.x, 5.4, L.arbre.z);
-      var parG = mobile ? 6 : 12;
+      var parG = mobile ? 15 : 30;
       ARBRE.grappes.forEach(function (g) {
         var n = Math.round(parG * (g.taille / 0.62));
         for (var k = 0; k < n; k++) {
-          var d = new V3(h() - 0.5, h() - 0.4, h() - 0.5).normalize().multiplyScalar(Math.pow(h(), 0.6) * g.taille);
+          var d = new V3(h() - 0.5, h() - 0.4, h() - 0.5).normalize().multiplyScalar(Math.pow(h(), 0.5) * g.taille * 1.3);
           var p = new V3(g.p[0], g.p[1], g.p[2]).add(d);
           var rad = p.clone().sub(ctr).normalize();
-          A.push(p.x, p.y, p.z, 0.46 + h() * 0.22); B.push(rad.x, rad.y, rad.z, h()); C.push(g.g, h(), h() * PI * 2, h() * 1.4 - 0.7);
+          A.push(p.x, p.y, p.z, 0.56 + h() * 0.3); B.push(rad.x, rad.y, rad.z, h()); C.push(g.g, h(), h() * PI * 2, h() * 1.4 - 0.7);
           P.push(g.piv[0], g.piv[1], g.piv[2]); X.push(g.axe[0], g.axe[1], g.axe[2]);
         }
       });
@@ -989,6 +1000,92 @@
       return { objet: m, n: N };
     })();
     scene.add(couronne.objet);
+
+    /* ---------------- les fleurs (10/12) : le massif en nappes de couleurs, le pied de la haie, des pâquerettes dans la pelouse ---------------- */
+    var fleurs = (function () {
+      var h = alea(61), A = [], B = [], C = [], K = [];
+      // couleurs (linéaires) : blanc, rose vif, violet, jaune, corail, rose pâle
+      var PAL = [[0.78, 0.76, 0.7], [0.66, 0.07, 0.24], [0.28, 0.09, 0.58], [0.88, 0.52, 0.03], [0.86, 0.2, 0.07], [0.86, 0.4, 0.46]];
+      function fleur(x, z, haut, tete, col, ordre, genre) {
+        var c = PAL[col], t = 0.9 + h() * 0.2;
+        A.push(x, 0, z, haut); B.push(tete, h(), ordre, genre); C.push(h() * 6.28, 5 + Math.floor(h() * 4), h(), 0); K.push(c[0] * t, c[1] * t, c[2] * t);
+      }
+      var i, e, nM = mobile ? 600 : 1500;
+      for (i = 0, e = 0; i < nM && e < nM * 8; e++) {
+        var x = mel(L.massif.cx - L.massif.rx, 7.65, h()), z = mel(L.massif.cz - L.massif.rz, L.massif.cz + L.massif.rz, h());
+        if (!dansMassif(x, z)) continue;
+        var ordre = borne((z + 5.2) / 10.6, 0, 1) * 0.85 + h() * 0.15;
+        // des nappes de couleur, comme on plante un massif, et quelques fleurs mêlées
+        var nappe = Math.floor((z + 7 + Math.sin(x * 2.1) * 0.6) / 1.7) % 5, col = [1, 2, 5, 3, 0][nappe];
+        if (h() < 0.18) col = Math.floor(h() * 6);
+        fleur(x, z, 0.32 + h() * 0.48, 0.04 + h() * 0.04, col, ordre, 0); i++;
+      }
+      var nHf = mobile ? 300 : 700;
+      for (i = 0; i < nHf; i++) {
+        var z2 = mel(-8.6, 8.4, h()), x2 = L.haie.x1 + 0.14 + Math.pow(h(), 1.7) * 0.6;
+        if (dansFriche(x2, z2)) continue;
+        fleur(x2, z2, 0.22 + h() * 0.36, 0.032 + h() * 0.03, h() < 0.55 ? 0 : h() < 0.6 ? 5 : 2, 0, 1);
+      }
+      var nP = mobile ? 450 : 1100;
+      for (i = 0; i < nP; i++) {
+        var x3 = mel(L.jardin.x0 + 0.4, 5.6, h()), z3 = mel(-6.0, 8.8, h());
+        if (dansMassif(x3, z3) || dansFriche(x3, z3) || surPierre(x3, z3) || dansSouche(x3, z3) || (z3 < L.terrasse.z1 + 0.3 && x3 > L.terrasse.x0 - 0.2 && x3 < L.terrasse.x1 + 0.2)) continue;
+        fleur(x3, z3, 0.07 + h() * 0.035, 0.014 + h() * 0.008, 0, 0, 2);
+      }
+      var N = A.length / 4;
+      var geo = new T.InstancedBufferGeometry(), quad = new T.PlaneGeometry(1, 1, 1, 4);
+      geo.index = quad.index; geo.setAttribute('position', quad.attributes.position);
+      geo.setAttribute('aA', new T.InstancedBufferAttribute(new Float32Array(A), 4));
+      geo.setAttribute('aB', new T.InstancedBufferAttribute(new Float32Array(B), 4));
+      geo.setAttribute('aC', new T.InstancedBufferAttribute(new Float32Array(C), 4));
+      geo.setAttribute('aK', new T.InstancedBufferAttribute(new Float32Array(K), 3));
+      geo.instanceCount = N;
+      var mat = new T.ShaderMaterial({
+        uniforms: U, side: T.DoubleSide,
+        vertexShader: ENTETE + GLSL_MAIN + [
+          'attribute vec4 aA; attribute vec4 aB; attribute vec4 aC; attribute vec3 aK;',
+          'uniform float uPousse;',
+          'varying vec2 vL; varying vec3 vPos; varying vec3 vCol; varying float vTete; varying float vTige; varying float vPet; varying float vGenre; varying float vR; varying float vOmbre; varying vec3 vN;',
+          'void main() {',
+          '  float genre = aB.w, tige = aA.w, tete = aB.x, g = 1.0;',
+          '  if (genre < 0.5) { g = clamp((uMassif * 1.6 - 0.15 - aB.z) / 0.45, 0.0, 1.0) * uVisMassif; g = g * g * (3.0 - 2.0 * g); }',
+          '  else if (genre < 1.5) g = uVisHaie;',
+          '  if (uPousse < 1.0) { float gp = clamp((uPousse * 27.0 - length(aA.xz - vec2(0.4, 9.0)) - aB.y * 1.5) / 5.0, 0.0, 1.0); g *= gp; }',
+          '  tige *= g; tete *= g;',
+          '  if (tete < 0.002) { gl_Position = vec4(0.0, 0.0, -2.0, 1.0); return; }',
+          '  vec3 base = aA.xyz;',
+          '  vec3 vc = cameraPosition - base; vc.y = 0.0; vc = normalize(vc + vec3(1e-4, 0.0, 0.0));',
+          '  vec3 dr = vec3(-vc.z, 0.0, vc.x);',
+          '  float H = tige + tete * 1.15, w = tete * 2.3, t = position.y + 0.5;',
+          '  vec3 p = base + dr * position.x * w + vec3(0.0, t * H, 0.0);',
+          '  vec2 vv = vent(base.xz, 1.4) * 0.35;',
+          '  vec3 mn = mainEcran(base + vec3(0.0, H, 0.0), 0.15);',
+          '  p.xz += (vv + mn.xz * 0.6 + vec2(sin(uTemps * 1.7 + aC.x), cos(uTemps * 1.3 + aC.x)) * 0.012 * uVent) * t * t * H * 2.0;',
+          '  vL = vec2(position.x * w, t * H); vTete = tete; vTige = tige; vPet = aC.y; vGenre = genre; vR = aC.z; vCol = aK;',
+          '  vN = normalize(vc + vec3(0.0, 0.8, 0.0)); vPos = p; vOmbre = ombre(p + vec3(0.0, 0.02, 0.0));',
+          '  gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);',
+          '}'].join('\n'),
+        fragmentShader: ENTETE + [
+          'varying vec2 vL; varying vec3 vPos; varying vec3 vCol; varying float vTete; varying float vTige; varying float vPet; varying float vGenre; varying float vR; varying float vOmbre; varying vec3 vN;',
+          'void main() {',
+          '  vec2 q = vL - vec2(0.0, vTige + vTete * 0.1); q.y *= 1.25;',
+          '  float d = length(q), a = atan(q.y, q.x), R = vTete;',
+          '  float lob = 0.55 + 0.45 * pow(abs(cos(a * vPet * 0.5 + vR * 6.28)), 0.7);',
+          '  vec3 alb; float ao = 1.0;',
+          '  if (d < R * 0.3) { alb = vGenre > 1.5 || vCol.r > 0.7 && vCol.b > 0.5 ? vec3(0.85, 0.55, 0.02) : vec3(0.3, 0.16, 0.03); alb *= 0.8 + 0.3 * h21(floor(q * 400.0)); }',
+          '  else if (d < R * lob) { alb = vCol * (0.7 + 0.35 * d / R); ao = 0.85 + 0.15 * d / R; }',
+          '  else if (abs(vL.x + sin(vL.y * 9.0 + vR * 6.0) * 0.006) < 0.0042 && vL.y < vTige + R * 0.1) { alb = vec3(0.05, 0.12, 0.03); ao = 0.6; }',
+          '  else if (vGenre < 1.5 && length((vL - vec2(sign(vR - 0.5) * 0.028, vTige * 0.42)) * vec2(1.0, 0.45)) < 0.022) { alb = vec3(0.06, 0.15, 0.04); ao = 0.6; }',
+          '  else discard;',
+          '  vec3 v = normalize(vPos - cameraPosition);',
+          '  vec3 c = eclairer(alb, vN, v, ao, 0.9, vOmbre, 0.5);',
+          '  gl_FragColor = vec4(sortie(brumer(c, vPos)), 1.0);',
+          '}'].join('\n')
+      });
+      var m = new T.Mesh(geo, mat); m.frustumCulled = false;
+      return { objet: m, n: N };
+    })();
+    scene.add(fleurs.objet);
 
     /* ---------------- les feuilles tombées sur la pelouse ---------------- */
     var tombees = (function () {
@@ -1146,8 +1243,8 @@
       // (toutes les saisons gardent une lumière franche : soleil net, ciel clair, brume seulement au loin)
       { mil: [0.07, 0.18, 0.03], pointe: [0.2, 0.34, 0.07], givre: 0, feuilles: 0.9, automne: 0, printemps: 1, sol: 0, gram: [0.1, 0.26, 0.05], lav: 0.0, baies: 0.2, elev: 34, solC: [4.3, 3.95, 3.35], haut: [0.12, 0.3, 0.78], bas: [0.62, 0.74, 0.9], brume: 0.0035, nuages: 0.3, vent: 0.55 },
       { mil: [0.095, 0.18, 0.035], pointe: [0.27, 0.33, 0.09], givre: 0, feuilles: 1, automne: 0.05, printemps: 0, sol: 0, gram: [0.2, 0.3, 0.07], lav: 1, baies: 0.1, elev: 46, solC: [4.6, 4.15, 3.45], haut: [0.1, 0.3, 0.82], bas: [0.62, 0.75, 0.92], brume: 0.003, nuages: 0.22, vent: 0.45 },
-      { mil: [0.1, 0.19, 0.04], pointe: [0.33, 0.37, 0.1], givre: 0, feuilles: 0.85, automne: 0.9, printemps: 0, sol: 0.55, gram: [0.55, 0.4, 0.16], lav: 0.1, baies: 0.9, elev: 26, solC: [4.6, 3.6, 2.5], haut: [0.14, 0.3, 0.7], bas: [0.75, 0.74, 0.74], brume: 0.004, nuages: 0.3, vent: 0.65 },
-      { mil: [0.075, 0.16, 0.04], pointe: [0.26, 0.33, 0.11], givre: 0.16, feuilles: 0.05, automne: 1, printemps: 0, sol: 0.55, gram: [0.62, 0.45, 0.17], lav: 0, baies: 1, elev: 18, solC: [4.8, 3.6, 2.35], haut: [0.16, 0.33, 0.72], bas: [0.7, 0.76, 0.84], brume: 0.0035, nuages: 0.14, vent: 0.35 }
+      { mil: [0.1, 0.19, 0.04], pointe: [0.33, 0.37, 0.1], givre: 0, feuilles: 0.95, automne: 0.9, printemps: 0, sol: 0.55, gram: [0.55, 0.4, 0.16], lav: 0.1, baies: 0.9, elev: 26, solC: [4.6, 3.6, 2.5], haut: [0.14, 0.3, 0.7], bas: [0.75, 0.74, 0.74], brume: 0.004, nuages: 0.3, vent: 0.65 },
+      { mil: [0.075, 0.16, 0.04], pointe: [0.26, 0.33, 0.11], givre: 0.16, feuilles: 0.8, automne: 1, printemps: 0, sol: 0.55, gram: [0.62, 0.45, 0.17], lav: 0, baies: 1, elev: 18, solC: [4.8, 3.6, 2.35], haut: [0.16, 0.33, 0.72], bas: [0.7, 0.76, 0.84], brume: 0.0035, nuages: 0.14, vent: 0.35 }
     ];
     var saisonCour = R.saison == null ? 3 : R.saison, saisonBut = saisonCour, dore = 0, doreBut = 0;
     function regleSaison(s, d) {
@@ -1198,7 +1295,7 @@
 
     /* ================================================================== la caméra */
     var POSES = {
-      arrivee: [[0.4, 3.2, 11.7], [-0.2, 0.4, -1.5]],
+      arrivee: [[0.4, 3.3, 11.2], [-0.2, 0.75, -1.5]],
       debroussaillage: [[-2.0, 1.75, 2.6], [-6.4, 0.45, 7.4]],
       abattage: [[-0.6, 1.9, 1.6], [-5.7, 1.9, -4.2]],
       dessouchage: [[-3.4, 1.15, -1.5], [-5.7, 0.15, -4.2]],
@@ -1217,6 +1314,7 @@
     var camPos = new V3().fromArray(POSES.arrivee[0]), camCible = new V3().fromArray(POSES.arrivee[1]);
     var butPos = camPos.clone(), butCible = camCible.clone();
     var vitesseCam = 6, ralentiJusqua = 0;
+    var regard = { x: 0, y: 0 }, regCour = { x: 0, y: 0 }, _dirC = new V3(), _drC = new V3(), _upC = new V3(), _cibC = new V3(), _hautC = new V3(0, 1, 0);
     var cadre = { dx: 0, dy: 0 }, cadreCour = { dx: 0, dy: 0 };
     var W = 1, Hh = 1;
     function poseDe(nom) { return POSES[nom] || POSES.fin; }
@@ -1279,7 +1377,7 @@
       renderer.setSize(W, Hh, false);
       camera.aspect = W / Hh;
       var asp = W / Hh;
-      camera.fov = asp >= 1 ? 46 : Math.min(72, 2 * Math.atan(Math.tan(23 * PI / 180) * 1.25 / Math.max(asp, 0.45)) * 180 / PI);
+      camera.fov = asp >= 1 ? 52 : Math.min(72, 2 * Math.atan(Math.tan(23 * PI / 180) * 1.25 / Math.max(asp, 0.45)) * 180 / PI);
       U.uAspect.value = asp;
       appliquerCadre();
     }
@@ -1307,8 +1405,12 @@
       var kc = 1 - Math.exp(-dt * (now < ralentiJusqua ? 1.6 : vitesseCam));
       camPos.lerp(butPos, kc); camCible.lerp(butCible, kc);
       var resp = Math.sin(temps * 0.21) * 0.06;
-      camera.position.set(camPos.x + resp, camPos.y + Math.sin(temps * 0.17) * 0.04, camPos.z);
-      camera.lookAt(camCible);
+      regCour.x += (regard.x - regCour.x) * (1 - Math.exp(-dt * 2.2)); regCour.y += (regard.y - regCour.y) * (1 - Math.exp(-dt * 2.2));
+      _dirC.copy(camCible).sub(camPos); var dC = _dirC.length(); _dirC.normalize();
+      _drC.crossVectors(_dirC, _hautC).normalize(); _upC.crossVectors(_drC, _dirC);
+      camera.position.set(camPos.x + resp, camPos.y + Math.sin(temps * 0.17) * 0.04, camPos.z).addScaledVector(_drC, -regCour.x * 0.35).addScaledVector(_upC, -regCour.y * 0.12);
+      _cibC.copy(camCible).addScaledVector(_drC, regCour.x * dC * 0.16).addScaledVector(_upC, regCour.y * dC * 0.08);
+      camera.lookAt(_cibC);
       cadreCour.dx += (cadre.dx - cadreCour.dx) * kc; cadreCour.dy += (cadre.dy - cadreCour.dy) * kc;
       appliquerCadre();
       // la main
@@ -1356,12 +1458,13 @@
       lent: function () { ralentiJusqua = performance.now() + 1800; },
       cadrage: function (dx, dy) { cadre.dx = dx; cadre.dy = dy || 0; },
       toucher: toucher, relacher: relacher, trace: traceC,
+      regard: function (x, y) { regard.x = borne(x, -1, 1); regard.y = borne(y, -1, 1); },
       pret: function (f) { if (premiere) f(); else prets.push(f); },
       actif: function (b) { actif = b; dernier = performance.now(); },
       redim: redim,
       pousse: function (x) { U.uPousse.value = x; },
       peinture: function (c) { U.uPeinture.value.set(c[0], c[1], c[2]); },
-      infos: function () { return { herbe: herbe.n, cartes: cartes.n, couronne: couronne.n, triangles: renderer.info.render.triangles, appels: renderer.info.render.calls }; },
+      infos: function () { return { herbe: herbe.n, cartes: cartes.n, couronne: couronne.n, fleurs: fleurs.n, triangles: renderer.info.render.triangles, appels: renderer.info.render.calls }; },
       detruire: function () { cancelAnimationFrame(raf); renderer.dispose(); }
     };
   }

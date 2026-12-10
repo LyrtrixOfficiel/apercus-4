@@ -19,12 +19,15 @@
   function liste(l) { return l.length > 1 ? l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1] : l[0] || ''; }
   var P = F.ph || {};
   var DOS = '../_commun/photos/';
+  var PETIT = Math.min(window.innerWidth || 9999, (window.screen && screen.width) || 9999) < 760;
 
   /* une photo : une clé Pexels (« jardin-03 ») ou une photo du prospect ({s, m, l, h}) */
   function img(k, alt, tailles, charge, cls) {
     if (!k) return '';
     var s1, s2;
     if (typeof k === 'object') { s1 = k.s; s2 = k.m; } else { s1 = DOS + k + '.webp'; s2 = DOS + k + '-800.webp'; }
+    // au téléphone (10/12) : toujours la version 800, sinon l'écran haute densité réclame la grande (jusqu'à 700 Ko) et la page est lente
+    if (PETIT || !s1) return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + (s2 || s1) + '" alt="' + e(alt || '') + '" loading="' + (charge || 'lazy') + '" decoding="async">';
     return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + s1 + '" srcset="' + s2 + ' 800w, ' + s1 + ' 1600w" sizes="' + (tailles || '100vw') +
       '" alt="' + e(alt || '') + '" loading="' + (charge || 'lazy') + '" decoding="async">';
   }
@@ -608,7 +611,13 @@
     if (lenis) lenis.stop();
     paNom.textContent = pg(id).nom;
     passage.classList.remove('va'); void passage.offsetWidth; passage.classList.add('va');
-    setTimeout(function () { afficher(id); }, 820);
+    H.classList.add('ombre-va');
+    // la photo d'en-tête de la page suivante se charge pendant que l'ombre passe
+    [].slice.call(document.querySelectorAll('#p-' + id + ' img'), 0, 3).forEach(function (im) { try { im.loading = 'eager'; } catch (x) {} });
+    setTimeout(function () {
+      H.classList.remove('ombre-va'); afficher(id);
+      var np = $('#p-' + id); if (np) { np.classList.remove('arrive'); void np.offsetWidth; np.classList.add('arrive'); setTimeout(function () { np.classList.remove('arrive'); }, 1400); }
+    }, 820);
     setTimeout(function () { passage.classList.remove('va'); enPassage = false; if (lenis) lenis.start(); }, 1750);
   }
   document.addEventListener('click', function (ev) {

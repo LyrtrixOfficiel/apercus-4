@@ -117,6 +117,7 @@
   function choisirPh(liste) { for (var i = 0; i < liste.length; i++) if (!dejaPh[liste[i]]) { dejaPh[liste[i]] = 1; return liste[i]; } return liste[0]; }
   function ill(k) { return typeof k === 'object' ? '' : '<span class="ill">photo d’illustration</span>'; }
   function objet(k, o) {
+    return ''; // retour du 09/12 : les détourages faisaient amateur, on n'en met plus nulle part
     o = o || {};
     var d = OB[k]; if (!d) return '';
     credits[d[1]] = 1;
@@ -145,22 +146,22 @@
 
   /* ---------------- le test : six états, une suggestion ---------------- */
   var ETATS = [
-    { id: 'fatigue', l: 'La fatigue', le: 'la fatigue', t: 'La fatigue, ça se dépose.', p: 'Quand on court depuis des semaines, le corps finit par réclamer. Un long moment allongé, au chaud, sans rien à faire : c’est souvent là que la fatigue lâche prise.', r: ['corps', 'calme', 'energie', 'visage'], ob: 'tasses-pile', c: 'var(--c)' },
-    { id: 'tensions', l: 'Les tensions', le: 'les tensions', t: 'Les épaules redescendent ici.', p: 'Nuque raide, dos noué, mâchoire serrée : on garde tout dans le corps. Avec des gestes attentifs et un peu de temps, les nœuds se défont un à un.', r: ['corps', 'visage', 'calme', 'energie'], ob: 'eucalyptus', c: 'var(--d)' },
-    { id: 'plat', l: 'Le moral à plat', le: 'le moral un peu à plat', t: 'On rallume la lumière.', p: 'Rien de grave, juste moins d’élan qu’avant. Un moment pour se sentir à nouveau bien dans son corps, et repartir avec un peu de soleil en réserve.', r: ['energie', 'corps', 'ateliers', 'ecoute'], ob: 'agrumes-pile', c: 'var(--a)' },
-    { id: 'tete', l: 'La tête trop pleine', le: 'la tête trop pleine', t: 'On fait de la place.', p: 'Les listes, les messages, les pensées qui tournent la nuit. Un temps calme, guidé, pour poser tout ça et retrouver un peu d’espace.', r: ['calme', 'ecoute', 'energie', 'corps'], ob: 'plante-verte', c: 'var(--b)' },
-    { id: 'douceur', l: 'Un besoin de douceur', le: 'un besoin de douceur', t: 'Rien que pour vous.', p: 'Pas besoin d’avoir mal quelque part pour s’offrir un moment. Une parenthèse douce, juste parce que ça fait du bien.', r: ['visage', 'corps', 'calme', 'energie'], ob: 'rose-jaune', c: 'var(--d)' },
-    { id: 'curiosite', l: 'Simple curiosité', le: 'la curiosité', t: 'Bienvenue, on vous explique tout.', p: 'Jamais essayé ? C’est le bon moment. Une première séance ne demande rien de spécial : on parle d’abord, et vous décidez de tout.', r: ['corps', 'energie', 'calme', 'ecoute'], ob: 'mandarines', c: 'var(--c)' }
+    { id: 'fatigue', l: 'La fatigue', le: 'la fatigue', t: 'Souffler enfin.', p: 'Des semaines à courir, et le corps qui réclame. Une heure au chaud, sans rien à faire : c’est souvent là que la fatigue lâche.', r: ['corps', 'calme', 'energie', 'visage'], ob: 'tasses-pile', c: 'var(--c)' },
+    { id: 'tensions', l: 'Les tensions', le: 'les tensions', t: 'Dénouer.', p: 'Nuque raide, dos noué, mâchoire serrée. Avec des gestes lents et du temps, les nœuds cèdent un à un.', r: ['corps', 'visage', 'calme', 'energie'], ob: 'eucalyptus', c: 'var(--d)' },
+    { id: 'plat', l: 'Le moral à plat', le: 'le moral un peu à plat', t: 'Reprendre de l’élan.', p: 'Pas de drame, juste moins d’entrain qu’avant. Un moment pour se sentir de nouveau bien dans son corps.', r: ['energie', 'corps', 'ateliers', 'ecoute'], ob: 'agrumes-pile', c: 'var(--a)' },
+    { id: 'tete', l: 'La tête trop pleine', le: 'la tête trop pleine', t: 'Faire de la place.', p: 'Les listes, les messages, les pensées qui tournent la nuit. Un temps calme et guidé pour poser tout ça.', r: ['calme', 'ecoute', 'energie', 'corps'], ob: 'plante-verte', c: 'var(--b)' },
+    { id: 'douceur', l: 'Un besoin de douceur', le: 'un besoin de douceur', t: 'Se faire du bien.', p: 'Pas besoin d’avoir mal quelque part pour s’offrir une heure. On peut venir juste parce que ça fait du bien.', r: ['visage', 'corps', 'calme', 'energie'], ob: 'rose-jaune', c: 'var(--d)' },
+    { id: 'curiosite', l: 'Simple curiosité', le: 'la curiosité', t: 'Essayer, sans pression.', p: 'Une première séance commence par une discussion. On vous explique tout, et vous décidez de tout.', r: ['corps', 'energie', 'calme', 'ecoute'], ob: 'mandarines', c: 'var(--c)' }
   ];
 
   /* ---------------- la pause : six gestes de dix secondes ---------------- */
   var GESTES = [
-    { ob: 'tasses-duo', t: 'Posez ce que vous tenez.', s: 'Calez bien votre dos. Les mains se posent sur les cuisses.', c: 'var(--c)' },
-    { ob: 'coussins', t: 'Sentez vos pieds.', s: 'Les deux bien à plat sur le sol, lourds, posés.', c: 'var(--b)' },
-    { ob: 'palmier', t: 'Montez les épaules.', s: 'Jusqu’aux oreilles... puis lâchez tout, d’un coup.', c: 'var(--d)' },
-    { ob: 'eucalyptus', t: 'Ouvrez les mains.', s: 'Paumes vers le ciel, les doigts se dénouent.', c: 'var(--a)' },
-    { ob: 'plante-verte', t: 'Regardez au loin.', s: 'Une fenêtre, une plante, le ciel : quelque chose de loin et de doux.', c: 'var(--c)' },
-    { ob: 'orange', t: 'Inspirez grand.', s: 'Puis soufflez longtemps, comme pour faire durer.', c: 'var(--b)' }
+    { t: 'Posez ce que vous tenez.', s: 'Le dos contre le dossier, les mains sur les cuisses.', c: 'var(--c)' },
+    { t: 'Les pieds à plat.', s: 'Sentez le sol sous vos pieds, lourds et posés.', c: 'var(--b)' },
+    { t: 'Montez les épaules.', s: 'Jusqu’aux oreilles. Tenez... puis lâchez tout d’un coup.', c: 'var(--d)' },
+    { t: 'Ouvrez les mains.', s: 'Paumes vers le haut, les doigts se déplient.', c: 'var(--a)' },
+    { t: 'Regardez loin.', s: 'Une fenêtre, un mur, le ciel : les yeux se reposent.', c: 'var(--c)' },
+    { t: 'Inspirez grand.', s: 'Par le nez. Puis soufflez lentement, le plus longtemps possible.', c: 'var(--b)' }
   ];
 
   /* ---------------- les pages ---------------- */
@@ -217,9 +218,9 @@
   /* =============================== le test =============================== */
   var test = '<section class="sec test" id="x-test" aria-labelledby="t-test"><div class="sec-in test-in">' +
     '<div><p class="onglet"><i>?</i>Le test du numéro</p><h2 class="t grand rebond" id="t-test">De quoi avez-vous besoin ?</h2>' +
-    '<p class="p rv">Touchez ce qui vous ressemble aujourd’hui : le site vous compose la suite, et ' + e(qui) + ' saura de quoi vous parlez.</p>' +
+    '<p class="p rv">Choisissez ce qui vous ressemble aujourd’hui : on vous dit quel moment vous irait.</p>' +
     '<div class="pils rv" role="group" aria-label="Aujourd’hui, plutôt">' + ETATS.map(function (s) { return '<button class="pil" type="button" data-etat="' + s.id + '" aria-pressed="false">' + e(s.l) + '</button>'; }).join('') + '</div></div>' +
-    '<div class="res rv" id="res" aria-live="polite"><div class="res-vide"><p class="kick">Votre résultat</p><p class="t">Choisissez une réponse, la page se compose.</p><p class="p">Six réponses possibles, aucune mauvaise. Vous pourrez changer d’avis autant que vous voulez.</p></div>' +
+    '<div class="res rv" id="res" aria-live="polite"><div class="res-vide"><p class="kick">Votre résultat</p><p class="t">Votre réponse s’affiche ici.</p><p class="p">Aucune mauvaise réponse, et on peut changer d’avis.</p></div>' +
     '<div class="res-ob">' + objet('mandarines', { r: -6, alt: '' }) + '</div></div>' +
     '</div></section>';
 
@@ -251,15 +252,15 @@
 
   /* =============================== la saison =============================== */
   var SAI = {
-    hiver: { m: 'Hiver', t: 'La saison du cocon.', p: 'Les jours raccourcissent, on rentre plus tôt, on se pelotonne. C’est le bon moment pour un vrai temps au chaud, rien que pour soi.', ph: 'cocon-02', ob: 'tasses-duo' },
-    printemps: { m: 'Printemps', t: 'On secoue l’hiver.', p: 'Les jours rallongent, l’envie de bouger revient. Un moment pour faire le tri, retrouver de l’élan et repartir léger.', ph: 'detente-02', ob: 'freesia' },
-    ete: { m: 'Été', t: 'Le corps en vacances.', p: 'Chaleur, jambes lourdes, rythme qui change : un moment de fraîcheur et de lenteur, avant ou après les grandes journées.', ph: 'detente-09', ob: 'agrumes' },
-    automne: { m: 'Automne', t: 'La rentrée, en douceur.', p: 'Retour des agendas pleins et des journées courtes. On pose les bases d’une saison plus calme, avec un rendez-vous rien qu’à soi.', ph: 'cocon-07', ob: 'mandarines' }
+    hiver: { m: 'Hiver', t: 'La saison du cocon.', p: 'Les jours raccourcissent, on rentre plus tôt. Le bon moment pour une heure au chaud, rien que pour soi.', ph: 'cocon-02', ob: 'tasses-duo' },
+    printemps: { m: 'Printemps', t: 'On secoue l’hiver.', p: 'Les jours rallongent, l’envie de bouger revient. Un moment pour retrouver de l’élan.', ph: 'detente-02', ob: 'freesia' },
+    ete: { m: 'Été', t: 'Le corps en vacances.', p: 'Chaleur, jambes lourdes, rythme qui change : une heure de fraîcheur et de lenteur.', ph: 'detente-09', ob: 'agrumes' },
+    automne: { m: 'Automne', t: 'La rentrée, en douceur.', p: 'Les agendas se remplissent, les journées raccourcissent. Un rendez-vous rien qu’à soi pour bien démarrer la saison.', ph: 'cocon-07', ob: 'mandarines' }
   }[SAISON];
   var fetePr = PROCHAINES[0];
   var saison = '<section class="sec saison" id="x-saison" aria-labelledby="t-sai"><div class="sec-in sai-in"><div>' +
     '<p class="onglet"><i>☼</i>La saison</p><p class="sai-mois rebond" aria-hidden="true">' + SAI.m + '</p><h2 class="t moyen rebond" id="t-sai">' + e(SAI.t) + '</h2>' +
-    '<p class="p rv" style="margin:18px 0 26px;font-size:19px">' + e(SAI.p) + (fetePr && fetePr.j < 50 ? ' Et ' + e(fetePr.id === 'noel' ? 'Noël' : fetePr.nom.charAt(0).toLowerCase() + fetePr.nom.slice(1)) + ' arrive ' + dans(fetePr.j) + ' : un moment de douceur, c’est un cadeau qui ne prend pas de place.' : '') + '</p>' +
+    '<p class="p rv" style="margin:18px 0 26px;font-size:19px">' + e(SAI.p) + (fetePr && fetePr.j < 50 ? ' Et ' + e(fetePr.id === 'noel' ? 'Noël' : fetePr.nom.charAt(0).toLowerCase() + fetePr.nom.slice(1)) + ' arrive ' + dans(fetePr.j) + ' : une séance, ça s’offre aussi.' : '') + '</p>' +
     '<div class="btns rv"><a class="btn" href="#offrir">Offrir un moment</a><a class="btn clair" href="#rendez-vous">Réserver le mien</a></div></div>' +
     '<div class="sai-ph"><figure class="ph-rv">' + photo(SAI.ph, 'Un moment au chaud') + ill(SAI.ph) + '</figure>' + objet(SAI.ob, { x: '-10%', y: '62%', w: '42%', r: -8, cls: 'rv-ob', d: .3 }) + '</div>' +
     '</div></section>';
@@ -274,9 +275,10 @@
   }
 
   /* =============================== page : au programme =============================== */
-  function tete(p, kick, titre, txt, obs) {
-    return '<header class="tp" style="--pc:' + p.c + '"><div class="tp-in"><div><p class="kick">' + kick + '</p><h1 class="t rebond">' + titre + '</h1><p class="p rv">' + txt + '</p></div>' +
-      '<div class="tp-ob">' + obs.map(function (o, i) { return objet(o, { x: i ? '42%' : '0%', y: i ? '22%' : '0%', r: i ? 9 : -7, cls: 'rv-ob', d: .15 + i * .15, w: i ? '52%' : '58%' }); }).join('') + '</div></div></header>';
+  function tete(p, kick, titre, txt, phs) {
+    var ph = choisirPh(phs);
+    return '<header class="tp" style="--pc:' + p.c + '"><div class="tp-in"><div><p class="kick">' + e(p.fo) + ' · ' + e(nom) + '</p><h1 class="t rebond">' + titre + '</h1><p class="p rv">' + txt + '</p></div>' +
+      '<div class="tp-ph"><figure class="ph-rv">' + photo(ph, '', '(max-width: 900px) 90vw, 30vw') + ill(ph) + '</figure></div></div></header>';
   }
   var VUES = ['rub-v1', 'rub-v3', 'rub-v2', 'rub-v1', 'rub-v3'];
   var RCOUL = ['var(--b)', 'var(--c)', 'var(--d)', 'var(--a)', 'var(--b)'];
@@ -291,43 +293,43 @@
       '<div class="btns rv" style="margin-top:22px"><a class="btn" href="#rendez-vous" data-rub="' + r.k + '">Demander ' + e(unRub(r)) + '</a></div>' +
       '</div></div></section>';
   }).join('');
-  var rPh = [choisirPh(['cocon-03', 'cocon-08']), choisirPh(['lieu-02', 'lieu-04', 'detente-05']), choisirPh(RUB[RUBS[0].k].ph), choisirPh(['cocon-12', 'detente-07', 'cocon-10'])];
   var recit = '<section class="sec recit" id="x-recit" aria-labelledby="t-recit"><div class="sec-in"><p class="onglet"><i>✎</i>Une séance, racontée</p>' +
-    '<p class="recit-t" id="t-recit">On arrive, <span class="pi" style="--d:.1s">' + photo(rPh[0], '') + '</span> on parle un peu de ce qui vous amène. Puis on s’installe au chaud <span class="pi" style="--d:.25s">' + photo(rPh[1], '') + '</span> et pendant un long moment, il n’y a <span class="ac">rien d’autre à faire</span> que se laisser aller <span class="pi" style="--d:.4s">' + photo(rPh[2], '') + '</span>. On revient doucement, un verre d’eau, <span class="pi" style="--d:.55s">' + photo(rPh[3], '') + '</span> et on repart plus léger.</p>' +
-    '<small class="rv">Le déroulé exact dépend du soin : ' + e(qui) + ' vous l’explique au premier rendez-vous. Photos d’illustration.</small></div></section>';
+    '<p class="recit-t rv" id="t-recit">On arrive, on parle un peu de ce qui vous amène. Puis on s’installe au chaud, et pendant un long moment, il n’y a <span class="ac">rien d’autre à faire</span> que se laisser aller. On revient doucement, et on repart plus léger.</p>' +
+    '<small class="rv">Le déroulé exact dépend du soin : ' + e(qui) + ' vous l’explique au premier rendez-vous.</small></div></section>';
   var tar = (F.tarifs || []).filter(function (t) { return t && (t.titre || t.prix); });
   var tarifs = '<section class="sec" id="x-tarifs" aria-labelledby="t-tar"><div class="sec-in"><p class="onglet"><i>€</i>Les tarifs</p><h2 class="t moyen rebond" id="t-tar">Combien ça coûte ?</h2>' +
     '<ul class="tarifs-l">' + (tar.length ? tar.map(function (t) { return '<li class="rv"><b>' + e(t.titre || '') + '</b><span>' + e(t.duree || '') + '</span><em>' + e(t.prix || '') + '</em></li>'; }).join('') :
       RUBS.slice(0, 3).map(function (r) { return '<li class="rv vide"><b>' + e(r.m === 'serv' ? cap(RUB[r.k].un) : 'Ici, le nom d’un soin') + '</b><span>' + ici('Ici, sa durée') + '</span><em>Ici, son prix</em></li>'; }).join('')) +
     '</ul><p class="p rv" style="margin-top:18px;font-size:15.5px;color:var(--doux)">' + (tar.length ? 'Tarifs donnés à titre indicatif, à confirmer à la prise de rendez-vous.' : 'Vos tarifs s’affichent ici tels que vous les donnez. Les bons cadeaux se règlent comme une séance.') + '</p></div></section>';
   var FAQ = [
-    ['Je n’ai jamais fait ça. C’est grave ?', 'Pas du tout. La première fois, on prend le temps de parler : ce qui vous amène, ce que vous aimez, ce que vous préférez éviter. Vous décidez de tout, à chaque instant.'],
-    ['Combien de temps dure une séance ?', 'Cela dépend du soin choisi. ' + qui + ' vous le précise au moment de prendre rendez-vous.'],
-    ['Que faut-il prévoir ?', 'Rien de spécial : une tenue confortable, quelques minutes d’avance pour ne pas arriver en courant, et l’envie de prendre ce temps pour vous.'],
+    ['C’est ma première fois. Comment ça se passe ?', 'On commence par parler : ce qui vous amène, ce que vous aimez, ce que vous préférez éviter. La séance vient ensuite.'],
+    ['Combien de temps dure une séance ?', 'Cela dépend du soin. ' + qui + ' vous le précise à la prise de rendez-vous.'],
+    ['Comment je m’habille ?', 'Une tenue souple, dans laquelle vous êtes à l’aise. Le reste, on en parle avant de commencer.'],
+    ['Et si quelque chose ne me convient pas ?', 'Vous le dites, et on change ou on s’arrête. C’est votre séance.'],
     ['Est-ce que ça remplace un médecin ?', 'Non. Les soins de bien-être sont là pour la détente et le confort. Ils ne remplacent ni un avis, ni un diagnostic, ni un traitement médical.'],
-    ['Peut-on offrir une séance ?', 'Oui, avec un bon cadeau : composez-le en page Offrir, la demande part de votre téléphone.']
+    ['Peut-on offrir une séance ?', 'Oui, avec un bon cadeau, à composer page Offrir.']
   ];
   var faq = '<section class="sec" id="x-faq" style="background:var(--fond)" aria-labelledby="t-faq"><div class="sec-in faq"><p class="onglet"><i>?</i>Vos questions</p><h2 class="t moyen rebond" id="t-faq">Les questions qu’on se pose</h2><div style="margin-top:26px">' +
     FAQ.map(function (q) { return '<details class="rv"><summary>' + e(q[0]) + '<i aria-hidden="true"></i></summary><p>' + e(q[1]) + '</p></details>'; }).join('') + '</div></div></section>';
 
   var pSoins = tete(PAGES[1], 'Au programme', connues.length ? 'Ce que je vous propose' : 'Ce qu’on vient chercher ici',
     connues.length ? e(cap(listeServ.join(', ').replace(/, ([^,]*)$/, ' et $1'))) + ' : chaque rubrique raconte un moment, à prendre pour soi ou à offrir.' : 'Relâcher le corps, faire le calme, retrouver de l’élan : chaque rubrique est un moment possible. Les soins de ' + e(qui) + ' s’y rangent, tout simplement.',
-    ['flacons', 'succulente']) + rubs + recit + tarifs + faq;
+    ['lieu-03', 'lieu-01', 'detente-04', 'cocon-11']) + rubs + recit + tarifs + faq;
   if (connues.length) pSoins = pSoins.replace('Ce que je vous propose', 'Ce qui vous attend');
 
   /* =============================== page : la pause =============================== */
   var pPause = '<section class="pause" id="x-pause" aria-labelledby="t-pause"><div class="pause-in">' +
     '<div class="pause-txt"><p class="kick" id="pKick">La pause · une minute pour vous</p><h1 class="t pause-t" id="t-pause">Une minute pour vous.</h1>' +
-    '<p class="pause-s" id="pS">Six petits gestes de dix secondes, à faire là où vous êtes, même assis au bureau. On y va quand vous voulez.</p>' +
+    '<p class="pause-s" id="pS">Six gestes de dix secondes, à faire là où vous êtes, même au bureau.</p>' +
     '<div class="pause-barre" aria-hidden="true">' + GESTES.map(function () { return '<i><b></b></i>'; }).join('') + '</div>' +
     '<div class="btns"><button class="btn" type="button" id="pGo">Commencer la minute</button><a class="btn clair" href="#rendez-vous" id="pRdv" hidden>Prendre rendez-vous</a></div></div>' +
-    '<div class="pause-scene" aria-hidden="true"><div class="pause-disque"></div><div class="pause-chiffre" id="pN">60</div>' + objet('tasses-pile', { x: '68%', y: '46%', w: '36%', r: 6, cls: 'berce', alt: '', grand: true }) + '</div>' +
+    '<div class="pause-scene" aria-hidden="true"><div class="pause-disque"></div><div class="pause-chiffre" id="pN">60</div><p class="pause-sec">secondes</p></div>' +
     '</div></section>' +
     '<section class="sec" style="background:var(--fond)" aria-labelledby="t-gestes"><div class="sec-in"><p class="onglet"><i>↺</i>À refaire chez soi</p><h2 class="t moyen rebond" id="t-gestes">Trois gestes pour la semaine</h2>' +
-    '<div class="gestes"><p class="rv"><b>Le matin, les pieds.</b>Avant de vous lever, sentez vos pieds dans le lit, puis au sol. Dix secondes, pas plus.</p>' +
+    '<div class="gestes"><p class="rv"><b>Le matin, la fenêtre.</b>Avant le téléphone, ouvrez la fenêtre et respirez trois fois l’air du dehors.</p>' +
     '<p class="rv" style="--d:.08s"><b>Au bureau, les épaules.</b>Montez-les jusqu’aux oreilles, lâchez d’un coup. Trois fois, entre deux messages.</p>' +
-    '<p class="rv" style="--d:.16s"><b>Le soir, la tasse.</b>Une boisson chaude, les deux mains autour, et rien d’autre pendant qu’elle refroidit.</p></div>' +
-    '<p class="p rv" style="margin-top:30px;font-size:19px">Une minute, c’est déjà ça. Une heure avec ' + e(qui) + ', c’est autre chose.</p><div class="btns rv" style="margin-top:18px"><a class="btn" href="#rendez-vous">Prendre rendez-vous</a><a class="btn clair" href="#soins">Voir le programme</a></div></div></section>';
+    '<p class="rv" style="--d:.16s"><b>Le soir, la tasse.</b>Une boisson chaude dans les deux mains, et rien d’autre tant qu’elle n’est pas bue.</p></div>' +
+    '<p class="p rv" style="margin-top:30px;font-size:19px">Pour aller plus loin : une heure avec ' + e(qui) + '.</p><div class="btns rv" style="margin-top:18px"><a class="btn" href="#rendez-vous">Prendre rendez-vous</a><a class="btn clair" href="#soins">Voir le programme</a></div></div></section>';
 
   /* =============================== page : offrir =============================== */
   var OCC = PROCHAINES.map(function (f) { return { id: f.id, l: f.nom.replace(/^La /, ''), le: f.id === 'noel' ? 'Noël' : f.nom.charAt(0).toLowerCase() + f.nom.slice(1), s: dans(f.j) }; })
@@ -341,7 +343,7 @@
   else if (H.getAttribute('data-palette') === 'pistache') PAPIERS = [['var(--a)', 'Pistache'], ['var(--b)', 'Abricot'], ['var(--c)', 'Citron'], ['var(--d)', 'Ciel']];
   var QUOI = RUBS.map(function (r) { return { k: r.k, l: r.m === 'serv' ? cap(RUB[r.k].un) : RUB[r.k].bes, q: unRub(r) }; })
     .concat([{ k: 'choix', l: 'Une séance, au choix', q: 'une séance, au choix' }]);
-  var pOffrir = tete(PAGES[3], 'Offrir', 'Un moment à offrir', 'Un bon cadeau, c’est du temps pour quelqu’un qui en manque. Composez-le ici : la carte se dessine à mesure, et la demande part de votre téléphone.', ['cadeau-bleu', 'cadeau-rouge']) +
+  var pOffrir = tete(PAGES[3], 'Offrir', 'Le bon cadeau', 'Du temps pour quelqu’un qui en manque. La carte se dessine à mesure, la demande part de votre téléphone.', ['cadeau-01', 'cadeau-03', 'cadeau-02']) +
     '<section class="sec" aria-labelledby="t-bon"><div class="sec-in bon-in"><div><h2 class="vh" id="t-bon">Composer le bon cadeau</h2>' +
     '<div class="champ"><label for="bPour">Pour qui ?</label><input type="text" id="bPour" maxlength="30" placeholder="Son prénom" autocomplete="off"></div>' +
     '<fieldset class="champ"><legend>Quel moment ?</legend><div class="pils" data-g="quoi">' + QUOI.map(function (q, i) { return '<button class="pil" type="button" data-v="' + q.k + '" aria-pressed="' + (i === 0) + '">' + e(q.l) + '</button>'; }).join('') + '</div></fieldset>' +
@@ -355,7 +357,7 @@
 
   /* =============================== page : rendez-vous =============================== */
   var DISPOS = [['semaine', 'En semaine'], ['weekend', 'Le week-end'], ['soir', 'En soirée'], ['tout', 'Quand vous voulez']];
-  var pRdv = tete(PAGES[4], 'Rendez-vous', 'Le courrier', 'Choisissez, la lettre s’écrit toute seule. Elle part de votre téléphone, par SMS ou par mail, et ' + e(qui) + ' vous répond pour fixer le moment.', ['pavots', 'tasses-duo']) +
+  var pRdv = tete(PAGES[4], 'Rendez-vous', 'Le courrier', 'Choisissez, la lettre s’écrit toute seule et part de votre téléphone. ' + e(qui) + ' vous répond pour fixer le moment.', ['lieu-02', 'lieu-04', 'cocon-05']) +
     '<section class="sec" aria-labelledby="t-cour"><div class="sec-in cour-in"><div><h2 class="vh" id="t-cour">Composer la demande</h2>' +
     '<fieldset class="champ"><legend>En ce moment, plutôt</legend><div class="pils" data-g="etat">' + ETATS.map(function (s) { return '<button class="pil" type="button" data-v="' + s.id + '" aria-pressed="false">' + e(s.l) + '</button>'; }).join('') + '</div></fieldset>' +
     '<fieldset class="champ"><legend>Ce qui vous ferait envie</legend><div class="pils" data-g="rub">' + RUBS.map(function (r) { return '<button class="pil" type="button" data-v="' + r.k + '" aria-pressed="false">' + e(cap(unRub(r))) + '</button>'; }).join('') + '<button class="pil" type="button" data-v="info" aria-pressed="false">En savoir un peu plus</button></div></fieldset>' +
@@ -370,7 +372,7 @@
     (mail ? '<p class="rv"><a href="mailto:' + e(mail) + '" style="font-weight:700;font-size:20px">' + e(mail) + '</a></p>' : '') +
     ((F.communes || []).length ? '<p class="kick rv" style="margin:22px 0 10px">Et autour</p><div class="galets rv">' + F.communes.map(function (c) { return '<span style="background:var(--fond)">' + e(c) + '</span>'; }).join('') + '</div>' :
       '<p class="p rv" style="margin-top:14px">' + ici('Ici, votre adresse, ou les communes où vous vous déplacez.') + '</p>') +
-    '<div class="ou-deco" style="position:absolute;right:0;bottom:-40px;width:clamp(150px,18vw,320px);height:300px">' + objet('agrumes', { x: '0%', y: '0%', w: '100%', r: 6, cls: 'rv-ob' }) + '</div></div></section>';
+    '</div></section>';
 
   /* =============================== pied de page, en-tête, menu =============================== */
   var SUGG = ['Les ateliers et stages', 'L’agenda', 'Le cabinet en photos', 'Les cartes cadeaux en ligne', 'Le journal de saison', 'Les avis'];
@@ -444,7 +446,7 @@
     if (!best) return;
     hNom.style.fontSize = Math.max(26, Math.floor(best.t)) + 'px';
     var k = best.l.map(function (m) { return m.join(' '); }).join('|');
-    if (k === nomCle) return;
+    if (k === nomCle) { corrigerNom(); return; }
     nomCle = k;
     var idx = 0;
     hNom.innerHTML = best.l.map(function (m, i) {
@@ -452,6 +454,13 @@
         return '<span class="mot">' + Array.prototype.map.call(mot, function (c) { return c === ' ' ? ' ' : '<span class="le" style="--i:' + (idx++) + '">' + e(c) + '</span>'; }).join('') + '</span>';
       }).join(' ') + '</span>';
     }).join('');
+    corrigerNom();
+  }
+  // garde-fou : si une ligne dépasse quand même (mesure hors contexte), on réduit d'autant
+  function corrigerNom() {
+    var W = hNom.clientWidth, plus = 0;
+    $$('.ln', hNom).forEach(function (l) { plus = Math.max(plus, l.scrollWidth); });
+    if (W && plus > W + 1) hNom.style.fontSize = Math.max(22, Math.floor(parseFloat(hNom.style.fontSize) * W / plus * .98)) + 'px';
   }
 
   /* un titre dont un mot est plus large que sa colonne (« L’accompagnement ») se resserre jusqu'à tenir */
@@ -549,9 +558,8 @@
     if (!voile || calme || enCours) { montrer(id, cible); return; }
     enCours = true;
     var p = PAGES[IDS.indexOf(id)];
-    $('#tKick').textContent = p.fo + ' · ' + nom;
-    $('#tNom').textContent = p.nom;
-    $('#tOb').innerHTML = objet(p.ob, { alt: '' });
+    $('#tKick').textContent = nom;
+    $('#tNom').textContent = p.fo;
     tourne.style.setProperty('--tc2', p.c);
     tourne.className = 'tourne entre';
     setTimeout(function () {
@@ -612,15 +620,14 @@
     pSec.classList.remove('joue'); void pSec.offsetWidth; pSec.classList.add('joue');
     motsDe(pT, g.t); pS.textContent = g.s;
     pSec.style.setProperty('--gc', g.c);
-    var ob = $('.ob', pScene); if (ob) ob.outerHTML = objet(g.ob, { x: i % 2 ? '-4%' : '68%', y: i % 2 ? '52%' : '46%', w: '36%', r: i % 2 ? -6 : 6, cls: 'arrive', alt: '', grand: true });
     $('#pKick').textContent = 'Geste ' + (i + 1) + ' sur 6';
   }
   function finPause() {
     pEtat.on = false; pEtat.fin = true;
     pSec.classList.remove('joue'); void pSec.offsetWidth; pSec.classList.add('joue');
-    motsDe(pT, 'Une minute, c’est déjà ça.'); pS.textContent = 'Imaginez une heure. ' + qui + ' vous attend, quand vous voulez.';
-    pN.textContent = '0'; pGo.textContent = 'Recommencer'; $('#pRdv').hidden = false; $('#pKick').textContent = 'Bravo';
-    var ob = $('.ob', pScene); if (ob) ob.outerHTML = objet('tasses-pile', { x: '68%', y: '46%', w: '36%', r: 6, cls: 'arrive', alt: '', grand: true });
+    motsDe(pT, 'Une minute, c’est déjà ça.'); pS.textContent = 'Imaginez une heure. ' + qui + ' vous reçoit quand vous voulez.';
+    pN.textContent = '0'; pGo.textContent = 'Recommencer'; $('#pRdv').hidden = false; $('#pKick').textContent = 'C’est fini';
+    pScene.style.setProperty('--av', 1);
     pSec.style.setProperty('--gc', 'var(--a)');
   }
   function tic(now) {
@@ -631,13 +638,14 @@
     var i = Math.floor(t / 10);
     if (i !== pEtat.etape) { pEtat.etape = i; etapePause(i); }
     var n = String(Math.ceil(60 - t)); if (pN.textContent !== n) pN.textContent = n;
+    pScene.style.setProperty('--av', (t / 60).toFixed(4));
     pBarres.forEach(function (b, k) { b.style.setProperty('--p', k < i ? 1 : k > i ? 0 : ((t - i * 10) / 10).toFixed(3)); });
     requestAnimationFrame(tic);
   }
   function arreterPause() { if (pEtat.on) { pEtat.on = false; pGo.textContent = 'Reprendre'; } }
   pGo.addEventListener('click', function () {
     if (pEtat.on) { arreterPause(); return; }
-    if (pEtat.fin || pEtat.t === 0) { pEtat = { on: false, t: 0, der: 0, etape: -1, fin: false }; $('#pRdv').hidden = true; pBarres.forEach(function (b) { b.style.setProperty('--p', 0); }); }
+    if (pEtat.fin || pEtat.t === 0) { pEtat = { on: false, t: 0, der: 0, etape: -1, fin: false }; $('#pRdv').hidden = true; pBarres.forEach(function (b) { b.style.setProperty('--p', 0); }); pScene.style.setProperty('--av', 0); }
     pEtat.on = true; pEtat.der = performance.now(); pGo.textContent = 'Pause';
     if (calme) { pEtat.t = 0; }
     requestAnimationFrame(tic);
@@ -769,5 +777,5 @@
   }
   window.addEventListener('load', function () { cache = {}; nomCle = ''; ajusterNom(); ajusterTitres(); });
   polices.then(ajusterTitres);
-  if (/[?&]essai/.test(Q)) window.__cocon = { connues: connues, RUBS: RUBS, DISPO: DISPO, PROCHAINES: PROCHAINES, pause: pEtat };
+  if (/[?&]essai/.test(Q)) window.__cocon = { connues: connues, RUBS: RUBS, DISPO: DISPO, PROCHAINES: PROCHAINES, get pause() { return pEtat; } };
 })();

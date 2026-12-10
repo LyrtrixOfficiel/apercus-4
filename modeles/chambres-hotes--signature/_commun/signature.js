@@ -1,8 +1,10 @@
-/* Chambres d'hôtes et gîtes, maquette « signature » : Aux couleurs de la maison (Kazura, 06/12/2026).
+/* Chambres d'hôtes et gîtes, maquette « signature » : la maison aux volets (Kazura, refaite le 10/12/2026).
    Toute la page est écrite ici à partir de window.MAISON (écrit par _outils/generer.py).
    Script classique, sans module : la page s'ouvre aussi depuis le disque (file://).
    Le réglage « mouvements réduits » du système n'est jamais lu : ?calme=1 donne la version calme.
-   Réglages d'adresse : ?sansbonjour (pas d'ouverture), ?calme=1, ?volets=0.5 (fige les volets à moitié ouverts : 0 fermés, 1 ouverts, pour les planches), ?lent=4 (ouverture au ralenti), ?sansbande. */
+   Réglages d'adresse : ?sansbonjour (pas d'ouverture), ?calme=1, ?volets=0.5 (fige les volets de l'ouverture), ?lent=4, ?sansbande.
+   L'idée : on ouvre les volets de la maison sur sa plus belle photo ; ensuite, chaque photo se regarde par une fenêtre
+   (cintrée, à deux battants, en bandeau), et les battants de la couleur de ses volets font aussi le passage d'une page à l'autre. */
 (function () {
   'use strict';
   var M = window.MAISON || {};
@@ -11,7 +13,7 @@
   var FIGE = (Q.match(/[?&]volets=([\d.]+)/) || [])[1];
   var SANSBANDE = /[?&]sansbande/.test(Q);
   var FIXE = /[?&]fixe=1/.test(Q);
-  var LENT = +((Q.match(/[?&]lent=([\d.]+)/) || [])[1] || 1);   /* ?lent=4 : l'ouverture au ralenti, pour les planches */
+  var LENT = +((Q.match(/[?&]lent=([\d.]+)/) || [])[1] || 1);
 
   /* ---------- outils ---------- */
   function e(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -20,27 +22,26 @@
   function nettoie(s) { return String(s || '').replace(/^[>&\s]+/, '').replace(/\s+/g, ' ').trim(); }
   function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
   function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
-  function lisse(a, b, x) { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }
   function doux(x) { x = clamp(x, 0, 1); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function pl(n, s, p) { return n + ' ' + (n > 1 ? (p || s + 's') : s); }
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
-  var JC = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'];
+  var JC = ['lu', 'ma', 'me', 'je', 've', 'sa', 'di'];
   var SCEAU = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor" fill-rule="evenodd"><path d="M50 2a48 48 0 1 0 0 96 48 48 0 1 0 0-96zm0 6a42 42 0 1 1 0 84 42 42 0 1 1 0-84z"/>' +
     '<path d="M50 46C39.5 37 34.5 23.5 50 7c15.5 16.5 10.5 30 0 39zm0-7.4c6.2-6 8.6-14.4 0-23.6-8.6 9.2-6.2 17.6 0 23.6z"/>' +
     '<path d="M50 46C39.5 37 34.5 23.5 50 7c15.5 16.5 10.5 30 0 39zm0-7.4c6.2-6 8.6-14.4 0-23.6-8.6 9.2-6.2 17.6 0 23.6z" transform="rotate(120 50 50)"/>' +
     '<path d="M50 46C39.5 37 34.5 23.5 50 7c15.5 16.5 10.5 30 0 39zm0-7.4c6.2-6 8.6-14.4 0-23.6-8.6 9.2-6.2 17.6 0 23.6z" transform="rotate(240 50 50)"/><circle cx="50" cy="50" r="4.6"/></g></svg>';
-  var FL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4z" fill="currentColor"/></svg>';
+  var FL = '<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4z" fill="currentColor"/></svg>';
 
   /* ---------- la maison, en mots ---------- */
   var CH = M.cat !== 'gite';
   var LOG = [];
   (function () {
     var vus = {};
-    (M.logements || []).forEach(function (n) {
-      n = nettoie(n); var k = n.toLowerCase();
-      if (n && !vus[k]) { vus[k] = 1; LOG.push(n); }
-    });
+    (M.logements || []).forEach(function (n) { n = nettoie(n); var k = n.toLowerCase(); if (n && !vus[k]) { vus[k] = 1; LOG.push(n); } });
   })();
+  var DET = (M.chambres_detail || []).filter(function (c) { return c && c.nom; });
+  if (DET.length) LOG = DET.map(function (c) { return nettoie(c.nom); });
   var NCH = LOG.length || M.nbch || 0;
   var GENREC = CH ? 'Chambres d’hôtes' : 'Gîte';
   var NOM = nettoie(M.nom) || (GENREC + ' à ' + M.ville);
@@ -61,6 +62,7 @@
   var VILLES = M.villes || [];
   var PRIX = +M.prix || 0;
   var CAPA = +M.capa || 0;
+  function aEq(re) { return EQ.some(function (q) { return re.test(q); }); }
   var DESC = (function () {
     var out = [];
     (M.desc || []).forEach(function (p) {
@@ -72,11 +74,11 @@
     });
     return out;
   })();
-  /* les noms des chambres : les vrais s'ils sont dans la fiche, sinon « Chambre 1, 2, 3 » */
+  /* les chambres : les vraies (nom, texte, lits...) si la fiche les donne, sinon « Chambre 1, 2, 3 » */
   var CHAMBRES = (function () {
-    if (!CH) return [{ nom: 'Le gîte', vrai: true }];
+    if (!CH) return [{ nom: (DET[0] && DET[0].nom) || LOG[0] || NOM, vrai: true, d: DET[0] || {} }]; // jamais « La maison » : c'est le nom de l'onglet
     var n = clamp(NCH || 3, 1, 6), out = [];
-    for (var i = 0; i < n; i++) out.push(LOG[i] ? { nom: LOG[i], vrai: true } : { nom: 'Chambre ' + (i + 1), vrai: false });
+    for (var i = 0; i < n; i++) out.push(LOG[i] ? { nom: LOG[i], vrai: true, d: DET[i] || {} } : { nom: 'Chambre ' + (i + 1), vrai: false, d: {} });
     return out;
   })();
 
@@ -87,289 +89,301 @@
   var NP = PROPRES.length;
   var PH = M.ph || {};
   var A = (function () {
-    var reste = PROPRES.slice();
-    var couv = reste.length ? reste.splice(clamp(M.couv || 0, 0, reste.length - 1), 1)[0] : illu(PH.couv);
-    function prend(pref) {           /* pref : 'p' portrait, 'l' paysage */
-      if (!reste.length) return null;
-      for (var i = 0; i < reste.length; i++) {
-        var r = reste[i].l / reste[i].h;
-        if (!pref || (pref === 'p' && r < 1.05) || (pref === 'l' && r > 1.2)) return reste.splice(i, 1)[0];
+    var tout = PROPRES.slice();
+    var ci = clamp(M.couv || 0, 0, Math.max(0, tout.length - 1));
+    var couv = tout.length ? tout[ci] : illu(PH.couv);
+    var reste = tout.filter(function (p, i) { return i !== ci; });
+    function prend(pref, pool) {
+      pool = pool || reste;
+      if (!pool.length) return null;
+      for (var i = 0; i < pool.length; i++) {
+        var r = pool[i].l / pool[i].h;
+        if (!pref || (pref === 'p' && r < 1.05) || (pref === 'l' && r > 1.2)) return pool.splice(i, 1)[0];
       }
-      return reste.shift();
+      return pool.shift();
     }
-    var nch = CH ? Math.min(CHAMBRES.length, 3) : 1;
-    var chambresAcc = [];
-    for (var i = 0; i < nch; i++) chambresAcc.push(prend('l') || illu((PH.chambres || [])[i]));
-    var gite = [];
-    if (!CH) { gite.push(chambresAcc[0]); gite.push(prend('p') || illu((PH.maison || [])[0])); gite.push(prend('p') || illu((PH.maison || [])[1])); }
-    var mots = prend('p') || illu((PH.maison || [])[CH ? 0 : 2]);
-    var montage = reste.slice(0, 12);
-    var illuMontage = NP < 4;
-    if (illuMontage) montage = (PH.maison || []).slice(CH ? 1 : 3).map(illu).filter(Boolean).slice(0, 4);
-    /* la page des chambres : chaque chambre a sa photo, le reportage montre toutes les autres */
-    var pChambres = [], prises = {};
-    var pool = PROPRES.slice();
-    if (pool.length > 1) { var c0 = pool.splice(clamp(M.couv || 0, 0, pool.length - 1), 1)[0]; pool.push(c0); }
-    for (var j = 0; j < CHAMBRES.length; j++) {
-      var trouve = null;
-      for (var k = 0; k < pool.length; k++) if (pool[k].l / pool[k].h > 1.2) { trouve = pool.splice(k, 1)[0]; break; }
-      if (!trouve && pool.length > 3) trouve = pool.shift();
-      pChambres.push(trouve || illu((PH.chambres || [])[j]) || illu((PH.chambres || [])[0]));
-      if (trouve) prises[trouve.n] = 1;
-    }
-    var reportage = PROPRES.filter(function (p) { return !prises[p.n]; });
-    return { couv: couv, chambres: chambresAcc, gite: gite, mots: mots, montage: montage, illuMontage: illuMontage,
-      pChambres: pChambres, reportage: reportage, jour: illu((PH.paysage || [])[0]), autour: illu((PH.paysage || [])[1] || (PH.paysage || [])[0]),
-      resa: pChambres[0] || couv };
+    /* chaque chambre : la photo donnée par la fiche (chambres_detail[i].photos, numéros à partir de 1), sinon une photo libre */
+    var pris = {};
+    var pChambres = CHAMBRES.map(function (c, i) {
+      var nums = (c.d.photos || []).filter(function (n) { return n >= 1 && n <= NP; });
+      var liste = nums.map(function (n) { pris[n] = 1; return PROPRES[n - 1]; });
+      return liste;
+    });
+    var libres = reste.filter(function (p) { return !pris[p.n]; });
+    pChambres = pChambres.map(function (liste, i) {
+      if (!liste.length) { var p = prend('l', libres); if (p) liste = [p]; }
+      if (!liste.length) { var k = (PH.chambres || [])[i] || (PH.chambres || [])[0]; if (k) liste = [illu(k)]; }
+      return liste;
+    });
+    var mots = prend('p', libres) || prend(null, libres) || illu((PH.maison || [])[0]);
+    var galerie = PROPRES.slice();
+    var illuGal = NP < 4;
+    if (illuGal) galerie = PROPRES.concat((PH.maison || []).map(illu).filter(Boolean)).slice(0, 7);
+    return { couv: couv, chambres: pChambres, mots: mots, galerie: galerie, illuGal: illuGal,
+      autour: illu((PH.paysage || [])[0]), autour2: illu((PH.paysage || [])[1] || (PH.paysage || [])[0]),
+      resa: (pChambres[0] || [])[0] || couv, fin: libres[0] || illu(PH.soir) || couv };
   })();
 
   var GROUPES = {};
-  function photo(p, opt) {
+  /* une photo : l'image seule (le cadre est choisi par celui qui l'appelle) */
+  function img(p, opt) {
     opt = opt || {};
     if (!p) return '';
-    var src = opt.grand ? p.s : p.m;
     var srcset = p.m + ' 800w, ' + p.s + ' 1600w';
-    var st = p.f ? ' style="--f:' + e(p.f) + '"' : '';
-    var g = '';
-    if (opt.groupe) { GROUPES[opt.groupe] = GROUPES[opt.groupe] || []; g = ' data-ouvre="' + opt.groupe + '" data-i="' + GROUPES[opt.groupe].length + '" tabindex="0" role="button" aria-label="Agrandir la photo"'; GROUPES[opt.groupe].push(p); }
-    var cls = 'ph' + (opt.cls ? ' ' + opt.cls : '');
-    var sty = opt.style ? ' style="' + opt.style + '"' : '';
-    return '<figure class="' + cls + '"' + sty + g + '><img src="' + src + '" srcset="' + srcset + '" sizes="' + (opt.sizes || '(min-width: 900px) 60vw, 100vw') + '" alt="' + e(opt.alt || '') + '"' + st + (opt.lazy === false ? '' : ' loading="lazy"') + ' decoding="async"><i class="lum"></i>' +
-      (opt.num ? '<span class="num">' + (p.n < 10 ? '0' : '') + p.n + '</span>' : '') +
-      (p.illu && opt.eti !== false ? '<span class="eti">Illustration</span>' : (opt.eti ? '<span class="eti">' + e(opt.eti) + '</span>' : '')) + '</figure>';
+    var st = p.f ? ' style="filter:' + e(p.f) + '"' : '';
+    return '<img src="' + (opt.grand ? p.s : p.m) + '" srcset="' + srcset + '" sizes="' + (opt.sizes || '(min-width: 900px) 50vw, 100vw') + '" alt="' + e(opt.alt || '') + '"' + st + (opt.lazy === false ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">';
+  }
+  function ouvre(g, p) {
+    if (!g || !p) return '';
+    GROUPES[g] = GROUPES[g] || [];
+    var i = GROUPES[g].length; GROUPES[g].push(p);
+    return ' data-ouvre="' + g + '" data-i="' + i + '" tabindex="0" role="button" aria-label="Agrandir la photo"';
+  }
+  function eti(p) { return p && p.illu ? '<span class="eti">Illustration</span>' : ''; }
+  /* la fenêtre à deux battants : la photo derrière, les volets de la maison qui s'ouvrent quand elle arrive à l'écran */
+  function fenetre(p, opt) {
+    opt = opt || {};
+    if (!p) return '';
+    return '<figure class="fen' + (opt.cls ? ' ' + opt.cls : '') + '" data-fen' + ouvre(opt.groupe, p) + '><div class="vitre">' + img(p, opt) + eti(p) + '</div><i class="bt-g"></i><i class="bt-d"></i>' +
+      (opt.leg ? '<figcaption>' + opt.leg + '</figcaption>' : '') + '</figure>';
   }
 
-  /* ---------- le soleil de la maison (lever et coucher, d'après sa latitude et sa longitude) ---------- */
-  function soleil(date, lat, lon) {
-    if (lat == null || lon == null) return null;
-    var debut = Date.UTC(date.getFullYear(), 0, 1), n = Math.floor((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - debut) / 864e5) + 1;
-    var g = 2 * Math.PI / 365 * (n - 1);
-    var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
-    var de = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
-    var la = lat * Math.PI / 180;
-    var c = Math.cos(90.833 * Math.PI / 180) / (Math.cos(la) * Math.cos(de)) - Math.tan(la) * Math.tan(de);
-    if (c < -1 || c > 1) return null;
-    var ha = Math.acos(c) * 180 / Math.PI;
-    var minuit = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
-    function h(m) {
-      var d = new Date(minuit + m * 6e4);
-      try {
-        var t = d.toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris', hour: 'numeric', minute: '2-digit' }).split(':');
-        return +t[0] + ' h ' + t[1];
-      } catch (x) { return d.getHours() + ' h ' + ('0' + d.getMinutes()).slice(-2); }
-    }
-    return { lever: h(720 - 4 * (lon + ha) - eq), coucher: h(720 - 4 * (lon - ha) - eq) };
-  }
-
-  /* ---------- les morceaux de la page ---------- */
+  /* ---------- les mots ---------- */
+  function de(n) { return /^[aeiouyhàâéèêëîïôûAEIOUYHÀÂÉÈÊÎÔÛ]/.test(n) ? 'd’' + n : 'de ' + n; }
+  var DE_HOTE = PRENOM ? de(PRENOM) : (CH ? 'de vos hôtes' : 'du propriétaire');
+  var lieuTxt = GENERIQUE ? (DEP || M.region || '') : M.ville + (DEP ? ', ' + DEP : '');
   var PAGES = [
     { id: 'accueil', nom: 'Accueil' },
-    { id: 'chambres', nom: CH ? 'Les chambres' : 'Le gîte' },
+    { id: 'chambres', nom: CH ? 'Les chambres' : 'La maison' },
     { id: 'autour', nom: 'Autour' },
     { id: 'pratique', nom: 'Infos pratiques' },
     { id: 'reserver', nom: 'Réserver' }
   ];
-  function lien(id, txt, cls) { return '<a href="#' + id + '" data-page="' + id + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + txt + '</a>'; }
+  function lien(id, txt, cls, plus) { return '<a href="#' + id + '" data-page="' + id + '"' + (cls ? ' class="' + cls + '"' : '') + (plus || '') + '>' + txt + '</a>'; }
   function lignes(txt) { return '<span class="l"><span>' + txt + '</span></span>'; }
   function nomFit(txt, maxh, cls, tag, maxhd) { tag = tag || 'h1'; return '<' + tag + ' class="nomg' + (cls ? ' ' + cls : '') + '" data-fit="' + e(txt) + '" data-maxh="' + maxh + '"' + (maxhd ? ' data-maxhd="' + maxhd + '"' : '') + ' aria-label="' + e(txt) + '">' + e(txt) + '</' + tag + '>'; }
+  function vide(txt) { return '<span class="vide">' + txt + '</span>'; }
 
-  var lieuTxt = M.ville + (DEP ? ', ' + DEP : '');
-  var faits = (function () {
-    var s = [];
-    if (CH) s.push('<b>' + (NCH ? NCH + ' chambre' + (NCH > 1 ? 's' : '') : 'Des chambres') + ' et le petit-déjeuner</b>');
-    else s.push('<b>Une maison entière' + (CAPA ? ' pour ' + CAPA + ' personnes' : '') + '</b>');
-    s.push(PRENOM ? 'chez ' + e(PRENOM) : (CH ? 'chez l’habitant' : 'rien que pour vous'));
-    var lieu = GENERIQUE ? '' : ' à ' + e(M.ville);
-    return s.join(', ') + lieu + (DANS ? ', ' + e(DANS) : '') + '.' + (PRIX ? ' À partir de ' + PRIX + ' € la nuit.' : '');
+  var FAITS = (function () {
+    var s = CH ? (NCH ? pl(NCH, 'chambre') + ', petit-déjeuner compris' : 'Chambres et petit-déjeuner') : 'Une maison entière' + (CAPA ? ' pour ' + CAPA + ' personnes' : '');
+    return s + (PRENOM ? ', chez ' + e(PRENOM) : '') + '.' + (PRIX ? ' À partir de ' + PRIX + ' € la nuit.' : '');
   })();
 
+  /* ---------- l'accueil ---------- */
   function heros() {
-    var kick = '<div class="kick rv"><p class="lab">' + (GENERIQUE ? GENREC + ' à' : GENREC) + '</p>' + (GENERIQUE ? '' : '<p class="lab">' + e(lieuTxt) + '</p>') + (M.classement ? '<p class="lab">' + e(M.classement) + '</p>' : '') + '</div>';
-    var nom = nomFit(GRAND, H.classList.contains('disp-a') ? .3 : .42, 'rvl', 'h1', H.classList.contains('disp-b') ? .4 : .27);
-    var txt = '<p class="faits rv">' + faits + '</p>';
-    var bts = '<div class="bts rv">' + lien('reserver', 'Choisir mes dates ' + FL, 'bt plein') + lien('chambres', CH ? 'Voir les chambres' : 'Voir le gîte', 'bt') + '</div>';
-    var ph = photo(A.couv, { grand: true, cls: 'couv rvp', sizes: '100vw', lazy: false, alt: NOM });
-    if (H.classList.contains('disp-a')) return '<section class="heros">' + ph + '<div class="bande"><div class="gauche">' + kick + nom + '</div><div class="droite">' + txt + bts + '</div></div></section>';
-    if (H.classList.contains('disp-b')) return '<section class="heros"><div class="bande">' + kick + nom + '</div>' + ph + '<div class="bande dessous">' + txt + bts + '</div></section>';
-    return '<section class="heros"><div class="haut">' + kick + nom + '</div>' + ph + '<div class="bande">' + txt + bts + '</div></section>';
+    return '<section class="heros"><div class="h-ph">' + img(A.couv, { grand: true, sizes: '100vw', lazy: false, alt: NOM }) + '</div><i class="h-voile"></i>' +
+      '<div class="h-txt"><p class="lab h-a">' + e(GENREC) + (lieuTxt ? ' à ' + e(lieuTxt) : '') + (M.classement ? ' <span class="cl">' + e(M.classement) + '</span>' : '') + '</p>' +
+      nomFit(GRAND, .3, 'h-nom', 'h1', .34) +
+      '<div class="h-bas h-a"><p class="h-faits">' + FAITS + '</p><div class="bts">' + lien('reserver', 'Réserver ' + FL, 'bt plein') + lien('chambres', CH ? 'Voir les chambres' : 'Visiter la maison', 'bt verre') + '</div></div></div>' +
+      (A.couv && A.couv.illu ? '<span class="eti h-eti">Photo d’illustration</span>' : '') + '</section>';
   }
 
-  function blocMots() {
-    var grand, suite = '', attente = '';
+  function blocMaison() {
+    var grand, suite = [], attente = '';
     if (DESC.length) {
       var tout = DESC.join(' ');
-      var coupe = tout.length > 300 ? (function () { var i = tout.slice(0, 300).search(/[.!?](?=[^.!?]*$)/); return i > 80 ? i + 1 : 300; })() : tout.length;
+      var coupe = tout.length > 260 ? (function () { var i = tout.slice(0, 260).search(/[.!?](?=[^.!?]*$)/); return i > 80 ? i + 1 : 260; })() : tout.length;
       grand = tout.slice(0, coupe).trim();
       var r = tout.slice(coupe).trim();
-      if (r) suite = '<div class="suite rv">' + r.split(/(?<=[.!?])\s+(?=[A-ZÀÂÉÈÊÎÔÛÇ])/).reduce(function (acc, s) { var d = acc[acc.length - 1]; if (d && d.length < 240) acc[acc.length - 1] = d + ' ' + s; else acc.push(s); return acc; }, []).map(function (p) { return '<p>' + e(p) + '</p>'; }).join('') + '</div>';
+      if (r) suite = r.split(/(?<=[.!?])\s+(?=[A-ZÀÂÉÈÊÎÔÛÇ])/).reduce(function (acc, s) { var d = acc[acc.length - 1]; if (d && d.length < 260) acc[acc.length - 1] = d + ' ' + s; else acc.push(s); return acc; }, []).slice(0, 3);
     } else {
-      grand = CH ? 'Des chambres d’hôtes à ' + M.ville + (DANS ? ', ' + DANS : '') + ' : on y dort au calme, on y prend le petit-déjeuner, et l’on part de là découvrir le pays.'
-        : 'Un gîte à ' + M.ville + (DANS ? ', ' + DANS : '') + ' : une maison entière pour vous, ses chambres, sa cuisine, et le pays autour.';
-      attente = '<p class="attente rv">Ici, vos mots sur la maison : son histoire, ses pièces, ce que vos voyageurs y aiment. Quelques lignes suffisent, on les met en page pour vous.</p>';
+      grand = CH ? 'Des chambres d’hôtes à ' + M.ville + ' : on y dort au calme, on prend le petit-déjeuner, puis on part découvrir le pays.'
+        : 'Un gîte à ' + M.ville + ' : une maison entière pour vous, ses chambres, sa cuisine, et le pays autour.';
+      attente = '<p class="attente rv">Ici, quelques lignes de vous sur la maison. On les met en page pour vous.</p>';
     }
     var mots = grand.split(/\s+/).map(function (w) { return '<span class="w">' + e(w) + '</span>'; }).join(' ');
     var bref = [];
-    if (CH && NCH) bref.push(NCH + ' chambre' + (NCH > 1 ? 's' : ''));
+    if (CH && NCH) bref.push(pl(NCH, 'chambre'));
     if (!CH && CAPA) bref.push(CAPA + ' personnes');
-    if (!CH && NCH) bref.push(NCH + ' chambre' + (NCH > 1 ? 's' : ''));
+    if (!CH && NCH) bref.push(pl(NCH, 'chambre'));
     if (CH) bref.push('Petit-déjeuner compris');
-    if (M.classement) bref.push(M.classement);
-    EQ.filter(function (q) { return /piscine|jardin|terrasse|cheminée|vue|spa|parking/i.test(q); }).slice(0, 3).forEach(function (q) { bref.push(q.replace(/ ou poêle/i, '')); });
-    var enbref = '<p class="enbref rv">' + bref.map(function (b) { return '<span>' + e(b) + '</span>'; }).join('<i>/</i> ') + '</p>';
-    return '<section class="s s-mur"><div class="mots-grille"><div class="mots"><p class="lab rv">La maison' + (PRENOM ? ', par ' + e(PRENOM) : '') + '</p><p class="grand voix" data-allume>' + mots + '</p>' + attente + suite + enbref + '</div>' +
-      photo(A.mots, { cls: 'rvp', sizes: '(min-width: 900px) 28vw, 100vw', alt: 'La maison' }) + '</div></section>';
+    EQ.filter(function (q) { return /piscine|jardin|terrasse|cheminée|vue|spa|sauna|parking|animaux/i.test(q); }).slice(0, 4).forEach(function (q) { bref.push(q.replace(/ ou poêle/i, '').replace(/^Spa, jacuzzi ou sauna$/i, 'Spa et sauna')); });
+    return '<section class="s maison"><div class="m-grille"><div class="m-txt"><p class="lab rv">La maison' + (PRENOM && DESC.length ? ', par ' + e(PRENOM) : '') + '</p>' +
+      '<p class="m-grand" data-allume>' + mots + '</p>' + attente +
+      (suite.length ? '<div class="m-suite rv">' + suite.map(function (p) { return '<p>' + e(p) + '</p>'; }).join('') + '</div>' : '') +
+      '<ul class="bref rv">' + bref.map(function (b) { return '<li>' + e(b) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="m-ph">' + fenetre(A.mots, { cls: 'arche', sizes: '(min-width: 900px) 34vw, 80vw', alt: 'La maison', groupe: 'maison' }) + '</div></div></section>';
   }
 
-  function detailsChambre(c) {
-    var d = [];
-    if (CH) { d.push('<span>Petit-déjeuner compris</span>'); d.push('<span>Linge de maison</span>'); d.push('<em class="vide">Lits, salle d’eau, vue : à préciser</em>'); }
-    else { if (CAPA) d.push('<span>' + CAPA + ' personnes</span>'); if (NCH) d.push('<span>' + NCH + ' chambres</span>'); EQ.slice(0, 3).forEach(function (q) { d.push('<span>' + e(q) + '</span>'); }); if (d.length < 2) d.push('<em class="vide">Couchages : à préciser</em>'); }
-    return '<div class="detail">' + d.join('') + '</div>';
-  }
-  function chambreBloc(c, p, i) {
-    /* sans description dans la fiche : un emplacement honnête, différent d'une chambre à l'autre (jamais trois fois la même phrase) */
-    var VIDES = ['Ses lits, sa salle d’eau, ce que l’on voit de la fenêtre : quelques mots d’' + (PRENOM ? e(PRENOM) : 'hôte') + ' ici.',
-      'Ce qui la rend à part, la lumière du matin, un meuble de famille : à raconter ici.',
-      'Pour deux, pour une famille ? Les couchages et la vue se précisent ici.'];
-    var phrase = CH ? (c.vrai || i % 3 ? VIDES[i % 3] : 'Son nom, ses lits, sa vue : à vous de les raconter ici.') : 'La maison entière, ' + (CAPA ? 'pour ' + CAPA + ' personnes, ' : '') + 'avec sa cuisine et ses chambres.';
-    var prec = CH ? '' : detailsChambre(c);
-    var dem = '<a class="demande rv" href="#reserver" data-page="reserver" data-chambre="' + e(CH ? c.nom : '') + '">' + (CH ? 'Demander ' + e(c.nom) : 'Demander mes dates') + ' ' + FL + '</a>';
-    return '<article class="chambre ' + ['ch-a', 'ch-b', 'ch-c'][i % 3] + '"><div class="cadre-ph rvp">' + photo(p, { sizes: '(min-width: 900px) 58vw, 100vw', alt: c.nom }) + '</div>' +
-      '<div class="info"><h3 class="t nomch rvl">' + lignes(e(c.nom)) + '</h3><p class="rv' + (CH ? ' a-remplir' : '') + '">' + phrase + '</p>' + prec + dem + '</div></article>';
-  }
-
-  function blocChambresAccueil() {
-    var tete = '<div class="ch-tete"><p class="lab rv">' + (CH ? (NCH ? NCH + ' chambre' + (NCH > 1 ? 's' : '') + ' à ' : 'Les chambres, à ') + e(M.ville) : 'Le gîte, à ' + e(M.ville)) + '</p><h2 class="t rvl">' + lignes(CH ? 'Où l’on <em>dort</em>' : 'Toute la <em>maison</em>') + '</h2></div>';
-    var corps;
-    if (CH) corps = CHAMBRES.slice(0, 3).map(function (c, i) { return chambreBloc(c, A.chambres[i], i); }).join('');
-    else corps = '<div class="gite-trio rvp">' + A.gite.map(function (p, i) { return photo(p, { sizes: i ? '50vw' : '100vw' }); }).join('') + '</div><div class="chambre" style="padding-top:28px">' + '<div class="info" style="grid-column:1/-1"><h3 class="t nomch rvl" style="color:var(--v)">' + lignes('Le gîte') + '</h3><p class="rv">La maison entière, ' + (CAPA ? 'pour ' + CAPA + ' personnes, ' : '') + 'avec sa cuisine, ses chambres et le calme autour.</p>' + detailsChambre({}) + '<div class="bts rv">' + lien('reserver', 'Demander mes dates ' + FL, 'bt volet') + '</div></div></div>';
-    var plus = CH && CHAMBRES.length > 3 ? '<p class="rv">' + lien('chambres', 'Les ' + CHAMBRES.length + ' chambres ' + FL, 'bt') + '</p>' : '';
-    return '<section class="s s-pierre">' + tete + corps + plus + '</section>';
-  }
-
-  function blocMontage() {
-    if (!A.montage.length) return '';
-    var titre, sous;
-    if (A.illuMontage) { titre = 'Une maison où l’on <em>dort bien</em>'; sous = 'Photos d’illustration, à remplacer par les vôtres : la page se met en forme toute seule, avec 3 photos comme avec 30.'; }
-    else { titre = 'La maison en <span class="n">' + NP + '</span>&nbsp;photos'; sous = 'Touchez une photo pour l’agrandir.'; }
-    var plus = !A.illuMontage && A.reportage.length > A.montage.length + 2 ? '<p class="plus rv">' + lien('chambres', 'Voir les ' + NP + ' photos ' + FL, 'bt clair') + '</p>' : '';
-    return '<section class="s s-encre"><div class="mont-tete"><h2 class="t rvl">' + lignes(titre) + '</h2><p class="rv">' + sous + '</p></div>' +
-      '<div class="planche" data-planche="montage">' + A.montage.map(function (p) { return photo(p, { groupe: 'montage', num: false, eti: A.illuMontage ? false : undefined, cls: 'rvp', sizes: '(min-width: 900px) 33vw, 50vw' }); }).join('') + '</div>' + plus + '</section>';
-  }
-
-  function blocJour() {
-    var s = soleil(new Date(Date.now() + 864e5), M.lat, M.lon);
-    var phrase = s ? 'Demain à ' + e(M.ville) + ', le soleil se lève à <b>' + s.lever + '</b> et se couche à <b>' + s.coucher + '</b>.' : 'Le jour se lève sur ' + e(M.ville) + ', on prend le temps.';
-    return '<section class="jour">' + photo(A.jour, { cls: 'rvp', sizes: '100vw', alt: 'Le pays autour de ' + M.ville }) +
-      '<div class="mot-jour s-v"><p class="lab rv">Le jour sur ' + e(M.ville) + '</p><p class="voix rv">' + phrase + '</p></div></section>';
-  }
-
-  function blocInvite() {
-    return '<section class="s s-or"><div class="invite"><p class="lab rv">' + (CH ? 'Vos nuits' : 'Votre séjour') + ', en direct</p><h2 class="t rvl">' + lignes('Écrire') + lignes('<em>' + e(A_HOTE) + '</em>') + '</h2><p class="rv">Choisissez vos dates : la demande s’écrit toute seule et part de votre téléphone, par SMS ou par mail. ' + e(HOTEC) + ' vous répond pour confirmer. Rien n’est payé ici.</p><div class="bts rv">' + lien('reserver', 'Choisir mes dates ' + FL, 'bt volet') + (TEL ? '<a class="bt" href="tel:' + TEL + '">Appeler, ' + TELTXT + '</a>' : '') + '</div></div></section>';
-  }
-
-  function titrePage(lab, titre, texte) {
-    return '<section class="titre-page s-v"><p class="lab rv">' + lab + '</p><h1 class="t rvl">' + titre + '</h1>' + (texte ? '<p class="rv">' + texte + '</p>' : '') + '</section>';
-  }
-
-  function pageAccueil() { return heros() + blocMots() + blocChambresAccueil() + blocMontage() + blocJour() + blocInvite(); }
-
-  function pageChambres() {
-    var t = titrePage(CH ? (NCH ? NCH + ' chambre' + (NCH > 1 ? 's' : '') : 'Les chambres') + ', à ' + e(M.ville) : (CAPA ? 'Pour ' + CAPA + ' personnes' : 'Une maison entière') + ', à ' + e(M.ville),
-      lignes(CH ? 'Les <em>chambres</em>' : 'Le <em>gîte</em>'),
-      CH ? 'Chaque chambre a son nom, ses lits et sa lumière. Le petit-déjeuner et le linge de maison sont compris, comme dans toute chambre d’hôtes.' : 'Toute la maison pour vous : on arrive, on pose les sacs, et le séjour commence.');
-    var ch = '<section class="s s-mur">' + CHAMBRES.map(function (c, i) { return chambreBloc(c, A.pChambres[i], i); }).join('') + '</section>';
-    var conf = '<section class="s s-v2"><p class="lab rv">Le confort</p><div style="height:18px"></div>' +
-      (EQ.length ? '<p class="conforts rv">' + EQ.map(function (q) { return '<span>' + e(q) + '</span>'; }).join('<i>/</i> ') + '</p>' : '<p class="conforts rv" style="color:transparent;-webkit-text-stroke:1.5px var(--sur-v)">Ici, le confort de la maison</p><p class="rv" style="margin-top:16px">Wifi, jardin, terrasse, cheminée : la liste se remplit avec vos mots.</p>') + '</section>';
-    var rep = '';
-    if (A.reportage.length >= 4) {
-      rep = '<section class="s s-encre"><div class="mont-tete"><h2 class="t rvl">' + lignes('Toute la <em>maison</em>') + '</h2><p class="rv">' + A.reportage.length + ' photos de la maison. Touchez une photo pour l’agrandir.</p></div><div class="planche" data-planche="reportage">' +
-        A.reportage.map(function (p) { return photo(p, { groupe: 'reportage', num: false, cls: 'rvp', sizes: '(min-width: 900px) 33vw, 50vw' }); }).join('') + '</div></section>';
+  function blocFacade() {
+    var t, fen;
+    if (CH) {
+      t = '<p class="lab rv">' + (NCH ? pl(NCH, 'chambre') : 'Les chambres') + '</p><h2 class="t rvl">' + lignes('Où l’on <em>dort</em>') + '</h2>';
+      fen = CHAMBRES.slice(0, 3).map(function (c, i) {
+        var p = (A.chambres[i] || [])[0];
+        var sous = c.d.lits ? e(c.d.lits) : (c.d.pour ? 'Pour ' + e(c.d.pour) : 'Petit-déjeuner compris');
+        return '<a class="f-ch" href="#chambres" data-page="chambres" data-ancre="ch-' + i + '">' + fenetre(p, { sizes: '(min-width: 900px) 30vw, 72vw', alt: c.nom }) +
+          '<span class="f-nom">' + e(c.nom) + '</span><span class="f-sous">' + sous + '</span></a>';
+      }).join('');
+    } else {
+      t = '<p class="lab rv">' + (CAPA ? 'Pour ' + CAPA + ' personnes' : 'Une maison entière') + '</p><h2 class="t rvl">' + lignes('Toute la <em>maison</em>') + '</h2>';
+      var ps = A.galerie.filter(function (p) { return p !== A.couv; }).slice(0, 3);
+      fen = ps.map(function (p, i) { return '<a class="f-ch" href="#chambres" data-page="chambres">' + fenetre(p, { sizes: '(min-width: 900px) 30vw, 72vw', alt: 'La maison' }) + '</a>'; }).join('');
     }
-    return t + ch + conf + rep + blocInvite();
+    var n = CH ? Math.min(CHAMBRES.length, 3) : 3;
+    return '<section class="s facade"><div class="f-tete">' + t + '</div><div class="f-rang n' + n + '">' + fen + '</div>' +
+      (CH && CHAMBRES.length > 3 ? '<p class="rv f-plus">' + lien('chambres', 'Les ' + CHAMBRES.length + ' chambres ' + FL, 'bt') + '</p>' : '') + '</section>';
   }
 
+  function blocGalerie() {
+    var ps = A.galerie; if (ps.length < 3) return '';
+    var titre = A.illuGal ? 'La maison en <em>images</em>' : 'La maison en <em>' + ps.length + '</em> photos';
+    var note = A.illuGal ? 'Photos d’illustration, remplacées par les vôtres.' : 'Touchez une photo pour l’agrandir.';
+    var formes = ['g-a', 'g-b', 'g-c', 'g-d', 'g-b', 'g-a', 'g-e'];
+    return '<section class="galerie" data-galerie><div class="g-colle"><div class="g-tete"><p class="lab">En images</p><h2 class="t">' + titre + '</h2><p class="g-note">' + note + '</p></div>' +
+      '<div class="g-piste">' + ps.map(function (p, i) {
+        var r = p.l / p.h;
+        return '<figure class="g-ph ' + formes[i % formes.length] + (r < 1 ? ' port' : '') + '"' + ouvre('galerie', p) + '>' + img(p, { sizes: '(min-width: 900px) 40vw, 80vw', alt: '' }) + eti(p) + '</figure>';
+      }).join('') + '</div></div></section>';
+  }
+
+  function blocAppel(cls) {
+    return '<section class="appel' + (cls ? ' ' + cls : '') + '"><div class="a-in"><p class="lab rv">En direct, sans intermédiaire</p><h2 class="t rvl">' + lignes('Réservez') + lignes('<em>' + (PRENOM ? 'chez ' + e(PRENOM) : 'en direct') + '</em>') + '</h2>' +
+      '<p class="rv">Pas de plateforme, pas de commission : vous envoyez votre demande, ' + e(HOTE) + ' vous confirme la disponibilité et le prix.</p>' +
+      '<div class="bts rv">' + lien('reserver', 'Choisir mes dates ' + FL, 'bt clair') + (TEL ? '<a class="bt verre" href="tel:' + TEL + '">Appeler, ' + TELTXT + '</a>' : '') + '</div></div></section>';
+  }
+
+  function pageAccueil() { return heros() + blocMaison() + blocFacade() + blocGalerie() + blocAppel(); }
+
+  /* ---------- les chambres ---------- */
+  function enTete(lab, titre, texte, cls) {
+    return '<section class="entete' + (cls ? ' ' + cls : '') + '"><p class="lab rv">' + lab + '</p><h1 class="t rvl">' + titre + '</h1>' + (texte ? '<p class="rv">' + texte + '</p>' : '') + '</section>';
+  }
+  function chambre(c, i) {
+    var ps = A.chambres[i] || [];
+    var formes = ['arche', 'haute', 'large'];
+    var d = c.d || {};
+    var lignesD = [];
+    /* seulement ce qu'on sait : une fiche pleine de « à préciser » fait vide */
+    function ajoute(t, v) { if (v) lignesD.push([t, v]); }
+    if (CH) {
+      ajoute('Les lits', d.lits && e(d.lits));
+      ajoute('Pour', d.pour && e(d.pour) + (/\d$/.test(String(d.pour)) ? ' personnes' : ''));
+      ajoute('Salle d’eau', d.sdb && e(d.sdb));
+      ajoute('Compris', 'Petit-déjeuner et linge de maison');
+    } else {
+      ajoute('Pour', CAPA && CAPA + ' personnes');
+      ajoute('Chambres', NCH && String(NCH));
+      ajoute('Couchages', d.lits && e(d.lits));
+      ajoute('Salle de bain', d.sdb && e(d.sdb));
+    }
+    var texte = d.texte ? '<p class="c-texte rv">' + e(d.texte) + '</p>' : '<p class="c-texte rv">' + vide(CH ? 'Quelques mots sur la chambre : sa lumière, sa vue, ce qu’on y aime.' : 'Quelques mots sur la maison : ses pièces, sa lumière, ce qu’on y aime.') + '</p>';
+    var vign = ps.slice(1, 4).map(function (p) { return '<figure class="c-vig"' + ouvre('ch' + i, p) + '>' + img(p, { sizes: '160px', alt: '' }) + '</figure>'; }).join('');
+    if (ps[0]) ouvre('ch' + i, ps[0]);
+    var grand = ps[0] ? '<figure class="c-ph ' + formes[i % 3] + ' rvp" data-ouvre="ch' + i + '" data-i="0" tabindex="0" role="button" aria-label="Agrandir la photo">' + img(ps[0], { sizes: '(min-width: 900px) 52vw, 100vw', alt: c.nom }) + eti(ps[0]) + '</figure>' : '';
+    return '<article class="chambre' + (i % 2 ? ' inv' : '') + '" id="ch-' + i + '"><div class="c-photos">' + grand + (vign ? '<div class="c-vigs rv">' + vign + '</div>' : '') + '</div>' +
+      '<div class="c-info"><p class="lab rv">' + (CH ? 'Chambre ' + (i + 1) + ' sur ' + CHAMBRES.length : 'Le gîte') + '</p><h2 class="t rvl">' + lignes(e(c.nom)) + '</h2>' + texte +
+      (lignesD.length ? '<dl class="c-det rv">' + lignesD.map(function (l) { return '<div><dt>' + l[0] + '</dt><dd>' + l[1] + '</dd></div>'; }).join('') + '</dl>' : '<div class="c-det"></div>') +
+      '<p class="rv">' + lien('reserver', (CH ? 'Réserver cette chambre ' : 'Réserver la maison ') + FL, 'bt plein', ' data-chambre="' + e(CH ? c.nom : '') + '"') + '</p></div></article>';
+  }
+  function pageChambres() {
+    var t = enTete(CH ? 'À ' + e(M.ville) + ', chez ' + e(PRENOM || NOM) : 'À ' + e(M.ville) + (CAPA ? ', pour ' + CAPA + ' personnes' : ''), lignes(CH ? 'À chacun <em>son nid</em>' : 'Pièce par <em>pièce</em>'),
+      CH ? 'Le petit-déjeuner et le linge sont toujours compris.' : 'Toute la maison, rien que pour vous.');
+    var ch = '<section class="s chambres">' + CHAMBRES.map(chambre).join('') + '</section>';
+    var conf = '<section class="s confort"><div class="cf-tete"><p class="lab rv">Dans la maison</p><h2 class="t rvl">' + lignes('Le <em>confort</em>') + '</h2></div>' +
+      (EQ.length ? '<ul class="cf-liste rv">' + EQ.map(function (q) { return '<li>' + e(q) + '</li>'; }).join('') + '</ul>' : '<p class="rv">' + vide('Wifi, jardin, terrasse, cheminée : la liste de votre maison ici.') + '</p>') + '</section>';
+    var toutes = '';
+    if (NP >= 4) {
+      toutes = '<section class="s toutes"><div class="cf-tete"><p class="lab rv">' + NP + ' photos</p><h2 class="t rvl">' + lignes('Toute la <em>maison</em>') + '</h2></div><div class="mur-ph">' +
+        PROPRES.map(function (p) { return '<figure class="rvp"' + ouvre('toutes', p) + '>' + img(p, { sizes: '(min-width: 900px) 30vw, 50vw', alt: '' }) + '</figure>'; }).join('') + '</div></section>';
+    }
+    return t + ch + conf + blocAppel(); // la maison en images est sur l’accueil : pas deux fois
+  }
+
+  /* ---------- autour ---------- */
   function pageAutour() {
-    var t = titrePage('Le pays autour de la maison', lignes('Autour de') + lignes('<em>' + e(M.ville) + '</em>'), (DANS ? e(cap(M.ville)) + ', ' + e(DANS) + '. ' : '') + 'Ce qu’il y a à voir, du plus proche au plus loin, et comment y aller.');
-    var vue = '<section class="jour">' + photo(A.autour, { cls: 'rvp', sizes: '100vw', alt: 'Le pays' }) + '</section>';
-    var max = AUTOUR.length ? Math.max.apply(null, AUTOUR.map(function (a) { return a[2]; }).concat(VILLES.map(function (v) { return v[1]; }))) : 1;
+    var tete = '<section class="bandeau">' + img(A.autour, { grand: true, sizes: '100vw', alt: 'Le pays autour de ' + M.ville }) + '<i class="h-voile"></i><div class="b-txt"><p class="lab rv">' + (DEP ? e(DEP) : 'Le pays') + '</p><h1 class="t rvl">' + lignes(e(cap(M.ville))) + lignes('<em>et alentours</em>') + '</h1></div>' + eti(A.autour) + '</section>';
+    var max = Math.max.apply(null, [1].concat(AUTOUR.map(function (a) { return a[2]; }), VILLES.map(function (v) { return v[1]; })));
     function comment(km) { return km <= 2 ? 'à pied' : km <= 12 ? 'à vélo' : 'en voiture'; }
-    var liste = AUTOUR.concat(VILLES.map(function (v) { return [v[0], 'ville', v[1]]; })).slice(0, 9).map(function (a) {
-      return '<li class="rv"><span class="km">' + a[2] + '<small>km</small></span><span class="quoi"><b>' + e(a[0]) + '</b><span>' + e(cap(a[1])) + ', ' + comment(a[2]) + '</span></span><span class="barrek"><i style="width:' + Math.max(4, Math.round(a[2] / max * 100)) + '%"></i></span></li>';
+    var liste = AUTOUR.concat(VILLES.map(function (v) { return [v[0], 'ville', v[1]]; })).slice(0, 10).map(function (a) {
+      return '<li class="rv"><span class="km">' + a[2] + '<small> km</small></span><span class="quoi"><b>' + e(a[0]) + '</b><span>' + e(cap(a[1])) + ', ' + comment(a[2]) + '</span></span><span class="barre-km"><i style="--k:' + Math.max(.04, a[2] / max).toFixed(3) + '"></i></span></li>';
     }).join('');
-    var lieux = '<section class="s s-mur"><p class="lab rv">Du plus proche au plus loin</p><div style="height:20px"></div>' + (liste ? '<ol class="lieux">' + liste + '</ol>' : '<p class="attente rv">Ici, les lieux à voir autour de la maison, avec leurs distances.</p>') + '</section>';
-    var adr = '<section class="s s-pierre"><p class="lab rv">Les adresses ' + (PRENOM ? 'd’' + e(PRENOM) : 'de la maison') + '</p><h2 class="t rvl" style="font-size:clamp(44px,7vw,110px);margin:14px 0 30px">' + lignes('Celles qu’on <em>ne trouve pas</em>') + lignes('dans les guides') + '</h2><div class="adresses rv"><div><b>Le marché</b><span>Le jour, l’endroit, ce qu’on y achète : à remplir.</span></div><div><b>Une table pour le soir</b><span>Votre restaurant préféré, à quelques minutes.</span></div><div><b>La balade du matin</b><span>Le chemin que vous conseillez à vos voyageurs.</span></div></div></section>';
-    return t + vue + lieux + adr + blocInvite();
+    var lieux = '<section class="s lieux-s"><div class="cf-tete"><p class="lab rv">Du plus proche au plus loin</p><h2 class="t rvl">' + lignes('À quelques <em>kilomètres</em>') + '</h2></div>' +
+      (liste ? '<ol class="lieux">' + liste + '</ol>' : '<p class="rv">' + vide('Les lieux à voir autour de la maison, avec leurs distances.') + '</p>') + '</section>';
+    var adr = '<section class="s adresses-s"><div class="cf-tete"><p class="lab rv">Les adresses ' + e(DE_HOTE) + '</p><h2 class="t rvl">' + lignes('Celles qu’on ne trouve <em>pas dans les guides</em>') + '</h2></div>' +
+      '<div class="adresses">' + [['Le marché', 'Le jour, l’endroit, ce qu’on y achète.'], ['Une table pour le soir', 'Le restaurant que vous conseillez.'], ['La balade du matin', 'Le chemin à prendre en sortant de la maison.']].map(function (a, i) {
+        return '<div class="rv"><span class="n">' + (i + 1) + '</span><b>' + a[0] + '</b><span>' + vide(a[1]) + '</span></div>';
+      }).join('') + '</div></section>';
+    return tete + lieux + adr + blocAppel();
   }
 
+  /* ---------- infos pratiques ---------- */
   function pagePratique() {
-    var t = titrePage('Avant de venir', lignes('Infos <em>pratiques</em>'), 'Les prix, les horaires, ce qui est compris, et le chemin jusqu’à la maison.');
-    function ligne(lab, val, vide, txt) { return '<div class="ligne rv"><h3 class="lab">' + lab + '</h3><div><div class="val' + (vide ? ' vide' : '') + '">' + val + '</div>' + (txt ? '<p style="margin-top:10px">' + txt + '</p>' : '') + '</div></div>'; }
-    var p = '<section class="s s-mur"><div class="prat">' +
-      ligne('Tarifs', PRIX ? 'Dès ' + PRIX + ' €' : 'Vos tarifs ici', !PRIX, PRIX ? 'La nuit, ' + (CH ? 'petit-déjeuner compris' : 'pour la maison') + '. Le prix exact dépend des dates : ' + e(HOTE) + ' vous le confirme.' : 'Le prix de la nuit, selon la saison et le nombre de voyageurs.') +
-      ligne('Arrivée', 'À partir de … h', true, 'L’heure à laquelle vous accueillez vos voyageurs.') +
-      ligne('Départ', 'Avant … h', true, 'L’heure à laquelle on rend les clés.') +
-      ligne('Compris', CH ? 'Petit-déjeuner et linge' : 'À préciser', !CH, CH ? 'Dans une chambre d’hôtes, le petit-déjeuner et le linge de maison sont compris dans le prix de la nuit.' : 'Draps, linge de toilette, ménage de fin de séjour : ce qui est compris, et ce qui se demande.') +
-      (M.classement ? ligne('Classement', e(M.classement), false, '') : '') + '</div></section>';
-    var faq = [
-      CH ? ['Le petit-déjeuner est-il compris ?', 'Oui. Dans une chambre d’hôtes, le petit-déjeuner et le linge de maison sont compris dans le prix de la nuit.'] : ['Que faut-il apporter ?', 'Demandez-le ' + e(A_HOTE) + ' dans votre message : draps, linge, bois pour la cheminée, chacun fait à sa façon.'],
-      ['Comment réserver ?', 'Choisissez vos dates sur la page Réserver : la demande s’écrit toute seule et part de votre téléphone, par SMS ou par mail. ' + e(HOTEC) + ' vous répond pour confirmer. Rien n’est payé sur ce site.'],
-      ['Les animaux sont-ils acceptés ?', EQ.some(function (q) { return /animaux/i.test(q); }) ? 'Oui, sur demande : dites-le dans votre message.' : 'Posez la question dans votre demande, ' + e(HOTE) + ' vous répondra.'],
-      ['Peut-on se garer ?', EQ.some(function (q) { return /parking/i.test(q); }) ? 'Oui, la maison a un parking.' : 'Demandez-le dans votre message : la réponse est souvent « devant la maison ».'],
-      ['À quelle heure arrive-t-on ?', 'Dites votre heure d’arrivée dans la demande ; ' + e(HOTE) + ' vous dira comment se passe l’accueil.']
-    ].map(function (q) { return '<details class="rv"><summary>' + q[0] + '<i>+</i></summary><p>' + q[1] + '</p></details>'; }).join('');
-    var f = '<section class="s s-pierre"><p class="lab rv">Les questions des voyageurs</p><div style="height:14px"></div><div class="faq">' + faq + '</div></section>';
+    var t = enTete('Avant de venir', lignes('Bon à <em>savoir</em>'), 'Les horaires, ce qui est compris, et le chemin jusqu’à la maison.');
+    var ess = [
+      ['Arrivée', M.arrivee ? e(M.arrivee) : vide('à préciser')],
+      ['Départ', M.depart ? e(M.depart) : vide('à préciser')],
+      ['Tarifs', PRIX ? 'À partir de ' + PRIX + ' € la nuit' + (CH ? ', petit-déjeuner compris' : '') : vide('vos tarifs ici')],
+      ['Compris', (M.inclus && M.inclus.length) ? e(M.inclus.join(', ')) : (CH ? 'Petit-déjeuner, draps et linge de toilette' : vide('draps, linge, ménage : à préciser'))],
+      ['Animaux', aEq(/animaux/i) ? 'Bienvenus, sur demande' : vide('à préciser')],
+      ['Se garer', aEq(/parking/i) ? 'Parking à la maison' : vide('à préciser')]
+    ];
+    if (aEq(/wifi/i)) ess.push(['Wifi', 'Oui, dans toute la maison']);
+    if (M.classement) ess.push(['Classement', e(M.classement)]);
+    var essentiel = '<section class="s essentiel"><dl class="ess">' + ess.map(function (l) { return '<div class="rv"><dt>' + l[0] + '</dt><dd>' + l[1] + '</dd></div>'; }).join('') + '</dl>' +
+      ((M.regles && M.regles.length) ? '<div class="regles rv"><p class="lab">La maison vous demande</p><ul>' + M.regles.map(function (r) { return '<li>' + e(r) + '</li>'; }).join('') + '</ul></div>' : '') + '</section>';
+    var q = (M.faq && M.faq.length) ? M.faq : [
+      CH ? ['Le petit-déjeuner est-il compris ?', 'Oui, il est compris dans le prix de la nuit, comme dans toute chambre d’hôtes.'] : ['Que faut-il apporter ?', 'Posez la question dans votre demande : draps, linge, bois pour la cheminée, chaque maison fait à sa façon.'],
+      ['Comment réserver ?', 'Choisissez vos dates sur la page Réserver et envoyez votre demande. ' + e(HOTEC) + ' vous confirme la disponibilité et le prix.'],
+      ['À quelle heure peut-on arriver ?', M.arrivee ? 'Arrivée ' + e(M.arrivee) + '. Prévenez si vous arrivez plus tard.' : 'Indiquez votre heure d’arrivée dans votre demande.'],
+      ['Les animaux sont-ils acceptés ?', aEq(/animaux/i) ? 'Oui, sur demande : dites-le dans votre message.' : 'Posez la question dans votre demande.'],
+      ['Peut-on se garer ?', aEq(/parking/i) ? 'Oui, il y a un parking à la maison.' : 'Posez la question dans votre demande.']
+    ];
+    var faq = '<section class="s faq-s"><div class="cf-tete"><p class="lab rv">Avant de réserver</p><h2 class="t rvl">' + lignes('On nous demande') + lignes('<em>souvent</em>') + '</h2></div><div class="faq">' +
+      q.map(function (x, i) { return '<div class="q rv"><button type="button" aria-expanded="false" aria-controls="r' + i + '">' + e(x[0]) + '<i aria-hidden="true"></i></button><div class="r" id="r' + i + '"><div><p>' + e(x[1]) + '</p></div></div></div>'; }).join('') + '</div></section>';
     var gps = M.lat != null ? M.lat + ',' + M.lon : '';
-    var v = '<section class="s s-v2"><p class="lab rv">Venir</p><h2 class="t rvl" style="font-size:clamp(46px,8vw,130px);margin:14px 0 22px">' + lignes(e(M.adr || M.ville)) + (M.adr ? lignes('<em>' + e((M.cp ? M.cp + ' ' : '') + M.ville) + '</em>') : '') + '</h2>' +
-      '<p class="rv">' + (VILLES.length ? VILLES.map(function (x) { return e(x[0]) + ' à ' + x[1] + ' km'; }).join(', ') + '. ' : '') + (gps ? 'Coordonnées : ' + gps + '.' : '') + '</p>' +
-      (gps ? '<div class="bts rv" style="margin-top:18px"><a class="bt clair" href="https://www.google.com/maps/dir/?api=1&destination=' + gps + '" target="_blank" rel="noopener">Itinéraire ' + FL + '</a><a class="bt" href="https://waze.com/ul?ll=' + gps + '&navigate=yes" target="_blank" rel="noopener">Waze</a></div>' : '') + '</section>';
-    return t + p + f + v;
+    var venir = '<section class="s venir"><div class="cf-tete"><p class="lab rv">Venir</p><h2 class="t rvl">' + lignes(e(M.adr || M.ville)) + (M.adr ? lignes('<em>' + e((M.cp ? M.cp + ' ' : '') + M.ville) + '</em>') : '') + '</h2></div>' +
+      (VILLES.length ? '<p class="rv">' + VILLES.map(function (x) { return e(x[0]) + ' à ' + x[1] + ' km'; }).join(', ') + '.</p>' : '') +
+      (gps ? '<div class="bts rv">' + '<a class="bt plein" href="https://www.google.com/maps/dir/?api=1&destination=' + gps + '" target="_blank" rel="noopener">Itinéraire ' + FL + '</a><a class="bt" href="https://waze.com/ul?ll=' + gps + '&navigate=yes" target="_blank" rel="noopener">Waze</a></div>' : '') + '</section>';
+    return t + essentiel + faq + venir + blocAppel();
   }
 
+  /* ---------- réserver ---------- */
   function pageReserver() {
-    var puces = CH && CHAMBRES.length > 1 ? '<div><h3 class="lab">La chambre</h3><div class="puces" data-ch><button type="button" aria-pressed="true" data-v="">Peu importe</button>' + CHAMBRES.map(function (c) { return '<button type="button" aria-pressed="false" data-v="' + e(c.nom) + '">' + e(c.nom) + '</button>'; }).join('') + '</div></div>' : '';
-    var bts = (MOBILE ? '<a class="bt clair" data-envoi="sms" href="#">Envoyer par SMS ' + FL + '</a>' : '') + (MAIL ? '<a class="bt' + (MOBILE ? '' : ' clair') + '" data-envoi="mail" href="#">Par mail</a>' : '') + (TEL ? '<a class="bt" href="tel:' + TEL + '">Appeler</a>' : '');
-    return '<div class="resa-page"><div class="cote">' + photo(A.resa, { sizes: '40vw', alt: 'Une chambre' }) + '</div><section class="compo s-mur">' +
-      '<div><p class="lab rv">Réserver en direct</p><h1 class="t rvl" style="margin-top:12px">' + lignes('Vos <em>nuits</em>') + '</h1><p class="rv" style="max-width:32em;margin:16px 0 0">Touchez le jour d’arrivée, puis celui du départ. La demande s’écrit à mesure et part de votre téléphone. ' + e(HOTEC) + ' vous répond pour confirmer ; rien n’est payé ici.</p></div>' +
-      '<div><div class="cal-nav"><button type="button" data-cal="-1" aria-label="Mois précédent">←</button><button type="button" data-cal="1" aria-label="Mois suivant">→</button></div><div class="cal" data-cal-zone></div></div>' +
-      '<div><div class="pas"><span>Adultes</span><span class="ctl"><button type="button" data-pas="ad,-1" aria-label="Un adulte de moins">−</button><output data-o="ad">2</output><button type="button" data-pas="ad,1" aria-label="Un adulte de plus">+</button></span></div>' +
+    var choixCh = CH && CHAMBRES.length > 1 ? '<div class="r-bloc"><h2 class="r-t">La chambre</h2><div class="puces" data-ch><button type="button" aria-pressed="true" data-v="">Peu importe</button>' + CHAMBRES.map(function (c) { return '<button type="button" aria-pressed="false" data-v="' + e(c.nom) + '">' + e(c.nom) + '</button>'; }).join('') + '</div></div>' : '';
+    var envoi = MOBILE ? '<a class="bt plein large" data-envoi="sms" href="#">Envoyer ma demande ' + FL + '</a>' + (MAIL ? '<a class="r-autre" data-envoi="mail" href="#">ou par mail</a>' : '')
+      : (MAIL ? '<a class="bt plein large" data-envoi="mail" href="#">Envoyer ma demande ' + FL + '</a>' : '') + (TEL ? '<a class="r-autre" href="tel:' + TEL + '">ou appeler le ' + TELTXT + '</a>' : '');
+    return '<section class="resa"><div class="r-gauche">' +
+      '<p class="lab">Réservation en direct</p><h1 class="t">' + lignes('Vos <em>dates</em>') + '</h1>' +
+      '<div class="r-bloc"><div class="cal-tete"><h2 class="r-t" data-cal-titre>L’arrivée</h2><div class="cal-nav"><button type="button" data-cal="-1" aria-label="Mois précédent">‹</button><button type="button" data-cal="1" aria-label="Mois suivant">›</button></div></div><div class="cal" data-cal-zone></div></div>' +
+      '<div class="r-bloc"><h2 class="r-t">Les voyageurs</h2><div class="pas"><span>Adultes</span><span class="ctl"><button type="button" data-pas="ad,-1" aria-label="Un adulte de moins">−</button><output data-o="ad">2</output><button type="button" data-pas="ad,1" aria-label="Un adulte de plus">+</button></span></div>' +
       '<div class="pas"><span>Enfants</span><span class="ctl"><button type="button" data-pas="en,-1" aria-label="Un enfant de moins">−</button><output data-o="en">0</output><button type="button" data-pas="en,1" aria-label="Un enfant de plus">+</button></span></div></div>' +
-      puces + '<div class="champ"><label for="f-prenom">Votre prénom</label><input id="f-prenom" autocomplete="given-name" placeholder="Camille"></div>' +
-      '<div class="champ"><label for="f-mot">Un mot</label><textarea id="f-mot" placeholder="Nous arriverons vers 18 h, avec un chien très sage."></textarea></div>' +
-      '<div class="lettre"><p class="lab">Votre demande</p><p class="voix" data-phrase></p><div class="bts">' + bts + '</div><small>Le message s’ouvre dans votre application, prêt à partir : vous le relisez, vous l’envoyez. Rien ne part tout seul.</small></div>' +
-      '</section></div>';
+      choixCh + '</div>' +
+      '<aside class="r-droite"><div class="r-carte"><div class="r-ph">' + img(A.resa, { sizes: '420px', alt: '' }) + '</div><div class="r-corps"><p class="r-nom">' + e(NOM) + '</p><p class="r-lieu">' + e(lieuTxt) + '</p>' +
+      '<dl class="r-recap"><div><dt>Arrivée</dt><dd data-r="arr">à choisir</dd></div><div><dt>Départ</dt><dd data-r="dep">à choisir</dd></div><div><dt>Voyageurs</dt><dd data-r="qui">2 adultes</dd></div>' + (CH && CHAMBRES.length > 1 ? '<div><dt>Chambre</dt><dd data-r="ch">peu importe</dd></div>' : '') + '</dl>' +
+      '<p class="r-total" data-r="total"></p>' +
+      '<div class="champ"><label for="f-prenom">Votre prénom et nom</label><input id="f-prenom" autocomplete="name" placeholder="Camille Martin"></div>' +
+      '<div class="champ"><label for="f-mot">Un message <span>(facultatif)</span></label><textarea id="f-mot" rows="2" placeholder="Nous arriverons vers 18 h."></textarea></div>' +
+      envoi + '<p class="r-note">Votre demande s’ouvre dans votre messagerie, prête à partir. ' + e(HOTEC) + ' vous répond pour confirmer.</p></div></div></aside></section>';
   }
 
+  /* ---------- l'en-tête, le menu, le pied ---------- */
   function tete() {
     return (SANSBANDE ? '' : '<div class="apercu"><p>Aperçu préparé pour <b>' + e(NOM) + '</b>.<span class="ap-plus"> Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</span></p><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a></div>') +
-      '<header class="tete"><a class="marque" href="#accueil" data-page="accueil"><b>' + e(NOM) + '</b><small>' + e(GENERIQUE ? (DEP || M.region || '') : M.ville + (DEP ? ', ' + DEP : '')) + '</small></a>' +
-      '<nav aria-label="Pages">' + PAGES.map(function (p) { return p.id === 'reserver' ? '' : lien(p.id, p.nom); }).join('') + lien('reserver', 'Réserver', 'resa') + '</nav>' +
-      '<button class="btmenu" type="button" aria-expanded="false" aria-controls="menu">Menu <i></i></button></header>' +
-      '<div class="menu" id="menu" role="dialog" aria-label="Menu"><div class="haut"><span class="lab">' + e(NOM) + '</span><button class="fermer" type="button">Fermer</button></div><ol>' +
-      PAGES.map(function (p, i) { return '<li>' + lien(p.id, p.nom + '<small>' + (i + 1) + '</small>') + '</li>'; }).join('') + '</ol><div class="bas">' + (TEL ? '<a class="bt clair" href="tel:' + TEL + '">Appeler, ' + TELTXT + '</a>' : '') + '<a class="kz" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura</span></a></div></div>';
+      '<header class="tete"><a class="marque" href="#accueil" data-page="accueil"><b>' + e(NOM) + '</b><small>' + e(lieuTxt) + '</small></a>' +
+      '<nav aria-label="Pages">' + PAGES.map(function (p) { return p.id === 'reserver' || p.id === 'accueil' ? '' : lien(p.id, p.nom); }).join('') + lien('reserver', 'Réserver', 'bt plein petit') + '</nav>' +
+      '<button class="btmenu" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><i></i></button></header>' +
+      '<div class="menu" id="menu" role="dialog" aria-label="Menu"><i class="mb g"></i><i class="mb d"></i><div class="m-in"><div class="m-haut"><span class="lab">' + e(NOM) + '</span><button class="fermer" type="button">Fermer</button></div><ol>' +
+      PAGES.map(function (p) { return '<li>' + lien(p.id, p.nom) + '</li>'; }).join('') + '</ol><div class="m-bas">' + (TEL ? '<a class="bt clair" href="tel:' + TEL + '">Appeler, ' + TELTXT + '</a>' : '') + '<a class="kz" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura</span></a></div></div></div>';
   }
-
   function pied() {
     var credits = (M.credits || []).join(', ');
-    return '<footer class="pied s-encre">' + nomFit(NOM, .34, 'rvl', 'p') +
+    return '<footer class="pied">' + nomFit(NOM, .3, 'p-nom', 'p') +
       '<div class="cols"><div><h3 class="lab">Les pages</h3><ul>' + PAGES.map(function (p) { return '<li>' + lien(p.id, p.nom) + '</li>'; }).join('') + '</ul></div>' +
       '<div><h3 class="lab">' + e(HOTEC) + '</h3><ul>' + (TEL ? '<li><a href="tel:' + TEL + '">' + TELTXT + '</a></li>' : '') + (MAIL ? '<li><a href="mailto:' + e(MAIL) + '">' + e(MAIL) + '</a></li>' : '') + '<li>' + e((M.adr ? M.adr + ', ' : '') + (M.cp ? M.cp + ' ' : '') + M.ville) + '</li></ul></div>' +
-      '<div><h3 class="lab">Votre site peut avoir autant de pages que vous voulez</h3><div class="pages-plus"><span>Une page par chambre</span><span>La table d’hôtes</span><span>Le livre d’or</span><span>Les bons cadeaux</span><span>Les séjours à thème</span><span>En anglais, en allemand</span><span>La maison au fil des saisons</span></div></div></div>' +
-      '<p class="credits">' + (credits ? 'Photos d’illustration (Pexels) : ' + e(credits) + ', à remplacer par les vôtres. ' : '') + (M.photos_credit ? e(cap(M.photos_credit)) + '. ' : '') + 'Typographies libres : Archivo, Fraunces, Gloock.</p>' +
+      '<div><h3 class="lab">Votre site peut avoir autant de pages que vous voulez</h3><p class="pages-plus">Une page par chambre, la table d’hôtes, le livre d’or, les bons cadeaux, la maison en anglais et en allemand.</p></div></div>' +
+      '<p class="credits">' + (credits ? 'Photos d’illustration (Pexels) : ' + e(credits) + ', à remplacer par les vôtres. ' : '') + (M.photos_credit ? e(cap(M.photos_credit)) + '. ' : '') + 'Typographies libres : Fraunces, Archivo.</p>' +
       '<div class="fin"><p>Cette maquette vous plaît ? Répondez simplement au message.</p><a class="kz" href="https://kazura.fr" target="_blank" rel="noopener">' + SCEAU + '<span>Kazura</span></a></div></footer>';
   }
 
   /* ---------- on écrit la page ---------- */
   var corps = tete() + '<main>' +
-    '<div class="page" data-p="accueil">' + pageAccueil() + '</div>' +
-    '<div class="page" data-p="chambres">' + pageChambres() + '</div>' +
-    '<div class="page" data-p="autour">' + pageAutour() + '</div>' +
-    '<div class="page" data-p="pratique">' + pagePratique() + '</div>' +
-    '<div class="page" data-p="reserver">' + pageReserver() + '</div>' +
+    PAGES.map(function (p) { return '<div class="page" data-p="' + p.id + '">' + { accueil: pageAccueil, chambres: pageChambres, autour: pageAutour, pratique: pagePratique, reserver: pageReserver }[p.id]() + '</div>'; }).join('') +
     '</main>' + pied() +
-    '<div class="barre" aria-label="Vos dates"><button class="dates" type="button"><small>Vos dates</small><span data-barre>Choisir l’arrivée et le départ</span></button><a class="bt plein" href="#reserver" data-page="reserver">Demander</a></div>' +
-    '<div class="passage" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>' +
-    '<div class="vis" role="dialog" aria-label="Photo"><img alt=""><button class="fx" type="button" aria-label="Fermer">✕</button><button class="pr" type="button" aria-label="Photo précédente">←</button><button class="sv" type="button" aria-label="Photo suivante">→</button><p class="cpt"></p></div>';
+    '<a class="flotte bt plein" href="#reserver" data-page="reserver">Réserver</a>' +
+    '<div class="r-barre"><span data-r="barre">Choisissez vos dates</span><a class="bt plein" data-envoi="' + (MOBILE ? 'sms' : 'mail') + '" href="#">Envoyer</a></div>' +
+    '<div class="passage" aria-hidden="true"><i class="pg"></i><i class="pd"></i></div>' +
+    '<div class="vis" role="dialog" aria-label="Photo"><img alt=""><button class="fx" type="button" aria-label="Fermer">✕</button><button class="pr" type="button" aria-label="Photo précédente">‹</button><button class="sv" type="button" aria-label="Photo suivante">›</button><p class="cpt"></p></div>';
   var hote = D.createElement('div'); hote.innerHTML = corps;
   while (hote.firstChild) D.body.appendChild(hote.firstChild);
   D.title = M.titre || NOM;
@@ -387,19 +401,22 @@
     var txt = el.getAttribute('data-fit'); if (!txt) return;
     var larg = el.clientWidth; if (!larg) return;
     var maxh = (W.innerWidth >= 900 && el.getAttribute('data-maxhd') ? +el.getAttribute('data-maxhd') : (+el.getAttribute('data-maxh') || .4)) * W.innerHeight;
-    var lh = parseFloat(getComputedStyle(el).lineHeight) / parseFloat(getComputedStyle(el).fontSize) || .9;
+    var cs = getComputedStyle(el);
+    var lh = parseFloat(cs.lineHeight) / parseFloat(cs.fontSize) || 1;
+    var plafond = parseFloat(cs.getPropertyValue('--max')) || 260;
     var m = morceaux(txt), n = m.length;
     var mes = D.createElement('span'); mes.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-size:100px;left:0;top:0';
     el.appendChild(mes);
     var cache = {};
-    function larg100(a, b) { var k = a + ',' + b; if (cache[k] != null) return cache[k]; var s = ''; for (var i = a; i < b; i++) s += (i > a ? m[i].sep : '') + m[i].t; mes.textContent = s; return (cache[k] = mes.getBoundingClientRect().width); }
+    function texte(a, b) { var s = ''; for (var i = a; i < b; i++) s += (i > a ? m[i].sep : '') + m[i].t; return s; }
+    function larg100(a, b) { var k = a + ',' + b; if (cache[k] != null) return cache[k]; mes.textContent = texte(a, b); return (cache[k] = mes.getBoundingClientRect().width); }
     var meilleur = null;
     function essaie(coupes) {
       var lignesT = [], w = 0, a = 0;
-      coupes.concat([n]).forEach(function (b) { w = Math.max(w, larg100(a, b)); var s = ''; for (var i = a; i < b; i++) s += (i > a ? m[i].sep : '') + m[i].t; lignesT.push(s); a = b; });
+      coupes.concat([n]).forEach(function (b) { w = Math.max(w, larg100(a, b)); lignesT.push(texte(a, b)); a = b; });
       var L = lignesT.length;
-      var taille = Math.min(larg * .995 / w * 100, maxh / (L * lh), 420);
-      var score = taille * (1 - .1 * (L - 1));
+      var taille = Math.min(larg * .97 / w * 100, maxh / (L * lh), plafond);
+      var score = taille * (1 - .2 * (L - 1));
       if (!meilleur || score > meilleur.score) meilleur = { score: score, taille: taille, l: lignesT };
     }
     function rec(debut, reste, coupes) {
@@ -413,153 +430,151 @@
   }
   function ajusteTout() { $$('[data-fit]').forEach(function (el) { if (el.offsetParent !== null) ajuste(el); }); }
 
-  /* ---------- la planche justifiée : chaque rangée remplit la largeur, jamais de trou ---------- */
-  function planche(el) {
-    var items = $$('.ph', el); if (!items.length) return;
-    var larg = el.clientWidth; if (!larg) return;
-    var gap = 8, cible = larg < 600 ? 170 : larg < 1100 ? 230 : 300;
-    var r = items.map(function (f) { var im = f.querySelector('img'); var g = GROUPES[f.getAttribute('data-ouvre')]; var p = g ? g[+f.getAttribute('data-i')] : null; var a = p ? p.l / p.h : 1.5; return clamp(a, .62, 2.1); });
-    var rangs = [], cur = [], somme = 0, compte = 0;
-    for (var i = 0; i < items.length; i++) {
-      compte++;
-      var seul = r[i] > 1.3 && compte % 7 === 0 && larg >= 600;      /* de temps en temps, une photo en paysage en plein cadre */
-      if (seul && cur.length) { rangs.push(cur); cur = []; somme = 0; }
-      cur.push(i); somme += r[i];
-      if (seul || somme * cible + (cur.length - 1) * gap >= larg) { rangs.push(cur); cur = []; somme = 0; }
-    }
-    if (cur.length) {
-      /* la dernière rangée serait trop haute : on lui passe des photos de la rangée d'avant (3 + 1 devient 2 + 2),
-         et seulement si ça ne suffit pas, on la fond dans la précédente */
-      var haut = function (rg) { var t = rg.reduce(function (a, i) { return a + r[i]; }, 0); return (larg - (rg.length - 1) * gap) / t; };
-      var prev = rangs[rangs.length - 1];
-      while (prev && prev.length > 2 && haut(cur) > cible * 1.7 && haut(prev.slice(0, -1)) < cible * 2.2) cur.unshift(prev.pop());
-      if (haut(cur) > cible * 2.4 && prev && !(cur.length === 1 && r[cur[0]] > 1.3)) rangs[rangs.length - 1] = prev.concat(cur); else rangs.push(cur);
-    }
-    var html = D.createDocumentFragment();
-    rangs.forEach(function (rg) {
-      var s = rg.reduce(function (a, i) { return a + r[i]; }, 0);
-      var h = Math.min((larg - (rg.length - 1) * gap) / s, rg.length === 1 ? Math.min(W.innerHeight * .78, larg / r[rg[0]]) : 9999);
-      var d = D.createElement('div'); d.className = 'rang';
-      rg.forEach(function (i) { items[i].style.width = (h * r[i]) + 'px'; items[i].style.height = h + 'px'; d.appendChild(items[i]); });
-      if (rg.length === 1) d.style.justifyContent = 'center';
-      html.appendChild(d);
-    });
-    el.innerHTML = ''; el.appendChild(html);
-  }
-  function planches() { $$('[data-planche]').forEach(function (el) { if (el.offsetParent !== null) planche(el); }); }
+  /* ---------- le défilement doux ---------- */
+  var lenis = null;
+  if (!CALME && W.Lenis) { lenis = new W.Lenis({ duration: 1.2, smoothWheel: true, wheelMultiplier: .9, touchMultiplier: 1.3 }); }
+  function aller(y, net) { if (lenis) lenis.scrollTo(y, { immediate: !!net, force: true }); else W.scrollTo(0, y); }
+  var sy = 0, besoin = true, vh = W.innerHeight, vw = W.innerWidth;
+  if (lenis) lenis.on('scroll', function (l) { sy = l.scroll; besoin = true; });
+  W.addEventListener('scroll', function () { if (!lenis) { sy = W.scrollY; besoin = true; } }, { passive: true });
 
   /* ---------- les pages ---------- */
   var pageActive = null;
-  function montre(id, sansPassage) {
+  var passage = $('.passage');
+  function montre(id, sansPassage, ancre) {
     if (!$('.page[data-p="' + id + '"]')) id = 'accueil';
-    if (id === pageActive) { aller(0); return; }
+    if (id === pageActive && !ancre) { aller(0); return; }
     function bascule() {
       $$('.page').forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-p') === id); });
       $$('.tete nav a, .menu li a').forEach(function (a) { if (a.getAttribute('data-page') === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
       pageActive = id;
-      if (id !== 'accueil') H.classList.toggle('nom-vu', false);
       H.setAttribute('data-page', id);
       aller(0, true);
-      ajusteTout(); planches(); observe(); mesure();
+      ajusteTout(); observe(); mesure();
       if (id === 'reserver') calendrier();
+      if (ancre) { var a = D.getElementById(ancre); if (a) aller(a.getBoundingClientRect().top + W.scrollY - (vw < 900 ? 70 : 90), true); }
       try { history.replaceState(null, '', id === 'accueil' ? location.pathname + location.search : '#' + id); } catch (x) {}
     }
-    if (sansPassage || CALME) { bascule(); return; }
-    var pa = $('.passage'); var nomP = PAGES.filter(function (p) { return p.id === id; })[0];
-    $('b', pa).textContent = nomP ? nomP.nom : '';
-    pa.classList.remove('ouvre'); pa.classList.add('ferme');
-    setTimeout(function () { bascule(); pa.classList.remove('ferme'); pa.classList.add('ouvre'); setTimeout(function () { pa.classList.remove('ouvre'); }, 520); }, 470);
+    if (sansPassage || CALME || id === pageActive) { bascule(); return; }
+    /* le passage : les deux battants de la couleur de la maison se ferment, la page change derrière, ils se rouvrent */
+    passage.classList.remove('ouvre'); void passage.offsetWidth; passage.classList.add('ferme');
+    setTimeout(function () { bascule(); passage.classList.remove('ferme'); passage.classList.add('ouvre'); setTimeout(function () { passage.classList.remove('ouvre'); }, 760); }, 560);
   }
   D.addEventListener('click', function (ev) {
     var a = ev.target.closest('a[data-page], button[data-page]');
     if (a) {
       ev.preventDefault();
-      var ch = a.getAttribute('data-chambre'); if (ch != null && ch !== '') { etat.ch = ch; }
+      var ch = a.getAttribute('data-chambre'); if (ch != null) { etat.ch = ch; phrase(); }
       fermeMenu();
-      montre(a.getAttribute('data-page'));
+      montre(a.getAttribute('data-page'), false, a.getAttribute('data-ancre'));
     }
   });
 
-  /* le menu du téléphone */
+  /* le menu du téléphone : deux battants qui se ferment sur l'écran, les pages écrites dessus */
   var menu = $('.menu'), btm = $('.btmenu');
-  function fermeMenu() { menu.classList.remove('ouvert'); btm.setAttribute('aria-expanded', 'false'); }
-  btm.addEventListener('click', function () { menu.classList.add('ouvert'); btm.setAttribute('aria-expanded', 'true'); setTimeout(function () { var a = $('a', menu); if (a) a.focus(); }, 300); });
+  function fermeMenu() { if (!menu.classList.contains('ouvert')) return; menu.classList.remove('ouvert'); btm.setAttribute('aria-expanded', 'false'); if (lenis) lenis.start(); }
+  btm.addEventListener('click', function () { menu.classList.add('ouvert'); btm.setAttribute('aria-expanded', 'true'); if (lenis) lenis.stop(); });
   $('.fermer', menu).addEventListener('click', fermeMenu);
   D.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { fermeMenu(); fermeVis(); } });
 
-  /* ---------- le défilement doux ---------- */
-  var lenis = null;
-  if (!CALME && W.Lenis) { lenis = new W.Lenis({ duration: 1.15, smoothWheel: true, wheelMultiplier: .95, touchMultiplier: 1.4 }); }
-  function aller(y, net) { if (lenis) lenis.scrollTo(y, { immediate: !!net, force: true }); else W.scrollTo(0, y); }
-  var sy = 0;
-  if (lenis) lenis.on('scroll', function (l) { sy = l.scroll; besoin = true; });
-  W.addEventListener('scroll', function () { if (!lenis) { sy = W.scrollY; besoin = true; } }, { passive: true });
-
-  /* mesures mises en cache (jamais de lecture de mise en page dans le défilement) */
-  var mes = { allume: [], para: [], barre: 600 };
+  /* ---------- mesures (jamais de lecture de mise en page dans le défilement) ---------- */
+  var tete = $('.tete'), bande = $('.apercu'), flotte = $('.flotte');
+  var mes = { allume: [], heros: null, gal: null, bandeH: 0, herosH: 0 };
   function mesure() {
-    var y = W.scrollY;
+    var y = W.scrollY; vh = W.innerHeight; vw = W.innerWidth;
+    mes.bandeH = bande ? bande.offsetHeight : 0;
+    H.style.setProperty('--bande', mes.bandeH + 'px');
     mes.allume = $$('.page.active [data-allume]').map(function (el) { var r = el.getBoundingClientRect(); return { el: el, w: $$('.w', el), haut: r.top + y, h: r.height, n: -1 }; });
-    mes.para = $$('.page.active .jour .ph img').map(function (im) { var r = im.parentNode.getBoundingClientRect(); return { im: im, haut: r.top + y, h: r.height }; });
-    var hr = $('.page.active .heros') || $('.page.active .titre-page');
-    mes.barre = hr ? hr.getBoundingClientRect().bottom + y - W.innerHeight * .4 : 400;
+    var hr = $('.page.active .heros');
+    mes.heros = hr ? { el: hr, im: $('.h-ph', hr), txt: $('.h-txt', hr) } : null;
+    mes.herosH = hr ? hr.offsetHeight + mes.bandeH : 0;
+    var g = $('.page.active [data-galerie]');
+    mes.gal = null;
+    if (g) {
+      var piste = $('.g-piste', g);
+      g.style.height = '';
+      piste.style.transform = '';
+      if (vw >= 900 && !CALME) {
+        var debord = piste.scrollWidth - vw;
+        if (debord > 40) {
+          g.style.height = (vh + debord) + 'px';
+          var r = g.getBoundingClientRect();
+          mes.gal = { piste: piste, haut: r.top + y, course: debord };
+        }
+      }
+    }
     besoin = true;
   }
-  var besoin = true, barre = $('.barre'), vh = W.innerHeight;
   function image(t) {
     if (lenis) lenis.raf(t);
     if (besoin) {
       besoin = false;
+      /* l'en-tête suit la bande « Aperçu » puis reste en haut ; sur la photo d'accueil, il est transparent */
+      var dec = Math.max(0, mes.bandeH - sy);
+      tete.style.transform = 'translate3d(0,' + dec + 'px,0)';
+      H.classList.toggle('sur-photo', pageActive === 'accueil' && sy < mes.herosH - 90);
+      H.classList.toggle('defile', sy > 20);
+      flotte.classList.toggle('vue', pageActive !== 'reserver' && sy > vh * .85 && !finVue);
       mes.allume.forEach(function (a) {
-        var p = clamp((sy + vh * .78 - a.haut) / (a.h + vh * .25), 0, 1);
+        var p = clamp((sy + vh * .8 - a.haut) / (a.h + vh * .3), 0, 1);
         var k = Math.round(p * a.w.length);
         if (k !== a.n) { a.w.forEach(function (w, i) { w.classList.toggle('on', i < k); }); a.n = k; }
       });
-      if (!CALME && !FIXE) mes.para.forEach(function (o) {
-        var p = (sy + vh - o.haut) / (vh + o.h);
-        if (p > -.1 && p < 1.1) o.im.style.transform = 'translate3d(0,' + (-(p) * 15).toFixed(2) + '%,0)';
-      });
-      barre.classList.toggle('vue', pageActive !== 'reserver' && sy > mes.barre && !H.classList.contains('ouverture-active'));
+      if (mes.heros && !CALME && !FIXE && sy < vh * 1.2) {
+        mes.heros.im.style.transform = 'translate3d(0,' + (sy * .28).toFixed(1) + 'px,0)';
+        mes.heros.txt.style.transform = 'translate3d(0,' + (sy * .12).toFixed(1) + 'px,0)';
+        mes.heros.txt.style.opacity = clamp(1 - sy / (vh * .7), 0, 1).toFixed(3);
+      }
+      if (mes.gal) {
+        var p = clamp((sy - mes.gal.haut) / mes.gal.course, 0, 1);
+        mes.gal.piste.style.transform = 'translate3d(' + (-p * mes.gal.course).toFixed(1) + 'px,0,0)';
+      }
     }
     W.requestAnimationFrame(image);
   }
   W.requestAnimationFrame(image);
   var tRes;
-  W.addEventListener('resize', function () { clearTimeout(tRes); tRes = setTimeout(function () { vh = W.innerHeight; ajusteTout(); planches(); mesure(); }, 160); });
+  W.addEventListener('resize', function () { clearTimeout(tRes); tRes = setTimeout(function () { ajusteTout(); mesure(); if (pageActive === 'reserver') calendrier(); }, 160); });
+
+  /* le bouton qui suit s'efface quand l'invitation à réserver ou le pied sont à l'écran (ils ont déjà leurs boutons) */
+  var finVue = false, vusFin = new Set();
+  var ioFin = 'IntersectionObserver' in W ? new IntersectionObserver(function (en) {
+    en.forEach(function (x) { if (x.isIntersecting) vusFin.add(x.target); else vusFin.delete(x.target); });
+    finVue = vusFin.size > 0; besoin = true;
+  }) : null;
+  if (ioFin) $$('.appel, .pied').forEach(function (el) { ioFin.observe(el); });
 
   /* ---------- apparitions ---------- */
   var io = 'IntersectionObserver' in W ? new IntersectionObserver(function (en) {
     en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); io.unobserve(x.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: .08 }) : null;
-  /* les aplats de couleur entrent par lames, dès leur premier pixel à l'écran */
-  $$('main .s-v, main .s-v2, main .s-or, main .s-encre, main .ch-b, .pied').forEach(function (el) { if (!el.classList.contains('titre-page')) el.classList.add('lames'); });
-  var ioL = 'IntersectionObserver' in W ? new IntersectionObserver(function (en) {
-    en.forEach(function (x) { if (x.isIntersecting) { var t = x.target; t.classList.add('vu'); ioL.unobserve(t); setTimeout(function () { t.classList.add('fini'); }, 1400); } });
-  }, { threshold: 0 }) : null;
-  /* l'en-tête n'écrit le nom de la maison que lorsque le nom en grand a quitté l'écran */
-  var ioN = 'IntersectionObserver' in W ? new IntersectionObserver(function (en) {
-    en.forEach(function (x) { H.classList.toggle('nom-vu', x.isIntersecting && pageActive === 'accueil'); });
-  }, { rootMargin: '-' + (parseFloat(getComputedStyle(H).getPropertyValue('--entete')) || 64) + 'px 0px 0px 0px', threshold: 0 }) : null;
-  var nomHeros = $('.page[data-p="accueil"] .heros .nomg'); if (ioN && nomHeros) ioN.observe(nomHeros);
-  if (pageActive === 'accueil') H.classList.add('nom-vu');
+  }, { rootMargin: '0px 0px -10% 0px', threshold: .06 }) : null;
+  /* les fenêtres : les volets s'ouvrent quand la fenêtre est bien à l'écran, l'une après l'autre dans une rangée */
+  var ioF = 'IntersectionObserver' in W ? new IntersectionObserver(function (en) {
+    en.forEach(function (x) {
+      if (!x.isIntersecting) return;
+      var f = x.target, rang = f.closest('.f-rang'), k = rang ? $$('[data-fen]', rang).indexOf(f) : 0;
+      setTimeout(function () { f.classList.add('ouvert'); }, 120 + k * 220);
+      ioF.unobserve(f);
+    });
+  }, { threshold: .4 }) : null;
   function observe() {
-    $$('.page.active .rv, .page.active .rvl, .page.active .rvp, .page.active .lieux li, .pied .rvl, .pied .rv').forEach(function (el) {
+    $$('.page.active .rv, .page.active .rvl, .page.active .rvp, .pied .rv').forEach(function (el) {
       if (el.classList.contains('vu')) return;
       if (!io || CALME) el.classList.add('vu'); else io.observe(el);
     });
-    $$('.page.active .lames, .pied.lames').forEach(function (el) {
-      if (el.classList.contains('vu')) return;
-      if (!ioL || CALME) { el.classList.add('vu', 'fini'); } else ioL.observe(el);
+    $$('.page.active [data-fen]').forEach(function (f) {
+      if (f.classList.contains('ouvert')) return;
+      if (!ioF || CALME) f.classList.add('ouvert'); else ioF.observe(f);
     });
   }
 
   /* ---------- la visionneuse ---------- */
   var vis = $('.vis'), visG = null, visI = 0;
   function montreVis() { var p = GROUPES[visG][visI]; $('img', vis).src = p.s; $('.cpt', vis).textContent = (visI + 1) + ' / ' + GROUPES[visG].length + (p.illu ? ', photo d’illustration' : ''); }
-  function ouvreVis(g, i) { visG = g; visI = i; montreVis(); vis.classList.add('ouverte'); if (lenis) lenis.stop(); $('.fx', vis).focus(); }
+  function ouvreVis(g, i) { if (!GROUPES[g]) return; visG = g; visI = i; montreVis(); vis.classList.add('ouverte'); if (lenis) lenis.stop(); $('.fx', vis).focus(); }
   function fermeVis() { if (!vis.classList.contains('ouverte')) return; vis.classList.remove('ouverte'); if (lenis) lenis.start(); }
   function pas(d) { var n = GROUPES[visG].length; visI = (visI + d + n) % n; montreVis(); }
-  D.addEventListener('click', function (ev) { var f = ev.target.closest('[data-ouvre]'); if (f) ouvreVis(f.getAttribute('data-ouvre'), +f.getAttribute('data-i')); });
+  D.addEventListener('click', function (ev) { if (ev.target.closest('a[data-page]')) return; var f = ev.target.closest('[data-ouvre]'); if (f) ouvreVis(f.getAttribute('data-ouvre'), +f.getAttribute('data-i')); });
   D.addEventListener('keydown', function (ev) {
     var f = ev.target.closest && ev.target.closest('[data-ouvre]');
     if (f && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); ouvreVis(f.getAttribute('data-ouvre'), +f.getAttribute('data-i')); }
@@ -573,43 +588,63 @@
   vis.addEventListener('touchstart', function (ev) { tx0 = ev.touches[0].clientX; }, { passive: true });
   vis.addEventListener('touchend', function (ev) { if (tx0 == null) return; var d = ev.changedTouches[0].clientX - tx0; if (Math.abs(d) > 40) pas(d < 0 ? 1 : -1); tx0 = null; });
 
-  /* ---------- réserver : la demande se compose ---------- */
+  /* ---------- les questions : elles s'ouvrent en douceur ---------- */
+  D.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.faq .q > button'); if (!b) return;
+    var q = b.parentNode, o = !q.classList.contains('ouvert');
+    q.classList.toggle('ouvert', o); b.setAttribute('aria-expanded', String(o));
+    setTimeout(mesure, 700);
+  });
+
+  /* ---------- réserver ---------- */
   var auj = new Date(); auj.setHours(0, 0, 0, 0);
   var etat = { arr: null, dep: null, ad: 2, en: 0, ch: '', m0: 0 };
-  function jourTxt(d, court) { return (court ? JOURS[d.getDay()].slice(0, 3) + '.' : JOURS[d.getDay()]) + ' ' + d.getDate() + (d.getDate() === 1 ? 'er' : '') + ' ' + (court ? MOIS[d.getMonth()].slice(0, 4).replace(/\.?$/, '') + '.' : MOIS[d.getMonth()]); }
+  function jourTxt(d, court) { return (court ? JOURS[d.getDay()].slice(0, 3) + '.' : JOURS[d.getDay()]) + ' ' + d.getDate() + (d.getDate() === 1 ? 'er' : '') + ' ' + (court ? MCOURT[d.getMonth()] : MOIS[d.getMonth()]); }
+  var MCOURT = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   function nuits() { return etat.arr && etat.dep ? Math.round((etat.dep - etat.arr) / 864e5) : 0; }
   function calendrier() {
     var z = $('[data-cal-zone]'); if (!z) return;
-    var nb = W.innerWidth >= 700 ? 2 : 1, h = '';
+    var nb = z.clientWidth >= 560 ? 2 : 1, h = '';
     for (var k = 0; k < nb; k++) {
       var d0 = new Date(auj.getFullYear(), auj.getMonth() + etat.m0 + k, 1);
-      h += '<div class="mois"><b>' + MOIS[d0.getMonth()] + ' ' + d0.getFullYear() + '</b><div class="jours">' + JC.map(function (j) { return '<span>' + j + '</span>'; }).join('');
+      h += '<div class="mois"><p class="m-nom">' + cap(MOIS[d0.getMonth()]) + ' ' + d0.getFullYear() + '</p><div class="jours">' + JC.map(function (j) { return '<span>' + j + '</span>'; }).join('');
       var dec = (d0.getDay() + 6) % 7; for (var i = 0; i < dec; i++) h += '<span></span>';
       var fin = new Date(d0.getFullYear(), d0.getMonth() + 1, 0).getDate();
       for (var j = 1; j <= fin; j++) {
         var d = new Date(d0.getFullYear(), d0.getMonth(), j), t = d.getTime();
-        var cls = (etat.arr && t === etat.arr.getTime()) || (etat.dep && t === etat.dep.getTime()) ? 'bout' : (etat.arr && etat.dep && t > etat.arr && t < etat.dep ? 'entre' : '');
-        h += '<button type="button" data-j="' + t + '" class="' + cls + '"' + (d < auj ? ' disabled' : '') + ' aria-label="' + jourTxt(d) + '">' + j + '</button>';
+        var cls = [];
+        if (etat.arr && t === etat.arr.getTime()) cls.push('bout', 'a');
+        if (etat.dep && t === etat.dep.getTime()) cls.push('bout', 'b');
+        if (etat.arr && etat.dep && t > etat.arr && t < etat.dep) cls.push('entre');
+        if (t === auj.getTime()) cls.push('auj');
+        h += '<button type="button" data-j="' + t + '" class="' + cls.join(' ') + '"' + (d < auj ? ' disabled' : '') + ' aria-label="' + jourTxt(d) + '">' + j + '</button>';
       }
       h += '</div></div>';
     }
     z.innerHTML = h;
+    $('[data-cal="-1"]').disabled = etat.m0 <= 0;
     phrase();
   }
   function phrase() {
-    var n = nuits(), s;
-    var bonjour = 'Bonjour' + (PRENOM ? ' ' + PRENOM : '') + ', ';
-    var quand = n ? n + ' nuit' + (n > 1 ? 's' : '') + ', du ' + jourTxt(etat.arr) + ' au ' + jourTxt(etat.dep) : (etat.arr ? 'à partir du ' + jourTxt(etat.arr) : '');
-    var qui = etat.ad + ' adulte' + (etat.ad > 1 ? 's' : '') + (etat.en ? ' et ' + etat.en + ' enfant' + (etat.en > 1 ? 's' : '') : '');
-    s = bonjour + (quand ? 'je voudrais réserver ' + quand : 'je voudrais réserver quelques nuits') + ', pour ' + qui + (etat.ch ? ', dans ' + etat.ch : '') + '.';
-    var mot = ($('#f-mot') || {}).value; if (mot) s += ' ' + mot.trim();
-    var pr = ($('#f-prenom') || {}).value; s += pr ? ' ' + pr.trim() : '';
-    var zp = $('[data-phrase]'); if (zp) zp.textContent = s;
-    var sms = $('[data-envoi="sms"]'), ml = $('[data-envoi="mail"]');
-    if (sms) sms.href = 'sms:' + MOBILE + '?&body=' + encodeURIComponent(s);
-    if (ml) ml.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Demande de réservation' + (n ? ', ' + n + ' nuit' + (n > 1 ? 's' : '') : '')) + '&body=' + encodeURIComponent(s);
-    $('[data-barre]').textContent = n ? 'Du ' + jourTxt(etat.arr, true) + ' au ' + jourTxt(etat.dep, true) + ', ' + n + ' nuit' + (n > 1 ? 's' : '') : 'Choisir l’arrivée et le départ';
+    var n = nuits();
+    var qui = pl(etat.ad, 'adulte') + (etat.en ? ' et ' + pl(etat.en, 'enfant') : '');
+    var pr = (($('#f-prenom') || {}).value || '').trim();
+    var mot = (($('#f-mot') || {}).value || '').trim();
+    var s = 'Bonjour' + (PRENOM ? ' ' + PRENOM : '') + ', je souhaite réserver ' +
+      (n ? pl(n, 'nuit') + ', du ' + jourTxt(etat.arr) + ' au ' + jourTxt(etat.dep) : etat.arr ? 'à partir du ' + jourTxt(etat.arr) : 'quelques nuits') +
+      ', pour ' + qui + (etat.ch ? ', dans la chambre ' + etat.ch : '') + '. Est-ce disponible ?' + (mot ? ' ' + mot : '') + (pr ? ' ' + pr : '');
+    $$('[data-envoi="sms"]').forEach(function (a) { a.href = 'sms:' + MOBILE + '?&body=' + encodeURIComponent(s); });
+    $$('[data-envoi="mail"]').forEach(function (a) { a.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Demande de réservation' + (n ? ', ' + pl(n, 'nuit') : '')) + '&body=' + encodeURIComponent(s); });
+    function met(k, v) { $$('[data-r="' + k + '"]').forEach(function (el) { el.textContent = v; }); }
+    met('arr', etat.arr ? cap(jourTxt(etat.arr)) : 'à choisir');
+    met('dep', etat.dep ? cap(jourTxt(etat.dep)) : 'à choisir');
+    met('qui', qui);
+    met('ch', etat.ch || 'peu importe');
+    met('total', n ? pl(n, 'nuit') + (PRIX ? ', soit environ ' + (n * PRIX) + ' € (' + PRIX + ' € la nuit)' : '') : '');
+    met('barre', n ? 'Du ' + jourTxt(etat.arr, true) + ' au ' + jourTxt(etat.dep, true) + ', ' + pl(n, 'nuit') : etat.arr ? 'Choisissez le départ' : 'Choisissez vos dates');
+    var ct = $('[data-cal-titre]'); if (ct) ct.textContent = !etat.arr || etat.dep ? (etat.dep ? 'Séjour choisi' : 'L’arrivée') : 'Le départ';
     $$('[data-ch] button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === etat.ch)); });
+    H.classList.toggle('dates-ok', n > 0);
   }
   D.addEventListener('click', function (ev) {
     var j = ev.target.closest('[data-j]');
@@ -622,7 +657,8 @@
     var p = ev.target.closest('[data-pas]');
     if (p) { var v = p.getAttribute('data-pas').split(','); etat[v[0]] = clamp(etat[v[0]] + +v[1], v[0] === 'ad' ? 1 : 0, 12); $('[data-o="' + v[0] + '"]').textContent = etat[v[0]]; phrase(); return; }
     var b = ev.target.closest('[data-ch] button'); if (b) { etat.ch = b.getAttribute('data-v'); phrase(); return; }
-    if (ev.target.closest('.barre .dates')) montre('reserver');
+    var en = ev.target.closest('[data-envoi]');
+    if (en && !nuits()) { ev.preventDefault(); montre('reserver', true); var z = $('[data-cal-zone]'); if (z) { z.classList.remove('secoue'); void z.offsetWidth; z.classList.add('secoue'); } }
   });
   D.addEventListener('input', function (ev) { if (ev.target.id === 'f-mot' || ev.target.id === 'f-prenom') phrase(); });
 
@@ -874,7 +910,7 @@
     /* le temps : au moins 0,75 s fermé (et 0,5 s de volet visible), jamais plus de 1,5 s ; puis 0,3 s de loquet et 1,2 s d'ouverture */
     var MIN = .75, MAX = 1.5, VU = .5, LEVE = .3, DUR = 1.2;
     var t0 = performance.now(), pret = false, tOuv = null, fini = false, parti = false;
-    var imgA = $('.page.active .heros .ph img');
+    var imgA = $('.page.active .heros .h-ph img');
     Promise.all([prets, imgA && imgA.decode ? imgA.decode().catch(function () {}) : null]).then(function () { pret = true; });
     function etat(t) {
       if (FIGE != null) {
@@ -940,20 +976,20 @@
   }
 
   /* ---------- départ ---------- */
-  function depart(apresOuverture) {
+  function depart() {
     if (lenis) lenis.start();
+    H.classList.add('parti');
     observe(); mesure();
   }
   var h0 = (location.hash || '').slice(1);
   montre(PAGES.some(function (p) { return p.id === h0; }) ? h0 : 'accueil', true);
-  /* une adresse tapée ou un lien extérieur avec #chambres, #reserver... ouvre la bonne page */
   W.addEventListener('hashchange', function () { var h = (location.hash || '').slice(1); if (PAGES.some(function (p) { return p.id === h; })) montre(h); });
   var prets = D.fonts && D.fonts.ready ? D.fonts.ready : Promise.resolve();
   if (H.classList.contains('ouverture-active')) {
     if (lenis) lenis.stop();
     ouverture();
   }
-  prets.then(function () { ajusteTout(); planches(); mesure(); if (!H.classList.contains('ouverture-active')) depart(); });
-  W.addEventListener('load', function () { ajusteTout(); planches(); mesure(); });
+  prets.then(function () { ajusteTout(); mesure(); if (!H.classList.contains('ouverture-active')) depart(); });
+  W.addEventListener('load', function () { ajusteTout(); mesure(); });
   phrase();
 })();

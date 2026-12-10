@@ -618,3 +618,154 @@ html.js .ou-communes li.vu { opacity: 1; transform: none; }
   .pages-liste .plus { font-size: .85em; }
   .cx-b { min-height: 44px; padding: .45em 1em; }
 }
+
+/* =====================================================================================
+   REFONTE DU 10/12 (retours de Mathéo) : une couleur par page, la houle qui respire avec
+   « inspirez… / soufflez… », un vrai cairn de galets, le passage par une vague, des photos
+   à la place des illustrations dessinées.
+   ===================================================================================== */
+:root { --doux: color-mix(in srgb, var(--forme2) 52%, var(--fond)); --mer: color-mix(in srgb, var(--accent) 26%, var(--fond)); }
+body.fond-doux, .fond-doux .tete { background: var(--doux); }
+body.fond-mer, .fond-mer .tete { background: var(--mer); }
+.fond-mer .ou { background: var(--fond); }
+.fond-doux .pied-vague { color: var(--doux); }
+.sur-revenir .pied-vague { color: var(--fond); }
+.fond-profond .pied-vague { color: var(--profond); }
+.fond-mer .cx-b, .fond-mer .de-champs input { border-color: color-mix(in srgb, var(--accent) 55%, var(--fond)); }
+.nav a { padding: 9px 16px; }
+.nav a b { font-size: 17px; }
+
+/* le haut des pages intérieures : une phrase, pas le nom de l'onglet */
+.tp { padding: 10vh var(--gout) 7vh; min-height: min(52vh, 460px); display: flex; align-items: center; }
+.tp-titre { font-family: var(--titre); font-weight: var(--titre-poids); font-variation-settings: var(--titre-var); letter-spacing: var(--titre-esp); font-size: clamp(44px, 6.4vw, 118px); line-height: .98; max-width: 11em; margin: 0; }
+.fond-mer .tp-forme { color: color-mix(in srgb, var(--accent) 55%, var(--fond)); }
+
+/* l'accueil : la houle */
+.hero { padding-bottom: clamp(150px, 24vh, 250px); }
+.h-forme { width: min(100%, 62vh, 600px); }
+.h-sol, .h-indice { display: none; }
+.h-houle { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(170px, 27vh, 280px); overflow: hidden; z-index: 1; pointer-events: none; }
+.hh-anim { position: absolute; left: 0; right: 0; top: 0; bottom: -9vh; will-change: transform; }
+.hh-v { position: absolute; left: 0; bottom: 0; width: 200%; display: block; animation: hh-derive 30s linear infinite; }
+.hh-v path { fill: currentColor; }
+.hh-v3 { height: 100%; color: var(--forme2); opacity: .55; animation-duration: 38s; animation-direction: reverse; }
+.hh-v2 { height: 80%; color: var(--forme); animation-duration: 27s; }
+.hh-v1 { height: 56%; color: var(--fond); animation-duration: 21s; animation-direction: reverse; margin-bottom: -2px; }
+@keyframes hh-derive { to { transform: translateX(-50%); } }
+.hh-mot { position: absolute; left: var(--gout); top: 6%; margin: 0; font-family: var(--titre); font-style: italic; font-weight: 500; font-size: clamp(40px, 5.6vw, 104px); line-height: 1; color: var(--encre); white-space: nowrap; z-index: 2; }
+[data-polices="doux"] .hh-mot { font-variation-settings: 'SOFT' 100; }
+.disp-b .hh-mot { left: auto; right: var(--gout); }
+.hh-mot span { display: inline-block; transition: opacity 1.4s var(--sin), transform 1.6s var(--sin); }
+.hh-out { position: absolute; left: 0; top: 0; opacity: 0; transform: translateY(18px); }
+.disp-b .hh-out { left: auto; right: 0; }
+.h-houle.ph-out .hh-in { opacity: 0; transform: translateY(-14px); }
+.h-houle.ph-out .hh-out { opacity: 1; transform: none; }
+html.calme .hh-v { animation: none; }
+
+/* le cairn : de vrais galets, du plus gros au plus petit */
+.cairn { min-height: 0; padding: 12vh 0 10vh; }
+.cairn-g { position: relative; top: auto; height: auto; min-height: 0; align-items: end; }
+.cairn-tas { height: auto; padding: 0; justify-content: flex-end; }
+.cairn-pile { width: min(100%, 440px, 54vh); padding: 0; margin: 0; list-style: none; }
+.gl-defs { position: absolute; width: 0; height: 0; }
+.cg { --w: calc(100% - var(--k) * 11.5%); width: var(--w); margin-top: calc(var(--w) * -.1); position: relative; z-index: calc(10 - var(--k)); }
+.cg:first-child { margin-top: 0; }
+html.js .cg { transform: translate3d(0, -60vh, 0) rotate(calc(var(--r) * 6)); opacity: 0; transition: transform 1.25s cubic-bezier(.32, 1.18, .42, 1) var(--d), opacity .35s linear var(--d); }
+html.js .cg.pose { transform: translate3d(var(--x), 0, 0) rotate(var(--r)); opacity: 1; }
+html.calme .cg { transform: translate3d(var(--x), 0, 0) rotate(var(--r)) !important; }
+.gl-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gl-ombre { fill: #000; opacity: .26; filter: url(#gl-flou); }
+.gl-grain { fill: #000; opacity: .32; filter: url(#gl-grain); }
+.gl-lustre { fill: #FFFFFF; opacity: .32; filter: url(#gl-flou); }
+.gl-txt { position: absolute; left: 12%; right: 12%; top: 10%; height: 68%; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--titre); font-weight: var(--titre-poids); font-variation-settings: var(--titre-var); font-size: calc(clamp(16px, .9vw + 9px, 23px) * (1 - var(--k) * .05)); line-height: 1.08; color: #2B2722; text-wrap: balance; }
+.gl-txt.clair { color: #F6F2EA; text-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
+.cairn-rep { display: none; }
+
+/* le gué : trois pierres */
+.gue-pierres { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1200px; margin-inline: auto; }
+
+/* les photos à la place des dessins */
+.pr-ill .pf, .ou-ill .pf { width: 100%; }
+.sc-cadre { position: relative; aspect-ratio: 1; width: min(100%, 72vh); margin-inline: auto; }
+.sc-ph { position: absolute; inset: 0; display: block; opacity: 0; transform: scale(1.06); transition: opacity 1.4s var(--sin), transform 2.4s var(--sin); }
+.sc-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+[data-forme="galet"] .sc-ph { clip-path: url(#cp-galet); }
+[data-forme="feuille"] .sc-ph { clip-path: url(#cp-feuille); }
+[data-forme="vague"] .sc-ph { clip-path: url(#cp-vague); }
+.sc-cadre[data-m="0"] .sc-ph0, .sc-cadre[data-m="1"] .sc-ph1, .sc-cadre[data-m="2"] .sc-ph2, .sc-cadre[data-m="3"] .sc-ph3 { opacity: 1; transform: none; }
+.sc-n { position: absolute; right: 4%; bottom: 6%; z-index: 2; padding: .35em .9em; border-radius: 99px; background: var(--sur-profond); color: var(--profond); font-weight: 700; font-size: 14px; }
+.zo-g { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.zo-corps { padding-top: 2vh; }
+.zo-boutons { position: static; display: flex; flex-wrap: wrap; gap: 12px; }
+.zb, .zb.haut { position: static; transform: none; flex-direction: row; gap: 10px; padding: 6px 20px 6px 6px; border-radius: 99px; background: var(--fond); transition: background-color .4s, color .4s, transform .5s cubic-bezier(.3, 1.4, .4, 1); }
+.zb:hover { transform: translateY(-3px); }
+.zb-galet { width: 42px; height: 42px; filter: none; }
+.zb-mot { padding: 0; background: none !important; color: inherit !important; font-size: 16px; }
+.zb[aria-pressed="true"] { background: var(--encre); color: var(--fond); }
+
+/* le passage : une vague monte du bas, couvre tout, puis repart par le haut */
+.pa-forme, .pa-mot { display: none; }
+.pa-vague { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; transform: translate3d(0, 110vh, 0); color: var(--forme); will-change: transform; }
+.pa-crete, .pa-creux { display: block; width: 100%; height: 16vh; flex: none; }
+.pa-crete { margin-bottom: -2px; }
+.pa-creux { margin-top: -2px; transform: scaleY(-1); }
+.pa-crete path, .pa-creux path { fill: currentColor; }
+.pa-plein { height: calc(var(--vh, 100vh) + 4px); background: currentColor; flex: none; }
+.passage.t-clair .pa-vague { color: var(--forme); }
+.passage.t-doux .pa-vague { color: var(--forme2); }
+.passage.t-profond .pa-vague { color: var(--profond); }
+.passage.t-mer .pa-vague { color: var(--accent); }
+
+@media (max-width: 980px) {
+  .hero { padding-bottom: clamp(130px, 20vh, 200px); }
+  .h-houle { height: clamp(140px, 22vh, 210px); }
+  .hh-mot { font-size: clamp(34px, 10vw, 60px); left: var(--gout); right: auto; }
+  .disp-b .hh-mot { left: var(--gout); right: auto; }
+  .disp-b .hh-out { left: 0; right: auto; }
+  .cairn { min-height: 0; padding: 9vh 0 8vh; }
+  .cairn-g { height: auto; top: auto; gap: 5vh; }
+  .cairn-txt p:not(.sur):not(.cairn-fin) { display: block; }
+  .cairn-pile { width: min(88vw, 380px); }
+  .gue-pierres { grid-template-columns: 1fr 1fr; }
+  .gue-pierres .gu3 { grid-column: 1 / -1; justify-self: center; width: 60%; }
+  .tp { min-height: 0; padding: 7vh var(--gout) 5vh; }
+  .tp-titre { font-size: clamp(40px, 11.5vw, 72px); }
+  .sc-coll { position: sticky; }
+  .sc-cadre { width: min(64vw, 30vh); }
+  .zo-g { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .zo-txt { display: contents; }
+  .zo-corps { order: 2; padding-top: 0; margin: 2.5vh 0; }
+  .zo-liste { order: 3; align-self: flex-start; }
+  .zb, .zb.haut { padding: 4px 14px 4px 4px; }
+  .zb-galet { width: 34px; height: 34px; }
+  .zb-mot { font-size: 15px; }
+  .pa-crete, .pa-creux { height: 10vh; }
+}
+.cairn-fond { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; }
+/* réglage de la houle (10/12, 2e passe) : le contenu de l'accueil s'arrête au-dessus des mots */
+.hero { padding-top: 2vh; padding-bottom: calc(clamp(160px, 25vh, 260px) + 1vh); }
+.h-houle { height: clamp(160px, 25vh, 260px); }
+.hh-mot { top: 0; font-size: clamp(38px, 4.8vw, 92px); }
+.h-forme { width: min(100%, 52vh, 560px); }
+.h-promesse { margin-bottom: .6em; }
+.h-actions { margin-top: 1em; }
+@media (max-width: 980px) {
+  .hero { padding-bottom: calc(clamp(140px, 21vh, 200px) + 1vh); }
+  .h-houle { height: clamp(140px, 21vh, 200px); }
+  .h-forme, .disp-b .h-forme { width: min(70vw, 36vh); }
+}
+.h-houle { overflow: visible; clip-path: inset(-30vh 0 0 0); }
+.hh-mot { top: 5%; }
+.cairn-g { align-items: center; }
+.cairn-pile { width: min(100%, 400px, 50vh); }
+.gl-txt { top: 14%; height: 66%; }
+@media (max-width: 980px) {
+  .hero { padding-bottom: calc(clamp(140px, 21vh, 200px) + 6vh); }
+}
+@media (max-width: 980px) {
+  .cairn-g { gap: 3vh; }
+  .cairn-pile { width: min(80vw, 310px); }
+  .cg { --w: calc(100% - var(--k) * 9%); }
+  .gl-txt { left: 10%; right: 10%; font-size: calc(15px * (1 - var(--k) * .03)); }
+  html.js .cg { transform: translate3d(0, -45vh, 0) rotate(calc(var(--r) * 4)); transition-duration: 1s, .3s; }
+}

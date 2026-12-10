@@ -239,12 +239,14 @@ input:focus, select:focus { border-color: var(--clair); outline: none; }
 .pied-kz { margin-top: 22px; }
 .apercu-bas { margin: 0; padding: 14px var(--marge); background: #0a0d0c; color: rgba(255, 255, 255, 0.85); font-size: 14px; text-align: center; }
 
-/* ---------------- le passage d'une page à l'autre ---------------- */
-.passage { position: fixed; inset: 0; z-index: 80; pointer-events: none; visibility: hidden; }
-.passage.on { visibility: visible; pointer-events: auto; }
-.passage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.passage-t { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%) translateY(16px); margin: 0; text-align: center; font-family: var(--titre); font-weight: var(--titre-poids); text-transform: var(--titre-casse); font-style: var(--em-style); font-size: clamp(44px, 7vw, 120px); line-height: 1; color: var(--creme); opacity: 0; transition: opacity .3s, transform .5s; }
-.passage.t-on .passage-t { opacity: 1; transform: translateY(-50%); }
+/* ---------------- le passage d'une page à l'autre : le texte s'efface, la caméra vole, le nom de la page passe ---------------- */
+main, .pied { transition: opacity .6s cubic-bezier(.4, 0, .2, 1), filter .6s; }
+.en-passage main, .en-passage .pied { opacity: 0; filter: blur(6px); pointer-events: none; }
+.passage { position: fixed; inset: 0; z-index: 80; pointer-events: none; visibility: hidden; background: radial-gradient(ellipse at 50% 55%, transparent 35%, rgba(0, 0, 0, .28) 100%); opacity: 0; transition: opacity .6s, visibility 0s .6s; }
+.passage.on { visibility: visible; pointer-events: auto; opacity: 1; transition: opacity .6s; }
+.sans-3d .passage { background: var(--nuit); }
+.passage-t { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%) translateY(26px); margin: 0; text-align: center; font-family: var(--titre); font-weight: var(--titre-poids); text-transform: var(--titre-casse); font-style: var(--em-style); font-size: clamp(48px, 8vw, 140px); line-height: 1; color: #fff; text-shadow: 0 2px 30px rgba(0, 0, 0, .45); opacity: 0; filter: blur(8px); transition: opacity .7s, transform 1.1s cubic-bezier(.2, .8, .2, 1), filter .7s; }
+.passage.t-on .passage-t { opacity: 1; transform: translateY(-50%); filter: none; }
 
 /* ---------------- l'ouverture (07/12/2026) : l'herbe sombre pousse, puis une tondeuse la fauche sur le vrai jardin ---------------- */
 .ouv { position: fixed; inset: 0; z-index: 100; pointer-events: none; }

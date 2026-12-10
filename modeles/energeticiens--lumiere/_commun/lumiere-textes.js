@@ -1,136 +1,101 @@
-/* Univers « La lumière » (énergéticiens, 09/12/2026) : les mots du métier.
-   Écrits pour être vrais de n'importe quel praticien : rien sur CE praticien (ni prix, ni durée, ni diplôme, ni avis).
-   Aucune promesse de soin : on parle de séance, de détente, de sensations, jamais de guérison. */
+/* Univers « La lumière » (énergéticiens), refait le 10/12/2026 : les mots du métier.
+   Courts, concrets, vrais pour n'importe quel praticien : rien d'inventé sur CE praticien, aucune promesse de soin. */
 window.LUMIERE_TEXTES = {
   pratiques: {
     reiki: {
-      nom: 'le reiki', Nom: 'Le reiki', de: 'de reiki', court: 'Reiki',
-      accroche: 'Des séances de reiki pour se poser, au calme, le temps qu’il faut.',
-      quoi: 'Le reiki est une pratique d’origine japonaise. Le praticien pose les mains, ou les garde à quelques centimètres, sur différentes zones du corps, de la tête aux pieds. Vous restez habillé, allongé, et vous n’avez rien à faire : seulement vous laisser aller au calme.',
-      geste: 'Les mains se posent doucement, ou restent juste au-dessus, une zone après l’autre, longtemps.',
-      installe: 'Habillé, allongé sur la table, une couverture si vous voulez. On enlève seulement les chaussures.',
-      distance: true,
+      court: 'Reiki', un: 'une séance de reiki', groupe: 'corps',
+      phrase: 'Allongé, habillé, au calme. Les mains se posent, ou restent juste au-dessus.',
+      lent: 'Vous restez habillé. Vous vous allongez. Les mains se posent sur vous, ou restent juste au-dessus, une zone après l’autre. Vous n’avez rien à faire.',
+      titre: ['Une heure,', 'habillé.'],
+      temps: [['On se parle.', 'De ce qui vous amène, de vos questions. Tout est expliqué avant.'], ['On s’allonge.', 'Habillé, sans les chaussures, une couverture si vous voulez.'],
+        ['Les mains.', 'Posées, ou juste au-dessus, de la tête aux pieds. Longtemps.'], ['On revient.', 'Doucement, un verre d’eau, quelques mots. Rien d’obligatoire ensuite.']],
       plus: ['Les soins à distance', 'Les initiations au reiki', 'Les animaux', 'Les bons cadeaux', 'Le cabinet en images', 'Les ateliers']
     },
     magnetisme: {
-      nom: 'le magnétisme', Nom: 'Le magnétisme', de: 'de magnétisme', court: 'Magnétisme',
-      accroche: 'Des séances de magnétisme, au calme, en prenant le temps.',
-      quoi: 'Le magnétisme est une pratique ancienne, souvent transmise de génération en génération. Le magnétiseur passe les mains le long du corps, avec ou sans contact, sans se presser. Vous restez habillé, assis ou allongé, et vous lui dites simplement ce qui vous amène.',
-      geste: 'Les mains passent lentement le long du corps, avec ou sans contact, là où vous en avez parlé.',
-      installe: 'Habillé, assis ou allongé, comme vous êtes le mieux. On enlève seulement les chaussures.',
-      distance: true,
+      court: 'Magnétisme', un: 'une séance de magnétisme', groupe: 'corps',
+      phrase: 'Assis ou allongé, habillé. Les mains passent lentement le long du corps.',
+      lent: 'Vous restez habillé. Vous dites ce qui vous amène. Les mains passent lentement le long du corps, avec ou sans contact, là où vous en avez parlé.',
+      titre: ['Les mains,', 'sans se presser.'],
+      temps: [['On se parle.', 'Ce qui vous amène, depuis quand. Vous posez vos questions.'], ['On s’installe.', 'Assis ou allongé, habillé, comme vous êtes le mieux.'],
+        ['Les mains.', 'Elles passent le long du corps, avec ou sans contact.'], ['On revient.', 'Un verre d’eau, quelques mots sur ce que vous avez ressenti, ou pas.']],
       plus: ['Les soins à distance', 'Les animaux', 'Les enfants', 'Les bons cadeaux', 'Le cabinet en images', 'La géobiologie']
     },
     energetique: {
-      nom: 'le soin énergétique', Nom: 'Le soin énergétique', de: 'de soin énergétique', court: 'Soins énergétiques',
-      accroche: 'Des soins énergétiques, au calme, à votre rythme.',
-      quoi: 'Le soin énergétique emprunte à plusieurs traditions : l’imposition des mains, le souffle, parfois les sons ou les pierres. Chaque énergéticien a sa façon de faire, et il vous l’explique avant de commencer. Vous restez habillé, et rien ne se fait sans votre accord.',
-      geste: 'Les mains, le souffle, parfois un son : le praticien vous dit ce qu’il fait, au fur et à mesure si vous le souhaitez.',
-      installe: 'Habillé, allongé sur la table, une couverture si vous voulez. On enlève seulement les chaussures.',
-      distance: true,
+      court: 'Soins énergétiques', un: 'un soin énergétique', groupe: 'corps',
+      phrase: 'Allongé, habillé, au calme. Les mains, le souffle, parfois un son.',
+      lent: 'Vous restez habillé. Vous vous allongez. Les mains se posent ou restent au-dessus, parfois un son, parfois rien. Tout vous est dit avant.',
+      titre: ['Une heure,', 'habillé.'],
+      temps: [['On se parle.', 'De ce qui vous amène. La méthode vous est expliquée avant.'], ['On s’allonge.', 'Habillé, sans les chaussures, une couverture si vous voulez.'],
+        ['Le soin.', 'Les mains, le souffle, parfois un son. Rien sans votre accord.'], ['On revient.', 'Doucement, un verre d’eau, quelques mots.']],
       plus: ['Les soins à distance', 'Les ateliers', 'Les bons cadeaux', 'Le cabinet en images', 'Les animaux', 'Les lectures conseillées']
     },
     eft: {
-      nom: 'l’EFT', Nom: 'L’EFT', de: 'd’EFT', court: 'EFT',
-      accroche: 'Des séances d’EFT pour mettre des mots sur ce qui pèse.',
-      quoi: 'L’EFT (pour « Emotional Freedom Techniques ») associe la parole à des tapotements légers du bout des doigts, sur quelques points du visage et du haut du corps. Le praticien vous montre les gestes, que vous pouvez ensuite refaire seul, chez vous, quand vous en avez besoin.',
-      geste: 'On met des mots sur ce qui pèse, on tapote ensemble quelques points, on refait le tour, on souffle.',
-      installe: 'Assis face à face, confortablement, rien à enlever. Un verre d’eau à portée de main.',
-      distance: true, visio: true,
+      court: 'EFT', un: 'une séance d’EFT', groupe: 'parole',
+      phrase: 'Des mots sur ce qui pèse, et des tapotements légers du bout des doigts.',
+      lent: 'On s’assoit face à face. On met des mots sur ce qui pèse. On tapote ensemble quelques points du visage et du haut du corps. Vous repartez avec les gestes.',
+      titre: ['Face à face,', 'en parlant.'],
+      temps: [['On se parle.', 'Ce qui pèse, à votre rythme, sans jugement.'], ['On tapote.', 'Quelques points du visage et du haut du corps, du bout des doigts.'],
+        ['On souffle.', 'On refait le tour, on note ce qui change, ou pas.'], ['Chez vous.', 'Vous gardez les gestes, pour les refaire seul quand il faut.']],
       plus: ['Les séances en visio', 'Les enfants et les ados', 'Apprendre les gestes', 'Les bons cadeaux', 'Les ateliers en groupe', 'Le cabinet en images']
     },
     kinesiologie: {
-      nom: 'la kinésiologie', Nom: 'La kinésiologie', de: 'de kinésiologie', court: 'Kinésiologie',
-      accroche: 'Des séances de kinésiologie pour faire le point, à votre rythme.',
-      quoi: 'La kinésiologie s’appuie sur des tests musculaires très doux, un bras qui résiste ou qui cède, pour faire le point avec vous sur ce qui vous préoccupe. On reste habillé, on parle beaucoup, on bouge un peu.',
-      geste: 'Des tests musculaires doux, de la parole, quelques gestes simples : le praticien vous guide.',
-      installe: 'Habillé, assis puis allongé sur la table, en tenue souple si possible.',
-      distance: false,
+      court: 'Kinésiologie', un: 'une séance de kinésiologie', groupe: 'parole',
+      phrase: 'Des tests musculaires très doux et beaucoup de parole, pour faire le point.',
+      lent: 'Vous restez habillé. On parle beaucoup. Un bras résiste ou cède sous une pression très douce, et l’on fait le point ensemble, à votre rythme.',
+      titre: ['Faire le point,', 'ensemble.'],
+      temps: [['On se parle.', 'Ce qui vous préoccupe, ce que vous aimeriez voir bouger.'], ['On teste.', 'Un bras qui résiste ou qui cède, une pression très douce.'],
+        ['On ajuste.', 'Quelques gestes simples, toujours expliqués.'], ['On repart.', 'Avec une idée plus claire, et rien d’obligatoire ensuite.']],
       plus: ['Les enfants et les ados', 'Les examens et les concours', 'Les bons cadeaux', 'Le cabinet en images', 'Les ateliers', 'Les questions']
     },
     mtc: {
-      nom: 'le shiatsu', Nom: 'Le shiatsu', de: 'de shiatsu', court: 'Shiatsu',
-      accroche: 'Des pressions lentes, au calme, le long du corps.',
-      quoi: 'Le shiatsu et l’énergétique chinoise travaillent par pressions des doigts, des paumes, parfois des coudes, le long des méridiens décrits par la tradition chinoise. On reste habillé, dans une tenue souple, sur un futon ou une table.',
-      geste: 'Des pressions lentes et appuyées, des étirements doux, toujours à votre mesure.',
-      installe: 'Habillé, en tenue souple, allongé sur le futon ou la table.',
-      distance: false,
+      court: 'Shiatsu', un: 'une séance de shiatsu', groupe: 'corps',
+      phrase: 'Des pressions lentes le long du corps, habillé, sur un futon.',
+      lent: 'Vous restez habillé, en tenue souple. Vous vous allongez sur le futon. Les doigts et les paumes appuient lentement le long du corps.',
+      titre: ['Des pressions,', 'lentes.'],
+      temps: [['On se parle.', 'Votre forme du moment, ce qui tire, ce qui fatigue.'], ['On s’allonge.', 'Habillé, en tenue souple, sur le futon.'],
+        ['Les pressions.', 'Les pouces, les paumes, des étirements doux.'], ['On revient.', 'On se relève doucement, un verre d’eau.']],
       plus: ['Le shiatsu au bureau', 'Les saisons', 'Les bons cadeaux', 'Le cabinet en images', 'Les ateliers do-in', 'Les questions']
     },
     reflexologie: {
-      nom: 'la réflexologie', Nom: 'La réflexologie', de: 'de réflexologie', court: 'Réflexologie',
-      accroche: 'Des séances de réflexologie, au calme, à votre rythme.',
-      quoi: 'La réflexologie se pratique surtout sur les pieds, parfois sur les mains ou le visage : des pressions précises et lentes, sur des zones que la tradition relie au reste du corps. Vous êtes installé confortablement, pieds nus, le reste du temps à vous.',
-      geste: 'Des pressions précises et lentes sur les pieds, puis un temps de calme.',
-      installe: 'Allongé ou dans un fauteuil, pieds nus, une couverture sur les jambes.',
-      distance: false,
+      court: 'Réflexologie', un: 'une séance de réflexologie', groupe: 'corps',
+      phrase: 'Des pressions lentes sur les pieds, allongé, une couverture sur les jambes.',
+      lent: 'Vous vous allongez, pieds nus, une couverture sur les jambes. Les pressions sont lentes et précises. Le reste du temps est à vous.',
+      titre: ['Les pieds,', 'confiés.'],
+      temps: [['On se parle.', 'Ce qui vous amène, vos questions.'], ['On s’installe.', 'Allongé, pieds nus, une couverture sur les jambes.'],
+        ['Les pressions.', 'Lentes et précises, sur les pieds.'], ['On revient.', 'Un verre d’eau, quelques mots.']],
       plus: ['La réflexologie plantaire', 'Les futures mamans', 'Les bons cadeaux', 'Le cabinet en images', 'Les enfants', 'Les questions']
     },
     generique: {
-      nom: 'la séance', Nom: 'La séance', de: 'de bien-être', court: 'Bien-être',
-      accroche: 'Un temps pour vous, au calme, à votre rythme.',
-      quoi: 'Une séance, c’est un temps à part : on parle de ce qui vous amène, on s’installe, et le praticien vous accompagne avec sa méthode, qu’il vous explique avant de commencer. Vous restez libre de tout, du début à la fin.',
-      geste: 'Le praticien vous accompagne avec sa méthode, et vous dit ce qu’il fait.',
-      installe: 'Habillé, installé confortablement, une couverture si vous voulez.',
-      distance: true,
+      court: 'Bien-être', un: 'une séance', groupe: 'corps',
+      phrase: 'Un temps pour vous, au calme, habillé, à votre rythme.',
+      lent: 'Vous restez habillé. On parle d’abord. Puis vous vous installez, et vous n’avez plus rien à faire : seulement vous laisser aller au calme.',
+      titre: ['Une heure,', 'pour vous.'],
+      temps: [['On se parle.', 'De ce qui vous amène. La méthode vous est expliquée.'], ['On s’installe.', 'Habillé, confortablement, une couverture si vous voulez.'],
+        ['La séance.', 'Au calme, à votre rythme.'], ['On revient.', 'Doucement, un verre d’eau, quelques mots.']],
       plus: ['Les soins à distance', 'Les bons cadeaux', 'Le cabinet en images', 'Les ateliers', 'Les enfants', 'Les questions']
     }
   },
 
-  /* « Comment vous sentez-vous ? » : chaque réponse règle la lumière de tout le site et compose la demande */
-  humeurs: [
-    { k: 'fatigue', mot: 'de la fatigue', lumiere: 'Lumière d’aube', cat: 'voile',
-      reponse: 'Alors on y va doucement. Une séance commence par un temps pour parler, puis vous vous allongez, au chaud, et vous n’avez plus rien à faire.',
-      msg: 'il y a beaucoup de fatigue en ce moment' },
-    { k: 'tensions', mot: 'des tensions', lumiere: 'Plein soleil', cat: 'mur',
-      reponse: 'Beaucoup arrivent les épaules sous les oreilles. Le temps de la séance, le corps n’a rien à tenir : on s’allonge, on souffle, on laisse venir.',
-      msg: 'j’ai pas mal de tensions en ce moment' },
-    { k: 'tete', mot: 'la tête trop pleine', lumiere: 'Reflets d’eau', cat: 'eau',
-      reponse: 'Quand les pensées tournent, une heure sans écran ni bruit, c’est déjà beaucoup. La séance se fait dans le calme, à votre rythme.',
-      msg: 'j’ai la tête trop pleine en ce moment' },
-    { k: 'coeur', mot: 'le cœur lourd', lumiere: 'Lumière du soir', cat: 'soir',
-      reponse: 'Vous pouvez en parler, ou pas. Le praticien écoute, sans juger. Si c’est très lourd, parlez-en aussi à votre médecin : les deux vont ensemble.',
-      msg: 'j’ai le cœur un peu lourd en ce moment' },
-    { k: 'nuits', mot: 'des nuits trop courtes', lumiere: 'Lumière tamisée', cat: 'repos',
-      reponse: 'Une séance est d’abord un vrai moment de calme. Certains s’y assoupissent, et c’est très bien comme ça.',
-      msg: 'je dors mal en ce moment' },
-    { k: 'curiosite', mot: 'de la curiosité', lumiere: 'Arc-en-ciel', cat: 'prisme',
-      reponse: 'Vous pouvez venir pour découvrir, sans rien attendre de précis. Tout vous est expliqué avant, et vous posez toutes vos questions.',
-      msg: 'j’aimerais découvrir, par curiosité' }
-  ],
+  sensations: ['De la chaleur.', 'Des picotements.', 'Une grande lourdeur.', 'Le sommeil, parfois.', 'Ou rien du tout.'],
+  sensationsFin: 'Il n’y a pas de bonne réponse.',
 
-  /* La séance comme une journée de lumière */
-  journee: [
-    { lumiere: 'Lumière du matin', t: 'On se parle.', x: 'Vous racontez ce qui vous amène, à votre rythme. Le praticien vous explique comment il travaille et répond à toutes vos questions.', cat: 'voile' },
-    { lumiere: 'Fin de matinée', t: 'On s’installe.', x: '', cat: 'piece' },
-    { lumiere: 'Plein jour', t: 'La séance.', x: '', cat: 'rai' },
-    { lumiere: 'Lumière du soir', t: 'On revient.', x: 'On se relève doucement, un verre d’eau, on échange sur ce que vous avez ressenti, ou pas. Rien d’obligatoire pour la suite.', cat: 'soir' }
-  ],
-
-  sensations: ['De la chaleur.', 'Des fourmillements.', 'Une lourdeur agréable.', 'Le sommeil, parfois.', 'Ou rien de particulier, et c’est très bien aussi.'],
-
-  /* Au cabinet, chez vous, à distance */
   modes: {
-    cabinet: { t: 'Au cabinet', mot: 'au cabinet', cat: 'piece',
-      x: 'Vous venez dans un lieu prévu pour ça : une pièce calme, une table ou un fauteuil, une couverture. Rien d’autre à prévoir que vous-même.',
-      prevoir: ['Une tenue confortable', 'Arriver quelques minutes avant', 'Prévenir si vous avez un empêchement'] },
-    domicile: { t: 'Chez vous', mot: 'à domicile', cat: 'repos',
-      x: 'Le praticien vient avec ce qu’il faut. C’est pratique quand on se déplace mal, quand on est mieux chez soi, ou pour quelqu’un de proche.',
-      prevoir: ['Un endroit calme, une pièce chauffée', 'Un canapé, un lit ou un tapis', 'Le téléphone en silencieux'] },
-    distance: { t: 'À distance', mot: 'à distance', cat: 'voile',
-      x: 'Vous restez chez vous, allongé, au calme, à l’heure convenue ensemble, souvent après un appel. Il n’y a pas de contact. Rien de tout cela n’est prouvé par la science : certains y trouvent un vrai moment de détente, d’autres ne ressentent rien de particulier. On en parle avant, honnêtement.',
-      xVisio: 'La séance se fait en visio : on se voit à l’écran, on parle, et vous faites les gestes en même temps que le praticien. Il suffit d’un téléphone ou d’un ordinateur, et d’un endroit tranquille.',
-      prevoir: ['Un endroit calme où s’allonger', 'L’heure convenue, sans rendez-vous juste après', 'Un verre d’eau à portée de main'] }
+    cabinet: { t: 'Au cabinet', mot: 'au cabinet', x: 'Une pièce calme, une table, une couverture. Vous n’avez rien à apporter.' },
+    domicile: { t: 'Chez vous', mot: 'chez moi', x: 'Le matériel vient avec. Pratique quand on se déplace mal, ou qu’on est mieux chez soi.' },
+    distance: { t: 'À distance', mot: 'à distance', x: 'Vous restez allongé chez vous, à l’heure convenue, après un appel. Rien de cela n’est prouvé par la science : on en parle avant, franchement.',
+      xVisio: 'En visio : on se voit à l’écran, et vous faites les gestes en même temps. Un téléphone et un endroit tranquille suffisent.' }
   },
 
+  amene: [['fatigue', 'La fatigue', 'beaucoup de fatigue', 1], ['stress', 'Le stress', 'pas mal de stress', 1], ['sommeil', 'Le sommeil', 'je dors mal', 1],
+    ['passage', 'Un moment difficile', 'je traverse un moment difficile'], ['curiosite', 'La curiosité', 'j’aimerais découvrir, par curiosité'], ['autre', 'Autre chose', '']],
+
   questions: [
-    ['Est-ce que ça soigne ?', 'Non. Une séance est un moment de détente et d’accompagnement. Elle ne remplace jamais un avis, un diagnostic ou un traitement médical, et ne promet aucun résultat.'],
-    ['Faut-il y croire ?', 'Non. Venez avec votre curiosité, ou avec vos doutes : la séance reste un moment au calme, et vous êtes libre de ce que vous en pensez.'],
-    ['Que ressent-on ?', 'Chacun le vit à sa façon : de la chaleur, des fourmillements, une lourdeur agréable, le sommeil parfois, ou rien de particulier. Il n’y a pas de bonne réponse.'],
-    ['Est-ce que je reste habillé ?', 'Oui. On enlève seulement les chaussures, et une couverture est là si vous avez froid.'],
-    ['Combien de séances faut-il ?', 'Il n’y a pas de programme imposé. Une séance peut suffire pour découvrir. Pour la suite, on en parle ensemble, sans engagement.'],
-    ['Je suis suivi par un médecin, je peux venir ?', 'Oui, et continuez votre suivi : une séance s’ajoute, elle ne remplace rien. Ne modifiez jamais un traitement sans l’avis de votre médecin.']
+    ['Est-ce que ça soigne ?', 'Non. C’est un moment de détente. Ça ne remplace jamais un avis ni un traitement médical.'],
+    ['Faut-il y croire ?', 'Non. Venez avec votre curiosité, ou vos doutes.'],
+    ['Je reste habillé ?', 'Oui. On enlève seulement les chaussures.'],
+    ['Combien de séances ?', 'Une peut suffire pour découvrir. Pour la suite, on en parle, sans engagement.'],
+    ['Je suis suivi par un médecin.', 'Continuez votre suivi : une séance s’ajoute, elle ne remplace rien.']
   ],
 
-  moments: ['En semaine, le matin', 'En semaine, l’après-midi', 'En fin de journée', 'Le samedi', 'Peu importe']
+  moments: [['souple', 'Quand vous pouvez'], ['matin', 'Plutôt le matin'], ['aprem', 'Plutôt l’après-midi'], ['soir', 'En fin de journée'], ['samedi', 'Le samedi']]
 };

@@ -32,7 +32,7 @@
   var POL = param('polices') || F.polices || POLICES[Math.floor(hh / 7) % POLICES.length];
   var DISPO = param('dispo') || F.disposition || DISPOS[Math.floor(hh / 29) % DISPOS.length];
   H.setAttribute('data-palette', PAL); H.setAttribute('data-polices', POL); H.className = H.className.replace(/\bdisp-\w\b/g, '') + ' disp-' + DISPO;
-  var AX = { archivo: { min: 62, max: 125, g: 800, gl: 200 }, minuscule: { min: 62, max: 125, g: 640, gl: 160 }, bricolage: { min: 75, max: 100, g: 780, gl: 220 } }[POL] || { min: 62, max: 125, g: 800, gl: 200 };
+  var AX = { archivo: { min: 62, max: 108, g: 520, gl: 200 }, minuscule: { min: 62, max: 108, g: 460, gl: 160 }, bricolage: { min: 75, max: 100, g: 540, gl: 220 } }[POL] || { min: 62, max: 108, g: 520, gl: 200 };
   var graine = hh || 1;
   function hasard() { graine ^= graine << 13; graine >>>= 0; graine ^= graine >>> 17; graine ^= graine << 5; graine >>>= 0; return graine / 4294967296; }
   function melange(l) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(hasard() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
@@ -170,7 +170,7 @@
 
   var V = T.verites;
   var debutant = '<section class="sec debutant" id="debutant">' +
-    '<div class="db-bloc">' + plein('Débutant|bienvenu', 'db-t') + '</div>' +
+    '<div class="db-bloc">' + plein('Jamais|essayé ?', 'db-t') + '</div>' +
     '<div class="db-bas">' + photo(sienne() || prend('cours'), 'quart', 'db-ph rv', 'Un cours collectif de yoga') +
       '<ul class="db-l">' + V.map(function (v) { return '<li class="rv"><b class="mot-l">' + e(v[0]) + '</b><span>' + e(v[1]) + '</span></li>'; }).join('') + '</ul></div></section>';
 
@@ -249,7 +249,7 @@
       '<div class="qz-r" id="qzR" aria-live="polite"><p class="qz-att">Deux réponses, et le cours s’affiche ici.</p></div>' +
     '</div></section>';
 
-  var pCours = '<main class="page" data-page="cours" id="p-cours">' + tete('cours', 'Les|cours', 'Chaque style a sa façon de bouger : regardez les mots, ils font comme le cours. ' + (stylesSiens ? '' : '<em>Les styles les plus courants, pour l’exemple.</em>')) +
+  var pCours = '<main class="page" data-page="cours" id="p-cours">' + tete('cours', 'Chaque|style', 'Regardez les mots : ils bougent comme le cours. ' + (stylesSiens ? '' : '<em>Les styles les plus courants, pour l’exemple.</em>')) +
     '<section class="styles">' + lignesStyles + '</section>' + quiz + lieux + '</main>';
 
   /* ===== Planning ===== */
@@ -314,7 +314,7 @@
     (communes.length ? '<p class="ou-com">Et aussi : ' + communes.map(e).join(', ') + '.</p>' : '') +
     (telJoli ? '<a class="ou-tel" href="tel:' + e(telIntl) + '">' + e(telJoli) + '</a>' : '') + (mail ? '<a class="ou-mail" href="mailto:' + e(mail) + '">' + e(mail) + '</a>' : '') + '</div></section>';
 
-  var pPremier = '<main class="page" data-page="premier" id="p-premier">' + tete('premier', 'Premier|cours', 'Choisissez, la demande s’écrit à côté. ' + e(cap(qui)) + ' vous répond avec l’horaire et la marche à suivre.') + demande + ou + '</main>';
+  var pPremier = '<main class="page" data-page="premier" id="p-premier">' + tete('premier', 'Venir|essayer', 'Choisissez, la demande s’écrit à côté. ' + e(cap(qui)) + ' vous répond avec l’horaire et la marche à suivre.') + demande + ou + '</main>';
 
   /* ===== l'en-tête, le menu, le pied de page, le voile ===== */
   var apercu = '<div class="apercu"><p>Aperçu préparé pour <b>' + e(nom) + '</b>. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.</p>' + KZ + '</div>';
@@ -325,7 +325,7 @@
   var menu = '<div class="menu" id="menu" aria-hidden="true"><button type="button" class="fermer" id="fermer">Fermer</button><nav>' + PAGES.map(function (p, i) {
     return '<a href="#' + p.id + '" data-lien="' + p.id + '" style="--d:' + i + '"><span>' + e(p.nom) + '</span></a>';
   }).join('') + '</nav>' + (telJoli ? '<a class="mn-tel" href="tel:' + e(telIntl) + '">' + e(telJoli) + '</a>' : '') + '</div>';
-  var voile = '<div class="voile" id="voile" aria-hidden="true"><p class="vo-mot" id="voMot"></p></div>';
+  var voile = '<div class="voile" id="voile" aria-hidden="true"><span class="vo-lune" id="voMot"></span></div>';
   var photographes = function () { return Object.keys(utilises).sort().join(', '); };
   var pied = '<footer class="pied" id="pied"><div class="pd-nom">' + plein(nom, 'pd-t', 'p') + '</div>' +
     '<div class="pd-g"><div><p class="sur">Les pages</p><ul>' + PAGES.map(function (p) { return '<li><a href="#' + p.id + '">' + e(p.nom) + '</a></li>'; }).join('') + '</ul></div>' +
@@ -402,12 +402,18 @@
         x.t.split(' ').map(function (mot) { return '<span class="mot">' + Array.prototype.map.call(mot, function (c) { return '<span class="le" style="--i:' + (idx++) + '">' + e(c) + '</span>'; }).join('') + '</span>'; }).join(' ') + '</span>';
     }).join('');
     el.setAttribute('data-n', idx);
+    // garde-fou : si une ligne dépasse quand même (crénage, capitales), on réduit d'autant
+    var plus = 0;
+    el.classList.add('mesure');
+    Array.prototype.forEach.call(el.querySelectorAll('.ln'), function (l) { plus = Math.max(plus, l.scrollWidth); });
+    el.classList.remove('mesure');
+    if (plus > W + 1) el.style.fontSize = Math.floor(s * W / plus * .99 * 10) / 10 + 'px';
   }
   var hNom = $('#nom');
   function composerNom() {
     var large = innerWidth >= 900;
     var hm = DISPO === 'a' ? (large ? innerHeight * .5 : innerHeight * .34) : DISPO === 'b' ? (large ? innerHeight * .58 : innerHeight * .3) : (large ? innerHeight * .42 : innerHeight * .3);
-    composer(hNom, { txt: nom, hmax: Math.max(hm, 140), pxmax: large ? 420 : 200, max: 4, cls: 'nom-m' });
+    composer(hNom, { txt: nom, hmax: Math.max(hm * .82, 120), pxmax: large ? 230 : 108, max: 4, cls: 'nom-m' });
   }
   function composerTout(racine) {
     if (!racine || racine.contains(hNom)) composerNom();
@@ -415,8 +421,8 @@
       if (!el.offsetParent && !el.closest('.pied')) return;
       var t = el.getAttribute('data-lignes') || '';
       var lignes = t.indexOf('|') >= 0 ? t.split('|') : null;
-      var hmx = el.classList.contains('tp-t') ? innerHeight * (innerWidth >= 900 ? .56 : .3) : el.classList.contains('pd-t') ? innerHeight * .5 : el.classList.contains('aj-t') ? 1e9 : innerHeight * .6;
-      composer(el, { txt: t, lignes: lignes, hmax: hmx, pxmax: innerWidth >= 900 ? 520 : 260, cls: 'plein-m', max: 3 });
+      var hmx = el.classList.contains('tp-t') ? innerHeight * (innerWidth >= 900 ? .4 : .22) : el.classList.contains('pd-t') ? innerHeight * .36 : el.classList.contains('aj-t') ? 1e9 : innerHeight * .3;
+      composer(el, { txt: t, lignes: lignes, hmax: hmx, pxmax: innerWidth >= 900 ? 132 : 72, cls: 'plein-m', max: 3 });
     });
     // le logo de l'en-tête : une ligne, resserrée pour tenir
     var lg = $('#lgN'), max = innerWidth >= 900 ? Math.min(innerWidth * .26, 420) : innerWidth - 182;
@@ -459,10 +465,29 @@
     var W = $('.et-mots', etSec).clientWidth;
     etMots.forEach(function (m) {
       var t = m.textContent, b = largeurA(t, AX.max, AX.g, 'et-m2');
-      var fs = Math.min(W * 100 / b, innerHeight * (innerWidth >= 900 ? .155 : .1));
+      var fs = Math.min(W * .95 * 100 / b, innerHeight * (innerWidth >= 900 ? .155 : .1));
       m.style.fontSize = fs.toFixed(1) + 'px';
     });
     etDernier = -2;
+    // au téléphone, rien d'épinglé : la section défile normalement, chaque mot s'étire quand il arrive
+    var court = innerWidth < 900;
+    etSec.classList.toggle('court', court);
+    if (court) {
+      etHaut = -1;
+      etMots.forEach(function (m) { m.style.fontVariationSettings = ''; });
+      if (!etSec._vu && 'IntersectionObserver' in window) {
+        etSec._vu = new IntersectionObserver(function (es) {
+          es.forEach(function (x) {
+            if (!x.isIntersecting || !etSec.classList.contains('court')) return;
+            var i = +x.target.getAttribute('data-i');
+            $$('.et-mot', etSec).forEach(function (p, j) { p.classList.toggle('on', j === i); p.classList.toggle('vu', j <= i); });
+            etImgs.forEach(function (im, j) { im.classList.toggle('on', j === i); });
+          });
+        }, { rootMargin: '-45% 0px -45% 0px' });
+        $$('.et-mot', etSec).forEach(function (p) { etSec._vu.observe(p); });
+      }
+      if (calme) $$('.et-mot', etSec).forEach(function (p) { p.classList.add('vu'); });
+    }
   }
   function etirerA(y) {
     if (etHaut < 0) return;
@@ -513,9 +538,7 @@
     if (!avecVoile || calme || enCours) { montrer(id, ancre); return; }
     enCours = true;
     var p = PAGES[IDS.indexOf(id)];
-    voMot.textContent = p.titre;
-    var fs = Math.min(innerWidth * .92 * 100 / largeurA(p.titre, AX.max, AX.g, 'vo-m2'), innerHeight * .5);
-    voMot.style.fontSize = fs.toFixed(1) + 'px';
+    // plus de mot dans le passage (il répétait le titre de la page) : une lune qui se lève sur l'aplat
     voileEl.className = 'voile monte';
     setTimeout(function () { voileEl.className = 'voile monte etire'; }, 380);
     setTimeout(function () {
@@ -541,7 +564,10 @@
   burger.addEventListener('click', function () {
     menuEl.classList.add('ouvre'); menuEl.setAttribute('aria-hidden', 'false'); burger.setAttribute('aria-expanded', 'true'); if (lenis) lenis.stop();
     var W = innerWidth - 48;
-    $$('nav a span', menuEl).forEach(function (s) { var fs = Math.min(W * 100 / largeurA(s.textContent, AX.max, AX.g, 'mn-m2'), innerHeight * .1); s.style.fontSize = fs.toFixed(1) + 'px'; });
+    // une seule taille pour tout le menu : celle du mot le plus long, avec une marge
+    var spans = $$('nav a span', menuEl), fs = innerHeight * .075;
+    spans.forEach(function (s) { fs = Math.min(fs, W * .94 * 100 / largeurA(s.textContent, AX.max, AX.g, 'mn-m2')); });
+    spans.forEach(function (s) { s.style.fontSize = fs.toFixed(1) + 'px'; });
     setTimeout(function () { var a = $('nav a', menuEl); if (a) a.focus(); }, 300);
   });
   $('#fermer').addEventListener('click', fermerMenu);
@@ -708,7 +734,7 @@
     $$('.st').forEach(function (a) {
       if (!a.offsetParent) return;
       var l = $('.st-l', a), W = a.clientWidth * (innerWidth >= 900 ? .98 : .95), t = l.textContent;
-      var fs = Math.min(W * 100 / largeurA(t, AX.max, AX.g, 'st-m2'), innerWidth >= 900 ? innerHeight * .42 : innerWidth * .4);
+      var fs = Math.min(W * 100 / largeurA(t, AX.max, AX.g, 'st-m2'), innerWidth >= 900 ? innerHeight * .3 : innerWidth * .3);
       l.parentNode.style.fontSize = fs.toFixed(1) + 'px';
     });
     // les listes de grands mots : une seule taille par liste, la plus grande qui tient étirée au maximum

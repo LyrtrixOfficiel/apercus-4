@@ -778,5 +778,475 @@
 "l": 1067,
 "h": 1600,
 "pexels_id": 27305399
+},
+"seance-01": {
+"photographe": "Anete Lusina",
+"page": "https://www.pexels.com/photo/woman-getting-massage-in-spa-room-5240739/",
+"alt": "Side view of adult lady in towel having face massage from massager in spa salon",
+"requete": "reiki session",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 5240739
+},
+"seance-02": {
+"photographe": "Anete Lusina",
+"page": "https://www.pexels.com/photo/relaxed-woman-getting-alternative-massage-5240733/",
+"alt": "Crop masseuse giving massage reiki while standing near with hands near head of client in comfortable spa on blurred background",
+"requete": "reiki session",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 5240733
+},
+"seance-03": {
+"photographe": "Anete Lusina",
+"page": "https://www.pexels.com/photo/crop-masseuse-with-hands-near-ears-of-woman-5240700/",
+"alt": "Side view of relaxed female patient with closed eyes lying on table under blanket while getting massage reiki during healing session in salon",
+"requete": "reiki session",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 5240700
+},
+"seance-04": {
+"photographe": "Anete Lusina",
+"page": "https://www.pexels.com/photo/female-getting-massage-from-masseur-in-salon-5240737/",
+"alt": "Adult woman resting on comfortable bed in towel while having massage in spa salon",
+"requete": "reiki session",
+"portrait": false,
+"l": 1600,
+"h": 1068,
+"pexels_id": 5240737
+},
+"seance-05": {
+"photographe": "Anete Lusina",
+"page": "https://www.pexels.com/photo/lady-enjoying-massage-from-masseur-in-room-5240738/",
+"alt": "Faceless adult female having massage in towel on comfortable couch in spa salon",
+"requete": "reiki hands above body",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 5240738
+},
+"seance-06": {
+"photographe": "Ivan S",
+"page": "https://www.pexels.com/photo/woman-having-a-face-massage-5659015/",
+"alt": "Woman enjoying a peaceful head massage in a serene spa environment.",
+"requete": "reiki hands above body",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5659015
+},
+"seance-07": {
+"photographe": "Ivan S",
+"page": "https://www.pexels.com/photo/woman-having-a-face-massage-5659014/",
+"alt": "A woman enjoying a relaxing face massage at a spa for therapeutic benefits.",
+"requete": "reiki healing lying",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5659014
+},
+"seance-08": {
+"photographe": "Marta Wave",
+"page": "https://www.pexels.com/photo/crop-woman-with-raised-arms-near-curtain-6453929/",
+"alt": "Unrecognizable graceful female with blonde hair and hands above head standing near window with white curtain in light room at home",
+"requete": "reiki hands above body",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6453929
+},
+"seance-09": {
+"photographe": "Anastasia  Shuraeva",
+"page": "https://www.pexels.com/photo/man-holding-his-stomach-and-chest-8795387/",
+"alt": "Close-up of a man in a blue shirt holding his chest and stomach outdoors, indicating discomfort.",
+"requete": "reiki hands above body",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8795387
+},
+"seance-10": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/a-man-getting-cupping-therapy-8312892/",
+"alt": "A holistic health practitioner performing body therapy on a patient in a modern wellness clinic.",
+"requete": "reiki practitioner woman",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 8312892
+},
+"seance-11": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/a-woman-getting-treatment-in-a-clinic-8313246/",
+"alt": "A medical practitioner talking to a patient lying down in a healthcare setting.",
+"requete": "reiki practitioner woman",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8313246
+},
+"seance-12": {
+"photographe": "Antoni Shkraba",
+"page": "https://www.pexels.com/photo/man-smelling-essential-oil-while-lying-down-6252171/",
+"alt": "An adult man experiencing a calming aromatherapy session with essential oils indoors.",
+"requete": "reiki healing lying",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6252171
+},
+"seance-13": {
+"photographe": "Angela Roma",
+"page": "https://www.pexels.com/photo/crop-barefoot-person-touching-white-floor-in-sunlight-7480113/",
+"alt": "High angle of crop unrecognizable barefoot person touching floor of white color in daylight",
+"requete": "reiki hands above body",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 7480113
+},
+"allonge-01": {
+"photographe": "Mikhail Nilov",
+"page": "https://www.pexels.com/photo/woman-lying-on-bed-covered-with-white-blanket-6968344/",
+"alt": "A young woman sleeps peacefully in bed, arms raised, under soft linen.",
+"requete": "woman lying eyes closed blanket relaxing",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6968344
+},
+"allonge-02": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/woman-lying-on-bed-covering-her-face-with-a-white-blanket-6660783/",
+"alt": "A woman peacefully sleeping under a white blanket in a cozy bed setting.",
+"requete": "woman lying eyes closed blanket relaxing",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 6660783
+},
+"allonge-03": {
+"photographe": "Anete Lusina",
+"page": "https://www.pexels.com/photo/crop-woman-lying-in-spa-salon-5240680/",
+"alt": "Unrecognizable female client with headband lying on table with folded hands under blanket during procedure in salon on blurred background with bokeh",
+"requete": "person resting massage table blanket",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 5240680
+},
+"allonge-04": {
+"photographe": "Antoni Shkraba",
+"page": "https://www.pexels.com/photo/a-man-lying-down-with-a-towel-on-his-body-4599423/",
+"alt": "Man reclining at a spa with eyes closed, wrapped in a towel, enjoying relaxation.",
+"requete": "person resting massage table blanket",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 4599423
+},
+"allonge-05": {
+"photographe": "Kevin Barillas",
+"page": "https://www.pexels.com/photo/relaxed-woman-enjoying-a-spa-treatment-35029556/",
+"alt": "Close-up of a woman lying relaxed under a cozy blanket during a spa session.",
+"requete": "person resting massage table blanket",
+"portrait": true,
+"l": 1201,
+"h": 1600,
+"pexels_id": 35029556
+},
+"allonge-06": {
+"photographe": "Mikhail Nilov",
+"page": "https://www.pexels.com/photo/a-woman-wearing-a-knitted-sweater-sleeping-6968249/",
+"alt": "A serene woman with closed eyes wearing a knit sweater and resting peacefully indoors.",
+"requete": "lying down eyes closed calm natural light",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6968249
+},
+"allonge-07": {
+"photographe": "Andrea Piacquadio",
+"page": "https://www.pexels.com/photo/girl-in-white-sweater-lying-on-couch-3786636/",
+"alt": "A woman in a cozy sweater relaxing on a sofa with eyes closed, conveying a sense of peace.",
+"requete": "woman lying eyes closed blanket relaxing",
+"portrait": false,
+"l": 1600,
+"h": 1024,
+"pexels_id": 3786636
+},
+"cabinet-01": {
+"photographe": "aiseleer",
+"page": "https://www.pexels.com/photo/cozy-spa-room-interior-design-with-soft-lighting-36837604/",
+"alt": "Warm and inviting spa room interior with soft lighting, green walls, and elegant decor.",
+"requete": "calm treatment room natural light",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 36837604
+},
+"cabinet-02": {
+"photographe": "aiseleer",
+"page": "https://www.pexels.com/photo/serene-spa-room-with-towel-and-greenery-36837602/",
+"alt": "Calm spa setting showcasing a neatly folded towel and indoor plant, ideal for relaxation and wellness themes.",
+"requete": "calm treatment room natural light",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 36837602
+},
+"cabinet-03": {
+"photographe": "KoolShooters",
+"page": "https://www.pexels.com/photo/massage-table-in-the-room-6628473/",
+"alt": "Cozy massage room featuring a comfortable table and natural light. Perfect for relaxation.",
+"requete": "calm treatment room natural light",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6628473
+},
+"cabinet-04": {
+"photographe": "Anete Lusina",
+"page": "https://www.pexels.com/photo/faceless-woman-getting-massage-from-masseur-5240802/",
+"alt": "Anonymous adult female in towel having massage on comfortable couch in spa salon",
+"requete": "reiki room",
+"portrait": true,
+"l": 1068,
+"h": 1600,
+"pexels_id": 5240802
+},
+"cabinet-05": {
+"photographe": "Peter  Vang",
+"page": "https://www.pexels.com/photo/cozy-living-room-with-white-sofa-and-plants-35505493/",
+"alt": "Elegant indoor living room with a white sofa, potted plants, and natural light.",
+"requete": "reiki room",
+"portrait": false,
+"l": 1600,
+"h": 900,
+"pexels_id": 35505493
+},
+"cabinet-06": {
+"photographe": "Solé  Gomez",
+"page": "https://www.pexels.com/photo/cozy-reading-nook-with-rustic-decor-36157917/",
+"alt": "Warm and inviting reading nook with a woven chair, plush pillows, and ambient lighting.",
+"requete": "reiki room",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 36157917
+},
+"cabinet-07": {
+"photographe": "Maeve Nguyen",
+"page": "https://www.pexels.com/photo/armchair-and-a-potted-plant-on-a-table-15992211/",
+"alt": "A cozy vintage armchair next to a wooden table with a potted plant in a minimalist room.",
+"requete": "reiki room",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 15992211
+},
+"visage-01": {
+"photographe": "Julia Creative",
+"page": "https://www.pexels.com/photo/portrait-of-a-woman-wearing-a-hat-15036276/",
+"alt": "Close-up portrait of a woman with eyes closed wearing a straw hat, illuminated by gentle sunlight.",
+"requete": "peaceful face eyes closed sunlight",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 15036276
+},
+"visage-02": {
+"photographe": "Alena Shekhovtcova",
+"page": "https://www.pexels.com/photo/peaceful-female-with-closed-eyes-in-sunlight-6996168/",
+"alt": "Serene woman with closed eyes and shadow from plant touching neck in bright sunshine",
+"requete": "peaceful face eyes closed sunlight",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6996168
+},
+"visage-03": {
+"photographe": "Satyam Pixels",
+"page": "https://www.pexels.com/photo/serene-woman-enjoying-the-sunlight-outdoors-39542906/",
+"alt": "Portrait of a serene woman basking in warm sunlight, enjoying a moment of tranquility outdoors.",
+"requete": "peaceful face eyes closed sunlight",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 39542906
+},
+"visage-04": {
+"photographe": "Zulfugar Karimov",
+"page": "https://www.pexels.com/photo/young-woman-relaxing-outdoors-in-sunlight-34615485/",
+"alt": "Close-up of a young woman lying on grass with eyes closed, enjoying sunlight.",
+"requete": "peaceful face eyes closed sunlight",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 34615485
+},
+"visage-05": {
+"photographe": "Mayara Caroline  Mombelli",
+"page": "https://www.pexels.com/photo/serene-woman-in-artistic-shadow-lighting-32116017/",
+"alt": "Calm woman with closed eyes bathed in artistic shadows indoors.",
+"requete": "woman eyes closed soft light portrait calm",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 32116017
+},
+"visage-06": {
+"photographe": "Ron Lach",
+"page": "https://www.pexels.com/photo/close-up-shot-of-a-woman-with-closed-eyes-9154947/",
+"alt": "Elegant side profile of a woman with closed eyes, captured in soft lighting creating a serene ambiance.",
+"requete": "woman eyes closed soft light portrait calm",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 9154947
+},
+"visage-07": {
+"photographe": "Alexander Mass",
+"page": "https://www.pexels.com/photo/a-woman-with-long-hair-and-a-white-shirt-27869829/",
+"alt": "A serene portrait of a woman with closed eyes, captured in soft indoor lighting.",
+"requete": "woman eyes closed soft light portrait calm",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 27869829
+},
+"chezsoi-01": {
+"photographe": "Andrea Piacquadio",
+"page": "https://www.pexels.com/photo/photo-of-woman-in-pink-long-sleeve-shirt-and-blue-denim-jeans-sitting-on-brown-sofa-with-her-eyes-closed-3771117/",
+"alt": "Woman relaxing on a couch in a cozy living room, embodying tranquility and comfort.",
+"requete": "woman sitting sofa eyes closed home calm",
+"portrait": false,
+"l": 1600,
+"h": 1077,
+"pexels_id": 3771117
+},
+"chezsoi-02": {
+"photographe": "Yan Krukau",
+"page": "https://www.pexels.com/photo/woman-in-white-long-sleeve-shirt-sitting-beside-brown-sofa-5793943/",
+"alt": "A woman sitting on a sofa in a calm, minimalist living room setting.",
+"requete": "woman sitting sofa eyes closed home calm",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 5793943
+},
+"chezsoi-03": {
+"photographe": "Ivan S",
+"page": "https://www.pexels.com/photo/a-woman-sitting-on-the-couch-7394868/",
+"alt": "Elderly woman sitting on a sofa meditating with eyes closed, in a peaceful home setting.",
+"requete": "woman sitting sofa eyes closed home calm",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 7394868
+},
+"chezsoi-04": {
+"photographe": "Leyla Qəhrəmanova",
+"page": "https://www.pexels.com/photo/young-woman-sitting-on-a-sofa-with-eyes-closed-18786588/",
+"alt": "Young woman in colorful blouse relaxing on a sofa by the window with sunlight filtering through blinds.",
+"requete": "woman sitting sofa eyes closed home calm",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 18786588
+},
+"chezsoi-05": {
+"photographe": "Gülşah Aydoğan",
+"page": "https://www.pexels.com/photo/woman-relaxing-at-cafe-17565793/",
+"alt": "A person rests comfortably by a window in a cozy café, enjoying the serene view of greenery outside.",
+"requete": "man resting armchair eyes closed window light",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 17565793
+},
+"chezsoi-06": {
+"photographe": "Tran Nhu Tuan",
+"page": "https://www.pexels.com/photo/a-man-sitting-in-an-armchair-25747993/",
+"alt": "A man in a black shirt enjoys relaxation while sitting in a comfortable armchair by a sunny window.",
+"requete": "man resting armchair eyes closed window light",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 25747993
+},
+"praticien-01": {
+"photographe": "Antoni Shkraba",
+"page": "https://www.pexels.com/photo/woman-wearing-a-scrub-suit-holding-a-man-6076102/",
+"alt": "Female therapist in burgundy scrub suit provides care in a cozy indoor setting.",
+"requete": "holistic therapist portrait smiling",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6076102
+},
+"praticien-02": {
+"photographe": "Antoni Shkraba",
+"page": "https://www.pexels.com/photo/a-woman-in-white-button-up-shirt-standing-beside-a-person-lying-down-6076101/",
+"alt": "Female acupuncturist performing treatment in a modern clinic setting, focusing on wellness and relaxation.",
+"requete": "holistic therapist portrait smiling",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6076101
+},
+"praticien-03": {
+"photographe": "RDNE Stock project",
+"page": "https://www.pexels.com/photo/psychologist-sitting-on-a-sofa-with-a-cup-and-notes-9064791/",
+"alt": "Woman in red shawl holding a cup, sitting comfortably on a couch, smiling.",
+"requete": "holistic therapist portrait smiling",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 9064791
+},
+"praticien-04": {
+"photographe": "Alina Vilchenko",
+"page": "https://www.pexels.com/photo/a-woman-holding-a-singing-bowl-11435012/",
+"alt": "A smiling woman gently uses a singing bowl in a cozy indoor setting.",
+"requete": "holistic therapist portrait smiling",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 11435012
+},
+"praticien-05": {
+"photographe": "Antoni Shkraba",
+"page": "https://www.pexels.com/photo/woman-in-white-top-smelling-essential-oil-6252182/",
+"alt": "A serene woman smelling essential oil, emphasizing relaxation and wellness in a peaceful setting.",
+"requete": "holistic therapist portrait smiling",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 6252182
+},
+"praticien-06": {
+"photographe": "Brent Singleton",
+"page": "https://www.pexels.com/photo/elegant-woman-posing-indoors-with-plants-36601674/",
+"alt": "A woman in a classy outfit poses indoors with ambient lighting and plants.",
+"requete": "holistic therapist portrait smiling",
+"portrait": true,
+"l": 1067,
+"h": 1600,
+"pexels_id": 36601674
+},
+"praticien-07": {
+"photographe": "kaboompics",
+"page": "https://www.pexels.com/photo/an-elderly-woman-smiling-while-wearing-eyeglasses-8558833/",
+"alt": "Portrait of a happy elderly woman wearing glasses, smiling in an indoor setting.",
+"requete": "holistic therapist portrait smiling",
+"portrait": false,
+"l": 1600,
+"h": 1067,
+"pexels_id": 8558833
 }
 }

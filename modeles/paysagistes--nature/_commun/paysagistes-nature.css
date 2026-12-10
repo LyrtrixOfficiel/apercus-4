@@ -102,7 +102,26 @@ html.ouverture .h-img{animation-play-state:paused}
 .pa-bande{position:absolute;top:0;bottom:0;left:0;display:flex;width:calc(100vw + 2 * max(70vw,700px));transform:translate3d(100vw,0,0)}
 .pa-bord{flex:none;width:max(70vw,700px);height:100%;background:url(photos/ombre-bord.webp) 0 50%/100% 100% no-repeat}
 .pa-bord.d{transform:scaleX(-1)}
-.pa-plein{flex:none;width:100vw;height:100%;background:#151d16}
+.pa-plein{flex:none;width:100vw;height:100%;background:#151d16;position:relative;overflow:hidden}
+/* (10/12) l'ombre n'est plus un aplat : le soleil passe entre les feuilles, des taches de lumière dérivent dedans */
+.pa-plein::before,.pa-plein::after{content:"";position:absolute;inset:-20%;background:
+ radial-gradient(closest-side,rgba(255,226,160,.34),rgba(255,226,160,0)) 12% 22%/16vmax 11vmax no-repeat,
+ radial-gradient(closest-side,rgba(255,226,160,.26),rgba(255,226,160,0)) 64% 14%/9vmax 7vmax no-repeat,
+ radial-gradient(closest-side,rgba(255,226,160,.3),rgba(255,226,160,0)) 38% 58%/13vmax 9vmax no-repeat,
+ radial-gradient(closest-side,rgba(255,226,160,.2),rgba(255,226,160,0)) 84% 72%/18vmax 12vmax no-repeat,
+ radial-gradient(closest-side,rgba(255,226,160,.28),rgba(255,226,160,0)) 22% 86%/8vmax 6vmax no-repeat;
+ filter:blur(6px);mix-blend-mode:screen}
+.pa-plein::after{background:
+ radial-gradient(closest-side,rgba(190,230,140,.18),rgba(190,230,140,0)) 52% 34%/22vmax 14vmax no-repeat,
+ radial-gradient(closest-side,rgba(255,236,190,.24),rgba(255,236,190,0)) 6% 54%/7vmax 5vmax no-repeat,
+ radial-gradient(closest-side,rgba(255,236,190,.22),rgba(255,236,190,0)) 74% 44%/6vmax 4vmax no-repeat;filter:blur(3px)}
+.passage.va .pa-plein::before{animation:taches 1.75s linear forwards}
+.passage.va .pa-plein::after{animation:taches 1.75s linear reverse forwards}
+@keyframes taches{from{transform:translate3d(-6vw,1vh,0) scale(1.05)}50%{opacity:.6}to{transform:translate3d(6vw,-1vh,0) scale(1)}}
+/* la page qu'on quitte s'assombrit sous l'ombre, la suivante se pose comme la lumière revient */
+html.ombre-va main .page.active{transition:filter .7s ease,transform .8s cubic-bezier(.5,0,.7,.4);filter:brightness(.62) saturate(.8);transform:translate3d(-2.5vw,0,0)}
+main .page.arrive{animation:arrive 1.3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes arrive{from{opacity:.2;transform:translate3d(4vw,0,0) scale(1.015);filter:brightness(.55) blur(6px)}to{opacity:1;transform:none;filter:none}}
 .passage.va .pa-bande{animation:ombre 1.75s cubic-bezier(.55,.06,.35,.97) forwards}
 @keyframes ombre{to{transform:translate3d(calc(-100vw - 2 * max(70vw,700px)),0,0)}}
 .pa-nom{position:absolute;left:0;right:0;top:50%;text-align:center;transform:translateY(-50%);color:#efe8d6;font:var(--t-w) clamp(40px,7vw,100px)/1 var(--f-t);font-stretch:var(--t-st);font-variation-settings:var(--t-fvs);letter-spacing:var(--t-ls);opacity:0}

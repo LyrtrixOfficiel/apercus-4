@@ -1,14 +1,13 @@
-/* Univers massage « La peau » (09/12/2026). Écrit toute la maquette à partir de window.FICHE (voir _outils/generer.py),
-   au format exact des fiches « donnees » de la production (celui de bien-etre--souffle).
-   Minimalisme chaud : fond crème, sable ou argile, une seule couleur franche, une grande serif à fort contraste traitée
-   comme un objet (ses lettres arrivent tendues puis se posent et se relâchent), de très grandes photos de peau, de mains,
-   d'huile et de draps révélées par des masques pleins (goutte, épaule, hanche, galbe, coussin).
-   Ouverture : une goutte d'huile tombe sur la photo de l'accueil et s'étale ; la photo apparaît dedans, le nom se relâche.
-   Deux jeux : composer sa séance (où est la tension, sur une vraie photo ; durée ; pression ; huile ; lieu ; moment) et
-   le bon cadeau qui s'écrit au nom de quelqu'un. Les deux partent par SMS ou mail depuis le téléphone du visiteur.
+/* Univers massage « La peau », refait le 10/12/2026 (la version du 09/12 est dans D:\_A_SUPPRIMER\peau-avant-refonte-2026-12-10).
+   Écrit toute la maquette à partir de window.FICHE (voir _outils/generer.py), au format des fiches « donnees » de la production.
+   La direction : une salle de massage à la tombée du jour. Fond sombre et chaud, texte crème, une couleur d'huile.
+   Le geste : les photos sont froides et éteintes ; là où passe la main (la souris, le doigt), la peau se réchauffe et
+   reprend ses couleurs, puis refroidit doucement. Sans geste, une main invisible fait de longs effleurages.
+   Le rendez-vous est une phrase à compléter (« je voudrais un massage relaxant d'une heure, pression douce... ») et
+   un dos où l'on montre ce qui tire ; le bon cadeau s'écrit au nom de quelqu'un. Tout part par SMS ou mail depuis le
+   téléphone du visiteur. Passage de page : un drap de lin passe devant l'écran.
    Ne lit jamais prefers-reduced-motion : ?calme=1 coupe le mouvement, ?sansbonjour saute l'ouverture.
-   Essais : ?palette=terracotta|olive|cacao|rose|nuit  ?polices=bodoni|gloock|rozha|cormorant  ?dispo=a|b|c
-            ?date=2027-05-10  ?ouverture=0.4 (fige l'ouverture : 0 à 1 le chargement, 1 à 2 la transition) */
+   Essais : ?palette=terracotta|olive|cacao|rose|nuit  ?polices=bodoni|gloock|rozha|cormorant  ?dispo=a|b|c  ?date=2027-05-10 */
 (function () {
   'use strict';
   var F = window.FICHE || {}, H = document.documentElement, Q = location.search;
@@ -136,29 +135,9 @@
     var ss = perso ? '' : ' srcset="' + e(s) + '-800.webp 800w, ' + e(s) + '.webp 1600w" sizes="' + (tailles || '(max-width: 900px) 100vw, 50vw') + '"';
     return '<img src="' + e(perso ? s : s + '.webp') + '"' + ss + ' alt="' + e(alt || '') + '" loading="' + (charge || 'lazy') + '" decoding="async"' + (pos ? ' style="object-position:' + pos + '"' : '') + '>';
   }
-  // un cadre masqué : la forme (clip-path SVG), le voile qui se lève, la photo
-  function masque(k, forme, cls, alt, tailles, charge, pos) {
-    if (!k) return '';
-    var perso = k.indexOf('/') >= 0;
-    return '<div class="mq ' + (forme ? 'f-' + forme : '') + ' ' + (cls || '') + (perso ? ' perso' : '') + '"><div class="rv">' + img(k, alt, tailles, charge, pos) + '</div></div>';
-  }
   var persoPris = 0;
   function sienne() { return persoPris < PERSO.length ? PERSO[persoPris++] : null; }
   function tire(l, i) { return l[(GRAINE + (i || 0)) % l.length]; }
-  var HEROS = {
-    massage: ['dos-06', 'huile-04', 'peau-01', 'dos-05', 'dos-10', 'huile-05', 'huile-03', 'peau-05', 'dos-08'],
-    reflexologie: ['pieds-01', 'pieds-02', 'pieds-05'],
-    shiatsu: ['shiatsu-01', 'shiatsu-03', 'mains-06'],
-    headspa: ['tete-01', 'tete-02', 'tete-04'],
-    thai: ['shiatsu-02', 'shiatsu-04', 'dos-04'],
-    ayurveda: ['huile-03', 'huile-01', 'dos-03'],
-    drainage: ['peau-04', 'dos-08', 'huile-04']
-  };
-  var heroPerso = sienne();
-  var LARGES = { massage: ['dos-04', 'dos-07', 'dos-02', 'dos-01', 'huile-01', 'dos-09', 'dos-03', 'peau-04'], reflexologie: ['pieds-04', 'pieds-03'], shiatsu: ['shiatsu-03', 'dos-09'], headspa: ['tete-04', 'tete-02'], thai: ['shiatsu-04', 'dos-02'], ayurveda: ['huile-01', 'dos-03'], drainage: ['dos-09', 'dos-07'] };
-  var HERO = heroPerso || tire(DISPO === 'c' ? (LARGES[PRA] || LARGES.massage) : (HEROS[PRA] || HEROS.massage), 0);
-  var ALT = 'Photo d’illustration : un massage';
-
   /* ---------------- dates et saisons ---------------- */
   var AUJ = (function () { var m = /[?&]date=(\d{4})-(\d\d)-(\d\d)/.exec(Q); return m ? new Date(+m[1], +m[2] - 1, +m[3], 11) : new Date(); })();
   function dernierDim(a, mo) { var d = new Date(a, mo + 1, 0); while (d.getDay()) d.setDate(d.getDate() - 1); return d; }
@@ -175,334 +154,414 @@
   })();
 
   /* ---------------- les lettres ---------------- */
-  // un texte en mots insécables, chaque lettre dans son span (pour qu'elle se pose puis se relâche)
-  var nL = 0;
-  function lettres(t, depart, k) {
+  function lettres(t, depart) {
     var i = depart || 0;
-    if (!k) { var nb = Array.from(String(t).replace(/\s+/g, '')).length; k = nb > 24 ? 24 / nb : 1; }
     return String(t).split(/(\s+)/).map(function (m) {
       if (/^\s+$/.test(m)) return ' ';
       if (!m) return '';
-      return '<span class="w">' + Array.from(m).map(function (c) { return '<span class="lt" style="--i:' + +((i++) * k).toFixed(2) + '">' + e(c) + '</span>'; }).join('') + '</span>';
+      return '<span class="w">' + Array.from(m).map(function (c) { return '<span class="lt" style="--i:' + (i++) + '">' + e(c) + '</span>'; }).join('') + '</span>';
     }).join('');
   }
-  // un titre « objet » : [droit, italique]
-  function titre(a, b, cls, tag) {
-    tag = tag || 'h2';
-    var n = Array.from(a || '').length + 1;
-    return '<' + tag + ' class="tt rx ' + (cls || '') + '">' + (a ? '<span class="d">' + lettres(a) + '</span> ' : '') + (b ? '<span class="it">' + lettres(b, n) + '</span>' : '') + '</' + tag + '>';
-  }
-
-  /* ---------------- les formes (clipPath en objectBoundingBox) ---------------- */
-  var FORMES = {
-    goutte: 'M.5 0C.6 .16 .99 .4 .99 .66C.99 .88 .77 1 .5 1C.23 1 .01 .88 .01 .66C.01 .4 .4 .16 .5 0Z',
-    epaule: 'M0 .3C.16 .07 .4 0 .6 .03C.8 .07 .93 .18 1 .34L1 1L0 1Z',
-    hanche: 'M0 0L.7 0C.97 .17 .84 .44 .93 .62C1 .79 .92 .93 .82 1L0 1Z',
-    galbe: 'M0 1L0 .52C0 .17 .28 0 .54 .01C.84 .03 1 .28 1 .58L1 1Z',
-    coussin: 'M.07 .06C.35 -.01 .65 -.01 .93 .06C1.01 .35 1.01 .65 .93 .94C.65 1.01 .35 1.01 .07 .94C-.01 .65 -.01 .35 .07 .06Z',
-    paume: 'M.1 0L.9 0C.98 .2 1 .38 1 .5C1 .64 .98 .82 .9 1L.1 1C.02 .82 0 .64 0 .5C0 .36 .02 .18 .1 0Z',
-    voile: 'M0 .08C.25 0 .75 0 1 .08L1 1L0 1Z'
-  };
-  var VIF = { // la forme de l'accueil se déplace lentement, comme une main qui glisse
-    a: ['M0 .3C.16 .07 .4 0 .6 .03C.8 .07 .93 .18 1 .34L1 1L0 1Z', 'M0 .22C.2 .04 .42 .02 .62 .06C.82 .1 .94 .26 1 .4L1 1L0 1Z'],
-    b: [FORMES.goutte, 'M.52 0C.63 .17 .98 .42 .97 .67C.96 .89 .76 1 .49 1C.22 1 .02 .87 .03 .64C.04 .4 .42 .15 .52 0Z'],
-    c: [FORMES.galbe, 'M0 1L0 .56C0 .2 .3 .02 .5 0C.8 .02 1 .25 1 .52L1 1Z']
-  };
-  function defs() {
-    var p = Object.keys(FORMES).map(function (k) { return '<clipPath id="m-' + k + '" clipPathUnits="objectBoundingBox"><path d="' + FORMES[k] + '"/></clipPath>'; }).join('');
-    var v = VIF[DISPO];
-    var vif = '<clipPath id="m-vif" clipPathUnits="objectBoundingBox"><path d="' + v[0] + '">' + (calme ? '' : '<animate attributeName="d" dur="14s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="' + v[0] + ';' + v[1] + ';' + v[0] + '"/>') + '</path></clipPath>';
-    return '<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>' + p + '</defs></svg><svg class="defs" id="defsVif" width="0" height="0" aria-hidden="true" focusable="false"><defs>' + vif + '</defs></svg>';
-  }
-
-  var SCEAU = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor" fill-rule="evenodd"><path d="M50 2a48 48 0 1 0 0 96 48 48 0 1 0 0-96zm0 6a42 42 0 1 1 0 84 42 42 0 1 1 0-84z"/>' +
-    '<path d="M50 46C39.5 37 34.5 23.5 50 7c15.5 16.5 10.5 30 0 39zm0-7.4c6.2-6 8.6-14.4 0-23.6-8.6 9.2-6.2 17.6 0 23.6z"/>' +
-    '<path d="M50 46C39.5 37 34.5 23.5 50 7c15.5 16.5 10.5 30 0 39zm0-7.4c6.2-6 8.6-14.4 0-23.6-8.6 9.2-6.2 17.6 0 23.6z" transform="rotate(120 50 50)"/>' +
-    '<path d="M50 46C39.5 37 34.5 23.5 50 7c15.5 16.5 10.5 30 0 39zm0-7.4c6.2-6 8.6-14.4 0-23.6-8.6 9.2-6.2 17.6 0 23.6z" transform="rotate(240 50 50)"/><circle cx="50" cy="50" r="4.6"/></g></svg>';
-  var KZ = '<a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a>';
   function ici(t) { return '<span class="ici">' + t + '</span>'; }
+  var NOMBRES = ['', 'Une', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six'];
+
+  /* ---------------- les phrases des soins ---------------- */
+  var UN_SOIN = { relaxant: 'un massage relaxant', suedois: 'un massage suédois', californien: 'un massage californien', pierres: 'un massage aux pierres chaudes',
+    ayurvedique: 'un massage ayurvédique', enceinte: 'un massage femme enceinte', reflexo: 'une réflexologie plantaire', visage: 'un massage du visage et du crâne',
+    nuque: 'un massage nuque et épaules', reflexoMains: 'une réflexologie des mains', reflexoCourte: 'une séance pour les pieds fatigués',
+    reflexoEnceinte: 'une réflexologie future maman', shiatsu: 'un shiatsu sur futon', amma: 'un shiatsu assis', doin: 'une initiation au do-in',
+    headspa: 'un head spa', crane: 'un massage du crâne', thai: 'un massage thaï', thaiHuile: 'un massage thaï à l’huile', piedsThai: 'un massage des pieds à la thaïe',
+    abhyanga: 'un abhyanga', kansu: 'un massage au bol kansu', drainage: 'un massage drainant' };
+  function unSoin(k) { return UN_SOIN[k] || ('un ' + min1(S[k][0]) + ' ' + S[k][1]); }
+  function sansArticle(k) { return unSoin(k).replace(/^(un|une) /, ''); }
+  function de(t) { return /^[aeiouyéèêàâîôûh]/i.test(t) ? 'd’' : 'de '; }
+
+  /* ---------------- les photos choisies ---------------- */
+  var HEROS = {
+    massage: ['dos-04', 'dos-01', 'dos-03', 'peau-03', 'dos-02', 'huile-01'],
+    reflexologie: ['pieds-03', 'pieds-01', 'pieds-02'],
+    shiatsu: ['shiatsu-04', 'shiatsu-02', 'shiatsu-01'],
+    headspa: ['tete-04', 'tete-02', 'tete-01'],
+    thai: ['shiatsu-02', 'shiatsu-04', 'dos-04'],
+    ayurveda: ['huile-03', 'huile-01', 'dos-03'],
+    drainage: ['dos-07', 'dos-09', 'peau-03']
+  };
+  var POS = { 'dos-04': [.5, .62], 'dos-01': [.5, .55], 'dos-03': [.5, .5], 'peau-03': [.5, .5], 'dos-02': [.5, .45], 'huile-01': [.5, .4], 'pieds-03': [.5, .6], 'pieds-01': [.5, .5],
+    'shiatsu-04': [.5, .5], 'shiatsu-02': [.5, .45], 'tete-04': [.5, .5], 'tete-02': [.5, .4], 'huile-03': [.5, .5], 'dos-07': [.5, .5], 'dos-06': [.5, .42] };
+  function pos(k) { var p = POS[k] || [.5, .5]; return (p[0] * 100) + '% ' + (p[1] * 100) + '%'; }
+  var heroPerso = sienne();
+  var HERO = heroPerso || tire(HEROS[PRA] || HEROS.massage, 0);
+  var ALT = 'Photo d’illustration : un massage';
 
   /* ---------------- les pages ---------------- */
   var PAGES = [
     { id: 'accueil', nom: 'Accueil' },
     { id: 'soins', nom: cap(TITRE_SOINS[1]) },
-    { id: 'seance', nom: 'Votre séance' },
+    { id: 'rdv', nom: 'Rendez-vous' },
     { id: 'offrir', nom: 'Offrir' },
     { id: 'cabinet', nom: prenom || 'Le cabinet' }
   ];
   var C = {};
 
-  // L'accueil
-  var kicker = '<p class="kick">' + e(metier) + (aVille ? ' <i>' + e(aVille) + '</i>' : '') + '</p>';
-  var hTxt = '<p class="h-txt">' + fr(e(PHRASE)) + '</p>';
-  var hCta = '<div class="h-cta"><a class="bt plein" href="#seance">Composer ma séance</a>' + (tel ? '<a class="bt" href="' + telLien + '">' + e(tel) + '</a>' : '<a class="bt" href="#offrir">Offrir</a>') + '</div>';
-  var hPh = '<div class="h-ph">' + '<div class="mq f-vif' + (heroPerso ? ' perso' : '') + '" id="hMq"><div class="rv" id="hRv">' + img(HERO, heroPerso ? 'Photo de ' + nom : ALT, '(max-width: 900px) 100vw, 50vw', 'eager', HERO === 'dos-06' ? '50% 30%' : '') + '</div></div>' +
-    (heroPerso ? '' : '<span class="illu">photo d’illustration</span>') + '</div>';
-  var hNom = '<h1 class="h-nom" id="hNom" aria-label="' + e(nom) + '"></h1>';
-  var hero = '<section class="hero">' +
-    (DISPO === 'b' ? hPh + '<div class="h-col">' + kicker + hNom + hTxt + hCta + '</div>'
-      : DISPO === 'c' ? '<div class="h-haut">' + kicker + hNom + '</div>' + '<div class="h-bas"><div class="h-g">' + hTxt + '</div>' + hPh + '<div class="h-d">' + hCta + '</div></div>'
-        : '<div class="h-col">' + kicker + hNom + hTxt + hCta + '</div>' + hPh) + '</section>';
+  /* L'accueil */
+  var hero = '<section class="hero" id="hero">' +
+    '<div class="h-photo chaleur" id="hPhoto" data-px="' + (POS[HERO] || [.5, .5])[0] + '" data-py="' + (POS[HERO] || [.5, .5])[1] + '">' +
+    img(HERO, heroPerso ? 'Photo de ' + nom : ALT, '100vw', 'eager', pos(HERO)) + '</div>' +
+    '<div class="h-voile" aria-hidden="true"></div>' +
+    '<div class="h-txt"><p class="kick h-kick">' + e(metier) + (aVille ? ' ' + e(aVille) : '') + '</p>' +
+    '<h1 class="h-nom" id="hNom" aria-label="' + e(nom) + '"></h1>' +
+    '<div class="h-bas"><p class="h-phrase">' + fr(e(PHRASE)) + '</p><a class="bt plein" href="#rdv">Prendre rendez-vous</a></div></div>' +
+    '<p class="h-indice" id="hIndice" aria-hidden="true"><span class="hi-o"></span><span class="hi-ord">Passez la main sur la photo</span><span class="hi-tel">Effleurez la photo</span></p>' +
+    (heroPerso ? '' : '<span class="illu h-illu">photo d’illustration</span>') + '</section>';
 
-  var PH_ENONCE = tire(['peau-01', 'peau-04', 'mains-01', 'peau-02'], 1);
-  var enonce = '<section class="bloc enonce"><div class="l"><p class="gros rx">' + lettres('Une heure où') + ' <span class="pilule"><span class="mq f-coussin"><span class="rv">' + img(PH_ENONCE, '', '', '30vw') + '</span></span></span> ' + lettres('personne ne vous', 12) + ' <em>' + lettres('demande rien.', 30) + '</em></p>' +
-    '<div class="enonce-p ap"><p>' + fr(e(qui + ' vous reçoit ' + (aVille || 'chez vous') + ' pour des ' + MOT + ' de bien-être. On vient pour la détente, pour soi, pour un moment calme ; on repart le corps plus lourd et la tête plus légère.')) + '</p>' +
-    '<p class="petit">' + e(F.rdv || 'Sur rendez-vous') + '.</p></div></div></section>';
+  var enonce = '<section class="bloc enonce"><div class="l"><p class="gros ap">Une heure où personne ne vous demande <em>rien.</em></p>' +
+    '<p class="enonce-p ap">' + fr(e(qui + ' vous reçoit ' + (aVille || '') + ', ' + min1(F.rdv || 'sur rendez-vous') + '.')).replace(/ ,/, ',') + '</p></div></section>';
 
   var GL = SANS_HUILE ? [['shiatsu-01', 'Les mains,', 'patientes.'], ['draps-04', 'Le corps,', 'habillé.'], ['lumiere-04', 'Le temps,', 'devant soi.']]
-    : [['huile-06', 'L’huile,', 'tiède.'], ['mains-05', 'Les mains,', 'lentes.'], ['draps-01', 'Le drap,', 'chaud.']];
+    : [['huile-03', 'L’huile,', 'tiède.'], ['mains-06', 'Les mains,', 'lentes.'], ['draps-04', 'Le drap,', 'chaud.']];
   if (PRA === 'reflexologie') GL[0] = ['pieds-05', 'Les pieds,', 'confiés.'];
   if (PRA === 'headspa') GL[0] = ['tete-04', 'La tête,', 'déposée.'];
-  var glisse = '<section class="glisse-s" aria-label="Le toucher"><div class="gl-piste" data-gl="1">' + GL.map(function (g, i) {
-    return '<figure class="gl g' + i + '">' + masque(g[0], ['galbe', 'goutte', 'coussin'][i], '', '', '(max-width: 900px) 80vw, 34vw') + '<figcaption class="rx"><span>' + lettres(g[1]) + '</span> <em>' + lettres(g[2], 20) + '</em></figcaption></figure>';
+  var trio = '<section class="bloc trio" aria-label="Le toucher"><div class="l tr-g">' + GL.map(function (g, i) {
+    return '<figure class="tr t' + i + '" data-px="' + [.06, -.04, .09][i] + '"><div class="tr-ph chauffe">' + img(g[0], '', '(max-width: 900px) 80vw, 30vw') + '</div>' +
+      '<figcaption class="ap">' + e(g[1]) + ' <em>' + e(g[2]) + '</em></figcaption></figure>';
   }).join('') + '</div></section>';
 
-  var RAISONS = [['Le dos', 'qui tire après la semaine'], ['Les épaules', 'remontées jusqu’aux oreilles'], ['La tête', 'trop pleine pour dormir'], ['Un moment', 'rien qu’à soi, enfin'],
-    PRA === 'headspa' ? ['La nuque', 'raide devant l’écran'] : ['Un ventre', 'qui s’arrondit'], ['Quelqu’un', 'à qui l’offrir']];
-  var raisons = '<section class="bloc raisons"><div class="l r-grille"><div class="r-txt"><p class="kick">Ce qui vous amène</p><ul>' + RAISONS.map(function (r, i) {
-    return '<li class="rx"><span class="d">' + lettres(r[0]) + '</span> <em>' + lettres(r[1], 14) + '</em></li>';
-  }).join('') + '</ul><p class="ap petit-g">' + fr('Quelle que soit la raison, on en parle deux minutes au début : la séance s’accorde à ce que vous ressentez ce jour-là.') + '</p></div>' +
-    '<div class="r-ph" data-px=".08">' + masque(tire(['peau-07', 'peau-06', 'dos-10', 'peau-08'], 2), 'hanche', 'grand', '', '(max-width: 900px) 90vw, 36vw') + '<span class="illu">photo d’illustration</span></div></div></section>';
+  var liste = '<section class="bloc liste" id="liste"><div class="l"><p class="kick ap">Au choix</p><ul class="ls">' + SOINS.map(function (s, i) {
+    return '<li class="ap"><a href="#soins" data-ancre="soin-' + s.k + '" data-ph="' + s.ph + '"><span class="ls-n">' + e(s.n) + ' <em>' + e(s.i) + '</em></span>' +
+      '<span class="ls-t">' + fr(e(s.t.split(/\. |: /)[0].replace(/\.$/, ''))) + '.</span><span class="ls-ph">' + img(s.ph, '', '120px') + '</span></a></li>';
+  }).join('') + '</ul><a class="lien ap" href="#soins">Tout voir, en détail</a></div>' +
+    '<div class="flotte" id="flotte" aria-hidden="true">' + SOINS.map(function (s) { return '<span data-ph="' + s.ph + '">' + img(s.ph, '', '30vw') + '</span>'; }).join('') + '</div></section>';
 
-  function ligneSoin(s, i, court) {
-    var f = ['goutte', 'epaule', 'coussin', 'galbe', 'hanche', 'goutte'][i % 6];
-    return '<article class="soin s' + (i % 3) + (court ? ' court' : '') + '" id="soin-' + s.k + '">' +
-      '<div class="s-ph">' + masque(s.ph, f, '', '', '(max-width: 900px) 90vw, 40vw') + '</div>' +
-      '<div class="s-txt">' + titre(s.n, s.i, 's-t', 'h3') + '<p>' + fr(e(s.t)) + '</p>' +
-      '<p class="s-meta">' + ici('Ici, sa durée et son prix') + '</p>' +
-      '<a class="lien" href="#seance" data-soin="' + s.k + '">Choisir ce soin <span aria-hidden="true">→</span></a></div></article>';
-  }
-  var apercuSoins = '<section class="bloc soins-a"><div class="l"><div class="tete-bloc">' + titre(TITRE_SOINS[0], TITRE_SOINS[1]) + '<a class="lien" href="#soins">Tout voir <span aria-hidden="true">→</span></a></div>' +
-    '<ol class="liste-soins">' + SOINS.slice(0, 4).map(function (s, i) {
-      return '<li class="ap"><a href="#soins" data-ancre="soin-' + s.k + '"><span class="ls-n"><span class="d">' + e(s.n) + '</span> <em>' + e(s.i) + '</em></span><span class="ls-t">' + fr(e(s.t.split(/\. /)[0].replace(/\.$/, ''))) + '.</span><span class="ls-ph">' + masque(s.ph, 'goutte', '', '', '200px') + '</span></a></li>';
-    }).join('') + '</ol></div></section>';
+  var ZONES = [['nuque', 'La nuque', [[50, 8]], 'à la nuque'], ['epaules', 'Les épaules', [[22, 16], [78, 15]], 'aux épaules'], ['haut', 'Le haut du dos', [[38, 31], [63, 31]], 'en haut du dos'],
+    ['milieu', 'Le milieu du dos', [[50, 48]], 'au milieu du dos'], ['bas', 'Le bas du dos', [[50, 70]], 'en bas du dos']];
+  var ZONES_PLUS = [['tete', 'La tête', 'à la tête'], ['bras', 'Les bras', 'aux bras'], ['jambes', 'Les jambes', 'aux jambes'], ['pieds', 'Les pieds', 'aux pieds']];
+  var appel = '<section class="bloc appel"><div class="l ap-g"><div class="ap-ph chaleur" id="appelPh" data-px=".5" data-py=".42" data-taches="1">' + img('dos-06', 'Un dos allongé, des mains posées sur le bas du dos', '(max-width: 900px) 80vw, 34vw', 'lazy', pos('dos-06')) + '</div>' +
+    '<div class="ap-txt"><p class="gros ap">La nuque, les épaules, le bas du dos&nbsp;?</p><p class="ap">' + fr('Montrez où ça tire, choisissez la durée et la pression : votre message s’écrit tout seul.') + '</p><a class="bt plein ap" href="#rdv">Écrire ma demande</a></div></div></section>';
 
-  var tension = '<section class="bloc tension-a"><div class="nappe"><div class="l t-grille"><div class="t-ph">' + masque('dos-06', 'galbe', '', 'Un dos allongé, des mains posées sur le bas du dos', '(max-width: 900px) 70vw, 30vw', null, '50% 30%') +
-    '<span class="chaleur c1"></span><span class="chaleur c2"></span></div><div class="t-txt">' + titre('Où sentez-vous', 'la tension ?') +
-    '<p>' + fr((PRA === 'reflexologie' ? 'La séance passe par les pieds, mais dites où le corps tire : ' : 'Touchez la photo : ') + 'la nuque, les épaules, le bas du dos. Puis la durée, la pression' + (SANS_HUILE ? '' : ', l’huile ou non') + '. Votre demande s’écrit toute seule, et part de votre téléphone.') + '</p><a class="bt clair" href="#seance">Composer ma séance</a></div></div></div></section>';
+  var offrirA = '<section class="bloc clair offrir-a"><div class="l of-g"><div class="of-txt"><p class="kick ap">' + (OCCASION.n ? 'Bientôt ' + e(OCCASION.n) : 'Un cadeau') + '</p><p class="gros ap">' + fr(e(OCCASION.t)) + '</p>' +
+    '<a class="bt plein ap" href="#offrir">Écrire un bon cadeau</a></div><a class="of-carte ap" href="#offrir" aria-label="Écrire un bon cadeau"><span class="bon"><span class="bn-k">Bon cadeau</span><span class="bn-p">Pour</span><span class="bn-n">Camille</span><span class="bn-d">' + e('Une heure ' + de(UN.replace(/^(un|une) /, '')) + UN.replace(/^(un|une) /, '')) + '</span><span class="bn-s">' + e(nom) + '</span><span class="goutte" aria-hidden="true"></span></span></a></div></section>';
 
-  var offrirA = '<section class="bloc offrir-a"><div class="l o-grille"><div class="o-txt">' + titre('Offrir', 'une heure') + '<p>' + fr(e(OCCASION.t)) + '</p><a class="bt plein" href="#offrir">Écrire un bon cadeau</a></div>' +
-    '<a class="o-carte ap" href="#offrir" aria-label="Écrire un bon cadeau"><span class="oc-k">Bon cadeau</span><span class="oc-p">Un moment pour</span><span class="oc-n">Camille</span><span class="oc-d">' + e(UN) + ' chez ' + e(nom) + '</span>' + masque('huile-05', 'goutte', 'oc-ph', '', '180px') + '</a></div></section>';
+  C.accueil = hero + enonce + trio + liste + appel + offrirA;
 
-  C.accueil = hero + enonce + glisse + raisons + apercuSoins + tension + offrirA;
+  /* Les soins */
+  function teteP(kick, t, chapo) { return '<header class="tp"><div class="l"><p class="kick ap">' + kick + '</p><h1 class="tp-t ap">' + t + '</h1>' + (chapo ? '<p class="chapo ap">' + chapo + '</p>' : '') + '</div></header>'; }
+  C.soins = teteP(e(metier) + (aVille ? ' ' + e(aVille) : ''), e(NOMBRES[SOINS.length] || 'Plusieurs') + ' façons de <em>lâcher prise.</em>', fr(e(PHRASE))) +
+    '<section class="bloc soins-l"><div class="l">' + SOINS.map(function (s, i) {
+      return '<article class="soin s' + (i % 2) + '" id="soin-' + s.k + '"><div class="s-ph chauffe" data-px="' + (i % 2 ? -.05 : .05) + '">' + img(s.ph, '', '(max-width: 900px) 92vw, 44vw') + '</div>' +
+        '<div class="s-txt"><h2 class="s-t ap">' + e(s.n) + ' <em>' + e(s.i) + '</em></h2><p class="ap">' + fr(e(s.t)) + '</p><p class="s-meta ap">' + ici('Ici, sa durée et son prix') + '</p>' +
+        '<a class="lien ap" href="#rdv" data-soin="' + s.k + '">Choisir celui-ci</a></div></article>';
+    }).join('') + '</div></section>' +
+    '<section class="bloc fin"><div class="l"><p class="gros ap">Pas sûr de votre <em>choix&nbsp;?</em></p><p class="ap">' + fr('Dites juste où ça tire et combien de temps vous avez : ' + e(qui) + ' vous conseille.') + '</p><a class="bt plein ap" href="#rdv">Écrire ma demande</a></div></section>';
 
-  // Les soins
-  C.soins = '<section class="tete-page"><div class="l">' + '<p class="kick">' + e(metier) + (aVille ? ' <i>' + e(aVille) + '</i>' : '') + '</p>' + titre(TITRE_SOINS[0], TITRE_SOINS[1], 'geant', 'h1') +
-    '<p class="chapo ap">' + fr(e(PHRASE)) + '</p></div></section>' +
-    '<section class="bloc soins-l"><div class="l">' + SOINS.map(function (s, i) { return ligneSoin(s, i); }).join('') +
-    '<p class="note-soins ap">' + fr('Les soins, leurs durées et leurs prix se règlent selon ce que propose ' + e(qui) + ' : cette liste est un point de départ.') + '</p></div></section>' +
-    '<section class="bloc fin-page"><div class="l">' + titre('Pas sûr', 'de votre choix ?') + '<p class="ap">' + fr('Dites simplement où ça tire et combien de temps vous avez : ' + e(qui) + ' vous dira ce qui vous ira le mieux.') + '</p><a class="bt plein" href="#seance">Composer ma séance</a></div></section>';
-
-  // Votre séance (jeu 1)
-  var ZONES = [['nuque', 'La nuque', [[50, 7]], 'sur la nuque', 4], ['epaules', 'Les épaules', [[15, 13], [85, 11]], 'sur les épaules', 15.5], ['haut', 'Le haut du dos', [[34, 27], [67, 27]], 'sur le haut du dos', 28.5],
-    ['milieu', 'Le milieu du dos', [[50, 44]], 'au milieu du dos', 44], ['bas', 'Le bas du dos', [[50, 66]], 'sur le bas du dos', 63]];
-  var ZONES_PLUS = [['tete', 'La tête', 'sur la tête'], ['visage', 'Le visage', 'sur le visage'], ['bras', 'Les bras', 'sur les bras'], ['jambes', 'Les jambes', 'sur les jambes'], ['pieds', 'Les pieds', 'sur les pieds']];
-  var PRESSIONS = ['effleurée', 'douce', 'enveloppante', 'appuyée'];
-  var DUREES = [['30', '30 min', 'Une demi-heure'], ['45', '45 min', 'Trois quarts d’heure'], ['60', '1 h', 'Une heure'], ['90', '1 h 30', 'Une heure et demie']];
-  var HUILES = SANS_HUILE ? (PRA === 'thai' ? [['habille', 'Habillé, sans huile', 'habillé, sans huile'], ['huile', 'À l’huile', 'à l’huile']] : [['habille', 'Habillé, sans huile', 'habillé, sans huile']])
-    : [['huile', 'Avec huile', 'avec huile'], ['neutre', 'Huile sans parfum', 'avec une huile sans parfum'], ['sans', 'Sans huile', 'sans huile']];
-  var LIEUX = [['cabinet', 'Au cabinet', 'au cabinet'], ['domicile', 'À domicile', 'chez moi'], ['voir', 'À voir ensemble', '']];
-  var MOMENTS = [['semaine', 'En semaine', 'plutôt en semaine'], ['soir', 'En fin de journée', 'plutôt en fin de journée'], ['samedi', 'Le samedi', 'plutôt un samedi'], ['souple', 'Je suis souple', '']];
-  function puces(id, L, act) { return '<div class="puces" id="' + id + '" role="group">' + L.map(function (x, i) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (i === act) + '">' + e(x[1]) + '</button>'; }).join('') + '</div>'; }
+  /* Le rendez-vous : une phrase à compléter */
+  var PRESSIONS = [['0', 'effleurée'], ['1', 'douce'], ['2', 'enveloppante'], ['3', 'appuyée']];
+  var DUREES = [['30', 'une demi-heure'], ['45', 'trois quarts d’heure'], ['60', 'une heure'], ['90', 'une heure et demie']];
+  var HUILES = SANS_HUILE ? (PRA === 'thai' ? [['habille', 'habillé, sans huile'], ['huile', 'à l’huile']] : [['habille', 'habillé, sans huile']])
+    : [['huile', 'avec huile'], ['neutre', 'avec une huile sans parfum'], ['sans', 'sans huile']];
+  var LIEUX = [['cabinet', 'au cabinet'], ['domicile', 'chez moi'], ['voir', 'où c’est possible']];
+  var MOMENTS = [['souple', 'quand vous pouvez'], ['semaine', 'plutôt en semaine'], ['soir', 'plutôt en fin de journée'], ['samedi', 'plutôt un samedi']];
+  function choix(id, L, act, lab) { return '<span class="ch"><select id="' + id + '" aria-label="' + e(lab) + '">' + L.map(function (x, i) { return '<option value="' + x[0] + '"' + (i === act ? ' selected' : '') + '>' + e(x[1]) + '</option>'; }).join('') + '</select></span>'; }
+  function nw(h) { return '<span class="nw">' + h + '</span>'; }
+  function champ(id, ph, lab, max) { return '<input class="in" type="text" id="' + id + '" placeholder="' + e(ph) + '" aria-label="' + e(lab) + '" maxlength="' + (max || 30) + '" autocomplete="off">'; }
   var envoi = function (id) {
     return '<div class="envoi" id="' + id + '">' + (smsNum ? '<a class="bt plein" data-envoi="sms" href="#">Envoyer par SMS</a>' : '') + (mail ? '<a class="bt' + (smsNum ? '' : ' plein') + '" data-envoi="mail" href="#">Envoyer par mail</a>' : '') +
-      (!smsNum && !mail ? '<button type="button" class="bt plein" data-envoi="copie">Copier le message</button>' : '') + (tel ? '<a class="bt" href="' + telLien + '">Appeler, ' + e(tel) + '</a>' : '') + '</div>' +
-      '<p class="envoi-n">' + fr('Rien ne part tout seul : le message s’ouvre sur votre téléphone, vous le relisez, vous l’envoyez.') + '</p>';
+      (!smsNum && !mail ? '<button type="button" class="bt plein" data-envoi="copie">Copier le message</button>' : '') + (tel ? '<a class="bt" href="' + telLien + '">Appeler</a>' : '') + '</div>' +
+      '<p class="envoi-n">' + fr('Le message s’ouvre sur votre téléphone : vous le relisez, vous l’envoyez.') + '</p>';
   };
-  C.seance = '<section class="tete-page"><div class="l">' + '<p class="kick">Composer</p>' + titre('Votre', 'séance', 'geant', 'h1') +
-    '<p class="chapo ap">' + fr((PRA === 'reflexologie' ? 'Le travail se fait par les pieds ; montrez quand même où ça tire, ' + e(qui) + ' en tiendra compte. Choisissez la durée et la pression. ' : 'Montrez où ça tire, choisissez la durée et la pression. ') + e(qui) + ' reçoit votre demande telle quelle, et vous répond avec ses disponibilités et son tarif.') + '</p></div></section>' +
-    '<section class="bloc compo"><div class="l c-grille">' +
-    '<div class="c-corps"><p class="c-q">Où sentez-vous la tension ?</p><div class="corps"><div class="mq f-coussin corps-mq"><div class="rv">' + img('dos-06', 'Un dos allongé sur une table de massage, vu de dessus', '(max-width: 900px) 92vw, 40vw', 'lazy', '50% 40%') + '</div>' +
-    ZONES.map(function (z) { return z[2].map(function (p, j) { return '<span class="chaleur z-' + z[0] + '" style="left:' + p[0] + '%;top:' + p[1] + '%"></span>'; }).join(''); }).join('') + '</div>' +
-    ZONES.map(function (z) { return '<button type="button" class="zone" data-z="' + z[0] + '" aria-pressed="false" style="left:50%;top:' + z[4] + '%">' + e(z[1]) + '</button>'; }).join('') + '</div>' +
-    '<div class="puces plus" id="cPlus">' + ZONES_PLUS.map(function (z) { return '<button type="button" data-z="' + z[0] + '" aria-pressed="false">' + e(z[1]) + '</button>'; }).join('') + '<button type="button" data-z="partout" aria-pressed="false">Partout, je veux juste me poser</button></div>' +
-    (PRA === 'reflexologie' ? '<p class="petit">' + fr('La séance se fait sur les pieds : dites simplement où ça tire, ' + e(qui) + ' en tiendra compte.') + '</p>' : '') + '</div>' +
-    '<div class="c-choix">' +
-    '<div class="c-b"><p class="c-q">Le soin</p>' + puces('cSoin', SOINS.map(function (s) { return [s.k, s.n + ' ' + s.i]; }), 0) + '</div>' +
-    '<div class="c-b"><p class="c-q">La durée</p>' + puces('cDuree', DUREES, 2) + '</div>' +
-    '<div class="c-b"><p class="c-q">La pression</p><div class="pression"><span class="p-mot" id="pMot" aria-live="polite">douce</span><input type="range" id="cPression" min="0" max="3" step="1" value="1" aria-label="La pression, de effleurée à appuyée"><div class="p-bornes"><span>effleurée</span><span>appuyée</span></div></div></div>' +
-    '<div class="c-b"><p class="c-q">' + (SANS_HUILE && HUILES.length === 1 ? 'La tenue' : 'L’huile') + '</p>' + puces('cHuile', HUILES, 0) + '</div>' +
-    '<div class="c-b"><p class="c-q">Où</p>' + puces('cLieu', LIEUX, 0) + '</div>' +
-    '<div class="c-b"><p class="c-q">Quand</p>' + puces('cMoment', MOMENTS, 3) + '</div>' +
-    '<div class="c-b c-champs"><label>Votre prénom<input type="text" id="cPrenom" autocomplete="given-name" maxlength="40" placeholder="Votre prénom"></label><label>Un mot, si vous voulez<textarea id="cMot" rows="2" maxlength="300" placeholder="Une première fois, une douleur à signaler, une grossesse..."></textarea></label></div>' +
-    '</div></div>' +
-    '<div class="l"><div class="recap"><p class="kick">Votre séance</p><p class="phrase" id="cPhrase" aria-live="polite"></p>' + envoi('cEnvoi') + '</div></div></section>';
+  var soinsL = SOINS.map(function (s) { return [s.k, unSoin(s.k)]; });
+  var bonjour = 'Bonjour' + (prenom ? ' ' + prenom : '') + ',';
+  C.rdv = teteP('Votre demande', 'Où ça <em>tire&nbsp;?</em>', fr((PRA === 'reflexologie' ? 'La séance passe par les pieds, mais montrez où le corps tire, ' : 'Touchez la photo, ') + 'puis complétez la phrase.')) +
+    '<section class="bloc compo"><div class="l c-g">' +
+    '<div class="c-corps"><div class="corps chaleur" id="corps" data-px=".5" data-py=".42" data-taches="1">' + img('dos-06', 'Un dos allongé sur une table de massage, vu de dessus', '(max-width: 900px) 92vw, 40vw', 'lazy', pos('dos-06')) +
+    ZONES.map(function (z) { return z[2].map(function (p) { return '<button type="button" class="pt" data-z="' + z[0] + '" aria-pressed="false" aria-label="' + e(z[1]) + '" style="left:' + p[0] + '%;top:' + p[1] + '%"><span></span></button>'; }).join(''); }).join('') + '</div>' +
+    '<div class="zl" id="zl">' + ZONES.concat(ZONES_PLUS.map(function (z) { return [z[0], z[1]]; })).map(function (z) { return '<button type="button" data-z="' + z[0] + '" aria-pressed="false">' + e(z[1]) + '</button>'; }).join('') + '</div></div>' +
+    '<div class="c-phrase"><p class="phr" id="phr">' + e(bonjour) + ' je voudrais ' + nw(choix('rSoin', soinsL, 0, 'Le soin')) + ' ' + nw('<span id="rDe">d’</span>' + choix('rDuree', DUREES, 2, 'La durée') + ',') +
+    ' pression ' + nw(choix('rPression', PRESSIONS, 1, 'La pression') + ',') + ' ' + nw(choix('rHuile', HUILES, 0, SANS_HUILE && HUILES.length === 1 ? 'La tenue' : 'L’huile') + ',') + ' ' + nw(choix('rLieu', LIEUX, 0, 'Le lieu') + ',') + ' ' + nw(choix('rMoment', MOMENTS, 0, 'Le moment') + '.') +
+    '<span class="zph" id="zph" hidden> Ça tire surtout <b id="zt"></b>.</span>' +
+    ' Moi, c’est ' + nw(champ('rPrenom', 'votre prénom', 'Votre prénom', 40) + '.') + '</p>' +
+    '<label class="mot">Un mot de plus, si vous voulez<textarea id="rMot" rows="2" maxlength="300" placeholder="Une première fois, une grossesse, une douleur à signaler..."></textarea></label>' + envoi('rEnvoi') + '</div></div></section>';
 
-  // Offrir (jeu 2)
-  C.offrir = '<section class="tete-page"><div class="l"><p class="kick">' + (OCCASION.n ? 'Bientôt ' + e(OCCASION.n) : 'Bon cadeau') + '</p>' + titre('Offrir', 'un moment', 'geant', 'h1') +
-    '<p class="chapo ap">' + fr(e(OCCASION.t)) + ' ' + fr('Écrivez le prénom : le bon se compose sous vos yeux.') + '</p></div></section>' +
-    '<section class="bloc cadeau"><div class="l k-grille"><div class="carte" id="carte"><div class="k-fond"></div>' + masque(tire(['huile-04', 'huile-06', 'draps-05', 'mains-02'], 3), 'goutte', 'k-ph', '', '(max-width: 900px) 40vw, 18vw') +
-    '<p class="k-k">Bon cadeau</p><p class="k-p">Un moment pour</p><p class="k-n" id="kNom"></p><p class="k-d" id="kDesc"></p><p class="k-de" id="kDe"></p><p class="k-m" id="kMot"></p><p class="k-sig">' + e(nom) + (ville ? ', ' + e(ville) : '') + '</p></div>' +
-    '<div class="k-choix"><label class="k-gros">Pour qui ?<input type="text" id="kPour" maxlength="28" placeholder="Son prénom" autocomplete="off"></label>' +
-    '<div class="c-b"><p class="c-q">Le soin</p>' + puces('kSoin', SOINS.map(function (s) { return [s.k, s.n + ' ' + s.i]; }), 0) + '</div>' +
-    '<div class="c-b"><p class="c-q">La durée</p>' + puces('kDuree', DUREES, 2) + '</div>' +
-    '<label>De la part de<input type="text" id="kDePart" maxlength="40" placeholder="Votre prénom" autocomplete="given-name"></label>' +
-    '<label>Un mot sur le bon<input type="text" id="kMotIn" maxlength="80" placeholder="Pour souffler un peu. Joyeux Noël !"></label>' + envoi('kEnvoi') + '</div></div></section>' +
-    '<section class="bloc fin-page"><div class="l">' + titre('Comment', 'ça se passe') + '<p class="ap">' + fr('Vous envoyez la demande, ' + e(qui) + ' vous répond avec le prix et la façon de régler. Le bon se remet en main propre ou s’envoie, à imprimer. La date du rendez-vous, c’est la personne qui la choisit.') + '</p></div></section>';
+  /* Offrir */
+  C.offrir = teteP(OCCASION.n ? 'Bientôt ' + e(OCCASION.n) : 'Bon cadeau', 'Une heure, à <em>son nom.</em>', fr(e(OCCASION.t))) +
+    '<section class="bloc cadeau"><div class="l k-g"><div class="k-carte"><div class="bon grand" id="bon"><span class="bn-k">Bon cadeau</span><span class="bn-p">Pour</span><span class="bn-n" id="kNom"></span>' +
+    '<span class="bn-d" id="kDesc"></span><span class="bn-de" id="kDe"></span><span class="bn-m" id="kMot"></span><span class="bn-s">' + e(nom) + (ville ? ', ' + e(ville) : '') + '</span><span class="goutte" aria-hidden="true"></span></div></div>' +
+    '<div class="k-phrase"><p class="phr">J’offre ' + nw(choix('kSoin', soinsL, 0, 'Le soin')) + ' ' + nw('<span id="kDeP">d’</span>' + choix('kDuree', DUREES, 2, 'La durée')) + ' à ' + nw(champ('kPour', 'son prénom', 'Pour qui', 24) + ',') +
+    ' de la part de ' + nw(champ('kDePart', 'votre prénom', 'De la part de', 30) + '.') + ' Sur le bon&nbsp;: ' + nw(champ('kMotIn', 'un petit mot', 'Un mot sur le bon', 60) + '.') + '</p>' + envoi('kEnvoi') + '</div></div></section>' +
+    '<section class="bloc fin"><div class="l"><p class="gros ap">Et <em>ensuite&nbsp;?</em></p><p class="ap">' + fr(e(qui) + ' vous répond avec le prix et la façon de régler. Le bon se remet en main propre ou s’imprime ; la date, c’est la personne qui la choisit.') + '</p></div></section>';
 
-  // Le cabinet
+  /* Le cabinet */
   var portrait = sienne();
   var faits = apropos.length ? apropos.map(function (a) { return '<li class="ap">' + e(a) + '</li>'; }).join('')
-    : ['Ici, depuis quand ' + elle + ' masse', 'Ici, ses formations', 'Ici, ce qui ' + (fem ? 'la' : 'le') + ' rend ' + (fem ? 'heureuse' : 'heureux') + ' dans ce métier'].map(function (a) { return '<li class="ap vide">' + e(a) + '</li>'; }).join('');
+    : ['Ici, depuis quand ' + elle + ' masse', 'Ici, ses formations', 'Ici, ce qu’' + elle + ' aime dans ce métier'].map(function (a) { return '<li class="ap">' + ici(e(a)) + '</li>'; }).join('');
   var lieuPh = PERSO.slice(persoPris, persoPris + 6);
   var FAQ = [
-    [SANS_HUILE ? 'Comment s’habiller ?' : 'Faut-il se déshabiller ?', SANS_HUILE ? 'Venez en vêtements souples et confortables, sans ceinture : la séance se fait habillé.' : 'Pour un massage à l’huile, on garde ses sous-vêtements, et un drap couvre toujours ce qui n’est pas massé. Vous dites ce qui vous va : tout s’adapte.'],
-    ['Et si je n’ai jamais fait ça ?', 'Rien à savoir, rien à préparer. On en parle avant ; la pression se règle pendant la séance, il suffit de le dire.'],
-    ['Je suis enceinte, c’est possible ?', 'Souvent oui, avec des gestes adaptés et une position sur le côté. Parlez-en d’abord à votre sage-femme ou à votre médecin, et dites-le en prenant rendez-vous.'],
-    ['Combien de temps prévoir ?', 'La durée du soin, plus une dizaine de minutes pour arriver, parler et revenir doucement. Pas de rendez-vous juste après, si vous pouvez.'],
-    ['Est-ce un soin médical ?', 'Non. C’est un moment de bien-être et de détente : il ne remplace pas un avis ni un traitement médical.'],
-    ['Peut-on offrir une séance ?', 'Oui : le bon cadeau s’écrit à son nom, à la page Offrir.']];
+    [SANS_HUILE ? 'Comment s’habiller ?' : 'Faut-il se déshabiller ?', SANS_HUILE ? 'Des vêtements souples, sans ceinture : la séance se fait habillé.' : 'On garde ses sous-vêtements, et un drap couvre ce qui n’est pas massé. Tout s’adapte à ce qui vous va.'],
+    ['C’est ma première fois.', 'Rien à préparer. On en parle avant, et la pression se règle pendant la séance : il suffit de le dire.'],
+    ['Et pendant la grossesse ?', 'Souvent possible, sur le côté, avec des gestes adaptés. Demandez d’abord l’accord de votre sage-femme ou de votre médecin.'],
+    ['Est-ce un soin médical ?', 'Non. C’est un moment de détente : il ne remplace ni un avis ni un traitement médical.']];
   var lieuxTxt = communes.length ? '<ul class="communes">' + communes.map(function (c) { return '<li>' + e(c) + '</li>'; }).join('') + '</ul>' : '<p>' + ici('Ici, votre adresse et les communes où vous vous déplacez') + '</p>';
-  C.cabinet = '<section class="tete-page qui"><div class="l q-grille"><div class="q-txt"><p class="kick">Qui vous accueille</p>' + titre(prenom ? '' : '', prenom || nom, 'geant', 'h1') +
-    (mots ? '<blockquote class="mots ap">« ' + fr(e(mots)) + ' »</blockquote>' : '<div class="mots vide ap"><p>' + ici('Ici, vos mots') + '</p><p>' + fr('Votre parcours, ce qui vous a menée à ce métier, ce que vous aimez dans une séance. Quelques lignes suffisent.').replace('menée', fem ? 'menée' : 'mené') + '</p></div>') +
-    '<ul class="faits">' + faits + '</ul></div>' +
-    '<div class="q-ph">' + (portrait ? masque(portrait, 'galbe', 'grand', 'Photo de ' + nom, '(max-width: 900px) 90vw, 36vw') : masque(tire({ reflexologie: ['pieds-02', 'mains-05'], headspa: ['tete-03', 'mains-05'] }[PRA] || ['mains-05', 'mains-01', 'lumiere-02', 'draps-03'], 3), 'galbe', 'grand', '', '(max-width: 900px) 90vw, 36vw') + '<span class="illu">photo d’illustration : ici, votre portrait</span>') + '</div></div></section>' +
-    (lieuPh.length ? '<section class="bloc lieu"><div class="l">' + titre('Le', 'lieu') + '<div class="lieu-ph n' + Math.min(lieuPh.length, 6) + '">' + lieuPh.map(function (p, i) { return masque(p, ['coussin', 'goutte', 'galbe', 'hanche', 'coussin', 'epaule'][i], '', 'Photo de ' + nom, '(max-width: 900px) 50vw, 30vw'); }).join('') + '</div></div></section>' : '') +
-    '<section class="bloc tarifs"><div class="l t2-grille">' + titre('Les', 'tarifs') + '<ul class="tarifs-l">' + (tarifs.length ? tarifs.map(function (t) { return '<li class="ap"><span class="t-n">' + e(t.titre || '') + '</span><span class="t-d">' + e(t.duree || '') + '</span><span class="t-p">' + e(t.prix || '') + '</span></li>'; }).join('')
-      : SOINS.slice(0, 4).map(function (s) { return '<li class="ap"><span class="t-n">' + e(s.n + ' ' + s.i) + '</span><span class="t-d">' + ici('durée') + '</span><span class="t-p">' + ici('Ici, le prix') + '</span></li>'; }).join('')) + '</ul></div></section>' +
-    '<section class="bloc faq"><div class="l f-grille">' + titre('Les questions', 'qu’on se pose') + '<div class="faq-l">' + FAQ.map(function (q, i) { return '<details class="ap"' + (i === 0 ? ' open' : '') + '><summary>' + fr(e(q[0])) + '</summary><p>' + fr(e(q[1])) + '</p></details>'; }).join('') + '</div></div></section>' +
-    '<section class="bloc venir"><div class="l"><p class="kick">Venir</p><p class="v-ville rx" style="font-size:min(15vw,' + (150 / Math.max(6, Array.from(ville || 'Votre ville').length)).toFixed(2) + 'vw)">' + lettres(ville || 'Votre ville') + '</p><div class="v-grille"><div><p class="petit-g">' + e(F.rdv || 'Sur rendez-vous') + '.</p>' + lieuxTxt + '</div>' +
-    '<div class="v-tel">' + (tel ? '<a class="v-num" href="' + telLien + '">' + e(tel) + '</a>' : ici('Ici, votre numéro')) + (mail ? '<a class="v-mail" href="mailto:' + e(mail) + '">' + e(mail) + '</a>' : '') + '<a class="bt plein" href="#seance">Composer ma séance</a></div></div></div></section>';
+  var portraitK = portrait || tire({ reflexologie: ['pieds-02', 'mains-05'], headspa: ['tete-03', 'mains-05'] }[PRA] || ['mains-06', 'mains-03', 'lumiere-02', 'peau-01'], 3);
+  C.cabinet = teteP(e(metier), (fem ? 'Celle' : 'Celui') + ' qui vous <em>reçoit.</em>', '') +
+    '<section class="bloc qui"><div class="l q-g"><div class="q-ph chauffe">' + img(portraitK, portrait ? 'Photo de ' + nom : '', '(max-width: 900px) 92vw, 40vw') + (portrait ? '' : '<span class="illu">photo d’illustration : ici, votre portrait</span>') + '</div>' +
+    '<div class="q-txt">' + (mots ? '<blockquote class="mots ap">' + fr(e(mots)) + '</blockquote>' : '<div class="mots ap">' + ici('Ici, vos mots : votre parcours, ce que vous aimez dans une séance. Quelques lignes suffisent.') + '</div>') +
+    '<ul class="faits">' + faits + '</ul></div></div></section>' +
+    (lieuPh.length ? '<section class="bloc lieu"><div class="l"><p class="kick ap">Le lieu</p><div class="lieu-g n' + Math.min(lieuPh.length, 6) + '">' + lieuPh.map(function (p) { return '<div class="chauffe">' + img(p, 'Photo de ' + nom, '(max-width: 900px) 50vw, 30vw') + '</div>'; }).join('') + '</div></div></section>' : '') +
+    '<section class="bloc tarifs"><div class="l t-g"><p class="gros ap">Les <em>tarifs</em></p><ul class="tl">' + (tarifs.length ? tarifs.map(function (t) { return '<li class="ap"><span class="t-n">' + e(t.titre || '') + '</span><span class="t-d">' + e(t.duree || '') + '</span><span class="t-p">' + e(t.prix || '') + '</span></li>'; }).join('')
+      : SOINS.slice(0, 4).map(function (s) { return '<li class="ap"><span class="t-n">' + e(s.n + ' ' + s.i) + '</span><span class="t-d">' + ici('durée') + '</span><span class="t-p">' + ici('prix') + '</span></li>'; }).join('')) + '</ul></div></section>' +
+    '<section class="bloc faq"><div class="l f-g"><p class="gros ap">Bon à <em>savoir</em></p><div class="fl">' + FAQ.map(function (q) { return '<details class="ap"><summary>' + fr(e(q[0])) + '</summary><p>' + fr(e(q[1])) + '</p></details>'; }).join('') + '</div></div></section>' +
+    '<section class="bloc venir"><div class="l"><p class="kick ap">Venir</p><p class="v-ville ap">' + e(ville || 'Votre ville') + '</p><div class="v-g"><div><p class="ap">' + e(F.rdv || 'Sur rendez-vous') + '.</p>' + lieuxTxt + '</div>' +
+    '<div class="v-tel ap">' + (tel ? '<a class="v-num" href="' + telLien + '">' + e(tel) + '</a>' : ici('Ici, votre numéro')) + (mail ? '<a class="v-mail" href="mailto:' + e(mail) + '">' + e(mail) + '</a>' : '') + '</div></div></div></section>';
 
   /* ---------------- la page entière ---------------- */
   var apercu = F.apercu || ('Aperçu préparé pour ' + nom + '. Textes, photos, couleurs, pages : tout se modifie selon vos goûts.');
-  var navHtml = PAGES.map(function (p) { return '<a href="#' + p.id + '" data-lien="' + p.id + '">' + e(p.nom) + '</a>'; }).join('');
-  var PLUS = { massage: ['Les cartes et forfaits', 'Le massage en duo', 'Les entreprises', 'Les ateliers d’auto-massage', 'Les avis de vos clients', 'Le journal du bien-être'],
-    reflexologie: ['Les forfaits de séances', 'La réflexologie pour les ados', 'Les entreprises', 'Les ateliers', 'Les avis de vos clients', 'Le journal'],
-    shiatsu: ['Les ateliers de do-in', 'Le shiatsu en entreprise', 'Les forfaits', 'Les avis', 'Les saisons du shiatsu', 'Le journal'],
-    headspa: ['Les rituels à deux', 'Les cartes cadeaux', 'Les produits utilisés', 'Les avis', 'Les forfaits', 'Le journal'],
-    thai: ['Les forfaits', 'Le massage en duo', 'Les entreprises', 'Les avis', 'L’histoire du massage thaï', 'Le journal'],
-    ayurveda: ['Les huiles utilisées', 'Les forfaits', 'Les saisons de l’ayurvéda', 'Les avis', 'Les ateliers', 'Le journal'],
-    drainage: ['Les forfaits', 'Les soins du visage', 'Les avis', 'Les conseils entre deux séances', 'Les entreprises', 'Le journal'] }[PRA];
+  var PLUS = { massage: ['Les cartes et forfaits', 'Le massage en duo', 'Les entreprises', 'Les ateliers d’auto-massage', 'Les avis de vos clients', 'Le journal'],
+    reflexologie: ['Les forfaits de séances', 'Les ados', 'Les entreprises', 'Les ateliers', 'Les avis de vos clients', 'Le journal'],
+    shiatsu: ['Les ateliers de do-in', 'Les entreprises', 'Les forfaits', 'Les avis', 'Les saisons du shiatsu', 'Le journal'],
+    headspa: ['Les rituels à deux', 'Les produits utilisés', 'Les avis', 'Les forfaits', 'Le journal'],
+    thai: ['Les forfaits', 'Le massage en duo', 'Les entreprises', 'Les avis', 'Le journal'],
+    ayurveda: ['Les huiles utilisées', 'Les forfaits', 'Les saisons', 'Les avis', 'Les ateliers', 'Le journal'],
+    drainage: ['Les forfaits', 'Les soins du visage', 'Les avis', 'Les conseils', 'Les entreprises', 'Le journal'] }[PRA];
   var credits = function () {
     var par = {}; Object.keys(utilisees).forEach(function (k) { var p = String(CREDIT[k] || '').replace(/[^\p{L}\p{N} .'’&-]/gu, '').replace(/\s+/g, ' ').trim(); if (p) par[p] = 1; });
     return Object.keys(par).sort().join(', ');
   };
-  var pied = '<footer class="pied"><div class="l"><div class="p-haut"><p class="p-fin rx"><span class="d">' + lettres('À très') + '</span> <em>' + lettres('bientôt.', 8) + '</em></p>' +
-    '<div class="p-contact">' + (tel ? '<a href="' + telLien + '">' + e(tel) + '</a>' : '') + (mail ? '<a href="mailto:' + e(mail) + '">' + e(mail) + '</a>' : '') + '<span>' + e(nom) + (ville ? ', ' + e(ville) : '') + '</span></div></div>' +
+  var SCEAU = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor" fill-rule="evenodd"><path d="M50 2a48 48 0 1 0 0 96 48 48 0 1 0 0-96zm0 6a42 42 0 1 1 0 84 42 42 0 1 1 0-84z"/>' +
+    '<path d="M50 46C39.5 37 34.5 23.5 50 7c15.5 16.5 10.5 30 0 39zm0-7.4c6.2-6 8.6-14.4 0-23.6-8.6 9.2-6.2 17.6 0 23.6z"/>' +
+    '<path d="M50 46C39.5 37 34.5 23.5 50 7c15.5 16.5 10.5 30 0 39zm0-7.4c6.2-6 8.6-14.4 0-23.6-8.6 9.2-6.2 17.6 0 23.6z" transform="rotate(120 50 50)"/>' +
+    '<path d="M50 46C39.5 37 34.5 23.5 50 7c15.5 16.5 10.5 30 0 39zm0-7.4c6.2-6 8.6-14.4 0-23.6-8.6 9.2-6.2 17.6 0 23.6z" transform="rotate(240 50 50)"/><circle cx="50" cy="50" r="4.6"/></g></svg>';
+  var KZ = '<a class="kz" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a>';
+  var pied = '<footer class="pied"><div class="l"><p class="p-fin">À très <em>bientôt.</em></p>' +
     '<div class="p-cols"><div><h3>Les pages</h3><ul>' + PAGES.map(function (p) { return '<li><a href="#' + p.id + '">' + e(p.nom) + '</a></li>'; }).join('') + '</ul></div>' +
-    '<div><h3>Et d’autres, si vous voulez</h3><ul>' + PLUS.map(function (t) { return '<li class="plus">+ ' + e(t) + '</li>'; }).join('') + '</ul><p class="note">Ce site peut avoir autant de pages que vous le souhaitez. Textes, photos, couleurs : tout se modifie.</p></div>' +
-    '<div><h3>À savoir</h3><p class="note">' + e(F.avertissement || 'Les soins proposés relèvent du bien-être et de la détente. Ils ne remplacent en aucun cas un avis, un diagnostic ou un traitement médical.') + '</p><p class="note" id="credits"></p></div></div>' +
-    '<div class="p-bas"><p>' + e(apercu) + '</p><p><b>Cette maquette vous plaît ? Répondez simplement au message.</b></p>' + KZ + '</div></div></footer>';
+    '<div><h3>Et d’autres, si vous voulez</h3><ul>' + PLUS.map(function (t) { return '<li class="plus">+ ' + e(t) + '</li>'; }).join('') + '</ul><p class="note">Ce site peut avoir autant de pages que vous le souhaitez.</p></div>' +
+    '<div><h3>Contact</h3><p>' + (tel ? '<a href="' + telLien + '">' + e(tel) + '</a><br>' : '') + (mail ? '<a href="mailto:' + e(mail) + '">' + e(mail) + '</a><br>' : '') + e(nom) + (ville ? ', ' + e(ville) : '') + '</p>' +
+    '<p class="note">' + e(F.avertissement || 'Les soins proposés relèvent du bien-être et de la détente. Ils ne remplacent en aucun cas un avis, un diagnostic ou un traitement médical.') + '</p><p class="note" id="credits"></p></div></div>' +
+    '<div class="p-bas"><p>' + e(apercu) + '</p><p><b>Cette maquette vous plaît&nbsp;? Répondez simplement au message.</b></p>' + KZ + '</div></div></footer>';
 
-  document.body.innerHTML = defs() +
+  var BORD = 'M60 0C26 70 48 150 30 240C14 320 44 400 24 500C8 590 40 660 22 760C8 840 36 920 60 1000Z';
+  document.body.innerHTML =
     '<div class="barre"><p>' + e(apercu) + '</p>' + KZ + '</div>' +
-    '<header class="tete" id="tete"><a class="marque" href="#accueil"><span>' + e(nom) + '</span><small>' + e(metier) + '</small></a>' +
-    '<nav class="nav" aria-label="Pages">' + navHtml + '</nav><a class="bt plein petit t-cta" href="#seance">Prendre rendez-vous</a>' +
+    '<header class="tete" id="tete"><a class="marque" href="#accueil">' + e(nom) + '</a>' +
+    '<nav class="nav" aria-label="Pages">' + PAGES.slice(1).map(function (p) { return '<a href="#' + p.id + '" data-lien="' + p.id + '">' + e(p.nom) + '</a>'; }).join('') + '</nav>' +
+    (tel ? '<a class="t-tel" href="' + telLien + '">' + e(tel) + '</a>' : '') +
     '<button type="button" class="b-menu" id="bMenu" aria-expanded="false" aria-controls="menu">Menu</button></header>' +
-    '<div class="menu" id="menu" aria-hidden="true"><nav>' + PAGES.map(function (p, i) { return '<a href="#' + p.id + '" style="--i:' + i + '">' + e(p.nom) + '</a>'; }).join('') + '</nav>' +
+    '<div class="menu" id="menu" aria-hidden="true"><nav>' + PAGES.map(function (p, i) { return '<a href="#' + p.id + '" data-lien="' + p.id + '" style="--i:' + i + '">' + e(p.nom) + '</a>'; }).join('') + '</nav>' +
     (tel ? '<a class="m-tel" href="' + telLien + '">' + e(tel) + '</a>' : '') + '<button type="button" class="m-ferme" id="mFerme">Fermer</button></div>' +
     '<main id="contenu">' + PAGES.map(function (p) { return '<div class="page" data-page="' + p.id + '" id="p-' + p.id + '">' + C[p.id] + '</div>'; }).join('') + '</main>' + pied +
-    '<div class="passe" id="passe" aria-hidden="true"><div class="passe-p"></div><p class="passe-m"></p></div>' +
-    '<div class="goutte-ouv" id="gOuv" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 0C60 16 99 40 99 66C99 88 77 100 50 100C23 100 1 88 1 66C1 40 40 16 50 0Z"/></svg></div>';
+    '<div class="drap" id="drap" aria-hidden="true"><svg class="dr-b" viewBox="0 0 60 1000" preserveAspectRatio="none"><path d="' + BORD + '"/></svg><div class="dr-c"></div>' +
+    '<svg class="dr-b dr-d" viewBox="0 0 60 1000" preserveAspectRatio="none"><path d="' + BORD + '"/></svg></div>';
   $('#credits').textContent = 'Photos d’illustration (Pexels) : ' + credits() + '.';
 
-  /* ---------------- le nom en logotype ---------------- */
+  /* ---------------- le nom ---------------- */
   var POL = { bodoni: ['"Bodoni Moda"', 500, '"Bodoni Moda"', 'italic 400'], gloock: ['"Gloock"', 400, '"Cormorant"', 'italic 500'], rozha: ['"Rozha One"', 400, '"Playfair Display"', 'italic 500'], cormorant: ['"Cormorant"', 500, '"Cormorant"', 'italic 500'] }[POLICE] || ['serif', 500, 'serif', 'italic 400'];
   var cv = document.createElement('canvas').getContext('2d');
   function largeur(t, it) { cv.font = (it ? POL[3] : 'normal ' + POL[1]) + ' 100px ' + (it ? POL[2] : POL[0]) + ', serif'; return cv.measureText(t).width / 100; }
   var MOTS = nom.split(/\s+/).filter(Boolean).reduce(function (r, m) { if (r.length && /^[-&:;,.!?\/|+]+$/.test(m)) r[r.length - 1] += ' ' + m; else r.push(m); return r; }, []);
   function decoupes(m, n) { if (n === 1) return [[m]]; var r = []; for (var i = 1; i <= m.length - n + 1; i++) decoupes(m.slice(i), n - 1).forEach(function (s) { r.push([m.slice(0, i)].concat(s)); }); return r; }
   var nomFait = '';
-  function ajusterNom(force) {
+  function ajusterNom() {
     var el = $('#hNom'); if (!el) return;
-    var W = el.clientWidth || el.parentNode.clientWidth;
-    var vw = window.innerWidth, vh = window.innerHeight, mob = vw < 900;
-    var Hm = mob ? vh * .3 : DISPO === 'c' ? vh * .29 : vh * .44;
-    var cap = mob ? 0.34 * vw : DISPO === 'c' ? 0.15 * vw : 0.13 * vw;
-    var best = null, nMax = Math.min(4, MOTS.length);
+    var W = el.parentNode.clientWidth;
+    var vw = innerWidth, vh = innerHeight, mob = vw < 900;
+    var Hm = mob ? vh * .25 : vh * (DISPO === 'c' ? .3 : .34);
+    var capT = mob ? vw * .2 : vw * .118;
+    var best = null, nMax = Math.min(3, MOTS.length);
     for (var n = 1; n <= nMax; n++) decoupes(MOTS, n).forEach(function (l) {
-      var w = Math.max.apply(null, l.map(function (m, i) { return largeur(m.join(' '), n > 1 && i === n - 1) * 0.99; }));
-      var t = Math.min(W / w, Hm / (n * 0.98), cap);
-      var sc = t * (n === 2 ? 1.06 : 1);
+      var w = Math.max.apply(null, l.map(function (m, i) { return largeur(m.join(' '), n > 1 && i === n - 1); }));
+      var t = Math.min(W / w * .98, Hm / (n * .96), capT);
+      var sc = t * (n === 2 ? 1.05 : 1);
       if (!best || sc > best.sc) best = { l: l, t: t, sc: sc };
     });
-    var k = best.l.map(function (m) { return m.join(' '); }).join('|');
-    var n = best.l.length;
     el.style.fontSize = Math.floor(best.t) + 'px';
-    if (k !== nomFait || force || !el.innerHTML) {
-      var i0 = 0, nb = Array.from(MOTS.join('')).length, kn = nb > 22 ? 22 / nb : 1;
-      el.style.lineHeight = n >= 3 ? '1.02' : '';
-      el.innerHTML = best.l.map(function (m, i) { var t = m.join(' '), h = '<span class="ln' + (n > 1 && i === n - 1 ? ' it' : '') + '">' + lettres(t, i0, kn) + '</span>'; i0 += Array.from(t).length; return h; }).join('');
+    var k = best.l.map(function (m) { return m.join(' '); }).join('|');
+    if (k !== nomFait) {
+      var i0 = 0, n2 = best.l.length;
+      el.innerHTML = best.l.map(function (m, i) { var t = m.join(' '), h = '<span class="ln' + (n2 > 1 && i === n2 - 1 ? ' it' : '') + '">' + lettres(t, i0) + '</span>'; i0 += Array.from(t).length; return h; }).join('');
+      nomFait = k;
     }
-    nomFait = k;
-    if (tOuv != null && geo && H.classList.contains('ouverture')) rendre(tOuv);
   }
 
+  /* ---------------- la chaleur : la peau se réchauffe sous la main ---------------- */
+  var acc = getComputedStyle(H).getPropertyValue('--acc').trim() || '#d9825a';
+  var chaleurs = [];
+  function Chaleur(boite) {
+    var im = $('img', boite);
+    var cvs = document.createElement('canvas'); cvs.className = 'ch-cv'; cvs.setAttribute('aria-hidden', 'true'); boite.appendChild(cvs);
+    var cx = cvs.getContext('2d');
+    var hc = document.createElement('canvas'), hx = hc.getContext('2d');
+    var px = +(boite.getAttribute('data-px') || .5), py = +(boite.getAttribute('data-py') || .5);
+    var W = 0, Hh = 0, R = 1, K = .5, der = null, geste = 0, auto = null, pause = 0, vis = false, cumul = 0, dernierT = 0;
+    var taches = [], premier = boite.id === 'hPhoto', toucheDeja = false;
+    var me = { boite: boite, taches: taches };
+    function taille() {
+      var r = boite.getBoundingClientRect(); if (!r.width) return;
+      W = r.width; Hh = r.height; R = Math.min(window.devicePixelRatio || 1, 1.5);
+      cvs.width = Math.round(W * R); cvs.height = Math.round(Hh * R);
+      hc.width = Math.max(1, Math.round(W * K)); hc.height = Math.max(1, Math.round(Hh * K));
+    }
+    function rayon() { return Math.max(70, Math.min(W, Hh) * (premier ? .2 : .17)); }
+    function tampon(x, y, a, r) {
+      r = (r || rayon()) * K; var X = x * K, Y = y * K;
+      var g = hx.createRadialGradient(X, Y, 0, X, Y, r);
+      g.addColorStop(0, 'rgba(0,0,0,' + a + ')'); g.addColorStop(.5, 'rgba(0,0,0,' + (a * .6) + ')'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      hx.globalCompositeOperation = 'source-over'; hx.fillStyle = g; hx.fillRect(X - r, Y - r, 2 * r, 2 * r);
+    }
+    function trait(a, b, f) {
+      var d = Math.hypot(b.x - a.x, b.y - a.y), pas = Math.max(5, rayon() * .16), n = Math.max(1, Math.ceil(d / pas));
+      for (var i = 1; i <= n; i++) tampon(a.x + (b.x - a.x) * i / n, a.y + (b.y - a.y) * i / n, f || .13);
+    }
+    function point(ev) { var r = boite.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; }
+    function main(ev) {
+      var p = point(ev);
+      if (der) trait(der, p); else tampon(p.x, p.y, .25);
+      der = p; geste = performance.now(); auto = null;
+      if (!toucheDeja) { toucheDeja = true; boite.classList.add('touche'); var ind = premier && $('#hIndice'); if (ind) ind.classList.add('parti'); }
+    }
+    boite.addEventListener('pointermove', main);
+    boite.addEventListener('pointerdown', function (ev) { der = null; main(ev); tampon(der.x, der.y, .35); });
+    boite.addEventListener('pointerleave', function () { der = null; });
+    boite.addEventListener('pointercancel', function () { der = null; });
+    function bez(a, b, c, d, t) { var u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; }
+    function nouvelAuto(now, lent) {
+      var horiz = W > Hh * .9 ? Math.random() < .78 : Math.random() < .3, sens = Math.random() < .5 ? 1 : -1;
+      var P;
+      if (horiz) { var y0 = .3 + Math.random() * .4, y3 = .3 + Math.random() * .4; P = [[-.1, y0], [.3, y0 + (Math.random() - .5) * .5], [.7, y3 + (Math.random() - .5) * .5], [1.1, y3]]; }
+      else { var x0 = .3 + Math.random() * .4, x3 = .3 + Math.random() * .4; P = [[x0, -.1], [x0 + (Math.random() - .5) * .5, .35], [x3 + (Math.random() - .5) * .5, .7], [x3, 1.1]]; }
+      if (sens < 0) P.reverse();
+      return { t0: now, dur: (lent ? 4200 : 3600) * (horiz ? W / Math.max(W, 900) + .45 : Hh / Math.max(Hh, 700) + .45), P: P, der: null };
+    }
+    function pas(now) {
+      if (!im.complete || !im.naturalWidth) return;
+      if (!W) taille(); if (!W) return;
+      var dt = dernierT ? Math.min(100, now - dernierT) : 16; dernierT = now;
+      // refroidir : par paquets, pour que la chaleur parte vraiment
+      cumul += dt;
+      if (cumul > 110) { var f = 1 - Math.exp(-cumul / (taches.length ? 1300 : 2300)); hx.globalCompositeOperation = 'destination-out'; hx.fillStyle = 'rgba(0,0,0,' + Math.max(.05, f).toFixed(3) + ')'; hx.fillRect(0, 0, hc.width, hc.height); cumul = 0; }
+      // les endroits choisis restent chauds
+      for (var i = 0; i < taches.length; i++) tampon(taches[i][0] * W / 100, taches[i][1] * Hh / 100, .045, rayon() * .8);
+      // la main invisible, quand personne ne touche
+      if (!calme && now - geste > 2600 && !(taches.length && boite.hasAttribute('data-taches') && now - geste < 9000)) {
+        if (!auto && now > pause) auto = nouvelAuto(now, premier);
+        if (auto) {
+          var t = (now - auto.t0) / auto.dur, te = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          var q = { x: bez(auto.P[0][0], auto.P[1][0], auto.P[2][0], auto.P[3][0], Math.min(1, te)) * W, y: bez(auto.P[0][1], auto.P[1][1], auto.P[2][1], auto.P[3][1], Math.min(1, te)) * Hh };
+          if (auto.der) trait(auto.der, q, .11); auto.der = q;
+          if (t >= 1) { auto = null; pause = now + 900 + Math.random() * 1400; }
+        }
+      }
+      // dessiner : la chaleur, puis la vraie photo dedans, avec un peu de la couleur de l'huile
+      cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1; cx.clearRect(0, 0, cvs.width, cvs.height);
+      cx.drawImage(hc, 0, 0, cvs.width, cvs.height);
+      cx.globalCompositeOperation = 'source-in';
+      var iw = im.naturalWidth, ih = im.naturalHeight, s = Math.max(cvs.width / iw, cvs.height / ih), dw = iw * s, dh = ih * s;
+      cx.drawImage(im, (cvs.width - dw) * px, (cvs.height - dh) * py, dw, dh);
+      cx.globalCompositeOperation = 'source-atop'; cx.globalAlpha = .13; cx.fillStyle = acc; cx.fillRect(0, 0, cvs.width, cvs.height); cx.globalAlpha = 1;
+    }
+    me.pas = pas; me.taille = taille;
+    me.vis = function () { return vis; };
+    me.ouvrir = function () { geste = 0; pause = 0; auto = nouvelAuto(performance.now(), true); auto.P = [[-.1, .62], [.3, .35], [.62, .7], [1.1, .42]]; };
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { vis = x.isIntersecting; if (vis) { taille(); dernierT = 0; } }); }, { rootMargin: '80px' }).observe(boite);
+    else vis = true;
+    if (!im.complete) im.addEventListener('load', taille);
+    chaleurs.push(me);
+    return me;
+  }
+  var CH = {};
+  $$('.chaleur').forEach(function (b) { CH[b.id] = Chaleur(b); });
+
   /* ---------------- défilement doux ---------------- */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   var lenis = null;
-  if (!calme && window.Lenis) lenis = new window.Lenis({ duration: 1.25, smoothWheel: true, wheelMultiplier: 0.85, touchMultiplier: 1.1 });
+  if (!calme && window.Lenis) lenis = new window.Lenis({ duration: 1.3, smoothWheel: true, wheelMultiplier: .85, touchMultiplier: 1.1 });
   function enHaut() { if (lenis) lenis.scrollTo(0, { immediate: true, force: true }); window.scrollTo(0, 0); }
 
   /* ---------------- apparitions ---------------- */
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); io.unobserve(x.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }) : null;
-  function observer(r) { $$('.rx, .ap, .mq', r || document).forEach(function (el) { if (el.classList.contains('vu') || el.id === 'hMq') return; if (io) io.observe(el); else el.classList.add('vu'); }); }
+  }, { rootMargin: '0px 0px -10% 0px', threshold: .1 }) : null;
+  function observer(r) { $$('.ap, .chauffe', r || document).forEach(function (el) { if (el.classList.contains('vu')) return; if (io) io.observe(el); else el.classList.add('vu'); }); }
 
-  /* ---------------- glissés et parallaxe (mesures en cache, jamais dans l'écouteur) ---------------- */
-  var mobiles = [], vh = window.innerHeight, vw = window.innerWidth;
+  /* ---------------- parallaxe légère (mesures en cache) ---------------- */
+  var mobiles = [], vh = innerHeight, vw = innerWidth;
   function mesurer() {
-    vh = window.innerHeight; vw = window.innerWidth;
-    var y = window.scrollY;
-    mobiles = $$('.page.active [data-gl], .page.active [data-px]').map(function (el) {
+    vh = innerHeight; vw = innerWidth;
+    var y = scrollY;
+    mobiles = $$('.page.active [data-px]').filter(function (el) { return !el.classList.contains('chaleur'); }).map(function (el) {
       el.style.transform = '';
       var r = el.getBoundingClientRect();
-      return { el: el, top: r.top + y, h: r.height, gl: el.hasAttribute('data-gl'), k: +(el.getAttribute('data-px') || 0), w: el.scrollWidth, pw: el.parentNode.clientWidth };
+      return { el: el, top: r.top + y, h: r.height, k: +el.getAttribute('data-px') };
     });
+    chaleurs.forEach(function (c) { if (c.vis()) c.taille(); });
     bouger(y);
   }
   function bouger(y) {
-    if (calme) return;
+    if (calme || vw < 900) return;
     for (var i = 0; i < mobiles.length; i++) {
       var m = mobiles[i], p = (y + vh - m.top) / (vh + m.h);
-      if (p < -0.1 || p > 1.1) continue;
-      p = borne(p, 0, 1);
-      if (m.gl) m.el.style.transform = 'translate3d(' + (-(m.w - m.pw) * borne((p - .22) / .6, 0, 1)).toFixed(1) + 'px,0,0)';
-      else if (vw > 900) m.el.style.transform = 'translate3d(0,' + ((p - 0.5) * m.k * vh).toFixed(1) + 'px,0)';
+      if (p < -.1 || p > 1.1) continue;
+      m.el.style.transform = 'translate3d(0,' + ((borne(p, 0, 1) - .5) * m.k * vh).toFixed(1) + 'px,0)';
     }
   }
-  var derY = -1;
+
+  /* ---------------- la photo qui suit la liste des soins (ordinateur) ---------------- */
+  var flotte = $('#flotte'), liste = $('#liste'), fx = 0, fy = 0, fcx = 0, fcy = 0, fOn = false;
+  if (flotte && liste) {
+    liste.addEventListener('pointermove', function (ev) {
+      if (ev.pointerType !== 'mouse') return;
+      var r = liste.getBoundingClientRect(); fcx = ev.clientX - r.left; fcy = ev.clientY - r.top;
+      var a = ev.target.closest && ev.target.closest('.ls a');
+      var k = a ? a.getAttribute('data-ph') : null;
+      if (!fOn && k) { fx = fcx; fy = fcy; }
+      fOn = !!k; flotte.classList.toggle('on', fOn);
+      $$('span', flotte).forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-ph') === k); });
+    });
+    liste.addEventListener('pointerleave', function () { fOn = false; flotte.classList.remove('on'); });
+  }
+
+  var derY = -1, tete = $('#tete');
   function boucle(t) {
     if (lenis) lenis.raf(t);
-    var y = window.scrollY;
+    var y = scrollY;
     if (y !== derY) { derY = y; bouger(y); tete.classList.toggle('bas', y > 40); }
+    for (var i = 0; i < chaleurs.length; i++) if (chaleurs[i].vis()) chaleurs[i].pas(t);
+    if (fOn) { fx += (fcx - fx) * .12; fy += (fcy - fy) * .12; flotte.style.transform = 'translate3d(' + fx.toFixed(1) + 'px,' + fy.toFixed(1) + 'px,0)'; }
     requestAnimationFrame(boucle);
   }
-  var tete = $('#tete');
 
-  /* ---------------- pages et passage « la main qui glisse » ---------------- */
+  /* ---------------- pages et passage « le drap » ---------------- */
   var IDS = PAGES.map(function (p) { return p.id; });
   var active = null, enPassage = false;
   function lireHash() { return (location.hash || '#accueil').slice(1); }
-  function cible(h) { return IDS.indexOf(h) >= 0 ? [h, null] : (document.getElementById(h) && document.getElementById(h).closest('.page') ? [document.getElementById(h).closest('.page').getAttribute('data-page'), h] : ['accueil', null]); }
+  function cible(h) { if (h === 'seance') h = 'rdv'; return IDS.indexOf(h) >= 0 ? [h, null] : (document.getElementById(h) && document.getElementById(h).closest('.page') ? [document.getElementById(h).closest('.page').getAttribute('data-page'), h] : ['accueil', null]); }
   function montrer(id) {
     $$('.page').forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-page') === id); });
-    $$('[data-lien]').forEach(function (a) { a.classList.toggle('ici-l', a.getAttribute('data-lien') === id); if (a.getAttribute('data-lien') === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    $$('[data-lien]').forEach(function (a) { var ok = a.getAttribute('data-lien') === id; a.classList.toggle('ici-l', ok); if (ok) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     active = id; H.setAttribute('data-active', id);
     enHaut();
     var pg = $('.page.active');
-    $$('.rx, .ap, .mq', pg).forEach(function (el) { if (el.id !== 'hMq') el.classList.remove('vu'); });
-    setTimeout(function () { observer(pg); observer($('.pied')); mesurer(); if (lenis) lenis.resize(); }, 30);
+    $$('.ap, .chauffe', pg).forEach(function (el) { el.classList.remove('vu'); });
+    setTimeout(function () { observer(pg); observer($('.pied')); mesurer(); ajusterChoix(); if (lenis) lenis.resize(); }, 30);
   }
-  var passe = $('#passe'), passeP = $('.passe-p', passe), passeM = $('.passe-m', passe);
+  var drap = $('#drap');
   function aller(id, ancre) {
-    var fini = function () { if (ancre) setTimeout(function () { var a = document.getElementById(ancre); if (!a) return; if (lenis) lenis.scrollTo(a, { offset: -100, duration: 1.4 }); else a.scrollIntoView(); }, 120); };
-    if (!active || calme || !passe.animate) { montrer(id); fini(); return; }
+    var fini = function () { if (ancre) setTimeout(function () { var a = document.getElementById(ancre); if (!a) return; if (lenis) lenis.scrollTo(a, { offset: -110, duration: 1.4 }); else a.scrollIntoView(); }, 120); };
+    if (!active || calme || !drap.animate) { montrer(id); fini(); return; }
     if (enPassage) return;
     enPassage = true; if (lenis) lenis.stop();
-    var p = PAGES[IDS.indexOf(id)];
-    passeM.innerHTML = '<em>' + lettres(p.nom) + '</em>';
-    passe.className = 'passe on';
-    var dur = 1500, ease = 'cubic-bezier(.55,.06,.3,1)';
-    passeP.animate([{ transform: 'translate3d(-135vw,0,0)' }, { transform: 'translate3d(-18vw,0,0)', offset: .44 }, { transform: 'translate3d(-12vw,0,0)', offset: .56 }, { transform: 'translate3d(105vw,0,0)' }], { duration: dur, easing: ease, fill: 'both' });
-    passeM.animate([{ transform: 'translate3d(-40vw,0,0)', opacity: 0 }, { transform: 'translate3d(-2vw,0,0)', opacity: 1, offset: .44 }, { transform: 'translate3d(2vw,0,0)', opacity: 1, offset: .56 }, { transform: 'translate3d(40vw,0,0)', opacity: 0 }], { duration: dur, easing: ease, fill: 'both' });
-    setTimeout(function () { montrer(id); }, dur * .5);
-    setTimeout(function () { passe.className = 'passe'; passeP.getAnimations().forEach(function (a) { a.cancel(); }); passeM.getAnimations().forEach(function (a) { a.cancel(); }); enPassage = false; if (lenis) lenis.start(); fini(); }, dur + 20);
+    var b = drap.querySelector('.dr-b').getBoundingClientRect().width || innerWidth * .08;
+    var x0 = innerWidth, x1 = -b, x2 = -(innerWidth + 2 * b);
+    drap.classList.add('on');
+    var a1 = drap.animate([{ transform: 'translate3d(' + x0 + 'px,0,0)' }, { transform: 'translate3d(' + x1 + 'px,0,0)' }], { duration: 800, easing: 'cubic-bezier(.62,0,.3,1)', fill: 'forwards' });
+    a1.onfinish = function () {
+      montrer(id);
+      setTimeout(function () {
+        var a2 = drap.animate([{ transform: 'translate3d(' + x1 + 'px,0,0)' }, { transform: 'translate3d(' + x2 + 'px,0,0)' }], { duration: 1000, easing: 'cubic-bezier(.6,0,.35,1)', fill: 'forwards' });
+        a2.onfinish = function () { drap.classList.remove('on'); a1.cancel(); a2.cancel(); enPassage = false; if (lenis) lenis.start(); fini(); };
+      }, 140);
+    };
   }
   window.addEventListener('hashchange', function () {
     var c = cible(lireHash()); fermerMenu();
-    if (c[0] === active) { if (c[1]) { var a = document.getElementById(c[1]); if (a && lenis) lenis.scrollTo(a, { offset: -100, duration: 1.4 }); else if (a) a.scrollIntoView(); } return; }
+    if (c[0] === active) { if (c[1]) { var a = document.getElementById(c[1]); if (a && lenis) lenis.scrollTo(a, { offset: -110, duration: 1.4 }); else if (a) a.scrollIntoView(); } return; }
     aller(c[0], c[1]);
   });
   document.addEventListener('click', function (ev) {
@@ -511,7 +570,7 @@
     var h = a.getAttribute('href').slice(1);
     if (a.hasAttribute('data-soin')) choisirSoin(a.getAttribute('data-soin'));
     var anc = a.getAttribute('data-ancre');
-    if (anc) { ev.preventDefault(); fermerMenu(); if (active === h) { var el = document.getElementById(anc); if (lenis) lenis.scrollTo(el, { offset: -100 }); else el.scrollIntoView(); } else { history.pushState(null, '', '#' + h); aller(h, anc); } return; }
+    if (anc) { ev.preventDefault(); fermerMenu(); if (active === h) { var el = document.getElementById(anc); if (lenis) lenis.scrollTo(el, { offset: -110 }); else el.scrollIntoView(); } else { history.pushState(null, '', '#' + h); aller(h, anc); } return; }
     if (h === active) { ev.preventDefault(); fermerMenu(); if (lenis) lenis.scrollTo(0, { duration: 1.2 }); else window.scrollTo(0, 0); }
   });
   var menu = $('#menu'), bMenu = $('#bMenu');
@@ -520,99 +579,67 @@
   $('#mFerme').addEventListener('click', fermerMenu);
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') fermerMenu(); });
 
-  /* ---------------- jeu 1 : composer sa séance ---------------- */
-  var ST = { soin: SOINS[0].k, zones: [], duree: '60', pression: 1, huile: HUILES[0][0], lieu: 'cabinet', moment: 'souple', prenom: '', mot: '' };
-  function trouver(L, v) { for (var i = 0; i < L.length; i++) if (L[i][0] === v) return L[i]; return L[0]; }
-  function lier(id, cle, apres) {
-    var g = document.getElementById(id); if (!g) return;
-    g.addEventListener('click', function (ev) {
-      var b = ev.target.closest('button'); if (!b) return;
-      $$('button', g).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      ST[cle] = b.getAttribute('data-v'); if (apres) apres(); phrase();
-    });
+  /* ---------------- les choix dans la phrase : la largeur suit le mot ---------------- */
+  var mesure = document.createElement('canvas').getContext('2d');
+  function ajusterUn(el) {
+    var cs = getComputedStyle(el); if (!cs.fontSize) return;
+    mesure.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    var t = el.tagName === 'SELECT' ? el.options[el.selectedIndex].text : (el.value || el.placeholder);
+    var w = mesure.measureText(t).width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 4;
+    el.style.width = Math.ceil(Math.min(w, el.parentNode.closest('.phr').clientWidth || 9999)) + 'px';
   }
-  function choisirSoin(k) {
-    ST.soin = k; KS.soin = k;
-    ['cSoin', 'kSoin'].forEach(function (id) { $$('#' + id + ' button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-v') === k)); }); });
-    phrase(); carte();
-  }
-  var soinDe = function (k) { for (var i = 0; i < SOINS.length; i++) if (SOINS[i].k === k) return SOINS[i]; return SOINS[0]; };
+  function ajusterChoix() { $$('.phr select, .phr .in').forEach(ajusterUn); }
+
+  /* ---------------- le rendez-vous ---------------- */
+  var ST = { zones: [] };
+  function val(id) { var el = document.getElementById(id); return el ? el.value : ''; }
+  function txt(id) { var el = document.getElementById(id); return el && el.tagName === 'SELECT' ? el.options[el.selectedIndex].text : (el ? el.value.trim() : ''); }
+  function majDe() { var d = $('#rDe'); if (d) d.textContent = de(txt('rDuree')); var k = $('#kDeP'); if (k) k.textContent = de(txt('kDuree')); }
+  function choisirSoin(k) { ['rSoin', 'kSoin'].forEach(function (id) { var s = document.getElementById(id); if (s) s.value = k; }); ajusterChoix(); carte(); }
+  var TOUTES = ZONES.map(function (z) { return [z[0], z[3]]; }).concat(ZONES_PLUS.map(function (z) { return [z[0], z[2]]; }));
   function zonesTxt() {
-    var z = ST.zones;
-    if (z.indexOf('partout') >= 0 || !z.length) return z.length ? 'partout, sans préférence' : '';
-    var all = ZONES.map(function (x) { return [x[0], x[3]]; }).concat(ZONES_PLUS.map(function (x) { return [x[0], x[2]]; }));
-    var t = all.filter(function (x) { return z.indexOf(x[0]) >= 0; }).map(function (x, i) { return i ? x[1].replace(/^(sur|au) /, function (m) { return m; }) : x[1]; });
-    return t.length > 1 ? t.slice(0, -1).join(', ') + ' et ' + t[t.length - 1] : t[0];
+    var t = TOUTES.filter(function (x) { return ST.zones.indexOf(x[0]) >= 0; }).map(function (x) { return x[1]; });
+    return t.length > 1 ? t.slice(0, -1).join(', ') + ' et ' + t[t.length - 1] : (t[0] || '');
   }
-  var phraseAvant = {};
-  function seg(cle, txt) {
-    var neuf = phraseAvant[cle] !== txt; phraseAvant[cle] = txt;
-    return '<span class="seg' + (neuf ? ' neuf' : '') + '">' + lettres(txt) + '</span>';
+  function basculer(z) {
+    var i = ST.zones.indexOf(z); if (i >= 0) ST.zones.splice(i, 1); else ST.zones.push(z);
+    $$('#corps .pt, #zl button').forEach(function (b) { b.setAttribute('aria-pressed', String(ST.zones.indexOf(b.getAttribute('data-z')) >= 0)); });
+    var c = CH.corps; if (c) { c.taches.length = 0; ZONES.forEach(function (zz) { if (ST.zones.indexOf(zz[0]) >= 0) zz[2].forEach(function (p) { c.taches.push(p); }); }); }
+    var zt = zonesTxt(); $('#zph').hidden = !zt; $('#zt').textContent = zt;
   }
-  function phrase() {
-    var el = $('#cPhrase'); if (!el) return;
-    var s = soinDe(ST.soin), d = trouver(DUREES, ST.duree), hu = trouver(HUILES, ST.huile), li = trouver(LIEUX, ST.lieu), mo = trouver(MOMENTS, ST.moment);
-    var z = zonesTxt();
-    var bouts = [seg('d', d[2]), ' de ', seg('s', min1(s.n) + ' ' + s.i), ', pression ', seg('p', PRESSIONS[ST.pression]), z ? ', ' : '', z ? seg('z', z) : '', ', ', seg('h', hu[2]), li[2] ? ', ' + seg('l', li[2]) : '', mo[2] ? ', ' + seg('m', mo[2]) : '', '.'];
-    el.innerHTML = bouts.join('');
-    var mot = $('#pMot'); if (mot) { mot.textContent = PRESSIONS[ST.pression]; mot.style.setProperty('--p', ST.pression); }
-  }
+  $$('#corps .pt, #zl button').forEach(function (b) { b.addEventListener('click', function (ev) { ev.stopPropagation(); basculer(b.getAttribute('data-z')); }); });
   function messageSeance() {
-    var s = soinDe(ST.soin), d = trouver(DUREES, ST.duree), hu = trouver(HUILES, ST.huile), li = trouver(LIEUX, ST.lieu), mo = trouver(MOMENTS, ST.moment), z = zonesTxt();
-    var t = 'Bonjour' + (prenom ? ' ' + prenom : '') + ', je voudrais prendre rendez-vous pour ' + min1(d[2]) + ' de ' + min1(s.n) + ' ' + s.i + ', pression ' + PRESSIONS[ST.pression] + (z ? ', ' + z : '') + ', ' + hu[2] + (li[2] ? ', ' + li[2] : '') + (mo[2] ? ', ' + mo[2] : '') + '.';
-    if (ST.mot) t += ' ' + ST.mot;
-    t += ' Pouvez-vous me dire vos disponibilités et votre tarif ? Merci !' + (ST.prenom ? ' ' + ST.prenom : '');
+    var t = bonjour + ' je voudrais ' + txt('rSoin') + ' ' + de(txt('rDuree')) + txt('rDuree') + ', pression ' + txt('rPression') + ', ' + txt('rHuile') + ', ' + txt('rLieu') + ', ' + txt('rMoment') + '.';
+    var z = zonesTxt(); if (z) t += ' Ça tire surtout ' + z + '.';
+    var m = val('rMot').trim(); if (m) t += ' ' + m.replace(/([^.!?])$/, '$1.');
+    t += ' Pouvez-vous me dire vos disponibilités et votre tarif ? Merci !';
+    var p = val('rPrenom').trim(); if (p) t += ' ' + p;
     return t;
   }
-  lier('cSoin', 'soin'); lier('cDuree', 'duree'); lier('cHuile', 'huile'); lier('cLieu', 'lieu'); lier('cMoment', 'moment');
-  var rng = $('#cPression');
-  if (rng) rng.addEventListener('input', function () { ST.pression = +rng.value; phrase(); });
-  function basculerZone(z) {
-    var i = ST.zones.indexOf(z);
-    if (z === 'partout') ST.zones = i >= 0 ? [] : ['partout'];
-    else { ST.zones = ST.zones.filter(function (x) { return x !== 'partout'; }); if (i >= 0) ST.zones.splice(ST.zones.indexOf(z), 1); else ST.zones.push(z); }
-    $$('.zone, #cPlus button').forEach(function (b) { b.setAttribute('aria-pressed', String(ST.zones.indexOf(b.getAttribute('data-z')) >= 0)); });
-    $$('.corps .chaleur').forEach(function (c) { var on = ST.zones.some(function (x) { return c.classList.contains('z-' + x); }) || ST.zones.indexOf('partout') >= 0; c.classList.toggle('on', on); });
-    phrase();
-  }
-  $$('.zone, #cPlus button').forEach(function (b) { b.addEventListener('click', function () { basculerZone(b.getAttribute('data-z')); }); });
-  var cPre = $('#cPrenom'), cMot = $('#cMot');
-  if (cPre) cPre.addEventListener('input', function () { ST.prenom = cPre.value.trim(); });
-  if (cMot) cMot.addEventListener('input', function () { ST.mot = cMot.value.trim(); });
 
-  /* ---------------- jeu 2 : le bon cadeau ---------------- */
-  var KS = { pour: '', de: '', soin: SOINS[0].k, duree: '60', mot: '' };
-  function lierK(id, cle) {
-    var g = document.getElementById(id); if (!g) return;
-    g.addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b) return; $$('button', g).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); KS[cle] = b.getAttribute('data-v'); carte(); });
-  }
-  lierK('kSoin', 'soin'); lierK('kDuree', 'duree');
+  /* ---------------- le bon cadeau ---------------- */
   var kNomAvant = null, tNom = 0;
   function carte() {
-    var s = soinDe(KS.soin), d = trouver(DUREES, KS.duree);
-    var n = KS.pour || 'Son prénom';
+    var n = val('kPour').trim() || 'Camille';
     var kn = $('#kNom');
     if (kn && n !== kNomAvant) {
       kNomAvant = n;
-      var L = Array.from(n).length;
-      kn.style.fontSize = 'calc(var(--kTaille) * ' + Math.min(1, 7.5 / Math.max(L, 4)).toFixed(3) + ')';
-      kn.classList.toggle('vide', !KS.pour);
-      kn.classList.remove('vu'); kn.innerHTML = lettres(n);
-      void kn.offsetWidth; kn.classList.add('vu');
+      kn.style.fontSize = 'calc(var(--kT) * ' + Math.min(1, 7 / Math.max(Array.from(n).length, 4)).toFixed(3) + ')';
+      kn.classList.toggle('vide', !val('kPour').trim());
+      kn.classList.remove('vu'); kn.innerHTML = lettres(n); void kn.offsetWidth; kn.classList.add('vu');
     }
-    $('#kDesc').textContent = d[2] + ' de ' + min1(s.n) + ' ' + s.i;
-    $('#kDe').textContent = KS.de ? 'De la part de ' + KS.de : '';
-    $('#kMot').textContent = KS.mot ? '« ' + KS.mot + ' »' : '';
+    var kd = $('#kDesc'); if (kd) kd.textContent = cap(txt('kDuree')) + ' ' + de(sansArticle(val('kSoin'))) + sansArticle(val('kSoin'));
+    var dp = val('kDePart').trim(), mo = val('kMotIn').trim();
+    $('#kDe').textContent = dp ? 'De la part de ' + dp : '';
+    $('#kMot').textContent = mo ? '« ' + mo + ' »' : '';
   }
   function messageCadeau() {
-    var s = soinDe(KS.soin), d = trouver(DUREES, KS.duree);
-    return 'Bonjour' + (prenom ? ' ' + prenom : '') + ', je voudrais offrir un bon cadeau' + (KS.pour ? ' à ' + KS.pour : '') + ' : ' + min1(d[2]) + ' de ' + min1(s.n) + ' ' + s.i + '.' +
-      (KS.mot ? ' Le mot sur le bon : « ' + KS.mot + ' ».' : '') + ' Comment fait-on, et à quel prix ? Merci !' + (KS.de ? ' ' + KS.de : '');
+    var pour = val('kPour').trim(), dp = val('kDePart').trim(), mo = val('kMotIn').trim();
+    return bonjour + ' je voudrais offrir un bon cadeau' + (pour ? ' à ' + pour : '') + ' : ' + txt('kSoin') + ' ' + de(txt('kDuree')) + txt('kDuree') + '.' +
+      (mo ? ' Le mot sur le bon : « ' + mo + ' ».' : '') + ' Comment fait-on, et à quel prix ? Merci !' + (dp ? ' ' + dp : '');
   }
-  [['kPour', 'pour'], ['kDePart', 'de'], ['kMotIn', 'mot']].forEach(function (x) {
-    var el = document.getElementById(x[0]); if (!el) return;
-    el.addEventListener('input', function () { KS[x[1]] = el.value.trim(); if (x[1] === 'pour') { clearTimeout(tNom); tNom = setTimeout(carte, 260); } else carte(); });
-  });
+  $$('.phr select').forEach(function (s) { s.addEventListener('change', function () { majDe(); ajusterUn(s); carte(); }); });
+  $$('.phr .in').forEach(function (s) { s.addEventListener('input', function () { ajusterUn(s); if (s.id === 'kPour') { clearTimeout(tNom); tNom = setTimeout(carte, 240); } else carte(); }); });
 
   /* ---------------- l'envoi : depuis le téléphone du visiteur ---------------- */
   function brancherEnvoi(id, msg, sujet) {
@@ -625,108 +652,33 @@
       else if (k === 'copie') { try { navigator.clipboard.writeText(t); b.textContent = 'Message copié'; } catch (x) { b.textContent = 'Copie impossible'; } }
     });
   }
-  brancherEnvoi('cEnvoi', messageSeance, 'Demande de rendez-vous');
+  brancherEnvoi('rEnvoi', messageSeance, 'Demande de rendez-vous');
   brancherEnvoi('kEnvoi', messageCadeau, 'Un bon cadeau');
 
-  /* ---------------- l'ouverture : une goutte d'huile qui s'étale ---------------- */
-  var hRv = $('#hRv'), hMq = $('#hMq'), gOuv = $('#gOuv');
-  var hImg = $('#hRv img');
-  function eio(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
-  function eo(x) { return 1 - Math.pow(1 - x, 3); }
-  function souple(x) { var c1 = 1.25, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
-  var autour = [];
-  var geo = null;
-  function geometrie() {
-    var r = hMq.getBoundingClientRect();
-    geo = { x: r.left + r.width / 2, y: r.top + r.height * (DISPO === 'b' ? .62 : .5), w: r.width, h: r.height };
-    gOuv.style.left = (geo.x - 20) + 'px'; gOuv.style.top = (geo.y - 25) + 'px';
-  }
-  var tOuv = null;
-  function rendre(t) {
-    tOuv = t;
-    var a = borne(t, 0, 1), u = borne(t - 1, 0, 1);
-    // la goutte tombe, s'écrase, puis se fond dans la photo
-    var f = borne(a / .3, 0, 1), s = borne((a - .3) / .1, 0, 1);
-    var y = -Math.max(geo.y - innerHeight * .1, 0) * (1 - f * f);
-    gOuv.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0) scale(' + (1 + .5 * s).toFixed(3) + ',' + (1 - .4 * s).toFixed(3) + ')';
-    gOuv.style.opacity = String(1 - borne((a - .36) / .14, 0, 1));
-    // la photo apparaît dans la tache qui s'étale
-    var cy = DISPO === 'b' ? 62 : 50;
-    var r = eo(borne((a - .3) / .7, 0, 1)) * 40 + eio(u) * 70;
-    hRv.style.clipPath = 'circle(' + r.toFixed(2) + '% at 50% ' + cy + '%)';
-    if (hImg) hImg.style.transform = 'scale(' + (1.22 - .08 * a - .14 * eio(u)).toFixed(4) + ')';
-    // les lettres arrivent tendues, puis se posent et se relâchent
-    var L = $$('#hNom .lt'), n = L.length || 1;
-    L.forEach(function (l, i) {
-      var ai = .12 + .55 * i / n, o = borne((a - ai) / .22, 0, 1);
-      var di = .38 * i / n, v = borne((u - di) / .62, 0, 1), sv = souple(v), ev = eo(v);
-      var ty = (-.4 * (1 - o) - .06) * (1 - sv);
-      var sy = 1.14 + (1 - 1.14) * sv, sx = .88 + (1 - .88) * ev;
-      l.style.opacity = o.toFixed(3);
-      l.style.transform = 'translate3d(0,' + ty.toFixed(3) + 'em,0) scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ')';
-    });
-    // le reste de l'accueil vient autour
-    autour.forEach(function (el, i) {
-      var o = eo(borne((u - .3 - i * .05) / .45, 0, 1));
-      el.style.opacity = o.toFixed(3);
-      el.style.transform = o < 1 ? 'translate3d(0,' + (18 * (1 - o)).toFixed(1) + 'px,0)' : '';
-    });
-  }
-  function nettoyer() {
-    H.classList.remove('ouverture'); tOuv = null;
-    hRv.style.clipPath = ''; if (hImg) hImg.style.transform = '';
-    gOuv.style.cssText = 'display:none';
-    $$('#hNom .lt').forEach(function (l) { l.style.opacity = ''; l.style.transform = ''; });
-    autour.forEach(function (el) { el.style.opacity = ''; el.style.transform = ''; });
-    hMq.classList.add('vu'); H.classList.add('ouvert');
-    if (lenis) lenis.start();
-    mesurer();
-  }
-  function ouverture() {
-    autour = $$('.barre, .tete, .hero .kick, .hero .h-txt, .hero .h-cta, .hero .illu, .h-g, .h-d');
-    geometrie();
-    var fixe = /[?&]ouverture=([\d.]+)/.exec(Q);
-    if (fixe) { rendre(+fixe[1]); if (+fixe[1] >= 2) nettoyer(); return; }
-    if (lenis) lenis.stop();
-    var t0 = performance.now(), p = 0, pret = false, u0 = 0;
+  /* ---------------- l'ouverture : la lumière se lève sur la peau ---------------- */
+  function ouvrir() {
+    var hImg = $('#hPhoto img');
     var attendre = [document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()];
     if (hImg && !hImg.complete) attendre.push(new Promise(function (ok) { hImg.addEventListener('load', ok); hImg.addEventListener('error', ok); }));
-    if (hImg && hImg.decode) attendre.push(hImg.decode().catch(function () {}));
-    Promise.all(attendre).then(function () { pret = true; });
-    function pas(now) {
-      var el = now - t0;
-      if (!u0) {
-        var c = pret ? 1 : Math.min(.9, el / 1700);
-        if (el > 2500) c = 1;
-        c = Math.min(c, el / 950);
-        p += (c - p) * (pret ? .2 : .1);
-        if (c === 1 && p > .985) { p = 1; u0 = now; }
-        rendre(p);
-        requestAnimationFrame(pas);
-      } else {
-        var u = (now - u0) / 1250;
-        rendre(1 + Math.min(1, u));
-        if (u < 1) requestAnimationFrame(pas); else nettoyer();
-      }
-    }
-    requestAnimationFrame(pas);
+    var parti = false;
+    function go() { if (parti) return; parti = true; ajusterNom(); H.classList.add('ouvert'); H.classList.remove('ouverture'); if (CH.hPhoto) CH.hPhoto.ouvrir(); if (lenis) lenis.start(); }
+    if (lenis) lenis.stop();
+    Promise.all(attendre).then(function () { setTimeout(go, 250); });
+    setTimeout(go, 2600);
   }
 
   /* ---------------- départ ---------------- */
-  ajusterNom(true);
+  ajusterNom();
   var c0 = cible(lireHash());
   montrer(c0[0]);
-  phrase(); carte();
-  if (H.classList.contains('ouverture') && c0[0] === 'accueil') ouverture();
-  else { H.classList.remove('ouverture'); hMq.classList.add('vu'); }
-  if (c0[1]) setTimeout(function () { var a = document.getElementById(c0[1]); if (a) { if (lenis) lenis.scrollTo(a, { offset: -100, immediate: true }); else a.scrollIntoView(); } }, 250);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ajusterNom(); mesurer(); if (lenis) lenis.resize(); });
+  majDe(); carte();
+  if (H.classList.contains('ouverture') && c0[0] === 'accueil') ouvrir();
+  else { H.classList.remove('ouverture'); H.classList.add('ouvert'); }
+  if (c0[1]) setTimeout(function () { var a = document.getElementById(c0[1]); if (a) { if (lenis) lenis.scrollTo(a, { offset: -110, immediate: true }); else a.scrollIntoView(); } }, 250);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ajusterNom(); ajusterChoix(); mesurer(); if (lenis) lenis.resize(); });
   var tRes = 0;
-  window.addEventListener('resize', function () { clearTimeout(tRes); tRes = setTimeout(function () { ajusterNom(); mesurer(); if (lenis) lenis.resize(); }, 160); });
+  window.addEventListener('resize', function () { clearTimeout(tRes); tRes = setTimeout(function () { ajusterNom(); ajusterChoix(); mesurer(); if (lenis) lenis.resize(); }, 160); });
   window.addEventListener('load', function () { mesurer(); });
-  // la forme vivante de l'accueil s'arrête hors de l'écran
-  var dv = document.getElementById('defsVif');
-  if (dv && dv.pauseAnimations && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) dv.unpauseAnimations(); else dv.pauseAnimations(); }); }).observe(hMq);
   requestAnimationFrame(boucle);
-  if (/[?&]essai/.test(Q)) window.__peau = { ST: ST, KS: KS, PRA: PRA, DISPO: DISPO, POLICE: POLICE, aller: aller, rendre: rendre, msg: messageSeance, msgK: messageCadeau, zone: basculerZone };
+  if (/[?&]essai/.test(Q)) window.__peau = { ST: ST, PRA: PRA, DISPO: DISPO, POLICE: POLICE, aller: aller, msg: messageSeance, msgK: messageCadeau, zone: basculer, CH: CH };
 })();

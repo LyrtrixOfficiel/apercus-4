@@ -1,532 +1,572 @@
 {
-"respire-01": {
-"photographe": "Alena Darmel",
-"page": "https://www.pexels.com/photo/a-woman-meditating-while-her-hands-are-together-6643230/",
-"alt": "Asian woman practicing meditation indoors, hands together, promoting peace and healthy lifestyle.",
-"requete": "woman breathing eyes closed window light",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 6643230
-},
-"respire-02": {
-"photographe": "Alena Darmel",
-"page": "https://www.pexels.com/photo/a-woman-in-beige-shirt-meditating-while-raising-her-hands-6643236/",
-"alt": "A woman in a beige shirt meditates indoors, raising hands in a calm yoga pose.",
-"requete": "woman breathing eyes closed window light",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 6643236
-},
-"respire-03": {
-"photographe": "Mikhail Nilov",
-"page": "https://www.pexels.com/photo/a-mature-woman-with-pink-headscarf-meditating-7530795/",
-"alt": "Peaceful mature woman with closed eyes and headscarf, meditating indoors.",
-"requete": "woman breathing eyes closed window light",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 7530795
-},
-"respire-04": {
-"photographe": "Kelvin Valerio",
-"page": "https://www.pexels.com/photo/man-wearing-black-cap-with-eyes-closed-under-cloudy-sky-810775/",
-"alt": "A man enjoys outdoor relaxation and mindfulness beneath a bright, cloudy sky, exuding calm and peace.",
-"requete": "person deep breath calm portrait",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 810775
-},
-"respire-05": {
-"photographe": "Katia Miasoed",
-"page": "https://www.pexels.com/photo/sunset-sunlight-over-man-head-17397003/",
-"alt": "A serene side profile of a man with eyes closed, basking in the sunset light.",
-"requete": "man eyes closed relaxing sunlight",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 17397003
-},
-"respire-06": {
-"photographe": "Nano Erdozain",
-"page": "https://www.pexels.com/photo/portrait-of-a-man-with-his-eyes-closed-10036471/",
-"alt": "Young man with curly hair enjoying the sun with closed eyes.",
-"requete": "man eyes closed relaxing sunlight",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 10036471
-},
-"sommeil-01": {
-"photographe": "Andrea Piacquadio",
-"page": "https://www.pexels.com/photo/woman-in-white-tank-top-sleeping-on-bed-3807624/",
-"alt": "Woman sleeping calmly on a bed by a window, enjoying restful sleep and comfort.",
-"requete": "woman sleeping peacefully white bed",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 3807624
-},
-"sommeil-02": {
-"photographe": "Miriam Alonso",
-"page": "https://www.pexels.com/photo/a-woman-asleep-in-a-bed-7623552/",
-"alt": "A serene woman rests comfortably in bed with soft pillows and blankets, embracing relaxation.",
-"requete": "woman sleeping peacefully white bed",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 7623552
-},
-"sommeil-03": {
-"photographe": "kaboompics",
-"page": "https://www.pexels.com/photo/woman-lying-on-bed-covered-with-white-blanket-6660780/",
-"alt": "A woman is peacefully sleeping under a soft white blanket, showcasing comfort and relaxation.",
-"requete": "woman sleeping peacefully white bed",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 6660780
-},
-"sommeil-04": {
-"photographe": "Mikhail Nilov",
-"page": "https://www.pexels.com/photo/high-angle-shot-of-a-woman-sleeping-on-the-bed-6968347/",
-"alt": "Serene image of a woman with curly hair sleeping in bed with soft sheets.",
-"requete": "woman sleeping peacefully white bed",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 6968347
-},
-"sommeil-05": {
-"photographe": "cottonbro studio",
-"page": "https://www.pexels.com/photo/feet-girl-bed-bedroom-4045594/",
-"alt": "Relaxing scene with bare feet peeking from under white sheets in morning light.",
-"requete": "bedroom morning light bed",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 4045594
-},
-"stress-01": {
-"photographe": "ANTONI SHKRABA production",
-"page": "https://www.pexels.com/photo/woman-frustrated-at-laptop-8374309/",
-"alt": "Woman with closed eyes feeling frustration while working on a laptop indoors.",
-"requete": "tired woman laptop desk",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 8374309
-},
-"stress-02": {
-"photographe": "kaboompics",
-"page": "https://www.pexels.com/photo/woman-and-receipts-on-desk-5900131/",
-"alt": "Woman stressed over financial receipts at a desk, dealing with expenses and calculations.",
-"requete": "tired woman laptop desk",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 5900131
-},
-"stress-03": {
-"photographe": "Darlene Alderson",
-"page": "https://www.pexels.com/photo/woman-in-a-beige-shirt-stretching-her-arms-7971555/",
-"alt": "African American woman stretching with eyes closed at her office desk, feeling relaxed.",
-"requete": "man stretching at office desk",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 7971555
-},
-"stress-04": {
-"photographe": "kaboompics",
-"page": "https://www.pexels.com/photo/a-woman-stretching-on-a-table-8546629/",
-"alt": "A relaxed businesswoman in a light blue suit stretches on a desk in a contemporary office setting.",
-"requete": "man stretching at office desk",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 8546629
-},
-"confiance-01": {
-"photographe": "Uriel Mont",
-"page": "https://www.pexels.com/photo/smiling-black-lady-with-tablet-in-street-near-building-6280728/",
-"alt": "Happy young African American woman wearing casual clothes with backpack while using tablet on city street near building with stone stairs in daylight",
-"requete": "woman confident looking up outdoors",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 6280728
-},
-"confiance-02": {
-"photographe": "Vitaliy Nomad",
-"page": "https://www.pexels.com/photo/a-woman-with-her-hand-on-her-chin-12029976/",
-"alt": "Thoughtful woman with hand on chin looking up in a serene spring setting outdoors.",
-"requete": "woman confident looking up outdoors",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 12029976
-},
-"confiance-03": {
-"photographe": "Kyle  Miller",
-"page": "https://www.pexels.com/photo/woman-in-white-shirt-16949981/",
-"alt": "Portrait of a woman gazing upward with a cloudy sky backdrop, emphasizing serene contemplation.",
-"requete": "woman confident looking up outdoors",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 16949981
-},
-"confiance-04": {
-"photographe": "Mâide Arslan",
-"page": "https://www.pexels.com/photo/smiling-man-leaning-against-urban-wall-28452452/",
-"alt": "Stylish adult man smiling and leaning against a city wall outdoors.",
-"requete": "man smiling confident portrait outdoors",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 28452452
-},
-"confiance-05": {
-"photographe": "Anna Keibalo",
-"page": "https://www.pexels.com/photo/back-view-of-a-woman-standing-with-arms-raised-in-mountains-18478226/",
-"alt": "A woman stands with arms raised in a scenic mountain field, embracing freedom and nature.",
-"requete": "woman arms open on hill",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 18478226
-},
-"examens-01": {
-"photographe": "kaboompics",
-"page": "https://www.pexels.com/photo/person-writing-on-a-notebook-5311460/",
-"alt": "Focused student writing notes with a highlighted notebook, enhancing study efficiency.",
-"requete": "student studying notebook desk",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 5311460
-},
-"examens-02": {
-"photographe": "kaboompics",
-"page": "https://www.pexels.com/photo/woman-writing-in-notebook-5386466/",
-"alt": "A woman writing and organizing notes in a notebook, emphasizing study and organization.",
-"requete": "student studying notebook desk",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 5386466
-},
-"examens-03": {
-"photographe": "Andy Barbour",
-"page": "https://www.pexels.com/photo/a-woman-writing-on-the-paper-6683892/",
-"alt": "Young students concentrating on exams in a classroom, emphasizing focus and education.",
-"requete": "student writing exam",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 6683892
-},
-"examens-04": {
-"photographe": "Tima Miroshnichenko",
-"page": "https://www.pexels.com/photo/a-woman-in-cream-sweatshirt-sitting-at-a-desk-holding-a-pen-6550171/",
-"alt": "Young woman writing in a library, focusing on her studies with determination and concentration.",
-"requete": "young woman studying library",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 6550171
-},
-"examens-05": {
-"photographe": "SHVETS production",
-"page": "https://www.pexels.com/photo/thoughtful-female-student-reading-notes-in-copybook-in-classroom-7516389/",
-"alt": "Pensive young female student with long dark hair in casual outfit sitting at wooden desk and reading notebook during lecture in modern university",
-"requete": "young woman studying library",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 7516389
-},
-"tabac-01": {
-"photographe": "Towfiqu barbhuiya",
-"page": "https://www.pexels.com/photo/close-up-shot-of-a-cigarette-11309669/",
-"alt": "Detailed close-up of a cigarette with ash, highlighting textures and patterns of burning tobacco.",
-"requete": "broken cigarette",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 11309669
-},
-"tabac-02": {
-"photographe": "Thirdman",
-"page": "https://www.pexels.com/photo/a-woman-opening-a-white-curtain-6619046/",
-"alt": "Woman opens white curtains in bright room, revealing a sunny day outside.",
-"requete": "fresh air open window curtains",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 6619046
-},
-"tabac-03": {
-"photographe": "Thirdman",
-"page": "https://www.pexels.com/photo/a-back-view-of-a-woman-standing-near-the-window-while-opening-curtains-6598909/",
-"alt": "A woman stands indoors, opening curtains to let in the morning sun. Minimalist interior.",
-"requete": "fresh air open window curtains",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 6598909
-},
-"tabac-04": {
-"photographe": "Tirachard Kumtanom",
-"page": "https://www.pexels.com/photo/woman-about-to-run-during-golden-hour-347134/",
-"alt": "A woman jogging through a forest park in the early morning sunshine, enjoying a healthy lifestyle.",
-"requete": "woman running morning park",
-"portrait": false,
-"l": 1600,
-"h": 1068,
-"pexels_id": 347134
-},
-"tabac-05": {
-"photographe": "Blue Bird",
-"page": "https://www.pexels.com/photo/smiling-black-female-runner-with-curly-hairstyle-7242885/",
-"alt": "Side view of African American female running and smiling outside against blurred background",
-"requete": "woman running morning park",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 7242885
-},
-"evenement-01": {
-"photographe": "Luis Becerra  Fotógrafo",
-"page": "https://www.pexels.com/photo/microphone-inside-an-auditorium-5934959/",
-"alt": "Close-up of a microphone on stage with bright theater lights in the background.",
-"requete": "public speaking microphone stage",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 5934959
-},
-"evenement-02": {
-"photographe": "Matheus Bertelli",
-"page": "https://www.pexels.com/photo/man-speaking-in-front-of-an-audience-with-microphone-29708270/",
-"alt": "A man speaks confidently on stage, highlighting a professional presentation.",
-"requete": "public speaking microphone stage",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 29708270
-},
-"evenement-03": {
-"photographe": "Andrea Piacquadio",
-"page": "https://www.pexels.com/photo/man-in-red-tank-top-is-about-to-run-3763868/",
-"alt": "Focused male athlete in starting position indoors, ready to sprint.",
-"requete": "athlete preparing before race",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 3763868
-},
-"evenement-04": {
-"photographe": "Mikhail Nilov",
-"page": "https://www.pexels.com/photo/a-woman-giving-a-speech-8730787/",
-"alt": "Confident woman delivering a speech to a diverse audience in a conference room.",
-"requete": "woman speech audience",
-"portrait": false,
-"l": 1600,
-"h": 1068,
-"pexels_id": 8730787
-},
-"evenement-05": {
-"photographe": "Igreja Dimensão",
-"page": "https://www.pexels.com/photo/woman-standing-on-stage-with-a-microphone-10401279/",
-"alt": "A woman giving a presentation on stage with a microphone and laptop.",
-"requete": "woman speech audience",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 10401279
-},
-"cabinet-01": {
-"photographe": "Tima Miroshnichenko",
-"page": "https://www.pexels.com/photo/a-psychologist-listening-to-her-patient-5336964/",
-"alt": "A therapist listens to a patient during a session, capturing a professional and empathetic environment.",
-"requete": "therapy room armchair plants",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 5336964
-},
-"cabinet-02": {
-"photographe": "Rene Terp",
-"page": "https://www.pexels.com/photo/chairs-in-bright-room-decorated-with-pot-plants-4451216/",
-"alt": "Interior of bright living room decorated with green pot plants and white blinds on window",
-"requete": "therapy room armchair plants",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 4451216
-},
-"cabinet-03": {
-"photographe": "Olena Bohovyk",
-"page": "https://www.pexels.com/photo/monstera-plants-around-armchair-23228208/",
-"alt": "A cozy armchair and monstera plants in a chic, minimalist indoor setting with natural textures.",
-"requete": "therapy room armchair plants",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 23228208
-},
-"cabinet-04": {
-"photographe": "Curtis Adams",
-"page": "https://www.pexels.com/photo/modern-living-room-with-blue-sofa-and-abstract-art-36777534/",
-"alt": "Stylishly designed living room featuring a blue sofa, abstract art, and natural light from large windows.",
-"requete": "therapy room armchair plants",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 36777534
-},
-"cabinet-05": {
-"photographe": "Alec Doualetas",
-"page": "https://www.pexels.com/photo/cozy-reading-nook-with-indoor-plants-and-bookshelf-34864230/",
-"alt": "Bright, cozy reading corner with armchair and plants, perfect for relaxation.",
-"requete": "therapy room armchair plants",
-"portrait": true,
-"l": 1200,
-"h": 1600,
-"pexels_id": 34864230
-},
-"cabinet-06": {
-"photographe": "Yan Krukau",
-"page": "https://www.pexels.com/photo/elderly-women-lying-on-yoga-mats-8436545/",
-"alt": "Two senior women practicing relaxation on yoga mats indoors, supervised by an instructor.",
-"requete": "relaxation session lying mat",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 8436545
-},
-"cabinet-07": {
-"photographe": "Cliff  Booth",
-"page": "https://www.pexels.com/photo/woman-doing-yoga-4057865/",
-"alt": "Two women practicing yoga indoors with sunlight streaming in, highlighting focus and relaxation.",
-"requete": "relaxation session lying mat",
-"portrait": false,
-"l": 1600,
-"h": 1068,
-"pexels_id": 4057865
-},
-"cabinet-08": {
-"photographe": "Pete Miller Portraits",
-"page": "https://www.pexels.com/photo/traditional-thai-massage-therapy-session-in-chiang-mai-34920471/",
-"alt": "A traditional Thai massage session with a therapist adjusting a client in Chiang Mai, Thailand.",
-"requete": "relaxation session lying mat",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 34920471
-},
-"mains-01": {
-"photographe": "Anastasia  Shuraeva",
-"page": "https://www.pexels.com/photo/person-s-hands-on-his-chest-8795388/",
-"alt": "A man practicing relaxation with hands on chest and abdomen outdoors.",
-"requete": "hands on belly breathing",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 8795388
-},
-"mains-02": {
-"photographe": "Ketut Subiyanto",
-"page": "https://www.pexels.com/photo/woman-practising-yoga-4909032/",
-"alt": "Close-up of a woman meditating outdoors, hands resting on her abdomen in a calming yoga pose.",
-"requete": "hands on belly breathing",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 4909032
-},
-"mains-03": {
-"photographe": "Anastasia  Shuraeva",
-"page": "https://www.pexels.com/photo/man-holding-his-stomach-and-chest-8795387/",
-"alt": "Close-up of a man in a blue shirt holding his chest and stomach outdoors, indicating discomfort.",
-"requete": "hands on chest meditation",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 8795387
-},
-"mains-04": {
-"photographe": "Ketut Subiyanto",
-"page": "https://www.pexels.com/photo/close-up-photo-of-a-woman-wearing-black-sports-bra-4909017/",
-"alt": "A woman in activewear practices mindfulness meditation outdoors, hands on chest.",
-"requete": "hands on chest meditation",
-"portrait": false,
-"l": 1600,
-"h": 1067,
-"pexels_id": 4909017
-},
-"mains-05": {
-"photographe": "Timur Weber",
-"page": "https://www.pexels.com/photo/man-in-gray-shirt-standing-9127680/",
-"alt": "A bald man with facial hair stands thoughtfully with hands crossed on his chest.",
-"requete": "hands on chest meditation",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 9127680
-},
-"nature-01": {
-"photographe": "Je Hwan Lee",
-"page": "https://www.pexels.com/photo/endless-blue-ocean-horizon-under-clear-sky-36475851/",
-"alt": "A serene view of the vast blue ocean merging with the clear sky on a sunny day.",
-"requete": "calm sea horizon",
-"portrait": false,
-"l": 1600,
-"h": 1068,
-"pexels_id": 36475851
-},
-"nature-02": {
-"photographe": "Иван Кузнецов",
-"page": "https://www.pexels.com/photo/calm-sea-water-8594371/",
-"alt": "Peaceful ocean scene with calming ripples at sunset creating a gradient sky reflection.",
-"requete": "calm sea horizon",
-"portrait": false,
-"l": 1600,
-"h": 1068,
-"pexels_id": 8594371
-},
-"nature-03": {
-"photographe": "Trixia Lao",
-"page": "https://www.pexels.com/photo/bright-blue-sky-with-fluffy-white-clouds-39132007/",
-"alt": "Serene view of a bright blue sky filled with fluffy white clouds on a clear day.",
-"requete": "clouds blue sky",
-"portrait": true,
-"l": 1067,
-"h": 1600,
-"pexels_id": 39132007
-},
-"nature-04": {
-"photographe": "Tom Fisk",
-"page": "https://www.pexels.com/photo/white-clouds-and-blue-sky-14211384/",
-"alt": "Fluffy white clouds drifting across a clear blue sky, capturing tranquility and openness.",
-"requete": "clouds blue sky",
-"portrait": false,
-"l": 1600,
-"h": 1068,
-"pexels_id": 14211384
-},
-"nature-05": {
-"photographe": "Animesh Srivastava",
-"page": "https://www.pexels.com/photo/close-up-of-wild-grass-over-a-cloudy-sky-4753173/",
-"alt": "Close-up of wild grass in a field under an overcast sky, evoking a tranquil mood.",
-"requete": "tall grass wind field",
-"portrait": true,
-"l": 1064,
-"h": 1600,
-"pexels_id": 4753173
-}
+ "respire-01": {
+  "photographe": "Alena Darmel",
+  "page": "https://www.pexels.com/photo/a-woman-meditating-while-her-hands-are-together-6643230/",
+  "alt": "Asian woman practicing meditation indoors, hands together, promoting peace and healthy lifestyle.",
+  "requete": "woman breathing eyes closed window light",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 6643230
+ },
+ "respire-02": {
+  "photographe": "Alena Darmel",
+  "page": "https://www.pexels.com/photo/a-woman-in-beige-shirt-meditating-while-raising-her-hands-6643236/",
+  "alt": "A woman in a beige shirt meditates indoors, raising hands in a calm yoga pose.",
+  "requete": "woman breathing eyes closed window light",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 6643236
+ },
+ "respire-03": {
+  "photographe": "Mikhail Nilov",
+  "page": "https://www.pexels.com/photo/a-mature-woman-with-pink-headscarf-meditating-7530795/",
+  "alt": "Peaceful mature woman with closed eyes and headscarf, meditating indoors.",
+  "requete": "woman breathing eyes closed window light",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 7530795
+ },
+ "respire-04": {
+  "photographe": "Kelvin Valerio",
+  "page": "https://www.pexels.com/photo/man-wearing-black-cap-with-eyes-closed-under-cloudy-sky-810775/",
+  "alt": "A man enjoys outdoor relaxation and mindfulness beneath a bright, cloudy sky, exuding calm and peace.",
+  "requete": "person deep breath calm portrait",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 810775
+ },
+ "respire-05": {
+  "photographe": "Katia Miasoed",
+  "page": "https://www.pexels.com/photo/sunset-sunlight-over-man-head-17397003/",
+  "alt": "A serene side profile of a man with eyes closed, basking in the sunset light.",
+  "requete": "man eyes closed relaxing sunlight",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 17397003
+ },
+ "respire-06": {
+  "photographe": "Nano Erdozain",
+  "page": "https://www.pexels.com/photo/portrait-of-a-man-with-his-eyes-closed-10036471/",
+  "alt": "Young man with curly hair enjoying the sun with closed eyes.",
+  "requete": "man eyes closed relaxing sunlight",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 10036471
+ },
+ "sommeil-01": {
+  "photographe": "Andrea Piacquadio",
+  "page": "https://www.pexels.com/photo/woman-in-white-tank-top-sleeping-on-bed-3807624/",
+  "alt": "Woman sleeping calmly on a bed by a window, enjoying restful sleep and comfort.",
+  "requete": "woman sleeping peacefully white bed",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 3807624
+ },
+ "sommeil-02": {
+  "photographe": "Miriam Alonso",
+  "page": "https://www.pexels.com/photo/a-woman-asleep-in-a-bed-7623552/",
+  "alt": "A serene woman rests comfortably in bed with soft pillows and blankets, embracing relaxation.",
+  "requete": "woman sleeping peacefully white bed",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 7623552
+ },
+ "sommeil-03": {
+  "photographe": "kaboompics",
+  "page": "https://www.pexels.com/photo/woman-lying-on-bed-covered-with-white-blanket-6660780/",
+  "alt": "A woman is peacefully sleeping under a soft white blanket, showcasing comfort and relaxation.",
+  "requete": "woman sleeping peacefully white bed",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 6660780
+ },
+ "sommeil-04": {
+  "photographe": "Mikhail Nilov",
+  "page": "https://www.pexels.com/photo/high-angle-shot-of-a-woman-sleeping-on-the-bed-6968347/",
+  "alt": "Serene image of a woman with curly hair sleeping in bed with soft sheets.",
+  "requete": "woman sleeping peacefully white bed",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 6968347
+ },
+ "sommeil-05": {
+  "photographe": "cottonbro studio",
+  "page": "https://www.pexels.com/photo/feet-girl-bed-bedroom-4045594/",
+  "alt": "Relaxing scene with bare feet peeking from under white sheets in morning light.",
+  "requete": "bedroom morning light bed",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 4045594
+ },
+ "stress-01": {
+  "photographe": "ANTONI SHKRABA production",
+  "page": "https://www.pexels.com/photo/woman-frustrated-at-laptop-8374309/",
+  "alt": "Woman with closed eyes feeling frustration while working on a laptop indoors.",
+  "requete": "tired woman laptop desk",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 8374309
+ },
+ "stress-02": {
+  "photographe": "kaboompics",
+  "page": "https://www.pexels.com/photo/woman-and-receipts-on-desk-5900131/",
+  "alt": "Woman stressed over financial receipts at a desk, dealing with expenses and calculations.",
+  "requete": "tired woman laptop desk",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 5900131
+ },
+ "stress-03": {
+  "photographe": "Darlene Alderson",
+  "page": "https://www.pexels.com/photo/woman-in-a-beige-shirt-stretching-her-arms-7971555/",
+  "alt": "African American woman stretching with eyes closed at her office desk, feeling relaxed.",
+  "requete": "man stretching at office desk",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 7971555
+ },
+ "stress-04": {
+  "photographe": "kaboompics",
+  "page": "https://www.pexels.com/photo/a-woman-stretching-on-a-table-8546629/",
+  "alt": "A relaxed businesswoman in a light blue suit stretches on a desk in a contemporary office setting.",
+  "requete": "man stretching at office desk",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 8546629
+ },
+ "confiance-01": {
+  "photographe": "Uriel Mont",
+  "page": "https://www.pexels.com/photo/smiling-black-lady-with-tablet-in-street-near-building-6280728/",
+  "alt": "Happy young African American woman wearing casual clothes with backpack while using tablet on city street near building with stone stairs in daylight",
+  "requete": "woman confident looking up outdoors",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 6280728
+ },
+ "confiance-02": {
+  "photographe": "Vitaliy Nomad",
+  "page": "https://www.pexels.com/photo/a-woman-with-her-hand-on-her-chin-12029976/",
+  "alt": "Thoughtful woman with hand on chin looking up in a serene spring setting outdoors.",
+  "requete": "woman confident looking up outdoors",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 12029976
+ },
+ "confiance-03": {
+  "photographe": "Kyle  Miller",
+  "page": "https://www.pexels.com/photo/woman-in-white-shirt-16949981/",
+  "alt": "Portrait of a woman gazing upward with a cloudy sky backdrop, emphasizing serene contemplation.",
+  "requete": "woman confident looking up outdoors",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 16949981
+ },
+ "confiance-04": {
+  "photographe": "Mâide Arslan",
+  "page": "https://www.pexels.com/photo/smiling-man-leaning-against-urban-wall-28452452/",
+  "alt": "Stylish adult man smiling and leaning against a city wall outdoors.",
+  "requete": "man smiling confident portrait outdoors",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 28452452
+ },
+ "confiance-05": {
+  "photographe": "Anna Keibalo",
+  "page": "https://www.pexels.com/photo/back-view-of-a-woman-standing-with-arms-raised-in-mountains-18478226/",
+  "alt": "A woman stands with arms raised in a scenic mountain field, embracing freedom and nature.",
+  "requete": "woman arms open on hill",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 18478226
+ },
+ "examens-01": {
+  "photographe": "kaboompics",
+  "page": "https://www.pexels.com/photo/person-writing-on-a-notebook-5311460/",
+  "alt": "Focused student writing notes with a highlighted notebook, enhancing study efficiency.",
+  "requete": "student studying notebook desk",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 5311460
+ },
+ "examens-02": {
+  "photographe": "kaboompics",
+  "page": "https://www.pexels.com/photo/woman-writing-in-notebook-5386466/",
+  "alt": "A woman writing and organizing notes in a notebook, emphasizing study and organization.",
+  "requete": "student studying notebook desk",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 5386466
+ },
+ "examens-03": {
+  "photographe": "Andy Barbour",
+  "page": "https://www.pexels.com/photo/a-woman-writing-on-the-paper-6683892/",
+  "alt": "Young students concentrating on exams in a classroom, emphasizing focus and education.",
+  "requete": "student writing exam",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 6683892
+ },
+ "examens-04": {
+  "photographe": "Tima Miroshnichenko",
+  "page": "https://www.pexels.com/photo/a-woman-in-cream-sweatshirt-sitting-at-a-desk-holding-a-pen-6550171/",
+  "alt": "Young woman writing in a library, focusing on her studies with determination and concentration.",
+  "requete": "young woman studying library",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 6550171
+ },
+ "examens-05": {
+  "photographe": "SHVETS production",
+  "page": "https://www.pexels.com/photo/thoughtful-female-student-reading-notes-in-copybook-in-classroom-7516389/",
+  "alt": "Pensive young female student with long dark hair in casual outfit sitting at wooden desk and reading notebook during lecture in modern university",
+  "requete": "young woman studying library",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 7516389
+ },
+ "tabac-01": {
+  "photographe": "Towfiqu barbhuiya",
+  "page": "https://www.pexels.com/photo/close-up-shot-of-a-cigarette-11309669/",
+  "alt": "Detailed close-up of a cigarette with ash, highlighting textures and patterns of burning tobacco.",
+  "requete": "broken cigarette",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 11309669
+ },
+ "tabac-02": {
+  "photographe": "Thirdman",
+  "page": "https://www.pexels.com/photo/a-woman-opening-a-white-curtain-6619046/",
+  "alt": "Woman opens white curtains in bright room, revealing a sunny day outside.",
+  "requete": "fresh air open window curtains",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 6619046
+ },
+ "tabac-03": {
+  "photographe": "Thirdman",
+  "page": "https://www.pexels.com/photo/a-back-view-of-a-woman-standing-near-the-window-while-opening-curtains-6598909/",
+  "alt": "A woman stands indoors, opening curtains to let in the morning sun. Minimalist interior.",
+  "requete": "fresh air open window curtains",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 6598909
+ },
+ "tabac-04": {
+  "photographe": "Tirachard Kumtanom",
+  "page": "https://www.pexels.com/photo/woman-about-to-run-during-golden-hour-347134/",
+  "alt": "A woman jogging through a forest park in the early morning sunshine, enjoying a healthy lifestyle.",
+  "requete": "woman running morning park",
+  "portrait": false,
+  "l": 1600,
+  "h": 1068,
+  "pexels_id": 347134
+ },
+ "tabac-05": {
+  "photographe": "Blue Bird",
+  "page": "https://www.pexels.com/photo/smiling-black-female-runner-with-curly-hairstyle-7242885/",
+  "alt": "Side view of African American female running and smiling outside against blurred background",
+  "requete": "woman running morning park",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 7242885
+ },
+ "evenement-01": {
+  "photographe": "Luis Becerra  Fotógrafo",
+  "page": "https://www.pexels.com/photo/microphone-inside-an-auditorium-5934959/",
+  "alt": "Close-up of a microphone on stage with bright theater lights in the background.",
+  "requete": "public speaking microphone stage",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 5934959
+ },
+ "evenement-02": {
+  "photographe": "Matheus Bertelli",
+  "page": "https://www.pexels.com/photo/man-speaking-in-front-of-an-audience-with-microphone-29708270/",
+  "alt": "A man speaks confidently on stage, highlighting a professional presentation.",
+  "requete": "public speaking microphone stage",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 29708270
+ },
+ "evenement-03": {
+  "photographe": "Andrea Piacquadio",
+  "page": "https://www.pexels.com/photo/man-in-red-tank-top-is-about-to-run-3763868/",
+  "alt": "Focused male athlete in starting position indoors, ready to sprint.",
+  "requete": "athlete preparing before race",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 3763868
+ },
+ "evenement-04": {
+  "photographe": "Mikhail Nilov",
+  "page": "https://www.pexels.com/photo/a-woman-giving-a-speech-8730787/",
+  "alt": "Confident woman delivering a speech to a diverse audience in a conference room.",
+  "requete": "woman speech audience",
+  "portrait": false,
+  "l": 1600,
+  "h": 1068,
+  "pexels_id": 8730787
+ },
+ "evenement-05": {
+  "photographe": "Igreja Dimensão",
+  "page": "https://www.pexels.com/photo/woman-standing-on-stage-with-a-microphone-10401279/",
+  "alt": "A woman giving a presentation on stage with a microphone and laptop.",
+  "requete": "woman speech audience",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 10401279
+ },
+ "cabinet-01": {
+  "photographe": "Tima Miroshnichenko",
+  "page": "https://www.pexels.com/photo/a-psychologist-listening-to-her-patient-5336964/",
+  "alt": "A therapist listens to a patient during a session, capturing a professional and empathetic environment.",
+  "requete": "therapy room armchair plants",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 5336964
+ },
+ "cabinet-02": {
+  "photographe": "Rene Terp",
+  "page": "https://www.pexels.com/photo/chairs-in-bright-room-decorated-with-pot-plants-4451216/",
+  "alt": "Interior of bright living room decorated with green pot plants and white blinds on window",
+  "requete": "therapy room armchair plants",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 4451216
+ },
+ "cabinet-03": {
+  "photographe": "Olena Bohovyk",
+  "page": "https://www.pexels.com/photo/monstera-plants-around-armchair-23228208/",
+  "alt": "A cozy armchair and monstera plants in a chic, minimalist indoor setting with natural textures.",
+  "requete": "therapy room armchair plants",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 23228208
+ },
+ "cabinet-04": {
+  "photographe": "Curtis Adams",
+  "page": "https://www.pexels.com/photo/modern-living-room-with-blue-sofa-and-abstract-art-36777534/",
+  "alt": "Stylishly designed living room featuring a blue sofa, abstract art, and natural light from large windows.",
+  "requete": "therapy room armchair plants",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 36777534
+ },
+ "cabinet-05": {
+  "photographe": "Alec Doualetas",
+  "page": "https://www.pexels.com/photo/cozy-reading-nook-with-indoor-plants-and-bookshelf-34864230/",
+  "alt": "Bright, cozy reading corner with armchair and plants, perfect for relaxation.",
+  "requete": "therapy room armchair plants",
+  "portrait": true,
+  "l": 1200,
+  "h": 1600,
+  "pexels_id": 34864230
+ },
+ "cabinet-06": {
+  "photographe": "Yan Krukau",
+  "page": "https://www.pexels.com/photo/elderly-women-lying-on-yoga-mats-8436545/",
+  "alt": "Two senior women practicing relaxation on yoga mats indoors, supervised by an instructor.",
+  "requete": "relaxation session lying mat",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 8436545
+ },
+ "cabinet-07": {
+  "photographe": "Cliff  Booth",
+  "page": "https://www.pexels.com/photo/woman-doing-yoga-4057865/",
+  "alt": "Two women practicing yoga indoors with sunlight streaming in, highlighting focus and relaxation.",
+  "requete": "relaxation session lying mat",
+  "portrait": false,
+  "l": 1600,
+  "h": 1068,
+  "pexels_id": 4057865
+ },
+ "cabinet-08": {
+  "photographe": "Pete Miller Portraits",
+  "page": "https://www.pexels.com/photo/traditional-thai-massage-therapy-session-in-chiang-mai-34920471/",
+  "alt": "A traditional Thai massage session with a therapist adjusting a client in Chiang Mai, Thailand.",
+  "requete": "relaxation session lying mat",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 34920471
+ },
+ "mains-01": {
+  "photographe": "Anastasia  Shuraeva",
+  "page": "https://www.pexels.com/photo/person-s-hands-on-his-chest-8795388/",
+  "alt": "A man practicing relaxation with hands on chest and abdomen outdoors.",
+  "requete": "hands on belly breathing",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 8795388
+ },
+ "mains-02": {
+  "photographe": "Ketut Subiyanto",
+  "page": "https://www.pexels.com/photo/woman-practising-yoga-4909032/",
+  "alt": "Close-up of a woman meditating outdoors, hands resting on her abdomen in a calming yoga pose.",
+  "requete": "hands on belly breathing",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 4909032
+ },
+ "mains-03": {
+  "photographe": "Anastasia  Shuraeva",
+  "page": "https://www.pexels.com/photo/man-holding-his-stomach-and-chest-8795387/",
+  "alt": "Close-up of a man in a blue shirt holding his chest and stomach outdoors, indicating discomfort.",
+  "requete": "hands on chest meditation",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 8795387
+ },
+ "mains-04": {
+  "photographe": "Ketut Subiyanto",
+  "page": "https://www.pexels.com/photo/close-up-photo-of-a-woman-wearing-black-sports-bra-4909017/",
+  "alt": "A woman in activewear practices mindfulness meditation outdoors, hands on chest.",
+  "requete": "hands on chest meditation",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 4909017
+ },
+ "mains-05": {
+  "photographe": "Timur Weber",
+  "page": "https://www.pexels.com/photo/man-in-gray-shirt-standing-9127680/",
+  "alt": "A bald man with facial hair stands thoughtfully with hands crossed on his chest.",
+  "requete": "hands on chest meditation",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 9127680
+ },
+ "nature-01": {
+  "photographe": "Je Hwan Lee",
+  "page": "https://www.pexels.com/photo/endless-blue-ocean-horizon-under-clear-sky-36475851/",
+  "alt": "A serene view of the vast blue ocean merging with the clear sky on a sunny day.",
+  "requete": "calm sea horizon",
+  "portrait": false,
+  "l": 1600,
+  "h": 1068,
+  "pexels_id": 36475851
+ },
+ "nature-02": {
+  "photographe": "Иван Кузнецов",
+  "page": "https://www.pexels.com/photo/calm-sea-water-8594371/",
+  "alt": "Peaceful ocean scene with calming ripples at sunset creating a gradient sky reflection.",
+  "requete": "calm sea horizon",
+  "portrait": false,
+  "l": 1600,
+  "h": 1068,
+  "pexels_id": 8594371
+ },
+ "nature-03": {
+  "photographe": "Trixia Lao",
+  "page": "https://www.pexels.com/photo/bright-blue-sky-with-fluffy-white-clouds-39132007/",
+  "alt": "Serene view of a bright blue sky filled with fluffy white clouds on a clear day.",
+  "requete": "clouds blue sky",
+  "portrait": true,
+  "l": 1067,
+  "h": 1600,
+  "pexels_id": 39132007
+ },
+ "nature-04": {
+  "photographe": "Tom Fisk",
+  "page": "https://www.pexels.com/photo/white-clouds-and-blue-sky-14211384/",
+  "alt": "Fluffy white clouds drifting across a clear blue sky, capturing tranquility and openness.",
+  "requete": "clouds blue sky",
+  "portrait": false,
+  "l": 1600,
+  "h": 1068,
+  "pexels_id": 14211384
+ },
+ "nature-05": {
+  "photographe": "Animesh Srivastava",
+  "page": "https://www.pexels.com/photo/close-up-of-wild-grass-over-a-cloudy-sky-4753173/",
+  "alt": "Close-up of wild grass in a field under an overcast sky, evoking a tranquil mood.",
+  "requete": "tall grass wind field",
+  "portrait": true,
+  "l": 1064,
+  "h": 1600,
+  "pexels_id": 4753173
+ },
+ "lieu-foret": {
+  "photographe": "Jacob Postuma",
+  "page": "https://www.pexels.com/photo/serene-forest-path-in-sunlit-woodland-36314201/",
+  "alt": "A peaceful forest trail illuminated by sunlight, surrounded by lush trees.",
+  "requete": "forest path sunlight",
+  "portrait": false,
+  "l": 1600,
+  "h": 1061,
+  "pexels_id": 36314201
+ },
+ "lieu-lac": {
+  "photographe": "AXP Photography",
+  "page": "https://www.pexels.com/photo/scenic-lake-and-forest-in-pierre-percee-29224005/",
+  "alt": "Stunning view of Pierre-Percée Lake with lush forest reflection in autumn.",
+  "requete": "vosges forest",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 29224005
+ },
+ "lieu-montagne": {
+  "photographe": "Daja",
+  "page": "https://www.pexels.com/photo/landscape-photography-of-green-grass-field-near-snow-capped-mountains-544065/",
+  "alt": "Stunning view of an alpine landscape with snowy mountains, green fields, and scattered farmhouses under a blue sky.",
+  "requete": "alps village summer meadow",
+  "portrait": false,
+  "l": 1600,
+  "h": 1067,
+  "pexels_id": 544065
+ },
+ "lieu-mer": {
+  "photographe": "Иван Кузнецов",
+  "page": "https://www.pexels.com/photo/calm-sea-water-8594371/",
+  "alt": "Peaceful ocean scene with calming ripples at sunset creating a gradient sky reflection.",
+  "requete": "calm sea horizon",
+  "portrait": false,
+  "l": 1600,
+  "h": 1068,
+  "pexels_id": 8594371
+ }
 }

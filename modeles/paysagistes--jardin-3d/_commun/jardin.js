@@ -363,7 +363,7 @@
       '<div class="page" data-page="demande" id="p-demande" hidden>' + demande + '</div>' +
       pied +
     '</main>' +
-    '<div class="passage" aria-hidden="true"><canvas></canvas><p class="passage-t"></p></div>' +
+    '<div class="passage" aria-hidden="true"><p class="passage-t"></p></div>' +
     (H.classList.contains('ouverture') || H.classList.contains('bonjour-actif') ? '<div class="ouv" id="ouv" aria-hidden="true"><canvas></canvas></div>' : ''));
 
   /* ---------- les titres : des mots entiers qui montent ---------- */
@@ -463,6 +463,8 @@
   /* ---------- la main dans l'herbe ---------- */
   function horsUI(t) { return !(t && t.closest && t.closest('.panneau, .pile, .pied, .passage, .ouv, a, button, input, select')); }
   document.addEventListener('pointermove', function (ev) { if (scene && ev.pointerType === 'mouse' && horsUI(ev.target)) scene.toucher(ev.clientX, ev.clientY, false); }, { passive: true });
+  // sur ordinateur, le regard suit un peu la souris, partout sur la page : on est dans le jardin
+  document.addEventListener('pointermove', function (ev) { if (scene && ev.pointerType === 'mouse' && scene.regard && !calme) scene.regard(ev.clientX / window.innerWidth * 2 - 1, -(ev.clientY / window.innerHeight * 2 - 1)); }, { passive: true });
   document.addEventListener('pointerleave', function () { if (scene) scene.relacher(); });
   document.addEventListener('touchstart', function (ev) { if (scene && ev.touches[0] && horsUI(ev.target)) { scene.relacher(); scene.toucher(ev.touches[0].clientX, ev.touches[0].clientY, true); } }, { passive: true });
   document.addEventListener('touchmove', function (ev) { if (scene && ev.touches[0] && horsUI(ev.target)) scene.toucher(ev.touches[0].clientX, ev.touches[0].clientY, true); }, { passive: true });
@@ -635,34 +637,9 @@
     });
   }
 
-  /* ---------- le passage d'une page à l'autre : l'herbe pousse, couvre, puis se fait tondre ---------- */
+  /* ---------- le passage d'une page à l'autre : un vol de caméra dans le jardin ---------- */
   var PAGE = null, enCours = false;
-  var PASSAGE = $('.passage'), PC = $('canvas', PASSAGE), PX = PC.getContext('2d');
-  var brins = null;
-  function preparerBrins() {
-    var l = PC.width, h = PC.height, s = 7, out = [];
-    var n = Math.round(l / 3.2);
-    for (var i = 0; i < n; i++) { s = (s * 16807) % 2147483647; var r1 = (s - 1) / 2147483646; s = (s * 16807) % 2147483647; var r2 = (s - 1) / 2147483646; out.push([i / n * l + r1 * 6, 0.85 + r2 * 0.4, (r1 - 0.5) * 0.5, 0.75 + r2 * 0.5, r2]); }
-    brins = out;
-  }
-  function dessinerPassage(t) {
-    var l = PC.width, h = PC.height;
-    PX.clearRect(0, 0, l, h);
-    var monte = Math.min(1, t / 0.42), tond = Math.max(0, (t - 0.55) / 0.45);
-    monte = 1 - Math.pow(1 - monte, 3);
-    var css = getComputedStyle(H), c1 = css.getPropertyValue('--nuit').trim() || '#10201a', c2 = css.getPropertyValue('--nuit-2').trim() || '#1a2c24';
-    // les brins poussent du bas jusqu'à couvrir l'écran ; puis une bande tondue descend de gauche à droite
-    var front = tond > 0 ? (tond * 1.15) * l : -1;
-    for (var i = 0; i < brins.length; i++) {
-      var b = brins[i], x = b[0];
-      var hb = h * 1.25 * b[1] * monte;
-      if (x < front) hb *= Math.max(0, 1 - (front - x) / (l * 0.12)) * 0.98;
-      if (hb < 2) continue;
-      var w = l / brins.length * 3.6 * b[3];
-      PX.fillStyle = b[4] < 0.5 ? c1 : c2;
-      PX.beginPath(); PX.moveTo(x - w, h); PX.quadraticCurveTo(x - w * 0.3, h - hb * 0.6, x + b[2] * hb * 0.3, h - hb); PX.quadraticCurveTo(x + w * 0.3, h - hb * 0.6, x + w, h); PX.fill();
-    }
-  }
+  var PASSAGE = $('.passage');
   function aller(id, depuisHash) {
     if (IDS.indexOf(id) < 0) id = 'accueil';
     if (id === PAGE) { if (lenis) lenis.scrollTo(0, { duration: 1.2 }); else window.scrollTo(0, 0); return; }
@@ -695,21 +672,19 @@
     }
     if (premiere) { montrer(); return; }
     enCours = true;
+    // le passage (refait le 10/12) : le texte s'efface, la caméra s'envole vers le coin de la page suivante à travers le jardin,
+    // le nom de la page passe en grand sur la scène, puis le texte revient. Sans 3D : un simple fondu.
     H.classList.add('en-passage');
-    var dpr = Math.min(1.5, window.devicePixelRatio || 1);
-    PC.width = Math.round(window.innerWidth * dpr); PC.height = Math.round(window.innerHeight * dpr);
-    preparerBrins();
     $('.passage-t', PASSAGE).textContent = pageDe(id).nom;
     PASSAGE.classList.add('on');
-    var t0 = performance.now(), duree = calme ? 1.0 : 1.9, change = false;
-    (function im(now) {
-      var t = (now - t0) / 1000 / duree;
-      dessinerPassage(Math.min(1, t));
-      if (!change && t > 0.45) { change = true; montrer(); enCours = false; auDefilement(); enCours = true; }
-      PASSAGE.classList.toggle('t-on', t > 0.25 && t < 0.72);
-      if (t < 1) requestAnimationFrame(im);
-      else { PASSAGE.classList.remove('on', 't-on'); H.classList.remove('en-passage'); enCours = false; PX.clearRect(0, 0, PC.width, PC.height); auDefilement(); }
-    })(t0);
+    var t1 = calme ? 260 : 620, t2 = calme ? 700 : 1900;
+    setTimeout(function () {
+      montrer(); enCours = false; auDefilement(); enCours = true;
+      if (scene) scene.lent();
+      PASSAGE.classList.add('t-on');
+    }, t1);
+    setTimeout(function () { PASSAGE.classList.remove('t-on'); }, t2 - 500);
+    setTimeout(function () { PASSAGE.classList.remove('on'); H.classList.remove('en-passage'); enCours = false; auDefilement(); }, t2);
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href^="#"]');
