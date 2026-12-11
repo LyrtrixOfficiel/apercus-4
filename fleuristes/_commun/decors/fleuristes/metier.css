@@ -1,0 +1,5 @@
+/* Généré par _bonjour/_outils/generer.py depuis metiers/fleuristes.json : les polices des petites affiches. */
+@font-face{font-family:'Fraunces Noir';src:url(../../polices/fraunces-900.woff2) format('woff2');font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:'Bodoni Italique';src:url(../../polices/bodoni-moda-italic.woff2) format('woff2');font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:'Anton';src:url(../../polices/anton.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Cormorant Italique';src:url(../../polices/cormorant-italique.woff2) format('woff2');font-weight:300 700;font-style:italic;font-display:swap}
