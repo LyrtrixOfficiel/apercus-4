@@ -210,8 +210,29 @@
         retour.textContent = 'Il manque une information : votre nom, votre e-mail, votre message et votre accord.';
         return;
       }
-      retour.className = 'form-retour attention';
-      retour.textContent = 'Version d’aperçu du site : ce message ne part pas encore. Le formulaire fonctionnera une fois le site en ligne. En attendant : 06 52 14 34 63.';
+      // sur l'aperçu (votremaquette.fr, ordinateur) rien ne part : seul Netlify reçoit le formulaire
+      if (!/netlify\.app$|durand-psy-art\.fr$/.test(location.hostname)) {
+        retour.className = 'form-retour attention';
+        retour.textContent = 'Version d’aperçu du site : ce message ne part pas encore. Le formulaire fonctionnera une fois le site en ligne. En attendant : 06 52 14 34 63.';
+        return;
+      }
+      var bouton = $('button[type="submit"]', form);
+      bouton.disabled = true;
+      retour.className = 'form-retour';
+      retour.textContent = 'Envoi en cours…';
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString()
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        form.reset();
+        retour.className = 'form-retour ok';
+        retour.textContent = 'Merci, votre message est bien parti. Je vous réponds dans les plus brefs délais.';
+      }).catch(function () {
+        retour.className = 'form-retour attention';
+        retour.textContent = 'Le message n’a pas pu partir. Vous pouvez m’appeler au 06 52 14 34 63 ou m’écrire à martine.simiane.durand@gmail.com.';
+      }).then(function () { bouton.disabled = false; });
     });
   }
 
