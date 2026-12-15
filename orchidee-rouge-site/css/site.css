@@ -428,3 +428,4 @@ h2 em, h1 em { color: var(--or-clair); }
 .venir-photo { aspect-ratio: 1 / 1; }
 .venir-photo img { object-position: 72% 50%; }
 .massage-photo img[src*="flacons-ambre"] { object-position: 50% 88%; }
+.formulaire .note-apercu { grid-column: 1 / -1; font: italic 300 19px var(--titre, serif); color: var(--or-clair); text-align: center; margin: 0; }

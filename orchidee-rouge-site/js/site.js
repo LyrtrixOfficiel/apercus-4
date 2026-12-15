@@ -165,4 +165,16 @@
       }
     })(performance.now());
   }
+  /* Aperçu (votremaquette.fr, local) : le formulaire Netlify ne marche qu'une fois le site en ligne. */
+  var formulaire = document.querySelector('form[data-netlify]');
+  if (formulaire && !/netlify\.app$|orchidee-rouge/.test(location.hostname)) {
+    formulaire.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (formulaire.querySelector('.note-apercu')) return;
+      var p = document.createElement('p');
+      p.className = 'note-apercu large';
+      p.textContent = "Ceci est un aperçu : le formulaire sera actif à la mise en ligne du site. En attendant, appelez le 07 58 79 56 23.";
+      formulaire.appendChild(p);
+    });
+  }
 })();
