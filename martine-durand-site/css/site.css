@@ -698,7 +698,7 @@ em { font-style: italic; }
 .portrait-zone { margin: 0; }
 .toile-portrait { max-width: 380px; margin-left: 4%; rotate: 1.5deg; }
 .toile-portrait img { display: block; width: 100%; height: auto; }
-.parcours-carte-zone .carte-visite { width: 72%; margin: -26% 0 0 auto; z-index: 2; }
+.parcours-carte-zone .carte-visite { width: 72%; margin: -13% 0 0 auto; z-index: 2; }
 .ses-livres { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .55fr) minmax(0, 1.45fr); gap: clamp(32px, 5vw, 80px); align-items: center; margin-top: clamp(50px, 8vw, 110px); }
 .ses-livres-couv { margin: 0; }
 .ses-livres-couv img { display: block; width: 100%; max-width: 300px; height: auto; margin-left: auto; box-shadow: 0 2px 4px rgba(0, 0, 0, .08), 0 34px 60px -30px rgba(60, 40, 20, .55); rotate: -2deg; }
@@ -715,7 +715,7 @@ em { font-style: italic; }
 .ses-livres-illus span { display: block; font: 400 14px/1.4 var(--sans); color: var(--encre-2); }
 @media (max-width: 820px) {
   .toile-portrait { max-width: 300px; margin: 0 auto; }
-  .parcours-carte-zone .carte-visite { width: 86%; margin: -18% auto 0; }
+  .parcours-carte-zone .carte-visite { width: 86%; margin: -13% auto 0; }
   .ses-livres { grid-template-columns: 1fr; margin-top: 56px; }
   .ses-livres-couv img { max-width: 230px; margin: 0 auto; }
 }
