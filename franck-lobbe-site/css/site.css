@@ -362,8 +362,6 @@ em { font-style: italic; }
 }
 @media (max-width: 900px) {
   body { font-size: 16px; }
-  .heros { grid-template-columns: 1fr; min-height: 0; padding-top: 112px; gap: 40px; }
-  .heros-visuel { max-width: 460px; width: 88%; margin: 0 auto; }
   .avap-grille, .prestation-grille, .contact-grille { grid-template-columns: 1fr; }
   .prestation.inverse .prestation-texte { order: 0; }
   .prestation-photos { position: static; }
@@ -414,4 +412,87 @@ em { font-style: italic; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   .rideau { display: none; }
   .ruban-piste { animation: none; }
+}
+
+
+/* ---------------------------------------------------------------- l'accueil de nuit (18/12)
+   Le grand écran passe en plein cadre sur ses chantiers, en encre bleu nuit ; chaque photo arrive au passage
+   d'un rouleau d'ocre. Les sections alternent ensuite encre, ocre et chaux pour que la page respire. */
+.heros { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; max-width: none; min-height: 100svh; padding: clamp(130px, 16vh, 180px) var(--marge) clamp(40px, 6vh, 70px); color: var(--chaux); background: var(--encre); overflow: hidden; isolation: isolate; }
+.heros::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
+  linear-gradient(90deg, rgba(18, 25, 33, .93) 0%, rgba(18, 25, 33, .74) 36%, rgba(18, 25, 33, .2) 72%, rgba(18, 25, 33, .05) 100%),
+  linear-gradient(0deg, rgba(18, 25, 33, .9) 0%, rgba(18, 25, 33, 0) 42%),
+  linear-gradient(180deg, rgba(18, 25, 33, .55) 0%, rgba(18, 25, 33, 0) 22%); }
+.heros-fond { position: absolute; inset: 0; z-index: -2; background: var(--encre); }
+.diapo { position: absolute; inset: 0; margin: 0; overflow: hidden; clip-path: inset(0 100% 0 0); }
+.diapo.active { clip-path: inset(0); z-index: 1; }
+.diapo.arrive { z-index: 2; animation: diapo-peinte 1.6s var(--pinceau) forwards; }
+.diapo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); transform: scale(1.14); }
+.diapo.active img, .diapo.arrive img { animation: zoom-lent 9s cubic-bezier(.2, .4, .3, 1) forwards; }
+@keyframes diapo-peinte { to { clip-path: inset(0); } }
+@keyframes zoom-lent { to { transform: scale(1.02); } }
+.heros-rouleau { position: absolute; z-index: 3; top: -6%; bottom: -6%; left: 0; width: 52px; opacity: 0; pointer-events: none; transform: translateX(-26px); }
+.heros-rouleau i { position: absolute; inset: 0; border-radius: 22px; background: repeating-linear-gradient(180deg, #efd9a4 0 5px, var(--ocre) 5px 11px); box-shadow: -18px 0 40px rgba(0, 0, 0, .45), inset -9px 0 12px rgba(120, 80, 20, .3), inset 6px 0 8px rgba(255, 255, 255, .25); }
+.heros-rouleau.passe { animation: rouleau-passe 1.6s var(--pinceau) forwards; }
+@keyframes rouleau-passe { 0% { opacity: 1; transform: translateX(-26px); } 97% { opacity: 1; } 100% { opacity: 0; transform: translateX(calc(100vw - 26px)); } }
+.heros-texte { position: relative; max-width: 780px; }
+.heros-titre { font-size: clamp(46px, 6.6vw, 108px); }
+.heros .heros-titre em { color: var(--ocre); }
+.heros .souligne path { stroke: var(--brique); stroke-width: 12; }
+.heros .sur-titre { color: var(--ocre); }
+.heros .chapeau { color: rgba(243, 238, 229, .84); max-width: 36em; }
+.heros .bouton.fil { box-shadow: inset 0 0 0 1.5px rgba(243, 238, 229, .7); color: var(--chaux); }
+.heros .bouton.fil::before { background: var(--chaux); }
+.heros .bouton.fil:hover { color: var(--encre); }
+.heros .bouton.ocre::before { background: var(--chaux); }
+.heros .bouton.ocre:hover { color: var(--encre); }
+.heros-preuves { color: var(--chaux); border-top-color: rgba(243, 238, 229, .2); }
+.heros-bas { position: absolute; right: var(--marge); bottom: clamp(40px, 6vh, 70px); display: grid; justify-items: end; gap: 14px; opacity: 0; animation: apparait 1s var(--ressort) calc(var(--depart) + 1s) forwards; }
+@keyframes apparait { to { opacity: 1; } }
+.heros-legende { margin: 0; font: 400 italic 19px/1.2 var(--titre); font-variation-settings: 'SOFT' 100; color: var(--chaux); text-shadow: 0 1px 14px rgba(0, 0, 0, .5); }
+.heros-barres { display: flex; gap: 8px; }
+.heros-barre { position: relative; width: 58px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; }
+.heros-barre::before, .heros-barre span { content: ''; position: absolute; left: 0; right: 0; top: 10px; height: 3px; border-radius: 2px; background: rgba(243, 238, 229, .28); }
+.heros-barre span { background: var(--ocre); transform: scaleX(0); transform-origin: left; }
+.heros-barre.active span { animation: remplit var(--duree-diapo, 7s) linear forwards; }
+.heros-barre.vue span { transform: scaleX(1); }
+@keyframes remplit { to { transform: scaleX(1); } }
+.accueil .entete:not(.defile) { color: var(--chaux); }
+.accueil .entete:not(.defile) .marque-metier { color: rgba(243, 238, 229, .7); }
+.accueil .entete:not(.defile) .nav a::after { opacity: .9; }
+.accueil .entete:not(.defile) .nav a:hover, .accueil .entete:not(.defile) .nav a[aria-current] { color: var(--encre); }
+
+/* le ruban passe en ocre */
+.ruban { background: var(--ocre) var(--grain); color: var(--encre); }
+.ruban i { box-shadow: inset 0 0 0 2px rgba(28, 37, 48, .25); }
+
+/* les métiers : la photo se peint de bas en haut à l'arrivée, et bascule légèrement sous la souris */
+.metier .metier-photo { clip-path: inset(100% 0 0 0 round 10px); transition: clip-path 1.3s var(--pinceau) calc(.15s + var(--i, 0) * 130ms), transform .7s var(--ressort); transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.metier.vu .metier-photo { clip-path: inset(0 0 0 0 round 10px); }
+.metiers-section { position: relative; }
+.metiers-section::before { content: ''; position: absolute; z-index: -1; right: -8%; top: 6%; width: 46vw; max-width: 640px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(227, 197, 126, .38), rgba(227, 197, 126, 0) 68%); pointer-events: none; }
+.tuile.entre { clip-path: inset(0 0 100% 0 round 8px); transition: clip-path 1.2s var(--pinceau) calc(var(--i, 0) * 90ms), opacity .6s; }
+.tuile.entre.vu { clip-path: inset(0 0 0 0 round 8px); }
+
+/* avant, après sur chaux plus soutenue ; la façon de travailler en encre */
+.avap, .facon { position: relative; isolation: isolate; }
+.avap::after, .facon::after { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); }
+.avap::after { background: var(--chaux-2) var(--grain); }
+.facon::after { background: var(--encre) var(--grain); }
+.facon { color: var(--chaux); }
+.facon .titre em { color: var(--ocre); }
+.facon .sur-titre { color: var(--ocre); }
+.facon-liste { border-top-color: rgba(243, 238, 229, .16); }
+.facon-liste li { border-bottom-color: rgba(243, 238, 229, .16); transition: padding-left .6s var(--ressort); }
+.facon-liste li:hover { padding-left: 14px; }
+.facon-liste p { color: rgba(243, 238, 229, .72); }
+.facon-liste h3 { color: var(--chaux); }
+.facon .bouton.ocre::before { background: var(--chaux); }
+.facon .bouton.ocre:hover { color: var(--encre); }
+
+@media (max-width: 900px) {
+  .heros { justify-content: flex-end; padding-top: 120px; }
+  .heros::before { background: linear-gradient(0deg, rgba(18, 25, 33, .96) 0%, rgba(18, 25, 33, .84) 50%, rgba(18, 25, 33, .62) 78%, rgba(18, 25, 33, .7) 100%); }
+  .heros-bas { position: static; justify-items: start; margin-top: 30px; }
+  .heros-legende { font-size: 16px; }
 }

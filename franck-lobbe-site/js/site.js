@@ -36,6 +36,45 @@
     aVoir.forEach(function (el) { io.observe(el); });
   }
 
+  // ---------------------------------------------------------------- l'accueil : ses chantiers, au passage du rouleau
+  var diapos = d.querySelectorAll('.diapo');
+  if (diapos.length > 1) {
+    var barres = d.querySelectorAll('.heros-barre'), legendeHeros = d.querySelector('.heros-legende'), rouleau = d.querySelector('.heros-rouleau');
+    var DUREE = 7000, PASSE = calme ? 0 : 1600, courant = 0, minuteur = null, occupe = false;
+    html.style.setProperty('--duree-diapo', DUREE / 1000 + 's');
+    var aller = function (n) {
+      if (occupe || n === courant) return;
+      occupe = true;
+      var ancien = diapos[courant], nouveau = diapos[n];
+      barres.forEach(function (b, i) { b.classList.toggle('active', i === n); b.classList.toggle('vue', i < n); });
+      if (legendeHeros) legendeHeros.textContent = barres[n].getAttribute('data-legende');
+      if (PASSE) {
+        nouveau.classList.add('arrive');
+        if (rouleau) { rouleau.classList.remove('passe'); void rouleau.offsetWidth; rouleau.classList.add('passe'); }
+      }
+      setTimeout(function () { ancien.classList.remove('active'); nouveau.classList.remove('arrive'); nouveau.classList.add('active'); occupe = false; }, PASSE);
+      courant = n;
+      relancer();
+    };
+    var relancer = function () { clearTimeout(minuteur); minuteur = setTimeout(function () { aller((courant + 1) % diapos.length); }, DUREE); };
+    barres.forEach(function (b, i) { b.addEventListener('click', function () { aller(i); }); });
+    d.addEventListener('visibilitychange', function () { if (d.hidden) clearTimeout(minuteur); else relancer(); });
+    relancer();
+  }
+
+  // ---------------------------------------------------------------- les métiers basculent un peu sous la souris
+  if (!tactile && !calme) {
+    d.querySelectorAll('.metier').forEach(function (m) {
+      var ph = m.querySelector('.metier-photo');
+      if (!ph) return;
+      m.addEventListener('mousemove', function (e) {
+        var r = ph.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        ph.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg'); ph.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg');
+      });
+      m.addEventListener('mouseleave', function () { ph.style.setProperty('--ry', '0deg'); ph.style.setProperty('--rx', '0deg'); });
+    });
+  }
+
   // ---------------------------------------------------------------- en-tête, barre mobile
   var entete = d.querySelector('.entete'), barre = d.querySelector('.barre-mobile');
   var dernier = 0;

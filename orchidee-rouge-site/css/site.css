@@ -1,26 +1,24 @@
 /* Orchidée Rouge · feuille de style du site.
-   Univers (refait le 18/12) : celui de la référence montrée par la cliente, zhenwell.fr. Fond crème clair,
-   titres serif en or, encadrés crème doré avec de petites icônes au trait, boutons or pleins, pied noir.
-   Rien n'est repris de la référence : ni texte, ni image, ni logo. Le rouge de l'orchidée reste un accent discret. */
+   Univers : la maquette « Chic et feutré » (noir chaud, or, Cormorant Garamond) que l'institut a reçue le 02/12,
+   poussée vers le noir et or de la référence choisie par la cliente, avec le rouge de l'orchidée en accent.
+   L'idée tenue partout : un écrin noir laqué, filets d'or, de petites icônes au trait (18/12 : plus de chiffres ni de signe). */
 
 @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300 500; font-display: swap; src: url(../polices/cormorant-garamond-normal-300.woff2) format('woff2'); }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300 500; font-display: swap; src: url(../polices/cormorant-garamond-italic-300.woff2) format('woff2'); }
 @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../polices/manrope-normal-400.woff2) format('woff2'); }
 
 :root {
-  --noir: #f8f4ec;
-  --laque: #f1e8d6;
-  --laque-2: #e9dec8;
-  --or: #a8822f;
-  --or-clair: #94712a;
-  --or-sombre: #c9a45c;
-  --or-plein: #b8913c;
-  --rouge: #a3242c;
-  --rouge-vif: #a3242c;
-  --encre: #2a2119;
-  --doux: #6d6051;
-  --trait: rgba(168, 130, 47, .32);
-  --nuit: #16110d;
+  --noir: #0e0b09;
+  --laque: #15100d;
+  --laque-2: #1c1612;
+  --or: #c9a45c;
+  --or-clair: #e6c88a;
+  --or-sombre: #8a6d3a;
+  --rouge: #b3262e;
+  --rouge-vif: #d4493f;
+  --encre: #f2e9dc;
+  --doux: #c4b7a3;
+  --trait: rgba(201, 164, 92, .32);
   --titre: 'Cormorant Garamond', 'Cormorant', Georgia, serif;
   --texte: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --marge: clamp(22px, 6vw, 96px);
@@ -30,7 +28,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--noir); color-scheme: light; -webkit-text-size-adjust: 100%; }
+html { background: var(--noir); color-scheme: dark; -webkit-text-size-adjust: 100%; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 body {
@@ -252,12 +250,13 @@ h2 em, h1 em { color: var(--or-clair); }
 .interlude-texte { margin: 0; padding: 60px var(--marge) 60px 4vw; }
 .interlude-texte .grand { font: 300 clamp(46px, 6vw, 92px)/1.02 var(--titre); }
 
-/* La visite : quatre encadrés crème doré, chacun avec son icône au trait */
+/* La visite : quatre écrins laqués, chacun avec son icône au trait d'or */
 .etapes { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2vw, 24px); max-width: 1280px; }
-.etape { text-align: center; padding: clamp(30px, 3vw, 44px) clamp(20px, 2vw, 30px); background: var(--laque); }
+.etape { text-align: center; padding: clamp(30px, 3vw, 44px) clamp(20px, 2vw, 30px); background: linear-gradient(180deg, var(--laque-2), var(--laque)); border: 1px solid var(--trait); transition: border-color .5s, transform .5s var(--ressort); }
+.etape:hover { border-color: var(--or); transform: translateY(-4px); }
 .etape-icone { display: block; margin: 0 auto 20px; width: 46px; height: 46px; }
 .icone { width: 100%; height: 100%; fill: none; stroke: var(--or); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
-.etape h3 { font-size: 28px; margin-bottom: 12px; color: var(--or); }
+.etape h3 { font-size: 28px; margin-bottom: 12px; color: var(--or-clair); }
 .etape p { color: var(--doux); font-size: 15px; margin: 0; }
 
 /* Venir */
@@ -431,96 +430,3 @@ h2 em, h1 em { color: var(--or-clair); }
 .massage-photo img[src*="flacons-ambre"] { object-position: 50% 88%; }
 .formulaire .note-apercu { grid-column: 1 / -1; font: italic 300 19px var(--titre, serif); color: var(--or-clair); text-align: center; margin: 0; }
 
-
-/* ------------------------------------------------------------------ thème clair (18/12), réglages sur ce qui était pensé pour le noir */
-h1, h2, h3 { font-weight: 400; }
-h2 { color: var(--or); }
-h2 em, h1 em { color: var(--encre); }
-.titre-mots em { color: var(--encre); }
-::selection { background: var(--or-sombre); color: #fff; }
-.entete { color: #fff; }
-.entete .nav a { color: rgba(255, 255, 255, .86); }
-.entete .nav a:hover, .entete .nav a[aria-current] { color: #fff; }
-.entete .marque-lieu { color: #f0d9a4; }
-.entete .bouton-menu { color: #fff; border-color: rgba(255, 255, 255, .45); }
-.entete.solide, .interieur .entete, body:not(.accueil) .entete { color: var(--encre); }
-.entete.solide { background: rgba(248, 244, 236, .92); border-bottom-color: var(--trait); }
-.entete.solide .nav a, body:not(.accueil) .entete .nav a { color: var(--doux); }
-.entete.solide .nav a:hover, .entete.solide .nav a[aria-current], body:not(.accueil) .entete .nav a[aria-current] { color: var(--encre); }
-.entete.solide .marque-lieu, body:not(.accueil) .entete .marque-lieu { color: var(--or); }
-.entete.solide .bouton-menu, body:not(.accueil) .entete .bouton-menu { color: var(--encre); border-color: var(--trait); }
-.menu-ouvert .entete { color: var(--encre); }
-.menu-ouvert .entete .bouton-menu { color: var(--encre); border-color: var(--trait); }
-.marque-nom { text-transform: uppercase; letter-spacing: .2em; font-size: 19px; }
-.menu-plein { background: rgba(248, 244, 236, .97); }
-.bouton.or { color: #fff; background: var(--or-plein); }
-.bouton.or:hover { background: #9c7a2f; }
-.bouton.or::after { background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .35) 50%, transparent 70%); }
-.heros .bouton.fil { color: #fff; border-color: rgba(255, 255, 255, .6); }
-.heros .bouton.fil:hover { background: rgba(255, 255, 255, .12); border-color: #fff; }
-.rdv-flottant { color: #fff !important; background: var(--or-plein) !important; box-shadow: 0 10px 30px rgba(60, 40, 10, .3) !important; }
-
-/* le grand écran : la photo chaude, le titre en blanc, comme la référence */
-.heros { color: #fff; }
-.heros::before { background:
-  linear-gradient(90deg, rgba(30, 20, 12, .72) 0%, rgba(30, 20, 12, .38) 50%, rgba(30, 20, 12, .08) 80%),
-  linear-gradient(0deg, rgba(30, 20, 12, .6) 0%, rgba(30, 20, 12, 0) 40%); }
-.heros .sur-titre { color: #f0d9a4; }
-.heros .sur-titre::before { background: #f0d9a4; }
-.heros-titre .rouge em { color: #f0d9a4; text-shadow: none; }
-.heros-accroche { color: #fff; }
-.heros-infos { border-top-color: rgba(255, 255, 255, .3); }
-.heros-infos li + li { border-left-color: rgba(255, 255, 255, .22); }
-.heros-infos span { color: #f0d9a4; }
-.defiler { background: rgba(255, 255, 255, .3); }
-.defiler span { background: #fff; }
-
-/* sections */
-.massages-accueil, .valeurs-section, .carte-tarifs, .contact { background: var(--laque); }
-.massages-accueil .etape, .contact .etape { background: var(--noir); }
-.offre { background: #fff; border-color: var(--trait); }
-.offre span { color: var(--rouge); }
-.cadre::after { border-color: rgba(255, 255, 255, .5); }
-.ecrin-photos .petit { outline-color: var(--noir); }
-.carte-massage { color: #fff; }
-.carte-massage::before { background: linear-gradient(0deg, rgba(25, 17, 10, .88) 6%, rgba(25, 17, 10, .25) 55%, rgba(25, 17, 10, 0)); }
-.carte-court { max-height: none; opacity: 1; color: rgba(255, 255, 255, .82); }
-.carte-prix { color: #f0d9a4; border-top-color: rgba(240, 217, 164, .35); }
-.carte-massage .carte-photo img { filter: saturate(.95) brightness(.95); }
-.interlude { background: var(--laque); min-height: 0; padding: clamp(60px, 8vw, 120px) var(--marge); gap: clamp(30px, 6vw, 100px); }
-.interlude-photo { min-height: 0; height: auto; aspect-ratio: 4 / 5; max-height: 80vh; }
-.interlude-photo img { inset: 0; height: 100%; transform: none; }
-.interlude-photo::after { display: none; }
-.interlude-texte { padding: 0; }
-.interlude-texte .grand { color: var(--or); }
-.horaires li { border-bottom-color: var(--trait); }
-.carte-papier { background: #fffdf8; outline-color: var(--trait); }
-.valeur { background: var(--noir); border: 0; }
-.contact-bloc { background: var(--noir); border: 0; }
-.plan-carte iframe { filter: sepia(.2) saturate(.8); }
-.tete-page { background: radial-gradient(60% 70% at 50% 0%, rgba(201, 164, 92, .16), transparent 70%); }
-.tete-page h1 { color: var(--or); }
-.avertissement { color: var(--doux); }
-.sommaire a:hover { color: #fff; }
-.massage { border-top-color: var(--trait); }
-.tarifs-ligne li { background: #fff; }
-
-/* le pied, noir comme dans la référence */
-.pied { background: var(--nuit); color: #f3ece0; border-top: 0; }
-.pied-fleur { display: none; }
-.pied-nom { text-transform: uppercase; letter-spacing: .16em; font-size: 30px; }
-.pied-devise { color: #e6c88a; }
-.pied-col h2 { color: #d9b56a; }
-.pied-col p { color: rgba(243, 236, 224, .72); }
-.pied-col a:hover { color: #e6c88a; border-color: #e6c88a; }
-.pied-bas { color: rgba(243, 236, 224, .55); border-top-color: rgba(201, 164, 92, .2); }
-.pied-bas a:hover { color: #e6c88a; }
-@media (max-width: 1080px) {
-  .etapes { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 800px) {
-  .heros::before { background: linear-gradient(0deg, rgba(30, 20, 12, .82) 5%, rgba(30, 20, 12, .45) 50%, rgba(30, 20, 12, .2)); }
-  .etapes { grid-template-columns: 1fr; }
-  .interlude-texte { margin-top: 0; text-align: left; padding: 0; }
-  .marque-nom { font-size: 16px; letter-spacing: .16em; }
-}
