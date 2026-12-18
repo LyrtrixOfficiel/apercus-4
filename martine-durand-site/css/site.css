@@ -373,7 +373,7 @@ em { font-style: italic; }
 .enfant-images:hover .e2 { transform: rotate(6deg) translate(10px, 24px); }
 
 /* ---------- 5. formes ---------- */
-.formes-liste { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.formes-liste { list-style: none; padding: 0; margin: 0 0 clamp(30px, 4vw, 60px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .forme {
   background: var(--blanc); border-radius: 24px; padding: 26px 22px 28px; position: relative;
   box-shadow: 0 1px 2px rgba(31, 90, 53, .06), 0 20px 44px -30px rgba(31, 90, 53, .5);
@@ -557,9 +557,6 @@ em { font-style: italic; }
 /* ---------- écrans moyens ---------- */
 @media (max-width: 1180px) {
   .nav a { padding-inline: 9px; font-size: 14.5px; }
-  .formes-liste { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .forme { grid-column: span 2; }
-  .forme:nth-child(4) { grid-column: 2 / span 2; }
 }
 @media (max-width: 1180px) {
   .nav, .entete-contact { display: none; }
@@ -628,9 +625,7 @@ em { font-style: italic; }
   .citation { padding-left: 18px; }
 
   .formes-liste { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .forme, .forme:nth-child(4) { grid-column: auto; padding: 20px 18px 22px; border-radius: 20px; }
-  .forme:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 14px; }
-  .forme:first-child .forme-signe { margin: 0; }
+  .forme { padding: 20px 18px 22px; border-radius: 20px; }
   .forme h3 { font-size: 18px; }
   .forme p { font-size: 14.5px; }
   .forme-signe { max-width: 100px; margin-bottom: 12px; }
@@ -727,3 +722,46 @@ em { font-style: italic; }
 .at-ailleurs a:hover { text-decoration-color: currentColor; }
 .at-ailleurs a { display: inline-flex; gap: 9px; align-items: baseline; }
 .at-ailleurs .i { flex: none; width: 14px; height: 14px; position: relative; top: 2px; color: #7e4fb8; }
+
+/* ---------- demandes du 16/12 : la thérapie de couple, le détail de chaque forme ---------- */
+.forme-lien { color: inherit; text-decoration: none; }
+.forme-lien::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.forme-lien:focus-visible { outline: none; }
+.forme:focus-within { outline: 2px solid var(--vert-cercle); outline-offset: 3px; }
+.forme::before { content: "→"; position: absolute; right: 22px; bottom: 20px; font: 400 20px/1 var(--serif); color: var(--vert); opacity: .55; transition: opacity .4s, transform .5s var(--doux); }
+.forme:hover::before { opacity: 1; transform: translateX(4px); }
+.forme p { padding-right: 24px; }
+.accomp { scroll-margin-top: calc(var(--haut) + 10px); }
+.accomp .approche-image { max-width: 520px; }
+.accomp .approche-image.accomp-large { max-width: 640px; }
+.accomp h3 { font: 450 clamp(26px, 2.4vw, 36px)/1.15 var(--serif); letter-spacing: -.015em; text-transform: none; color: var(--vert-profond); }
+.accomp-signe { width: 66px; height: auto; flex: none; overflow: visible; }
+.accomp-signe circle { fill: none; stroke: var(--vert-cercle); stroke-width: 2.2; }
+.accomp-signe .pointille { stroke: var(--vert-clair); stroke-width: 1.6; }
+.accomp-citation { margin: 4px 0 20px; padding: 2px 0 2px 22px; border-left: 2px solid var(--vert-clair); max-width: 600px; }
+.accomp-citation p { font: 350 italic clamp(19px, 1.5vw, 22px)/1.55 var(--serif); color: var(--vert-profond); margin: 0; }
+.accomp-pratique { margin: 22px 0 0; padding: 18px 22px; background: var(--blanc); border-radius: 20px; box-shadow: 0 20px 44px -32px rgba(31, 90, 53, .55); display: grid; gap: 10px; max-width: 600px; }
+.accomp-pratique div { display: grid; grid-template-columns: 9.5em 1fr; gap: 14px; align-items: baseline; }
+.accomp-pratique dt { font: 700 12px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--vert); }
+.accomp-pratique dd { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--encre); }
+.accomp-pratique a { color: var(--vert-profond); font-weight: 700; }
+.accomp-cartes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; padding-top: clamp(56px, 7vw, 100px); border-top: 1px solid var(--trait); }
+.accomp-carte { background: rgba(255, 255, 255, .55); border: 1px solid var(--trait); border-radius: 24px; padding: 28px 26px 26px; scroll-margin-top: calc(var(--haut) + 16px); }
+.accomp-carte h3 { font: 450 clamp(21px, 1.6vw, 24px)/1.22 var(--serif); color: var(--vert-profond); margin: 0; letter-spacing: -.01em; }
+.accomp-carte .approche-tete { align-items: flex-start; flex-direction: column; gap: 14px; margin-bottom: 16px; }
+.accomp-carte .accomp-signe { width: 74px; }
+.accomp-carte > p { font-size: 15.5px; line-height: 1.65; color: var(--encre-2); margin: 0 0 12px; }
+.accomp-carte .accomp-pratique { padding: 16px 18px; box-shadow: none; border: 1px solid var(--trait); margin-top: 16px; }
+.accomp-carte .accomp-pratique div { grid-template-columns: 1fr; gap: 2px; }
+@media (max-width: 1180px) {
+  .accomp-cartes { grid-template-columns: 1fr; max-width: 720px; }
+}
+@media (max-width: 820px) {
+  .accomp .approche-image, .accomp .approche-image.accomp-large { max-width: 100%; }
+  .accomp .approche-tete { gap: 12px; }
+  .accomp-signe { width: 52px; }
+  .accomp-pratique { padding: 16px 16px; }
+  .accomp-pratique div { grid-template-columns: 1fr; gap: 2px; }
+  .accomp-carte { padding: 22px 18px 20px; border-radius: 20px; }
+  .forme::before { right: 16px; bottom: 16px; }
+}
