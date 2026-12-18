@@ -26,7 +26,7 @@
   }
 
   // ---------------------------------------------------------------- apparitions
-  var aVoir = d.querySelectorAll('.entre, .nuancier');
+  var aVoir = d.querySelectorAll('.entre');
   if (fixe || calme || !('IntersectionObserver' in window)) {
     aVoir.forEach(function (el) { el.classList.add('vu'); });
   } else {
