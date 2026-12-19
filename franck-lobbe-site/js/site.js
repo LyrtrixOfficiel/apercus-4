@@ -8,9 +8,6 @@
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]calme=1/.test(location.search);
   var fixe = html.classList.contains('fixe');
   var tactile = window.matchMedia('(hover: none)').matches;
-  try { sessionStorage.setItem('fl-vu', '1'); } catch (e) {}
-  var rideau = d.querySelector('.rideau');
-  if (rideau) setTimeout(function () { rideau.remove(); }, html.classList.contains('deja') ? 0 : 1800);
 
   // ---------------------------------------------------------------- défilement doux
   var lenis = null;
@@ -36,43 +33,46 @@
     aVoir.forEach(function (el) { io.observe(el); });
   }
 
-  // ---------------------------------------------------------------- l'accueil : ses chantiers, au passage du rouleau
-  var diapos = d.querySelectorAll('.diapo');
-  if (diapos.length > 1) {
-    var barres = d.querySelectorAll('.heros-barre'), legendeHeros = d.querySelector('.heros-legende'), rouleau = d.querySelector('.heros-rouleau');
-    var DUREE = 7000, PASSE = calme ? 0 : 1600, courant = 0, minuteur = null, occupe = false;
-    html.style.setProperty('--duree-diapo', DUREE / 1000 + 's');
-    var aller = function (n) {
-      if (occupe || n === courant) return;
-      occupe = true;
-      var ancien = diapos[courant], nouveau = diapos[n];
-      barres.forEach(function (b, i) { b.classList.toggle('active', i === n); b.classList.toggle('vue', i < n); });
-      if (legendeHeros) legendeHeros.textContent = barres[n].getAttribute('data-legende');
-      if (PASSE) {
-        nouveau.classList.add('arrive');
-        if (rouleau) { rouleau.classList.remove('passe'); void rouleau.offsetWidth; rouleau.classList.add('passe'); }
-      }
-      setTimeout(function () { ancien.classList.remove('active'); nouveau.classList.remove('arrive'); nouveau.classList.add('active'); occupe = false; }, PASSE);
-      courant = n;
-      relancer();
-    };
-    var relancer = function () { clearTimeout(minuteur); minuteur = setTimeout(function () { aller((courant + 1) % diapos.length); }, DUREE); };
-    barres.forEach(function (b, i) { b.addEventListener('click', function () { aller(i); }); });
-    d.addEventListener('visibilitychange', function () { if (d.hidden) clearTimeout(minuteur); else relancer(); });
-    relancer();
-  }
-
-  // ---------------------------------------------------------------- les métiers basculent un peu sous la souris
-  if (!tactile && !calme) {
-    d.querySelectorAll('.metier').forEach(function (m) {
-      var ph = m.querySelector('.metier-photo');
-      if (!ph) return;
-      m.addEventListener('mousemove', function (e) {
-        var r = ph.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        ph.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg'); ph.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg');
+  // ---------------------------------------------------------------- l'accueil : le rouleau repeint le mur et la façade
+  setTimeout(function () { html.classList.add('pret'); }, 40);
+  var heros = d.querySelector('.heros');
+  if (heros) {
+    var maison = heros.querySelector('.maison'), teintes = [].slice.call(heros.querySelectorAll('.teinte')), nomTeinte = heros.querySelector('.essai b'), passage = 0;
+    var mettre = function (k, v) { heros.style.setProperty(k, v); };
+    var peindre = function (fond, enduit) {
+      var fini = function () {
+        mettre('--a', fond); mettre('--ae', enduit); mettre('--b', fond); mettre('--be', enduit); mettre('--x', '0px');
+        heros.classList.remove('passe'); heros.classList.add('prete');
+      };
+      var suite = function () { html.style.setProperty('--fond', fond); html.style.setProperty('--enduit', enduit); };
+      var moi = ++passage;
+      if (calme || fixe) { suite(); fini(); return; }
+      var depuis = getComputedStyle(heros); mettre('--a', depuis.getPropertyValue('--a')); mettre('--ae', depuis.getPropertyValue('--ae'));
+      mettre('--b', fond); mettre('--be', enduit); mettre('--x', '-40px');
+      mettre('--mx', (maison.getBoundingClientRect().left - heros.getBoundingClientRect().left) + 'px');
+      heros.classList.add('passe');
+      var L = heros.offsetWidth + 80, duree = Math.min(1900, 900 + L * .6), t0 = null;
+      requestAnimationFrame(function pas(t) {
+        if (moi !== passage) return;
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / duree), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        mettre('--x', (-40 + L * e).toFixed(1) + 'px');
+        if (k > .45 && suite) { suite(); suite = null; }
+        if (k < 1) requestAnimationFrame(pas); else fini();
       });
-      m.addEventListener('mouseleave', function () { ph.style.setProperty('--ry', '0deg'); ph.style.setProperty('--rx', '0deg'); });
+    };
+    teintes.forEach(function (b) {
+      b.addEventListener('click', function () {
+        teintes.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        nomTeinte.textContent = b.dataset.nom;
+        peindre(b.dataset.fond, b.dataset.enduit);
+      });
     });
+    // à l'ouverture, la façade est blanche et prend sa vraie couleur
+    if (!calme && !fixe) {
+      var photo = maison.querySelector('img'), ouvrir = function () { setTimeout(function () { if (!passage) peindre(teintes[0].dataset.fond, teintes[0].dataset.enduit); }, 500); };
+      photo.complete ? ouvrir() : photo.addEventListener('load', ouvrir, { once: true });
+    }
   }
 
   // ---------------------------------------------------------------- en-tête, barre mobile
@@ -103,10 +103,8 @@
     menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { basculer(false); }); });
   }
 
-  // ---------------------------------------------------------------- parallaxe et chantier horizontal
+  // ---------------------------------------------------------------- parallaxe
   var paras = [].slice.call(d.querySelectorAll('.parallaxe'));
-  var chantier = d.querySelector('.chantier'), piste = d.querySelector('.chantier-piste'), jauge = d.querySelector('.chantier-jauge');
-  var horizontal = window.matchMedia('(min-width: 901px)');
   function image() {
     var h = window.innerHeight;
     if (!calme) paras.forEach(function (img) {
@@ -115,14 +113,6 @@
       var p = (r.top + r.height / 2 - h / 2) / h;
       img.style.setProperty('--p', (p * -9).toFixed(2) + '%');
     });
-    if (chantier && piste && horizontal.matches) {
-      var rc = chantier.getBoundingClientRect();
-      var course = chantier.offsetHeight - h;
-      var avance = Math.min(1, Math.max(0, -rc.top / course));
-      var dist = piste.scrollWidth - window.innerWidth;
-      piste.style.transform = 'translate3d(' + (-avance * dist).toFixed(1) + 'px,0,0)';
-      if (jauge) jauge.style.setProperty('--avance', avance.toFixed(3));
-    }
   }
   var attente = false;
   function demande() { if (!attente) { attente = true; requestAnimationFrame(function () { attente = false; image(); }); } }
@@ -171,29 +161,21 @@
     });
   }
 
-  // ---------------------------------------------------------------- réalisations : filtres et visionneuse
+  // ---------------------------------------------------------------- réalisations : visionneuse
   var oeuvres = [].slice.call(d.querySelectorAll('.oeuvre'));
-  d.querySelectorAll('.filtres button').forEach(function (b, _, tous) {
-    b.addEventListener('click', function () {
-      tous.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-      var f = b.dataset.filtre;
-      oeuvres.forEach(function (o) { o.hidden = !(f === 'tout' || o.dataset.cat === f); });
-      if (lenis) lenis.resize();
-    });
-  });
   var vis = d.querySelector('.visionneuse');
   if (vis && oeuvres.length) {
     var vImg = vis.querySelector('img'), vLeg = vis.querySelector('figcaption'), courant = 0;
     var montrer = function (i) {
-      var visibles = oeuvres.filter(function (o) { return !o.hidden; });
+      var visibles = oeuvres;
       courant = (i + visibles.length) % visibles.length;
       var o = visibles[courant], btn = o.querySelector('button');
       vImg.src = btn.dataset.grand; vImg.alt = o.querySelector('img').alt;
-      vLeg.textContent = o.querySelector('figcaption b').textContent;
+      vLeg.textContent = o.querySelector('figcaption').textContent;
     };
     oeuvres.forEach(function (o) {
       o.querySelector('button').addEventListener('click', function () {
-        var visibles = oeuvres.filter(function (x) { return !x.hidden; });
+        var visibles = oeuvres;
         montrer(visibles.indexOf(o));
         vis.showModal();
         if (lenis) lenis.stop();

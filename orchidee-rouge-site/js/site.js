@@ -11,31 +11,8 @@
   var fixe = /[?&]fixe=1/.test(location.search); // pour les captures de pages entières : rien ne glisse
   var tactile = matchMedia('(hover: none)').matches;
 
-  /* ---------------------------------------------------------------- l'ouverture, une fois par visite */
-  var ouverture = document.querySelector('.ouverture');
-  var dejaVu = false;
-  try { dejaVu = sessionStorage.getItem('or-vu') === '1'; sessionStorage.setItem('or-vu', '1'); } catch (e) {}
-  function pret() { html.classList.add('pret'); }
-  if (!ouverture || dejaVu || calme) {
-    html.classList.add('deja');
-    requestAnimationFrame(function () { requestAnimationFrame(pret); });
-  } else {
-    var centre = ouverture.querySelector('.ouverture-centre');
-    if (centre) centre.classList.add('eclot');
-    requestAnimationFrame(function () { if (centre) centre.classList.add('vu'); });
-    var ouvert = false;
-    var ouvrir = function () {
-      if (ouvert) return; ouvert = true;
-      html.classList.add('ouvre');
-      setTimeout(pret, 450);
-      setTimeout(function () { html.classList.add('ouvre-fini'); }, 1700);
-    };
-    setTimeout(ouvrir, 1900);
-    ouverture.addEventListener('click', ouvrir);
-    addEventListener('keydown', ouvrir, { once: true });
-    addEventListener('wheel', ouvrir, { once: true, passive: true });
-    addEventListener('touchstart', ouvrir, { once: true, passive: true });
-  }
+  /* ---------------------------------------------------------------- la page est prête : la fleur s'éclaire */
+  setTimeout(function () { html.classList.add('pret'); }, 60);
 
   /* ---------------------------------------------------------------- titres découpés mot à mot */
   document.querySelectorAll('.titre-mots').forEach(function (t) {
@@ -58,8 +35,7 @@
   });
 
   /* ---------------------------------------------------------------- entrées au défilement */
-  document.querySelectorAll('.signe-titre, .valeur, .pied-marque').forEach(function (e) { e.classList.add('eclot'); });
-  var aVoir = document.querySelectorAll('.entre, .titre-mots, .cadre, .eclot, .section, .etapes');
+  var aVoir = document.querySelectorAll('.entre, .titre-mots, .cadre, .section');
   if (fixe) aVoir.forEach(function (e) { e.classList.add('vu'); });
   else if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entrees) {
@@ -67,7 +43,7 @@
         if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); }
       });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
-    aVoir.forEach(function (e) { if (!e.closest('.ouverture')) io.observe(e); });
+    aVoir.forEach(function (e) { io.observe(e); });
   } else aVoir.forEach(function (e) { e.classList.add('vu'); });
 
   /* ---------------------------------------------------------------- défilement doux */
@@ -86,9 +62,10 @@
 
   /* ---------------------------------------------------------------- en-tête, bouton flottant, parallaxe */
   var entete = document.querySelector('.entete');
-  var heros = document.querySelector('.heros');
-  var herosImg = document.querySelector('.heros-photo img');
-  var paralaxes = Array.prototype.slice.call(document.querySelectorAll('.parallaxe, .interlude-photo, .pied-fleur'));
+  var heros = document.querySelector('.seuil');
+  var herosImg = document.querySelector('.seuil-fleur');
+  var paralaxes = Array.prototype.slice.call(document.querySelectorAll('.parallaxe, .deroule-photo, .pied-fleur'));
+  var paravent = document.querySelector('.paravent');
   var hauteur = innerHeight;
   addEventListener('resize', function () { hauteur = innerHeight; }, { passive: true });
   var enAttente = false;
@@ -97,16 +74,16 @@
     var y = lenis ? lenis.scroll : scrollY;
     entete.classList.toggle('solide', y > 40);
     html.classList.toggle('rdv-visible', y > hauteur * 0.7);
-    if (fixe) return;
-    if (herosImg && y < hauteur * 1.2) herosImg.style.setProperty('--h', (y * 0.28).toFixed(1) + 'px');
+    if (fixe) { if (paravent) paravent.style.setProperty('--pli', 0); return; }
+    if (paravent) { var rp = paravent.getBoundingClientRect(), k = Math.max(0, Math.min(1, (rp.top - hauteur * .42) / (hauteur * .5))); paravent.style.setProperty('--pli', (k * k).toFixed(3)); }
+    if (herosImg && y < hauteur * 1.2) herosImg.style.setProperty('--h', (y * 0.22).toFixed(1) + 'px');
     for (var i = 0; i < paralaxes.length; i++) {
       var el = paralaxes[i], r = el.getBoundingClientRect();
       if (r.bottom < -100 || r.top > hauteur + 100) continue;
       var centre = (r.top + r.height / 2 - hauteur / 2) / hauteur; // de -1 à 1 environ
-      var force = el.classList.contains('lent') ? 22 : el.classList.contains('interlude-photo') ? 60 : 38;
+      var force = el.classList.contains('lent') ? 22 : 38;
       var cible = el.querySelector('img') || el;
       cible.style.setProperty('--p', (-centre * force).toFixed(1) + 'px');
-      if (el.classList.contains('interlude-photo')) cible.style.setProperty('--r', (centre * -3).toFixed(2) + 'deg');
     }
   }
   function demande() { if (!enAttente) { enAttente = true; requestAnimationFrame(surDefilement); } }
@@ -131,10 +108,23 @@
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && html.classList.contains('menu-ouvert')) basculer(false); });
   }
 
-  /* ---------------------------------------------------------------- le jour d'aujourd'hui dans les horaires */
-  var jours = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
-  var auj = jours[new Date().getDay()];
-  document.querySelectorAll('.horaires li[data-jour="' + auj + '"]').forEach(function (li) { li.classList.add('aujourdhui'); });
+  /* ---------------------------------------------------------------- la lueur sur l'orchidée : elle flotte seule, puis suit la souris */
+  if (heros && herosImg && !fixe && !calme) {
+    var vx = 62, vy = 40, cx2 = 62, cy2 = 40, souris = 0, heroVisible = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; }).observe(heros);
+    if (!tactile) heros.addEventListener('pointermove', function (e) {
+      var r = herosImg.getBoundingClientRect();
+      cx2 = Math.max(18, Math.min(92, (e.clientX - r.left) / r.width * 100)); cy2 = Math.max(12, Math.min(78, (e.clientY - r.top) / r.height * 100)); souris = performance.now();
+    });
+    (function lueur(t) {
+      requestAnimationFrame(lueur);
+      if (!heroVisible || document.hidden) return;
+      if (t - souris > 3500) { cx2 = 60 + Math.sin(t / 3400) * 16; cy2 = 40 + Math.cos(t / 4300) * 14; }
+      vx += (cx2 - vx) * .03; vy += (cy2 - vy) * .03;
+      var f = 1 + Math.sin(t / 190) * .004 + Math.sin(t / 83) * .003; // un léger frémissement de flamme
+      heros.style.setProperty('--lx', (vx * f).toFixed(2) + '%'); heros.style.setProperty('--ly', (vy * f).toFixed(2) + '%');
+    })(performance.now());
+  }
 
   /* ---------------------------------------------------------------- poussière d'or dans la lumière du grand écran */
   var toile = document.querySelector('.poussiere');
@@ -144,7 +134,7 @@
     var taille = function () {
       L = toile.clientWidth; H = toile.clientHeight;
       toile.width = L * dpr; toile.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.round(Math.min(90, L * H / 16000));
+      var n = Math.round(Math.min(46, L * H / 30000));
       grains = [];
       for (var i = 0; i < n; i++) grains.push({ x: Math.random() * L, y: Math.random() * H, r: Math.random() * 1.6 + .3, v: Math.random() * .25 + .05, d: Math.random() * Math.PI * 2, a: Math.random() * .5 + .15 });
     };
