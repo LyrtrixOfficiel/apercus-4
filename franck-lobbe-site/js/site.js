@@ -33,47 +33,8 @@
     aVoir.forEach(function (el) { io.observe(el); });
   }
 
-  // ---------------------------------------------------------------- l'accueil : le rouleau repeint le mur et la façade
+  // ---------------------------------------------------------------- l'accueil : la photo passe du gris à la couleur, en quatre passages de rouleau (tout est dans site.css)
   setTimeout(function () { html.classList.add('pret'); }, 40);
-  var heros = d.querySelector('.heros');
-  if (heros) {
-    var maison = heros.querySelector('.maison'), teintes = [].slice.call(heros.querySelectorAll('.teinte')), nomTeinte = heros.querySelector('.essai b'), passage = 0;
-    var mettre = function (k, v) { heros.style.setProperty(k, v); };
-    var peindre = function (fond, enduit) {
-      var fini = function () {
-        mettre('--a', fond); mettre('--ae', enduit); mettre('--b', fond); mettre('--be', enduit); mettre('--x', '0px');
-        heros.classList.remove('passe'); heros.classList.add('prete');
-      };
-      var suite = function () { html.style.setProperty('--fond', fond); html.style.setProperty('--enduit', enduit); };
-      var moi = ++passage;
-      if (calme || fixe) { suite(); fini(); return; }
-      var depuis = getComputedStyle(heros); mettre('--a', depuis.getPropertyValue('--a')); mettre('--ae', depuis.getPropertyValue('--ae'));
-      mettre('--b', fond); mettre('--be', enduit); mettre('--x', '-40px');
-      mettre('--mx', (maison.getBoundingClientRect().left - heros.getBoundingClientRect().left) + 'px');
-      heros.classList.add('passe');
-      var L = heros.offsetWidth + 80, duree = Math.min(1900, 900 + L * .6), t0 = null;
-      requestAnimationFrame(function pas(t) {
-        if (moi !== passage) return;
-        if (t0 === null) t0 = t;
-        var k = Math.min(1, (t - t0) / duree), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-        mettre('--x', (-40 + L * e).toFixed(1) + 'px');
-        if (k > .45 && suite) { suite(); suite = null; }
-        if (k < 1) requestAnimationFrame(pas); else fini();
-      });
-    };
-    teintes.forEach(function (b) {
-      b.addEventListener('click', function () {
-        teintes.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-        nomTeinte.textContent = b.dataset.nom;
-        peindre(b.dataset.fond, b.dataset.enduit);
-      });
-    });
-    // à l'ouverture, la façade est blanche et prend sa vraie couleur
-    if (!calme && !fixe) {
-      var photo = maison.querySelector('img'), ouvrir = function () { setTimeout(function () { if (!passage) peindre(teintes[0].dataset.fond, teintes[0].dataset.enduit); }, 500); };
-      photo.complete ? ouvrir() : photo.addEventListener('load', ouvrir, { once: true });
-    }
-  }
 
   // ---------------------------------------------------------------- en-tête, barre mobile
   var entete = d.querySelector('.entete'), barre = d.querySelector('.barre-mobile');
