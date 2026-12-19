@@ -395,3 +395,7 @@ h2 em, h1 em { color: var(--or-clair); }
 .massage-photo img[src*="flacons-ambre"] { object-position: 50% 88%; }
 .formulaire .note-apercu { grid-column: 1 / -1; font: italic 300 19px var(--titre, serif); color: var(--or-clair); text-align: center; margin: 0; }
 
+
+/* contact : deux applis pour l'itinéraire */
+.itineraires { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 520px) { .itineraires .bouton { flex: 1 1 100%; } }

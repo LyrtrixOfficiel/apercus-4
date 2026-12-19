@@ -80,7 +80,8 @@ em { font-style: italic; }
 .marque { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
 .logo { display: block; width: 46px; height: auto; flex: none; }
 .logo-enduit { fill: var(--fond); transition: fill .8s; }
-.pied .logo-enduit, .menu-ouvert .entete .logo-enduit { fill: transparent !important; }
+.pied .logo-enduit { fill: #e3c57e !important; }
+.menu-ouvert .entete .logo-enduit { fill: transparent !important; }
 .accueil .entete:not(.defile) .logo-enduit { fill: var(--enduit); }
 .marque-texte { display: flex; flex-direction: column; line-height: 1.1; }
 .marque-nom { font: 500 21px/1.05 var(--titre); font-variation-settings: 'SOFT' 80, 'opsz' 40; }
