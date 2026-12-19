@@ -1,3 +1,20 @@
+/* 10/12 nuit, passe éclair : au téléphone (moins de 700 px), fondus et animations CSS deux fois plus rapides (délais compris). */
+(function () {
+  if (!window.matchMedia || !matchMedia('(max-width: 700px)').matches || !Element.prototype.getAnimations) return;
+  function vite(e) {
+    var nom = e.propertyName || e.animationName, ps = e.pseudoElement || '';
+    e.target.getAnimations({ subtree: true }).forEach(function (a) {
+      var ef = a.effect;
+      if (a.__vite || !ef || ef.target !== e.target || (ef.pseudoElement || '') !== ps) return;
+      if ((a.transitionProperty || a.animationName) !== nom) return;
+      if (ef.getTiming && ef.getTiming().iterations === Infinity) return;
+      a.__vite = 1; a.playbackRate = 2;
+    });
+  }
+  document.addEventListener('transitionrun', vite, true);
+  document.addEventListener('animationstart', vite, true);
+})();
+
 /* Page « Bonjour <prénom> » générique (Kazura, 02/12/2026), reprise de la page des fleuristes. Écrit toute la page à partir
    de window.BONJOUR (le prospect et ses idées, généré par _bonjour/_outils/generer.py) et de window.METIER (les mots, les
    petites affiches et le décor du métier, dans _commun/decors/<metier>/metier.js) : le bonjour, les idées (2 à 12) avec leur
@@ -13,6 +30,17 @@
   var NB = ['', 'une', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze'][N] || String(N);
   var DEC = '../_commun/decors/' + M.metier + '/';
   var calme = H.classList.contains('calme');
+  // 11/12 : pastilles de couleur (métier avec « nuancier ») : la palette choisie pour chaque idée, au départ celle de sa maquette
+  var NU = !!M.nuancier, PAL = {}, PAL0 = {};
+  var palettesDe = function (x) { return (NU && FAM[x.id] && FAM[x.id].palettes) || []; };
+  I.forEach(function (x) {
+    var pp = palettesDe(x); if (!pp.length) return;
+    var p = pp.filter(function (q) { return q.id === x.p; })[0] || pp[0];
+    PAL[x.id] = PAL0[x.id] = p.id;
+  });
+  var palDe = function (x) { return palettesDe(x).filter(function (q) { return q.id === PAL[x.id]; })[0] || null; };
+  var coul = function (x) { var p = palDe(x); return p ? p.c : x.c; };
+  var avecPal = function (lien, x) { var p = palDe(x); return p ? lien + (lien.indexOf('?') < 0 ? '?' : '&') + 'palette=' + p.id : lien; };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -51,7 +79,7 @@
   // chaque mot de l'appel est insécable mais l'appel peut passer à la ligne entre deux mots (« Madame, Monsieur Carabin, »)
   function motsAppel(t, d) { return t.split(' ').map(function (w) { var r = '<em class="m">' + lettres(w, d) + '</em>'; d += w.length + 1; return r; }).join(' '); }
   var salut = '<span class="m">' + lettres('Bonjour', 0) + '</span>' + (appel ? ' ' + motsAppel(appel + ',', 8) : '<span class="m">' + lettres(',', 7) + '</span>');
-  var couleurs = function (x) { return '--f:' + x.c[0] + ';--e:' + x.c[1] + ';--a:' + x.c[2]; };
+  var couleurs = function (x) { var c = coul(x); return '--f:' + c[0] + ';--e:' + c[1] + ';--a:' + c[2]; };
   var affiche = function (x) {
     var F = FAM[x.id];
     return '<span class="affichette' + (F.image ? ' a-photo' : '') + (F.motif ? ' a-motif' : '') + '" style="' + couleurs(x) + ';' + F.style + '">' +
@@ -80,7 +108,7 @@
     '<header class="tete"><a class="kz entre" style="--dl:.1s" href="https://kazura.fr" target="_blank" rel="noopener" aria-label="Kazura, créateur de sites">' + SCEAU + '<span>Kazura</span></a>' +
     '<p class="prive entre" style="--dl:.2s">Aperçu privé, préparé pour <b>' + esc(nom) + '</b></p></header>' +
     '<main>' +
-    '<section class="accueil ' + taille + '" aria-label="' + esc('Vos ' + NB + ' idées de site') + '" style="--n:' + N + '">' +
+    '<section class="accueil ' + taille + (NU ? ' avec-nuancier' : '') + '" aria-label="' + esc('Vos ' + NB + ' idées de site') + '" style="--n:' + N + '">' +
     '<div class="gauche">' +
     '<h1 class="salut" aria-label="' + esc('Bonjour' + (appel ? ' ' + appel : '') + ',') + '"><span aria-hidden="true">' + salut + '</span></h1>' +
     '<div class="mots">' + bouquetTel + '<p class="intro entre" style="--dl:.45s">J’ai préparé ' + NB + ' idées de site pour <i>' + esc(nom) + '</i>. Choisissez celle qui vous ressemble.</p>' +
@@ -95,6 +123,8 @@
     '<div class="tel"><div class="vue" data-l="390"><iframe title="Aperçu en direct, sur un téléphone" loading="eager" tabindex="-1"></iframe><div class="rideau la"><span class="st"></span><i></i></div></div>' +
     '<a class="toucher" href="#" aria-label="Ouvrir cette idée en grand"></a></div><p class="astuce" aria-hidden="true"></p>' +
     '</div></div>' +
+    (NU ? '<div class="nuancier entre" role="group" aria-label="Changer la couleur de l’aperçu" style="--dl:.66s"><span class="nu-titre">Changez la couleur de votre site&nbsp;:</span>' +
+      '<span class="nu-pastilles"></span><span class="nu-nom" aria-live="polite"></span></div>' : '') +
     '<div class="scene-bas entre" style="--dl:.7s">' +
     '<button class="fleche prec" type="button" aria-label="Idée précédente">' + PREC + '</button>' +
     '<p class="legende" aria-live="polite"><span class="leg-num"></span><span class="leg-nom"></span><span class="leg-pour"></span></p>' +
@@ -136,7 +166,7 @@
   var actif = 0, jeton = 0;
   var vues = $$('.vue');
   var ordiVue = $('.ordi .vue'), telVue = $('.tel .vue');
-  var lienDe = function (x) { return x.lien + (x.lien.indexOf('?') < 0 ? '?' : '&') + 'sansbonjour'; };
+  var lienDe = function (x) { return avecPal(x.lien + (x.lien.indexOf('?') < 0 ? '?' : '&') + 'sansbonjour', x); };
   var visible = function (el) { return el.offsetParent !== null || getComputedStyle(el).position === 'fixed'; };
 
   function ajuster(vue) {
@@ -152,9 +182,9 @@
   else addEventListener('resize', function () { vues.forEach(ajuster); });
 
   function rideau(vue, x, la) {
-    var r = $('.rideau', vue), F = FAM[x.id];
-    r.style.setProperty('--rf', x.c[0]); r.style.setProperty('--re', x.c[1]); r.style.setProperty('--ra', x.c[2]);
-    var s = $('.st', r); s.setAttribute('style', F.style + ';--a:' + x.c[2]); s.innerHTML = F.affiche;
+    var r = $('.rideau', vue), F = FAM[x.id], c = coul(x);
+    r.style.setProperty('--rf', c[0]); r.style.setProperty('--re', c[1]); r.style.setProperty('--ra', c[2]);
+    var s = $('.st', r); s.setAttribute('style', F.style + ';--a:' + c[2]); s.innerHTML = F.affiche;
     r.classList.toggle('la', la);
   }
   // charge l'idée active dans les écrans visibles (l'ordinateur d'abord, puis le téléphone)
@@ -206,11 +236,39 @@
     $('.leg-num').textContent = 'Idée ' + (actif + 1) + ' sur ' + N;
     $('.leg-nom').textContent = x.nom;
     $('.leg-pour').textContent = x.pour;
-    $('.grand').href = x.lien;
-    $('.toucher').href = x.lien;
+    $('.grand').href = avecPal(x.lien, x);
+    $('.toucher').href = avecPal(x.lien, x);
+    pastilles(x);
     try { history.replaceState(null, '', '#' + x.id); } catch (e) {}
     charger(false);
   }
+
+  // 11/12 : les pastilles « Changez la couleur de votre site » : les palettes de la famille de l'idée regardée ; un clic
+  // recharge l'aperçu dans cette palette (?palette=), recolore la petite affiche, et la couleur passe dans le message
+  var nuancier = $('.nuancier');
+  function pastilles(x) {
+    if (!nuancier) return;
+    var pp = palettesDe(x), p = palDe(x);
+    nuancier.hidden = !pp.length;
+    $('.nu-pastilles').innerHTML = pp.map(function (q) {
+      return '<button class="pastille" type="button" data-p="' + esc(q.id) + '" aria-pressed="' + (!!p && q.id === p.id) + '" title="' + esc(q.nom) + '" style="--c1:' + q.c[0] + ';--c2:' + q.c[2] + '"><span class="vh">' + esc(q.nom) + '</span></button>';
+    }).join('');
+    $('.nu-nom').textContent = p ? p.nom : '';
+  }
+  function recolorer(x) {
+    var n = I.indexOf(x), c = coul(x), el = $$('.idee')[n];
+    if (el) {
+      var a = $('.affichette', el); a.style.setProperty('--f', c[0]); a.style.setProperty('--e', c[1]); a.style.setProperty('--a', c[2]);
+      var o = $('.idee-ouvrir', el); if (o) o.href = avecPal(x.lien, x);
+    }
+    var b = $('input[name=prefere][value="' + x.id + '"] + span b', form); if (b) { b.style.setProperty('--c', c[0]); b.style.setProperty('--c2', c[2]); }
+  }
+  if (nuancier) nuancier.addEventListener('click', function (e) {
+    var b = e.target.closest('.pastille'), x = I[actif];
+    if (!b || PAL[x.id] === b.dataset.p) return;
+    PAL[x.id] = b.dataset.p;
+    recolorer(x); montrer(actif); composer();
+  });
 
   // passage d'une idée à l'autre : onglets, flèches, clavier, glissé du doigt sur l'aperçu
   $$('.idee-choisir').forEach(function (b, n) {
@@ -265,7 +323,8 @@
     var qui = prenom ? 'c’est ' + prenom + ', de ' + nom + ' (' + ville + ')' : 'ici ' + nom + ', à ' + ville;
     var l = ['Bonjour Mathéo, ' + qui + '.'];
     if (pref) {
-      var p = pref.value === 'blanche' ? 'aucune des ' + NB + ', je préfère partir d’une page blanche' : I.filter(function (x) { return x.id === pref.value; })[0].nom;
+      var px = I.filter(function (x) { return x.id === pref.value; })[0], pc = px && palDe(px);
+      var p = pref.value === 'blanche' ? 'aucune des ' + NB + ', je préfère partir d’une page blanche' : px.nom + (pc && PAL[px.id] !== PAL0[px.id] ? ', en couleur ' + pc.nom : '');
       l.push('Celle que je préfère : ' + p + '.');
     }
     if (aime.length || aimeMots) l.push('Ce que j’aime : ' + aime.join(', ') + (aime.length && aimeMots ? '. ' : '') + aimeMots + (/[.!?…]$/.test(aimeMots) || (!aimeMots && !aime.length) ? '' : '.'));

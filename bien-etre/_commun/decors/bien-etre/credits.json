@@ -1,0 +1,37 @@
+{
+ "olivier-1": {
+  "photographe": "Alex Quezada",
+  "page": "https://www.pexels.com/photo/leaves-against-white-wall-15477311/",
+  "espece": "Olivier",
+  "l": 887,
+  "h": 1100,
+  "r": 0.806,
+  "origine": "decors/fleuristes"
+ },
+ "eucalyptus-2": {
+  "photographe": "Ylanite Koppens",
+  "page": "https://www.pexels.com/photo/a-stem-with-green-leaves-6664571/",
+  "espece": "Eucalyptus",
+  "l": 483,
+  "h": 1100,
+  "r": 0.439
+ },
+ "graminee-1": {
+  "photographe": "Oscar Helgstrand",
+  "page": "https://www.pexels.com/photo/dry-golden-plant-bouquet-with-thin-stems-5957563/",
+  "pexels_id": 5957563,
+  "l": 396,
+  "h": 528,
+  "r": 0.75,
+  "origine": "decors/paysagistes"
+ },
+ "lavande-2": {
+  "photographe": "Lisett Kruusimäe",
+  "page": "https://www.pexels.com/photo/lavender-plant-on-white-background-13076224/",
+  "pexels_id": 13076224,
+  "l": 112,
+  "h": 372,
+  "r": 0.301,
+  "origine": "decors/paysagistes"
+ }
+}

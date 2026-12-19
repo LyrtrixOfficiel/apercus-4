@@ -286,3 +286,26 @@ img{display:block;max-width:100%}
 /* le petit bouquet du téléphone, à droite des mots du bonjour */
 .bouquet-tel{position:absolute;z-index:0;right:-14px;bottom:2px;width:30%;height:100%;pointer-events:none}
 @media (min-width:1000px){.bouquet-tel{display:none}}
+
+/* 11/12 : les pastilles « Changez la couleur de votre site » (métier avec « nuancier »), sous l'aperçu, comme sur les
+   pages du bien-être : les palettes de la famille regardée, un demi-rond fond et un demi-rond accent */
+.nuancier{position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin-top:clamp(10px,1.8vh,18px);padding:7px 14px;border-radius:99px;
+  background:color-mix(in oklab,var(--encre) 5%,transparent);border:1px solid color-mix(in oklab,var(--encre) 12%,transparent)}
+.nuancier[hidden]{display:none}
+.nu-titre{font-size:13.5px;font-weight:700;color:var(--doux);white-space:nowrap}
+.nu-pastilles{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.pastille{position:relative;width:26px;height:26px;padding:0;border:0;border-radius:50%;cursor:pointer;background:linear-gradient(135deg,var(--c1) 50%,var(--c2) 50%);
+  box-shadow:inset 0 0 0 1px rgba(127,127,127,.35);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.pastille::before{content:"";position:absolute;inset:-7px -3px}
+.pastille:hover{transform:scale(1.13)}
+.pastille[aria-pressed=true]{box-shadow:0 0 0 2px var(--papier),0 0 0 4px var(--encre)}
+.nu-nom{min-width:6.5em;font:italic 400 19px/1 var(--serif);color:var(--encre)}
+.avec-nuancier .appareils{width:min(80cqw,calc((100vh - var(--tete) - 200px) * 1.6));width:min(80cqw,calc((100svh - var(--tete) - 200px) * 1.6))}
+.avec-nuancier .scene-bas{margin-top:clamp(8px,1.4vh,14px)}
+@media (max-width:999px){
+  .nuancier{width:100%;justify-content:flex-start;gap:8px 10px;margin-top:14px;padding:10px 14px;border-radius:18px}
+  .nu-titre{flex:1 1 100%;font-size:13.5px}
+  .pastille{width:32px;height:32px}
+  .nu-pastilles{gap:9px;justify-content:flex-start}
+  .nu-nom{min-width:0;font-size:18px}
+}
