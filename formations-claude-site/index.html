@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kazura · Formations Claude sur mesure pour les pros d'Alsace</title>
+<meta name="claude:search" content="Maquette du site des formations Claude de Kazura et Estelle Formation IA pour les entreprises, commerces, mairies et associations d'Alsace">
+<meta name="description" content="Formations à Claude sur mesure, chez vous, sur vos vraies tâches : devis, mails, relances, comptes rendus. Pour les artisans, commerces, cabinets, mairies et associations d'Alsace.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="entete">
+  <a class="marque" href="#haut" aria-label="Kazura, haut de page"><b>Kazura</b><span>formations Claude</span></a>
+  <nav class="menu" aria-label="Menu principal">
+    <a href="#metiers">Votre métier</a>
+    <a href="#methode">Sur mesure</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="bouton petit" href="#rappel">Être rappelé</a>
+  <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="voile">Menu</button>
+</header>
+
+<div class="voile" id="voile" hidden>
+  <nav aria-label="Menu mobile">
+    <a href="#metiers">Votre métier</a>
+    <a href="#methode">Sur mesure</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#equipe">Qui vient chez vous</a>
+    <a href="#questions">Questions</a>
+    <a href="#rappel" class="accent">Être rappelé</a>
+  </nav>
+</div>
+
+<main id="haut">
+
+<!-- ============ Accueil ============ -->
+<section class="accueil" data-ton="nuit">
+  <div class="accueil-photo"><img src="img/hero.jpg" alt="Un artisan travaille encore sur son ordinateur, le soir, sous une lampe" fetchpriority="high"></div>
+  <div class="accueil-texte">
+    <p class="horloge" aria-label="Il est 21 h 47"><span class="h">21</span><i>:</i><span class="m">47</span><small class="s">00</small></p>
+    <h1 class="titre-mots">Vous êtes encore <em>au bureau.</em></h1>
+    <p class="chapo">Devis, mails, relances, comptes rendus : Claude peut en préparer une bonne partie à votre place. On vient chez vous vous apprendre à vous en servir, sur vos vraies tâches, avec vos outils.</p>
+    <div class="actions">
+      <a class="bouton" href="#metiers">Trouver mon métier</a>
+      <a class="lien-fleche" href="#tarifs">Voir les tarifs</a>
+    </div>
+  </div>
+  <p class="accueil-pied"><span>Formations sur mesure</span><span>Partout en Alsace</span><span>Estelle Formation IA · Kazura</span></p>
+</section>
+
+<!-- ============ Métiers ============ -->
+<section class="metiers" id="metiers" data-ton="papier">
+  <div class="cadre">
+    <div class="entete-section">
+      <p class="surtitre" data-r>Votre métier</p>
+      <h2 class="titre-mots">Ce qui vous retient le soir <em>dépend de votre métier.</em></h2>
+      <p class="chapo" data-r>Choisissez le vôtre : vous verrez ce que Claude peut faire pour vous, avec un exemple de demande et de réponse.</p>
+    </div>
+
+    <div class="choix" role="tablist" aria-label="Choisir votre métier">
+      <button class="carte-metier" role="tab" data-metier="artisan" aria-selected="true"><img src="img/artisan.jpg" alt=""><span>Artisans du bâtiment</span></button>
+      <button class="carte-metier" role="tab" data-metier="funeraire" aria-selected="false"><img src="img/funeraire.jpg" alt=""><span>Pompes funèbres et marbreries</span></button>
+      <button class="carte-metier" role="tab" data-metier="immo" aria-selected="false"><img src="img/immo.jpg" alt=""><span>Agences immobilières</span></button>
+      <button class="carte-metier" role="tab" data-metier="garage" aria-selected="false"><img src="img/garage.jpg" alt=""><span>Garages</span></button>
+      <button class="carte-metier" role="tab" data-metier="cabinet" aria-selected="false"><img src="img/cabinet.jpg" alt=""><span>Cabinets et bureaux</span></button>
+      <button class="carte-metier" role="tab" data-metier="commerce" aria-selected="false"><img src="img/commerce.jpg" alt=""><span>Commerces et restaurants</span></button>
+      <button class="carte-metier" role="tab" data-metier="mairie" aria-selected="false"><img src="img/mairie.jpg" alt=""><span>Mairies</span></button>
+      <button class="carte-metier" role="tab" data-metier="association" aria-selected="false"><img src="img/association.jpg" alt=""><span>Associations et clubs</span></button>
+    </div>
+
+    <article class="fiche" id="fiche" role="tabpanel" aria-live="polite">
+      <div class="fiche-photo"><img id="fiche-img" src="img/artisan.jpg" alt=""></div>
+      <div class="fiche-corps">
+        <p class="surtitre" id="fiche-sur">Artisans du bâtiment</p>
+        <h3 id="fiche-titre">Le chantier se finit à 18 h. Les devis, eux, attendent.</h3>
+        <div class="fiche-colonnes">
+          <div>
+            <p class="petit-titre">Ce qui vous retient le soir</p>
+            <ul id="fiche-soir"></ul>
+          </div>
+          <div>
+            <p class="petit-titre">Ce que vous confierez à Claude</p>
+            <ul id="fiche-claude"></ul>
+          </div>
+        </div>
+        <div class="conversation">
+          <p class="bulle vous"><b>Vous</b><span id="fiche-demande"></span></p>
+          <p class="bulle claude"><b>Claude</b><span id="fiche-reponse"></span></p>
+        </div>
+        <a class="bouton" id="fiche-bouton" href="#rappel">C'est mon cas, être rappelé</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ Sur mesure ============ -->
+<section class="methode" id="methode" data-ton="nuit">
+  <div class="cadre">
+    <div class="methode-grille">
+      <div class="methode-photo" data-r><img src="img/formation.jpg" alt="Un formateur montre à un professionnel comment utiliser un outil sur son ordinateur"></div>
+      <div>
+        <p class="surtitre" data-r>Sur mesure</p>
+        <h2 class="titre-mots">Pas de formation toute faite. <em>La vôtre.</em></h2>
+        <p class="chapo" data-r>Avant de venir, on veut savoir ce que vous voulez apprendre, avec quels logiciels vous travaillez et quelles tâches vous prennent le plus de temps. Ensuite seulement, on prépare votre formation.</p>
+      </div>
+    </div>
+
+    <ol class="etapes">
+      <li data-r><p class="quand">Avant · un appel</p><h3>On vous écoute</h3><p>Votre métier, vos outils, vos tâches du soir. Vingt minutes au téléphone, sans engagement.</p></li>
+      <li data-r style="--d:.08s"><p class="quand">Avant · chez nous</p><h3>On prépare</h3><p>Des exemples tirés de votre travail, des demandes prêtes à l'emploi, un guide imprimé à votre nom.</p></li>
+      <li data-r style="--d:.16s"><p class="quand">Séance 1 · chez vous</p><h3>On installe</h3><p>Chacun sur son poste, c'est vous qui faites tout. 4 heures, ou 6 heures dès 4 personnes.</p></li>
+      <li data-r style="--d:.24s"><p class="quand">Deux semaines plus tard</p><h3>On approfondit</h3><p>Ce qui a coincé, vos nouvelles idées, ce qu'on peut confier en plus. 2 heures, ou 3 heures dès 4 personnes.</p></li>
+      <li data-r style="--d:.32s"><p class="quand">Ensuite · un mois</p><h3>On reste là</h3><p>Vos questions par mail, jusqu'à un mois après la seconde séance.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ Tarifs ============ -->
+<section class="tarifs" id="tarifs" data-ton="papier">
+  <div class="cadre">
+    <div class="entete-section">
+      <p class="surtitre" data-r>Tarifs</p>
+      <h2 class="titre-mots">Sur mesure, <em>déplacements compris.</em></h2>
+    </div>
+
+    <div class="offres">
+      <article class="offre principale" data-r>
+        <p class="pour">Entreprises · 1 à 8 personnes</p>
+        <h3>La formation</h3>
+        <p class="prix"><b>780&nbsp;€</b><span>pour 1 personne</span></p>
+        <p class="plus">+ 250&nbsp;€ par personne en plus</p>
+        <div class="calcul">
+          <label for="nb">Combien êtes-vous&nbsp;?</label>
+          <div class="calcul-ligne">
+            <button type="button" class="moins" aria-label="Une personne de moins">−</button>
+            <output id="nb" aria-live="polite">1</output>
+            <button type="button" class="plus-un" aria-label="Une personne de plus">+</button>
+          </div>
+          <p class="calcul-total"><b id="total">780&nbsp;€</b> <span id="duree">séances de 4 h puis 2 h</span></p>
+        </div>
+        <ul><li>Préparée sur mesure, selon vos besoins et vos outils</li><li>Deux formateurs, chacun sur son poste</li><li>Guide, fiches et mémo imprimés pour chacun</li><li>Questions par mail jusqu'à un mois après</li><li>Au-delà de 8 personnes : sur devis</li></ul>
+        <a class="bouton" href="#rappel">Être rappelé</a>
+      </article>
+
+      <article class="offre" data-r style="--d:.08s">
+        <p class="pour">Communes et collectivités</p>
+        <h3>La formation, pour vos agents</h3>
+        <p class="prix"><b>−&nbsp;10&nbsp;%</b><span>sur toute la grille</span></p>
+        <ul><li>Secrétariat de mairie et services</li><li>Préparée selon les logiciels de la mairie</li><li>Facture déposée sur Chorus Pro</li></ul>
+        <a class="bouton vide" href="#rappel">Demander un devis</a>
+      </article>
+
+      <article class="offre" data-r style="--d:.16s">
+        <p class="pour">Clubs et associations</p>
+        <h3>Atelier de 3 h</h3>
+        <p class="prix"><b>65&nbsp;€</b><span>par personne</span></p>
+        <ul><li>Démonstration, puis chacun sur son ordinateur</li><li>Le mémo pour chacun</li><li>Jusqu'à 15 personnes</li><li>Minimum 200&nbsp;€ par atelier</li></ul>
+        <a class="bouton vide" href="#rappel">Organiser un atelier</a>
+      </article>
+    </div>
+    <p class="note">Prix nets, TVA non applicable (article 293 B du CGI). Un devis commun Estelle Formation IA et Kazura : chacun facture sa part. L'abonnement à Claude est à part, choisi avec vous pendant la première séance.</p>
+  </div>
+</section>
+
+<!-- ============ Équipe ============ -->
+<section class="equipe" id="equipe" data-ton="nuit">
+  <div class="cadre">
+    <div class="equipe-grille">
+      <div>
+        <p class="surtitre" data-r>Qui vient chez vous</p>
+        <h2 class="titre-mots">Toujours à deux. <em>Elle explique, il montre.</em></h2>
+        <div class="duo">
+          <article data-r><p class="initiale" aria-hidden="true">E</p><div><h3>Estelle Schmitt</h3><p class="role">Estelle Formation IA · Beblenheim</p><p>Elle forme à l'intelligence artificielle des personnes qui partent de zéro. Elle explique sans jargon, au rythme de chacun, et reste votre interlocutrice après les séances.</p></div></article>
+          <article data-r style="--d:.1s"><p class="initiale" aria-hidden="true">M</p><div><h3>Mathéo Schmitt</h3><p class="role">Kazura · sites pour les indépendants</p><p>Il fait tourner son entreprise avec Claude tous les jours : prospection, devis, factures, sites. Il vous montre ce qui marche vraiment, sur des cas concrets.</p></div></article>
+        </div>
+      </div>
+      <div class="equipe-photo" data-r><img src="img/formation2.jpg" alt="Deux personnes travaillent ensemble devant un ordinateur portable et se tapent dans la main"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Questions ============ -->
+<section class="questions" id="questions" data-ton="papier">
+  <div class="cadre etroit">
+    <div class="entete-section">
+      <p class="surtitre" data-r>Questions</p>
+      <h2 class="titre-mots">Ce qu'on nous demande <em>avant de signer.</em></h2>
+    </div>
+    <div class="liste-questions">
+      <details data-r><summary>Faut-il savoir se servir d'un ordinateur&nbsp;?</summary><p>Savoir ouvrir un logiciel et envoyer un mail suffit. On part de là où vous en êtes, et vous faites tout vous-même, à votre rythme.</p></details>
+      <details data-r><summary>Pourquoi un appel avant la formation&nbsp;?</summary><p>Parce qu'un garage ne travaille pas comme une mairie. On veut connaître vos logiciels et vos tâches pour préparer des exemples tirés de votre travail, pas des cas d'école.</p></details>
+      <details data-r><summary>Quel abonnement faut-il prendre&nbsp;?</summary><p>Il faut un abonnement à Claude, sur le site d'Anthropic. Plusieurs formules existent, pour une personne ou pour une équipe. On les compare avec vous le jour de la première séance : ne vous abonnez pas avant.</p></details>
+      <details data-r><summary>Et la confidentialité de nos données&nbsp;?</summary><p>Avec l'offre Team, vos conversations ne servent pas à entraîner les modèles et un accord de traitement des données (RGPD) s'applique. Avec l'offre individuelle, l'entraînement se coupe dans les paramètres. Vos mots de passe, c'est vous qui les tapez, jamais Claude.</p></details>
+      <details data-r><summary>Vous touchez à nos fichiers ou à nos logiciels&nbsp;?</summary><p>Non. Vous gardez la main du début à la fin : c'est vous qui installez, réglez et demandez. On vous montre comment faire.</p></details>
+      <details data-r><summary>Est-ce finançable par un OPCO&nbsp;?</summary><p>Pas pour l'instant : ces fonds exigent la certification Qualiopi, que nous n'avons pas encore. La formation est réglée directement par l'entreprise.</p></details>
+      <details data-r><summary>Jusqu'où vous déplacez-vous&nbsp;?</summary><p>Partout en Alsace, déplacements compris. Au-delà, appelez-nous : une formule à distance est possible.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Être rappelé ============ -->
+<section class="rappel" id="rappel" data-ton="nuit">
+  <div class="rappel-photo"><img src="img/soir2.jpg" alt=""></div>
+  <div class="cadre rappel-grille">
+    <div>
+      <p class="surtitre" data-r>Être rappelé</p>
+      <h2 class="titre-mots">Il est tard&nbsp;? <em>Laissez un numéro.</em></h2>
+      <p class="chapo" data-r>On vous rappelle aux heures de bureau pour parler de vos besoins et de vos outils. Puis une proposition écrite et un devis. Aucun engagement.</p>
+      <p class="contacts" data-r><a href="tel:+33745817033">07 45 81 70 33</a><a href="mailto:estelle.iaformation@gmail.com">estelle.iaformation@gmail.com</a></p>
+    </div>
+    <form class="formulaire" data-r>
+      <label><span>Votre métier</span>
+        <select name="metier" id="champ-metier">
+          <option>Artisans du bâtiment</option><option>Pompes funèbres et marbreries</option><option>Agences immobilières</option><option>Garages</option><option>Cabinets et bureaux</option><option>Commerces et restaurants</option><option>Mairies</option><option>Associations et clubs</option><option>Autre</option>
+        </select>
+      </label>
+      <label><span>Votre nom</span><input name="nom" autocomplete="name" required></label>
+      <label><span>Votre entreprise</span><input name="entreprise" autocomplete="organization" required></label>
+      <label><span>Votre téléphone</span><input name="tel" type="tel" autocomplete="tel" required></label>
+      <label class="large"><span>Ce que vous aimeriez confier à Claude</span><textarea name="besoin" rows="3" placeholder="Par exemple : mes devis, mes relances, le bulletin municipal…"></textarea></label>
+      <label class="accord large"><input type="checkbox" required><span>J'accepte d'être rappelé au sujet de cette demande.</span></label>
+      <button class="bouton large" type="submit">Être rappelé</button>
+      <p class="merci large" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied">
+  <div class="cadre pied-grille">
+    <p class="marque"><b>Kazura</b><span>formations Claude</span></p>
+    <p>Formations sur mesure à Claude pour les entreprises, commerces, mairies et associations d'Alsace. Avec Estelle Formation IA.</p>
+    <p class="liens"><a href="mentions-legales.html">Mentions légales</a><span>Photos : Pexels</span><span>Claude est un service d'Anthropic. Kazura n'est pas affilié à Anthropic.</span></p>
+  </div>
+</footer>
+
+<script src="js/lenis.min.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
