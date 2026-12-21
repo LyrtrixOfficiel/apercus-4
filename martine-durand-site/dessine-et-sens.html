@@ -114,6 +114,18 @@
     </div>
   </section>
 
+  <!-- L'ATELIER EN PHOTOS : envoyées par Martine le 20/12 -->
+  <section class="at-section at-lieu" aria-label="L’atelier en photos">
+    <div class="cadre at-lieu-photos">
+      <figure data-revele>
+        <div class="toile"><img src="img/atelier-2.webp" width="1200" height="900" alt="L’atelier : des chevalets en bois alignés devant des murs vert anis et prune, des tables roses et une statue au premier plan" loading="lazy"></div>
+      </figure>
+      <figure data-revele style="--i:1">
+        <div class="toile"><img src="img/atelier-1.webp" width="1200" height="900" alt="L’atelier côté vitrine : les chevalets à gauche, deux grands tableaux posés contre le mur vert à droite" loading="lazy"></div>
+      </figure>
+    </div>
+  </section>
+
   <!-- 2. LES DEUX COURS DU LUNDI -->
   <section class="at-section" id="cours">
     <div class="cadre">
@@ -208,6 +220,23 @@
       </div>
     </div>
   </section>
+
+  <!-- GALERIE DES TRAVAUX D'ÉLÈVES, en attente des images et de l'accord des élèves.
+       Pour l'activer : une <li> par image (vrai alt, vraies dimensions), retirer les deux balises template,
+       puis ajouter les liens « Les travaux » (#travaux) dans les puces de l'accueil et le menu mobile. -->
+  <template data-attente="galerie-eleves">
+  <section class="at-section at-travaux" id="travaux">
+    <div class="cadre">
+      <header class="at-tete" data-revele>
+        <p class="sur-titre" style="color:#3a6fb6">La galerie</p>
+        <h2 class="at-h2">Les travaux d’élèves</h2>
+      </header>
+      <ul class="travaux-grille">
+        <li data-revele><div class="toile"><img src="img/eleve-1.webp" width="900" height="1200" alt="" loading="lazy"></div></li>
+      </ul>
+    </div>
+  </section>
+  </template>
 
   <!-- 5. TARIFS ET RÈGLEMENT -->
   <section class="at-section" id="tarifs-atelier">

@@ -218,3 +218,20 @@
 }
 
 .calme .saison li, .calme .cours .techniques li, .calme .bulletin .bulletin-feuille { opacity: 1 !important; transform: none !important; }
+
+/* 21/12 : photos de l'atelier ; galerie des travaux d'élèves, prête dans un <template> de dessine-et-sens.html */
+.at-lieu { padding-bottom: 0; }
+.at-lieu-photos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 44px); }
+.at-lieu-photos figure { margin: 0; }
+.at-lieu-photos figure:nth-child(1) { rotate: -.8deg; }
+.at-lieu-photos figure:nth-child(2) { rotate: .8deg; margin-top: clamp(16px, 3vw, 44px); }
+.at-lieu-photos img { display: block; height: auto; }
+.travaux-grille { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: clamp(18px, 2.4vw, 34px); }
+.travaux-grille li { break-inside: avoid; margin: 0 0 clamp(18px, 2.4vw, 34px); }
+.travaux-grille img { display: block; height: auto; }
+@media (max-width: 820px) {
+  .at-lieu-photos { grid-template-columns: 1fr; }
+  .at-lieu-photos figure:nth-child(2) { margin-top: 0; }
+  .travaux-grille { columns: 2; column-gap: 14px; }
+  .travaux-grille li { margin-bottom: 14px; }
+}
