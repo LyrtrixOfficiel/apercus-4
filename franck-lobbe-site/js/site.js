@@ -35,40 +35,35 @@
     aVoir.forEach(function (el) { io.observe(el); });
   }
 
-  // ---------------------------------------------------------------- l'accueil : le relevé de la façade, puis la brosse, en une seconde et demie
-  var petit = window.matchMedia('(max-width: 900px)').matches, leger = petit && (window.devicePixelRatio || 1) < 2.5 ? '-900.webp' : '-1800.webp';
+  // ---------------------------------------------------------------- l'accueil : le plan se trace, se peint, puis devient la photo (js/ouverture.js)
+  var petit = window.matchMedia('(max-width: 900px)').matches;
   function heros() {
     var zone = d.querySelector('.heros-photo'); if (!zone) return;
-    var toile = zone.querySelector('canvas'), moteur, secours = function () { zone.classList.remove('prete'); zone.classList.add('secours'); };
-    if (calme || typeof Peinture !== 'function') return secours();
-    try { moteur = new Peinture(toile, { perdu: secours }); } catch (e) { return secours(); }
-    var tard = false, trop = setTimeout(function () { tard = true; secours(); }, 2500), pos = petit ? [.46, .5] : [.6, .3]; // connexion lente : la photo, tout de suite
-    Promise.all([moteur.charger('dessin', 'images/facade-dessin' + leger), moteur.charger('photo', 'images/colombages-facade' + leger)]).then(function () {
-      if (tard) return; clearTimeout(trop); zone.classList.add('prete');
-      moteur.poser('dessin', 'photo', pos);
-      if (fixe) { moteur.plein = 1; moteur.lancer(); return; }
-      moteur.trace = 0; moteur.occupe = true;
-      var depuis = 0, l = moteur.l, h = moteur.h, r = h * (petit ? .17 : .165);
-      moteur.chaque = function (dt) {
-        depuis += dt; moteur.trace = Math.min(1, depuis / .5);
-        if (depuis > 1.35) moteur.plein = Math.min(1, moteur.plein + dt * 2.6);
-        if (moteur.plein >= 1) { moteur.chaque = null; moteur.occupe = false; }
-      };
-      // quatre grands passages, de haut en bas, une seule fois
-      [[[-.08, .16], [.3, .08], [.7, .13], [1.1, .06]], [[1.1, .4], [.72, .34], [.34, .43], [-.08, .38]], [[-.08, .68], [.3, .6], [.7, .68], [1.1, .6]], [[1.1, .92], [.7, .87], [.32, .95], [-.08, .9]]].forEach(function (c, i) {
-        moteur.coup({ points: c.map(function (p) { return [p[0] * l, p[1] * h]; }), r: r, duree: .55, dans: .4 + i * .2, charge: .84 });
-      });
-    }, secours);
-    window.addEventListener('resize', function () { if (moteur.images.photo && moteur.taille()) { moteur.coups = []; moteur.chaque = null; moteur.occupe = false; moteur.trace = 1; moteur.plein = 1; moteur.lancer(); } });
+    var pal = d.querySelector('.teintes'), film, secours = function () { zone.classList.remove('prete'); zone.classList.add('secours'); pal.hidden = true; };
+    if (calme || typeof Ouverture !== 'function') return secours();
+    // en revenant d'une autre page du site, on ne rejoue pas l'ouverture
+    var vu = null; try { vu = sessionStorage.getItem('vu'); } catch (e) { /* navigation privée */ }
+    var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null, retour = fixe || (vu && nav && nav.type !== 'reload' && d.referrer.indexOf(location.origin + '/') === 0);
+    try { film = new Ouverture(zone.querySelector('canvas'), { pos: petit ? [.46, .5] : [.6, .3], perdu: secours, fini: function () { pal.classList.add('la'); try { sessionStorage.setItem('vu', '1'); } catch (e) { /* navigation privée */ } } }); } catch (e) { return secours(); }
+    var t = petit && (window.devicePixelRatio || 1) < 2.5 ? '-900.webp' : '-1800.webp', photo = Promise.all([film.charger('photo', 'images/colombages-facade' + t), film.charger('sens', 'images/facade-sens.png')]);
+    if (retour) photo.then(function () { zone.classList.add('prete'); film.finir(); }, secours);
+    else fetch('js/facade.json').then(function (r) { return r.json(); }).then(function (f) { film.plan(f); zone.classList.add('prete'); film.lancer(); }).catch(secours);
+    photo.catch(secours); film.charger('masque', 'images/facade-enduit' + t).catch(function () { pal.hidden = true; });
+    var past = [].slice.call(pal.querySelectorAll('button'));
+    past.forEach(function (b, n) { b.addEventListener('click', function () {
+      if (b.getAttribute('aria-pressed') === 'true') return; past.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      pal.querySelector('.teinte-nom').textContent = b.title; film.teinter(b.dataset.rgb.split(',').map(function (x) { return x / 255; }), n ? 1 : 0);
+    }); });
+    window.addEventListener('resize', function () { if (film.fini) film.lancer(); });
   }
   heros();
 
-  // ---------------------------------------------------------------- l'accueil : la photo du chantier suivant monte avec le défilement, sans attente
-  var etapes = [].slice.call(d.querySelectorAll('.etape')), vues = [].slice.call(d.querySelectorAll('.scene-photo img'));
-  function scene() {
-    if (petit || !vues.length) return; var h = window.innerHeight;
-    vues.forEach(function (v, n) { if (n) v.style.setProperty('--c', (100 - 100 * Math.max(0, Math.min(1, (h * .98 - etapes[n].getBoundingClientRect().top) / (h * .62)))).toFixed(2) + '%'); });
-  }
+  // ---------------------------------------------------------------- l'accueil : les panneaux des chantiers, celui qu'on regarde s'ouvre
+  var pans = [].slice.call(d.querySelectorAll('.panneau'));
+  pans.forEach(function (p) {
+    var ouvre = function () { pans.forEach(function (x) { x.classList.toggle('ouvert', x === p); }); };
+    p.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') ouvre(); }); p.addEventListener('focus', ouvre);
+  });
 
   setTimeout(function () { html.classList.add('pret'); }, 40);
 
@@ -104,7 +99,7 @@
   // ---------------------------------------------------------------- parallaxe
   var paras = [].slice.call(d.querySelectorAll('.parallaxe'));
   function image() {
-    var h = window.innerHeight; scene();
+    var h = window.innerHeight;
     if (!calme && !doux) paras.forEach(function (img) {
       var r = img.parentNode.getBoundingClientRect();
       if (r.bottom < -100 || r.top > h + 100) return;
