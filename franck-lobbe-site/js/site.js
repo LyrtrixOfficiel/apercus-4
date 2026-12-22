@@ -44,7 +44,7 @@
     entete.classList.toggle('defile', y > 30);
     entete.classList.toggle('cachee', y > 500 && y > dernier + 4 && !html.classList.contains('menu-ouvert'));
     if (y < dernier - 4) entete.classList.remove('cachee');
-    if (barre) barre.classList.toggle('visible', y > 420);
+    if (barre) barre.classList.toggle('visible', y > window.innerHeight * .9 && !d.querySelector('.formulaire'));
     dernier = y;
   }
   window.addEventListener('scroll', surDefile, { passive: true });
@@ -54,6 +54,7 @@
   var bouton = d.querySelector('.bouton-menu'), menu = d.getElementById('menu-plein');
   function basculer(ouvrir) {
     bouton.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+    bouton.querySelector('.mot').textContent = ouvrir ? 'Fermer' : 'Menu';
     html.classList.toggle('menu-ouvert', ouvrir);
     if (ouvrir) { menu.hidden = false; requestAnimationFrame(function () { menu.classList.add('ouvert'); }); if (lenis) lenis.stop(); }
     else { menu.classList.remove('ouvert'); setTimeout(function () { if (!menu.classList.contains('ouvert')) menu.hidden = true; }, 700); if (lenis) lenis.start(); }
@@ -105,18 +106,17 @@
     var onglets = d.querySelectorAll('.avap-onglets button'), legende = d.querySelector('.avap-legende');
     onglets.forEach(function (b) {
       b.addEventListener('click', function () {
-        if (b.getAttribute('aria-selected') === 'true') return;
-        onglets.forEach(function (o) { o.setAttribute('aria-selected', o === b ? 'true' : 'false'); });
+        if (b.getAttribute('aria-pressed') === 'true') return;
+        onglets.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
         comparer.classList.add('change');
         setTimeout(function () {
-          imgAvant.src = 'images/' + b.dataset.avant + '-1800.webp';
-          imgApres.src = 'images/' + b.dataset.apres + '-1800.webp';
-          imgAvant.alt = 'Pendant : ' + b.dataset.legende.split(':')[0].toLowerCase() + ', avant peinture';
-          imgApres.alt = 'Après : ' + b.dataset.legende.split(':')[0].toLowerCase() + ', terminé';
+          [[imgAvant, b.dataset.avant], [imgApres, b.dataset.apres]].forEach(function (x) { x[0].srcset = 'images/' + x[1] + '-900.webp 900w, images/' + x[1] + '-1800.webp 1800w'; x[0].src = 'images/' + x[1] + '-900.webp'; });
+          imgAvant.alt = 'Pendant : ' + b.dataset.legende.split(':')[0].trim().toLowerCase() + ', avant peinture';
+          imgApres.alt = 'Après : ' + b.dataset.legende.split(':')[0].trim().toLowerCase() + ', terminé';
           legende.textContent = b.dataset.legende;
           poser(50);
           var fini = function () { comparer.classList.remove('change'); };
-          imgApres.decode ? imgApres.decode().then(fini, fini) : fini();
+          imgApres.decode ? Promise.all([imgAvant.decode(), imgApres.decode()]).then(fini, fini) : fini();
         }, 450);
       });
     });
