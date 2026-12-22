@@ -6,7 +6,7 @@
   'use strict';
   var d = document, html = d.documentElement;
   var calme = /[?&]calme=1/.test(location.search);
-  // « réduire les animations » est souvent activé d'office sous Windows : la peinture, qui ne fait bouger aucun élément, se joue quand même ; le défilement lissé, la parallaxe et les glissements, non
+  // « réduire les animations » est souvent activé d'office sous Windows : l'ouverture de l'accueil se joue quand même ; le défilement lissé, la parallaxe et les glissements, non
   var doux = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fixe = html.classList.contains('fixe');
   var tactile = window.matchMedia('(hover: none)').matches;
@@ -25,122 +25,50 @@
   }
 
   // ---------------------------------------------------------------- apparitions
-  var aVoir = d.querySelectorAll('.entre, .peint');
+  var aVoir = d.querySelectorAll('.entre');
   if (fixe || calme || !('IntersectionObserver' in window)) {
     aVoir.forEach(function (el) { el.classList.add('vu'); });
   } else {
     var io = new IntersectionObserver(function (entrees) {
       entrees.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('vu'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    }, { rootMargin: '0px 0px 6% 0px' });
     aVoir.forEach(function (el) { io.observe(el); });
   }
 
-  aVoir.forEach(function (el) { el.addEventListener('animationend', function (e) { if (e.animationName === 'brosse' && e.target === el) el.classList.add('fini'); }); });
-
-  // ---------------------------------------------------------------- les bords de section, peints au fil du défilement
-  var bords = [].slice.call(d.querySelectorAll('.bord:not(.bas)'));
-  function peindreBords() {
-    if (calme || fixe) return;
-    bords.forEach(function (b) { var r = b.getBoundingClientRect(), h = window.innerHeight; b.style.setProperty('--a', Math.max(0, Math.min(1, (h * 1.02 - r.top) / (h * .5))).toFixed(3)); });
-  }
-
-  // ---------------------------------------------------------------- l'accueil : le relevé de la façade se trace, puis la brosse passe
+  // ---------------------------------------------------------------- l'accueil : le relevé de la façade, puis la brosse, en une seconde et demie
   var petit = window.matchMedia('(max-width: 900px)').matches, leger = petit && (window.devicePixelRatio || 1) < 2.5 ? '-900.webp' : '-1800.webp';
   function heros() {
     var zone = d.querySelector('.heros-photo'); if (!zone) return;
-    var toile = zone.querySelector('canvas'), pal = d.querySelector('.teintes'), moteur, secours = function () { zone.classList.remove('prete'); zone.classList.add('secours'); if (pal) pal.hidden = true; };
+    var toile = zone.querySelector('canvas'), moteur, secours = function () { zone.classList.remove('prete'); zone.classList.add('secours'); };
     if (calme || typeof Peinture !== 'function') return secours();
     try { moteur = new Peinture(toile, { perdu: secours }); } catch (e) { return secours(); }
-    var trop = setTimeout(secours, 6000), pos = petit ? [.46, .5] : [.6, .3];
-    Promise.all([moteur.charger('dessin', 'images/facade-dessin' + leger), moteur.charger('photo', 'images/colombages-facade' + leger), moteur.charger('masque', 'images/facade-enduit' + leger)]).then(function () {
-      clearTimeout(trop); zone.classList.remove('secours'); zone.classList.add('prete');
+    var tard = false, trop = setTimeout(function () { tard = true; secours(); }, 2500), pos = petit ? [.46, .5] : [.6, .3]; // connexion lente : la photo, tout de suite
+    Promise.all([moteur.charger('dessin', 'images/facade-dessin' + leger), moteur.charger('photo', 'images/colombages-facade' + leger)]).then(function () {
+      if (tard) return; clearTimeout(trop); zone.classList.add('prete');
       moteur.poser('dessin', 'photo', pos);
-      if (fixe) { moteur.plein = 1; pret(); moteur.lancer(); return; }
+      if (fixe) { moteur.plein = 1; moteur.lancer(); return; }
       moteur.trace = 0; moteur.occupe = true;
-      var depuis = 0, l = moteur.l, h = moteur.h, r = h * (petit ? .15 : .145);
+      var depuis = 0, l = moteur.l, h = moteur.h, r = h * (petit ? .17 : .165);
       moteur.chaque = function (dt) {
-        depuis += dt; moteur.trace = Math.min(1, depuis / 1.25);
-        if (depuis > 3.9) moteur.plein = Math.min(1, moteur.plein + dt * 1.4);
+        depuis += dt; moteur.trace = Math.min(1, depuis / .5);
+        if (depuis > 1.35) moteur.plein = Math.min(1, moteur.plein + dt * 2.6);
         if (moteur.plein >= 1) { moteur.chaque = null; moteur.occupe = false; }
       };
-      // cinq grands passages, comme on couvre un mur : on revient sur ses pas, de haut en bas
-      [[[-.08, .16], [.3, .05], [.7, .1], [1.1, .02]], [[1.1, .3], [.72, .24], [.34, .36], [-.08, .3]], [[-.08, .56], [.3, .46], [.7, .55], [1.1, .44]], [[1.1, .72], [.7, .66], [.32, .78], [-.08, .7]], [[-.08, .95], [.3, .86], [.7, .97], [1.1, .88]]].forEach(function (c, i) {
-        moteur.coup({ points: c.map(function (p) { return [p[0] * l, p[1] * h]; }), r: r, duree: .82, dans: 1.05 + i * .5, charge: .82, fini: i === 4 ? pret : null });
+      // quatre grands passages, de haut en bas, une seule fois
+      [[[-.08, .16], [.3, .08], [.7, .13], [1.1, .06]], [[1.1, .4], [.72, .34], [.34, .43], [-.08, .38]], [[-.08, .68], [.3, .6], [.7, .68], [1.1, .6]], [[1.1, .92], [.7, .87], [.32, .95], [-.08, .9]]].forEach(function (c, i) {
+        moteur.coup({ points: c.map(function (p) { return [p[0] * l, p[1] * h]; }), r: r, duree: .55, dans: .4 + i * .2, charge: .84 });
       });
     }, secours);
-
-    // ensuite, c'est au visiteur : la souris peint l'enduit, une pastille repeint toute la façade
-    var prete = false, brosse = null;
-    function pret() {
-      prete = true; if (!pal) return;
-      setTimeout(function () { moteur.vernis = 1; pal.classList.add('la'); }, fixe ? 0 : 1300);
-    }
-    var pastilles = pal ? [].slice.call(pal.querySelectorAll('button')) : [], rgb = function (b) { return b.dataset.rgb.split(',').map(function (x) { return x / 255; }); };
-    brosse = pastilles[3];
-    pastilles.forEach(function (b, n) {
-      b.addEventListener('click', function () {
-        pastilles.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        brosse = b; var t = rgb(b), c = moteur.cadre('photo', pos), l = moteur.l, h = moteur.h, coul = t.concat(n ? 1 : 0);
-        moteur.vernis = 1; moteur.fraiche = t; moteur.coups = [];
-        var P = function (x, y) { return [(x - c[2]) / c[0] * l, (y - c[3]) / c[1] * h]; }, r = .125 / c[1] * h;
-        // dans le sens de la façade, en suivant ses lignes de fuite
-        [[[.17, .56], [.45, .32], [.86, -.04]], [[.95, .2], [.6, .37], [.17, .62]], [[.17, .68], [.5, .56], [.95, .42]], [[.95, .62], [.5, .68], [.17, .72]], [[.17, .78], [.5, .82], [.95, .85]]].forEach(function (k, i) {
-          moteur.coup({ points: k.map(function (p) { return P(p[0], p[1]); }), r: r, duree: .62, dans: i * .3, charge: .97, couleur: coul });
-        });
-      });
-    });
-    var trait = null;
-    d.querySelector('.heros').addEventListener('pointermove', function (e) {
-      if (!prete || e.pointerType !== 'mouse' || !moteur.vernis || moteur.coups.length || e.target.closest('a, button, .teintes')) { trait = null; return; }
-      var b = toile.getBoundingClientRect(), p = [e.clientX - b.left, e.clientY - b.top];
-      moteur.lum = [p[0] / b.width, p[1] / b.height];
-      if (!trait || Math.hypot(p[0] - trait.pt[0], p[1] - trait.pt[1]) > 320) { trait = { pt: p, s: 0, r: Math.max(46, b.height * .075), graine: Math.random() * 50, charge: .9, dir: null }; return; }
-      if (Math.hypot(p[0] - trait.pt[0], p[1] - trait.pt[1]) < 7) return;
-      var t = rgb(brosse); moteur.fraiche = t; trait.couleur = t.concat(brosse === pastilles[0] ? 0 : 1);
-      moteur.segment(trait, p); moteur.lancer();
-    });
-    window.addEventListener('resize', function () { if (moteur.taille()) { moteur.coups = []; moteur.chaque = null; moteur.occupe = false; moteur.trace = 1; moteur.plein = 1; if (!prete) pret(); moteur.lancer(); } });
+    window.addEventListener('resize', function () { if (moteur.images.photo && moteur.taille()) { moteur.coups = []; moteur.chaque = null; moteur.occupe = false; moteur.trace = 1; moteur.plein = 1; moteur.lancer(); } });
   }
   heros();
 
-  // ---------------------------------------------------------------- l'accueil : les chantiers, repeints l'un sur l'autre au défilement
+  // ---------------------------------------------------------------- l'accueil : la photo du chantier suivant monte avec le défilement, sans attente
+  var etapes = [].slice.call(d.querySelectorAll('.etape')), vues = [].slice.call(d.querySelectorAll('.scene-photo img'));
   function scene() {
-    var sc = d.querySelector('.scene'); if (!sc || petit) return;
-    var simple = function () { sc.classList.add('simple'); }, moteur;
-    if (calme || typeof Peinture !== 'function') return simple();
-    try { moteur = new Peinture(sc.querySelector('canvas'), { perdu: simple }); } catch (e) { return simple(); }
-    var etapes = [].slice.call(sc.querySelectorAll('.etape')).map(function (e) { return { el: e, suite: e.dataset.suite.split(','), pos: e.dataset.pos.split(',').map(function (x) { return x.trim().split(' ').map(Number); }) }; });
-    var noms = etapes.reduce(function (a, e) { return a.concat(e.suite); }, []), ici = null, posIci = [.5, .5], file = [], en = -1, occupe = false, presse = false, attend = null;
-    var charge = new IntersectionObserver(function (x) {
-      if (!x[0].isIntersecting) return; charge.disconnect();
-      var c = d.createElement('canvas'); c.width = c.height = 4; var k = c.getContext('2d'); k.fillStyle = '#e8e8e4'; k.fillRect(0, 0, 4, 4); moteur.images.vide = { t: moteur.texture(0, 0, c), r: 1 }; ici = 'vide';
-      Promise.all(noms.map(function (n) { return moteur.charger(n, 'images/' + n + '-1800.webp'); })).then(function () { ici = 'vide'; suivre(); window.addEventListener('scroll', suivre, { passive: true }); }, simple);
-    }, { rootMargin: '900px 0px' });
-    charge.observe(sc);
-    function suivre() {
-      var h = window.innerHeight, r = sc.getBoundingClientRect(); if (r.top > h * .7 || r.bottom < 0) return;
-      var n = 0; etapes.forEach(function (e, i) { if (e.el.getBoundingClientRect().top < h * .55) n = i; });
-      if (n === en) return;
-      var monte = n < en; en = n; clearTimeout(attend);
-      file = etapes[n].suite.map(function (x, i) { return [x, etapes[n].pos[i] || etapes[n].pos[0]]; }); if (monte) file = file.slice(-1);
-      presse = occupe; peindre();
-    }
-    function peindre() {
-      if (occupe || !file.length) return; var x = file.shift(); if (x[0] === ici) return peindre();
-      occupe = true; moteur.vider(); moteur.poser(ici, x[0], posIci, x[1]); moteur.fraiche = [.93, .91, .86];
-      var l = moteur.l, h = moteur.h, r = h * .15, sens = en % 2, base = [[[-.1, .14], [.5, .05], [1.1, .12]], [[1.1, .38], [.5, .3], [-.1, .4]], [[-.1, .64], [.5, .56], [1.1, .62]], [[1.1, .9], [.5, .84], [-.1, .92]]];
-      if (sens) { base = [[[.12, -.1], [.04, .5], [.13, 1.1]], [[.38, 1.1], [.3, .5], [.38, -.1]], [[.62, -.1], [.56, .5], [.64, 1.1]], [[.88, 1.1], [.82, .5], [.9, -.1]]]; r = l * .15; }
-      var t = 0; moteur.occupe = true;
-      base.forEach(function (c, i) { moteur.coup({ points: c.map(function (p) { return [p[0] * l, p[1] * h]; }), r: r, duree: .6, dans: i * .3, charge: .84 }); });
-      moteur.chaque = function (dt) {
-        t += dt; if (t > 1.35 || presse) moteur.plein = Math.min(1, moteur.plein + dt * (presse ? 5 : 2)); // on défile vite : le chantier en cours se termine d'un coup
-        if (moteur.plein >= 1 && (presse || (t > 1.9 && !moteur.coups.length))) {
-          presse = false; moteur.coups = []; moteur.chaque = null; moteur.occupe = false; ici = x[0]; posIci = x[1]; occupe = false; if (file.length) attend = setTimeout(peindre, 750); }
-      };
-    }
-    window.addEventListener('resize', function () { if (moteur.taille() && ici) { moteur.coups = []; moteur.chaque = null; moteur.occupe = false; occupe = false; if (moteur.B) { ici = moteur.B; moteur.plein = 1; } moteur.lancer(); } });
+    if (petit || !vues.length) return; var h = window.innerHeight;
+    vues.forEach(function (v, n) { if (n) v.style.setProperty('--c', (100 - 100 * Math.max(0, Math.min(1, (h * .98 - etapes[n].getBoundingClientRect().top) / (h * .62)))).toFixed(2) + '%'); });
   }
-  scene();
 
   setTimeout(function () { html.classList.add('pret'); }, 40);
 
@@ -176,7 +104,7 @@
   // ---------------------------------------------------------------- parallaxe
   var paras = [].slice.call(d.querySelectorAll('.parallaxe'));
   function image() {
-    var h = window.innerHeight; peindreBords();
+    var h = window.innerHeight; scene();
     if (!calme && !doux) paras.forEach(function (img) {
       var r = img.parentNode.getBoundingClientRect();
       if (r.bottom < -100 || r.top > h + 100) return;
@@ -189,48 +117,6 @@
   window.addEventListener('scroll', demande, { passive: true });
   window.addEventListener('resize', demande);
   image();
-
-  // ---------------------------------------------------------------- à vous de peindre : le même mur, brut puis fini, et la brosse dans la main du visiteur
-  function mur() {
-    var zone = d.querySelector('.mur-cadre'); if (!zone) return;
-    var toile = zone.querySelector('canvas'), bouton = d.querySelector('.mur-bouton'), moteur, pret = false, trait = null, fini = false;
-    var simple = function () { zone.classList.add('simple'); zone.classList.remove('prete'); bouton.hidden = true; d.querySelector('.mur-invite').hidden = true; };
-    if (calme || typeof Peinture !== 'function') return simple();
-    try { moteur = new Peinture(toile, { perdu: simple }); } catch (e) { return simple(); }
-    var pos = [.42, .55], R = function () { return Math.max(38, Math.min(moteur.h * .115, 92)); };
-    var approche = new IntersectionObserver(function (x) {
-      if (!x[0].isIntersecting) return; approche.disconnect();
-      var t = petit ? '-900.webp' : '-1400.webp';
-      Promise.all([moteur.charger('brut', 'images/mur-pose' + t), moteur.charger('fini', 'images/mur-peint' + t)]).then(function () {
-        moteur.poser('brut', 'fini', pos); moteur.fraiche = [.97, .965, .945]; moteur.lum = [.4, .2]; zone.classList.add('prete'); moteur.lancer();
-        if (fixe) { pret = true; return; }
-        // le premier coup de brosse se donne tout seul, pour montrer ce qu'il y a à faire
-        var montre = new IntersectionObserver(function (y) {
-          if (!y[0].isIntersecting) return; montre.disconnect(); var l = moteur.l, h = moteur.h;
-          moteur.coup({ points: [[-.08 * l, .3 * h], [.16 * l, .25 * h], [.4 * l, .33 * h], [.63 * l, .27 * h]], r: R() * 1.15, duree: 1.15, dans: .25, charge: .86 });
-          moteur.coup({ points: [[.52 * l, .5 * h], [.3 * l, .47 * h], [.1 * l, .54 * h], [-.08 * l, .5 * h]], r: R() * 1.15, duree: 1, dans: 1.25, charge: .86, fini: function () { pret = true; zone.classList.add('a-vous'); } });
-        }, { threshold: .45 }); montre.observe(zone);
-      }, simple);
-    }, { rootMargin: '700px 0px' }); approche.observe(zone);
-    zone.addEventListener('pointermove', function (e) {
-      if (!pret || fini) return;
-      var b = toile.getBoundingClientRect(), p = [e.clientX - b.left, e.clientY - b.top], evts = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
-      if (!trait || Math.hypot(p[0] - trait.pt[0], p[1] - trait.pt[1]) > 380) { trait = { pt: p, s: 0, r: R(), graine: Math.random() * 50, charge: .9, dir: null }; return; }
-      (evts.length ? evts.map(function (v) { return [v.clientX - b.left, v.clientY - b.top]; }) : [p]).forEach(function (q) { if (Math.hypot(q[0] - trait.pt[0], q[1] - trait.pt[1]) > 6) moteur.segment(trait, q); });
-      moteur.lancer();
-    });
-    zone.addEventListener('pointerleave', function () { trait = null; });
-    zone.addEventListener('pointerdown', function () { trait = null; });
-    bouton.addEventListener('click', function () {
-      if (!moteur.images.fini) return; var l = moteur.l, h = moteur.h; pret = true; moteur.coups = []; moteur.chaque = null; moteur.occupe = false;
-      if (fini) { fini = false; moteur.vider(); moteur.lancer(); bouton.textContent = 'Tout peindre'; return; }
-      fini = true; bouton.textContent = 'Recommencer'; var t = 0;
-      [.1, .33, .56, .79, .97].forEach(function (y, i) { var g = i % 2, x = [-.1, .3, .7, 1.1]; if (g) x.reverse(); moteur.coup({ points: x.map(function (v, k) { return [v * l, (y + (k % 2 ? -.03 : .03)) * h]; }), r: h * .15, duree: .7, dans: i * .36, charge: .86 }); });
-      moteur.occupe = true; moteur.chaque = function (dt) { t += dt; if (t > 1.9) moteur.plein = Math.min(1, moteur.plein + dt * 1.6); if (moteur.plein >= 1 && !moteur.coups.length) { moteur.chaque = null; moteur.occupe = false; } };
-    });
-    window.addEventListener('resize', function () { if (moteur.images.fini && moteur.taille()) { moteur.coups = []; trait = null; if (!fini) moteur.plein = 0; pret = true; moteur.lancer(); } });
-  }
-  mur();
 
   // ---------------------------------------------------------------- réalisations : visionneuse
   var oeuvres = [].slice.call(d.querySelectorAll('.oeuvre'));
