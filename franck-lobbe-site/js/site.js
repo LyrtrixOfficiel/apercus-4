@@ -5,13 +5,15 @@
 (function () {
   'use strict';
   var d = document, html = d.documentElement;
-  var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]calme=1/.test(location.search);
+  var calme = /[?&]calme=1/.test(location.search);
+  // « réduire les animations » est souvent activé d'office sous Windows : la peinture, qui ne fait bouger aucun élément, se joue quand même ; le défilement lissé, la parallaxe et les glissements, non
+  var doux = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fixe = html.classList.contains('fixe');
   var tactile = window.matchMedia('(hover: none)').matches;
 
   // ---------------------------------------------------------------- défilement doux
   var lenis = null;
-  if (!calme && !fixe && !tactile && typeof Lenis === 'function') {
+  if (!calme && !doux && !fixe && !tactile && typeof Lenis === 'function') {
     lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.95, smoothWheel: true });
     (function boucle(t) { lenis.raf(t); requestAnimationFrame(boucle); })(performance.now());
     d.querySelectorAll('a[href^="#"]').forEach(function (a) {
@@ -175,7 +177,7 @@
   var paras = [].slice.call(d.querySelectorAll('.parallaxe'));
   function image() {
     var h = window.innerHeight; peindreBords();
-    if (!calme) paras.forEach(function (img) {
+    if (!calme && !doux) paras.forEach(function (img) {
       var r = img.parentNode.getBoundingClientRect();
       if (r.bottom < -100 || r.top > h + 100) return;
       var p = (r.top + r.height / 2 - h / 2) / h;
@@ -188,45 +190,47 @@
   window.addEventListener('resize', demande);
   image();
 
-  // ---------------------------------------------------------------- avant, après
-  var comparer = d.querySelector('.comparer');
-  if (comparer) {
-    var range = comparer.querySelector('.comparer-range');
-    var imgAvant = comparer.querySelector('.comparer-avant img'), imgApres = comparer.querySelector('.comparer-apres');
-    var poser = function (v) { comparer.style.setProperty('--pos', v + '%'); range.value = v; };
-    range.addEventListener('input', function () { poser(range.value); });
-    // une petite démonstration du curseur à la première apparition
-    if (!calme && !fixe && 'IntersectionObserver' in window) {
-      var vu = new IntersectionObserver(function (en) {
-        if (!en[0].isIntersecting) return;
-        vu.disconnect();
-        var t0 = performance.now();
-        (function anime(t) {
-          var k = Math.min(1, (t - t0) / 1800);
-          poser((50 + Math.sin(k * Math.PI * 2) * 22 * (1 - k)).toFixed(1));
-          if (k < 1 && !comparer.matches(':active')) requestAnimationFrame(anime);
-        })(t0);
-      }, { threshold: 0.6 });
-      vu.observe(comparer);
-    }
-    var onglets = d.querySelectorAll('.avap-onglets button'), legende = d.querySelector('.avap-legende');
-    onglets.forEach(function (b) {
-      b.addEventListener('click', function () {
-        if (b.getAttribute('aria-pressed') === 'true') return;
-        onglets.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-        comparer.classList.add('change');
-        setTimeout(function () {
-          [[imgAvant, b.dataset.avant], [imgApres, b.dataset.apres]].forEach(function (x) { x[0].srcset = 'images/' + x[1] + '-900.webp 900w, images/' + x[1] + '-1800.webp 1800w'; x[0].src = 'images/' + x[1] + '-900.webp'; });
-          imgAvant.alt = 'Pendant : ' + b.dataset.legende.split(':')[0].trim().toLowerCase() + ', avant peinture';
-          imgApres.alt = 'Après : ' + b.dataset.legende.split(':')[0].trim().toLowerCase() + ', terminé';
-          legende.textContent = b.dataset.legende;
-          poser(50);
-          var fini = function () { comparer.classList.remove('change'); };
-          imgApres.decode ? Promise.all([imgAvant.decode(), imgApres.decode()]).then(fini, fini) : fini();
-        }, 450);
-      });
+  // ---------------------------------------------------------------- à vous de peindre : le même mur, brut puis fini, et la brosse dans la main du visiteur
+  function mur() {
+    var zone = d.querySelector('.mur-cadre'); if (!zone) return;
+    var toile = zone.querySelector('canvas'), bouton = d.querySelector('.mur-bouton'), moteur, pret = false, trait = null, fini = false;
+    var simple = function () { zone.classList.add('simple'); zone.classList.remove('prete'); bouton.hidden = true; d.querySelector('.mur-invite').hidden = true; };
+    if (calme || typeof Peinture !== 'function') return simple();
+    try { moteur = new Peinture(toile, { perdu: simple }); } catch (e) { return simple(); }
+    var pos = [.42, .55], R = function () { return Math.max(38, Math.min(moteur.h * .115, 92)); };
+    var approche = new IntersectionObserver(function (x) {
+      if (!x[0].isIntersecting) return; approche.disconnect();
+      var t = petit ? '-900.webp' : '-1400.webp';
+      Promise.all([moteur.charger('brut', 'images/mur-pose' + t), moteur.charger('fini', 'images/mur-peint' + t)]).then(function () {
+        moteur.poser('brut', 'fini', pos); moteur.fraiche = [.97, .965, .945]; moteur.lum = [.4, .2]; zone.classList.add('prete'); moteur.lancer();
+        if (fixe) { pret = true; return; }
+        // le premier coup de brosse se donne tout seul, pour montrer ce qu'il y a à faire
+        var montre = new IntersectionObserver(function (y) {
+          if (!y[0].isIntersecting) return; montre.disconnect(); var l = moteur.l, h = moteur.h;
+          moteur.coup({ points: [[-.08 * l, .3 * h], [.16 * l, .25 * h], [.4 * l, .33 * h], [.63 * l, .27 * h]], r: R() * 1.15, duree: 1.15, dans: .25, charge: .86 });
+          moteur.coup({ points: [[.52 * l, .5 * h], [.3 * l, .47 * h], [.1 * l, .54 * h], [-.08 * l, .5 * h]], r: R() * 1.15, duree: 1, dans: 1.25, charge: .86, fini: function () { pret = true; zone.classList.add('a-vous'); } });
+        }, { threshold: .45 }); montre.observe(zone);
+      }, simple);
+    }, { rootMargin: '700px 0px' }); approche.observe(zone);
+    zone.addEventListener('pointermove', function (e) {
+      if (!pret || fini) return;
+      var b = toile.getBoundingClientRect(), p = [e.clientX - b.left, e.clientY - b.top], evts = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+      if (!trait || Math.hypot(p[0] - trait.pt[0], p[1] - trait.pt[1]) > 380) { trait = { pt: p, s: 0, r: R(), graine: Math.random() * 50, charge: .9, dir: null }; return; }
+      (evts.length ? evts.map(function (v) { return [v.clientX - b.left, v.clientY - b.top]; }) : [p]).forEach(function (q) { if (Math.hypot(q[0] - trait.pt[0], q[1] - trait.pt[1]) > 6) moteur.segment(trait, q); });
+      moteur.lancer();
     });
+    zone.addEventListener('pointerleave', function () { trait = null; });
+    zone.addEventListener('pointerdown', function () { trait = null; });
+    bouton.addEventListener('click', function () {
+      if (!moteur.images.fini) return; var l = moteur.l, h = moteur.h; pret = true; moteur.coups = []; moteur.chaque = null; moteur.occupe = false;
+      if (fini) { fini = false; moteur.vider(); moteur.lancer(); bouton.textContent = 'Tout peindre'; return; }
+      fini = true; bouton.textContent = 'Recommencer'; var t = 0;
+      [.1, .33, .56, .79, .97].forEach(function (y, i) { var g = i % 2, x = [-.1, .3, .7, 1.1]; if (g) x.reverse(); moteur.coup({ points: x.map(function (v, k) { return [v * l, (y + (k % 2 ? -.03 : .03)) * h]; }), r: h * .15, duree: .7, dans: i * .36, charge: .86 }); });
+      moteur.occupe = true; moteur.chaque = function (dt) { t += dt; if (t > 1.9) moteur.plein = Math.min(1, moteur.plein + dt * 1.6); if (moteur.plein >= 1 && !moteur.coups.length) { moteur.chaque = null; moteur.occupe = false; } };
+    });
+    window.addEventListener('resize', function () { if (moteur.images.fini && moteur.taille()) { moteur.coups = []; trait = null; if (!fini) moteur.plein = 0; pret = true; moteur.lancer(); } });
   }
+  mur();
 
   // ---------------------------------------------------------------- réalisations : visionneuse
   var oeuvres = [].slice.call(d.querySelectorAll('.oeuvre'));
