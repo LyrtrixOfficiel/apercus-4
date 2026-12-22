@@ -107,24 +107,27 @@ p { text-wrap: pretty; }
 /* ---------------------------------------------------------------- apparitions */
 .entre { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ressort), transform 1.1s var(--ressort); transition-delay: calc(var(--i, 0) * 90ms); }
 .entre.vu { opacity: 1; transform: none; }
+html.fixe .bord { --a: 1; }
 .fixe *, .fixe *::before, .fixe *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition-duration: 0s !important; transition-delay: 0s !important; }
 
-/* ---------------------------------------------------------------- l'accueil : sa plus belle façade
-   La photo arrive en gris, puis la couleur passe en quatre coups de rouleau. Le ciel d'orage se fond dans le noir, à gauche, sous le texte. */
+/* ---------------------------------------------------------------- l'accueil : le relevé de la façade, puis la peinture (js/peinture.js) */
 .heros { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; min-height: max(100svh, 620px); background: var(--encre); color: var(--chaux); }
 .heros-photo { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 80%; -webkit-mask: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .28) 18%, #000 46%); mask: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .28) 18%, #000 46%); }
-.heros-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
-.heros-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 23, 26, .72) 0, rgba(20, 23, 26, 0) 20%, rgba(20, 23, 26, 0) 74%, rgba(20, 23, 26, .6) 100%); }
-.gris { filter: grayscale(1) brightness(.62) contrast(1.05); }
-.couleur { --p: 100%; -webkit-mask: linear-gradient(#000 0 0) 0 0 / 25.4% 100% no-repeat, linear-gradient(#000 0 0) 33.333% 100% / 25.4% 100% no-repeat, linear-gradient(#000 0 0) 66.666% 0 / 25.4% 100% no-repeat, linear-gradient(#000 0 0) 100% 100% / 25.4% 100% no-repeat; mask: linear-gradient(#000 0 0) 0 0 / 25.4% 100% no-repeat, linear-gradient(#000 0 0) 33.333% 100% / 25.4% 100% no-repeat, linear-gradient(#000 0 0) 66.666% 0 / 25.4% 100% no-repeat, linear-gradient(#000 0 0) 100% 100% / 25.4% 100% no-repeat; }
-.anime .couleur { animation: rouleau 2.5s .5s both; }
-@keyframes rouleau {
-  0% { -webkit-mask-size: 25.4% 0, 25.4% 0, 25.4% 0, 25.4% 0; mask-size: 25.4% 0, 25.4% 0, 25.4% 0, 25.4% 0; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
-  31% { -webkit-mask-size: 25.4% 100%, 25.4% 0, 25.4% 0, 25.4% 0; mask-size: 25.4% 100%, 25.4% 0, 25.4% 0, 25.4% 0; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
-  54% { -webkit-mask-size: 25.4% 100%, 25.4% 100%, 25.4% 0, 25.4% 0; mask-size: 25.4% 100%, 25.4% 100%, 25.4% 0, 25.4% 0; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
-  77% { -webkit-mask-size: 25.4% 100%, 25.4% 100%, 25.4% 100%, 25.4% 0; mask-size: 25.4% 100%, 25.4% 100%, 25.4% 100%, 25.4% 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  100% { -webkit-mask-size: 25.4% 100%, 25.4% 100%, 25.4% 100%, 25.4% 100%; mask-size: 25.4% 100%, 25.4% 100%, 25.4% 100%, 25.4% 100%; }
-}
+.heros-photo img, .heros-toile { position: absolute; inset: 0; width: 100%; height: 100%; }
+.heros-photo img { object-fit: cover; object-position: 60% 30%; }
+.heros-toile { opacity: 0; }
+.heros-photo::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(20, 23, 26, .72) 0, rgba(20, 23, 26, 0) 20%, rgba(20, 23, 26, 0) 74%, rgba(20, 23, 26, .6) 100%); }
+.anime .heros-photo img { opacity: 0; transition: opacity .8s; }
+.anime .heros-photo.secours img { opacity: 1; }
+.heros-photo.prete .heros-toile { opacity: 1; }
+.teintes { position: absolute; right: var(--cote); bottom: 34px; display: flex; align-items: center; gap: 16px; padding: 12px 14px 12px 20px; border-radius: 4px; background: var(--encre); opacity: 0; transform: translateY(16px); transition: opacity .8s, transform 1s var(--ressort); }
+.teintes[hidden] { display: none; }
+.teintes.la { opacity: 1; transform: none; }
+.teintes p { margin: 0; font-weight: 600; font-size: 15px; }
+.teintes div { display: flex; gap: 8px; }
+.teintes button { width: 38px; height: 38px; padding: 0; border: 0; border-radius: 3px; background: var(--t); cursor: pointer; transition: transform .4s var(--ressort), box-shadow .3s; }
+.teintes button:hover { transform: translateY(-4px); }
+.teintes button[aria-pressed=true] { box-shadow: 0 0 0 3px var(--encre), 0 0 0 5px var(--chaux); }
 .heros-texte { padding: 120px var(--marge) 70px var(--cote); }
 .heros-texte > * { max-width: 660px; }
 .heros-lieu { margin: 0 0 22px; font-size: 17px; font-weight: 600; color: var(--ocre); }
@@ -147,14 +150,37 @@ p { text-wrap: pretty; }
 .tete .chapeau { max-width: 25em; }
 .tete .titre, .appel .titre, .appel-bas .titre, .cote .titre { font-size: clamp(36px, 4.2vw, 64px); line-height: 1.08; }
 
+/* ---------------------------------------------------------------- tout se peint : les photos et le bord des sections */
+.oeuvre-bouton .peint { display: block; width: 100%; height: 100%; }
+.anime .peint { -webkit-mask: url(../images/coup.webp) no-repeat, url(../images/coup.webp) no-repeat, url(../images/coup.webp) no-repeat, url(../images/coup.webp) no-repeat; mask: url(../images/coup.webp) no-repeat, url(../images/coup.webp) no-repeat, url(../images/coup.webp) no-repeat, url(../images/coup.webp) no-repeat; -webkit-mask-size: 160% 27%; mask-size: 160% 27%; -webkit-mask-position: 267% 0, 267% 33.3%, 267% 66.6%, 267% 100%; mask-position: 267% 0, 267% 33.3%, 267% 66.6%, 267% 100%; }
+.anime .peint.vu { animation: brosse 1.7s cubic-bezier(.4, 0, .3, 1) both; animation-delay: calc(var(--i, 0) * 140ms); }
+.anime .peint.fini { -webkit-mask: none; mask: none; animation: none; }
+@keyframes brosse {
+  0% { -webkit-mask-position: 267% 0, 267% 33.3%, 267% 66.6%, 267% 100%; mask-position: 267% 0, 267% 33.3%, 267% 66.6%, 267% 100%; }
+  40% { -webkit-mask-position: 20% 0, 150% 33.3%, 267% 66.6%, 267% 100%; mask-position: 20% 0, 150% 33.3%, 267% 66.6%, 267% 100%; }
+  70% { -webkit-mask-position: 0 0, 10% 33.3%, 110% 66.6%, 230% 100%; mask-position: 0 0, 10% 33.3%, 110% 66.6%, 230% 100%; }
+  100% { -webkit-mask-position: 0 0, 0 33.3%, 0 66.6%, 0 100%; mask-position: 0 0, 0 33.3%, 0 66.6%, 0 100%; }
+}
+.bord { position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: clamp(90px, 11vw, 170px); overflow: hidden; pointer-events: none; --a: 1; }
+.bord i { position: absolute; left: 0; width: 135%; height: 35%; background: var(--encre); -webkit-mask: url(../images/coup.webp) 0 0 / 100% 100% no-repeat; mask: url(../images/coup.webp) 0 0 / 100% 100% no-repeat; transform: translate3d(calc(-100% + 100% * var(--k)), 0, 0); }
+.bord i:nth-child(1) { top: 0; --k: calc(var(--a) * .5); }
+.bord i:nth-child(2) { top: 33%; --k: calc(var(--a) * .74); }
+.bord i:nth-child(3) { top: 66%; --k: var(--a); }
+.bord.bas { bottom: auto; top: calc(100% - 1px); }
+.bord.bas i:nth-child(1) { --k: 1; } .bord.bas i:nth-child(3) { --k: .5; }
+.anime .bord.bas i { animation: bande 1.2s .25s cubic-bezier(.4, 0, .2, 1) backwards; }
+.anime .bord.bas i:nth-child(2) { animation-delay: .4s; } .anime .bord.bas i:nth-child(3) { animation-delay: .55s; }
+@keyframes bande { from { transform: translate3d(-100%, 0, 0); } }
+
 /* ---------------------------------------------------------------- dedans, dehors */
-.travaux { background: var(--encre); color: var(--chaux); }
+.travaux { position: relative; background: var(--encre); color: var(--chaux); }
 .travaux-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 60px clamp(30px, 5vw, 80px); }
 .cote-photo { overflow: hidden; border-radius: 3px; aspect-ratio: 4 / 3; margin-bottom: 34px; }
 .cote-photo img { width: 100%; height: 100%; object-fit: cover; }
 /* recadrages : le séjour sans le bureau, la façade au plus près du bois */
 .cote:first-child .cote-photo img { transform: scale(1.42); transform-origin: 100% 62%; }
 .cote:last-child .cote-photo img { transform: scale(1.75); transform-origin: 72% 78%; }
+@media (min-width: 901px) { .cote:last-child { padding-top: clamp(80px, 11vw, 180px); } }
 .cote .titre { margin-bottom: 20px; color: var(--ocre); }
 .cote ul { margin: 0; padding: 0; list-style: none; }
 .cote li { border-top: 1px solid rgba(245, 245, 243, .2); }
@@ -186,14 +212,26 @@ p { text-wrap: pretty; }
 .comparer-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
 
 /* ---------------------------------------------------------------- les dossiers de chantiers */
-.dossiers-grille { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 50px clamp(16px, 2vw, 30px); }
-.dossier-carte { display: flex; flex-direction: column; text-decoration: none; }
-.dossier-vue { display: block; overflow: hidden; height: clamp(380px, 41vw, 640px); margin-bottom: 22px; border-radius: 3px; background: var(--chaux-2); }
-.dossier-vue img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--z, 1)); transform-origin: var(--o, 50% 50%); transition: transform 1.3s var(--ressort); }
-.dossier-carte:hover .dossier-vue img { transform: scale(calc(var(--z, 1) * 1.03)); }
-.dossier-titre { margin-bottom: 8px; font: 600 clamp(23px, 1.8vw, 28px)/1.2 var(--titre); letter-spacing: -.032em; }
-.dossier-texte { color: var(--doux); font-size: 16.5px; line-height: 1.55; max-width: 25em; }
-.dossier-lien { align-self: flex-start; margin-top: 14px; padding-bottom: 3px; border-bottom: 1.5px solid currentColor; font-weight: 600; font-size: 15px; }
+/* sur l'accueil : la photo reste à droite et se repeint quand on passe au chantier suivant */
+.scene { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 56vw; }
+.scene-textes { grid-row: 1; padding: clamp(80px, 10vw, 150px) clamp(30px, 4vw, 70px) 0 var(--cote); }
+.scene-photo { grid-column: 2; grid-row: 1; position: sticky; top: 0; height: 100vh; }
+.scene-photo canvas { position: absolute; inset: 0; width: 100%; height: 100%; background: var(--chaux-2); }
+.scene-textes > .titre { font-size: clamp(19px, 1.5vw, 22px); letter-spacing: -.01em; margin: 0; }
+.etape { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 92vh; }
+.etape:first-of-type { min-height: 64vh; }
+.etape h3 { margin-bottom: 20px; font: 600 clamp(34px, 3.7vw, 62px)/1.05 var(--titre); letter-spacing: -.032em; text-wrap: balance; }
+.etape p { max-width: 26em; margin-bottom: 26px; color: var(--doux); font-size: 18px; }
+.etape-photo { display: none; }
+.scene-fin { margin: 0; padding-bottom: clamp(190px, 18vw, 260px); }
+/* sans WebGL ou sans animation : une colonne, avec les photos */
+.scene.simple, .scene.simple .scene-textes { display: block; }
+.scene.simple .scene-photo { display: none; }
+.scene.simple .scene-textes { max-width: 900px; }
+.scene.simple .etape { min-height: 0; margin-top: 60px; }
+.scene.simple .etape-photo { display: block; }
+.etape-photo { width: 100%; aspect-ratio: 4 / 4.4; margin-bottom: 24px; border-radius: 3px; overflow: hidden; }
+.etape-photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--z, 1)); transform-origin: var(--o, 50% 50%); }
 .dossier { max-width: var(--large); margin: 0 auto; padding: clamp(44px, 5vw, 70px) var(--marge) clamp(50px, 7vw, 100px); scroll-margin-top: 70px; }
 .dossier + .dossier { padding-top: 0; }
 .dossier + .dossier::before { content: ''; display: block; height: 1px; margin-bottom: clamp(44px, 5vw, 70px); background: var(--filet); }
@@ -249,11 +287,15 @@ p { text-wrap: pretty; }
 
 /* ---------------------------------------------------------------- pages intérieures */
 .tete-page { max-width: var(--large); margin: 0 auto; padding: clamp(140px, 18vh, 200px) var(--marge) clamp(40px, 5vw, 70px); }
-.tete-page { color: var(--chaux); background: var(--encre); box-shadow: 0 0 0 100vmax var(--encre); clip-path: inset(0 -100vmax); margin-bottom: clamp(50px, 6vw, 90px); }
+.tete-page { color: var(--chaux); position: relative; isolation: isolate; margin-bottom: clamp(140px, 17vw, 260px); }
+.tete-page::before, .tete-page::after { content: ''; position: absolute; z-index: -2; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); background: var(--encre); }
+/* le relevé de la façade, en filigrane à droite */
+.tete-page::after { z-index: -1; left: 50%; background: url(../images/facade-dessin-1800.webp) 60% 34% / cover no-repeat; opacity: .62; -webkit-mask: linear-gradient(90deg, transparent 4%, #000 62%); mask: linear-gradient(90deg, transparent 4%, #000 62%); }
+.tete-page .bord { z-index: -1; left: calc(50% - 50vw); right: calc(50% - 50vw); }
 .tete-page .chapeau { color: rgba(245, 245, 243, .8); }
 .tete-page.petite { padding-bottom: 30px; }
 .titre-page em { display: inline-block; }
-main > .tete-page:last-child { margin-bottom: 0; }
+main > .tete-page:last-child { margin-bottom: 0; } main > .tete-page:last-child .bord { display: none; } main > .tete-page:last-child { padding-bottom: clamp(70px, 12vw, 160px); }
 .chapeau a { white-space: nowrap; }
 .titre-page { font: 600 clamp(42px, 5.6vw, 84px)/1.06 var(--titre); letter-spacing: -.032em; margin-bottom: 26px; max-width: 12em; }
 .sommaire { display: flex; flex-wrap: wrap; gap: 12px 30px; margin-top: 34px; }
@@ -330,11 +372,23 @@ main > .tete-page:last-child { margin-bottom: 0; }
   .prestation-photos { position: static; }
   .comparer { margin: 0 auto; width: 100%; }
   .heros { display: flex; flex-direction: column; justify-content: flex-end; min-height: 100svh; }
-  .heros-photo { inset: 0 0 auto 0; width: 100%; height: 52svh; -webkit-mask: linear-gradient(180deg, #000 62%, transparent 96%); mask: linear-gradient(180deg, #000 62%, transparent 96%); }
+  .heros-photo { inset: 0 0 auto 0; width: 100%; height: 47svh; -webkit-mask: linear-gradient(180deg, #000 62%, transparent 96%); mask: linear-gradient(180deg, #000 62%, transparent 96%); }
   .heros-photo img { object-position: 46% 50%; }
-  .heros-texte { align-self: flex-start; padding: 48svh var(--marge) 34px; }
-  .dossiers-grille, .dossier-tete, .travaux-grille, .appel { grid-template-columns: 1fr; }
-  .dossier-vue { height: auto; aspect-ratio: 4 / 4.4; }
+  .heros-texte { align-self: flex-start; padding: 43svh var(--marge) 22px; }
+  .dossier-tete, .travaux-grille, .appel { grid-template-columns: 1fr; }
+  .scene, .scene-textes { display: block; }
+  .scene-textes { padding: 80px var(--marge) 0; }
+  .scene-photo { display: none; }
+  .scene-textes > .titre { font-size: clamp(36px, 9vw, 56px); letter-spacing: -.032em; }
+  .etape, .etape:first-of-type { min-height: 0; margin-top: 44px; }
+  .etape-photo { display: block; }
+  .etape h3 { font-size: 28px; margin-bottom: 10px; }
+  .etape p { font-size: 16.5px; margin-bottom: 14px; }
+  .scene-fin { margin-top: 50px; padding-bottom: 170px; }
+  .teintes { position: static; order: 3; align-self: stretch; justify-content: space-between; margin: 0 var(--marge); padding: 0 5px 24px 0; }
+  .teintes p { white-space: nowrap; font-size: 14.5px; }
+  .teintes button { width: 34px; height: 34px; }
+  .tete-page::after { left: calc(50% - 50vw); opacity: .3; background-image: url(../images/facade-dessin-900.webp); -webkit-mask: linear-gradient(200deg, #000 10%, transparent 80%); mask: linear-gradient(200deg, #000 10%, transparent 80%); }
   .appel-photo { min-height: 0; height: 92vw; max-height: 620px; }
   .barre-mobile { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 80; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 7px; border-radius: 14px; background: rgba(20, 23, 26, .95); backdrop-filter: blur(10px); box-shadow: 0 0 0 1px rgba(245, 245, 243, .16), 0 20px 40px -16px rgba(0, 0, 0, .5); transform: translateY(140%); transition: transform .6s var(--ressort); }
   .barre-mobile.visible { transform: none; }
@@ -380,6 +434,11 @@ main > .tete-page:last-child { margin-bottom: 0; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
 }
 @media (max-width: 350px) {
+  .heros .actions { gap: 8px; }
+  .heros .actions .bouton { padding: 15px 8px; font-size: 14.5px; }
+  .teintes { gap: 7px; }
+  .teintes p { font-size: 13px; }
+  .teintes button { width: 25px; height: 25px; }
   .marque-nom, .marque-metier { white-space: nowrap; }
   .bouton-menu .mot { font-size: 0; }
 }
