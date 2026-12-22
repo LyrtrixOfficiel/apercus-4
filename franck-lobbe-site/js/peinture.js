@@ -143,7 +143,9 @@ window.Peinture = (function () {
   };
   P.lancer = function () { if (this.tourne || this.mort) return; this.tourne = true; this.avant = performance.now(); this.vif = this.avant; var moi = this; requestAnimationFrame(function () { moi.image(); }); };
   P.image = function () {
-    if (this.mort) return; var moi = this, t = performance.now(), dt = Math.min(.05, (t - this.avant) / 1000); this.avant = t; var s = t / 1000;
+    if (this.mort) return; var moi = this, t = performance.now(), ecart = (t - this.avant) / 1000, dt = Math.min(.05, ecart); this.avant = t;
+    if (ecart > dt) for (var k = 0; k < this.coups.length; k++) this.coups[k].t0 += ecart - dt; // onglet en veille : les coups attendent, ils ne sautent pas
+    var s = t / 1000;
     if (this.chaque) this.chaque(dt);
     this.coups = this.coups.filter(function (c) {
       if (s < c.t0) return true; var k = Math.min(1, (s - c.t0) / c.duree), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; e = .35 * k + .65 * e;
