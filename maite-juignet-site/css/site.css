@@ -61,21 +61,28 @@ main>section,.appel,.tete-scene,.menu-plein{isolation:isolate}
 .menu-ouvert .entete{background:none;box-shadow:none}
 .menu-ouvert .barre-mobile{display:none}
 
-/* accueil : le paysage */
+/* accueil : sa photo */
 .heros{height:100vh;height:100svh;min-height:600px;max-height:1200px}
 .heros-texte{padding:clamp(108px,17vh,190px) var(--marge) 0;max-width:min(1180px,100%);position:relative;z-index:2}
-.heros h1{font-size:clamp(2.7rem,1.1rem + 5.5vw,6.2rem);line-height:1.13;letter-spacing:-.012em;max-width:12.5em}
+.heros h1{font-size:clamp(2.7rem,.4rem + 4.9vw,6.2rem);line-height:1.13;letter-spacing:-.012em;max-width:12.5em}
 .surtitre{display:block;font:500 clamp(1.12rem,.95rem + .6vw,1.5rem)/1.3 "Alegreya Sans",sans-serif;letter-spacing:0;color:var(--eau);margin-bottom:.35em}
 .chapeau{font-size:clamp(1.18rem,1.05rem + .55vw,1.52rem);line-height:1.45;max-width:27em;margin-top:.85em}
 .heros .actions{margin-top:1.6em}
+@media (min-width:901px){.heros .chapeau{max-width:min(27em,43vw)}}
 .sommet{position:absolute;transform:translate(-50%,-10px);font-style:italic;font-size:1.02rem;color:var(--or);white-space:nowrap;padding-bottom:26px;line-height:1.1}
 .sommet::after{content:"";position:absolute;left:50%;bottom:2px;width:1.5px;height:20px;background:var(--orclair)}
-/* Maïté devant ses montagnes ; la même déchirure de papier termine la peinture et la photo */
-.heros-portrait{position:absolute;right:max(1.5vw,calc(50vw - 900px));bottom:0;width:min(40vw,69vh);width:min(40vw,69svh);max-width:830px;height:auto;pointer-events:none}
-.heros-papier{position:absolute;inset:auto 0 -1px;height:clamp(34px,3.3vw,64px);background:url(../images/papier-bas.webp) 50% 100%/100% 100% no-repeat;pointer-events:none}
+/* sa vraie photo, entière : à gauche elle se perd dans la brume, et le texte se pose sur un ciel clair */
+.heros-image{position:absolute;inset:0;z-index:-2;overflow:hidden;background:linear-gradient(178deg,#dcecf5 0,#ecf5f8 34%,#f8faf7 66%,#fbf6ea 100%)}
+.heros-image img{position:absolute;top:0;right:-8vw;width:66vw;height:100%;object-fit:cover;object-position:0 27%;-webkit-mask:url(../images/voile-g.webp) 0 0/100% 100% no-repeat;mask:url(../images/voile-g.webp) 0 0/100% 100% no-repeat}
+/* un peu de brume sous le menu, pour qu'il se lise sur les arbres */
+.heros-image::after{content:"";position:absolute;inset:0 0 auto;height:170px;background:linear-gradient(rgba(243,249,251,.95) 0,rgba(243,249,251,.86) 38%,rgba(243,249,251,.45) 68%,rgba(243,249,251,0) 100%)}
+/* l'aquarelle de sa carte se dilue par-dessus, puis s'efface : il ne reste que la photo */
+.heros canvas[data-voile]{mix-blend-mode:multiply;transition:opacity .9s}
+.heros canvas[data-voile].fini{opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s}
+.calme canvas[data-voile],.fixe canvas[data-voile],.sans-gl canvas[data-voile]{display:none}
 /* presque transparent plutôt que 0 : le navigateur les dessine d'avance, sans figer l'ouverture au moment où ils apparaissent */
-.anime .heros-portrait{opacity:.004;transform:translateY(16px);will-change:opacity,transform}
-.anime.ouvert .heros-portrait{opacity:1;transform:none;transition:opacity .7s .06s,transform 1s .06s var(--doux)}
+.anime .heros-image{opacity:.004}
+.anime.ouvert .heros-image{opacity:1;transition:opacity 1.1s ease-out}
 .anime .heros-texte>*,.anime .tete-texte>*{opacity:.004;transform:translateY(14px)}
 .anime .heros-texte>*{will-change:opacity,transform}
 .anime.ouvert .heros-texte>*,.anime.ouvert .tete-texte>*{opacity:1;transform:none;transition:opacity .5s,transform .8s var(--doux)}
@@ -84,11 +91,8 @@ main>section,.appel,.tete-scene,.menu-plein{isolation:isolate}
 .anime .sommet{opacity:.004}
 .anime.ouvert .sommet{opacity:1;transition:opacity .6s 1s}
 
-/* photos : franches, posées d'emblée ; une seule par page garde le bord de papier déchiré */
+/* photos : entières, à bords nets, posées d'emblée */
 .photo{overflow:hidden;aspect-ratio:4/3;background:#c4d8da}
-.dechiree{-webkit-mask:url(../images/bord-1.webp) 0 0/100% 100% no-repeat;mask:url(../images/bord-1.webp) 0 0/100% 100% no-repeat}
-.photo.b2{-webkit-mask-image:url(../images/bord-2.webp);mask-image:url(../images/bord-2.webp)}
-.photo.b3{-webkit-mask-image:url(../images/bord-3.webp);mask-image:url(../images/bord-3.webp)}
 .photo.haute{aspect-ratio:4/5}
 .photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.1)}
 
@@ -284,7 +288,8 @@ h3{font-size:clamp(1.45rem,1.2rem + .8vw,1.95rem);margin-bottom:.45em}
   .tete-portrait{gap:0}.tete-portrait .tete-texte{display:contents}.tete-portrait .photo{aspect-ratio:1/1.05;order:1;margin-top:28px}.tete-portrait .recit{order:2}
   .tete-geste .photo{aspect-ratio:1.08}.tete-geste .texte{padding:0 var(--marge)}
   .tete-lavis{gap:0}.tete-lavis.inverse .photo{order:0}.tete-lavis .tete-texte{padding-bottom:34px}.tete-lavis .photo{height:auto;aspect-ratio:4/3}.tete-lavis .photo.haute{aspect-ratio:1/1.05}
-  .heros{min-height:860px}.heros-portrait{width:min(66vw,400px);right:max(-1vw,-8px)}
+  .heros{height:auto;min-height:0;max-height:none;padding-bottom:min(111vw,830px)}
+  .heros-image img{top:auto;bottom:0;right:0;width:100%;height:min(120vw,900px);object-position:44% 0;-webkit-mask-image:url(../images/voile-h.webp);mask-image:url(../images/voile-h.webp)}
   .seance{padding-inline:0}.seance-texte{padding:0 var(--marge)}.seance-photo{margin-inline:0}
   .colonnes-grille,.deroule-textes{grid-template-columns:minmax(0,1fr);gap:34px}
   .bande{grid-template-columns:minmax(0,1fr);padding-block:30px}
@@ -295,7 +300,6 @@ h3{font-size:clamp(1.45rem,1.2rem + .8vw,1.95rem);margin-bottom:.45em}
 }
 @media (max-width:620px){
   .entete-rdv{display:none}
-  .heros{min-height:800px;max-height:900px}
   .heros-texte{padding-top:112px}
   .chapeau{line-height:1.4;margin-top:.9em}
   .heros .actions{margin-top:1.2em;gap:12px 24px}

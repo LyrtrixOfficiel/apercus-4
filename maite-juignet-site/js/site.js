@@ -193,7 +193,7 @@ window.RELIEF={"az":[114.0,238.0],"plans":[[0.0619,0.0634,0.0653,0.0662,0.0655,0
   try { moteur = new Lavis(); } catch (e) { html.classList.add('sans-gl'); }
   function nombre(c, n, def) { var v = parseFloat(c.dataset[n]); return isNaN(v) ? def : v; }
   if (moteur) toiles = $('canvas.lavis').map(function (c) {
-    return { c: c, heros: 'heros' in c.dataset, scene: 'scene' in c.dataset, fait: -1, w: 0, h: 0,
+    return { c: c, heros: 'heros' in c.dataset, voile: 'voile' in c.dataset, scene: 'scene' in c.dataset, fait: -1, w: 0, h: 0,
       de: nombre(c, 'de', 0), a: nombre(c, 'a', 1),
       o: { mode: c.dataset.mode, palette: c.dataset.palette, graine: nombre(c, 'graine', 0), fond: nombre(c, 'fond', 0), force: nombre(c, 'force', 1), fenetre: (c.dataset.fenetre || '').split(',').map(Number), eau: 0 } };
   });
@@ -212,7 +212,7 @@ window.RELIEF={"az":[114.0,238.0],"plans":[[0.0619,0.0634,0.0653,0.0662,0.0655,0
     if (Math.abs(w - t.w) > 1 || Math.abs(h - t.h) > 1) { t.w = t.c.width = w; t.h = t.c.height = h; t.fait = -1; }
     if (t.fen === undefined) t.fen = t.o.fenetre.length === 2 ? t.o.fenetre : null;
     // au téléphone, on regarde une part plus étroite de la chaîne : les sommets gardent leur allure
-    if (t.fen) { var part = borne(w / h / 1.15, .42, 1); var l = (t.fen[1] - t.fen[0]) * part, s = t.heros && part < .95 && d.querySelector('.sommet'), g = s ? parseFloat(s.dataset.az) - l * (d.querySelector('.heros-portrait') ? .25 : .62) : t.fen[0]; t.o.fenetre = [g, g + l]; }
+    if (t.fen) { var part = borne(w / h / 1.15, .42, 1); var l = (t.fen[1] - t.fen[0]) * part, s = t.heros && part < .95 && d.querySelector('.sommet'), g = s ? parseFloat(s.dataset.az) - l * .62 : t.fen[0]; t.o.fenetre = [g, g + l]; }
     else t.o.fenetre = null;
   }
   function peindre(t, eau, force) {
@@ -236,10 +236,13 @@ window.RELIEF={"az":[114.0,238.0],"plans":[[0.0619,0.0634,0.0653,0.0662,0.0655,0
     if (reste !== suite.reste) { suite.reste = reste; image(); }
     if (reste) setTimeout(suite, 60);
   }
+  // à l'accueil, l'aquarelle ne fait que passer : une fois diluée, elle s'efface et laisse la photo nette
+  function effacer() { var t = heros; t.c.classList.add('fini'); toiles = toiles.filter(function (x) { return x !== t; }); heros = null; }
   function ouvrir() {
     // seules les bandes de l'accueil se jouent avant le texte ; ailleurs, le titre est là tout de suite
     if (!accueil) html.classList.add('ouvert');
-    if (!heros) { html.classList.add('ouvert'); return; }
+    if (heros && heros.voile && (calme || fixe)) effacer();
+    if (!heros) { html.classList.add('ouvert'); setTimeout(suite, 30); return; }
     mesurer(heros); placerSommet();
     // la première visite prépare le dessin (environ une seconde) : le texte, lui, n'attend jamais plus d'une seconde et demie
     if (!moteur.pret(heros.o.mode)) {
@@ -257,8 +260,9 @@ window.RELIEF={"az":[114.0,238.0],"plans":[[0.0619,0.0634,0.0653,0.0662,0.0655,0
       var x = borne((t - ouverture.t0 - attente) / duree, 0, 1), e = debut + (1 - debut) * (1 - Math.pow(1 - x, 2.1));
       peindre(heros, e, true);
       if (e > .36) html.classList.add('ouvert');
+      if (heros.voile && e > .8) heros.c.classList.add('fini');
       if (x < 1) requestAnimationFrame(pas);
-      else { ouverture = null; image(); setTimeout(suite, 30); try { sessionStorage.setItem('vu', '1'); } catch (er) { /* navigation privée */ } }
+      else { ouverture = null; if (heros.voile) effacer(); image(); setTimeout(suite, 30); try { sessionStorage.setItem('vu', '1'); } catch (er) { /* navigation privée */ } }
     };
     requestAnimationFrame(pas);
   }
@@ -273,13 +277,11 @@ window.RELIEF={"az":[114.0,238.0],"plans":[[0.0619,0.0634,0.0653,0.0662,0.0655,0
     var e = borne((mq - .7) / .9, 0, 1), base = .10 - .05 * doux(e), am = Math.min(.44, .13 * mq + .22) * heros.o.force;
     s.style.left = (u * 100) + '%'; s.style.bottom = ((base + am * haut) * 100) + '%';
     var b = s.getBoundingClientRect(); $('.heros-texte>*,.tete-texte>*').forEach(function (e) { var r = d.createRange(); r.selectNodeContents(e); r = r.getBoundingClientRect(); gene(r); });
-    // elle passe devant la montagne : le nom s'écarte plutôt que de se poser sur ses cheveux
-    var m = d.querySelector('.heros-portrait'), v = m && m.getBoundingClientRect(); if (v) { gene({ left: v.left + v.width * .2, right: v.right - v.width * .28, top: v.top, bottom: v.bottom }); gene({ left: v.left, right: v.right, top: v.top + v.height * .34, bottom: v.bottom }); }
     function gene(r) { if (b.left < r.right + 14 && b.right > r.left - 14 && b.top < r.bottom + 8 && b.bottom > r.top - 8) s.hidden = true; }
   }
 
   // ---------------------------------------------------------------- la main dans l'eau : la souris éclaircit le lavis
-  if (heros && !calme && !tactile) (function () {
+  if (heros && !heros.voile && !calme && !tactile) (function () {
     var tr = d.createElement('canvas'), x = tr.getContext('2d'), actif = false, dernier = 0, pos = null;
     tr.width = 192; tr.height = 108; x.fillStyle = '#000'; x.fillRect(0, 0, 192, 108);
     var zone = heros.c.parentNode;
