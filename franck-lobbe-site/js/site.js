@@ -35,7 +35,7 @@
     aVoir.forEach(function (el) { io.observe(el); });
   }
 
-  // ---------------------------------------------------------------- l'accueil : le plan se trace, se peint, puis devient la photo (js/ouverture.js)
+  // ---------------------------------------------------------------- l'accueil : le plan se trace, puis la photo apparaît (js/ouverture.js)
   var petit = window.matchMedia('(max-width: 900px)').matches;
   function heros() {
     var zone = d.querySelector('.heros-photo'); if (!zone) return;
@@ -45,7 +45,7 @@
     var vu = null; try { vu = sessionStorage.getItem('vu'); } catch (e) { /* navigation privée */ }
     var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null, retour = fixe || (vu && nav && nav.type !== 'reload' && d.referrer.indexOf(location.origin + '/') === 0);
     try { film = new Ouverture(zone.querySelector('canvas'), { pos: petit ? [.46, .5] : [.6, .3], perdu: secours, fini: function () { pal.classList.add('la'); try { sessionStorage.setItem('vu', '1'); } catch (e) { /* navigation privée */ } } }); } catch (e) { return secours(); }
-    var t = petit && (window.devicePixelRatio || 1) < 2.5 ? '-900.webp' : '-1800.webp', photo = Promise.all([film.charger('photo', 'images/colombages-facade' + t), film.charger('sens', 'images/facade-sens.png')]);
+    var t = petit && (window.devicePixelRatio || 1) < 2.5 ? '-900.webp' : '-1800.webp', photo = film.charger('photo', 'images/colombages-facade' + t);
     if (retour) photo.then(function () { zone.classList.add('prete'); film.finir(); }, secours);
     else fetch('js/facade.json').then(function (r) { return r.json(); }).then(function (f) { film.plan(f); zone.classList.add('prete'); film.lancer(); }).catch(secours);
     photo.catch(secours); film.charger('masque', 'images/facade-enduit' + t).catch(function () { pal.hidden = true; });
