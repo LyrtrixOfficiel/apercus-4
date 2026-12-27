@@ -18,11 +18,12 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="polices/rosarivo-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="polices/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=202612270538">
-<script>(function(h,s){var c=/[?&]calme=1/.test(s);try{c=c||localStorage.getItem('calme')==='1'}catch(e){}h.className+=c?' calme':' anime';if(/[?&]fixe=1/.test(s))h.className+=' fixe'})(document.documentElement,location.search)</script>
+<link rel="stylesheet" href="css/site.css?v=202612270616">
+<script>(function(h,s){var c=/[?&]calme=1/.test(s),v=false;try{c=c||localStorage.getItem('calme')==='1'}catch(e){}try{v=sessionStorage.getItem('vu')==='1'}catch(e){}h.className+=c?' calme':' anime';if(/[?&]fixe=1/.test(s))h.className+=' fixe';if(!v)h.className+=' premiere';setTimeout(function(){if(!h.classList.contains('ouvert'))h.classList.add('ouvert','secours')},7000)})(document.documentElement,location.search)</script>
 
 </head>
 <body class="interieure">
+<div class="rideau" aria-hidden="true"><div class="pile"><img src="images/galet-lagon-560.webp" width="560" height="560" alt=""><img src="images/galet-ciel-560.webp" width="560" height="560" alt=""><img src="images/galet-tilleul-560.webp" width="560" height="560" alt=""></div><img class="rideau-nom" src="images/logo-nom.svg" width="674" height="268" alt=""></div>
 <a class="evitement" href="#contenu">Aller au contenu</a>
 <header class="entete">
   <a class="marque" href="index.html" aria-label="Maïté Juignet, kinésiologue, retour à l'accueil"><img src="images/logo-nom.svg" width="674" height="268" alt=""><span>Kinésiologue</span></a>
@@ -31,15 +32,14 @@
   <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu-plein">Menu</button>
 </header>
 <div class="menu-plein" id="menu-plein" hidden>
-  <canvas class="lavis" data-mode="coins" data-graine="4" data-de=".25" data-a=".25" data-fond=".5" aria-hidden="true"></canvas>
+  <img class="menu-eau" src="images/galet-lagon-560.webp" width="560" height="560" alt="" loading="lazy"><img class="menu-eau" src="images/galet-ciel-560.webp" width="560" height="560" alt="" loading="lazy">
   <nav aria-label="Menu"><ul><li><a href="index.html">Accueil</a></li><li><a href="qui-je-suis.html">Qui je suis</a></li><li><a href="seance-kinesiologie.html">La séance</a></li><li><a href="accompagnements.html">Accompagnements</a></li><li><a href="tarifs-rendez-vous.html">Tarifs</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
   <div class="menu-pied"><a class="bouton" href="https://www.resalib.fr/praticien/141807-maite-juignet-kinesiologue-andoins#newrdvmodal" target="_blank" rel="noopener">Prendre rendez-vous</a><a class="lien" href="tel:+33675617812">06 75 61 78 12</a></div>
 </div>
 <main id="contenu">
-<section class="tete tete-paysage" aria-labelledby="titre-page">
-  <canvas class="lavis" data-heros data-mode="paysage" data-palette="lagon" data-fenetre="139,176" data-graine="1" data-force=".95" aria-hidden="true"></canvas>
+<section class="tete tete-simple" aria-labelledby="titre-page">
+  <div class="tete-eaux" aria-hidden="true"><img class="eau " src="images/galet-lagon-560.webp" srcset="images/galet-lagon-560.webp 560w, images/galet-lagon-1100.webp 1100w" sizes="(max-width: 900px) 70vw, 36vw" width="1100" height="1100" alt="" decoding="async"><img class="eau dessus" src="images/galet-prairie-560.webp" srcset="images/galet-prairie-560.webp 560w, images/galet-prairie-1100.webp 1100w" sizes="(max-width: 900px) 70vw, 36vw" width="1100" height="1100" alt="" decoding="async"></div>
   <div class="tete-texte"><h1 id="titre-page">Cette page s’est envolée</h1><p class="chapeau">Le reste du site est toujours là.</p></div>
-  
 </section>
 <section class="reserve"><p><a class="bouton" href="index.html">Revenir à l’accueil</a></p></section>
 
@@ -56,6 +56,6 @@
   <div class="pied-bas"><p>© 2026 Maïté Juignet</p><p><a href="mentions-legales.html">Mentions légales</a></p><p><button type="button" class="couper">Arrêter les animations</button></p><p><a href="https://kazura.fr" target="_blank" rel="noopener">Site conçu par Kazura</a></p></div>
 </footer>
 <div class="barre-mobile"><a href="tel:+33675617812">Appeler</a><a class="plein" href="https://www.resalib.fr/praticien/141807-maite-juignet-kinesiologue-andoins#newrdvmodal" target="_blank" rel="noopener">Rendez-vous</a></div>
-<script src="js/site.js?v=202612270538" defer></script>
+<script src="js/site.js?v=202612270616" defer></script>
 </body>
 </html>
