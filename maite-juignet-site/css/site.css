@@ -274,7 +274,7 @@ h3{font-size:clamp(1.45rem,1.2rem + .8vw,1.95rem);margin-bottom:.45em}
 .anime .souffle .pile.la img{animation:poser 1.3s ease-out both;transform-origin:50% 90%}
 .anime .souffle .pile.la img:nth-child(2){animation-delay:.26s}.anime .souffle .pile.la img:nth-child(3){animation-delay:.5s}
 .leve{opacity:0;translate:0 24px}
-.leve.la{opacity:1;translate:0 0;transition:opacity .75s ease var(--retard,0ms),translate 1.1s var(--doux) var(--retard,0ms)}
+.leve.la{opacity:1;translate:none;transition:opacity .75s ease var(--retard,0ms),translate 1.1s var(--doux) var(--retard,0ms)}
 .fixe *,.fixe *::after{transition:none!important;animation:none!important}
 
 @media (max-width:1180px){.entete-rdv{display:none}}
