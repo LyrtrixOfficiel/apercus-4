@@ -115,6 +115,10 @@ section p{max-width:33em}
 .pose-a .eau{left:-15%;bottom:-12%}.pose-a .eau.dessus{left:auto;bottom:auto;right:-8%;top:-7%}
 .pose-b .eau{right:-15%;top:-9%}.pose-b .eau.dessus{right:auto;top:auto;left:-10%;bottom:-3%}
 .pose-c .eau{left:-17%;top:-7%}.pose-c .eau.dessus{left:auto;top:auto;right:-10%;bottom:-4%}
+/* les illustrations : elles ont déjà leur galet, elles se posent telles quelles sur le papier */
+.galet.dessine{aspect-ratio:1400/1372;max-width:780px;mix-blend-mode:multiply}.dessine>.galet-photo{overflow:visible}.dessine .galet-photo img{object-fit:contain;scale:1}
+@media (min-width:901px){.amene-grille:has(.dessine){grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,6vw,110px)}.amene-grille>.galet.dessine{position:sticky;top:13vh;align-self:start;justify-self:end;width:min(100%,76vh)}}
+.vignette.dessinee{overflow:visible;aspect-ratio:1400/1372;mix-blend-mode:multiply}.vignette.dessinee img{object-fit:contain}
 .filet{position:absolute;inset:0;width:100%;height:100%;max-width:none;translate:2.4% 1.8%;rotate:3deg;pointer-events:none}
 .nue .filet{translate:-1.8% 2.4%;rotate:-3deg}
 
@@ -141,7 +145,7 @@ section p{max-width:33em}
 .amene-nom{font:400 clamp(1.6rem,1.1rem + 1.6vw,2.7rem)/1.22 var(--titre);color:var(--encre);transition:color .35s,translate .6s var(--doux)}
 .amene-court{transition:translate .6s var(--doux)}
 .amene .vignette{display:none}
-@media (hover:hover){.amene-liste a:hover .amene-nom,.amene-liste a:focus-visible .amene-nom,.amene-liste a.actif .amene-nom{color:var(--eau)}.amene-liste a.actif .amene-nom,.amene-liste a.actif .amene-court{translate:14px 0}}
+@media (hover:hover) and (min-width:901px){.amene-liste a:hover .amene-nom,.amene-liste a:focus-visible .amene-nom,.amene-liste a.actif .amene-nom{color:var(--eau)}.amene-liste a.actif .amene-nom,.amene-liste a.actif .amene-court{translate:14px 0}}
 .amene [data-vue]{opacity:0;transition:opacity .55s ease}.amene [data-vue].vue{opacity:1}
 .amene .galet-photo>div{position:absolute;inset:0}
 
@@ -195,7 +199,7 @@ section p{max-width:33em}
 .tete h1{font-size:clamp(2.5rem,1.25rem + 3.7vw,4.8rem);line-height:1.22;letter-spacing:-.01em}
 .tete-duo{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(48px,8vw,150px);align-items:center;padding:clamp(140px,19vh,200px) var(--marge) clamp(80px,8vw,140px)}
 .tete-duo>.galet{justify-self:end}
-.tete-duo.inverse{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.tete-duo.inverse>.galet{order:-1;justify-self:start}
+.tete-duo:has(.dessine){grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,90px);padding-top:clamp(120px,15vh,170px)}.tete-duo.inverse:not(:has(.dessine)){grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.tete-duo.inverse>.galet{order:-1;justify-self:start}
 .recit{margin-top:1.8em}.recit h2{font-size:clamp(1.5rem,1.2rem + .9vw,2.05rem);margin-bottom:.5em}
 .tete-simple{padding:clamp(150px,22vh,230px) var(--marge) clamp(64px,7vw,120px);min-height:min(58vh,520px)}
 .tete-simple .tete-texte{max-width:min(900px,62%)}
@@ -256,6 +260,7 @@ h3{font-size:clamp(1.45rem,1.2rem + .8vw,1.95rem);margin-bottom:.45em}
 .anime.ouvert :is(.heros-texte,.tete-texte)>:nth-child(4){transition-delay:.5s}
 .anime .galet:not(.la) .galet-photo{opacity:.004;transform:translateY(46px) rotate(-7deg)}
 .anime .galet:not(.la) .galet-photo img{rotate:7deg}
+.anime .dessine:not(.la) .galet-photo img{rotate:0deg}
 .anime .galet:not(.la) .eau:not([data-vue]){opacity:0;transform:translateY(70px) rotate(16deg)}
 .anime .galet:not(.la) .eau.dessus{transform:translateY(-34px) rotate(-22deg)}
 .anime .galet:not(.la) .filet{opacity:0;rotate:-9deg}
@@ -264,7 +269,7 @@ h3{font-size:clamp(1.45rem,1.2rem + .8vw,1.95rem);margin-bottom:.45em}
 .anime .galet.la .eau:not([data-vue]){transition:opacity .8s ease .1s,transform 2.2s var(--balance) .1s}
 .anime .galet.la .eau.dessus{transition:opacity .6s ease .35s,transform 1.9s var(--balance) .35s}
 .anime .galet.la .filet{transition:opacity 1s ease .5s,rotate 2.2s var(--balance) .3s}
-.galet-photo img{scale:1.09}
+.galet:not(.dessine) .galet-photo img{scale:1.09}
 .anime .souffle .pile:not(.la) img{opacity:0}
 .anime .souffle .pile.la img{animation:poser 1.3s ease-out both;transform-origin:50% 90%}
 .anime .souffle .pile.la img:nth-child(2){animation-delay:.26s}.anime .souffle .pile.la img:nth-child(3){animation-delay:.5s}
@@ -275,10 +280,10 @@ h3{font-size:clamp(1.45rem,1.2rem + .8vw,1.95rem);margin-bottom:.45em}
 @media (max-width:1180px){.entete-rdv{display:none}}
 @media (max-width:1040px){.nav{display:none}.bouton-menu{display:block}.entete-rdv{display:inline-block}}
 @media (max-width:900px){
-  .duo,.duo.inverse,.amene-tete,.amene-grille,.appuis,.cote,.pratique,.tete-duo,.tete-duo.inverse,.motifs-grille,.deux{grid-template-columns:minmax(0,1fr)}
+  .duo,.duo.inverse,.amene-tete,.amene-grille,.appuis,.cote,.pratique,.tete-duo,.tete-duo.inverse,.tete-duo:has(.dessine),.motifs-grille,.deux{grid-template-columns:minmax(0,1fr)}
   .duo,.tete-duo{gap:58px}.duo.inverse>.galet,.duo>.galet,.tete-duo>.galet,.tete-duo.inverse>.galet{order:0;justify-self:center}
   .lieu>.galet,.duo.inverse>.galet.nue{order:-1!important}
-  .galet.haut{width:min(80vw,520px)}.galet.large,.galet.rond{width:min(100%,640px)}
+  .galet.haut{width:min(80vw,520px)}.galet.large,.galet.rond{width:min(100%,640px)}.galet.dessine{width:min(106%,600px)}
   .moi{padding-top:40px}
   .amene-grille>.galet{display:none}
   .amene .vignette{display:block;width:clamp(92px,24vw,150px);grid-row:1/3}
