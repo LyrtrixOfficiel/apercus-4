@@ -69,16 +69,20 @@
 
   // ---------------------------------------------------------------- en-tête, barre mobile
   var entete = d.querySelector('.entete'), barre = d.querySelector('.barre-mobile');
-  var dernier = 0;
+  // le menu part quand on descend, reste parti à l'arrêt, et ne revient que si l'on remonte.
+  // repere : le point le plus haut (menu visible) ou le plus bas (menu caché) atteint, pour ignorer les tremblements du doigt
+  var repere = 0, cachee = false;
   function surDefile() {
-    var y = window.scrollY;
+    var y = Math.max(0, Math.min(window.scrollY, html.scrollHeight - window.innerHeight)); // sans le rebond d'iOS
     entete.classList.toggle('defile', y > 30);
-    entete.classList.toggle('cachee', y > 500 && y > dernier + 4 && !html.classList.contains('menu-ouvert'));
-    if (y < dernier - 4) entete.classList.remove('cachee');
+    if (y < 200 || html.classList.contains('menu-ouvert')) { cachee = false; repere = y; }
+    else if (cachee) { if (y > repere) repere = y; else if (y < repere - 24) { cachee = false; repere = y; } }
+    else { if (y < repere) repere = y; else if (y > repere + 12) { cachee = true; repere = y; } }
+    entete.classList.toggle('cachee', cachee);
     if (barre) barre.classList.toggle('visible', y > window.innerHeight * .9 && !d.querySelector('.formulaire'));
-    dernier = y;
   }
   window.addEventListener('scroll', surDefile, { passive: true });
+  entete.addEventListener('focusin', function () { cachee = false; repere = window.scrollY; entete.classList.remove('cachee'); });
   surDefile();
 
   // ---------------------------------------------------------------- menu plein écran
