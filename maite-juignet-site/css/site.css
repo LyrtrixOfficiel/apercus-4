@@ -121,7 +121,7 @@ section p{max-width:33em}
 .vignette.dessinee{overflow:visible;aspect-ratio:1400/1372;mix-blend-mode:multiply}.vignette.dessinee img{object-fit:contain}
 .filet{position:absolute;inset:0;width:100%;height:100%;max-width:none;translate:2.4% 1.8%;rotate:3deg;pointer-events:none}
 .nue .filet{translate:-1.8% 2.4%;rotate:-3deg}
-.moi>.galet.long{justify-self:center}.galet.long .galet-photo img{scale:1.04}
+.moi>.galet.long{justify-self:center;width:clamp(280px,25vw,390px)}@media (min-width:901px){.moi{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(40px,7vw,130px)}}.galet.long .galet-photo img{scale:1.04}
 /* le jeu de cartes : la photo, et la boîte dans un petit galet posé sur un coin */
 .jeu>.galet.large{aspect-ratio:1321/918}.jeu{grid-template-columns:minmax(0,6fr) minmax(0,5fr);padding-top:0}
 .boite{position:absolute;z-index:2;right:-5%;bottom:-19%;width:34%;aspect-ratio:1100/1080;-webkit-mask:url(../images/forme-rond.svg) 0 0/100% 100% no-repeat;mask:url(../images/forme-rond.svg) 0 0/100% 100% no-repeat}.boite{background:#fefdfb}.boite img{position:absolute;inset:4%;width:92%;height:92%;object-fit:cover;-webkit-mask:url(../images/forme-rond.svg) 0 0/100% 100% no-repeat;mask:url(../images/forme-rond.svg) 0 0/100% 100% no-repeat}
@@ -133,7 +133,7 @@ section p{max-width:33em}
 .duo.inverse>.galet{justify-self:end}
 .duo .lien{display:inline-block}
 .moi{padding-top:clamp(70px,7vw,124px);padding-bottom:clamp(70px,6.4vw,116px)}
-.reperes{margin-top:1.8em}
+.reperes{margin-top:1.8em}.reperes dd{text-wrap:pretty}
 .reperes>div{display:grid;grid-template-columns:7.2em 1fr;gap:14px;padding:.72em 0;border-top:1px solid rgba(15,52,64,.15)}
 .reperes dt{color:var(--or);font-weight:500}
 .reperes dd{margin:0;color:var(--encre)}
@@ -168,6 +168,13 @@ section p{max-width:33em}
 .temps dd{margin:.25em 0 0;max-width:30em}
 .temps+p{margin-top:1.8em}
 
+/* les mots reçus : ses avis Google, deux galets décalés */
+.recus{padding:0 var(--marge) var(--air)}
+.recus-grille{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,8vw,150px);margin:clamp(30px,3.4vw,60px) 0 clamp(34px,3.6vw,60px)}
+.recus figure{position:relative;padding-top:106px}.recus figure+figure{padding-top:92px}.recus figure+figure{margin-top:clamp(40px,5vw,96px)}
+.recus .eau{width:104px;left:-10px;top:0}.recus figure+figure .eau{width:88px;rotate:24deg}
+.recus blockquote{font:400 clamp(1.3rem,1.08rem + .74vw,1.72rem)/1.5 var(--titre);color:var(--encre);max-width:24em;text-wrap:pretty}
+.recus figcaption{margin-top:1em;font-weight:700;color:var(--encre)}.recus figcaption span{font-weight:400;color:var(--texte)}.recus figcaption span::before{content:", "}
 /* un souffle : une phrase, rien d'autre */
 .souffle{padding:var(--air) var(--marge);display:grid;justify-items:center;text-align:center}
 .souffle .pile{background:none;isolation:auto;margin-bottom:44px}
@@ -285,10 +292,10 @@ h3{font-size:clamp(1.45rem,1.2rem + .8vw,1.95rem);margin-bottom:.45em}
 @media (max-width:1180px){.entete-rdv{display:none}}
 @media (max-width:1040px){.nav{display:none}.bouton-menu{display:block}.entete-rdv{display:inline-block}}
 @media (max-width:900px){
-  .duo,.jeu,.duo.inverse,.amene-tete,.amene-grille,.appuis,.cote,.pratique,.tete-duo,.tete-duo.inverse,.tete-duo:has(.dessine),.motifs-grille,.deux{grid-template-columns:minmax(0,1fr)}
+  .duo,.jeu,.duo.inverse,.amene-tete,.amene-grille,.appuis,.cote,.pratique,.tete-duo,.tete-duo.inverse,.tete-duo:has(.dessine),.motifs-grille,.deux,.recus-grille{grid-template-columns:minmax(0,1fr)}
   .duo,.tete-duo{gap:58px}.duo.inverse>.galet,.duo>.galet,.tete-duo>.galet,.tete-duo.inverse>.galet{order:0;justify-self:center}
   .lieu>.galet,.duo.inverse>.galet.nue{order:-1!important}
-  .galet.haut{width:min(80vw,520px)}.galet.long{width:min(70vw,430px)}.jeu{padding-top:0;gap:84px!important}.galet.large,.galet.rond{width:min(100%,640px)}.galet.dessine{width:min(106%,600px)}
+  .galet.haut{width:min(80vw,520px)}.moi>.galet.long{width:min(54vw,330px)}.jeu{padding-top:0;gap:84px!important}.galet.large,.galet.rond{width:min(100%,640px)}.galet.dessine{width:min(106%,600px)}
   .moi{padding-top:40px}
   .amene-grille>.galet{display:none}
   .amene .vignette{display:block;width:clamp(92px,24vw,150px);grid-row:1/3}
